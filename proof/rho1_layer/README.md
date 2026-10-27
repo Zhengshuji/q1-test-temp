@@ -51,3 +51,14 @@ $$(5b)\ \text{在该层可满足}\ \Longleftarrow\ \det\,[\,b;\ S_\tau b\,]\ \no
 | 消去 $\lambda$ 得到 $\pi_\tau(\mathfrak B)$ 的显式方程、并判定包含关系 | **未做**（§9.6）|
 
 > 一句话：**次数界已被证明（多项式规模），闭集性已被证明（判定可行），剩下的是"在仿射集上判定包含"这一步的实际算法。**
+
+## 定理 9.10（2026-10-27 晚，$w\ne0$）
+
+$$(5b)\ \text{失败在}\ \tau\iff\exists\lambda:\ \lambda u_i-r_i(\tau)\in\langle w\rangle\ (i=1,2)$$
+
+这组方程对 $(\lambda,\tau)$ **联合仿射**，故坏集 $\mathrm{Bad}$ 是 $\tau$-空间的**仿射子空间**（投影保持仿射）。
+于是：固定 $(\mathcal U,\mathcal H)$ 时，可行性 $=\mathcal A\not\subseteq\mathrm{Bad}$，是 $O((2j+d)^3)$ 的**线性代数**。
+
+**边界**：$w=0$（$hA\in\mathcal J$）时第三行消失，方程对 $(\lambda,\tau)$ 变成**二次**，定理不成立——§9.6 的双线性障碍只在此时残留。
+
+**剩余**：层判定还要对 $(\mathcal U,\mathcal H)$ 量词（Grassmannian）；$\tau$ 这一维已被解决。

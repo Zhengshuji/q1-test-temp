@@ -186,3 +186,34 @@ $$q1\ \text{的困难不是组合性的，而是}\ \exists\mathbb R\ \text{型�
 1. 把 $\pi_\tau(\mathfrak B)$ 的**定义方程**写出来（$\deg_\lambda\le2$ 时可用系数矩阵 $M(\tau)$ 的行列式与核向量条件显式表达，次数 $\le6$）；
 2. 判定 $\mathcal A\subseteq\pi_\tau(\mathfrak B)$——即在仿射集上判定一组多项式方程是否全被满足（这是**线性/二次**规模的问题，但没有通用多项式算法，需按 $j$ 的具体结构处理）。
 3. 若第 2 步对一般 $(\rho,c)$ 能做成多项式算法 ⟹ $q1$ = 假；若做不成 ⟹ 它就是个 $\exists\mathbb R$-型问题，正是 $q1$ 的真难度所在。
+
+### 9.10 ⭐ 定理（$w\ne0$ 时 $\tau$-量词被线性代数解决）
+
+设 $\rho=2$、$c=1$、$H=\langle h\rangle$、$w:=\beta(h)\ne0$，并固定 $(\mathcal U,\mathcal H)$，$\mathcal A\subseteq\mathbb C^{2j}$ 为可容许 $\tau$ 的仿射集。则
+
+1. 对任意 $\tau$：$(5b)$ 失败 $\iff\exists\lambda$ 使 $\lambda u_i-r_i(\tau)\in\langle w\rangle$（$i=1,2$）；
+2. $\mathfrak S:=\{(\tau,\lambda):\ \lambda u_i-r_i(\tau)\in\langle w\rangle\ (i=1,2)\}$ 是 $\mathbb C^{2j}\times\mathbb C$ 里的**仿射子空间**；
+3. 故 $\mathrm{Bad}:=\pi_\tau(\mathfrak S)$ 是 $\tau$-空间里的**仿射子空间**；
+4. 于是该 $(\mathcal U,\mathcal H)$ 可补成解 $\iff\mathcal A\not\subseteq\mathrm{Bad}$ —— **两个仿射子空间的包含判定**，$O((2j+d)^3)$。
+
+*证明*：
+(1) $\operatorname{rank}Q_{\mathcal V}(\lambda)\le1\iff$ 三行两两成比例。第三行 $=-w\ne0$，故"成比例"迫使前两行都在 $\langle w\rangle$ 里；反之显然。$\square$
+(2) 条件 $x\in\langle w\rangle$（$w\ne0$）$\iff x_aw_b-x_bw_a=0$ 对一切 $a<b$——对 $x$ **线性**；而 $x=\lambda u_i-r_i(\tau)$ 对 $(\lambda,\tau)$ **联合仿射**（$r_i$ 对 $\tau$ 仿射、$\lambda$ 只乘常向量 $u_i$）。$\square$
+(3) 仿射子空间的线性投影仍是仿射子空间。$\square$
+(4) $\mathcal A,\mathrm{Bad}$ 都仿射，取 $\tau_0\in\mathcal A$：$\mathcal A\subseteq\mathrm{Bad}\iff\tau_0\in\mathrm{Bad}$ 且 $\operatorname{dir}\mathcal A\subseteq\operatorname{dir}\mathrm{Bad}$（两个线性方程组的包含），是线性代数。$\square$
+
+**为什么这重要**：§9.7 说"障碍是 $(\lambda,\tau)$ 的双线性"。定理 9.10 表明：**只要 $w\ne0$，这个双线性不存在**——$\lambda$ 与 $\tau$ 的方程是**联合仿射**的，于是"存在公共根"这件事变成了一次投影，直接是线性代数。
+
+**边界（关键）**：$w=0$（即 $hA\in\mathcal J$）时第三行消失，"前两行成比例"的子式对 $(\lambda,\tau)$ 是**二次**的，定理 9.10 不再成立——**§9.6/9.7 的双线性障碍恰好只在 $w=0$ 时出现**。
+
+### 9.11 还剩什么（诚实的范围）
+
+定理 9.10 解决的是**固定 $(\mathcal U,\mathcal H)$ 时关于 $\tau$ 的量词**。层的完整判定还要对 $\mathcal U\in\mathrm{Gr}(2,d)$、$\mathcal H\in\mathrm{Gr}(1,j)$ 量词：
+
+$$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ (5a)\ \wedge\ \big[\mathcal A_{\mathcal U,\mathcal H}\not\subseteq\mathrm{Bad}_{\mathcal U,\mathcal H}\big].$$
+
+- 第一个量词下的 $(5a)$ 部分正是 $P$ 的形状（已多项式，[proof/p_is_polynomial/](../p_is_polynomial/README.md)）；
+- 第二个（括号里的）是关于 $(\mathcal U,\mathcal H)$ 的**代数条件**（定理 9.10 已把它化简为"仿射不包含"）；
+- 所以剩下的问题是：**在 Grassmannian 上找一个满足 $(5a)$ 且满足一个代数条件的点**。这仍是 $\exists$-型，但**双线性障碍已经消失**（仅在 $w=0$ 的子情形残留）。
+
+**下一步**：对 $d$ 小（$d\le4$）时把 $(\mathcal U,\mathcal H)$ 也用 Grassmann 坐标参数化，写出"$\mathcal A\not\subseteq\mathrm{Bad}$"的多项式条件（次数已知 $\le2$），然后在 Grassmannian 上判定——这是 Q1 的**具体的、次数有界**的版本。
