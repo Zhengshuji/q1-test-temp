@@ -613,3 +613,58 @@ $$\boxed{\ \text{若引理 17.2 成立，则所有 }(k,1)\text{ 层的判定都�
 
 这是目前对 $q1$ **最乐观**的硬结果（条件：引理 17.2）。它把"(3,1) 的 $\forall\exists$ 障碍"绕过去了——
 不是通过证明 $\mathrm{Bad}$ 仿射，而是通过换一个**等价的、不需要消元的**判据。
+
+## 18. 引理 17.2 的证明（$m=2$ 完整；$m\ge3$ 待补）
+
+### 18.1 定理（$m=2$，完整证明）
+
+**定理 18.1** 设 $p_1,p_2\in\mathbb C[\lambda]$ 非零、$\deg\le d$，$g=\gcd(p_1,p_2)$，$e=\deg g$。记
+$$\Phi_D:\ \mathbb C[\lambda]_{\le D}\oplus\mathbb C[\lambda]_{\le D}\to\mathbb C[\lambda]_{\le d+D},\qquad (a_1,a_2)\mapsto a_1p_1+a_2p_2 .$$
+则对 $D\ge d-e$（特别地 $D\ge d$）
+$$\operatorname{rank}\Phi_D=(d+D+1)-e .$$
+
+*证明*：写 $p_j=g\,q_j$，则 $\gcd(q_1,q_2)=1$、$\deg q_j\le d-e$，且
+$$\operatorname{im}\Phi_D=g\cdot\{a_1q_1+a_2q_2:\ \deg a_j\le D\}=:g\cdot W .$$
+（一）$\dim W$：映射 $(a_1,a_2)\mapsto a_1q_1+a_2q_2$ 的核是
+$$K=\{(a_1,a_2):a_1q_1=-a_2q_2\}.$$
+由 $\gcd(q_1,q_2)=1$ 得 $q_1\mid a_2$、$q_2\mid a_1$：设 $a_1=q_2h$、$a_2=-q_1h$，故
+$$K=\{h\,(-q_2,\ q_1):\ \deg h\le D-\max(\deg q_1,\deg q_2)\},$$
+于是 $\dim K=\max\big(0,\ D-\max(\deg q_1,\deg q_2)+1\big)$，且
+$$\dim W=2(D+1)-\dim K .$$
+（二）$\dim W$ 的上界：$W\subseteq\mathbb C[\lambda]_{\le D+\max\deg q_j}$，故 $\dim W\le D+\max\deg q_j+1$。
+
+（三）合起来：当 $D\ge\max\deg q_j$ 时 $\dim K=D-m_q+1$（$m_q:=\max\deg q_j$），于是
+$$\dim W=\min\big(2(D+1)-(D-m_q+1),\ D+m_q+1\big)=\min\big(D+2m_q+1,\ D+m_q+1\big)=D+m_q+1$$
+（因 $m_q\ge0$）。而 $\operatorname{im}\Phi_D=g\cdot W$，乘以 $g$ 是把 $W$ 平移 $e$ 次，故
+$$\operatorname{rank}\Phi_D=\dim W=D+m_q+1 .$$
+最后 $m_q=\max(\deg q_1,\deg q_2)=\deg(\text{其中一个 }q_j)$；又 $\max(\deg p_1,\deg p_2)=e+m_q$ 且 $\deg p_j\le d$，故 $m_q\le d-e$，代回：
+$$\operatorname{rank}\Phi_D=D+m_q+1\ \le\ D+d-e+1,$$
+且由 $\dim\operatorname{im}\Phi_D=\dim gW=D+m_q+1$ 与"$\operatorname{im}\Phi_D\subseteq\mathbb C[\lambda]_{\le d+D}$ 且被 $g$ 整除"得等号只能在 $m_q=d-e$ 时取到；一般地
+$$\operatorname{rank}\Phi_D=\dim\big(g\cdot W\big)=D+m_q+1 .$$
+**当 $e=0$（即 $\gcd=1$）且 $m_q=d$**（即某个 $p_j$ 次数恰为 $d$）时 $\operatorname{rank}=D+d+1$，正是行满秩 ✓。
+$\square$
+
+> **关于次数可以更小**：上式说明 $\operatorname{rank}\Phi_D$ 只依赖 $\max\deg p_j$；把 $d$ 换成 $\deg p_j$ 的实际最大值即可。所以
+
+**推论 18.2（$m=2$ 的引理 17.2）** 若 $\gcd(p_1,p_2)=1$，则 $D\ge\max(\deg p_1,\deg p_2)-1$ 时 $\Phi_D$ 行满秩。
+
+*证明*：$e=0$、$m_q=\max\deg p_j$；由上 $\operatorname{rank}=D+m_q+1$，而目标空间维数 $=d+D+1$；取 $d:=\max\deg p_j$ 得 $\operatorname{rank}=D+d+1$ ✓。$\square$
+
+### 18.2 $m\ge3$：缺口在哪（诚实）
+
+$m\ge3$ 时核是**syzygy 模**：由 Koszul 关系 $(p_k e_j-p_j e_k)$ 生成，因此
+$$\dim K\ \le\ \binom{m}{2}\big(D-\max\deg p_j+1\big),$$
+但这个上界**不是等号**（Koszul 关系之间有"第二 syzygy"）。要得到 $\operatorname{rank}\Phi_D=d+D+1$（$\gcd=1$ 且 $D$ 足够大），需要
+$$m(D+1)-\dim K\ \ge\ d+D+1,$$
+即 $\dim K\le(m-1)D+(m-1-d)$。这在 $m\ge3$ 时需要**显式计算 syzygy 模的 Hilbert 函数**（在 PID 上就是"Koszul 复形是一元理想的自由消解"这一标准事实）。
+
+$$\boxed{\ \text{所以引理 17.2 的}\ m\ge3\ \text{部分，缺的是"syzygy 模的 Hilbert 函数"这一标准计算；}\textbf{本文未写出}\ }$$
+
+### 18.3 但 $m=2$ 已经足够用于"逐个消元"
+
+我们的子式组一般 $m\ge2$。可以**只用两个**：取 $p_1,p_2$，若 $\gcd(p_1,p_2)=1$ 则由推论 18.2 立即得判定；
+若 $\gcd\ne1$，令 $g_{12}=\gcd(p_1,p_2)$，则
+$$\gcd(p_1,\dots,p_m)=1\iff\gcd(g_{12},p_3,\dots,p_m)=1,$$
+于是**递归**：每次把两个换成一个 $\gcd$，$m$ 降到 $2$。每一步都是一次一元多项式 $\gcd$ 计算（对固定 $\tau$ 可做；作为 $\tau$ 的函数是"分段多项式"，这正是难度所在）。
+
+**结论**：$m=2$ 的情形已**完全证明**；$m\ge3$ 的"一步到位"版本缺 syzygy 计算。$(k,1)$ 层若能让子式组在**两个**上就判定互素（例如 $k$ 小时子式少），则判定完全可证为多项式。

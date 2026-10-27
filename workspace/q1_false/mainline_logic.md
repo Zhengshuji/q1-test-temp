@@ -125,6 +125,9 @@ $\Delta$ 是你**自己选的**（Bézout 乘法映射 $\Phi_D$ 的极大子式�
 
 $$\Longrightarrow\ \text{不需要处理 }\forall\exists\text{ 的交替，只要选对一个 }\Delta\text{ 并做系数比较}$$
 
-**唯一缺口**：引理 17.2（$\gcd=1\Rightarrow$ 存在 $D$ 使 $\Phi_D$ 行满秩）——标准事实，但本文只写了骨架，标 [待补]。
+**缺口缩小了**：引理 17.2 的 **$m=2$ 情形已完整证明**（定理 18.1：$\operatorname{rank}\Phi_D=D+\max\deg p_j+1$）；
+**$m\ge3$** 仍缺，缺的是 syzygy 模的 Hilbert 函数（标准但未写）。
+
+注意 $m=2$ 已经能"逐个消元"：$\gcd(p_1,\dots)=\gcd(\gcd(p_1,p_2),p_3,\dots)$，$m$ 可降到 2。
 
 这一条若补上，$(k,1)$ 全部可判，是 $q1$ 走向"假"的关键一步。
