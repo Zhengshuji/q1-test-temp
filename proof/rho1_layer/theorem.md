@@ -243,3 +243,49 @@ $$\text{成比例}\iff \det\begin{pmatrix}\lambda-a_1 & -b_1\\ -a_2 & \lambda-b_
 | 层判定 | $=\exists(\mathcal U,\mathcal H)$ 满足 $(5a)$、$w\ne0$、且 $\mathcal A\not\subseteq\mathrm{Bad}$ | 剩 Grassmannian 量词（§9.11）|
 
 $$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时，}(2,1)\text{ 层已}\,\textbf{完全可判}\,\text{（线性代数）}\ }$$
+
+## 10. Grassmannian 量词：化成一个**维数比较**
+
+定理 9.10 说固定 $(\mathcal U,\mathcal H)$ 时坏集 $\mathrm{Bad}$ 是仿射的。再注意一件关键的事：
+
+$$\mathcal H=\langle h\rangle,\ (5a)\ \Longrightarrow\ w=\beta(h)\in\mathcal U .$$
+
+（$(5a)$ 的必要条件 $\beta(\mathcal H)\subseteq\mathcal U$。）于是
+
+$$\lambda u_i+c_iw\in\mathcal U\ \ \forall(\lambda,c_i)\ \Longrightarrow\ \mathrm{Bad}\subseteq\mathcal A .$$
+
+**定理 10.1**（本层的判据 = 维数比较）当 $w\ne0$ 且 $\mathcal A\ne\varnothing$ 时，
+$$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff \dim\mathrm{Bad}<\dim\mathcal A .$$
+
+*证明*：$\mathcal A,\mathrm{Bad}$ 都是仿射子空间（定理 9.10 与 §9.6 的 (A)(B)），且 $\mathrm{Bad}\subseteq\mathcal A$。两个仿射子空间，前者真包含于后者的充要条件就是维数严格小于。$\square$
+
+**于是层判定变成**
+
+$$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ \mathcal A_{\mathcal U,\mathcal H}\ne\varnothing,\ w\ne0,\ \dim\mathrm{Bad}_{\mathcal U,\mathcal H}<\dim\mathcal A_{\mathcal U,\mathcal H}.\tag{$\star\star$}$$
+
+### 10.2 这两个维数怎么算（显式）
+
+记 $\beta:\mathbb C^{j}\to B\subseteq X$（$\beta(\tau_i)$ 的线性映射，$\dim B=\operatorname{rank}\beta$）。由 §9.6 的 (A)：
+$$\mathcal A=\{\tau:\ \beta(\tau_i)\in\mathcal U-\widetilde T(u_i),\ i=1,2\},\qquad
+\dim\mathcal A=2\big(j-\dim B+\dim(B\cap\mathcal U)\big).$$
+而 $\mathrm{Bad}$ 是 $\mathfrak S=\{(\tau,\lambda):\beta(\tau_i)-\lambda u_i\in\langle w\rangle\}$ 的投影，故
+$$\dim\mathrm{Bad}=\dim\pi_\tau\,\operatorname{dir}\mathfrak S,\qquad
+\operatorname{dir}\mathfrak S=\{(\delta\tau,\lambda):\beta(\delta\tau_i)-\lambda u_i\in\langle w\rangle\}.$$
+
+两个都是 $B,\mathcal U,w$ 的**线性代数函数**。所以
+
+$$\boxed{\ (\star\star)\ \text{是一个"维数是否严格小于"的条件——}\textbf{整数比较}，而不是二次可行性\ }$$
+
+### 10.3 还剩什么，为什么它比"双线性"好
+
+$\dim\mathrm{Bad}$ 与 $\dim\mathcal A$ 都随 $\mathcal U$ 跳变（是**半连续**的整数值函数），所以 $(\star\star)$ 描述的是 Grassmannian 上的**构造集**（constructible set）：
+$$\{\mathcal U:\ \dim\mathrm{Bad}<\dim\mathcal A\}\subseteq\mathrm{Gr}(2,d)\ \text{是构造集}.$$
+判定"构造集非空"仍是代数问题，但
+
+1. 它**不是**双线性的（没有 $\varphi\otimes\tau$ 项）；
+2. 它的每个 stratum（按 $\dim$ 分层）都是 Grassmannian 上的**线性条件**（"$\beta$ 的像与 $\mathcal U$ 的交维数等于某值"这类）；
+3. 因此它至少是**分层可判**的：对每个可能的维数值，检查对应的线性条件是否与 $(5a)$ 相容。
+
+**这就是下一步能真正做完的事**：把 $\mathrm{Gr}(2,d)$ 按"$\dim(B\cap\mathcal U)$ 与 $\dim\pi\operatorname{dir}\mathfrak S$"分层（只有有限多层），每层是线性条件，逐层判定。
+
+> 注意：这与"$P$ 的递归"是同一类思想——$P$ 之所以多项式，正是因为 $\dim$ 是整数值、可以逐层求解。这里出现的是同一种结构。

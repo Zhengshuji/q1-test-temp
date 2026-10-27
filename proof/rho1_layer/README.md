@@ -72,3 +72,10 @@ $$(5b)\ \text{失败在}\ \tau\iff\exists\lambda:\ \lambda u_i-r_i(\tau)\in\lang
 | 层 | 剩 Grassmannian 量词：$\exists(\mathcal U,\mathcal H)$ 满足 $(5a)$、$w\ne0$、$\mathcal A\not\subseteq\mathrm{Bad}$ | 开放 | — |
 
 $$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时 }(2,1)\text{ 层已完全可判}\ }$$
+
+## 复核脚本状态
+
+| 脚本 | 内容 | 结果 |
+|---|---|---|
+| `verify.py` | 定理 9.10 的**逐点**判据（$(5b)$ 失败 $\iff\exists\lambda$ 使 $\lambda u_i-r_i\in\langle w\rangle$）| **1605/1605**（1590 可行 / 15 不可行，0 失配）|
+| `verify_dim.py` | 定理 10.1 的**维数版**（$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A$）| 维数计算可跑（40 例全部 $\dim\mathrm{Bad}<\dim\mathcal A$）；但**采样部分还没对上**——生成器给出的 $\mathcal U$ 大多不满足 $(5a)$（`solve_tau` 返回 None），所以没有可比较的 $\tau$。**待修**：先用 $(5a)$-闭包构造 $\mathcal U$，再采样 $\tau$。|
