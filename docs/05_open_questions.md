@@ -42,19 +42,15 @@ $$c\ \le\ ?\quad(\text{在 }\rho\text{ 最优的层上})$$
 
 ---
 
-## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— **已证一半，缺口已定位**
+## Q5 · "可控性"提法 —— **已否决**（2026-10-27）
 
-**已证**（[proof/controllability_equivalence/](../proof/controllability_equivalence/theorem.md)）：
+$$	ext{旧提法：}(5b)\iff(S_\tau,\beta|_{\mathcal H})\ \text{可控}$$
 
-- 引理 2.1：铅笔的行是 $(\lambda I-S_\tau)u_i$ 与 $-\beta(h_k)$；
-- 命题 3.1：**不可控 $\Rightarrow(5b)$ 失败**（一般情形，无需假设）；
-- 推论 3.2：**$B\subseteq\mathcal U$ 时等价成立**（完整）。
+**已否决**（[proof/controllability_equivalence/theorem.md](../proof/controllability_equivalence/theorem.md) §8）：
+$B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)\subseteq B$ 恒成立；放到 $(\mathcal U+B)/B$ 上，"输入"恒为零，
+"可控"退化为 $\mathcal U\subseteq B$，不是 $(5b)$。c191 的"可控 63/65"正是这个错误的实证。
 
-**缺口**（一般情形）：
-
-$$(5b)\iff (\mathrm{i})\ (S_\tau,\beta|_H)\ \text{在}\ (\mathcal U+B)/B\ \text{上可控}\ \wedge\ (\mathrm{ii})\ \dim R_\lambda=\rho\ \forall\lambda,$$
-
-而 $(\mathrm{ii})$ 比 $(\mathrm{i})$ 多出"$R_\lambda\cap B$ 的维数"这一项。**下一步**：构造 $B\not\subseteq\mathcal U$ 的实例检验 $(\mathrm{ii})$ 是否自动，或直接证 $(\mathrm{ii})$ 自动成立。
+**替代**：用**铅笔形式**（[docs/02](02_theorems_proven.md) B.1/B.2/B.5），它们都只涉及 $Q_{\mathcal V}(\lambda)$，没有"输入算子"这一层。
 
 ## Q6 · 退化情形（写论文时要交代）
 

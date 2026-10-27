@@ -79,3 +79,28 @@ $$\text{Q5}\iff\Big[\,B\subseteq\mathcal U\ \text{（此时（ii）自动）}\ \
 - 推论 3.2 已经把 Q5 在 $B\subseteq\mathcal U$ 的情形**变成了定理**；
 - 一般情形只剩 §4 的 (ii)；
 - [proof/rho1_layer/theorem.md](../rho1_layer/theorem.md) 的定理 4.1 因此可以改写为"$B\subseteq\mathcal U$ 时无条件成立"。
+
+---
+
+## 8. ⚠️ 2026-10-27 实验后的更正：按字面表述，Q5 **本身有缺陷**
+
+用 [tools/layer_search/c200_q5_probe.py](../../tools/layer_search/c200_q5_probe.py) 探测后发现一个**表述层面的问题**：
+
+**观察**：$B=\pi(\mathcal J A)$ 的定义就是 $\operatorname{span}\{eta(J_k)\}_{k}$（因为 $eta(j)=\pi(jA)$、$J_1..J_j$ 是 $\mathcal J$ 的基）。于是对任何 $h\in\mathcal H\subseteq\mathcal J$，
+$$eta(h)\in B\quad	ext{恒成立}.$$
+把 $(\mathcal S_	au,eta|_{\mathcal H})$ 放到商空间 $(\mathcal U+B)/B$ 上看时，**输入矩阵恒为零**，于是"可控"退化成
+$$(\mathcal S_	au,eta|_{\mathcal H})\ 	ext{可控}\iff(\mathcal U+B)/B=0\iff\mathcal U\subseteq B,$$
+而后者显然不是 $(5b)$。**所以"$(5b)\iff$ 可控"按字面（$B=\pi(\mathcal J A)$、输入 $=eta|_{\mathcal H}$）不可能是正确的陈述。**
+
+**这解释了 c191 的异常**：在顶层实例上，"铅笔 65/65、可观测 65/65、可控 63/65"——可控正是那个不对的。
+
+**结论**：
+
+1. **删掉"可控"这条提法**（含旧交接文档的 Theorem 9 与 c192 的注释）。可用的层判据是**铅笔形式**：
+   $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=ho\ orall\lambda$（[docs/02](../../docs/02_theorems_proven.md) B.1），
+   顶层再加 PBH 可观测性（B.2）、$c_0=1$ 时退化为循环向量（B.5）。
+2. §2–§4 的推导（$R_\lambda$、$B\subseteq\mathcal U$ 时的等价）在**代数上是对的**，但它刻画的是 $R_\lambda$ 的**模 $B$ 部分**，而 §8 说明这部分在 $eta|_{\mathcal H}$ 作输入时是退化的。因此 §4 的"缺口 (ii)"不是"待证"，而是**这个提法本身缺一个正确的输入算子**。
+3. 若将来要用可控性语言，必须换一个**非零的输入算子**（例如把 $\mathcal H$ 在 $\mathcal V$ 里的作用直接写成 $Q_{\mathcal V}$ 的某几行，而不是 $eta|_{\mathcal H}$）。
+
+**教训**（已并入 [CLAUDE.md](../../CLAUDE.md) §10.1）：**一个"等价"在数值上 16276/16276 成立，也可能只是因为在采样到的情形里某一项恒为零。**
+遇到"某结构定理只在一个方向上被验证"，先检查其中一个对象是否**退化成零**。

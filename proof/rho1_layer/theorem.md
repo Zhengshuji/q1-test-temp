@@ -16,7 +16,7 @@ $$(5a)\iff \beta(\mathcal H)\subseteq\mathcal U\ \text{且}\ T(\mathcal U)\subse
 (5b)\iff (S_\tau,\ \beta|_{\mathcal H})\ \text{可控},$$
 $S_\tau:=(T+\beta\tau)|_{\mathcal U}:\mathcal U\to\mathcal U$（模 $B$）。
 
-> 第二条（$(5b)\iff$ 可控）**就是 Q5**：已精确验证（$\mathbb F_5^6$ 全部 ci 子空间，16276/16276），**没有证明**。
+> 第二条（$(5b)\iff$ 可控）**已否决**（见 [proof/controllability_equivalence/](../controllability_equivalence/theorem.md) §8）：$\beta(\mathcal H)\subseteq B$ 恒成立，"输入"恒为零。**本定理因此改为直接走铅笔形式**（见 §4 的注）。
 > 本文的定理 4.1 会把它作为显式假设。
 
 ## 2. 本层的特化：$\rho=2$、$c=1$
