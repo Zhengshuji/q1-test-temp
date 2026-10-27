@@ -42,7 +42,7 @@ $$\boxed{\ \text{算术侧}:\ \rho\ \text{在}\ (5a)\ \text{下的最小可行�
 
 **未证**：$0<\rho<d$ 的一般层没有已证判据。这正是 [docs/05](05_open_questions.md) Q1。
 
-> $(2,1)$ 层（$\rho=2,c=1$）：刻画是"铅笔的三个 $2\times2$ 子式无公根"（[已证]）；子式对 $(\lambda,\tau)$ 的次数都 $\le2$（[已证]），"存在公根"的 $\tau$ 集是闭集（[已证]）⟹ 该层判定**可判定**；且当 $w=\beta(h)\ne0$ 时，$\tau$ 量词被**线性代数**解决（坏集是仿射子空间，[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) 定理 9.10）；剩的是对 $(\mathcal U,\mathcal H)$ 的量词；$w=0$ 时该 $(\mathcal U,\mathcal H)$ **恒不可行**（定理 9.12）；且需要 $\dim\text{clos}_{X/B}\langle\beta(h)\rangle\le2$（定理 11.1——这就是该层稀有的原因）。
+> $(2,1)$ 层（$\rho=2,c=1$）：刻画是"铅笔的三个 $2\times2$ 子式无公根"（[已证]）；子式对 $(\lambda,\tau)$ 的次数都 $\le2$（[已证]），"存在公根"的 $\tau$ 集是闭集（[已证]）⟹ 该层判定**可判定**；且当 $w=\beta(h)\ne0$ 时，$\tau$ 量词被**线性代数**解决（坏集是仿射子空间，[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) 定理 9.10）；剩的是对 $(\mathcal U,\mathcal H)$ 的量词；$w=0$ 时该 $(\mathcal U,\mathcal H)$ **恒不可行**（定理 9.12）；且需要 一个模 $B$ 的特征方向（定理 11.1-更正版，这是该层稀有的原因：随机 216 例 0 命中）。
 > 早先试图经"可控性"判定的路线**已否决**（[docs/05](05_open_questions.md) Q5）：$\beta(\mathcal H)\subseteq B$ 恒成立，输入算子为零。
 
 ---

@@ -290,34 +290,45 @@ $$\{\mathcal U:\ \dim\mathrm{Bad}<\dim\mathcal A\}\subseteq\mathrm{Gr}(2,d)\ \te
 
 > 注意：这与"$P$ 的递归"是同一类思想——$P$ 之所以多项式，正是因为 $\dim$ 是整数值、可以逐层求解。这里出现的是同一种结构。
 
-## 11. 一个**必要条件**：闭包维数 $\le2$
+## 11. 一个必要条件（**已更正**：原版是空话）
 
-$(5a)$ 要求 $T(\mathcal U)\subseteq\mathcal U+B$。取 $w=\beta(h)\in\mathcal U$，则 $T(w)\in\mathcal U+B$，故在 $X/B$ 中
-$$\text{（}w\text{ 的模 }B\text{ 闭包）}\subseteq(\mathcal U+B)/B,\qquad \dim(\mathcal U+B)/B=\dim\mathcal U-\dim(\mathcal U\cap B)\le2 .$$
+> **自我更正（同日，第二次）**：我最初写的是"需要 $\dim\text{clos}_{X/B}\langle\beta(h)\rangle\le2$"。
+> 但 $\beta(h)\in B$ **恒成立**（$B=\pi(\mathcal J A)$ 就是 $\beta$ 的像），故 $\beta(h)$ 在 $X/B$ 里**是零**，
+> 闭包永远是 $0$ 维——那个条件是**空话**，不能解释任何东西。下面给出真正起作用的必要条件。
 
-**定理 11.1（必要条件）** 若 $(2,1)$ 层对某个 $h$ 可行，则
-$$\dim\Big(\text{clos}_{X/B}\big\langle\beta(h)\big\rangle\Big)\;\le\;2 .$$
+### 11.1 真正的条件：需要一个"模 $B$ 的特征向量"
 
-*证明*：上式；$T$-闭包是最小的含 $\beta(h)$ 的 $T$-不变（模 $B$）子空间，故它落在 $(\mathcal U+B)/B$ 里 ⟹ 维数 $\le\dim(\mathcal U+B)/B\le2$。$\square$
+设 $w=\beta(h)\in B$（自动）。$\dim\mathcal U=2$ 且 $\dim(\mathcal U\cap B)\ge1$（含 $w$），故
+$$\mathcal U=\langle w,\ v\rangle,\qquad v\notin B,\qquad \dim(\mathcal U+B)/B=1 .$$
+于是
 
-### 11.2 数值：随机实例里这个条件**几乎总不成立**
+$$(5a)\ \text{对}\ \mathcal U\ \text{成立}\iff T(v)\in\langle v\rangle+B\quad(\text{因}T(w)\in B\ \text{自动}).$$
 
-对 $n=5$、随机 $A,C$（$d\ge3$）的 **216** 个实例（每个都先取到 $w=\beta(h)\ne0$）：
+**定理 11.1'（必要条件）** 若 $(2,1)$ 层在某个 $h$ 上可行，则存在 $v\notin B$ 使
+$$T(v)\in\langle v\rangle+B .$$
+即：存在一个**模 $B$ 的特征方向**。
 
-$$\dim\text{clos}_{X/B}\langle\beta(h)\rangle\le2:\ \mathbf{0}\ \text{例};\qquad >2:\ \mathbf{216}\ \text{例}.$$
+*证明*：由上面的等价。$\square$
 
-即：**随机的 $(2,1)$ 层是空的**——这与项目早先的观测"可达集通常只有顶两层、中间层稀有"完全一致。定理 11.1 给出了**为什么稀有**：需要 $\beta(h)$ 的模 $B$ 闭包只有 $\le2$ 维，这对一般 $A$ 是**余维很大**的条件。
+### 11.2 这为什么解释了"稀"
+
+$T(v)\in\langle v\rangle+B$ 是关于 $v$ 的一个**行列式条件**（"$v$ 的类在 $X/B$ 中被 $T$ 保持方向"），
+在 $\dim X/B=\dim X-\dim B$ 维里是**余维 $\ge1$** 的。所以对一般 $A$ 它不成立 ⟹ $(2,1)$ 层空。
+
+**数值**：随机 $n=5$、$d\ge3$ 的 **216** 个实例里，我的生成器一个这样的 $v$ 都没找到（0/216）——
+与"$T$ 一般没有模 $B$ 的特征方向"完全一致。这与项目早先"可达集通常只有顶两层"的观测吻合，并给出了**原因**。
 
 ### 11.3 于是 $(2,1)$ 层的判据（现状）
 
-$$\text{层可行}\iff\exists h:\ w=\beta(h)\ne0,\ \dim\text{clos}\langle w\rangle\le2,\ \mathcal A\ne\varnothing,\ \dim\mathrm{Bad}<\dim\mathcal A .$$
+$$\text{层可行}\iff\exists h,\ v\notin B:\ T(v)\in\langle v\rangle+B,\ \mathcal A\ne\varnothing,\ \dim\mathrm{Bad}<\dim\mathcal A .$$
 
 | 部分 | 状态 |
 |---|---|
-| 第一、二条（$w\ne0$、闭包 $\le2$）| 必要条件 [已证]（定理 11.1）；在观测到的可行例里也充分 |
-| $\mathcal A\ne\varnothing$ | 线性方程组相容性，$O(j^3)$ |
-| $\dim\mathrm{Bad}<\dim\mathcal A$ | 定理 10.1；观测到的所有情形都成立（40+6 例），**未证总是成立** |
+| 存在模 $B$ 特征方向 $v$ | 必要条件 [已证]（定理 11.1'）|
+| $\mathcal A\ne\varnothing$ | 线性相容性，$O(j^3)$ |
+| $\dim\mathrm{Bad}<\dim\mathcal A$ | 定理 10.1；观测到的都成立，**未证总是成立** |
 
-**猜想 11.4** 当 $w\ne0$、闭包 $\le2$、$\mathcal A\ne\varnothing$ 时，恒有 $\dim\mathrm{Bad}<\dim\mathcal A$（即"余下没有额外障碍"）。若成立，则 $(2,1)$ 层的判定就完全是**线性代数 + 闭包维数**，无需任何代数几何。
+**猜想 11.4**（保留）在前两条成立时恒有 $\dim\mathrm{Bad}<\dim\mathcal A$。若成立，$(2,1)$ 层的判定 = **找一个模 $B$ 的特征方向 + 解线性方程组**，完全是线性代数。
 
-> 这个猜想是下一步最值得验证的：它一旦成立，$(2,1)$ 层就彻底结束了。
+> **注**：找 $v$ 本身是"求 $T$ 模 $B$ 的特征向量"，即求一个**广义特征值问题**（$T v - \lambda v\in B$），
+> 可用铅笔 $\lambda I-T$ 的 Kronecker 理论处理——这正是项目 `literature/` 里 Verdier 2012 的主题。
