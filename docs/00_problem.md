@@ -43,7 +43,7 @@ $$(5b)\iff\dim(\mathcal V\cap F_\lambda)=\dim(\mathcal V\cap\mathcal J)\quad\for
 $$q=\rho+c,\qquad \rho=\dim U,\ c=\dim H .$$
 $(5a)\iff\beta(H)\subseteq U$ 且 $T(U)\subseteq U+B$。**等级**：定义性 + [已证]（[docs/04](04_structure.md) 引理 4.2.1）。
 
-> **注意**：本文件**不**包含"$(5b)\iff(S_\tau,\beta|_H)$ 可控"这一条——它只有精确验证、没有证明，见 [docs/05](05_open_questions.md) Q6。
+> **注意**：本文件**不**包含"$(5b)\iff(S_\tau,\beta|_H)$ 可控"这一条——它**已被否决**（输入算子恒为零），见 [docs/05](05_open_questions.md) Q5。
 
 ---
 

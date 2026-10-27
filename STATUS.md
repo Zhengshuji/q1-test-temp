@@ -66,4 +66,5 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 路线总表 | **约 30 条**历史路线 + 三个降落点（重建版）| [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)|
 | 地板测量 | $\rho^*$ 与 $\rho_{ci}$ 的 gap 分布 $\{0{:}7,1{:}8,2{:}1\}$（$d\le3$）| [workspace/q1_false/attempts/08_floor_gap.md](workspace/q1_false/attempts/08_floor_gap.md)|
 | 全项目审计 | 885 文件的逐目录审计与清单 | [workspace/inventory/AUDIT_2026-10-27.md](workspace/inventory/AUDIT_2026-10-27.md)|
+| Q5 否决 | "可控性"刻画 $(5b)\iff$ 可控**是错的**（输入 $\beta(\mathcal H)\subseteq B$ 恒为零）；层判据只走铅笔形式 | [proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8 |
 | 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|

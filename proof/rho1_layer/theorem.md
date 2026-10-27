@@ -1,8 +1,9 @@
 # $\rho=d_0{+}1$ 层（首个中间层）：精确陈述与证明现状
 
 > 对应 [docs/04](../../docs/04_structure.md) §4.3 的那一行、[docs/05](../../docs/05_open_questions.md) Q1/Q5。
-> **结论先说**：该层的判据可以**精确**写成"一个**线性**函数在仿射空间上不恒零"，**可多项式判定**；
-> 但它与 $(5b)$ 的桥接依赖 **Q5（可控性等价，未证）**。所以现状是 **[已证·条件性]**，不是 [已证]。
+> **2026-10-27 更正（重要）**：本文原先走"可控性"桥（Q5），而 **Q5 已被否决**——
+> $\beta(\mathcal H)\subseteq B$ 恒成立，放到 $(\mathcal U+B)/B$ 上输入恒为零（见 [../controllability_equivalence/theorem.md](../controllability_equivalence/theorem.md) §8）。
+> 因此 **定理 4.1 撤回**，本文件保留作"失败路线的记录"，正确的路线见 §9。
 
 ## 1. 精确定设（约化坐标）
 
@@ -16,7 +17,7 @@ $$(5a)\iff \beta(\mathcal H)\subseteq\mathcal U\ \text{且}\ T(\mathcal U)\subse
 (5b)\iff (S_\tau,\ \beta|_{\mathcal H})\ \text{可控},$$
 $S_\tau:=(T+\beta\tau)|_{\mathcal U}:\mathcal U\to\mathcal U$（模 $B$）。
 
-> 第二条（$(5b)\iff$ 可控）**已否决**（见 [proof/controllability_equivalence/](../controllability_equivalence/theorem.md) §8）：$\beta(\mathcal H)\subseteq B$ 恒成立，"输入"恒为零。**本定理因此改为直接走铅笔形式**（见 §4 的注）。
+> 第二条（$(5b)\iff$ 可控）**已否决**（见 [proof/controllability_equivalence/](../controllability_equivalence/theorem.md) §8）。**本文以下沿用它只是历史记录；正确路线见 §9。**
 > 本文的定理 4.1 会把它作为显式假设。
 
 ## 2. 本层的特化：$\rho=2$、$c=1$
@@ -44,7 +45,7 @@ $$\tau\longmapsto\det[b;\ S_\tau b]$$
 **引理 3.1** 上述方程组的解集 $\mathcal A(\mathcal U,\mathcal H)\subseteq\mathbb C^{\dim\mathcal U\cdot j}$ 是**仿射子空间**（可能为空）。
 *证明*：方程关于 $\tau$ 是线性的（系数只依赖 $A,C,\mathcal U,\mathcal H$）。$\square$
 
-## 4. 主定理（条件性）
+## 4. 主定理（条件性）——**已撤回**（依赖的 Q5 已被否决）
 
 **定理 4.1**（假设 Q5）固定 $(\mathcal U,\mathcal H)$，$\dim\mathcal U=2$、$\dim\mathcal H=1$。则该 $(\mathcal U,\mathcal H)$ 能被补成可行解 $\iff$
 $$\mathcal A(\mathcal U,\mathcal H)\ne\varnothing\quad\text{且}\quad \det[b;S_\tau b]\not\equiv0\ \text{在}\ \mathcal A(\mathcal U,\mathcal H)\ \text{上}.$$
@@ -57,7 +58,7 @@ $(\Leftarrow)$ 若 $\mathcal A\ne\varnothing$ 且存在 $\tau\in\mathcal A$ 使 
 
 **推论 4.2** 在 $(2,1)$ 层上，层可行性是一个**线性代数问题**，$O(d^3)$ 级；无需搜索、无需解二次方程。
 
-## 5. 现状与缺口（诚实）
+## 5. 现状与缺口（诚实；§4 已撤回）
 
 | 项 | 状态 |
 |---|---|
@@ -83,3 +84,18 @@ $(\Leftarrow)$ 若 $\mathcal A\ne\varnothing$ 且存在 $\tau\in\mathcal A$ 使 
 - 穷举对照：`python tools/layer_search/c192_reduced_search.py --n 5 --k 2`（枚举全部 $\rho=2$ 子空间）；
 - 定量实验：`python tools/layer_search/c194_layer2.py`；
 - 本文的判据**尚未**写成自包含 `verify.py`（需要把 $\mathcal A(\mathcal U,\mathcal H)$ 的解与一次函数的不恒零检查单独实现）——记在 [docs/05](../../docs/05_open_questions.md) 的待办里。
+
+## 9. 更正后的路线（不依赖 Q5）
+
+**该层的正确刻画**（[docs/02](../../docs/02_theorems_proven.md) B.1，[已证]）：固定 $(\mathcal U,\mathcal H)$ 与 $	au\in\mathcal A(\mathcal U,\mathcal H)$，
+$$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=2\quadorall\lambda,$$
+即铅笔的三个 $2	imes2$ 子式 $p_{12}(\lambda),p_{13}(\lambda),p_{23}(\lambda)\in\mathbb C[\lambda]$ 没有公共复根。
+
+**要做的**（未做）：把这组子式的 $\gcd$ 看成 $	au$ 的函数。$	au$ 只以**一次**方式进入 $Q_{\mathcal V}$ 的某些行，
+所以每个子式是 $(\lambda,	au)$ 的双次多项式；"$\gcd_{\mathbb C[\lambda]}(p_{ij})=1$" 是 $	au$ 的**多项式条件**，
+其"在 $\mathcal A$ 上是否存在"正是 Q1 需要的形状。具体要做两件事：
+
+1. 证明 $\gcd$ 的次数 ≤ 某个只依赖 $(n,d)$ 的常数（一次进入 ⟹ 次数可控）；
+2. 把"$\gcd=1$"写成系数不全为零的线性/多项式方程，再在仿射集 $\mathcal A$ 上判定可满足性。
+
+**这是 $(2,1)$ 层的下一步**，也是 [docs/05](../../docs/05_open_questions.md) Q1 的最小样本。

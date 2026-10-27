@@ -29,6 +29,7 @@
 | F8 | 层紧性引理（THE_LEMMA） | [workspace/q1_false/attempts/00_the_lemma.md](workspace/q1_false/attempts/00_the_lemma.md) | 2026-10-27 | 部分有效 | $\rho=1$ 层有完整刻画（D46/D47） |
 | F9 | $P$ 定理（算术侧） | [proof/p_is_polynomial/README.md](proof/p_is_polynomial/README.md) | 2026-10-27 | **成功** | $P\in\mathbf P$，$O(n^4)$ |
 | F10 | (5a) 地板 $\rho_{ci}$ vs 真实 $\rho^*$ | [workspace/q1_false/attempts/08_floor_gap.md](workspace/q1_false/attempts/08_floor_gap.md) | 2026-10-27 | 测量完成 | 地板不紧（gap 分布 $\{0{:}7,1{:}8,2{:}1\}$）；地板层失败有线性/二次型判据 |
+| F11 | "可控性"刻画 $(5b)\iff(S_\tau,\beta|_H)$ 可控（Q5）| [proof/controllability_equivalence/](proof/controllability_equivalence/README.md) | 2026-10-27 | **否决** | $\beta(\mathcal H)\subseteq B$ 恒成立，输入算子为零 |
 
 ## 文献
 

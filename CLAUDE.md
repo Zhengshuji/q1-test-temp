@@ -59,7 +59,7 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
 
 - **已解决**：算术侧 $\rho_{ci}=P(T,B,U_0)$（[proof/p_is_polynomial/](proof/p_is_polynomial/README.md)）。
 - **开放**：$(5b)$ 决定的**可达集** $\{(\rho,c)\}$ ⟹ $q1$ 的唯一真问题（[docs/05](docs/05_open_questions.md) Q1）。
-- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP（[workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md)）。
+- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP（[workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md)）、**"可控性"刻画**（[proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8：输入 $\beta(\mathcal H)\subseteq B$ 恒为零）。
 
 ---
 
@@ -201,6 +201,8 @@ python proof/top_layer_observability/verify.py       # B.4
 | 固定 $\ell$（$\Lambda$ 的后 $k$ 列）再扫网格 | $\ell$ 本身自由，固定它是对轨迹取子集 |
 | 用"坐标层"结论直接推非坐标层 | 需要 $(T)$，而 $(T)$ 已被 $n{=}6$ 反例推翻 |
 | 引用旧框架的"已证"结论 | 多数已被 $n{=}5$ 反例推翻（查 framework_map）|
+| **"某对象在采样里恒为零"当成"某结构定理成立"** | 例：$(5b)\iff$ 可控的"输入"$\beta(\mathcal H)\subseteq B$ 恒为零 ⟹ 可控退化；16276/16276 的"验证"只是没碰到非退化情形 |
+| 用别的判据的**退化项**做等价 | 先把每个对象在两端都算出来，看它是否恒为 0 / 恒满秩 |
 
 ### 10.2 有效做法（已验证可用）
 

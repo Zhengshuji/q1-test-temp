@@ -9,7 +9,7 @@
 $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(\mathcal V)=\rho,\ c(\mathcal V)=c,\ (5a)\wedge(5b)"\text{ 的复杂度？}$$
 
 **已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。
-**未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）已**条件性证明**：判据是"一个**一次**函数在仿射集上不恒零"，可多项式判定——但桥接依赖 Q5（见下）。
+**未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）曾有一个"经可控性"的判据，但那条桥（Q5）**已否决**（见下），所以该层现在只有**铅笔形式**的刻画（三个 $2\times2$ 子式的 $\gcd$），尚未化成多项式判定。
 
 **两种结局**
 - 多项式 ⟹ 逐层扫描 ⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
@@ -44,7 +44,7 @@ $$c\ \le\ ?\quad(\text{在 }\rho\text{ 最优的层上})$$
 
 ## Q5 · "可控性"提法 —— **已否决**（2026-10-27）
 
-$$	ext{旧提法：}(5b)\iff(S_\tau,\beta|_{\mathcal H})\ \text{可控}$$
+$$\text{旧提法：}(5b)\iff(S_\tau,\beta|_{\mathcal H})\ \text{可控}$$
 
 **已否决**（[proof/controllability_equivalence/theorem.md](../proof/controllability_equivalence/theorem.md) §8）：
 $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)\subseteq B$ 恒成立；放到 $(\mathcal U+B)/B$ 上，"输入"恒为零，
