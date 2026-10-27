@@ -123,6 +123,64 @@ $$\mathfrak B:=\{(\tau,\lambda):\ p_{12}(\tau,\lambda)=p_{13}(\tau,\lambda)=p_{2
 
 > 这正是 46/47 里"**0 误报**"的那一侧：判据说可行就一定可行。漏报来自"两两结式为零但三者仍互素"的情形。
 
+### 9.6 失败条件的正确形状（抱歉：先前的 $\varphi$-写法是错的）
+
+> **自我更正（同日）**：我一度写成"$(5b)$ 失败 $\iff\exists\varphi$ 灭掉三行"。那是**错**的：
+> 一个左零向量只给出 $\operatorname{rank}\le d-1$，而本层要求的是 $\operatorname{rank}\le1$。下面是正确的形状。
+
+固定 $\tau$ 与 $\lambda$。$\operatorname{rank}Q_{\mathcal V}(\lambda)\le1\iff$ $Q_{\mathcal V}(\lambda)$ 的**全部** $2\times2$ 子式为零。
+
+由 §9.1 的三行形状，对每对列 $\{a,b\}$：
+$$p_{12}^{ab}(\tau,\lambda)\ \text{（对 }\tau\ \textbf{二次}）、\qquad
+p_{13}^{ab}(\tau,\lambda),\ p_{23}^{ab}(\tau,\lambda)\ \text{（对 }\tau\ \textbf{线性}）.$$
+
+**引理 9.7（正确版）** $(5b)$ 失败 $\iff\exists\lambda\in\mathbb C$ 使方程组
+$$\big\{\,p_{ij}^{ab}(\tau,\lambda)=0:\ i<j,\ a<b\,\big\}\tag{$\dagger$}$$
+有解 $\tau$（且 $\tau\in\mathcal A$）。对固定 $\lambda$，$(\dagger)$ 是 $\tau$ 的**二次方程组**（其中一部分是线性的）。
+
+*证明*：$\operatorname{rank}\le1\iff$ 全部 $2\times2$ 子式为零；每个子式是 $\tau$ 的多项式，$\lambda$ 是参数。$\square$
+
+**为什么这仍然落在 $\exists\mathbb R$ 里**：$(\dagger)$ 是"二次方程组 + 参数 $\lambda$"，而 $\lambda$ 还要满足 $\tau\in\mathcal A$（仿射）。所以
+$$\text{层可行}\iff \forall\lambda:\ \mathcal A\ \text{与}\ \{\tau:(\dagger)\}\ \text{不相交}.$$
+"仿射集与二次簇相交"正是 $\exists\mathbb R$ 的典型输入。**注意**：$p_{13},p_{23}$ 是线性的，它们已经把 $\tau$ 约束到仿射集上；剩下的 $p_{12}$（二次）在这个仿射集上变成二次型——于是本层最终等价于
+
+$$\boxed{\ \text{在仿射集}\ \mathcal A_\lambda\ \text{上，"某个二次型是否恒为零"（}\forall\lambda\text{ 的合取）}\ }$$
+
+也就是**一族（$\lambda$ 连续的）二次型恒零问题**——不是单个二次型，所以不能直接套用"线性代数判零"。
+
+### 9.7 尝试证明"多项式可判" —— 卡在哪
+
+想把它变成多项式算法，自然的路是：对每个 $\lambda$ 判定"$\mathcal A_\lambda$ 与二次簇是否相交"，然后说明**只需取有限多个 $\lambda$**（例如由 $\operatorname{Res}(p_{12},p_{13})$ 的零点给出）。这条路的障碍是：
+
+1. **$\lambda$ 的候选集依赖 $\tau$**：$\operatorname{Res}_\lambda(p_{12},p_{13})$ 本身是 $\tau$ 的多项式，它为零的 $\lambda$ 或 $\tau$ 会随 $\tau$ 变 ⟹ 不能先固定 $\lambda$ 再解 $\tau$；
+2. 即便能，问题变成"在仿射集上判定二次型恒零"——这**是**线性的（求二次型的系数即可），但前提是先固定 $\lambda$ 与线性层；
+3. 于是真正的障碍是**$\exists\lambda$ 与 $\exists\tau$ 的交替**：$\exists\tau\ \forall\lambda$（"每个 $\lambda$ 处秩都为 2"）。$\forall\lambda$ 可以被消除（因为 $\lambda$ 只有一维、次数 $\le2$：只需检查有限个候选 $\lambda$，即 $p_{13},p_{23}$ 的根与 $p_{12}$ 的根），但候选集**依赖 $\tau$**。
+
+所以卡点精确地是：**$\lambda$ 的候选集是 $\tau$ 的代数函数**。这正是一大类 $\exists\mathbb R$-完全问题的特征（例如"是否存在 $x$ 使二次方程组在实数域有解"）。
+
+**诚实结论**：本文**没有**证出本层的多项式可判；我只证到
+$$\text{本层判定}\ \in\ \exists\mathbb R\ \text{型（可判定，Tarski–Seidenberg）},\qquad \text{多项式性未知}.$$
+
+### 9.8 那么它为什么仍然"可判定"？
+
+因为 $\lambda$ 只有一维、每层维数固定：对固定的 $(\rho,c)$，层的判定可以写成**量词消去**后的实代数问题（Tarski–Seidenberg），故**可判定**（复杂度是双指数的）。所以本层的逻辑状态是：
+
+| 说法 | 状态 |
+|---|---|
+| 该层判定可判定 | [已证]（$\lambda$ 一维 + 有限维实代数）|
+| 该层判定多项式 | **未证**，且 9.7 表明需要新的想法 |
+| 该层判定 $\exists\mathbb R$-hard | **未证**（若证成，$q1$ 强 hard）|
+
+### 9.9 给主线的启示
+
+$(2,1)$ 是**最小的中间层**，而它已经退化成双线性可行性。这与"四个闭式被推翻、拟阵/TAP 归约失败"是同一件事的两面：
+
+$$q1\ \text{的困难不是组合性的，而是}\ \exists\mathbb R\ \text{型的代数可行性}\!$$
+
+若这个判断成立，$q1$ 的答案更可能是 **$\exists\mathbb R$-hard（强 hard）** 而不是 NP-hard，也不是"多项式"。这正是 [docs/05](../../docs/05_open_questions.md) Q1 里说的第二种结局。
+
+> **下一步（真正能推进主线的）**：把 $(\star)$ 的双线性系统作为一个**显式的 $\exists\mathbb R$ 实例族**写出来，尝试与已知 $\exists\mathbb R$-完全问题（如二次方程组可行性、copositivity、Pfaffian）建立归约——这与项目早先"三个降落点"里的第三个（$k=2$ 的 $\operatorname{Pf}$）直接对接。
+
 ### 9.6 还没做的（下一步）
 
 1. 把 $\pi_\tau(\mathfrak B)$ 的**定义方程**写出来（$\deg_\lambda\le2$ 时可用系数矩阵 $M(\tau)$ 的行列式与核向量条件显式表达，次数 $\le6$）；
