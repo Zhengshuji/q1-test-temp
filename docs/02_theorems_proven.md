@@ -17,7 +17,7 @@
 
 **A.2** $c\ge\max(c_0,1)$。
 *证明*：$c\ge c_0$ 因 $S\subseteq\mathcal V$；$c\ge1$ 因若 $c=0$，$A$ 在 $\mathcal V$ 上诱导 $\varphi$，其特征向量 $v$ 给 $(\lambda I-A)v\in\mathcal J$，于是 $\dim((\lambda I-A)\mathcal V+\mathcal J)\le q-1+j<q+j$，与 $(5b)$ 矛盾。
-**等级**：[已证]。
+**等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）。
 
 **A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
 *证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证]。
@@ -32,7 +32,7 @@
 位置：[proof/pencil_equivalence/](../proof/pencil_equivalence/README.md)。
 
 **B.2（顶层）** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测**。
-*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=[-D_W\mid\lambda I_d-T_W]$；其秩恒为 $d$ $\iff$ PBH 条件 $\iff$ 可观测。**等级**：[已证]。
+*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$；秩恒为 $d$ $\iff$ 不存在 $\ker D_W$ 里的特征向量 $\iff$ PBH $\iff$ 可观测。**等级**：[已证]（**完整证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)）。
 位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
 
 **B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。

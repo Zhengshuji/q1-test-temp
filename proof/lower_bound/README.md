@@ -17,3 +17,10 @@ $$\boxed{\ q_{\min}\ \ge\ \max\big(r+\varepsilon,\ \rho+\max(c_0,1)\big)\ }$$
 
 - 不紧的例子：$n{=}4$ 反例（下界 3、真值 4）——见 [proof/refuted/](../refuted/README.md) R4。
 - 因此**需要更强的 $c$-项**，见 [docs/05](../../docs/05_open_questions.md) Q4。
+
+## 文件
+
+| 文件 | 内容 |
+|---|---|
+| [theorem.md](theorem.md) | A.1–A.3 的**完整证明**（展开版）|
+| verify.py | 精确算术复核（验证，不是证明）|

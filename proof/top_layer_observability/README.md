@@ -27,3 +27,10 @@ $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\k
 ```bash
 python tools/certificates/c191_pbh.py
 ```
+
+## 文件
+
+| 文件 | 内容 |
+|---|---|
+| [theorem.md](theorem.md) | B.2 的**完整证明**（铅笔恒等式 + PBH）|
+| verify.py | 精确算术复核（验证，不是证明）|
