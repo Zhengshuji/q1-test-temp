@@ -1,0 +1,40 @@
+# 命题：$P(A,B,S)$ 是多项式可算的
+
+$$P(A,B,S)=\min\{\dim W:\ W\supseteq S,\ AW\subseteq W+B\}$$
+
+## 状态
+
+| 部分 | 等级 |
+|---|---|
+| 下界 $P\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | **[已证]** |
+| 一步递归 $\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y',C',\Phi')$（两方向）| **[已证]** + 部分 **[Lean]** |
+| $O(n^4)$ 算法（递归 + 终止性）| **[已证]**；[精确验证 29/29] 对穷举 |
+| 见证构造（每个 $P$ 配一个可行 $W$）| [精确验证 36/36]（$n=4,5,6$）|
+| $\sigma$ 存在性（$({\le})$ 的关键一步）| **[已证]**（纸面）；Lean 只做了通用提升引理 |
+
+**结论**：$P\in\mathbf P$（$O(n^4)$）。这是"算术侧"的全部内容（[docs/04](../../docs/04_structure.md) §4.2）。
+
+## 文件
+
+| 文件 | 内容 |
+|---|---|
+| [theorem.md](theorem.md) | 命题、下界、递归定理（含 $({\ge})/({\le})$ 完整证明）|
+| [algorithm.md](algorithm.md) | 算法、终止性、复杂度 |
+| [verification.md](verification.md) | Lean 清单、数值对拍、诚实清单、复现命令 |
+
+**代码**（在 `tools/`）：
+- `tools/p_algorithm/c195_P_q.py`（$\mathbb Q$ 精确值）、`c197_P_witness.py`（值 + 见证）、`c196_f3_counterexample.py`（$F_3$）、`c198_graphic_matroid.py`（图拟阵实验）
+- `tools/lean/`（Lean 备份，WSL 工程 `~/WorkSpace/lean4/MyProof`）
+
+## 复现
+
+```bash
+python tools/p_algorithm/c195_P_q.py
+python tools/p_algorithm/c197_P_witness.py --n 5
+wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake build MyProof.PRecursion'
+```
+
+## 风险
+
+- 文献：**Emre–Hautus (1980)** 未读，可能已有同类算法 ⟹ 新颖性待核（[docs/03](../../docs/03_theorems_cited.md) 引用 5）。
+- Lean：$\sigma$ 存在性未形式化（缺口在 [verification.md](verification.md) 写明）。

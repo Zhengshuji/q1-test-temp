@@ -1,0 +1,20 @@
+# trash/ — 回收站
+
+> **规则**：本项目的原则是"**不删除**"。任何看起来没用的文件，先移到 `trash/`，保留原文件名与一个说明；确认无人引用后再由人手动清理。
+> 移动而不是删除，所以 `trash/` 里的东西随时可以拿回去。
+
+## 记录
+
+| 日期 | 文件 | 原位置 | 原因 |
+|---|---|---|---|
+| 2026-10-27 | `q1_true/README.md` 的旧正文（约 10 KB，含 **§2 的 20 条死路线清单**）| 根目录 `q1_true/README.md` | **被覆盖（不可恢复）**：重构时用 2 KB 的新方向 README 整体替换，未先备份。教训已写入 CLAUDE.md 纪律 1（任何覆盖前先复制到 `trash/`）。**内容已从下列档案重建**：`archive/handovers/STATUS_2026-10-25.md` §3、`STATUS_2026-10-26.md` §8、`archive/session_history/54_handoff.md`、`archive/attack_A2V0/TECHNICAL_QUESTIONS.md` §5、`OPEN_PROBLEM.md` §2.4、`THE_MISSING_PIECE.md` §3.3 → 新清单见 `workspace/q1_true/attempts/00_attempts_and_barriers.md` |
+| 2026-10-27 | `workspace/q1_true/attempts/00_attempts_and_barriers.md` 的旧正文（7 KB："五次归约尝试与失败点"）| 同路径 | **再次被覆盖（不可恢复）**：我在重建清单时直接整体替换，未先备份——**同一会话第二次犯**。其 5 条路线已并入新清单的 A1/A3/A4/A6/A9（细节表述丢失）。已加纪律：**任何文件在整体替换前必须先 `Copy-Item` 到 `trash/` 并在本表登记**。|
+| 2026-10-27 | `self_bounded_2009.pdf`（229 B，实为 HTML 跳转页，原名保留）| `literature/pdf/` | 下载失败的空壳：内容 `<script>location.assign(...)</script>`。真正的 self-bounded 论文**仍缺**，见 `literature/README.md` 的待补清单 |
+| 2026-10-27 | `p1.txt` `p2.txt` `p3.txt` `p3_p2.txt` `p3_raw.txt` | `archive/data/` | 同一批论文的**早期文本抽取版**，与 `literature/txt/` 重复（尺寸不同）；保留在 trash 可随时取回 |
+| 2026-10-27 | `verify.py.20261027_191545.bak` | `proof/cyclic_vector_criterion/verify.py` | 自动备份（`backup_before_edit.py`）：重写脚本前留底，可删 |
+| 2026-10-27 | `项目报告_最小阶功能观测器_2026-10-24.docx` | 根目录 | **已被删除，未进回收站**——当时按指令 "D4 docx 直接删了" 执行 `Remove-Item`，无法恢复。内容基于已推翻的 $\dim V+1$，若需要可从 `archive/paper_drafts/FINAL.md` 与 `archive/session_history/` 重建。|
+
+## 约定
+
+- 进 `trash/` 时**不要**改内容，只改位置；在 `trash/README.md` 的表格里登记。
+- `trash/` 不参与链接检查，也不被 `docs/` 引用。

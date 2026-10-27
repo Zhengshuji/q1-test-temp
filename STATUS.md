@@ -1,0 +1,69 @@
+# 项目现状（一页纸）
+
+> 最后更新：2026-10-27。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)。
+
+---
+
+## 1. 结论一句话
+
+$$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }(\rho+c)\ \text{分解中的算术侧已解决}\ }$$
+
+---
+
+## 2. 已解决（有效成果）
+
+| # | 成果 | 等级 | 位置 |
+|---|---|---|---|
+| 1 | **$P(A,B,S)$ 的递归定理**：$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y',C',\Phi')$ | [已证] 两方向 | [proof/p_is_polynomial/theorem.md](proof/p_is_polynomial/theorem.md) |
+| 2 | **$O(n^4)$ 算法**（含终止性） | [已证] | [proof/p_is_polynomial/algorithm.md](proof/p_is_polynomial/algorithm.md) |
+| 3 | **见证构造**：每个 $P$ 值附一个可行 $W$ | [精确验证 36/36]（$n{=}4,5,6$） | [tools/p_algorithm/c197_P_witness.py](tools/p_algorithm/c197_P_witness.py) |
+| 4 | **Lean 形式化**：10 条（$({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面、构造、提升引理） | [Lean] `lake build` 0 error | [tools/lean/](tools/lean/README.md) |
+| 5 | **下界** $q\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$ | [已证] | [proof/lower_bound/](proof/lower_bound/README.md) |
+| 6 | **顶层判据**：$\rho=d$ 时 $(5b)\iff(D_W^{\mathsf T},T_W)$ 可观测 | [已证] + [精确验证 65/65] | [proof/top_layer_observability/](proof/top_layer_observability/README.md) |
+| 7 | **$\rho=d_0{+}1$ 层判据**：二次型 $\det[b;S_\tau b]\not\equiv0$ | [精确验证 46/47] | [proof/rho1_layer/](proof/rho1_layer/README.md) |
+| 8 | **$\rho=0$ 层**：$\mathcal V\subseteq\mathcal J$，$(5b)$ 自动 | [已证] | [proof/rho0_layer/](proof/rho0_layer/README.md) |
+| 9 | **$\rho_{ci}=P(T,B,U_0)$**（算术侧可算） | 由 1–2 得 | [docs/04_structure.md](docs/04_structure.md) |
+
+---
+
+## 3. 已推翻（保留记录）
+
+| 命题 | 反例/证书 |
+|---|---|
+| $q_{\min}=\dim V+1$ | `counterexample_refute_dimV1.json`（$n{=}5$）|
+| $q_{\min}=d+\max(c_0,1)$ | `counterexample_candidate.json`、`counterexample_d4.json`、`counterexample_p2.json` |
+| $q_{\min}=\max(r+\varepsilon,\rho^*+1)$ | `counterexample_max_r_eps_rho_star_plus1_n5/n6_*.json`、`counterexample_refute_layer_formula_2026-10-25.json` |
+| $q_{\min}=\max(r+\varepsilon,\rho^*+\max(c_0,1))$（$F_3$）| `counterexample_f3_n4_2026-10-27.json` |
+| 拟阵/TAP 归约（"坐标层 NP-hard 传递"）| [workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md) §7.9 的显式反例 |
+
+全部证书在 [proof/refuted/certificates/](proof/refuted/certificates/)。
+
+---
+
+## 4. 开放（唯一真问题）
+
+$$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足）的复杂度}$$
+
+- 若多项式 ⟹ **$q1$ = 假**；
+- 若 $\exists\mathbb R$-hard ⟹ **$q1$ 强 hard**。
+
+笔记：[docs/05_open_questions.md](docs/05_open_questions.md)。
+
+---
+
+## 5. 待补的两件小事
+
+1. $\sigma$ 存在性的 Lean 化（通用提升引理已进，[tools/lean/PRecursionSigma.lean](tools/lean/PRecursionSigma.lean)）；
+2. 文献核查：**Emre–Hautus (SIAM JCO 18(4), 1980)** 必须读，才能声称 $P\in\mathbf P$ 是新结果。
+
+---
+
+## 6. 本轮新增（2026-10-27）
+
+| 项 | 内容 | 位置 |
+|---|---|---|
+| 逐层判据 #2 | $c_0=1$、$\rho=d$：**循环向量判据**（可行 $\iff v_W$ 是 $T_W$ 的循环向量）| [proof/cyclic_vector_criterion/](proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）|
+| 路线总表 | **约 30 条**历史路线 + 三个降落点（重建版）| [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)|
+| 地板测量 | $\rho^*$ 与 $\rho_{ci}$ 的 gap 分布 $\{0{:}7,1{:}8,2{:}1\}$（$d\le3$）| [workspace/q1_false/attempts/08_floor_gap.md](workspace/q1_false/attempts/08_floor_gap.md)|
+| 全项目审计 | 885 文件的逐目录审计与清单 | [workspace/inventory/AUDIT_2026-10-27.md](workspace/inventory/AUDIT_2026-10-27.md)|
+| 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|

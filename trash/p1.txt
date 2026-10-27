@@ -1,0 +1,1403 @@
+                                                                                                                                                                                  1
+
+
+
+
+                                             A Minimum-Order Functional Observer Beyond
+                                              the Darouach and Luenberger Constructions
+                                                                                                    Tyrone Fernando
+
+
+
+
+                                              Abstract— This paper develops a general minimum-order              therein. Darouach [6] later established necessary-and-
+                                           functional observer framework that contains the classical             sufficient conditions for the existence and design of an
+                                           Darouach functional observer and the reduced-order Luen-
+arXiv:2609.33615v1 [eess.SY] 27 Sep 2026
+
+
+
+
+                                                                                                                 order-r functional observer, where r is the number of
+                                           berger observer as special cases. The required functional
+                                           dimension is determined from the triple (A, C, L) through             independent functional directions to be estimated. More
+                                           a set of functional observability indices. The minimum                recently, functional-observer theory has been extended to
+                                           dimension permitted by the algebraic observer-existence               large-scale and interconnected systems [7]- [9], networked
+                                           condition is characterized, and the complete family of                systems [10]- [13], sampled-data systems [14] and nonlinear
+                                           augmentations attaining this dimension is determined.                 systems [15]- [16]. The Darouach functional observer and the
+                                           Necessary-and-sufficient spectral feasibility conditions are
+                                           then established for this dimension to be the minimum                 reduced-order Luenberger observer represent two important
+                                           achievable observer order. The resulting existence condi-             classical cases of the minimum-order problem considered
+                                           tions reduce exactly to the Darouach conditions when no               here.
+                                           augmentation is required and to the classical observability              These cases do not exhaust the possible functional-observer
+                                           condition in the reduced-order Luenberger case. More gen-             structures. The prescribed functional matrix L may fail the
+                                           erally, the framework admits minimum-order functional ob-
+                                           servers of intermediate order, which may exist even when              Darouach observer-existence conditions, while the system may
+                                           neither classical observer is available.                              be unobservable and hence admit no reduced-order Luenberger
+                                                                                                                 observer, even though the triple (A, C, L) is functional ob-
+                                             Index Terms— Functional observers, Functional observ-
+                                           ability indices, minimum-order observer, Luenberger ob-
+                                                                                                                 servable. Failure of an order-r Darouach observer does not
+                                           server, Darouach observer.                                            imply that a minimum-order functional observer does not
+                                                                                                                 exist, nor that all n − p unmeasured state directions must be
+                                                                                                                 reconstructed; the minimum observer order may lie strictly
+                                                                  I. I NTRODUCTION                               between r and n−p. Thus, the minimum order is not restricted
+                                                                                                                 to either the number of prescribed functionals or the number of
+                                              Functional observers arise when only prescribed linear func-
+                                                                                                                 unmeasured state directions, but is determined more generally
+                                           tions of the state, rather than the entire state vector, need to be
+                                                                                                                 by the functional observability structure of (A, C, L), subject
+                                           estimated. Consider the continuous-time linear time-invariant
+                                                                                                                 to spectral feasibility.
+                                           system
+                                                                                                                    This paper develops a general minimum-order functional
+                                            ẋ(t) = Ax(t)+Bu(t),        y(t) = Cx(t),     z(t) = Lx(t), (1)      observer framework containing the Darouach and reduced-
+                                                                                                                 order Luenberger observers as special cases while admitting
+                                           where x(t) ∈ Rn is the state, u(t) ∈ Rm is the input, y(t) ∈          this intermediate regime. The prescribed functional matrix is
+                                           Rp is the measured output, and z(t) ∈ Rr is the functional            augmented as
+                                           to be estimated, with A ∈ Rn×n , B ∈ Rn×m , C ∈ Rp×n ,
+                                                                                                                                                 
+                                                                                                                                                  L
+                                                                                                                                           L=         ,
+                                           and L ∈ Rr×n . When r ≪ n, reconstructing the complete                                                 R
+                                           state solely to recover z may introduce unnecessary observer
+                                                                                                                 where the required number of additional functional directions
+                                           dynamics, motivating the search for the minimum observer
+                                                                                                                 is determined from (A, C, L) through functional observability
+                                           order required to estimate Lx(t).
+                                                                                                                 indices and their choice is made from the complete family of
+                                              The reduced-order Luenberger observer provides a
+                                                                                                                 admissible augmentations.
+                                           minimum-order structure for reconstructing state directions
+                                                                                                                    The observer-existence conditions are separated into an
+                                           not directly available from the measured output. Luenberger
+                                                                                                                 algebraic condition (A) and a spectral condition (S). The
+                                           also introduced functional observers for estimating prescribed
+                                                                                                                 minimum functional dimension satisfying condition (A) is
+                                           linear functions without reconstructing the entire state [1],
+                                                                                                                                      r
+                                           although general existence conditions were not established.                                X
+                                           This initiated extensive research on single- and multi-                             q0 =         ηj ,   r ≤ q0 ≤ n − p,
+                                                                                                                                      j=1
+                                           functional observer design; see [2]- [5] and the references
+                                                                                                                 where η1 , . . . , ηr are the functional observability indices as-
+                                             T. Fernando is with the Department of Electrical, Electronic        sociated with the rows of L. Since condition (A) is necessary
+                                           and Computer Engineering, University of Western Australia (UWA),
+                                           35 Stirling Highway, Crawley, WA 6009, Australia. (email: ty-         for observer existence, no functional observer can have order
+                                           rone.fernando@uwa.edu.au)                                             smaller than q0 .
+2
+
+
+
+   An augmentation attaining q0 need not be unique. Hence,                II. P RELIMINARIES AND P ROBLEM F ORMULATION
+failure of condition (S) for one minimum condition-(A)                   Consider the system and prescribed functional in (1), with
+augmentation does not preclude another augmentation of the            input u(t) and measured output y(t) available. Without loss
+same dimension from satisfying both conditions. The complete          of generality, C and L are assumed to have full row rank:
+family of minimum condition-(A) augmentations is therefore            dependent measurements provide no additional information,
+characterized, together with necessary-and-sufficient condi-          while dependent prescribed functionals can be recovered from
+tions for the existence of a member satisfying condition (S).         estimates of a maximal independent subset. We further assume
+Consequently,                                                                                    
+                            νmin = q0                                                            L
+                                                                                           rank      = r + p,
+                                                                                                 C
+if and only if at least one member of this family satisfies
+                                                                      since any component of L in row(C) is directly available from
+condition (S).
+                                                                      the measured output and requires no observer dynamics.
+   The classical cases follow directly. When the Darouach                Throughout, the triple (A, C, L) is assumed functional ob-
+observer-existence conditions hold, no augmentation is re-            servable, so that z(t) = Lx(t) is reconstructible from the
+quired, ηj = 1 for j = 1, . . . , r, and                              available input and output. The objective is to determine a
+                                                                      minimum-order functional observer for estimating z and to
+                         νmin = q0 = r,
+                                                                      establish necessary-and-sufficient conditions for its existence.
+with the general existence conditions reducing exactly to the
+necessary-and-sufficient Darouach conditions. At the other            A. Functional Observability
+specialization, when the prescribed functional directions rep-
+resent all state directions not directly available from the              Functional observability admits two equivalent characteri-
+measured output,                                                      zations.
+                                                                         Definition 1 (Functional Observability: Reconstruction Form):
+                      νmin = q0 = n − p,                              As defined in [17], (A, C, L) is functionally observable if
+                                                                      there exists a finite T > 0 such that z(0) = Lx(0) can be
+and the general existence condition reduces to the classical          uniquely determined from the output y(t) and known input
+observability condition for the reduced-order Luenberger ob-          u(t) over 0 ≤ t ≤ T .
+server.                                                                  An equivalent augmentation-based characterization is as
+   The principal extension is the intermediate regime                 follows.
+                                                                         Definition 2 (Functional Observability: Augmentation Form):
+                        r < q0 < n − p.                               As defined in [18], (A, C, L) is functionally observable if
+                                                                      there exists a finite-dimensional
+                                                                                                          augmentation R ∈ RqR ×n
+Here an order-r Darouach observer does not exist, while                                 L
+reconstruction of all n − p unmeasured state directions is            such that L =          satisfies the algebraic condition
+                                                                                        R
+unnecessary. If spectral feasibility holds at q0 , then νmin = q0 ,                               
+yielding a minimum-order functional observer that may exist                                    LA                   
+                                                                                              L                 L
+even when the system is unobservable and neither classical                            rank  CA = rank CA ,                   (A)
+                                                                                                                   
+construction is available.                                                                                       C
+   The main contributions are:                                                                  C
+    1) The minimum functional dimension permitted by condi-           and the spectral condition
+       tion (A) is characterized by the functional observability                                             
+                        Pr                                                           λL − LA                 L
+       indices as q0 = j=1 ηj , with r ≤ q0 ≤ n − p.
+                                                                             rank  CA  = rank CA , ∀λ ∈ C.                    (S)
+    2) The complete family of augmentations attaining q0 and
+                                                                                         C                   C
+       satisfying condition (A) is characterized, and necessary-
+                                                                         Remark 1: Condition (S), as stated for all λ ∈
+       and-sufficient conditions are established for νmin = q0 .
+                                                                      C, corresponds to arbitrary observer-pole assignment. If
+    3) The Darouach and reduced-order Luenberger observer-
+                                                                      only asymptotic convergence is required, it suffices that
+       existence conditions are recovered as special cases,                   λL − LA                  L
+       while intermediate-order minimum functional observers          rank  CA  = rank CA ,                    ℜ(λ) ≥ 0, so that
+       are admitted when neither classical construction is ap-                   C                     C
+       plicable.                                                      the observer poles can be assigned to the open left-half plane.
+   The paper concludes with an example in which the                      As established in [17], [19], Definitions 1 and 2 are equiv-
+Darouach conditions fail and the system is unobservable,              alent and yield
+yet an intermediate minimum-order functional observer ex-                                                                        
+                                                                                                           C                    L
+ists. The example also shows why the complete minimum                                                  CA                 LA 
+condition-(A) family must be considered: one minimum aug-             row(OL ) ⊆ row(OC ), OC =  .  , OL =  .  .
+                                                                                                                                 
+mentation fails condition (S), whereas another of the same                                             ..                 .. 
+dimension satisfies it.                                                                                 CAn−1                LAn−1
+T. FERNANDO:                                                                                                                                                    3
+
+
+
+Equivalently,                                                                    are referred to as the candidate rows.
+                                                                                  The candidate rows are examined in the following global
+                                 OC
+                     rank                 = rank(OC ),                     (2)   order: by increasing powers of A and, within each power, in
+                                 OL
+                                                                                 the fixed generator order (3):
+where row(M ) denotes the row space of a matrix M . For
+L = In , this reduces to rank(OC ) = n, recovering classical                        g1 , . . . , gp+r ; g1 A, . . . , gp+r A; g1 A2 , . . . , gp+r A2 ; · · · .
+state observability. Also, condition (A) is equivalently                                                                                                       (4)
+                                                                                    The global rank-retention procedure is defined as follows.
+                    row(LA) ⊆ row(L, C, CA).                                     Let vk denote the k th candidate row in this global order, and
+                                                                                 let Mk−1 denote the matrix of rows retained after examining
+  Since the observer order equals the number of independent
+                                                                                 the first k − 1 candidate rows, with M0 empty. The candidate
+functional directions represented by L, the minimum-order
+                                                                                 vk is retained, that is, appended as a new row of Mk−1 , if
+problem is
+                                                                                 and only if it increases the rank:
+          νmin := min rank L,                 row(L) ⊆ row(L),                                                           
+                                                                                                                           Mk−1
+                                                                                                                                  
+                      L
+                                                                                     vk is retained ⇐⇒ rank                           > rank(Mk−1 ).
+subject to conditions (A) and (S). The analysis proceeds in                                                                  vk
+three stages:                                                                    Equivalently,
+     I determine the smallest functional dimension permitted                                              !
+       by (A) and construct an augmentation attaining it;
+                                                                                                    M k−1
+                                                                                                             , if vk is retained,
+                                                                                                   
+                                                                                                   
+    II characterize all minimum-dimensional augmentations                                     Mk =    vk
+       satisfying (A);
+                                                                                                   
+                                                                                                   
+                                                                                                   M
+                                                                                                     k−1 ,     otherwise.
+   III test (S) over this complete family.
+This separation is necessary because the minimum dimension                       Thus Mk contains exactly the candidate rows retained after
+imposed by (A) is unique, whereas the augmentation attaining                     the first k examinations. Since a candidate row is retained only
+it need not be.                                                                  when it increases the rank, the rows of every Mk are linearly
+                                                                                 independent.
+                                                                                    Although the candidate sequence in the global order (4)
+      III. O RDERED F UNCTIONAL -O BSERVABILITY
+                                                                                 is written indefinitely, only finitely many powers need to be
+                   C ONSTRUCTION
+                                                                                 examined for each generator gi . By the Cayley–Hamilton
+  The functional-observability condition [20],                                   theorem,
+                          row(OL ) ⊆ row(OC )                                                     An ∈ span{I, A, . . . , An−1 },
+
+establishes that the functional information generated by the                     and hence, for every generator gi ,
+rows of L is contained in the information generated by the                                       gi An ∈ span{gi , gi A, . . . , gi An−1 }.
+measured output. For observer construction, however, it is
+necessary to identify how this information is generated and                      Therefore every A-generated sequence encounters a dependent
+which additional functional directions may be used to form                       row no later than power n. By Cayley–Hamilton, only powers
+an augmented functional matrix satisfying conditions (A) and                     up to An−1 need be considered. Moreover, by the standard
+(S).                                                                             observability-index construction, dependence persists along
+   To this end, we introduce an ordered rank-retention con-                      each A-generated sequence: if gi Aq fails to increase the rank
+struction based jointly on the rows of C and L and their                         when examined, then so does gi Aq+ℓ for every ℓ ≥ 1.
+successive A-iterates. The construction produces a finite set                       Lemma 1 (Persistence of dependence): In the global rank-
+of independent directions from which the functional augmen-                      selection procedure (4), if gi Aq is dependent on the previously
+tations considered later will be formed.                                         retained rows when it is examined, then every subsequent row
+                                                                                 gi Aq+ℓ , ℓ ≥ 1, is also dependent on the previously retained
+A. Global examination order and rank-retention rule                              rows when it is examined.
+                                                                                      Proof: For each step k in the global order, let Sk :=
+  Write                                                                          row(Mk ) denote the row space retained after the first k
+            C = (C1 ; . . . ; Cp ),        L = (L1 ; . . . ; Lr ),               examinations. Since retained rows are only added and never
+                                                                                 removed, S0 ⊆ S1 ⊆ S2 ⊆ · · · .
+and define the p + r generating rows by                                             We will use the following observation: every candidate row
+            g1 , . . . , gp+r := C1 , . . . , Cp , L1 , . . . , Lr .       (3)   already examined belongs to each subsequent retained-row
+                                                                                 space. Indeed, if vj is retained, then vj ∈ Sj ; if it is not
+For each generator gi , consider the A-generated sequence                        retained, then vj ∈ Sj−1 . Since the spaces Sk are nested, in
+                                                                                 either case
+                      gi ,    gi A,       gi A2 ,      ....
+                                                                                                       vj ∈ Sk ,       k ≥ j.
+The rows
+                                                                                 We first show that dependence of gi Aq implies dependence of
+                q
+          gi A ,     i = 1, . . . , p + r,          q = 0, 1, 2, . . . ,         the next row gi Aq+1 .
+4
+
+
+
+    Suppose gi Aq is examined at step k and is dependent. Then       all generating rows g1 , . . . , gp+r are retained. Hence, for each
+                                                                     generator gi , define
+                         gi Aq ∈ Sk−1 .
+                                                                     αi = 1+max k ≥ 0 : gi Ak is a row of M , i = 1, . . . , p+r.
+                                                                                    
+Hence it can be written as a linear combination of rows
+retained before step k:                                                Thus the highest retained power associated with gi is
+                                                                                                 gi Aαi −1 ,
+                            X
+                    gi Aq =   αν gjν Asν .
+                              ν
+                                                                     whereas
+Because each row on the right was examined before gi Aq ,                                          gi Aαi
+the global order implies that, for every ν, either sν < q, or
+sν = q and jν < i. Multiplying the dependence relation               is the first dependent row of the corresponding A-generated
+by A gives                                                           sequence. By Lemma 1, all subsequent powers generated by
+                           X                                         gi are also dependent.
+                 gi Aq+1 =      αν gjν Asν +1 .
+                                                                        The integers
+                              ν
+                                                                                              α1 , . . . , αp+r
+Now let k ′ > k be the step at which gi Aq+1 is examined. We
+claim that every row on the right-hand side has already been         are called the ordered functional-observability indices.
+examined before step k ′ . Indeed, if sν < q, then                      No regrouping of the rows of M is required to determine
+                                                                     these indices. For each generator, αi is obtained by identifying
+                      sν + 1 ≤ q < q + 1,                            its highest retained power in M and adding one. The rows
+                                                                     themselves remain in the global order induced by (4).
+so gjν Asν +1 occurs in an earlier power block than gi Aq+1 . If        For subsequent use, denote the functional-observability in-
+sν = q, then jν < i, so gjν Aq+1 occurs earlier than gi Aq+1         dices associated specifically with the rows of L by
+within the same power-(q + 1) block.
+   Thus every row on the right-hand side has been examined                             ηj := αp+j ,     j = 1, . . . , r.
+before gi Aq+1 . By the observation above, each such row
+                                                                     Thus ηj is the functional-observability index associated with
+therefore belongs to Sk′ −1 . Consequently,
+                                                                     the generator
+                       gi Aq+1 ∈ Sk′ −1 .                                                     gp+j = Lj .
+
+Hence gi Aq+1 is dependent on the rows retained before its
+                                                                     C. First-dependence relations
+own examination.
+   The same argument can now be applied again to gi Aq+1 ,             For each i = 1, . . . , p+r, the functional-observability index
+then to gi Aq+2 , and so on. Therefore, for every ℓ ≥ 1,             αi identifies the first dependent row of the generator gi , namely
+
+                             gi Aq+ℓ                                                               gi Aαi .
+
+is dependent on the previously retained rows when it is              Let M− i denote the matrix formed by all rows retained strictly
+examined.                                                            before gi Aαi is reached in the prescribed global order. By the
+   Consequently, once the first dependent row in an A-               rank-retention rule,
+generated sequence is encountered, no higher power from that                               gi Aαi ∈ row(M−
+                                                                                                         i ).
+sequence can contribute a new independent direction. The
+sequence may therefore be terminated at that point. Since each       Since the rows of M−  i are linearly independent, there exists
+generator encounters a dependent row no later than power n,          a unique coefficient row vector ϕi such that
+the ordered rank-retention procedure terminates after finitely                   gi Aαi = ϕi M−
+                                                                                              i ,           i = 1, . . . , p + r.   (5)
+many examinations.
+   Let M denote the final matrix formed by the rows retained         The predecessor matrix M−i may contain retained rows gen-
+by this procedure, listed in the order in which they are retained.   erated by both C and L. Every row of M−i has the form
+Thus, M contains exactly the independent candidate rows
+                                                                                                    gj Aq
+selected by the ordered rank-retention rule. By construction,
+its rows are linearly independent, and therefore                     for some j = 1, . . . , p + r and some nonnegative integer q.
+                                                                        The prescribed global examination order implies that such
+           rank(M) = number of rows of M ≤ n.
+                                                                     a row can precede gi Aαi only if
+                                                                                                   q < αi ,
+B. Functional-observability indices
+   The functional-observability indices are read directly from       or if
+the retained matrix M. Since                                                              q = αi      and      j < i.
+                           
+                            C                                        Thus, at powers strictly below αi , retained rows from any
+                     rank        = p + r,
+                            L                                        generator may occur in M− i , whereas at the terminal power
+T. FERNANDO:                                                                                                                                                       5
+
+
+
+αi , only retained rows associated with the preceding generators     are retained, whereas Lj Aηj is the first dependent row. Hence,
+g1 , . . . , gi−1 can occur.                                         by (5),
+   Equation (5) therefore expresses each first dependent row
+directly in terms of the rows actually retained before it, while                     Lj Aηj = ϕp+j M−
+                                                                                                    p+j ,                         j = 1, . . . , r.              (6)
+preserving the ordering induced by the global rank-retention         We refer to (6) as the first-dependence relation associated with
+procedure.                                                           Lj .
+   The collection of these dependence relations preserves the          Partition M− p+j according to the powers of A in its retained
+joint C- and L-generated structure of the ordered construction.      rows:                           (0)
+This structure will now be used to construct augmented
+                                                                                                              
+                                                                                                      Gp+j A0
+functional matrices satisfying condition (A).                                                        (1) 1 
+                                                                                            −
+                                                                                                     Gp+j A 
+                                                                                         Mp+j =        ..   .
+                                                                                                              
+    IV. C ONSTRUCTION OF A DMISSIBLE F UNCTIONAL                                                         .   
+                                                                                                                         (η )
+                  AUGMENTATIONS                                                                                        j
+                                                                                                                    Gp+j Aηj
+   The ordered rank-retention construction provides a finite                   (q)
+                                                                     Here Gp+j consists of those generators gi , i = 1, . . . , p + r,
+set of independent directions generated jointly by the rows
+                                                                     for which the candidate row gi Aq was retained before Lj Aηj
+of C and L and their successive A-iterates. We now use the
+                                                                     (i.e., gp+j Aηj ) was examined. If no such candidate row exists
+associated first-dependence relations to construct augmented                                (q)
+functional matrices                                                  for a given q, then Gp+j is empty.
+                               
+                                 L                                      Partition the coefficient row ϕp+j conformably as
+                         L=
+                                R                                                                                      
+                                                                                                                  (ηj )
+                                                                                  ϕp+j = ϕ(0) p+j   ϕ
+                                                                                                      (1)
+                                                                                                      p+j  · · · ϕp+j
+                                                                                                                          .
+that satisfy the observer-existence conditions (A) and (S).
+   Condition (A) requires algebraic closure under A, modulo          With this partition, the first-dependence relation (6) becomes
+the measured directions supplied by C and CA, whereas
+                                                                                                            ηj
+condition (S) imposes the corresponding spectral rank require-                                              X       (q)     (q)
+ment. We first construct an augmentation satisfying (A).                                    Lj Aηj −              ϕp+j Gp+j Aq = 0.                              (7)
+                                                                                                            q=0
+
+                                                                         (q)
+A. Augmentation required by condition (A)                            If Gp+j is empty for some q, the corresponding term in (7)
+                                                                     is omitted. Writing (7) explicitly in descending powers of A
+  Condition (A) is
+                                                                   gives
+                       LA          
+                                                                                                                         (η −1)     (η −1)
+                      L         L                                     Lj Aηj − ϕp+j
+                                                                                    j    j
+                                                                                      Gp+j
+                                                                                            (η )    (η )
+                                                                                           Aηj − ϕp+j
+                                                                                                    j                                j
+                                                                                                                                  Gp+j          Aηj −1 − · · ·
+                     CA = rank CA .
+                rank             
+                                                                               (2)    (2)                (1)      (1)             (0)     (0)
+                                  C                                     −ϕp+j Gp+j A2 − ϕp+j Gp+j A − ϕp+j Gp+j = 0.
+                       C
+                                                                     The first augmented functional row, ℓj,ηj −1 , is constructed
+Equivalently,                                                      from the terms on the left-hand side of (7) corresponding to
+                                  L
+                                                                     q = 2, . . . , ηj . Specifically, omit the terms corresponding to
+                  row(LA) ⊆ row CA .
+                                                                     q = 0, 1 and decrease each remaining power of A by one.
+                                 C
+                                                                     This gives
+  Thus condition (A) requires the A-image of every row of                                                (η )    (η )                    (η −1)     (η −1)
+L to belong to the row space generated by L, C, and CA.              ℓj,ηj −1 =Lj Aηj −1 − ϕp+j
+                                                                                              j    j
+                                                                                                Gp+j Aηj −1 − ϕp+j
+                                                                                                                 j                                   j
+                                                                                                                                                  Gp+j         Aηj −2
+                                                                                                   (3)     (3)             (2)     (2)
+  For the unaugmented choice L = L, condition (A) holds if                       − · · · − ϕp+j Gp+j A2 − ϕp+j Gp+j A.
+and only if
+                                                                     The remaining augmented functional rows are obtained succes-
+                                      
+                                    L
+                 row(LA) ⊆ row CA .                                sively from the preceding row. To obtain the next row, decrease
+                                    C                                each positive power of A by one and discard the last term.
+                                                                     Thus
+If this inclusion fails, additional functional directions are
+                                                                                                         (η )    (η )                    (η −1)     (η −1)
+required. The first-dependence relations obtained in Section III     ℓj,ηj −2 =Lj Aηj −2 − ϕp+j
+                                                                                              j    j
+                                                                                                Gp+j Aηj −2 − ϕp+j
+                                                                                                                 j                                   j
+                                                                                                                                                  Gp+j         Aηj −3
+provide the information needed to construct these directions.                                      (4)     (4)
+                                                                                 − · · · − ϕp+j Gp+j A2 − ϕp+j Gp+j A.
+                                                                                                                           (3)     (3)
+
+
+
+B. Construction of the augmentation for condition (A)                Continuing in this way gives
+                                                                                                         (η )     (η )             (η −1)        (η −1)
+  For the functional generator gp+j = Lj , j ∈ {1, . . . , r}, let         ℓj,2 = Lj A2 − ϕp+j
+                                                                                             j    j
+                                                                                               Gp+j A2 − ϕp+j
+                                                                                                            j                                  j
+                                                                                                                                            Gp+j          A,
+                                                                                                               j    j     (η )    (η )
+                          ηj = αp+j .                                                         ℓj,1 = Lj A − ϕp+j Gp+j A,
+
+Then                                                                 and finally
+                   Lj , Lj A, . . . , Lj Aηj −1                                                                ℓj,0 = Lj .
+6
+
+                                                                                                                   
+    This construction can be written compactly as                                                         L
+                                                                                Proof: Define S = row CA . We prove the result
+                                  ηj
+                       t
+                                  X           (q)    (q)                                                  C
+          ℓj,t = Lj A −                      ϕp+j Gp+j Aq−ηj +t ,    (8)   in two steps: row(LA) ⊆ S , row(RA) ⊆ S .
+                            q=ηj −t+1
+                                                                           Step 1: Show that row(LA) ⊆ S .
+for t = 1, . . . , ηj − 1, with
+                                                                              For each j ∈ {1, . . . , r}, by definition of the predecessor
+                              ℓj,0 = Lj .                                  matrix M− p+j , every retained row in the power-ηj block
+                                                                                                             (η )
+These functional rows satisfy a first-order recursion. For t =                                                 j
+                                                                                                            Gp+j Aη j
+0, . . . , ηj − 2,
+                                                                           was retained before Lj Aηj was examined. At the fixed power
+                                  (ηj −t) (ηj −t)                          ηj , candidates are examined in the order
+               ℓj,t A = ℓj,t+1 + ϕp+j    Gp+j A.                     (9)
+  For the terminal row, first suppose that ηj > 1. Setting                                      C1 , . . . , Cp , L1 , . . . , Lr .
+t = ηj − 1 in (8), multiplying by A, and using (7) gives                               (ηj )
+                                                                           Therefore, Gp+j  can contain only output generators Ci and
+                              (0)      (0)          (1)    (1)             preceding functional generators L1 , . . . , Lj−1 . Hence
+             ℓj,ηj −1 A = ϕp+j Gp+j + ϕp+j Gp+j A.                  (10)
+                                                                                                                         
+When ηj = 1, no augmented row is required and ℓj,0 = Lj .                                                            C
+In this case, (10) follows directly from (7). Hence (10) holds                                                L1 
+                                                                                                 (ηj )
+                                                                                          row Gp+j       ⊆ row  .  ,
+                                                                                                                         
+for every ηj ≥ 1.                                                                                               .. 
+   For each functional generator Lj , define the corresponding                                                              Lj−1
+augmentation block by
+                                                                           and therefore
+                      ℓj,ηj −1                                                                                         
+                                                                                                              CA
+              Rj =  ...  ,          j = 1, . . . , r.
+                              
+                                                                                                           L1 A 
+                                                                                              (ηj )
+                           ℓj,1                                                          row Gp+j   A ⊆ row  .  .                      (13)
+                                                                                                                  
+                                                                                                             .. 
+Thus Rj contains the ηj − 1 additional functional rows                                                                      Lj−1 A
+constructed from the retained A-generated sequence of Lj .
+If ηj = 1, no additional row is required and Rj is empty.                  When j = 1, the functional block
+   Stacking these augmentation blocks gives                                                       
+                                                                                                      L1 A
+                                                                                                            
+                              
+                                R1                                                                 .. 
+                                                                                                   . 
+                              .. 
+                        R =  . .                      (11)                                                 Lj−1 A
+                                       Rr                                  is absent from the right-hand side of (13).
+The augmented functional matrix is therefore                                  We now prove by induction on j that
+                                                                                             Lj A ∈ S ,
+                            
+                              L                                                                                      j = 1, . . . , r.
+                       L=         .                                 (12)
+                             R
+                                                                           Base case: j = 1.
+   Thus the ordered rank-retention procedure provides the
+                                                                             When j = 1, there are no preceding functional generators,
+augmentation matrix R explicitly. The following result proves
+                                                                           so (13) reduces to
+that the resulting augmented functional matrix L satisfies                                           
+condition (A), while the subsequent result proves that the                                     (η1 )
+                                                                                         row Gp+1    A ⊆ row(CA) ⊆ S .
+number of additional rows in R is minimum.
+                                                                           Hence
+                                                                                                      (η )    (η )
+                                                                                                       1
+                                                                                                    ϕp+1    1
+                                                                                                         Gp+1 A ∈ S.                     (14)
+C. Verification of condition (A)
+  The preceding construction converts each higher-order first-               If η1 > 1, then ℓ1,0 = L1 , and (9) with t = 0 gives
+dependence relation into a sequence of first-order relations.                                                   1    (η )
+                                                                                                                     1      (η )
+                                                                                               L1 A = ℓ1,1 + ϕp+1 Gp+1 A.
+The following result establishes that the resulting augmented
+functional matrix satisfies condition (A).                                 The first term belongs to S because ℓ1,1 is a row of L, while
+  Theorem 1: Let L be the augmented functional matrix                      the second term belongs to S by (14). Therefore,
+constructed in (12), with R defined by (11). Then
+                                                                                                       L1 A ∈ S .
+                                       L
+                  row(LA) ⊆ row CA .                                       If η1 = 1, then L1 = ℓ1,0 is already the terminal row, and
+                                       C                                   (10) gives
+                                                                                                      (0)     (0)         (1)    (1)
+Hence L satisfies condition (A).                                                         L1 A = ϕp+1 Gp+1 + ϕp+1 Gp+1 A.
+T. FERNANDO:                                                                                                                            7
+
+
+                         (0)                                                                 j     (η −t)
+Since every row of Gp+1 is an original generator Ci or Li ,                  Every row of Gp+j     is an original generator Ci or Li .
+                                                                         Hence
+              (0)
+        row Gp+1 ⊆ row(C, L) ⊆ row(C, L) ⊆ S ,
+                                                                                                    
+                                                                                            (ηj −t)
+                                                                                      row Gp+j      A ⊆ row(CA, LA).
+we have                                                                    Therefore,
+                   (0)     (0)
+                  ϕp+1 Gp+1 ∈ row(C, L) ⊆ S .
+                                                                                         (η −t)    (η −t)
+                                                                                           j
+                                                                                        ϕp+j         j
+                                                                                                  Gp+j         A ∈ row(CA, LA) ⊆ S ,
+Moreover, since η1 = 1, (14) gives
+                            (1)     (1)                                    where the last inclusion follows from the definition of S and
+                           ϕp+1 Gp+1 A ∈ S .                               (16). Thus
+Thus                                                                                                 ℓj,t A ∈ S .
+                                 L1 A ∈ S .
+                                                                             It remains to consider the terminal augmented row ℓj,ηj −1
+  This proves the base case.                                               when ηj > 1. By (10),
+Induction step.                                                                                                (0)   (0)    (1)   (1)
+                                                                                         ℓj,ηj −1 A = ϕp+j Gp+j + ϕp+j Gp+j A.
+  Let j ∈ {2, . . . , r} and assume that
+                                                                                                       (0)           (1)
+                                                                           Since every row of Gp+j and Gp+j is an original generator Ci
+                     L1 A, . . . , Lj−1 A ∈ S .
+                                                                           or Li ,
+Then, since row(CA) ⊆ S , (13) implies                                         
+                                                                                   (0)
+                                                                                                         
+                                                                                                             (1)
+                                                                                                                   
+                                                                           row Gp+j ⊆ row(C, L), row Gp+j A ⊆ row(CA, LA).
+                            (η )    (η )
+                              j
+                           ϕp+j    j
+                                Gp+j A ∈ S.                         (15)
+                                                                           Consequently,
+  If ηj > 1, then ℓj,0 = Lj , and (9) with t = 0 gives
+                                                                                                 (0)     (0)
+                                  (ηj ) (ηj )
+                                                                                               ϕp+j Gp+j ∈ row(C, L) ⊆ S ,
+                   Lj A = ℓj,1 + ϕp+j  Gp+j A.
+                                                                           and
+The first term belongs to S because ℓj,1 is a row of L, while                              (1)     (1)
+                                                                                         ϕp+j Gp+j A ∈ row(CA, LA) ⊆ S ,
+the second term belongs to S by (15). Hence
+                                                                           where the latter inclusion follows from the definition of S
+                                 Lj A ∈ S .
+                                                                           and (16). Therefore,
+  If ηj = 1, then Lj = ℓj,0 is already the terminal row, and
+(10) gives                                                                                               ℓj,ηj −1 A ∈ S .
+                            (0)     (0)
+                Lj A = ϕp+j Gp+j + ϕp+j Gp+j A.
+                                                (1)     (1)                  Thus every augmented row in R has its A-image in S , and
+                                                                           hence
+                         (0)
+Since every row of Gp+j is an original generator Ci or Li ,                                    row(RA) ⊆ S .
+                 
+              (0)                                                            Finally, since
+        row Gp+j ⊆ row(C, L) ⊆ row(C, L) ⊆ S ,                                                                     
+                                                                                                                   L
+                                                                                                               L=     ,
+the first term satisfies                                                                                           R
+                   (0)     (0)
+                  ϕp+j Gp+j ∈ row(C, L) ⊆ S .                              we obtain
+                                                                                                                  
+The second term                                                                                                L
+                                                                                                LA
+                                  (1)
+                               ϕp+j Gp+j A
+                                          (1)                                     row(LA) = row      ⊆ S = row CA .
+                                                                                                RA
+                                                                                                                 C
+belongs to S by (15), since in this case ηj = 1. Therefore,
+                                                                           Therefore, condition (A) holds.
+                                 Lj A ∈ S .                                   Theorem 1 establishes that the constructed augmented func-
+                                                                           tional matrix L satisfies condition (A). The next result shows
+  Thus the induction step is proved. Hence, by induction,
+                                                                           that its augmentation dimension is minimum. Although this
+                Lj A ∈ S            for all j = 1, . . . , r,              minimum dimension is fixed, the corresponding augmentation
+                                                                           need not be unique: other augmented functional matrices may
+and therefore                                                              also satisfy condition (A) with the same minimum augmenta-
+                            row(LA) ⊆ S .                           (16)   tion dimension.
+                                                                              This nonuniqueness becomes important when condition (S)
+Step 2: Show that row(RA) ⊆ S .                                            is considered. A particular minimum augmentation satisfying
+   Consider first a nonterminal augmented row ℓj,t , where 1 ≤             condition (A) may fail condition (S), while another mini-
+t ≤ ηj − 2, whenever this index set is nonempty. By (9),                   mum augmentation of the same dimension may satisfy it.
+                                     j
+                ℓj,t A = ℓj,t+1 + ϕp+j
+                                           (η −t)     (η −t)
+                                                       j
+                                                    Gp+j       A.          It is therefore necessary to characterize the complete family
+                                                                           of minimum augmentations satisfying condition (A) before
+The first term belongs to S because ℓj,t+1 is a row of L.                  testing condition (S).
+8
+
+
+
+D. Minimum augmentation for condition (A)                            Repeatedly using LA = T L+GC therefore gives, for every
+  The augmentation construction of Section IV-B provides an        k ≥ 0,
+augmented functional matrix satisfying condition (A). We now                         Lj Ak = wj,k L + hj,k ,            (18)
+show that its augmentation dimension is minimum.                   where                                        
+  Theorem 2 (Minimum augmentation for condition (A)):                                                     C
+Let ηj , j = 1, . . . , r, denote the functional-observability                                           CA 
+                                                                                       row(hj,k ) ⊆ row  .  .
+                                                                                                            
+indices associated with the prescribed functional rows Lj .                                              .. 
+Then the minimum number of additional functional rows
+                                                                                                                  CAk
+required to satisfy condition (A) is
+                                    r                                Now consider the functional candidate rows retained by the
+                                                                   global rank-selection procedure:
+                                    X
+                   (q0 − r) =         (ηj − 1).
+                                    j=1                                      Lj Ak ,          j = 1, . . . , r,      0 ≤ k < ηj .
+Equivalently, the minimum dimension of an augmented func-          We claim that the corresponding coefficient rows wj,k are
+tional matrix satisfying condition (A) is                          linearly independent.
+                                 r
+                                 X                                    Suppose otherwise, and let wj,k be the first such coefficient
+                         q0 =             ηj .                     row, in the global examination order, that is a linear combi-
+                                 j=1                               nation of preceding coefficient rows. Then there exist scalars
+    Proof: We prove the result by establishing matching
+                                                                   γi,q such that
+upper and lower bounds.                                                                         X
+                                                                                     wj,k =           γi,q wi,q ,
+Upper bound. For each prescribed functional row Lj , the
+                                                                                                   (i,q)≺(j,k)
+construction in Subsection IV-B introduces ηj − 1 additional
+rows. Hence the total number of augmented rows is                  where (i, q) ≺ (j, k) means that the functional candidate Li Aq
+                         r
+                         X                                         is examined before Lj Ak in the global order. Substituting this
+                               (ηj − 1).                           relation into (18) and using
+                         j=1
+                                                                                          wi,q L = Li Aq − hi,q
+By Theorem 1, the resulting augmented functional matrix
+                                                                   for the preceding functional candidates gives
+satisfies condition (A). Therefore,                                               X
+                                    r
+                                    X                                 L j Ak =          γi,q wi,q L + hj,k
+                   (q0 − r) ≤         (ηj − 1).            (17)                 (i,q)≺(j,k)
+                                                                                   X                                     X
+                                    j=1
+                                                                            =                 γi,q Li Aq + hj,k −                   γi,q hi,q .
+                                                                                (i,q)≺(j,k)                           (i,q)≺(j,k)
+    Lower bound. Let
+                                                                    Every functional candidate Li Aq appearing on the right-
+                    L                  e ∈ Rqe×n ,                 hand side has been examined before Lj Ak . Moreover, since
+                 L= e ,
+                 e                     R
+                    R                                              q ≤ k, all output-generated rows occurring in hi,q and hj,k
+be any augmentation satisfying condition (A). We show that         have also been examined before Lj Ak . Every previously
+                              r
+                                                                   examined row belongs to the span of the rows retained up
+                       qe ≥
+                              X
+                                    (ηj − 1).                      to that point, whether it was itself retained or rejected. Hence
+                              j=1
+                                                                   Lj Ak belongs to the span of the rows retained before it is
+                                                                   examined.
+  Condition (A) implies that, for suitable matrices T , G0 , and      Let M− denote the matrix of rows retained immediately
+G1 ,                                                               before Lj Ak is examined. Then
+                e = T Le + G0 C + G1 CA.
+               LA                                                                         −
+                                                                                            M
+                                                                                   rank             = rank(M− ).
+Define                                                                                     L j Ak
+                        L = Le − G1 C.
+                                                                   By the rank-retention rule, Lj Ak would therefore not be
+Then                                                               retained. This contradicts k < ηj , since, by definition of ηj ,
+           LA = T L + GC,              G := T G1 + G0 ,                                 Lj , Lj A, . . . , Lj Aηj −1
+and                                                            are all retained. Therefore the coefficient rows
+                        L         Le
+                   row     = row     .
+                        C         C                                           wj,k ,      j = 1, . . . , r,          0 ≤ k < ηj ,
+
+Since the rows of L are contained in L,
+                                     e there exist matrices        are linearly independent. There are
+P and E such that                                                                                     r
+                                                                                                      X
+                                                                                                            ηj
+                       L = P L + EC.                                                                  j=1
+T. FERNANDO:                                                                                                                9
+
+
+
+such rows. Since L has r + qe rows, each wj,k belongs to        whose columns form a basis of ker C. Then
+R1×(r+eq) . Hence
+                    Xr                                                          CNC = 0,         rank(NC ) = dC .
+                        ηj ≤ r + qe,
+                      j=1
+                                                                Choose also a left inverse
+
+and therefore                                                                          MC ∈ RdC ×n
+                             r
+                             X
+                      qe ≥         (ηj − 1).            (19)    such that
+                             j=1                                                       MC NC = IdC .
+
+Since Le was arbitrary, this lower bound holds for every        Multiplication by NC factors out precisely the measured
+augmentation satisfying condition (A). Combining (17) and       directions, since
+(19) gives                                                                      vNC = 0      ⇐⇒        v ∈ row(C).
+                             Xr
+                  (q0 − r) =     (ηj − 1).                      Consequently,
+                                   j=1                                                
+                                                                                      C
+Consequently,                                                                   rank     − p = rank(LNC ).
+                               r                                                      L
+                               X
+                        q0 =             ηj .                   Thus rank(LNC ) is the number of independent functional
+                               j=1                              directions represented by L modulo the measured row space
+                                                                row(C).
+  Remark 2 (Nonuniqueness of the minimum augmentation):            By the standing assumption
+Theorem 2 determines uniquely the minimum augmentation                                     
+                                                                                           C
+dimension                                                                            rank     = p + r,
+                           Xr                                                              L
+                (q0 − r) =     (ηj − 1),                        we have
+                                   j=1                                                rank(LNC ) = r.
+but it does not imply uniqueness of the corresponding mini-
+                                                                Since a minimum augmentation has functional dimension
+mum augmentation subspace.
+                                                                                                 r
+  In general, distinct augmented functional spaces of the                                        X
+                                                                                          q0 =         ηj ,
+same minimum dimension may satisfy condition (A). The
+                                                                                                 j=1
+ordered rank-retention construction selects a particular min-
+imum augmentation determined by the prescribed generator        it requires
+                                                                                                    r
+and examination orders. Thus the minimum dimension is
+                                                                                                    X
+                                                                                 k := (q0 − r) =          (ηj − 1)
+unique, whereas the minimizing augmentation need not be.                                            j=1
+
+                                                                additional independent directions beyond those represented by
+  V. C OMPLETE FAMILY OF M INIMUM C ONDITION -(A)               L. Accordingly, we seek minimum augmentations satisfying
+                 AUGMENTATIONS
+  Section IV constructs one minimum augmentation satisfying                       rank(LNC ) = r + k = q0 .
+condition (A) and establishes that the minimum functional       Since such an L has exactly r + k rows, this also implies
+dimension is                   r
+                              X                                                    rank(L) = r + k = q0 .
+                         q0 =    ηj .
+                               j=1                              We first describe all possible choices of these k additional
+                                                                directions and then impose condition (A).
+The minimum augmentation, however, need not be unique.
+We now characterize all minimum augmentations satisfying
+condition (A).                                                  A. Parameterization of the additional directions
+  Let                                                           Since
+                             L                                                        rank(LNC ) = r,
+                        L=
+                             R
+                                                                there exists a nonsingular matrix
+be an augmentation of the prescribed functional matrix L.
+Since the measured quantity Cx is already available, com-                                 T ∈ RdC ×dC
+ponents belonging to row(C) do not contribute additional        such that
+functional directions.
+                                                                                                               
+                                                                                     LNC T = Ir               0 .
+  Let
+                       dC := n − p,                             Thus, in the coordinates defined by T , the prescribed func-
+                                                                tional directions occupy the first r coordinates.
+and choose                                                         Set
+                       NC ∈ Rn×dC                                                  s := dC − r = n − p − r.
+10
+
+
+
+A minimum augmentation must add k independent directions         B. Imposing condition (A)
+to the r prescribed directions. By subtracting suitable linear      The preceding parameterization describes all minimum-
+combinations of the prescribed rows from the additional rows,    dimensional candidates containing the prescribed functional
+every minimum candidate row space can be represented in the      directions. We now restrict this family to those candidates that
+transformed coordinates as                                       satisfy condition (A). To do so, we first express condition (A)
+        
+          Ir 0
+                                                                entirely in the reduced coordinates introduced above.
+                  ,     Y ∈ Rk×s ,      rank(Y ) = k.               Lemma 2 (Reduced form of condition (A)): Let
+          0 Y
+                                                                              Ā = MC ANC ,         BA = CANC .
+Let
+                     J ⊆ {1, . . . , s},   |J| = k,              Then condition (A),
+                                                                                                      
+                                                                                                     L
+denote a set of k pivot-column indices. For k = 0, take J = ∅                        row(LA) ⊆ row CA ,
+and no parameter Θ is required. For each k > 0 and such J,                                          C
+choose a permutation matrix ΠJ such that, in
+                                                                 is equivalent to
+                    YJ (Θ) = Ik Θ ΠTJ ,
+                                                                                                           
+                                                                                                     LNC
+                                                                              row (LNC )Ā ⊆ row               .
+                                                                                                       BA
+the columns originating from Ik occupy the positions indexed          Proof: To verify the claim, note first that for any row
+by J, while                                                      vector v,
+                            Θ ∈ Rk×(s−k)                                               v − (vNC )MC
+                                                                 annihilates NC , since
+contains the remaining free columns. Since the columns in-                          
+dexed by J are the columns of Ik , they are linearly indepen-           v − (vNC )MC NC = vNC − vNC MC NC = 0.
+dent, and therefore                                              Since the columns of NC span ker C, a row vector v satisfies
+                                                                 vNC = 0 if and only if v ∈ row(C), and it follows that
+                           rank YJ (Θ) = k
+                                                                                     v − (vNC )MC ∈ row(C).
+for every Θ.
+   Conversely, let                                               Hence there exists a row vector γ ∈ R1×p such that
+                                                                                       v − (vNC )MC = γC,
+                  Y ∈ Rk×s ,         rank(Y ) = k.
+                                                                 or equivalently,
+Then Y contains k linearly independent columns. Let J denote
+                                                                                       v = (vNC )MC + γC.
+their indices. A nonsingular row transformation can normalize
+these columns to Ik , while the remaining s − k columns form     Applying this rowwise to L gives
+a matrix Θ ∈ Rk×(s−k) . Hence
+                                                                                       L = (LNC )MC + ΓC
+                                          
+                   row(Y ) = row YJ (Θ)                          for some matrix Γ. Hence
+
+for some J and Θ. Consequently, as J ranges over all k-                             LA = (LNC )MC A + ΓCA.
+element subsets of {1, . . . , s} and Θ ranges over Rk×(s−k) ,   Multiplying by NC on the right yields
+the matrices YJ (Θ) represent all k-dimensional row spaces in
+Rs .                                                                        LANC = (LNC )MC ANC + ΓCANC ,
+   For each pair (J, Θ), define                                  and therefore
+                                          
+                                  I    0                                            LANC = (LNC )Ā + ΓBA .
+                  WJ (Θ) := r                .
+                                  0 YJ (Θ)
+                                                                   Now suppose condition (A) holds, that is,
+Since                                                                                           
+                                                                                                    L
+                                                                                                      
+
+                          rank YJ (Θ) = k,                                      row(LA) ⊆ row CA .
+                                                                                                    C
+it follows that
+                                                                 Multiplying by NC gives
+                                                                                                                
+                  rank WJ (Θ) = r + k = q0 .                                                               LNC
+                                                                                    row(LANC ) ⊆ row                 ,
+                                                                                                            BA
+Thus every WJ (Θ) has the required minimum functional
+                                                                 since CNC = 0. Using
+dimension. It remains only to determine which members of
+this family satisfy condition (A).                                                  LANC = (LNC )Ā + ΓBA ,
+T. FERNANDO:                                                                                                                 11
+
+
+
+we obtain                                                        C. Completeness of the parameterization
+                                                   
+                                              LNC                  We now show that the preceding construction produces
+                row((LNC )Ā) ⊆ row                     .
+                                               BA                every minimum candidate satisfying condition (A).
+                                                                   Theorem 3: For every
+  Conversely, suppose
+                                                                               J ⊆ {1, . . . , s},      |J| = k,
+                                    LNC
+                row((LNC )Ā) ⊆ row                     .
+                                     BA                          and every
+Then, by the identity above,                                                                Θ ∈ Ω⋆A,J ,
+                                      
+                                       LNC
+                                                                the matrix WJ (Θ) is a reduced augmentation of minimum
+                 row(LANC ) ⊆ row            .                   functional dimension satisfying condition (A).
+                                        BA
+                                                                    Conversely, every reduced augmentation of minimum func-
+Hence there exist matrices F and G such that                     tional dimension satisfying condition (A) is row-equivalent to
+                                                                 WJ (Θ) for at least one pair
+                   LANC = F LNC + GBA .
+                                                                              (J, Θ),      |J| = k,        Θ ∈ Ω⋆A,J .
+Equivalently,
+                                                                 Consequently,
+                  (LA − F L − GCA)NC = 0.
+                                                                       WJ (Θ) : J ⊆ {1, . . . , s}, |J| = k, Θ ∈ Ω⋆A,J
+                                                                      
+Therefore
+                                                                 represents, up to row equivalence, the complete family of
+               row(LA − F L − GCA) ⊆ row(C),                     reduced augmentations of minimum functional dimension sat-
+and thus                              
+                                                                isfying condition (A).
+                                    L                                 Proof: First, fix any
+                    row(LA) ⊆ row CA .
+                                                                                 J ⊆ {1, . . . , s},      |J| = k,
+                                   C
+                                                                 and any
+This is precisely condition (A).
+                                                                                            Θ ∈ Ω⋆A,J .
+  As established above, condition (A) in the reduced coordi-
+nates is equivalent to                                           By construction,                  
+                                   
+                                    LNC
+                                                                                       rank YJ (Θ) = k.
+                row(LNC Ā) ⊆ row           .
+                                     BA                          Therefore,                 
+The matrices WJ (Θ) are expressed in the transformed coor-                       rank WJ (Θ) = r + k = q0 .
+dinates defined by T . Therefore the same coordinate transfor-   Hence WJ (Θ) is a reduced augmentation of minimum func-
+mation must be applied to Ā and BA . Define                     tional dimension. Moreover, since
+               ĀT := T −1 ĀT,   BA,T := BA T.                                             Θ ∈ Ω⋆A,J ,
+Condition (A) for the candidate WJ (Θ) is then                   the defining rank condition for Ω⋆A,J gives
+                                            
+                                    WJ (Θ)                                      
+                                                                                    WJ (Θ)
+                                                                                              
+           row WJ (Θ)ĀT ⊆ row                 .                                                        
+                                                                                                          WJ (Θ)
+                                                                                                                 
+                                     BA,T                                   rank    BA,T       = rank            .
+                                                                                                           BA,T
+This inclusion holds if and only if adding the rows of                             WJ (Θ)ĀT
+WJ (Θ)ĀT does not increase the rank. Hence condition (A)        Thus WJ (Θ) satisfies condition (A). Consequently, every
+is equivalent to                                                 matrix in the stated family is a reduced augmentation of
+                                                                 minimum functional dimension satisfying condition (A).
+                           
+                   WJ (Θ)                   
+                                       WJ (Θ)                       Conversely, consider any reduced augmentation of mini-
+           rank   BA,T      = rank           .      (20)
+                                       BA,T                      mum functional dimension satisfying condition (A). After
+                  WJ (Θ)ĀT
+                                                                 multiplication by NC and application of the coordinate trans-
+For each pivot set J, define                                     formation T , its reduced rows have rank
+             (
+     Ω⋆A,J := Θ ∈ Rk×(s−k) :                                                                q0 = r + k
+                                                                                                         
+                                                               and contain the prescribed rows Ir 0 . By elementary row
+                       WJ (Θ)                   )              operations, its reduced row space can therefore be represented
+                                           WJ (Θ)
+                rank  BA,T      = rank            .            in the form
+                                           BA,T                                            
+                                                                                             Ir 0
+                                                                                                   
+                      WJ (Θ)ĀT
+                                                                                                     ,
+                                                                                             0 Y
+Thus Ω⋆A,J contains exactly those values of Θ for which the
+corresponding minimum candidate satisfies condition (A).         where Y ∈ Rk×s ,       rank(Y ) = k.
+12
+
+
+
+  Since Y has rank k, it contains at least one set of k linearly    since
+independent columns. Let                                                          RJ (Θ)NC = XJ (Θ)MC NC = XJ (Θ).
+                   J ⊆ {1, . . . , s},   |J| = k,                   Hence                                          
+                                                                                                             L
+denote the indices of any such set. Using the columns indexed                             LJ (Θ) =
+                                                                                                         XJ (Θ)MC
+by J as pivot columns, the row space of Y admits a chart
+representation of the form                                          has precisely the reduced rows represented by WJ (Θ).
+                                                                     The solution of (21) is not unique. Since CNC = 0, for any
+                    row(Y ) = row YJ (Θ)                            K ∈ Rk×p , the matrix
+for some Θ ∈ Rk×(s−k) . It follows that the original reduced                              R = XJ (Θ)MC + KC
+augmentation is row-equivalent to WJ (Θ).
+   Since the original augmentation satisfies condition (A), and     satisfies
+condition (A) depends only on the corresponding reduced row
+                                                                                RNC = XJ (Θ)MC NC + KCNC = XJ (Θ).
+space, its representative WJ (Θ) also satisfies the transformed
+rank condition                                                      Thus adding rows from the measured row space does not
+                                                                    change the reduced augmentation.
+                            
+                    WJ (Θ)                       
+                                           WJ (Θ)                     Conversely, let R be any solution of (21). Then
+           rank      BA,T     = rank               .
+                                            BA,T
+                   WJ (Θ)ĀT                                                                          
+                                                                                      R − XJ (Θ)MC NC = 0.
+Therefore, by the definition of Ω⋆A,J , Θ ∈ Ω⋆A,J .
+  Thus every reduced augmentation of minimum functional             Since the columns of NC form a basis for ker C and C has
+dimension satisfying condition (A) is represented, up to row        full row rank,
+equivalence, by at least one matrix WJ (Θ) with                                    {v ∈ R1×n : vNC = 0} = row(C).
+        J ⊆ {1, . . . , s},      |J| = k,      Θ ∈ Ω⋆A,J .          Therefore
+Together with the first part of the proof, this shows that                                R − XJ (Θ)MC = KC
+
+        WJ (Θ) : J ⊆ {1, . . . , s}, |J| = k, Θ ∈ Ω⋆A,J             for some K ∈ Rk×p . Consequently, all matrix representatives
+      
+                                                                    associated with an admissible pair (J, Θ) are exactly
+represents, up to row equivalence, the complete family of
+reduced augmentations of minimum functional dimension sat-                       R = XJ (Θ)MC + KC,              K ∈ Rk×p .
+isfying condition (A).
+                                                                    Hence the complete family of minimum augmented functional
+                                                                    matrices satisfying condition (A) is represented by
+D. Recovery of the augmentation matrix                                                                       
+                                                                                                    L
+  The matrices WJ (Θ) are expressed in transformed reduced                           L=                         ,        (22)
+                                                                                            XJ (Θ)MC + KC
+coordinates. We now recover the corresponding augmentation
+                                                                  where
+                               L
+                        L=                                          J ⊆ {1, . . . , s},     |J| = k,        Θ ∈ Ω⋆A,J ,   K ∈ Rk×p .
+                               R
+in the original state coordinates.                                     Remark 3: The minimum condition-(A) family is
+   For each admissible pair (J, Θ), returning to the original       nonempty. Indeed, the chain construction of Section IV
+reduced coordinates gives                                           explicitly produces a minimum augmentation satisfying
+                                                                  condition (A). Since the parameterization above is complete,
+                                     LNC                            there exist at least one pivot set J ⋆ and one parameter value
+                   WJ (Θ)T −1 =              ,
+                                     XJ (Θ)
+                                                                                               Θ⋆ ∈ Ω⋆A,J ⋆ .
+which defines
+                        XJ (Θ) ∈ Rk×dC .                                    VI. S PECTRAL F EASIBILITY AT THE M INIMUM
+Thus the first r rows are LNC , while XJ (Θ) contains the                             C ONDITION -(A) O RDER
+k additional reduced directions. Recovering the augmentation          The preceding development characterizes the complete
+therefore amounts to solving                                        family of minimum augmentations satisfying condition (A).
+                                                                    Therefore, the search for a minimum functional observer can
+                         RNC = XJ (Θ).                       (21)
+                                                                    be restricted to matrices of the form (22). It remains to
+Since NC has full column rank, this equation is solvable            determine which members of this family also satisfy condition
+for every XJ (Θ). Indeed, for any left inverse MC satisfying        (S). We now derive a reduced spectral test for this purpose.
+MC NC = IdC , a particular solution is                                Set                                 
+                                                                                                        C
+                                                                                      dCA := n − rank         ,
+                     RJ (Θ) = XJ (Θ)MC .                                                                CA
+T. FERNANDO:                                                                                                                   13
+
+
+
+and choose                                                      Therefore condition (S) is equivalent to
+                                                 
+                                             C                                                               ∀λ ∈ C.
+          NCA ∈ Rn×dCA ,     im NCA = ker       .                              rank PL (λ) = rank H,
+                                             CA
+Thus
+                 CNCA = 0,     CANCA = 0.                            Condition (A) provides an additional useful structure. Since
+                                                                                                          
+For any minimum condition-(A) augmentation L, define                                                    L
+                                                                                   row(LA) ⊆ row CA ,
+    H := LNCA ,     F := LANCA ,      PL (λ) := λH − F.                                                C
+  The following rank identity removes the directions already    there exist matrices TL , G0 , and G1 such that
+contained in row(C, CA).
+  Lemma 3 (Rank reduction): For any matrix M with n                               LA = TL L + G0 C + G1 CA.
+columns,                                                        Multiplying by NCA and using
+               
+             M                 
+                             C                                                     CNCA = 0,       CANCA = 0,
+     rank C
+                = rank          + rank(M NCA ).        (23)
+                            CA
+            CA                                                  gives
+     Proof: Since the columns of NCA form a basis of                                        F = TL H.
+                                
+                              C
+                        ker        ,                            Consequently,
+                              CA
+                                                                                      PL (λ) = (λI − TL )H.
+a row vector v satisfies
+                                                                If
+                           vNCA = 0                                                       h := rank(H),
+if and only if                                                then rank PL (λ) ≤ h for every λ. Moreover, λI − TL is
+                              C                                 nonsingular for all but finitely many λ, for which
+                      v ∈ row     .
+                              CA
+Hence multiplication by NCA removes precisely the row                                    rank PL (λ) = h.
+directions already contained in                                 Thus condition (S) requires
+                                 
+                                C                                                 rank PL (λ) = h,        ∀λ ∈ C.
+                         row        .
+                               CA
+Therefore the number of independent directions contributed      A. Finite algebraic spectral test
+by M beyond this row space is rank(M NCA ), which gives
+(23).                                                             The reduced spectral condition (24) can be tested alge-
+   Theorem 4 (Reduced form of condition (S)): Let L be a        braically for each member of the minimum condition-(A)
+minimum augmentation satisfying condition (A). Then con-        family.
+dition (S) is equivalent to                                       Let
+                                                                                      h := rank H.
+              rank PL (λ) = rank H,     ∀λ ∈ C.         (24)
+       Proof: Applying Lemma 3 with                             If h = 0, then H = 0. Since condition (A) gives
+
+                       M = λL − LA                                                          F = TL H,
+gives                                                           it follows that F = 0. Hence
+            
+      λL − LA                                                                      PL (λ) = 0,       ∀λ ∈ C,
+                        C                      
+rank   CA    = rank       + rank (λL − LA)NCA .
+                       CA                                       and therefore
+         C
+By definition,                                                               rank PL (λ) = 0 = rank H,           ∀λ ∈ C.
+             (λL − LA)NCA = λH − F = PL (λ).                    Thus condition (S) is automatically satisfied.
+                                                                  Suppose now that h > 0, and let
+Hence
+                    
+              λL − LA                                                                ∆1 (λ), . . . , ∆Nh (λ)
+                             C
+        rank  CA  = rank       + rank PL (λ).
+                             CA                                 denote all h × h minors of PL (λ), where Nh denotes the
+                 C
+                                                                number of such minors. Since
+  Applying the same lemma with M = L gives
+                                                                                    PL (λ) = (λI − TL )H,
+                  L             
+                               C
+         rank   CA  = rank       + rank H.                    we have
+                              CA
+                 C                                                                       rank PL (λ) = h
+14
+
+
+
+whenever λI − TL is nonsingular. Condition (S) therefore          asymptotic functional observer of order q0 exists if and only
+holds if and only if rank PL (λ) = h,   ∀λ ∈ C. Equiva-           if at least one member of the minimum condition-(A) family
+lently, the maximal minors                                        satisfies this restricted spectral condition.
+                     ∆1 (λ), . . . , ∆Nh (λ)
+                                                                  B. Recovery of the Darouach and Luenberger
+  have no common zero in C. Since these are univariate            Conditions
+polynomials, this is equivalent to requiring that they have no
+nonconstant common polynomial factor, or equivalently,             Theorem 5 recovers the Darouach functional-observer con-
+                                                               ditions when L requires no augmentation and the Luenberger
+               gcd ∆1 (λ), . . . , ∆Nh (λ) = 1,           (25)  observability condition when L spans all state directions not
+                  λ
+                                                                directly available from the measured output.
+where gcdλ denotes the greatest common divisor with respect        Corollary 1 (Recovery of Darouach observer conditions):
+to the variable λ, normalized up to multiplication by a nonzero If q0 = r, then k = 0 and Theorem 5 reduces to
+                                                                           
+constant.                                                               LA                                          
+   Combining this algebraic test with the complete param-              L                 L                 λL − LA
+eterization of the minimum condition-(A) family gives the rank CA = rank CA , and rank
+                                                                                                         CA  =
+following existence criterion.                                                             C                      C
+                                                                      C 
+   Theorem 5 (Existence at the minimum condition-(A) order):             L
+Let                                                             rank CA , ∀λ ∈ C, which are precisely the Darouach
+      X r                         X r                                    C
+q0 =      ηj , k = (q0 − r) =         (ηj − 1), s = n − p − r. observer-existence conditions.
+      j=1                         j=1                              Corollary 2 (Recovery of Luenberger observer condition):
+A functional observer of order q0 exists with arbitrary         Let  C ∈ Rp×n have full row rank and L ∈ R(n−p)×n satisfy
+observer-pole assignment if and only if                                                      
+                                                                                             C
+                                                                                       rank       = n.                   (26)
+            J ⊆ {1, . . . , s}, |J| = k, Θ ∈ Ω⋆ ,                                             L
+                                                   A,J
+
+and                                                               Then ηj = 1, j = 1, . . . , n − p, and q0 = n − p. Moreover,
+                          K∈R     k×p                             Theorem 5 reduces to
+                                                                                               
+                                                                                    λIn − A
+such that                                                                    rank                 = n,      ∀λ ∈ C,       (27)
+                                                                                        C
+                                              
+                                L
+                 L=
+                          XJ (Θ)MC + KC                           the PBH observability condition for (A, C).
+satisfies                                                              Proof: Since C, L together span R1×n , condition (A)
+                                                                  is automatic, giving ηj = 1 and q0 = n − p; condition (S)
+            rank PL (λ) = rank H,          ∀λ ∈ C.                                
+                                                                  reduces to rank L(λIn −A); CA; C = n for all λ. We show
+If h := rank H = 0, this condition is satisfied automatically.    this equals rank(λIn − A; C).
+If h > 0, it is equivalent to                                                    −1
+                                                                                  C
+                                                                     Let Φ :=            = (Φ1 Φ2 ), partitioned conformably
+                                                                                  L
+                                            
+                 gcd ∆1 (λ), . . . , ∆Nh (λ) = 1,
+                λ                                                 with C, L, so that CΦ1 = Ip , CΦ2 = 0, LΦ1 = 0, LΦ2 =
+where ∆1 (λ), . . . , ∆Nh (λ) are the h × h minors of PL (λ).                                 Φ preserves
+                                                                  In−p . Right-multiplying by         rank and gives both
+     Proof: The preceding section characterizes all minimum                                     X Y
+                                                                  matrices the common form             , with
+augmentations satisfying condition (A) by the parameters                                        Ip 0
+(J, Θ, K) appearing above. Therefore every augmentation of               Y = Y1 := (λIn − A)Φ2 for (λIn − A; C),
+functional dimension q0 satisfying condition (A) is represented                                  
+by at least one such choice of (J, Θ, K).                                        λIn−p − LAΦ2                                
+                                                                   Y = Y2 :=                         for (λIn − A); CA; C) .
+  By Theorem 4, a member of this family also satisfies                               CAΦ2
+condition (S) if and only if                                                                             
+                                                                          In −X         X Y             0 Y
+                                                                  Since                            =             has rank p +
+            rank PL (λ) = rank H,          ∀λ ∈ C.                         0     Ip     Ip 0            Ip 0
+                                                                  rank(Y ) for any Y , setting Y = Y1 gives rank(λIn−A; C) =
+Hence a functional observer of order q0 exists if and only if
+                                                                  p + rank(Y1 ), and setting Y = Y2 gives rank L(λIn −
+at least one choice of (J, Θ, K) satisfies this condition.                   
+   If h = 0, the condition holds automatically, as shown above.   A); CA; C = p + rank(Y2 ).
+If h > 0, the preceding maximal-minor argument shows that           It remains to show rank(Y1 ) = rank(Y          2) for ev-
+it is equivalent to (25).                                                                                             C
+   Remark 4: Theorem 5 is stated for arbitrary observer-          ery λ. Left-multiplying Y1 by the nonsingular            gives
+                                                                                                                    L
+pole assignment. If only asymptotic convergence is required,           −CAΦ2
+the same result holds with the spectral test restricted to                            , which is Y2 with its two row blocks
+                                                                    λIn−p − LAΦ2
+rank PL (λ) = rank H, ∀λ ∈ C with ℜ(λ) ≥ 0. Thus an               swapped and the first negated. Since row-block swaps and
+T. FERNANDO:                                                                                                                                     15
+
+                                       
+                                        C       
+                                                                            A family of minimum condition-(A) augmentations is
+sign changes do not affect rank, rank         Y1 = rank(Y2 );
+                                         L
+                                                                                     −2          3       1     0      −2              0      1        0
+                                                                                                                                                   
+             C                          C       
+and since        is nonsingular, rank         Y1 = rank(Y1 ).                     −7            8       3     0      −6              0      2        0
+             L                          L                                 La,b =                                                                         ,
+                                                                                  −4a − 1     6a + 2    2a     0    −4a − 1          −a   2a + 2      0
+Hence rank(Y1 ) = rank(Y2 ), the two original ranks coincide                       2 − 4b     6b + 1    2b     −1    −4b             −b   2b + 3      0
+for every λ, and (27) follows.
+   Remark 5 (Constructive decision procedure): The preced-
+                                                                                                       a, b ∈ R,
+                                         Prapply the global
+ing results yield a finite procedure. First,
+rank-retention rule to determine q0 =        j=1 ηj . Construct           with rank(La,b ) = 4. Every member satisfies condition (A).
+the complete minimum condition-(A) family and recover the                   For this family, the maximal minors of the reduced spectral
+corresponding augmented functional matrices as in Sections V-             pencil, up to a common nonzero factor, are
+C and V-D. For each admissible representative, form
+                                                                          λ+5, −(λ+5)2 , (λ+5)3 −a(λ+5)−b, − a(λ+5)+b .
+                                                                                                                                     
+           H = LJ (Θ)NCA ,                F = LJ (Θ)ANCA ,
+                                                                          Consequently,
+and test
+            rank(λH − F ) = rank H,                    ∀λ ∈ C.                         La,b satisfies (S)       ⇐⇒         b ̸= 0.
+
+An observer of order q0 exists if and only if this test holds for         In particular, the chain augmentation L0,0 satisfies condi-
+at least one admissible pair (J, Θ). Once such an augmentation            tion (A) but fails condition (S) at λ = −5, whereas L0,1
+is found, the observer parameters can be constructed using the            satisfies both conditions. Therefore, by Theorem 5,
+procedure in [6], with the functional matrix L therein replaced
+                                                                                                 νmin = q0 = 4.
+by LJ (Θ).
+                                                                          Thus, spectral failure of one minimum condition-(A) augmen-
+                     VII. E XAMPLE                                        tation does not preclude another augmentation of the same
+  Consider the system (1) with n = 8, p = r = 2, and                      dimension from yielding a minimum-order observer.
+     −14            3     −4        5       −1       −1    1      0        It is also instructive to compare this result with the con-
+      −3            5      3       −2       −6        0    8     0      structive procedure of Darouach and Fernando [21]. For q =
+      22
+                   −17    1        −9        8       3    −11     0    4, the corresponding case is k = 1 and µ = r = 2.
+      9            −11    −2       −6       7         1   −5     0      For the present example, condition (43) of [21] fails for
+   A=                                                               ,
+      21           −2     12       −14      −6       3     2      0     every choice of N , so that procedure proceeds to the next
+                           −1                         −5
+                                                                    
+      0             1               0        0             3      0
+     
+       10           −9      1       −3        5       1    −10     0
+                                                                         admissible order. This can be certified directly: the vector
+        0            0      0        0        0       0     0     −1      w = (2, 0, −6, −3, −6, 0, −2, 0)T satisfies
+                                                                                              
+                          B = e1         e2 + e8 ,                                          C                 
+                                                                                         CA  w = 0,           L
+                                                                                                                    w = 0,
+                2   −3          0        0    2   0    −4     0                               2                LA
+           C=
+               −1 −10           −3       2    5   0    −10    0
+                                                                  ,                       CA
+                                                                                                                                   
+                
+                  −2 3          1    0       −2   0    1   0
+                                                            
+                                                                                   2           T                           2         L
+             L=                                               ,           yet LA w = (1, 1) ̸= 0; since any row of LA − N
+                  −7 8          3    0       −6   0    2   0                                                                      LA
+                                                                                            C
+ where ei is the i-th standard basis vector of R8 . The eighth            lying in row  CA  would have to annihilate w, no N can
+state is decoupled from, and unobserved by, the remaining                                 CA2
+seven, so that (A, C) is unobservable while the first seven               satisfy condition (43). The minimum-order characterization
+rows and columns reproduce the finite-dimensional subsystem               developed here complements that construction by showing,
+examined below.                                                           through the complete family of minimum condition-(A) aug-
+   The functional observability indices are (η1 , η2 ) = (3, 1),          mentations, that a spectrally feasible fourth-order realization
+and hence                                                                 nevertheless exists.
+                      q0 = η1 + η2 = 4.                                      To construct such a realization, we apply the functional-
+                                                                          observer design procedure of Darouach [6] to L = L0,1 , with
+The conditions for the existence of an order-r functional                 the functional matrix L therein replaced by L. Choosing the
+observer in [6] are not satisfied, and (A, C) is unobservable,            eigenvalues of N as σ(N ) = {−2, −3, −4, −6}, yields
+with n0 = rank OC = 7 < n = 8. Thus,
+                                                                                      −5    11   1        0           −50            −1
+                                                                                                                                     
+
+           r = 2 < q0 = 4 < n0 − p = 5 < n − p = 6,                                  0     0    1       0          −20            −1
+                                                                             ẇ(t) =                         w(t) +                      y(t)
+                                                                                       0    −5   −5       1          31            0 
+so the minimum dimension permitted by condition (A) is                                 1    −6    0      −5            19            0
+strictly between the functional dimension r and the functional-
+                                                                                                 20          −30
+                                                                                                                
+observability endpoint n0 − p, which itself lies strictly below                                              −7 
+                                                                                                3
+the (here inapplicable) reduced-order Luenberger dimension                                    +                   u(t),
+                                                                                                 −12           7 
+n − p.                                                                                           −14          25
+16
+
+
+
+with                                                                              [9] D. C. Huong and H. Trinh, “Dynamic event-triggered distributed interval
+                                  −11           0
+                                                 
+                                                                                      functional observers for interconnected systems,” Asian Journal of
+                                 −5           0                                     Control, vol. 25, pp. 2194–2203, doi: https://doi.org/10.1002/asjc.2890,
+                 \
+                 Lx(t) = w(t) +                    y(t).
+                                   5           −1                                    2023.
+                                   6           0                                 [10] Y. Zhang, R. Cheng, and Y. Xia, “On the structural output controllability
+                                                                                      and functional observability of undirected networks,” Automatica, vol.
+                     \ −→ Lx(t). Moreover, since the
+ Since N is Hurwitz, Lx(t)                                                            173, Art. no. 112063, 2025.
+first two rows of L coincide with L, the desired functional                      [11] Y. Zhang, R. Cheng, and Y. Xia, “Observability blocking for functional
+                                                                                      privacy of linear dynamic networks,” in Proc. 62nd IEEE Conf. on
+estimate is                                                                           Decision and Control (CDC), 2023, pp. 7469 7474.
+                                                            
+                                       w1 (t)    −11        0                   [12] A. N. Montanari, C. Duan, L. A. Aguirre, and A. E. Motter, “Functional
+       ẑ(t) = I2        \=
+                      0 Lx(t)                  +                 y(t).                observability and target state estimation in large-scale networks,” Pro-
+                                        w2 (t)    −5         0
+                                                                                      ceedings of the National Academy of Sciences of the United States of
+ Neither the Darouach nor the Luenberger observer exists here,                        America, vol. 119, no. 1, e2113750119, Jan. 2022.
+yet the minimum-order q0 observer proposed in this paper                         [13] A. N. Montanari, C. Duan, A. E. Motter, “Duality between controllability
+                                                                                      and observability for target control and estimation in networks”, IEEE
+does, as constructed explicitly above.                                                Trans. Autom. Control, 2025, doi: 10.1109/TAC.2025.3552001.
+                                                                                 [14] I. Krauss, V. G. Lopez, and M. A. Müller, “On Sample-Based Functional
+                     VIII. C ONCLUSION                                                Observability of Linear Systems,” IEEE Control Systems Letters, pp. 1-
+                                                                                      1, doi: http://dx.doi.org/10.1109/LCSYS.2025.3582512, 2025.
+   This paper has developed a general minimum-order func-                        [15] S. Muntwiler, J. Köhler, and M. N. Zeilinger, “Nonlinear functional
+tional observer framework that contains the classical Darouach                        estimation: Functional detectability and full information estimation,”
+functional observer and the reduced-order Luenberger observer                         Automatica, vol. 171, 2025, Art. no. 111945.
+                                                                                 [16] C. Kravaris and S. Venkateswaran, “Functional observers with linear
+as special cases. The minimum functional dimension per-                               error dynamics for nonlinear systems,” Systems & Control Letters,
+mitted by the algebraic condition (A) was characterized by                            vol. 157, p. 105021, 2021.
+the functional observability indices, and the complete family                    [17] T. Fernando, H. Trinh, L. Jennings, “Functional Observability,” Pro-
+                                                                                      ceedings of the 2010 Fifth International Conference on Information
+of augmentations attaining this dimension was determined.                             and Automation for Sustainability (ICIAfS), Colombo, Sri Lanka, 2010,
+Necessary-and-sufficient spectral feasibility conditions were                         pp. 421-423, doi: 10.1109/ICIAFS.2010.5715662.
+then established for determining whether      the minimum ob-                    [18] T. Fernando, H. Trinh, L. Jennings, “Functional observability and the
+                                   Pr                                                 design of minimum order linear functional observers”, IEEE Trans.
+server order is νmin = q0 =           j=1 η j ; considering the                       Autom. Contr., 55 (5), pp. 1268-1273, 2010.
+complete family is essential, since one minimum condition-                       [19] T. Fernando, “Unified Eigenvalue–Eigenspace Criteria for Functional
+(A) augmentation may fail condition (S) while another aug-                            Properties of Linear Systems and a Generalized Separation Principle,”
+                                                                                      https://arxiv.org/abs/2602.14909v2, 2026.
+mentation of the same dimension satisfies it.                                    [20] L. Jennings, T. Fernando, H. Trinh, “Existence conditions for functional
+   The general result recovers the Darouach observer and its                          observability from an eigenspace perspective”, IEEE Trans. Autom.
+necessary-and-sufficient existence conditions when q0 = r,                            Contr., 56 (12), pp. 2957-2961, 2011.
+                                                                                 [21] M. Darouach and T. Fernando, “On functional observability and func-
+and the reduced-order Luenberger observer and its classical                           tional observer design”, Automatica, vol. 173, 2025, Art. no. 112115.
+observability condition when q0 = n−p. More generally, when
+r < q0 < n − p and spectral feasibility holds, the framework                                                      B IOGRAPHY
+yields a minimum-order functional observer of intermediate
+order that may exist even when neither classical observer is                                          Tyrone Fernando received his B.E.
+available.                                                                                            (Hons.) and Ph.D. degrees in Electrical
+                                                                                                      Engineering from the University of Mel-
+                                R EFERENCES                                                           bourne, Victoria, Australia, in 1990 and
+                                                                                                      1996, respectively. In 1996, he joined
+                                                                                                      the Department of Electrical, Electronic
+ [1] D. G. Luenberger, “Observers for multivariable systems,” IEEE Trans.
+     Autom. Control, vol. AC-11, no. 2, pp. 190–197, Apr. 1966.
+                                                                                                      and Computer Engineering, University of
+ [2] T. E. Fortmann and D. Williamson, “Design of a low order observer for                            Western Australia (UWA), Crawley, WA,
+     linear feedback control laws,” IEEE Trans. Autom. Control, vol. AC-17,                           Australia, where he currently holds the
+     no. 3, pp. 301–308, Jun. 1972.
+ [3] P. Murdoch, “Observer design of a linear functional of the state vector,”
+                                                                                                      position of Professor of Electrical Engi-
+     IEEE Trans. Autom. Control, vol. AC-18, no. 3, pp. 308–310, Jun. 1973.      neering. He previously served as Associate Head and Deputy
+ [4] K. Furuta and S. Kawaji, “Linear functional observer with possible          Head of the department from 2008 to 2010.
+     minimal dimension,” IEEE Trans. Autom. Control, vol. AC-22, no. 6,
+     pp. 977–980, Dec. 1977.
+                                                                                    Prof. Fernando is currently the Head of the Power and
+ [5] H. Trinh, T. D. Tran, and S. Nahavandi, “Design of scalar functional        Clean Energy Research Group at UWA. He has provided
+     observers of order less than ν − 1,” International Journal of Control,      professional consultancy to Western Power on the integration
+     vol. 79, no. 12, pp. 1654–1659, 2006.
+ [6] M. Darouach, “Existence and design of functional observers”, IEEE
+                                                                                 and management of distributed energy resources in the electric
+     Trans. Autom. Contr., 45(5), pp. 940-943, 2000.                             grid. In recognition of his professional contributions, he was
+ [7] K. Kumar, A. Prakash, S. K. Parida, S. Ghosh, and C. Kumar, “A              named the Outstanding WA IEEE PES/PELS Engineer in
+     novel multi-functional observer based distributed WADC for large power
+     system using modified decoupled control approach,” IEEE Transactions
+                                                                                 2018. His research interests include theoretical control, ob-
+     on Power Systems, vol. 39, no. 5, pp. 6662–6674, doi: 10.1109/TP-           server design, and power system stability and control. He has
+     WRS.2024.3351369, 2024.                                                     received multiple teaching awards from UWA in recognition
+ [8] H. H. Alhelou, M. E. H. Golshan, and N. D. Hatziargyriou, “A
+     decentralized functional observer based optimal LFC considering un-
+                                                                                 of his contributions to control systems and power systems
+     known inputs, uncertainties, and cyber-attacks,” IEEE Transactions          education.
+     on Power Systems, vol. 34, no. 6, pp. 4408–4417, doi: 10.1109/TP-
+     WRS.2019.2916558, 2019.
+

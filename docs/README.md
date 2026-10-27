@@ -1,0 +1,18 @@
+# docs/ — 严谨内容
+
+> **规则**：本目录只放**定义**与**已证命题**（纸面证明或 Lean 检查）。
+> Python 实例复核**不算证明**，一律放在 `proof/<claim>/verify.py`，不在本目录。
+
+| 文件 | 内容 | 等级 |
+|---|---|---|
+| [00_problem.md](00_problem.md) | 问题、$(5a)/(5b)$、已确认的等价形式、与文献的对应 | 定义 / 已证 |
+| [01_notation.md](01_notation.md) | 全部记号 | 定义 |
+| [02_theorems_proven.md](02_theorems_proven.md) | 已证命题索引（含证明与等级） | 已证 / Lean |
+| [03_theorems_cited.md](03_theorems_cited.md) | 引用的文献定理（7 条） | 引用 |
+| [04_structure.md](04_structure.md) | 主分解、算术侧（$P$）、已证的层结论、与 $q1$ 的关系 | 已证 |
+| [05_open_questions.md](05_open_questions.md) | 5 个真开放问题（Q1 是主问题） | 开放 |
+| [06_glossary.md](06_glossary.md) | 术语表 | 定义 |
+
+**不在本目录的**：经验数据（在 `workspace/q1_false/notes_data_shapes.md`）、
+被推翻的命题（在 `proof/refuted/`）、尝试记录（在 `workspace/*/attempts/`）、
+Python 复核（在 `proof/<claim>/verify.py`）。

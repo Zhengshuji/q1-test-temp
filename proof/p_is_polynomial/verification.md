@@ -1,0 +1,61 @@
+# $P$ 的验证
+
+## 5. 验证
+
+### 5.1 Lean 4（机器验证，`lake build MyProof.PRecursion` → 9054 jobs, 0 error）
+
+文件：WSL `~/WorkSpace/lean4/MyProof/MyProof/PRecursion.lean`；Windows 备份 `tools/lean/PRecursion.lean`（逐字节一致）。
+
+| 定理 | 内容 |
+|---|---|
+| `comapSubtypeEquiv` | `comap U.subtype M ≃ U ⊓ M` |
+| `finrank_map_mkQ_add` | $\dim(\pi U)+\dim M=\dim(U\sqcup M)$ |
+| `dim_lower_quotient` | **$({\ge})$ 一半**：$\dim T+\dim(\pi U)\le\dim U$ |
+| `bot_admissible` | 递归基 |
+| `induced` | \(\Phi'\) 良定义 |
+| `admissible_image` | 可行性下降到商实例 |
+| `exists_section` | 商的线性截面存在 |
+| `section_image` | $s''U'$ 映满 $U'$ 且与 $M$ 交零 |
+| **`lift_admissible`**（`PRecursionLift.lean`）| **$({\le})$ 的构造步**：给定 $\sigma$，$U=T\sqcup(s+\sigma)''U'$ 可行且 $\dim U=\dim T+\dim U'$ |
+| **`exists_lift_of_range_le`**（`PRecursionSigma.lean`）| **$\sigma$ 存在性的可复用核心**：$\operatorname{range}g\le\operatorname{range}\psi\Rightarrow$ $g$ 沿 $\psi$ 提升 |
+
+**未做**：$\sigma$ 存在性中唯一剩下的区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$（解包 level-1 可行性），以及递归迭代本身。
+
+### 5.2 数值
+
+| 对拍 | 结果 |
+|---|---|
+| $\mathbb F_5$ 穷举（$n=4,5,6$） | $29/29$ |
+| $\mathbb Q$ 精确实现 `c195_P_q.py` vs $\mathbb F_p$ 穷举（$p=5,7,11$） | 无一个 $P_{\mathbb F_p}>P_{\mathbb Q}$（单向不等式全部成立）|
+| $\mathbb Q$ 网格穷举 vs 算法 | $11/12$；1 例解释为可行集无 $\mathbb Q$-点（算法给的是 $\mathbb C$ 上的值，正是 $q1$ 所需）|
+| **见证构造** `c197_P_witness.py`（$n=4,5,6$）| **$36/36$**：每个 $P$ 值都附一个 $W$，精确满足 $\dim W=P$、$AW\subseteq W+B$、$W\supseteq S$ |
+
+---
+
+## 7. 诚实清单
+
+| 断言 | 等级 |
+|---|---|
+| 定理 1（下界）| 已证 |
+| 定理 2（递归等式）| 已证（两方向）|
+| 算法 $O(n^4)$ | 已证（由定理 2 + 终止性）|
+| $\rho_{ci}=P(T,B,U_0)$ 可算 | 已证（由定理 2）|
+| Lean 9 条（`PRecursion` + `PRecursionLift`）| 机器验证 |
+| `exists_lift_of_range_le`（`PRecursionSigma`）| 机器验证（$\sigma$ 存在性的通用核心）|
+| $({\le})$ 的构造（给定 $\sigma$）| 机器验证（`lift_admissible`）|
+| $({\le})$ 的 $\sigma$ 存在性 | 纸面已证，Lean **未做** |
+| 数值对拍 | 精确验证（非证明）|
+| $q1$ 的复杂度 | **开放** |
+
+---
+
+## 8. 复现
+
+```bash
+# Lean（WSL）
+wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake build MyProof.PRecursion'
+
+# 有理精确算法 + 对拍
+python tools/p_algorithm/c195_P_q.py
+python tools/p_algorithm/c195_P_q.py --n 5
+```

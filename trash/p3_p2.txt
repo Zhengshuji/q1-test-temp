@@ -1,0 +1,85 @@
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010                                                                                         1269
+
+
+
+concept of Functional Observability/Detectability and shows that the                                z^(t) = w(t) + Ey (t)                                (2b)
+well-known concept of Observability/Detectability is a special case of
+Functional Observability/Detectability.                                          where w(t) 2 r . The problem to be solved in this technical note is
+   This technical note is organized as follows: Section II details the           the design of a minimum-order linear functional observer of the form
+notations used in the technical note, Section III provides a statement           (2a)–(2b) with arbitrary poles, i.e., determining matrices H , E , J and
+of the problem. Section IV presents the methodology, here it is shown            N with arbitrary eigenvalues and r minimum, such that z^(t) ! z (t)
+that in some instances it is necessary to estimate extra linear functions        as t ! 1 for any x(0), w(0) and u(t).
+in order to estimate the desired linear functions. In Section V, the main
+results of the technical note are presented. Two numerical examples are                                     IV. METHODOLOGY
+presented in Section VI and a conclusion is given in Section VII. The
+proofs for all the Lemmas and Theorems in the technical note can be                The observer error is e(t) = z (t) 0 z^(t) and error dynamics can be
+found in Appendix.                                                               written as
+
+                                                                                 e_ (t) = N e(t) + (LA 0 ECA 0 N L + N EC 0 JC ) x(t)
+                          II. NOTATION
+                                                                                                                              LB 0 ECB 0 H ) u(t):        (3)
+  A basis for a subspace of n is a set of row vectors fq1 ; . . . ; qb g
+                                                                                                                          +(
+
+
+                                                          q1
+                                                    ..                              Theorem 1: e(t) ! 0 as t ! 1 for any x(0), w(0) and u(t) iff N
+while the matrix of the basis vectors is the matrix  . . We will also            is Hurwitz and
+                                                   qb
+use the notation [[ ]] to mean a matrix of row basis vectors for the                            LA 0 ECA 0 N L + N EC 0 JC = 0;                          (4a)
+subspace . The row space of a matrix is written using the symbol R                                                      LB 0 ECB 0 H = 0:                (4b)
+                    R(M ) = f :  = M; 8 g:
+                                                                                    Theorem 2 [16]: There exists a r-order linear functional observer
+The (row) nullspace of a matrix is written using the symbol N
+                                                                                 (2a)–(2b) with arbitrary poles such that z^(t) is an asymptotic estimate
+                          N (M ) = f : M = 0g:                                 of z (t) for any x(0), w(0) and u(t) iff the following two conditions
+                                                                                 (5a) and (5b) are satisfied:
+The perpendicular subspace to a subspace          say,     n is defined as                                             LA
+                                                                                                                                      CA
+                ? = f :  = n ; h; i = 0; 8  2 g                                     Condition 1 :      rank
+                                                                                                                        CA
+                                                                                                                             = rank   C  ;               (5a)
+                                                                                                                         C
+                                                                                                                                       L
+where h1; 1i is an inner product. We will also use I to represent the iden-                                              L
+tity matrix of appropriate dimensions and (1)t to represent the transpose                                               sL 0 LA          CA
+of (1), rank(1) to represent the rank of (1), eig(1) to represent the set                Condition 2 :      rank           CA     = rank C          ;
+of eigenvalues of (1), rows(1) and cols(1) to represent the number of                                                      C              L
+rows of (1) and the number of columns of (1) respectively. Further-                                         s2      :                                    (5b)
+more, bincoe (n; k) is the binomial coefficient and it is the number
+of k -element subsets (the k -combinations) of an n-element set.
+                                                                                    Once the observer existence conditions (5a) and (5b) are satisfied,
+                       III. PROBLEM STATEMENT                                    then an observer of order r can be designed in a straightforward way
+                                                                                 as detailed in [16]. In [16], Condition 2 considers s 2 , <(s)  0,
+  Consider a linear time-invariant system described by
+                                                                                 however if we consider s 2 instead of s 2 , <(s)  0 in Condition
+                           x_ (t) = Ax(t) + Bu(t);                       (1a)    2, then the observer can have arbitrary stable poles as opposed to just
+                                                                                 stable poles. Since r represents the order of the observer, and also r
+                           y (t) = Cx(t);                                (1b)    represents the number of rows in L (which includes L0 ), the problem of
+                          z0 (t) = L0 x(t)                               (1c)    designing the minimum-order observer reduces to finding the smallest
+                                                                                 L, that is, L with the least number of rows, that satisfies Condition 1
+where x(t) 2 n , u(t) 2 m and y (t) 2 p are the state, input                     and Condition 2. If the two conditions are satisfied when L = L0 then
+and the output vectors, respectively. z0 (t) 2 r is the vector to be             the order of the observer is r , and is the lowest possible order that can be
+estimated. A 2 n2n , B 2 n2m , C 2 p2n and L0 2 r2n are                          had, because a dynamic observer of order less than r cannot estimate r
+known constant matrices. Without loss of generality, it is assumed that          linearly independent functions. However, if the two conditions are not
+                                             C                                   satisfied when L = L0 then the lowest possible order is greater than r ,
+rank( C ) = p, rank(L0 ) = r and rank               = (  p + r). It is assumed
+                                             L0                                  and the minimum order is equal to the number of rows of the smallest
+without loss of generality that there are no stable uncontrollable states
+                                                                                 L that satisfies the two conditions. This technical note shows how to
+in the system because the asymptotic value of uncontrollable but stable
+                                                                                 find the smallest L.
+states are zero, those states play no part in an asymptotic estimation of
+z0 (t), and if present, those states can be removed from the system and
+the function z0 (t).                                                                                        V. MAIN RESULTS
+                  z0 (t)                       r                                                                                           C
+   Let z (t) =             = Lx(t), z (t) 2       be functions that can be         Consider the matrices T~1 and T~2 such that T~1 =               and T~2 =
+                 z1 (t)                                                                                                                     CA
+estimated using a functional observer of order r (where r is in the range       T1
+                                                                                   ~
+
+r  r  n) of the form (2a)–(2b) below                                                 : Let T1 , T2 and T3 as follows:
+                                                                                  L
+
+                  w_ (t) = N w(t) + Jy (t) + Hu(t);                      (2a)                                T1 =        R(T~1 )   ;                      (6)
+

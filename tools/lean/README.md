@@ -1,0 +1,41 @@
+# Lean 4 备份（P 的递归定理）
+
+## 环境
+
+| 项 | 值 |
+|---|---|
+| 位置（WSL）| `/home/zsj/WorkSpace/lean4/MyProof` |
+| 工具链 | `leanprover/lean4:v4.35.0` + Mathlib（预构建，约 7.1 GB olean）|
+| 单文件编译 | `cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake env lean MyProof/PRecursion.lean` |
+| 模块构建 | `lake build MyProof.PRecursion` |
+
+本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
+按项目纪律 #7：Lean 文件用 `write` 工具写。
+
+## 机器验证的内容（9 条，编译退出码 0，0 error）
+
+| 定理 | 内容 |
+|---|---|
+| `comapSubtypeEquiv` | 线性等价 `comap U.subtype M ≃ U ⊓ M` |
+| `finrank_map_mkQ_add` | `dim (π U) + dim M = dim (U ⊔ M)` |
+| `dim_lower_quotient` | **递归 $({\ge})$ 一半**：`T ≤ U`、`T ≤ M` ⟹ `dim T + dim (π U) ≤ dim U` |
+| `bot_admissible` | `T = ⊥` 时 `U = ⊥` 可行（递归基）|
+| `induced` | **level-1 映射良定义**：`Φ' = induced Φ M` |
+| `admissible_image` | **可行性下降**：可行 `U` 的像在商实例中可行 |
+| `exists_section` | 商的线性截面存在（`mkQ M ∘ s = id`）|
+| `section_image` | 提升副本 `s '' U'` 满足 `π (s '' U') = U'` 且 `s '' U' ⊓ M = ⊥` |
+| **`lift_admissible`**（`PRecursionLift.lean`）| **$({\le})$ 的构造步**：给定 $\sigma$，$U=T\sqcup(s+\sigma)''U'$ 可行且 $\dim U=\dim T+\dim U'$ |
+| **`exists_lift_of_range_le`**（`PRecursionSigma.lean`）| **$\sigma$ 存在性的可复用核心**：若 $\operatorname{range}g\le\operatorname{range}\psi$，则 $g$ 沿 $\psi$ 提升为线性映射 |
+
+## 尚未机器验证
+
+**$\sigma$ 存在性里唯一剩下的一步**：区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$
+（即把 level-1 可行性"$U'$"解包成"$\pi(\Phi(su))\in U'+C'$"）。
+纸面证明见 `P_THEOREM.md` §3；Lean 里的通用水准（`exists_lift_of_range_le`）已就位。
+（另有：递归迭代本身与 $O(n^4)$ 算法的形式化。）
+
+## 数值对拍（独立于 Lean）
+
+* `tools/p_algorithm/c195_P_q.py`：$\mathbb Q$ 上的精确递推算法，与 $\mathbb F_p$ 穷举（$p=5,7,11$）比较 → 无一个 $P_{\mathbb F_p} > P_{\mathbb Q}$（理论要求的单向不等式全部成立）。
+* 网格穷举（$\mathbb Q$ 上，$\{-1,0,1\}$ 整数向量张成）与算法值 $11/12$ 一致；唯一不一致的实例未在网格中找到 $P_{\text{alg}}$ 维的见证，原因是可行集在 $\mathbb P^3$ 中的代数集可能**没有 $\mathbb Q$-点**——算法只做秩运算，给出的是代数闭域（$\mathbb C$）上的值，这正是 $q1$ 需要的。
+* 早期的 $\mathbb F_5$ 穷举对拍：$n=4,5,6$ 共 $29/29$。

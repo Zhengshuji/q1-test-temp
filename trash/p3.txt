@@ -1,0 +1,588 @@
+1268                                                                                    IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010
+
+
+
+    [5] W. Ren and E. Atkins, “Distributed multi-vehicle coordinated control            Functional Observability and the Design of Minimum
+        via local information exchange,” Int. J. Robust Nonlin. Control, vol. 17,               Order Linear Functional Observers
+        no. 10–11, pp. 1002–1033, Jul. 2007.
+    [6] S. E. Tuna, LQR-Based Coupling Gain for Synchronization of Linear                Tyrone Lucius Fernando, Hieu Minh Trinh, and Les Jennings
+        Systems [Online]. Available: http://arxiv.org/abs/0801.3390
+    [7] C. Q. Ma, T. Li, and J. F. Zhang, “Linear quadratic decentralized dy-
+        namic games for large population discrete-time stochastic multi-agent
+        systems,” (in Chinese) J. Syst. Sci. Math. Scis., vol. 27, no. 3, pp.           Abstract—The design of a minimum-order linear functional observer
+        464–480, Jun. 2007.                                                          for linear time-invariant systems has been an open problem for over four
+    [8] C. Q. Ma, T. Li, and J. F. Zhang, “Consensus control for leader-fol-         decades. This technical note provides a solution to this problem. The
+        lowing multi-agent systems with measurement noises,” J. Syst. Sci.           technical note also introduces the concept of Functional Observability/De-
+        Complexity, vol. 23, no. 1, pp. 34–39, Feb. 2010.                            tectability and shows that the well-known concept of Observability/De-
+    [9] Z. Qu, J. Wang, and A. H. Richard, “Cooperative control of dynamical         tectability is a special case of Functional Observability/Detectability.
+        systems with application to autonomous vehicles,” IEEE Trans. Autom.            Index Terms—Functional detectability, functional observability, func-
+        Control, vol. 53, no. 4, pp. 894–911, May 2008.                              tional observers, minimum order observers.
+   [10] Y. Zhang and Y. P. Tian, “Consentability and protocol design of multi-
+        agent systems with stochastic switching topology,” Automatica, vol. 45,
+        no. 5, pp. 1195–1201, May 2009.                                                                          I. INTRODUCTION
+   [11] Y. Liu and K. M. Passino, “Cohesive behaviours of multiagent systems
+        with information flow constraints,” IEEE Trans. Autom. Control, vol.             Linear functional observers estimate linear functions of the state
+        51, no. 11, pp. 1734–1748, Nov. 2006.                                        vector of a system without estimating all the individual states. Such
+   [12] N. E. Leonard and E. Fiorelli, “Virtual leaders, artificial potentials and   functional estimates are useful in feedback control system design be-
+        coordinated control of groups,” in Proc. IEEE Conf. Decis. Control,          cause the control signal is often a linear combination of the states, and
+        Orlando, FL, Dec. 2001, vol. 3, pp. 2968–2973.
+                                                                                     it is possible to utilize a linear functional observer to directly estimate
+   [13] Z. Y. Lin, B. Francis, and M. Maggiore, “Necessary and sufficient
+        graphical conditions for formation control of unicycles,” IEEE Trans.        the feedback control signal. The concept of linear functional observers
+        Autom. Control, vol. 50, no. 1, pp. 121–127, May 2005.                       has been around for more than four decades [1]. Yet to date, a method
+   [14] J. W. Brewer, “Kronecker products and matrix calculus in system              for designing a minimum-order linear functional observer has not been
+        theory,” IEEE Trans. Circuits Syst., vol. 25, no. 9, pp. 772–781, Sep.       reported and this has remained an open problem [2]–[12] until now.
+        1978.                                                                            For a long time, it was understood that an observer that estimates
+   [15] V. L. Syrmos, C. T. Abdallah, P. Dorato, and K. Grigoriadis, “Static
+        output feedback: A survey,” Automatica, vol. 33, no. 2, pp. 125–137,
+                                                                                     linear functions of the state vector can have a lower order than that
+        Feb. 1997.                                                                   would be required to estimate the entire state vector. The concept of
+   [16] Z. Cheng and S. Ma, Linear System Theory. Beijing, China: Science            estimating linear functions was first explored by Luenberger [1]. Fol-
+        Press, 2006.                                                                 lowing the pioneering work of Luenberger [1], several other methods
+   [17] C. Q. Ma, “System Analysis and Control Synthesis of Linear Multi-            for solving single-functional and multi-functional observers were pre-
+        Agent Systems,” Ph.D. dissertation, Academy of Mathematics and               sented [2]–[16]. Darouach in [16] reported necessary and sufficient
+        Systems Science, Chinese Academy of Sciences, Beijing, China, Jul.
+        2009.
+                                                                                     conditions for the existence and the design of an r -order linear func-
+                                                                                     tional observer where r is the number of linear functions to be esti-
+                                                                                     mated. Conditions to assure minimality of observers are also reported
+                                                                                     in [17], however those minimality conditions cannot always be satis-
+                                                                                     fied, and hence a minimum observer structure cannot always be de-
+                                                                                     signed using previously reported results.
+                                                                                         Despite all the contributions related to linear functional observers
+                                                                                     made so far, the problem of designing a minimum-order linear func-
+                                                                                     tional observer remained unsolved for over four decades. This tech-
+                                                                                     nical note provides a solution to this problem. The proposed solution
+                                                                                     is based on recognizing: (i) Increasing the number of functions to be
+                                                                                     estimated increases the order of the observer by the same magnitude;
+                                                                                     and (ii) In order to estimate the desired linear functions, it is sometimes
+                                                                                     necessary to estimate extra linear functions as well as the desired linear
+                                                                                     functions. Consequently, the problem of designing a minimum-order
+                                                                                     linear functional observer is solved via finding the minimum number
+                                                                                     of extra linear functions that needs to be estimated. In solving the min-
+                                                                                     imum-order observer problem, the technical note also introduces the
+
+
+                                                                                        Manuscript received July 29, 2008; revised August 06, 2008. First published
+                                                                                     February 08, 2010; current version published May 12, 2010. Recommended by
+                                                                                     Associate Editor A. Ferrara.
+                                                                                        T. L. Fernando is with the School of Electrical, Electronic and Computer
+                                                                                     Engineering, University of Western Australia, Crawley, WA 6009, Australia
+                                                                                     (e-mail: tyrone@ee.uwa.edu.au).
+                                                                                        H. M. Trinh is with the School of Engineering, Deakin University, Geelong,
+                                                                                     VIC 3217, Australia (e-mail: hieu.trinh@deakin.edu.au).
+                                                                                        L. Jennings is with the School of Mathematics and Statistics, University of
+                                                                                     Western Australia, Crawley, WA 6009, Australia (e-mail: les@maths.uwa.edu.
+                                                                                     au).
+                                                                                        Digital Object Identifier 10.1109/TAC.2010.2042761
+
+                                                                  0018-9286/$26.00 © 2010 IEEE
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010                                                                                         1269
+
+
+
+concept of Functional Observability/Detectability and shows that the                                z^(t) = w(t) + Ey (t)                                (2b)
+well-known concept of Observability/Detectability is a special case of
+Functional Observability/Detectability.                                          where w(t) 2 r . The problem to be solved in this technical note is
+   This technical note is organized as follows: Section II details the           the design of a minimum-order linear functional observer of the form
+notations used in the technical note, Section III provides a statement           (2a)–(2b) with arbitrary poles, i.e., determining matrices H , E , J and
+of the problem. Section IV presents the methodology, here it is shown            N with arbitrary eigenvalues and r minimum, such that z^(t) ! z (t)
+that in some instances it is necessary to estimate extra linear functions        as t ! 1 for any x(0), w(0) and u(t).
+in order to estimate the desired linear functions. In Section V, the main
+results of the technical note are presented. Two numerical examples are                                     IV. METHODOLOGY
+presented in Section VI and a conclusion is given in Section VII. The
+proofs for all the Lemmas and Theorems in the technical note can be                The observer error is e(t) = z (t) 0 z^(t) and error dynamics can be
+found in Appendix.                                                               written as
+
+                                                                                 e_ (t) = N e(t) + (LA 0 ECA 0 N L + N EC 0 JC ) x(t)
+                          II. NOTATION
+                                                                                                                              LB 0 ECB 0 H ) u(t):        (3)
+  A basis for a subspace of n is a set of row vectors fq1 ; . . . ; qb g
+                                                                                                                          +(
+
+
+                                                          q1
+                                                    ..                              Theorem 1: e(t) ! 0 as t ! 1 for any x(0), w(0) and u(t) iff N
+while the matrix of the basis vectors is the matrix  . . We will also            is Hurwitz and
+                                                   qb
+use the notation [[ ]] to mean a matrix of row basis vectors for the                            LA 0 ECA 0 N L + N EC 0 JC = 0;                          (4a)
+subspace . The row space of a matrix is written using the symbol R                                                      LB 0 ECB 0 H = 0:                (4b)
+                    R(M ) = f :  = M; 8 g:
+                                                                                    Theorem 2 [16]: There exists a r-order linear functional observer
+The (row) nullspace of a matrix is written using the symbol N
+                                                                                 (2a)–(2b) with arbitrary poles such that z^(t) is an asymptotic estimate
+                          N (M ) = f : M = 0g:                                 of z (t) for any x(0), w(0) and u(t) iff the following two conditions
+                                                                                 (5a) and (5b) are satisfied:
+The perpendicular subspace to a subspace          say,     n is defined as                                             LA
+                                                                                                                                      CA
+                ? = f :  = n ; h; i = 0; 8  2 g                                     Condition 1 :      rank
+                                                                                                                        CA
+                                                                                                                             = rank   C  ;               (5a)
+                                                                                                                         C
+                                                                                                                                       L
+where h1; 1i is an inner product. We will also use I to represent the iden-                                              L
+tity matrix of appropriate dimensions and (1)t to represent the transpose                                               sL 0 LA          CA
+of (1), rank(1) to represent the rank of (1), eig(1) to represent the set                Condition 2 :      rank           CA     = rank C          ;
+of eigenvalues of (1), rows(1) and cols(1) to represent the number of                                                      C              L
+rows of (1) and the number of columns of (1) respectively. Further-                                         s2      :                                    (5b)
+more, bincoe (n; k) is the binomial coefficient and it is the number
+of k -element subsets (the k -combinations) of an n-element set.
+                                                                                    Once the observer existence conditions (5a) and (5b) are satisfied,
+                       III. PROBLEM STATEMENT                                    then an observer of order r can be designed in a straightforward way
+                                                                                 as detailed in [16]. In [16], Condition 2 considers s 2 , <(s)  0,
+  Consider a linear time-invariant system described by
+                                                                                 however if we consider s 2 instead of s 2 , <(s)  0 in Condition
+                           x_ (t) = Ax(t) + Bu(t);                       (1a)    2, then the observer can have arbitrary stable poles as opposed to just
+                                                                                 stable poles. Since r represents the order of the observer, and also r
+                           y (t) = Cx(t);                                (1b)    represents the number of rows in L (which includes L0 ), the problem of
+                          z0 (t) = L0 x(t)                               (1c)    designing the minimum-order observer reduces to finding the smallest
+                                                                                 L, that is, L with the least number of rows, that satisfies Condition 1
+where x(t) 2 n , u(t) 2 m and y (t) 2 p are the state, input                     and Condition 2. If the two conditions are satisfied when L = L0 then
+and the output vectors, respectively. z0 (t) 2 r is the vector to be             the order of the observer is r , and is the lowest possible order that can be
+estimated. A 2 n2n , B 2 n2m , C 2 p2n and L0 2 r2n are                          had, because a dynamic observer of order less than r cannot estimate r
+known constant matrices. Without loss of generality, it is assumed that          linearly independent functions. However, if the two conditions are not
+                                             C                                   satisfied when L = L0 then the lowest possible order is greater than r ,
+rank( C ) = p, rank(L0 ) = r and rank               = (  p + r). It is assumed
+                                             L0                                  and the minimum order is equal to the number of rows of the smallest
+without loss of generality that there are no stable uncontrollable states
+                                                                                 L that satisfies the two conditions. This technical note shows how to
+in the system because the asymptotic value of uncontrollable but stable
+                                                                                 find the smallest L.
+states are zero, those states play no part in an asymptotic estimation of
+z0 (t), and if present, those states can be removed from the system and
+the function z0 (t).                                                                                        V. MAIN RESULTS
+                  z0 (t)                       r                                                                                           C
+   Let z (t) =             = Lx(t), z (t) 2       be functions that can be         Consider the matrices T~1 and T~2 such that T~1 =               and T~2 =
+                 z1 (t)                                                                                                                     CA
+estimated using a functional observer of order r (where r is in the range       T1
+                                                                                   ~
+
+r  r  n) of the form (2a)–(2b) below                                                 : Let T1 , T2 and T3 as follows:
+                                                                                  L
+
+                  w_ (t) = N w(t) + Jy (t) + Hu(t);                      (2a)                                T1 =        R(T~1 )   ;                      (6)
+1270                                                                             IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010
+
+
+
+                           T2 =       R(T~2 ) ;                          (7)   In each iteration, the above procedure maximizes aj and minimizes bj
+                                                                               (see Lemma 1), hence the minimum L = Lj that satisfies Condition 1
+                                      L~ A
+                           T3 =                                          (8)   is obtained when
+                                       T2
+      ~ consist of rows of L such that L~ A does not belong to the row                                   R T3 = R T2 :
+                                                                                                                  j             j
+                                                                                                                                                              (17)
+where L
+space of T2 . Also let                                                         Let     be
+
+                             a = rank (T2 ) ;                            (9)                                 =          min         j                         (18)
+                             b = rank(T3 ) :                            (10)
+                                                                                                                  R(T )=R(T )
+                                                                               so L = L is the minimum L that satisfies Condition 1 and can be
+Condition 1 implies                                                            written as
+                           R(T3) = R(T2 ):                              (11)                                     L0           if    = 0,
+                                                                                                     L   =        L 01
+                                                                                                                                    > 0.                      (19)
+   A finite iteration, in j , is needed to increase the size of L when Con-                                       0 01        if
+
+dition 1 is not true. Let Lj be some linear functions that include L0 ,
+                                                                               So in each step of the finite iterative process (i.e., for each j ) the fol-
+now let aj , bj , T2j and T3j be the values of a, b, T2 and T3 respectively
+                                                                               lowing two tasks are performed starting with L = L0 :
+when L = Lj .
+                                                                                   I. Include vectors to L so that a is increased but b is not (Lemma
+   Lemma 1: Let L = Lj and also let 8j and 9j have bj columns
+                                                                                       1 suggests how to do this).
+each, such that
+                                                                                  II. For the new L obtained in step I above compute T3 and T2 , if T3
+                                               T3j A                                   and T2 spans the same space then let L = L and the iterative
+                   [ 8j 9j ] = N                T3j
+                                                                        (12)
+                                                                                       process stops, otherwise to the resulting L from step I, include
+                                                                                       the rows of LA that do not belong to T2 and continue with the
+and also let 2j (with number of columns equal to number of rows of                     iteration.
+8j ) and 4j such that                                                             It should be noted that in each iterative step there is no choice in the
+                                                                               vectors that can be included in L except for choosing a linear combina-
+                 [ 2j 4j ] = N 8j T3
+                                          j
+                                                  :           (13)             tion of those vectors that can be included as identified in steps I and II
+                                               T2j
+                                                                               of the iterative process. Now we consider satisfying Condition 1 when
+Iff a vector q belongs to the row space of 0j                                  a < a = b n.                             ?
+                                                               ?                  Lemma 2: Let X2 =          R T2             and 7ji be a matrix formed by
+              0j = R 8j T3 \ R 2j 8j T3
+                                  j                        j
+                                                                               taking j left eigenvectors of X2 AX2t and then post multiplied by X2 ,
+                  = R(2j )? 8j T3j                                                          0
+                                                                               there are (n a ) choose j possibilities (i.e., bincoe (n a ; j ) many  0
+                                                                        (14)
+                                                                               possibilities) for 7ji , so i 2f                         0
+                                                                                                             1; . . . ; bincoe (n a ; j ) . Condition  g
+             Lj                                                                1 is satisfied for a = b = a           + j iff L = 6 L7i             where 6 is any
+then L =           will increase aj by 1 for each q up to aj + rank(0j )                                                                    j
+              q                                                                non-singular square matrix of appropriate dimensions.
+but will not increase bj .                                                         Lemma 3: If Condition 1 is satisfied, but Condition 2 is not satisfied
+   So Lemma 1 chooses a set of vectors from the space of rows of T3 ,          for some L, then including a row vector in L from the row space of C
+with no subspace entirely within the space of the rows of T2 and which         cannot satisfy Condition 2.
+map to the space of rows of T3 under A. To satisfy Condition 1 when                Lemma 4: If Condition 1 is satisfied, but Condition 2 is not sat-
+L = L0 , L0 A must belong to the row space of T20 . When Condition             isfied for some L, then including a row vector linearly independent
+1 is not satisfied, T30 contains R T30 \ R T20
+                                                       ? rows linearly
+                                                                                  R             R
+                                                                               of (T2 ) = (T3 ) in L such that Condition 1 remains satisfied (by
+                               0
+independent of the rows of T2 . From Lemma 1 we know that inclusion            adding one to both a and b), cannot satisfy Condition 2.
+of 00 in L0 increases a0 without increasing b0 , so in finding the min-           From Lemmas 3 and 4 it is clear if Condition 2 is not satisfied for
+imum L that satisfies Condition 1, those 00 rows need to be included           some L then Condition 2 can only be satisfied (if at all) by including
+                                                       T20 ?                   row vectors in the row space of CA without violating Condition 1 when
+in L0 together with the rows of R T30 \ R                                      a = b = a = b , or a = b = a +1 = b +1, or , or a = b = n,       111
+                                                               00 where
+each row will increase both a0 and b0 by only one, so                          we now consider satisfying Condition 1 by including row vectors in the
+                                                                               row space of CA in L as detailed in Lemmas 5 and 6 to follow.
+                                             L0                                    Lemma 5: Let 1 and 11 be such that cols( 1 ) = rows(CA2 ) =
+           L = L1 =
+                                             00                ?    :   (15)   p and cols(11 ) = rows T2 and
+                                                       0
+                             R T30 \ R T020
+                                                                                                                              CA2
+In general, if Condition 1 is still not satisfied for L = Lj 01 the process
+                                                                                                    [ 1 11 ] = N              T2
+                                                                                                                                                :             (20)
+
+is repeated until it is. Hence, inductively
+                                                                               Also let
+
+                                       Lj 01                                                                  U       = 1 CA:                                 (21)
+                                       0j01
+           Lj =
+                                                  T2j 01       ?    :   (16)   For q   2 R(CA), L = Lq            satisfies Condition 1 for a = b = a           =
+                         R T 01 \ R
+                             j
+                             3
+                                                  0j01                         b iff q belongs to the row space of U .
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010                                                                                                                  1271
+
+
+
+   So, Lemma 5 is suggesting that Condition 1 can still be satisfied                                                            sL 0 L A
+without increasing the LHS and RHS of Condition 1 (i.e., a = b =                                         2 = b      0 min
+                                                                                                                       s2
+                                                                                                                           rank sU 0 U A ;                                        (25)
+a = b ) if a new L is formed by picking a row vector from (U ) =            R                                                                 T1
+R           R
+  ( 1 CA) (CA) and append it with L . In fact we could append                                                                                sL        0L A
+the whole of U to L to form a new L and still satisfy Condition 1                                   3 (i; j ) = b   + j 0 min
+                                                                                                                           s2
+                                                                                                                               rank          s7ji      0 7ji A ;                  (26)
+without increasing its LHS and RHS.                                                                                                               T1
+    Lemma 6: Let L +j
+                                          L
+                                7ij , ji 2 f1i; . . . ; n 0 a g,
+                                 =                                                                                                             sL       L A 0
+i 2 f1; . . . ; bincoe (n 0 a ; j )g, 2 and 12 be such that                                         4 (i; j ) = b   + j 0 min rank            s7ji 7ji A   0 :
+cols 2i = rows(CA2) = p and cols 1i2 = rows T2 +j                                                                          s2                               0
+                                                                                                                                             sU i +j U i +j A
+                                                                                                                                                                                  (27)
+
+                                                                                                                                                     T1
+and
+                                                                                            Remark 2: Suppose some L satisfies Condition 1 but doesn’t satisfy
+                                                 CA2
+                 [ 2i 1i2 ] = N                  T2 +j
+                                                              :                    (22)   Condition 2 then always LHS of Condition 2 is less than its RHS at
+                                                                                          some s    2 and will occur at some s = eig(D2 ) and D2 is such that
+Also let                                                                                                                  LA = D1 T1 + D2 L:                                      (28)
+
+                               U i +j = 2i CA:                                     (23)                                                                    
+                                                                                          The values of 1 , 2 , 3 (i; j ) 0 and 4 (i; j ) 0 can be computed
+                                                                                          by considering the eigenvalues of D2 corresponding to L. Since Con-
+                                L                                                         dition 1 is satisfied, D2 exists.
+For q   2 R(CA), L = 7ji                 satisfies Condition 1 for a = b =                   Now let Uk be a matrix formed by taking 1 rows from
+                                 q                                                        U , there are rows(U ) choose 1 possibilities for Uk ,
+a  + j = b + j iff q belongs to the row space of U i +j .                                 so k1         2 f      1; . . . ; bincoe (rows(U ); 1 ) . Also let U~k
+                                                                                                                                                                g
+  So, Lemma 6 is suggesting that Condition 1 can still be satisfied                       be a matrix formed by taking 3 (i; j ) rows from U i +j ,
+without increasing the LHS and RHS of Condition 1 when a = b =                            j    2 f                   0 g
+                                                                                                      1; . . . ; n a , i               2 f
+                                                                                                                                         1; . . . ; bincoe (n a ; j )     0          g
+a + j = b + j if a new L is formed by picking a row vector from                           there are rows U i +j choose 3 (i; j ) possibilities for U         ~k , so
+R U i +j = R( 2 CA)  R(CA) and append it with L = L7ji .                                 k2  2   1; . . . ; bincoe rows U i +j ; 3 (i; j ) .
+                                                                                                                                                                     L
+                                                                   L                          Lemma 7: There exist either a Uk such that L =
+In fact we could append the whole of U i +j to L =
+                                                                                                                                                                              satisfies
+                                                                                                                                                                     Uk
+                                                                   7    i
+                                                                        j
+                                                                                to form
+                                                                                                                                            L
+a new L and still satisfy Condition 1 without increasing its LHS and                                       ~k such that L =
+                                                                                          Condition 2 or a U                                 7ji       ,j   2 f1; . . . ; n 0 a g,
+                                                                                                                                            U~k
+RHS.
+                                        L
+   Remark 1: For L = L and L =                Condition 1 is satisfied                  2 f1; . . . ; bincoe (n 0 a ; j )g satisfies Condition 2 iff the triple
+                                                                                          i
+                                                   U
+                                                                    L                 (A; C; L0 ) is Functional Observable.
+for a = b = a        = b . For L = L7i and L = 7ji                               ,j 2   Theorem 4: Let U13 = Uk such that L =
+                                                                                                                                        L
+                                                                                                                                       Uk
+                                                                                                                                              satisfies Condi-
+                                           j
+                                                           U i +j
+f1; . . . ; n 0 a g, i 2 f1; . . . ; bincoe (n 0 a ; j )g Condition 1 is
+                                                                                                               ~k such that L =
+                                                                                          tion 2 and let U23 = U
+                                                                                                                                              L
+                                                                                                                                              7ji               2 f1; . . . ; n 0 a g,
+satisfied for a = b = a + j = b + j .                                                                                                                      ,j
+                                                                                                                                             ~Uk
+   We can now introduce the concept of Functional Observability.
+                                                                                          i   2f                          0        g
+                                                                                                1; . . . ; bincoe (n a ; j ) satisfies Condition 2 for some i =
+                                                                                          i3 with j = j 3 where j 3 is the minimum j . If the triple (A; C; L0 ) is
+Functional Observability is a test of whether linear functions of states
+of a system can be inferred by knowledge of external outputs and
+                                                                                          Functional Observable then the minimum L that satisfies Conditions
+inputs of the system. For system matrices A and C , and the function
+                                                                                          1 and 2 is
+to be estimated L0 , Functional Observability can ascertain if L0 can
+be estimated in a similar way that Observability of the pair (A; C ) can                                             L          if 1 = 0,
+                                                                                                                     L
+ascertain if all the states can be estimated.
+   Definition 1: The triple (A; C; L0 ) is Functional Observable iff                                                 U13
+                                                                                                                                        6
+                                                                                                                                if 1 = 0; 2 = 0,
+there exists an L  2      n2n ; r     
+                                     r    n such that (L)    R    (L0)     R                                        L
+and L satisfies conditions 1 and 2.                                                                                      7ij            6
+                                                                                                                                if 1 = 0, 2 = 0.     6
+   Theorem 3: The triple (A; C; L0 ) is Functional Observable iff Con-                                                   U23
+                                                                    L
+                                     L
+dition 2 is satisfied for L =
+                                     U
+                                              or one of L =         7ji          ,j   2
+                                                                  U i +j                     Remark 3: Note that if we consider s           , (s)  2            <
+                                                                                                                                                       0, instead     
+f1; . . . ; n 0 a g, i 2 f1; . . . ; bincoe (n 0 a ; j )g.                                of s  2     in (5b) and in (24)–(27), obviously the minimum L that is
+  For j 2 f1; . . . ; n 0 a g and i 2 f1; . . . ; bincoe (n 0 a ; j )g let                obtained can only guarantee a stable observer, and also Theorem 3 then
+1  0, 2  0, 3 (i; j )  0 and 4 (i; j )  0 be the maximum                          presents the conditions for Functional Detectability.
+difference between the RHS and LHS of Condition 2 when L = L ,                               Remark 4: The concept of Functional Observability/Detectability
+        L              L
+                                               L                                          reduces to Observability/Detectability when L0 = I . It is easy to
+L=          ,L=                and L =         7ji                                        see that Functional Observability of the triple (A; C; I ) reduces to
+        U              7   i
+                           j
+                                              U i +j
+                                                       , respectively
+                                                                                          Observability of the pair (A; C ). Furthermore, if we consider the
+                                                                                          right half complex plane instead of the entire complex plane then
+                                                                                          criteria reported in Theorem 3 is Functional Detectability of the triple
+             1 = b        0 min
+                             s2
+                                 rank sL 0T1L A ;                                  (24)
+                                                                                          (A; C; L0 ). Again Functional Detectability of (A; C; I ) reduces to
+                                                                                          Detectability of (A; C ).
+1272                                                                                IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010
+
+
+
+                      VI. NUMERICAL EXAMPLES                                   or
+   Example 1: Consider
+                                                                                                 [ 8j 9j ] = N           T3j A     :
+                                                                                                                          T3j                    (31)
+
+           1 0 0 06 0 1                         0       2 02
+           0 01 29 136 064 064 0123 091 112                        So it follows iff q 2 R 8j T3j then bj remains constant. Following
+           1 0 1 0 0 0                          0       0 1        along a similar way it can be shown that aj also remains constant iff q
+                                                                   belongs to the row space of 2j 8j T3j . It now follows that aj increases
+           2 1 0 02 3 2                         0       1 02       but bj remains constant iff
+  A = 03 1 0 1 0 01 0                                   0 0
+          01 0 1 3 0 01 1                               1 0                                             ?
+                                                                      q 2 R 8j T3j \ R 2j 8j T3j = R(2j )? 8j T3j : (32)
+           0 0 2 1 0 4 05 1 01
+           1 1 1 0 1 02 03 0 0
+          01 1 1 0 0 01 2                               4 03               Tj
+                                                                   Since 2 is a full row rank matrix, aj can be increased by 1 for each
+                                                                            0j
+L0 = [ 1 4 1 21 016 016 09 015 20] and q up to aj + rank (0j ).
+C = [ I222 0227 ]. The system (A; C; L0) is functional ob-               Proof of Lemma 2: We choose elements from the row space of
+                                                                                       ?
+servable. From (19), L = L0 and from (24), 1 = 1. From (25), X2 = R T2                     (an orthonormal basis), q = X2 say, where
+              3
+2 = 0 with U1 = [ 1 0 0 06 0 1 0 2 02 ]. From The-                         0
+                                                                    2 R , which satisfy qA being an element of the row space of
+                                                                           n  a
+orem 4, a minimum L that satisfies Conditions 1 and 2 is L =
+                                                             L
+                                                             U13 , Tq2
+hence a second-order observer can be designed.
+                                01 0 0                                          qA = X2 A = T2 + q = T2 + X2 :
+   Example 2: Consider A =       0 01 0 , C = [ 1 1 0 ] and                                                                            (33)
+
+                                 0 0 2                             Multiplying on the right by X2t and using X2 X2t = In0a , T2 X2t = 0
+L0 = [ 1 2 0 ]. This system is not Observable and also not De- we      get
+tectable but Functional Detectable, therefore an observer to estimate
+L0 can be designed. We note that for L = L0 Condition 1 is satisfied                                    X2 AX2t 0 I = 0
+and also Condition 2 is satisfied for s 2 , <(s)  0, so a first-order
+                                                                                                                                                 (34)
+observer can be designed. The pole of the observer cannot be arbitrarily
+chosen, it is fixed at s = 01.                                                 which is to find the left eigenvectors of X2 AX2t . Let us define i to
+                                                                               be the left eigenvector of X2 AX2t then the corresponding qi = i X2
+                                                                                                                              T2 . So L = L
+                                                                               has the property that qi A is in the row space of
+                           VII. CONCLUSION                                                                                     qi              qi
+                                                                               increases a by one and also increases b by one for each qi . For any
+                                                                               L = L0 that satisfy Condition 1, L = 6L0 also satisfies Condition 1
+   The technical note has introduced the concept of Functional Observ-
+ability/Detectability that ascertains the ability to estimate a given linear
+function of the state vector using a dynamical observer. The necessary         where 6 is any non-singular square matrix of appropriate dimensions.
+and sufficient condition for a triple (A; C; L0 ) to be Functional Ob-              Proof of Lemma 3: If q 2 R(C ) then sq 0 qA 2 R(T1 ), hence
+servable/Detectable is reported in this technical note, and for systems        the LHS of Condition 2 is
+which are Functional Observable/Detectable, a solution to the design
+                                                                                                    sL 0 LA
+of minimum-order observers has also been presented. It also emerges
+in the technical note that Observability is better expressed in a more
+                                                                                             = rank sq 0 qA = rank sL 0T1LA
+general sense as a triple (A; C; L0 ) than a pair (A; C ).                                             T1
+                                                                                                    L
+                                                                                             < rank T ; s 2 :
+                                 APPENDIX                                                            1
+
+     Proof of Theorem 1: If (4a)–(4b) are satisfied and also if N is                  Proof of Lemma 4: If Condition 1 is satisfied for some L then
+Hurwitz then e(t) ! 0 for any u(t) and e(0) (hence for any x(0)                LA = D1 T1 + D2 L; and the LHS of Condition 2 is
+and w(0) as well). If N has some of its eigenvalues i 2 such that
+<(i )  0 then even for x(0) = 0 and u(t) = 0, e(t) ! 1 as t !
+1. If (4b) is not satisfied then a u(t) can be chosen to make e(t) 6! 0             = rank sL 0T1LA = rank (sI 0 D2T)L1 0 D1 T1
+as t ! 1. If (4a) is not satisfied then the uncontrollable states of x(t)
+(note they are all unstable) approach 1 and the controllable states of              = rank I0 DI1 (sI 0 D2T)L1 0 D1 T1
+x(t) can be arbitrarily chosen using u(t) to make e(t) 6! 0.
+     Proof of Lemma 1: Since we require bj to remain constant for                   = rank (sI 0T1D2)L :
+L = Lqj      we choose q from q = j T3j where j 2 b , so qA can
+                                                                               However, if Condition 2 is not satisfied then
+be written as
+                                                                                                       3
+                    qA = j T3j A = 0 j T3j + f1 :                     (29)                     rank (s I 0T1D2 ) L < rank TL1                   (35)
+
+It follows that bj remains unchanged (i.e., q and qA belong to T3 (j ))
+                                                                               where s3 is some eigenvalue of D2 . Since Condition 1 is also satisfied
+                                                                               if q is included in L
+iff:
+
+                                        ] TT3 jA = 0
+                                            j
+                     f1 = [ j      j                                  (30)
+                                                                                                      qA = d1 T1 + d2 L + d3 q:                  (36)
+                                            3
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 55, NO. 5, MAY 2010                                                                                                       1273
+
+
+
+With q included in L, the minimum value of LHS of Condition 2 is                                 ~ 2 is such that L A = D~ 1 T1 + D~ 2 L (see Remark 2)
+                                                                                           where D
+                                                                                                                              sL 0 L A
+                                                                                                       ( ) = b + j 0 min
+                                                                                                    3 i; j              rank s7ji 0 7ji A
+                     sL    0 LA                                                                                      s2
+                                                                                                                                                 T1
+     = min
+       s2
+           rank      sq    0 qA                                                                                                          0L A    sL
+                           T1                                                                                             minD~ ) rank 7 0 7ji A
+                                                                                                               b + j 0 s2eig(                   s ji                  (41)
+                  0 D1
+                     I          (sI 0 D2 )L 0 D1 T1                                                                                                     T1
+     = min rank 0 1    d1     0d2 L + (s 0 d3 )q 0 d1 T1
+                                                                                                                       min rank sL 0 L A and from (40) it
+       s2
+                0 0 I                    T1                                                hence 3 (i; j )  b 0
+                  (sI 0 D2 )L                                                              follows that 3 (i; j ) 
+                                                                                                                    s2eig(D~ )               T1
+     = min
+       s2
+           rank 0d2 L + (s 0 d3)q                                                          3 and Lemma 7.
+                                                                                                                     1 . The rest of the proof follows from Theorem
+
+                                 T1
+                                                             L
+      rank    (s3I 0 D2 )L        + 1 < rank                q      :              (37)
+                     T1                                                                                                    REFERENCES
+                                                             T1                                [1] D. G. Luenberger, “Observers for multivariable systems,” IEEE Trans.
+                                                                                                   Autom. Control, vol. AC-11, no. 2, pp. 190–197, Apr. 1966.
+     Proof of Lemma 5: We choose elements from the row space of                                [2] T. E. Fortman and D. Williamson, “Design of a low order observer for
+CA, q = !1 CA say, where !1 2 Rp , so qA can be written as                                         linear feedback control laws,” IEEE Trans. Autom. Control, vol. AC-17,
+                                                                                                   no. 3, pp. 301–308, Jun. 1972.
+
+                     qA    = !1 CA2 = 01 T2 + f2 :                                (38)
+                                                                                               [3] P. Murdoch, “Observer design of a linear functional of the state vector,”
+                                                                                                   IEEE Trans. Autom. Control, vol. AC-18, no. 3, pp. 308–310, Jun.
+                                                                                                   1973.
+It follows that b remains unchanged (and also a ) iff:                                         [4] P. Murdoch, “Design of degenerate observers,” IEEE Trans. Autom.
+                                                                                                   Control, vol. AC-19, no. 4, pp. 441–442, Aug. 1974.
+                                                         2                                     [5] J. R. Roman and T. E. Bullock, “Design of minimal-order stable ob-
+                      f2   = [ !1 1 ] CA
+                                       T
+                                          =0                                       (39)            servers for linear functions of the state via realization theory,” IEEE
+                                                     2                                             Trans. Autom. Control, vol. AC-20, no. 5, pp. 613–622, Oct. 1975.
+                                                                                               [6] J. B. Moore and G. F. Ledwich, “Minimal-order observers for esti-
+that is, iff a row vector [ !1           ]
+                                      1 is chosen from the row space of                           mating linear functionals of a state vector,” IEEE Trans. Autom. Con-
+[ 1 11 ].                                                                                          trol, vol. AC-20, no. 5, pp. 623–632, Oct. 1975.
+                                                                                               [7] K. Furuta and S. Kawaji, “Linear functional observer with possible
+     Proof of Lemma 6: Proof of Lemma 6 has steps identical to the                                 minimal dimension,” IEEE Trans. Autom. Control, vol. AC-22, no. 6,
+proof of Lemma 5.                                                                                  pp. 977–980, Dec. 1977.
+                                                                                   L
+     Proof of Theorem 3: If Condition 2 is not satisfied for L =                               [8] H. R. Sirisena, “Minimal-order observer for linear functions of the state
+                                                                                   U               vector,” Int. J. Control, vol. 29, pp. 235–254, 1979.
+           L                                                                                   [9] T. Kailath, Linear Systems. Englewood Cliffs, NJ: Prentice-Hall,
+or L =    7i +j     then from Lemmas 3 and 4 it follows that Condition                             1980.
+                                                                                              [10] K. Furuta and T. Suzuki, “Design of functional observer in transfer
+          U i +j
+2 cannot be satisfied for any L such that a                   a  n. On the other                 function form,” in Proc. Amer. Control Conf., 1999, pp. 4305–4309.
+                                                                                              [11] C.-C. Tsui, “On the order reduction of linear functional observers,”
+                                                     L                                             IEEE Trans. Autom. Control, vol. AC-31, no. 5, pp. 447–449, May
+                      L
+hand, since L =                 and L =            7i +j          satisfies Condition 1,           1986.
+                      U
+                                                    U i +j                                    [12] C.-C. Tsui, “What is the minimum function observer order,” in Proc.
+if either L satisfies Condition 2 then an observer can be designed to                              3rd World Congress Intell. Control Autom., Hefei, China, 2000, pp.
+                                                                                                   2811–2816.
+estimate L0 .
+      Proof of Lemma 7: From Theorem 3, if (A; C; L0 ) is not Func-
+                                                                                              [13] B. D. O. Anderson, N. K. Bose, and E. I. Jury, “Output feedback sta-
+                                                                                                   bilization and related problems-solution via decision methods,” IEEE
+tional Observable then L0 cannot be estimated. If Condition 2 is satis-                            Trans. Autom. Contol., vol. AC-20, no. 1, pp. 53–65, Feb. 1975.
+               L                      L
+fied for L =          then L =
+                                                                                              [14] R. D. Gupta, F. W. Fairman, and T. Hinamoto, “A direct procedure for
+                                                   satisfies Condition 2 for at least
+               U                      Uk                                                           the design of single functional observers,” IEEE Trans. Circuits Syst.,
+                                                                                                   vol. CAS-28, no. 4, pp. 294–300, Apr. 1981.
+some k1 2 f1; . . . ; bincoe      (rows(U ); 1 )g, otherwise L = LU                          [15] J. T. Watson and K. M. Grigoriadis, “Optimal unbiased filtering via
+                                                                                                   linear matrix inequalities,” Syst. Control Lett., vol. 35, pp. 111–118,
+cannot also satisfy Condition 2, which is a contradiction. Similarly, if                           1998.
+                                             L                                                [16] M. Darouach, “Existence and design of functional observers for linear
+Condition 2 is satisfied for L =             7ji         then Condition 2 is satisfied             systems,” IEEE Trans. Autom. Control, vol. 45, no. 5, pp. 940–943,
+                                        U i +j                                                     May 2000.
+                 ~k ; k2 2
+for at least one U              1; . . . ; bincoe rows U i +j ; 3 (i; j )                    [17] J. O’Reilly, Observers for Linear Systems. New York: Academic,
+                                                                                                   1983.
+                     L
+otherwise L =        7ji        cannot also satisfy Condition 2, which is a
+                    U i +j
+contradiction.
+     Proof of Theorem 4:
+
+
+
+               1   = b 0 min
+                          s2
+                              rank sL 0T1L A
+                    = b 0 min rank sL 0 L A
+                             s2eig(D
+                                   ~ )                        T1
+                                                                                   (40)
+

@@ -1,0 +1,86 @@
+# 02 · 已证命题
+
+> **只收有完整证明的命题**（纸面证明或 Lean 检查）。
+> 全部 Python 复核（精确算术的实例检查）**不在本文件**——它们在 `proof/<claim>/verify.py`，只算"验证"，不算"证明"。
+> 每条：陈述 → 证明 → 等级 → 证明位置。
+
+---
+
+## A. 维数分解与下界
+
+**A.1** 对任何解 $\mathcal L$：$q=\rho+c$，$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$。
+*证明*：$0\to\mathcal V\cap\mathcal J\to\mathcal V\to\pi(\mathcal V)\to0$ 正合。**等级**：定义性。
+
+**A.2** $c\ge\max(c_0,1)$。
+*证明*：$c\ge c_0$ 因 $S\subseteq\mathcal V$；$c\ge1$ 因若 $c=0$，$A$ 在 $\mathcal V$ 上诱导 $\varphi$，其特征向量 $v$ 给 $(\lambda I-A)v\in\mathcal J$，于是 $\dim((\lambda I-A)\mathcal V+\mathcal J)\le q-1+j<q+j$，与 $(5b)$ 矛盾。
+**等级**：[已证]。
+
+**A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
+*证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证]。
+**不紧**：[proof/refuted/](../proof/refuted/README.md) R4 给出下界 3、真值 4 的实例。
+
+---
+
+## B. $(5b)$ 的等价形式
+
+**B.1（商铅笔）** $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$，$Q_{\mathcal V}(\lambda)=\lambda\pi(\mathcal L)-\pi(\mathcal LA)$。
+*证明*：对 $\mathcal J$ 取商，秩条件变成 $\operatorname{rank}(\lambda\pi(\mathcal L)-\pi(\mathcal LA))=\dim\pi(\mathcal V)$。**等级**：[已证]。
+位置：[proof/pencil_equivalence/](../proof/pencil_equivalence/README.md)。
+
+**B.2（顶层）** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测**。
+*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=[-D_W\mid\lambda I_d-T_W]$；其秩恒为 $d$ $\iff$ PBH 条件 $\iff$ 可观测。**等级**：[已证]。
+位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
+
+**B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。
+*证明*：$\rho=0\iff$ 商像为零；若 $S,SA\subseteq\mathcal J$ 取 $\mathcal V=S$ 即得 $(5a)$，而 $\lambda\mathcal L-\mathcal LA$ 的行全在 $\mathcal J$ 里，故 $(5b)$ 的秩恒为 $\dim\mathcal J$；反之 $(5a)$ 给 $SA\subseteq\mathcal V A\subseteq\mathcal J$。**等级**：[已证]。
+位置：[proof/rho0_layer/](../proof/rho0_layer/README.md)。
+
+**B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。
+*证明*：$V=\mathbb C^n$ 时 $[\lambda I-A;CA;C]$ 行满秩 $\forall\lambda$；其核为 $\{v:\ v(\lambda I-A)=0,\ vC=vCA=0\}$，非空即得左特征向量在 $K$ 里。**等级**：[已证]。
+位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
+
+**B.5（$c_0=1$、$\rho=d$：循环向量判据）** 设 $c_0=1$（$S=\operatorname{span}\{j_0\}\subseteq\mathcal J$），$W$ 为 $\mathcal J$ 的补、$\mathcal V=\operatorname{span}\{j_0\}\oplus W$（此时 $(5a)$ 自动）。记 $T_W$ 为 $A$ 沿 $\mathcal J$ 的压缩、$v_W=\pi_W(j_0A)$。则
+$$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向量}\quad(\operatorname{rank}[v_W;v_WT_W;\dots;v_WT_W^{d-1}]=d).$$
+*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证]。
+位置：[proof/cyclic_vector_criterion/](../proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）。
+
+---
+
+## C. 特殊族的精确值
+
+**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。
+*证明*：$(5a)$ 强制 $\mathcal V$ 是 $A$-不变且 $\supseteq\mathcal J$，故 $\supseteq\langle\mathcal J\rangle_A=\mathbb C^n$。**等级**：[已证]。
+**用途**：严格推翻 $d+\max(c_0,1)$ 与 $\dim V+1$。位置：[proof/5b_upper_bound/](../proof/5b_upper_bound/README.md) 与 `tools/certificates/c190_invariant_family.py`。
+
+---
+
+## D. $P$ 的递归定理
+
+**D.1（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
+*证明*：$AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，故 $\dim\frac{AS+M}{M}\le\dim\frac{W+M}{M}\le\dim\frac{W}{S}$。**等级**：[已证]。
+
+**D.2（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则
+$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
+*证明*：$({\ge})$ 用 $T\subseteq U\cap M$ 与 $\dim U=\dim(U\cap M)+\dim\pi(U)$；$({\le})$ 用截面 $s$ 与 $M\to C'$ 的满射性构造修正映射 $\sigma$。**等级**：[已证]。
+位置：[proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md)。
+
+**D.3（算法）** 由 D.2 迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $P\in\mathbf P$（$O(n^4)$）。**等级**：[已证]。
+
+**D.4（Lean）** D.2 的 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步、通用提升引理均已机器检查。
+**等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。
+**未形式化**：$\sigma$ 存在性的区间包含一步（纸面已证）。
+
+---
+
+## E. 算术侧
+
+**E.1** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。
+*证明*：$(5a)\iff T(U)\subseteq U+B$ 且 $U\supseteq U_0$（取 $H=0$ 即可），而 $\rho=\dim U$；对 $U$ 取最小即得。**等级**：[已证]（依赖 $(5a)$ 的商形式）。
+
+**E.2** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。**等级**：由 D.3。
+
+---
+
+## 附：复核
+
+精确算术的实例复核（**验证，不是定理**）在 [proof/README.md](../proof/README.md)。

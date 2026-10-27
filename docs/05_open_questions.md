@@ -1,0 +1,58 @@
+# 05 · 开放问题
+
+> 只列**真的开放**的。已解决的见 [docs/02](02_theorems_proven.md)；已死的见 `proof/refuted/` 与 `workspace/q1_true/attempts/`。
+
+---
+
+## Q1（主问题）· 可达性的复杂度
+
+$$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(\mathcal V)=\rho,\ c(\mathcal V)=c,\ (5a)\wedge(5b)"\text{ 的复杂度？}$$
+
+**已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。
+**未证**：$0<\rho<d$ 的一般层。唯一已知的正面结果（$d_0{+}1$ 层的二次型判据）只有 **精确验证**、**没有证明**（见 [proof/rho1_layer/](../proof/rho1_layer/README.md)）。
+
+**两种结局**
+- 多项式 ⟹ 逐层扫描 ⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
+- $\exists\mathbb R$-hard ⟹ **$q1$ 强 hard**。
+
+**入口建议**：从 $\rho=\rho_{ci}$ 层开始（$\rho_{ci}=P(T,B,U_0)$ 已可算）。若该层可行性等价于"某多项式在仿射空间上不恒零"，则层判定是线性的 ⟹ $q1$ 假。
+
+---
+
+## Q2 · $\sigma$ 存在性的 Lean 化
+
+[proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) 的 $({\le})$ 用到 $\sigma$ 存在性（纸面已证）。
+已有 [Lean]：通用提升引理 `exists_lift_of_range_le`（[tools/lean/PRecursionSigma.lean](../tools/lean/PRecursionSigma.lean)）。
+**缺**：解包 level-1 可行性得到区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$。
+
+---
+
+## Q3 · 文献核查（决定"是否新结果"）
+
+$$\textbf{Emre–Hautus (SIAM JCO 18(4), 1980)}\ \text{必须读。}$$
+
+它给 $(A,B)$-不变与可达子空间的多项式矩阵刻画；若其中已有"最小维数"的多项式算法，则 $P\in\mathbf P$ 不是新结果（递归定理仍是独立证明）。见 [docs/03](03_theorems_cited.md) 引用 5。
+
+---
+
+## Q4 · $q_{\min}$ 的下界能否收紧
+
+$q_{\min}\ge\max(r+\varepsilon,\ \rho_{ci}+\max(c_0,1))$（A.3）已知**不紧**（$n{=}4$ 反例：下界 3、真值 4）。缺的是对 $c$ 的上估计：
+$$c\ \le\ ?\quad(\text{在 }\rho\text{ 最优的层上})$$
+
+---
+
+## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— 只有精确验证，**没有证明**
+
+该等价在约化坐标里被用得很重，但本会话只做了穷举验证（$\mathbb F_5^6$ 全部 ci 子空间）。
+**要么**补一个证明（把 $\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ 翻译成可控性），**要么**在论文里明确标为"经验等价"。
+
+---
+
+## Q6 · 退化情形（写论文时要交代）
+
+| 情形 | 事实 | 等级 |
+|---|---|---|
+| $d=0$（$K=0$）| $q_{\min}=r$（$(5a)(5b)$ 自动）| [已证]（$(5a)$ 自动：$\mathcal J=\mathbb C^n$）|
+| $\mathcal J=\mathbb C^n$ | 同 $d=0$ | [已证] |
+| $A=0$ | $q_{\min}$ 由 $L_0$ 的支撑决定 | [精确验证] 多例，非定理 |
