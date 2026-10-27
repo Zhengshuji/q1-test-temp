@@ -89,3 +89,15 @@ Koszul 关系生成它，而它们之间有"第二 syzygy"，所以 Koszul 计�
 | `../rho1_layer/verify.py` | T7 的逐点复核（1605/1605，**验证非证明**）|
 | `../rho1_layer/verify_conv114.py` | 猜想 11.4 的反例（5/5，**验证非证明**）|
 | `../rho1_layer/strat_d3.py` | $d=3$ 分层实验（**验证非证明**）|
+
+---
+
+## 7. 补记（§20）：$(5b)$ 的拆分
+
+$$(5b)\iff\underbrace{\text{全部}(k+1)\times(k+1)\text{子式}\equiv0}_{(\mathrm{b})\ \text{闭条件，完全多项式}}\ \wedge\ \underbrace{\text{全部}k\times k\text{子式无公根}}_{(\mathrm{a})\ \text{开条件，需 T11}}$$
+
+| 命题 | 等级 |
+|---|---|
+| $(\mathrm{b})$ 的判定 = 系数比较（线性代数）| [已证] 命题 20.1 |
+| **充分判据**：某两个 $k\times k$ 子式互素（在 $\mathcal A$ 上某点）⟹ 层可行 | [已证] 定理 20.2（用 T10）|
+| 全组互素（$(\mathrm{a})$ 的完整判定）| 需 T11 |

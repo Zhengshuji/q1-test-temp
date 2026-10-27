@@ -737,3 +737,50 @@ $$\Longrightarrow\ \text{在 192/192 个 }D\ge d\text{ 的样本上，}m\ge3\tex
 | 引理 17.2，$m\ge3$ | [待证]；[精确验证 192/192（$D\ge d$）] |
 | $(2,1)$ 层完整判定 | [已证]（不依赖 17.2）|
 | $(k,1)$ 层（$k\ge3$）| **取决于** 17.2 的 $m\ge3$ |
+
+## 20. 把条件拆成"秩上界"与"秩下界"：前一半**完全多项式**（已证）
+
+> 本节把 $(5b)$ 拆成两块，其中一块**不需要**投影、不需要 T11——它是一个**多项式恒等式**条件。
+
+### 20.1 拆分
+
+$Q_{\mathcal V}(\lambda)$ 是 $(k+1)\times d$。$(5b)$ 即 $\operatorname{rank}Q_{\mathcal V}(\lambda)=k\ \ \forall\lambda$，等价于
+
+$$\underbrace{\text{全部 }(k+1)\times(k+1)\text{ 子式}\ \equiv0}_{(\mathrm{b})\ \text{秩}\le k\ \text{恒成立}}\qquad\wedge\qquad
+\underbrace{\forall\lambda:\ \text{某个 }k\times k\text{ 子式}\ne0}_{(\mathrm{a})\ \text{秩}\ge k}$$
+
+### 20.2 $(\mathrm{b})$ 是完全多项式的（已证）
+
+每个 $(k+1)\times(k+1)$ 子式是 $\lambda$ 的多项式（次数 $\le k+1$），其系数是 $\tau$ 的多项式。于是
+
+$$(\mathrm{b})\iff\text{每个系数多项式在 }\tau\text{ 处为零}\iff\tau\in\{\text{有限个多项式方程}\}.$$
+
+**命题 20.1** 判定"$\mathcal A$ 上是否每个点都满足 $(\mathrm{b})$"是**系数比较**（线性代数）：
+对每个子式的每个系数多项式 $c(\tau)$，检查 $c|_{\mathcal A}\equiv0$。
+
+*证明*：$c$ 限制到仿射空间 $\mathcal A$ 是多项式，恒零 $\iff$ 其每个单项式系数为零（§16.2）。$\square$
+
+$(\mathrm{b})$ 的意义：它是"**秩上界恒成立**"，一个**闭**条件，**没有 $\lambda$ 量词残留**（$\lambda$ 已被"$\equiv0$"吃掉）。
+
+### 20.3 $(\mathrm{a})$ 才是投影型（T11 所在）
+
+$(\mathrm{a})=\forall\lambda:\ \text{某个 }k\times k\text{ 子式}\ne0$ 等价于"$k\times k$ 子式组无公根"，即 $\gcd=1$。
+判定它需要 §17–§19 的 Bézout 线性化，其 $m\ge3$ 的部分就是 T11。
+
+### 20.4 于是得到一个**完全证明**的充分判据
+
+**定理 20.2（充分判据，$m=2$ 版，已证）** 若存在**两个** $k\times k$ 子式 $p_1,p_2$，使
+$$\gcd\big(p_1(\tau,\cdot),\ p_2(\tau,\cdot)\big)=1\quad\text{对某个}\ \tau\in\mathcal A\ \text{成立},$$
+则该 $k$ 层可行（配合 $(\mathrm{b})$ 在 $\mathcal A$ 上成立）。
+
+*证明*：$\gcd(p_1,p_2)=1$ 蕴涵全组 $\gcd=1$ ✓ 于是 $(\mathrm{a})$ 成立 ✓；$(\mathrm{b})$ 由命题 20.1 检查 ✓。$\square$
+
+而"$\exists\tau\in\mathcal A$ 使 $\gcd(p_1,p_2)=1$"是可判的：由定理 18.1，它等价于"某个 $2$ 元 Bézout 子式 $\Delta$ 在 $\mathcal A$ 上不恒为零" ✓ 系数比较 ✓。
+
+$$\boxed{\ \text{所以：}\ (\mathrm{b})\ \text{与“两子式互素”都可判；只有“全组互素”需要 T11}\ }$$
+
+### 20.5 诚实的边界
+
+- 定理 20.2 是**充分**条件（两子式互素 ⟹ 全组互素）；反过来不成立（全组互素时可能没有任何一对互素）。
+- 因此 $(k,1)$ 层的**完整**判定仍需要 T11；
+- 但这条路线**不需要**与 $\mathrm{Bad}$ 的投影搏斗——它把 $(5b)$ 拆成"闭条件 $(\mathrm{b})$ + 开条件 $(\mathrm{a})$"，两部分都能用系数比较处理，只是 $(\mathrm{a})$ 的 $m\ge3$ 情形还差 T11。
