@@ -91,3 +91,16 @@ $$\operatorname{rank}<3\iff\text{全部 }3\times3\text{ 子式为零}$$
 
 所以"$(2,1)$ 可多项式判定"**不能**外推到一般层。$(3,1)$ 是第一个必须直接处理射影量词的层，
 也因此是 $q1$ 走向的真正判决点。
+
+## 9. 结的定位（$(3,1)$，纯证明版）
+
+§15 把 "$(3,1)$ 为什么不同" 写成了可检验的命题：
+
+$$\mathrm{Bad}=\{\tau:\exists\lambda:\ \text{全部 }k\times k\ \text{子式为零}\},\quad\deg_\lambda\le k,\ \deg_\tau\le k$$
+
+- $k=2$：坏集**仿射**（$W_0=\langle w\rangle$ 唯一）⟹ "在 $\mathcal A$ 上判定" = 仿射包含 ⟹ 线性代数；
+- $k\ge3$：坏集是**投影**（闭集但非仿射）⟹ "$\mathcal A\subseteq\mathrm{Bad}$" 是 $\forall\exists$ 型 ⟹ 没有已知多项式算法。
+
+$$\boxed{\ q1\ \text{的难度} \iff \text{"}\deg_\lambda\ge3\text{ 的互素条件在仿射集上是否恒不满足"}\ }$$
+
+这是目前对 $q1$ 最精确的定位：一个**次数**问题，而不是一个"组合"问题。

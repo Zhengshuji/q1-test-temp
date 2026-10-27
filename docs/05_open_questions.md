@@ -67,3 +67,9 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > **$(3,1)$ 是要证的具体命题**（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §14.4）：
 > 判定 $\exists[x]\in\mathbb P(X/\langle w\rangle)$ 使 $\mathcal A\not\subseteq\pi_\tau(\mathfrak S_{\langle w,x\rangle})$ 且 $\mathcal A\ne\varnothing$，
 > 是否等价于次数 $\le2$ 的多项式系统在射影空间上有解？若是 ⟹ $\exists\mathbb R$ 型（$q1$ 多半强 hard）；若否 ⟹ 层程序可推广（$q1$ = 假）。
+
+> **$q1$ 的"结"已被定位到一个具体问题**（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §15，纯证明）：
+> $(k,1)$ 层的失败条件是"某个 $k\times k$ 子式组在 $\lambda$ 上恒有公根"，子式对 $(\lambda,\tau)$ 次数 $\le k$。
+> $k=2$ 时坏集是**仿射**的（$W_0$ 唯一）⟹ 线性代数；$k\ge3$ 时是**投影**⟹ $\forall\exists$ 型。
+> 于是
+> $$q1\ \text{的难度}\iff\ \text{"}\deg_\lambda\ge3\text{ 的互素条件在仿射集上是否恒不满足"的复杂度}.$$

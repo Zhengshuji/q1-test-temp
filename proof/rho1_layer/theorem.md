@@ -456,3 +456,55 @@ $$\boxed{\ \text{$(2,1)$ 的线性代数不是"层程序"的普遍性质，而�
 > 是否等价于某个**次数 $\le2$ 的多项式系统**在射影空间上有解？
 > 若是 ⟹ 仍是 $\exists\mathbb R$ 型（且次数有界），则 $q1$ 的答案多半是"强 hard"；
 > 若否（能化成线性/维数比较）⟹ 层程序可推广，$q1$ = 假。
+
+## 15. $(3,1)$ 的精确形状（纯证明），以及它与 $(2,1)$ 的**唯一**差别
+
+### 15.1 把 $x$ 消掉：坏集是**有限**个多次式在 $\lambda$ 上的投影
+
+引理 14.1 说失败 $\iff\exists\lambda,\exists W_0$（$\dim W_0\le k-1$、$w\in W_0$）装下全部行。
+把"装下"写成纯矩阵条件：由于 $w\in W_0$，
+
+$$\text{全部行}\in W_0\ \text{某}\ \dim\le k-1\ \text{的子空间}\ \iff\ \operatorname{rank}\big[\lambda u_1-r_1;\dots;\lambda u_k-r_k;\ w\big]\le k-1 .$$
+
+**命题 15.1** 对 $(k,1)$ 层，
+$$\mathrm{Bad}=\Big\{\tau:\ \exists\lambda:\ \text{全部}\ k\times k\ \text{子式 of}\ \big[\lambda u_i-r_i(\tau)\ (i\le k);\ w\big]\ \text{为零}\Big\}.$$
+每个子式是 $(\lambda,\tau)$ 的多项式，**对 $\lambda$ 与对 $\tau$ 的次数都 $\le k$**。
+$x$ 已被消掉——不需要 Grassmann 参数。
+
+*证明*：秩 $\le k-1\iff$ 全部 $k\times k$ 子式为零；矩阵有 $k+1$ 行，每行对 $(\lambda,\tau)$ 仿射，故 $k\times k$ 行列式对每个变量次数 $\le k$。$\square$
+
+### 15.2 $(2,1)$ 与 $(3,1)$ 的唯一差别
+
+| | $(2,1)$：$k=2$ | $(3,1)$：$k=3$ |
+|---|---|---|
+| 子式次数 | $\le2$ | $\le3$ |
+| **坏集 $\mathrm{Bad}$ 的形状** | **仿射子空间**（定理 9.10，由 $W_0=\langle w\rangle$ 唯一）| 投影 $\{\tau:\exists\lambda:\cdots\}$，**闭集但一般非仿射** |
+| "在 $\mathcal A$ 上判定" | $\mathcal A\subseteq\mathrm{Bad}$ ⟺ 两个仿射子空间的包含（线性代数）| $\mathcal A\subseteq\mathrm{Bad}$ ⟺ $\forall\tau\in\mathcal A\ \exists\lambda:\cdots$（$\forall\exists$ 型）|
+
+这就是全部差别：**$k=2$ 时是"仿射 vs 仿射"，$k\ge3$ 时是"仿射 vs 一个投影"**。
+
+### 15.3 于是 $(3,1)$ 的判定问题变成下面这一句
+
+$$\exists\tau\in\mathcal A:\ \gcd_{\mathbb C[\lambda]}\big(p_1(\tau,\cdot),\dots,p_m(\tau,\cdot)\big)=1,$$
+
+其中 $p_j$ 是命题 15.1 里的 $k\times k$ 子式（$\deg_\lambda\le3$，系数对 $\tau$ 次数 $\le3$）。
+
+**要证/要否的精确命题（$(3,1)$ 判定的复杂度）**：
+
+> 上式的判定是否可以化成**线性代数**（例如：把 $\deg_\lambda\le3$ 的三次多项式"互素"条件展开成系数的多项式方程，
+> 再看它们是否在仿射集 $\mathcal A$ 上**不**全满足）？若是，则 $(3,1)$ 多项式可判；
+> 若"互素"在 $\deg\ge3$ 时本质上需要**判别式/符号**（即 $\exists\mathbb R$-型），则 $(3,1)$ 就是 $q1$ 的强 hard 入口。
+
+**边界观察（可证）**：$\deg_\lambda\le2$ 时"互素"可以用**结式**表达成系数的多项式方程（$\deg2$ 的情形：$\mathrm{Res}(p,q)\ne0$ 是系数的多项式）；
+$\deg_\lambda\le3$ 时"三/多个多项式的 $\gcd=1$"同样可以写成结式组的多项式方程——
+**但它是否在 $\mathcal A$ 上"不恒满足"，是一个需要判定多项式方程组的解集是否覆盖仿射集的问题**，
+这在 $\deg\ge3$ 时没有已知的多项式算法（而在 $k=2$ 时它退化成仿射包含，所以有）。
+
+### 15.4 结论（本节）
+
+$$\boxed{\ \text{$q1$ 的难度精确地落在"$\deg_\lambda\ge3$ 的互素条件在仿射集上是否恒不满足"这个问题上}\ }$$
+
+- 若这个判定有多项式算法 ⟹ 所有 $(k,1)$ 层可判 ⟹ 层程序可推广 ⟹ **$q1$ = 假**；
+- 若它 $\exists\mathbb R$-hard ⟹ $(3,1)$ 层就 hard ⟹ **$q1$ 强 hard**。
+
+**这是本项目目前最精确的"$q1$ 之结"的定位**：一个次数为 $3$ 的互素条件 + 仿射集。
