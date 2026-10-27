@@ -217,3 +217,29 @@ $$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ (5a)\ \wedge\ \big[\mathc
 - 所以剩下的问题是：**在 Grassmannian 上找一个满足 $(5a)$ 且满足一个代数条件的点**。这仍是 $\exists$-型，但**双线性障碍已经消失**（仅在 $w=0$ 的子情形残留）。
 
 **下一步**：对 $d$ 小（$d\le4$）时把 $(\mathcal U,\mathcal H)$ 也用 Grassmann 坐标参数化，写出"$\mathcal A\not\subseteq\mathrm{Bad}$"的多项式条件（次数已知 $\le2$），然后在 Grassmannian 上判定——这是 Q1 的**具体的、次数有界**的版本。
+
+### 9.12 ⭐ 定理（$w=0$ 时该 $\tau$ 层**恒不可行**）
+
+设 $\rho=2$, $c=1$, $H=\langle h\rangle$ 且 $w=\beta(h)=0$（即 $hA\in\mathcal J$）。则对**任何**满足 $(5a)$ 的 $\tau$，$(5b)$ 都失败。
+
+*证明*：由 $(5a)$ 的必要条件 $\beta(\mathcal H)\subseteq\mathcal U$ 与 $T(\mathcal U)\subseteq\mathcal U+B$，可容许的 $\tau$ 满足
+$$r_i(\tau)=\widetilde T(u_i)+\beta(\tau_i)\in\mathcal U=\langle u_1,u_2\rangle\qquad(i=1,2).$$
+写成坐标 $r_1=a_1u_1+b_1u_2$、$r_2=a_2u_1+b_2u_2$。$w=0$ 使第三行为零，故
+$$Q_{\mathcal V}(\lambda)=\begin{pmatrix}\lambda u_1-r_1\\ \lambda u_2-r_2\\ 0\end{pmatrix},\qquad
+\operatorname{rank}Q_{\mathcal V}(\lambda)\le1\iff (\lambda u_1-r_1)\parallel(\lambda u_2-r_2).$$
+在基 $(u_1,u_2)$ 下 $\lambda u_1-r_1=(\lambda-a_1,\,-b_1)$、$\lambda u_2-r_2=(-a_2,\,\lambda-b_2)$，故
+$$\text{成比例}\iff \det\begin{pmatrix}\lambda-a_1 & -b_1\\ -a_2 & \lambda-b_2\end{pmatrix}=0
+\iff \lambda^2-(a_1+b_2)\lambda+(a_1b_2-a_2b_1)=0 .$$
+这是**首项系数为 1 的二次方程**，在 $\mathbb C$ 上**必有根**。取该根 $\lambda_0$，则 $\operatorname{rank}Q_{\mathcal V}(\lambda_0)\le1<2=\rho$，即 $(5b)$ 失败。$\square$
+
+**数值**：$d=2$ 的 4 例、$d=3$ 的 621 例，全部 $(5b)$ 失败（0 例可行），与定理一致。
+
+### 9.13 本层的完整状态（$\rho=2$, $c=1$）
+
+| 情形 | 结论 | 等级 |
+|---|---|---|
+| $w\ne0$ | $(5b)$ 失败 $\iff\exists\lambda:\lambda u_i-r_i(\tau)\in\langle w\rangle$；坏集是 $\tau$ 空间的**仿射子空间** ⟹ 可行性 $=\mathcal A\not\subseteq\mathrm{Bad}$，$O((2j+d)^3)$ | [已证] 定理 9.10，数值 1605/1605 |
+| $w=0$ | 该 $(\mathcal U,\mathcal H)$ **恒不可行**（不论 $\tau$）| [已证] 定理 9.12，数值 625/625 |
+| 层判定 | $=\exists(\mathcal U,\mathcal H)$ 满足 $(5a)$、$w\ne0$、且 $\mathcal A\not\subseteq\mathrm{Bad}$ | 剩 Grassmannian 量词（§9.11）|
+
+$$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时，}(2,1)\text{ 层已}\,\textbf{完全可判}\,\text{（线性代数）}\ }$$

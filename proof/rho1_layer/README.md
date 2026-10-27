@@ -62,3 +62,13 @@ $$(5b)\ \text{失败在}\ \tau\iff\exists\lambda:\ \lambda u_i-r_i(\tau)\in\lang
 **边界**：$w=0$（$hA\in\mathcal J$）时第三行消失，方程对 $(\lambda,\tau)$ 变成**二次**，定理不成立——§9.6 的双线性障碍只在此时残留。
 
 **剩余**：层判定还要对 $(\mathcal U,\mathcal H)$ 量词（Grassmannian）；$\tau$ 这一维已被解决。
+
+## 本层完整状态（2026-10-27 晚）
+
+| 情形 | 结论 | 等级 | 数值 |
+|---|---|---|---|
+| $w\ne0$ | 坏集是**仿射子空间** ⟹ 可行性 $=\mathcal A\not\subseteq\mathrm{Bad}$，线性代数 $O((2j+d)^3)$ | [已证] 定理 9.10 | `verify.py` 1605/1605 |
+| $w=0$ | 该 $(\mathcal U,\mathcal H)$ **恒不可行**（首一二次方程必有根）| [已证] 定理 9.12 | 625/625 |
+| 层 | 剩 Grassmannian 量词：$\exists(\mathcal U,\mathcal H)$ 满足 $(5a)$、$w\ne0$、$\mathcal A\not\subseteq\mathrm{Bad}$ | 开放 | — |
+
+$$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时 }(2,1)\text{ 层已完全可判}\ }$$

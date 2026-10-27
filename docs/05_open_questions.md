@@ -9,7 +9,7 @@
 $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(\mathcal V)=\rho,\ c(\mathcal V)=c,\ (5a)\wedge(5b)"\text{ 的复杂度？}$$
 
 **已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。
-**未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）曾有一个"经可控性"的判据，但那条桥（Q5）**已否决**（见下），所以该层现在只有**铅笔形式**的刻画（三个 $2\times2$ 子式的 $\gcd$）。已证：子式对 $(\lambda,\tau)$ 次数 $\le2$、"有公根"的 $\tau$ 集是闭集 ⟹ 判定**可判定**；$w\ne0$ 时 $\tau$-量词已由**线性代数**解决（坏集仿射，[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) 定理 9.10）；$w=0$ 与 $(\mathcal U,\mathcal H)$ 的量词仍开放。
+**未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）曾有一个"经可控性"的判据，但那条桥（Q5）**已否决**（见下），所以该层现在只有**铅笔形式**的刻画（三个 $2\times2$ 子式的 $\gcd$）。已证：子式对 $(\lambda,\tau)$ 次数 $\le2$、"有公根"的 $\tau$ 集是闭集 ⟹ 判定**可判定**；$w\ne0$ 时 $\tau$-量词已由**线性代数**解决（坏集仿射，[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) 定理 9.10）；$w=0$ 时该 $(\mathcal U,\mathcal H)$ 恒不可行（定理 9.12）；只剩 $(\mathcal U,\mathcal H)$ 的 Grassmannian 量词。
 
 **两种结局**
 - 多项式 ⟹ 逐层扫描 ⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
