@@ -9,6 +9,7 @@
 | [lower_bound/](lower_bound/README.md) | $q_{\min}\ge\max(r+\varepsilon,\rho+\max(c_0,1))$ | [已证] | `verify.py`（19/19）|
 | [pencil_equivalence/](pencil_equivalence/README.md) | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ | [已证] | `verify.py`（15/15）|
 | [top_layer_observability/](top_layer_observability/README.md) | 顶层 $\rho=d$：$(5b)\iff$ 可观测；$V=\mathbb C^n$ 的可行性判据 | [已证] | `verify.py`（12/12）+ `tools/certificates/c191_pbh.py`（65/65）|
+| [controllability_equivalence/](controllability_equivalence/README.md) | Q5：$(5b)\iff$ 可控性 | [已证]（$B\subseteq\mathcal U$）；一般情形缺口已定位 | — |
 | [rho1_layer/](rho1_layer/README.md) | $\rho=d_0{+}1$ 层（$(2,1)$）：线性判据 | **[已证·条件性]**（差 Q5）| `tools/layer_search/c192_reduced_search.py`（46/47）|
 | [rho0_layer/](rho0_layer/README.md) | $\rho=0$ 层：$\mathcal V\subseteq\mathcal J$，$(5b)$ 自动 | [已证] | `verify.py`（10/10）|
 | [5a_archive/](5a_archive/README.md) | $(5a)$ 的 $A$-桥形式（早期，Lean）| [Lean] | `lean/ABridge.lean`、`Factor.lean` |

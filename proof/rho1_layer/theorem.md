@@ -68,7 +68,10 @@ $(\Leftarrow)$ 若 $\mathcal A\ne\varnothing$ 且存在 $\tau\in\mathcal A$ 使 
 | Q5 本身 | [精确验证 16276/16276]，无证明；见 [docs/05](../../docs/05_open_questions.md) Q5 |
 | 数值 | `c192` 的 46/47（$\mathbb F_5$、$n{=}5$、$\rho=2$）：0 误报、1 漏报——漏报是 $c=2$ 形状，超出本文的 $(2,1)$ 设定 |
 
-**所以本层的"完整证明"缺的只有一块：Q5。** 一旦 Q5 成立，$(2,1)$ 层就彻底解决；$(2,1)$ 的论证模板可原样推广到 $(\rho,c)=(k,1)$：只需把引理 2.1 换成 $k\times k$ 的 Krylov 行列式（仍是 $\tau$ 的一次函数，因为只有最后一列含 $\tau$）。
+**所以本层的"完整证明"缺的只有一块：Q5。**
+
+> 2026-10-27 更新：Q5 已在 $B\subseteq\mathcal U$ 情形证明（[proof/controllability_equivalence/](../controllability_equivalence/theorem.md) 推论 3.2），
+> 一般情形只剩一个附加条件。因此本定理在 $B\subseteq\mathcal U$ 时是**无条件**定理。 一旦 Q5 成立，$(2,1)$ 层就彻底解决；$(2,1)$ 的论证模板可原样推广到 $(\rho,c)=(k,1)$：只需把引理 2.1 换成 $k\times k$ 的 Krylov 行列式（仍是 $\tau$ 的一次函数，因为只有最后一列含 $\tau$）。
 
 ## 6. 与主线的关系
 

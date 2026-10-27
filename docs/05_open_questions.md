@@ -42,15 +42,19 @@ $$c\ \le\ ?\quad(\text{在 }\rho\text{ 最优的层上})$$
 
 ---
 
-## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— **主线的唯一瓶颈**
+## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— **已证一半，缺口已定位**
 
-该等价在约化坐标里被用得很重，但本会话只做了穷举验证（$\mathbb F_5^6$ 全部 ci 子空间）。
-**要么**补一个证明，**要么**在论文里明确标为"经验等价"。
+**已证**（[proof/controllability_equivalence/](../proof/controllability_equivalence/theorem.md)）：
 
-> **它现在是主线的瓶颈**：$(\rho,c)=(2,1)$ 层（见 [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md)）
-> 已经做到"只差 Q5"；Q5 一成立，该层即完全解决，且 $(k,1)$ 通用。
+- 引理 2.1：铅笔的行是 $(\lambda I-S_\tau)u_i$ 与 $-\beta(h_k)$；
+- 命题 3.1：**不可控 $\Rightarrow(5b)$ 失败**（一般情形，无需假设）；
+- 推论 3.2：**$B\subseteq\mathcal U$ 时等价成立**（完整）。
 
----
+**缺口**（一般情形）：
+
+$$(5b)\iff (\mathrm{i})\ (S_\tau,\beta|_H)\ \text{在}\ (\mathcal U+B)/B\ \text{上可控}\ \wedge\ (\mathrm{ii})\ \dim R_\lambda=\rho\ \forall\lambda,$$
+
+而 $(\mathrm{ii})$ 比 $(\mathrm{i})$ 多出"$R_\lambda\cap B$ 的维数"这一项。**下一步**：构造 $B\not\subseteq\mathcal U$ 的实例检验 $(\mathrm{ii})$ 是否自动，或直接证 $(\mathrm{ii})$ 自动成立。
 
 ## Q6 · 退化情形（写论文时要交代）
 
