@@ -784,3 +784,64 @@ $$\boxed{\ \text{所以：}\ (\mathrm{b})\ \text{与“两子式互素”都可�
 - 定理 20.2 是**充分**条件（两子式互素 ⟹ 全组互素）；反过来不成立（全组互素时可能没有任何一对互素）。
 - 因此 $(k,1)$ 层的**完整**判定仍需要 T11；
 - 但这条路线**不需要**与 $\mathrm{Bad}$ 的投影搏斗——它把 $(5b)$ 拆成"闭条件 $(\mathrm{b})$ + 开条件 $(\mathrm{a})$"，两部分都能用系数比较处理，只是 $(\mathrm{a})$ 的 $m\ge3$ 情形还差 T11。
+
+## 21. 一般 $(\rho,c)$：什么时候"坏集仿射"（即层判定 = 维数比较）
+
+> 本节把 §14 的结构定理推到一般 $(\rho,c)$（$c\ge2$ 也包括），并给出一个**清晰的判据**：
+> 坏集仿射 $\iff\dim\beta(\mathcal H)=\rho-1$。这是一条**已证**的定理，$(2,1)$ 只是它的特例。
+
+### 21.1 一般形状
+
+设 $\dim\mathcal U=\rho$、$\mathcal H=\langle h_1,\dots,h_c\rangle\subseteq\mathcal J$。$Q_{\mathcal V}(\lambda)$ 的行是
+$$\lambda u_i-r_i(\tau)\ (i=1,\dots,\rho),\qquad -\beta(h_j)\ (j=1,\dots,c),$$
+共 $\rho+c$ 行。$(5b)\iff\operatorname{rank}= \rho\ \forall\lambda$。
+
+**引理 21.1** 固定 $\tau$。$(5b)$ 失败 $\iff\exists\lambda$ 与子空间 $W_0$ 使
+$$\dim W_0\le\rho-1,\qquad \beta(\mathcal H)\subseteq W_0,\qquad \lambda u_i-r_i(\tau)\in W_0\ (\forall i).$$
+
+*证明*：与引理 14.1 同：$\operatorname{rank}\le\rho-1\iff$ 全部行的张成维数 $\le\rho-1$；该张成含 $-\beta(h_j)$，故含 $\beta(\mathcal H)$ ✓。反之显然。$\square$
+
+**引理 21.2** 固定 $W_0$，$\mathfrak S_{W_0}=\{(\tau,\lambda):\lambda u_i-r_i(\tau)\in W_0\ \forall i\}$ 是**仿射**的。
+
+*证明*：同引理 14.2（$x\in W_0$ 线性；$x$ 对 $(\lambda,\tau)$ 仿射）。$\square$
+
+**定理 21.3** $\mathrm{Bad}=\bigcup_{W_0:\ \dim\le\rho-1,\ \beta(\mathcal H)\subseteq W_0}\pi_\tau(\mathfrak S_{W_0})$。
+
+### 21.2 主定理：坏集何时仿射
+
+**定理 21.4** 记 $b:=\dim\beta(\mathcal H)$。则
+$$\{\text{允许的 }W_0\}\ \text{是单点}\iff b=\rho-1 .$$
+
+*证明*：($\Leftarrow$) 若 $b=\rho-1$：$\beta(\mathcal H)\subseteq W_0$ 且 $\dim W_0\le\rho-1=b$ 迫使 $W_0=\operatorname{span}\beta(\mathcal H)$ ✓ 唯一。
+($\Rightarrow$) 若 $b<\rho-1$：取 $W_0=\operatorname{span}\beta(\mathcal H)$，则任意 $x\notin W_0$（只要 $\rho-1<d$）给更多 $W_0$，不唯一 ✓。$\square$
+
+**推论 21.5（层判定 = 维数比较）** 若 $b=\rho-1$，则 $\mathrm{Bad}$ 是**仿射**的，且（因 $\beta(\mathcal H)\subseteq\mathcal U$ 由 $(5a)$）
+$$\mathrm{Bad}\subseteq\mathcal A,\qquad
+\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A .$$
+
+*证明*：定理 21.4（$\mathrm{Bad}$ 仿射）+ $W_0=\operatorname{span}\beta(\mathcal H)\subseteq\mathcal U$ 故坏集里的点满足 $\lambda u_i+c_i\in\mathcal U$ ✓ 即 $\mathrm{Bad}\subseteq\mathcal A$ ✓ + 仿射子空间包含的维数判据（定理 10.1 的论证）。$\square$
+
+### 21.3 这条定理覆盖了什么
+
+| 层 | $b=\dim\beta(\mathcal H)$ | $\rho-1$ | 推论 21.5 适用？ |
+|---|---|---|---|
+| $(2,1)$，$w\ne0$ | $1$ | $1$ | ✓（这就是定理 9.10/10.1 的**一般来源**）|
+| $(2,1)$，$w=0$ | $0$ | $1$ | ✗（另有定理 9.12：恒不可行）|
+| $(k,1)$，$k\ge3$ | $1$ | $\ge2$ | ✗（于是需要 §17–§19 的 Bézout 路线）|
+| $(3,2)$ | $2$ | $2$ | **✓ 适用**（$c=2$ 也有线性可判的情形）|
+| $(\rho,c)$ 一般 | $\le\min(c,\dim B)$ | $\rho-1$ | 当 $\min(c,\dim B)\ge\rho-1$ 时可取到 |
+
+$$\boxed{\ \text{层判定} = \text{维数比较，}\textbf{只要}\ \dim\beta(\mathcal H)=\rho-1\ }$$
+
+**注**：$b=\rho-1$ 是**可设计的**——$\mathcal H$ 是我们选的（$\dim\mathcal H=c$），所以只要 $\min(c,\dim B)\ge\rho-1$，就能挑出 $\mathcal H$ 使 $b=\rho-1$ ✓。
+这意味着 **$c\ge\rho-1$ 的所有层都可能落在"线性可判"的区域**，而 $c<\rho-1$ 的层（含 $(k,1)$，$k\ge3$）不是。
+
+### 21.4 对 $c\ge2$ 的意义
+
+$(c\ge2)$ 层此前只有 $c\ge\max(c_0,1)$ 这个下界。本节给出：
+
+1. **一个充分条件**：$\dim\beta(\mathcal H)=\rho-1$ 时该层（固定 $(\mathcal U,\mathcal H)$）的判定是线性代数 ✓ [已证]；
+2. 剩下的量词只是"选 $\mathcal H$（维度 $c$、使 $\beta$ 的秩恰为 $\rho-1$）"——一个**秩条件**下的 Grassmannian 存在性问题；
+3. 于是 $c\ge\rho-1$ 的层与 $(2,1)$ 同属"维数比较"一类，**不需要** Bézout/T11。
+
+**未做**：把"选 $\mathcal H$"这件事也化成多项式判定（现在它还是一个 Grassmannian 上的秩条件存在性问题）。

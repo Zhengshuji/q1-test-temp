@@ -60,3 +60,7 @@ $q_{\min}$ 是整数且 $0\le q_{\min}\le n$，所以"计算 $q_{\min}$"与"判�
 > $(5b)$ 失败 $\iff\exists$ 一个 $\dim\le k-1$、含 $w$ 的子空间 $W_0$ 装下所有行。
 > $k=2$ 时 $W_0=\langle w\rangle$ **唯一** ⟹ 坏集仿射（这就是 $(2,1)$ 能用线性代数的原因）；
 > $k\ge3$ 时 $W_0=\langle w,x\rangle$ 多一个射影参数 ⟹ 坏集是一族仿射集的并，判定多一层量词。
+
+> **一般 $(\rho,c)$ 的判据**（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §21，纯证明）：
+> 允许的容器 $W_0$ 唯一 $\iff\dim\beta(\mathcal H)=\rho-1$；此时坏集仿射、包含于 $\mathcal A$，
+> 层判定 = **维数比较**。所以 $(2,1)$ 与 $(3,2)$ 这类层是**线性可判**的（$\mathcal H$ 可选）。

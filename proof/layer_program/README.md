@@ -101,3 +101,21 @@ $$(5b)\iff\underbrace{\text{全部}(k+1)\times(k+1)\text{子式}\equiv0}_{(\math
 | $(\mathrm{b})$ 的判定 = 系数比较（线性代数）| [已证] 命题 20.1 |
 | **充分判据**：某两个 $k\times k$ 子式互素（在 $\mathcal A$ 上某点）⟹ 层可行 | [已证] 定理 20.2（用 T10）|
 | 全组互素（$(\mathrm{a})$ 的完整判定）| 需 T11 |
+
+---
+
+## 8. 一般 $(\rho,c)$（§21）：一个已证的"线性可判"判据
+
+**定理 21.4（已证）** 允许的容器 $W_0$（$\dim\le\rho-1$、$\supseteq\beta(\mathcal H)$）是**单点** $\iff\dim\beta(\mathcal H)=\rho-1$。
+
+**推论 21.5（已证）** 当 $\dim\beta(\mathcal H)=\rho-1$ 时，$\mathrm{Bad}$ 仿射、$\mathrm{Bad}\subseteq\mathcal A$，于是
+$$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A .$$
+
+| 层 | $b=\dim\beta(\mathcal H)$ vs $\rho-1$ | 线性可判？ |
+|---|---|---|
+| $(2,1),w\ne0$ | $1=1$ | ✓（$(2,1)$ 的**一般来源**）|
+| $(3,2)$ | $2=2$ | **✓** |
+| $(k,1),k\ge3$ | $1<k-1$ | ✗（需 Bézout/T11）|
+| $c\ge\rho-1$ 的层 | 可取等号 | **✓**（$\mathcal H$ 可选）|
+
+$$\boxed{\ \dim\beta(\mathcal H)=\rho-1\ \text{的层，判定 = 维数比较（线性代数）}\ }$$
