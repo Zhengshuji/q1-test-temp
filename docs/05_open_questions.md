@@ -9,7 +9,7 @@
 $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(\mathcal V)=\rho,\ c(\mathcal V)=c,\ (5a)\wedge(5b)"\text{ 的复杂度？}$$
 
 **已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。
-**未证**：$0<\rho<d$ 的一般层。唯一已知的正面结果（$d_0{+}1$ 层的二次型判据）只有 **精确验证**、**没有证明**（见 [proof/rho1_layer/](../proof/rho1_layer/README.md)）。
+**未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）已**条件性证明**：判据是"一个**一次**函数在仿射集上不恒零"，可多项式判定——但桥接依赖 Q5（见下）。
 
 **两种结局**
 - 多项式 ⟹ 逐层扫描 ⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
@@ -42,10 +42,13 @@ $$c\ \le\ ?\quad(\text{在 }\rho\text{ 最优的层上})$$
 
 ---
 
-## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— 只有精确验证，**没有证明**
+## Q5 · $(5b)\iff(S_\tau,\beta|_H)$ 可控 —— **主线的唯一瓶颈**
 
 该等价在约化坐标里被用得很重，但本会话只做了穷举验证（$\mathbb F_5^6$ 全部 ci 子空间）。
-**要么**补一个证明（把 $\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ 翻译成可控性），**要么**在论文里明确标为"经验等价"。
+**要么**补一个证明，**要么**在论文里明确标为"经验等价"。
+
+> **它现在是主线的瓶颈**：$(\rho,c)=(2,1)$ 层（见 [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md)）
+> 已经做到"只差 Q5"；Q5 一成立，该层即完全解决，且 $(k,1)$ 通用。
 
 ---
 
