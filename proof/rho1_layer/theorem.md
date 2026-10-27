@@ -289,3 +289,35 @@ $$\{\mathcal U:\ \dim\mathrm{Bad}<\dim\mathcal A\}\subseteq\mathrm{Gr}(2,d)\ \te
 **这就是下一步能真正做完的事**：把 $\mathrm{Gr}(2,d)$ 按"$\dim(B\cap\mathcal U)$ 与 $\dim\pi\operatorname{dir}\mathfrak S$"分层（只有有限多层），每层是线性条件，逐层判定。
 
 > 注意：这与"$P$ 的递归"是同一类思想——$P$ 之所以多项式，正是因为 $\dim$ 是整数值、可以逐层求解。这里出现的是同一种结构。
+
+## 11. 一个**必要条件**：闭包维数 $\le2$
+
+$(5a)$ 要求 $T(\mathcal U)\subseteq\mathcal U+B$。取 $w=\beta(h)\in\mathcal U$，则 $T(w)\in\mathcal U+B$，故在 $X/B$ 中
+$$\text{（}w\text{ 的模 }B\text{ 闭包）}\subseteq(\mathcal U+B)/B,\qquad \dim(\mathcal U+B)/B=\dim\mathcal U-\dim(\mathcal U\cap B)\le2 .$$
+
+**定理 11.1（必要条件）** 若 $(2,1)$ 层对某个 $h$ 可行，则
+$$\dim\Big(\text{clos}_{X/B}\big\langle\beta(h)\big\rangle\Big)\;\le\;2 .$$
+
+*证明*：上式；$T$-闭包是最小的含 $\beta(h)$ 的 $T$-不变（模 $B$）子空间，故它落在 $(\mathcal U+B)/B$ 里 ⟹ 维数 $\le\dim(\mathcal U+B)/B\le2$。$\square$
+
+### 11.2 数值：随机实例里这个条件**几乎总不成立**
+
+对 $n=5$、随机 $A,C$（$d\ge3$）的 **216** 个实例（每个都先取到 $w=\beta(h)\ne0$）：
+
+$$\dim\text{clos}_{X/B}\langle\beta(h)\rangle\le2:\ \mathbf{0}\ \text{例};\qquad >2:\ \mathbf{216}\ \text{例}.$$
+
+即：**随机的 $(2,1)$ 层是空的**——这与项目早先的观测"可达集通常只有顶两层、中间层稀有"完全一致。定理 11.1 给出了**为什么稀有**：需要 $\beta(h)$ 的模 $B$ 闭包只有 $\le2$ 维，这对一般 $A$ 是**余维很大**的条件。
+
+### 11.3 于是 $(2,1)$ 层的判据（现状）
+
+$$\text{层可行}\iff\exists h:\ w=\beta(h)\ne0,\ \dim\text{clos}\langle w\rangle\le2,\ \mathcal A\ne\varnothing,\ \dim\mathrm{Bad}<\dim\mathcal A .$$
+
+| 部分 | 状态 |
+|---|---|
+| 第一、二条（$w\ne0$、闭包 $\le2$）| 必要条件 [已证]（定理 11.1）；在观测到的可行例里也充分 |
+| $\mathcal A\ne\varnothing$ | 线性方程组相容性，$O(j^3)$ |
+| $\dim\mathrm{Bad}<\dim\mathcal A$ | 定理 10.1；观测到的所有情形都成立（40+6 例），**未证总是成立** |
+
+**猜想 11.4** 当 $w\ne0$、闭包 $\le2$、$\mathcal A\ne\varnothing$ 时，恒有 $\dim\mathrm{Bad}<\dim\mathcal A$（即"余下没有额外障碍"）。若成立，则 $(2,1)$ 层的判定就完全是**线性代数 + 闭包维数**，无需任何代数几何。
+
+> 这个猜想是下一步最值得验证的：它一旦成立，$(2,1)$ 层就彻底结束了。

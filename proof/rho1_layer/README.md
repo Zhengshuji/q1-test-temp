@@ -79,3 +79,15 @@ $$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时 }(2,1)\text{ 层已�
 |---|---|---|
 | `verify.py` | 定理 9.10 的**逐点**判据（$(5b)$ 失败 $\iff\exists\lambda$ 使 $\lambda u_i-r_i\in\langle w\rangle$）| **1605/1605**（1590 可行 / 15 不可行，0 失配）|
 | `verify_dim.py` | 定理 10.1 的**维数版**（$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A$）| 维数计算可跑（40 例全部 $\dim\mathrm{Bad}<\dim\mathcal A$）；但**采样部分还没对上**——生成器给出的 $\mathcal U$ 大多不满足 $(5a)$（`solve_tau` 返回 None），所以没有可比较的 $\tau$。**待修**：先用 $(5a)$-闭包构造 $\mathcal U$，再采样 $\tau$。|
+
+## 定理 11.1：$(2,1)$ 层**稀有**的原因
+
+$(5a)$ 强制 $\text{clos}_{X/B}\langle\beta(h)\rangle\subseteq(\mathcal U+B)/B$，而后者维数 $\le2$。故
+
+$$(2,1)\ \text{层可行}\ \Longrightarrow\ \dim\text{clos}_{X/B}\langle\beta(h)\rangle\le2 .$$
+
+**数值**：随机 $n=5$、$d\ge3$ 的 216 个实例里，满足该条件的有 **0** 个——所以随机的 $(2,1)$ 层是空的，
+这与"可达集通常只有顶两层"的旧观测一致，并给出了**原因**。
+
+**现状**：必要条件 [已证]；在小样本里它也是充分的（加上 $\mathcal A\ne\varnothing$ 与 $\dim\mathrm{Bad}<\dim\mathcal A$）。
+**猜想 11.4**：闭包 $\le2$ + $\mathcal A\ne\varnothing$ ⟹ 恒有 $\dim\mathrm{Bad}<\dim\mathcal A$（即无额外障碍）。若成立，$(2,1)$ 层就彻底解决。

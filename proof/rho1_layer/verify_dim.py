@@ -40,6 +40,69 @@ def affine_solution(M, rhs):
     return cols - len([p for p in piv if p < cols]), pt
 
 
+
+def modB_coords(D, x):
+    """coordinates of x modulo B (in a complement of B)"""
+    B = D['B']
+    if not B:
+        return list(x)
+    d = D['d']
+    from c200_q5_probe import complement
+    comp = complement(B, d)
+    co = Q.coords_in(B + comp, x) if hasattr(Q, 'coords_in') else None
+    if co is None:
+        # fall back: coordinate extraction via rref
+        base = B + comp
+        k = len(base)
+        Mx = [[base[t][s] for t in range(k)] + [x[s]] for s in range(d)]
+        R, piv = AI.rref(Mx)
+        co = [Fr(0)] * k
+        for t, pc in enumerate(piv):
+            if pc < k:
+                co[pc] = R[t][k]
+    return co[len(B):]
+
+
+def Ttilde(D, A, u):
+    d = D['d']
+    su = [sum(u[k] * D['W'][k][t] for k in range(d)) for t in range(D['n'])]
+    return D['pi'](AI.mul([su], A)[0])
+
+
+def U_closed(D, A, w, rng, target=2, tries=80):
+    """a target-dim U containing w with Ttilde(U) <= U + B (closure in X coordinates)"""
+    B = D['B']
+    def rk(rows):
+        return AI.rank(AI.vstack([rows] + [[b] for b in B])) if B else AI.rank(rows)
+    for _ in range(tries):
+        U = [list(w)]
+        ok = True
+        for _step in range(8):
+            base_rk = rk(U)
+            grew = False
+            for u in list(U):
+                t = Ttilde(D, A, u)
+                if rk(U + [t]) > base_rk:
+                    if len(U) >= target:
+                        ok = False
+                        break
+                    U = U + [t]
+                    grew = True
+                    break
+            if not ok:
+                break
+            if not grew:
+                if len(U) < target:
+                    v = [Fr(rng.randint(-2, 2)) for _ in range(D['d'])]
+                    if AI.rank(U + [v]) == len(U) + 1:
+                        U = U + [v]
+                        continue
+                break
+        if ok and len(U) == target and rk(U) == AI.rank(U):
+            return U
+    return None
+
+
 def main():
     rng = random.Random(31337)
     print("=" * 96)
@@ -60,7 +123,7 @@ def main():
         if h is None:
             continue
         d, j = D['d'], D['j']
-        U = U_with_beta(D, w, rng)
+        U = U_closed(D, A, w, rng)
         if U is None:
             continue
         # ---- A: tau with r_i(tau) in U  (2j unknowns)
