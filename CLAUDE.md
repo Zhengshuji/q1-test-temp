@@ -6,6 +6,22 @@
 
 ---
 
+## 0. 这个框架存在的理由（先读这一节）
+
+新框架的全部设计只服务五个目标。**任何改动都要先问：它服务于哪一条？**
+
+| # | 目标 | 靠什么机制保证 |
+|---|---|---|
+| 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/attempts/NN_*.md` 每条路线一篇开发日志；`archive/handovers/` 保存每次交接 |
+| 2 | **建立在坚实基础上** | `docs/` 只放**纸面证明或 Lean** 的命题（§4 验证分级）；`proof/<claim>/` 一命题一目录，附 `verify.py`；`[精确验证]` 与 `[已证]` 严格区分 |
+| 3 | **不重复已完成的研究** | `ATTEMPTS.md` 总表（约 30 条路线 + 状态）；`archive/framework_map/`（旧框架结论现状）；§10.3 已死路线；`workspace/inventory/inventory.tsv`（885 文件总清单）|
+| 4 | **不重复过去的错误** | §7 纪律 17 条 + §10 教训速查（11 条禁区 / 7 条有效做法）；被推翻的命题进 `proof/refuted/` 而不是删掉 |
+| 5 | **查找文件方便快捷** | 固定目录语义（§2）；`inventory.tsv` 一行一文件（路径/大小/类型/标题）；`tools/hygiene/audit_layout.py` 保证不断链；`git log` 可回溯任何版本 |
+
+> 一句话：**"有效的东西沉下来，无效的东西留下尸检记录，任何断言都能点到文件。"**
+
+---
+
 ## 1. 项目是什么
 
 **MIN-ROWS / q1**：给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足
@@ -201,3 +217,68 @@ python proof/top_layer_observability/verify.py       # B.4
 ### 10.3 已死的路线（不要在没新想法时重走）
 
 见 [ATTEMPTS.md](ATTEMPTS.md) 与 [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)（约 30 条，各有死因与出处）。
+
+---
+
+## 11. Git 规范
+
+仓库就在项目根（`.git`），全历史可回溯。
+
+### 11.1 配置
+
+```bash
+git config core.autocrlf false      # 全仓库 LF（项目文件都是 LF）
+```
+
+`.gitignore` 已排除 `__pycache__/`、`*.pyc`、`*.bak`。**PDF 已入库**，不再增加大二进制。
+
+### 11.2 什么时候提交
+
+- **每完成一个命题、或一次有结论的实验，就提交一次**；不要把半天的工作堆成一个提交。
+- 提交前必须 `python tools/hygiene/audit_layout.py` **0 issue**。
+
+### 11.3 提交信息格式
+
+```
+<类型>：<一句话做了什么>
+
+- 关键结论 1（含验证等级）
+- 关键结论 2
+- 涉及的文件/目录
+```
+
+| 类型 | 用于 |
+|---|---|
+| `命题` | 新增/修改证明（`proof/`、`docs/02`）|
+| `实验` | 测量、反例、证书（`tools/`、`proof/refuted/`）|
+| `整理` | 目录、文档、索引（`archive/`、`workspace/`）|
+| `修复` | bug、断链、编号错 |
+| `快照` | 大范围重构 |
+
+### 11.4 里程碑
+
+每次 $q1$ 有实质推进，打一个 tag：
+
+```bash
+git tag -a milestone-20261027 -m "P∈P 完成（递归定理 + O(n^4)）"
+git tag                                  # 列出
+git show milestone-20261027 --stat       # 看那次改了什么
+```
+
+### 11.5 禁令
+
+- ❌ `push --force`（本项目无远端，但纪律照旧）
+- ❌ `reset --hard` 丢未提交内容
+- ❌ 删除 `trash/` 里的历史文件（它们也在版本控制里；`trash` 是**证据**）
+- ❌ 提交密钥、`.venv`、临时大文件
+
+### 11.6 回溯（比 trash 更完整）
+
+```bash
+git log --oneline -20                 # 历史
+git show <hash>:<path>                # 看某版本的某个文件
+git checkout <hash> -- <path>         # 把某文件恢复到某版本
+git diff <hash1> <hash2> -- <path>    # 两次提交之间的差异
+```
+
+> 记住：`trash/` 是"人肉"回收站，**git 才是真正的历史**。被覆盖的文件优先用 `git checkout` 恢复。

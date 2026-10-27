@@ -61,6 +61,10 @@ workspace/   临时文件 + 两个工作方向
 
 ## 5. 怎么读
 
+> 框架的五个目标（方便接手 / 基础坚实 / 不重复研究 / 不重复错误 / 查找方便）与对应机制见
+> [CLAUDE.md §0](CLAUDE.md)。**第一次接手请先读那一节。**
+
+
 1. 想快速知道"到哪了" → [STATUS.md](STATUS.md)
 2. 想查"某条路线试过没有" → [ATTEMPTS.md](ATTEMPTS.md)
 3. 想做数学 → [docs/](docs/00_problem.md) + [proof/](proof/p_is_polynomial/README.md)
