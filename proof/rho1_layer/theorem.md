@@ -87,15 +87,44 @@ $(\Leftarrow)$ 若 $\mathcal A\ne\varnothing$ 且存在 $\tau\in\mathcal A$ 使 
 
 ## 9. 更正后的路线（不依赖 Q5）
 
-**该层的正确刻画**（[docs/02](../../docs/02_theorems_proven.md) B.1，[已证]）：固定 $(\mathcal U,\mathcal H)$ 与 $	au\in\mathcal A(\mathcal U,\mathcal H)$，
-$$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=2\quadorall\lambda,$$
-即铅笔的三个 $2	imes2$ 子式 $p_{12}(\lambda),p_{13}(\lambda),p_{23}(\lambda)\in\mathbb C[\lambda]$ 没有公共复根。
+### 9.1 每行的形状
 
-**要做的**（未做）：把这组子式的 $\gcd$ 看成 $	au$ 的函数。$	au$ 只以**一次**方式进入 $Q_{\mathcal V}$ 的某些行，
-所以每个子式是 $(\lambda,	au)$ 的双次多项式；"$\gcd_{\mathbb C[\lambda]}(p_{ij})=1$" 是 $	au$ 的**多项式条件**，
-其"在 $\mathcal A$ 上是否存在"正是 Q1 需要的形状。具体要做两件事：
+取 $\mathcal U$ 的基 $u_1,u_2$、$H=\langle h\rangle$，$\tau=(\tau_1,\tau_2)$（$\tau_i\in\mathbb C^{j}$ 是 $\tau(u_i)$ 的 $\mathcal J$-坐标）。由 §1/§2：
+$$Q_{\mathcal V}(\lambda)=\begin{pmatrix}\lambda u_1-r_1(\tau)\\ \lambda u_2-r_2(\tau)\\ -\beta(h)\end{pmatrix},\qquad r_i(\tau)=\widetilde T(u_i)+\beta(\tau_i),$$
+即：**每个元素对 $(\lambda,\tau)$ 仿射**；第三行**不含 $\tau$**。
 
-1. 证明 $\gcd$ 的次数 ≤ 某个只依赖 $(n,d)$ 的常数（一次进入 ⟹ 次数可控）；
-2. 把"$\gcd=1$"写成系数不全为零的线性/多项式方程，再在仿射集 $\mathcal A$ 上判定可满足性。
+### 9.2 引理（次数界）
 
-**这是 $(2,1)$ 层的下一步**，也是 [docs/05](../../docs/05_open_questions.md) Q1 的最小样本。
+记 $p_{12},p_{13},p_{23}$ 为 $Q_{\mathcal V}$ 的三个 $2\times2$ 子式（取列 $\{a,b\}$ 时记作 $p_{ij}^{ab}$）。则
+
+1. 每个子式对 $\lambda$ 的次数 $\le2$（$2\times2$ 行列式、元素对 $\lambda$ 仿射）；
+2. 每个子式对 $\tau$ 的次数 $\le2$（元素对 $\tau$ 仿射，行列式是双线性的）；
+3. **含第三行的子式（$p_{13},p_{23}$）对 $\tau$ 线性**（第三行与 $\tau$ 无关）。
+
+*证明*：行列式是元素的乘法多项式，次数相加。$\square$
+
+**推论 9.3** 参数个数为 $2j$，故每个子式的系数总数 $\le 3\times\binom{2j+2}{2}=O(j^2)$——**多项式规模**，可显式写出。
+
+### 9.4 (5b) 的精确形式（本层）
+
+$$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=2\ \ \forall\lambda\iff p_{12},p_{13},p_{23}\ \text{在}\ \mathbb C[\lambda]\ \text{中无公共根}.$$
+
+**引理 9.5**（坏集是闭集）在 $\tau$-参数空间里，
+$$\mathfrak B:=\{(\tau,\lambda):\ p_{12}(\tau,\lambda)=p_{13}(\tau,\lambda)=p_{23}(\tau,\lambda)=0\}$$
+是闭集，故它的投影 $\pi_\tau(\mathfrak B)$（"存在公共根的 $\tau$"）也是闭集（消去单变量 $\lambda$）。
+
+*证明*：三个方程在 $(\tau,\lambda)$ 空间里闭；投影到 $\tau$ 是消去一个变量，闭集投影仍闭（消元定理 / 结式的零点集）。$\square$
+
+**推论 9.6** 于是"$(5b)$ 在可容许集 $\mathcal A$ 上可满足" $\iff$ $\mathcal A\not\subseteq\pi_\tau(\mathfrak B)$——一个**可判定**的代数问题（但复杂度未定，见 §9.6）。
+
+### 9.5 可立即使用的充分判据（$O(j^3)$，无消元）
+
+取任一 $\tau\in\mathcal A$（若 $\mathcal A=\varnothing$ 则该 $(\mathcal U,\mathcal H)$ 直接不可用），算 $\operatorname{Res}_\lambda(p_{12},p_{13})$；若 $\ne0$ 则 $p_{12},p_{13}$ 互素，进而三者互素 ⟹ $(5b)$ ✓。
+
+> 这正是 46/47 里"**0 误报**"的那一侧：判据说可行就一定可行。漏报来自"两两结式为零但三者仍互素"的情形。
+
+### 9.6 还没做的（下一步）
+
+1. 把 $\pi_\tau(\mathfrak B)$ 的**定义方程**写出来（$\deg_\lambda\le2$ 时可用系数矩阵 $M(\tau)$ 的行列式与核向量条件显式表达，次数 $\le6$）；
+2. 判定 $\mathcal A\subseteq\pi_\tau(\mathfrak B)$——即在仿射集上判定一组多项式方程是否全被满足（这是**线性/二次**规模的问题，但没有通用多项式算法，需按 $j$ 的具体结构处理）。
+3. 若第 2 步对一般 $(\rho,c)$ 能做成多项式算法 ⟹ $q1$ = 假；若做不成 ⟹ 它就是个 $\exists\mathbb R$-型问题，正是 $q1$ 的真难度所在。
