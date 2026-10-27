@@ -91,4 +91,4 @@ $$\boxed{\ \text{需要一个}\ \textbf{模 }B\ \text{的特征方向}\ v\ }$$
 
 找 $v$ 是**广义特征值问题**（$Tv-\lambda v\in B$），属钳笔 Kronecker 理论（`literature/` 里 Verdier 2012）。
 
-**猜想 11.4**：找到这样的 $v$ 且 $\mathcal A\ne\varnothing$ ⟹ 恒有 $\dim\mathrm{Bad}<\dim\mathcal A$。若成立，$(2,1)$ 层判定 = 线性代数。
+~~猜想 11.4~~：**已被证伪**（[theorem.md](theorem.md) §12）：5 个构造实例里 $\dim\mathrm{Bad}=\dim\mathcal A$ 且 $(5b)$ 失败。模 $B$ 特征方向是**必要但不充分**。

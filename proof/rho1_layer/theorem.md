@@ -332,3 +332,34 @@ $$\text{层可行}\iff\exists h,\ v\notin B:\ T(v)\in\langle v\rangle+B,\ \mathc
 
 > **注**：找 $v$ 本身是"求 $T$ 模 $B$ 的特征向量"，即求一个**广义特征值问题**（$T v - \lambda v\in B$），
 > 可用铅笔 $\lambda I-T$ 的 Kronecker 理论处理——这正是项目 `literature/` 里 Verdier 2012 的主题。
+
+## 12. 猜想 11.4 **被证伪**（2026-10-27 深夜）
+
+**猜想 11.4（已否）**：若存在模 $B$ 的特征方向 $v$ 且 $\mathcal A\ne\varnothing$，则 $\dim\mathrm{Bad}<\dim\mathcal A$。
+
+**反例（构造，$n=4$）**：取 $C=e_1$、$A$ 的第 0 行 $=e_2$、第 1 行 $=e_1+e_3$、其余两行随机（见 [verify_conv114.py](verify_conv114.py)）。
+则 $\mathcal J=\operatorname{span}\{e_1,e_2\}$、$j=d=2$、$\dim B=1$，于是 $X/B$ 是 **1 维**——任何 $v\notin B$ 都是模 $B$ 特征向量（必要条件自动满足）。然而
+
+| 量 | 值 |
+|---|---|
+| $\dim\mathcal A$ | $4$ |
+| $\dim\mathrm{Bad}$ | $4$ |
+| $(5b)$ | **False** |
+
+共 5 个这样的实例，**全部** $\dim\mathrm{Bad}=\dim\mathcal A$ 且 $(5b)$ 失败。
+
+$$\boxed{\ \text{模 }B\ \text{特征方向是必要条件，但**不充分**；}\dim\text{ 比较才是真正的判据}\ }$$
+
+### 12.1 这让 $(2,1)$ 层的状态变成什么
+
+$$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ \mathcal A\ne\varnothing\ \wedge\ \dim\mathrm{Bad}<\dim\mathcal A .$$
+
+- **定理 10.1** 已证这是**精确**判据（两个仿射子空间的真包含）；
+- **定理 11.1′** 给出一个独立的必要条件（模 $B$ 特征方向）；
+- 本节说明二者**不可互相替代**：11.1′ 不蕴含 10.1 的维数条件。
+
+所以剩下的就是一个**干净的问题**：
+
+$$\exists\,\mathcal U\in\mathrm{Gr}(2,d):\ \mathcal A_{\mathcal U}\ne\varnothing\ \wedge\ \dim\mathrm{Bad}_{\mathcal U}<\dim\mathcal A_{\mathcal U}\quad?$$
+
+其中两个维数都是 $\mathcal U$ 的**线性代数函数**（半连续整值）——按维数分层后每层是线性条件。这是 Q1 在 $(2,1)$ 上的**最终形式**。
