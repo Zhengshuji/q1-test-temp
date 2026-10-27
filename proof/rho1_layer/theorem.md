@@ -284,7 +284,9 @@ $$\{\mathcal U:\ \dim\mathrm{Bad}<\dim\mathcal A\}\subseteq\mathrm{Gr}(2,d)\ \te
 
 1. 它**不是**双线性的（没有 $\varphi\otimes\tau$ 项）；
 2. 它的每个 stratum（按 $\dim$ 分层）都是 Grassmannian 上的**线性条件**（"$\beta$ 的像与 $\mathcal U$ 的交维数等于某值"这类）；
-3. 因此它至少是**分层可判**的：对每个可能的维数值，检查对应的线性条件是否与 $(5a)$ 相容。
+3. **更准确的说法（自我更正）**：每个 stratum 不是"线性条件"，而是**秩条件**（子式为零），
+   即次数 $\le2$ 的多项式方程。所以分层把问题化成"有限多个**秩条件**的交是否与 $(5a)$ 相容"——
+   这仍是代数可行性，只是次数有界（$\le2$），比原来的"双线性 $\exists(\tau,\lambda)$"窄得多。
 
 **这就是下一步能真正做完的事**：把 $\mathrm{Gr}(2,d)$ 按"$\dim(B\cap\mathcal U)$ 与 $\dim\pi\operatorname{dir}\mathfrak S$"分层（只有有限多层），每层是线性条件，逐层判定。
 
@@ -363,3 +365,29 @@ $$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ \mathcal A\ne\varnothing\
 $$\exists\,\mathcal U\in\mathrm{Gr}(2,d):\ \mathcal A_{\mathcal U}\ne\varnothing\ \wedge\ \dim\mathrm{Bad}_{\mathcal U}<\dim\mathcal A_{\mathcal U}\quad?$$
 
 其中两个维数都是 $\mathcal U$ 的**线性代数函数**（半连续整值）——按维数分层后每层是线性条件。这是 Q1 在 $(2,1)$ 上的**最终形式**。
+
+## 13. $d=3$ 的分层实验（2026-10-27）
+
+脚本：[strat_d3.py](strat_d3.py)。做法：$d=3$、随机 $A,C$，固定 $h$（$w=\beta(h)\ne0$），
+在 $\mathbb P(X/B)$ 上采样 $[v]$，对 $\mathcal U=\langle w,v\rangle$ 算 $(\dim(B\cap\mathcal U),\dim\mathcal A,\dim\mathrm{Bad})$。
+
+**结果**（65 个 $d=3$ 实例）：
+
+| 观测 | 值 |
+|---|---|
+| 出现过的 stratum 数 | **1**：$(k_B,\dim\mathcal A,\dim\mathrm{Bad})=(1,4,0)$ |
+| 该 stratum 上的样本 | 3，且 **3/3 可行**（$\dim\mathrm{Bad}=0<4=\dim\mathcal A$ ✓）|
+| 其它 $[v]$ | $\mathcal A=\varnothing$（**被 $(5a)$ 直接排除**）|
+
+两个结论：
+
+1. **可行性 $\iff\dim\mathrm{Bad}<\dim\mathcal A$ 在 $d=3$ 上也成立**（3/3，与定理 10.1 一致）；
+2. **$d=3$ 时真正起筛选作用的是 $\mathcal A\ne\varnothing$**（线性相容性），不是维数比较——
+   即"$[v]$ 必须落在 $\mathcal A\ne\varnothing$ 定义的那个（代数）子集里"。
+
+于是 $(2,1)$ 层的判定在 $d=3$ 上读起来是：
+
+$$\exists[v]\in\mathbb P(X/B):\ \underbrace{\mathcal A_{\langle w,v\rangle}\ne\varnothing}_{(\ast)}\ \wedge\ \underbrace{\dim\mathrm{Bad}<\dim\mathcal A}_{\text{在每块上是常数}} .$$
+
+$(\ast)$ 是 $[v]$ 的线性条件（方程组相容性），维数不等式在每块上是常数——**这正是"分层"想达到的形状**。
+$d=3$ 的实证支持"分层可行"，但没有证明"每块非空性"的多项式判定。

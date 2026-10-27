@@ -59,3 +59,7 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 | $d=0$（$K=0$）| $q_{\min}=r$（$(5a)(5b)$ 自动）| [已证]（$(5a)$ 自动：$\mathcal J=\mathbb C^n$）|
 | $\mathcal J=\mathbb C^n$ | 同 $d=0$ | [已证] |
 | $A=0$ | $q_{\min}$ 由 $L_0$ 的支撑决定 | [精确验证] 多例，非定理 |
+
+> **层程序与 $q1$ 的关系**（自省笔记）：[workspace/q1_false/mainline_logic.md](../workspace/q1_false/mainline_logic.md)
+> —— 每层可多项式判定 ⟹ $q1$ 假；某层出现二次型障碍 ⟹ $q1$ 是 $\exists\mathbb R$-hard。
+> $\rho=2$ 恰好是"秩降 = 一次条件"的唯一情形，所以 **$(3,1)$ 是分水岭**。
