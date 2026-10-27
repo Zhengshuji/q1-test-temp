@@ -13,6 +13,7 @@
 | [rho0_layer/](rho0_layer/README.md) | $\rho=0$ 层：$\mathcal V\subseteq\mathcal J$，$(5b)$ 自动 | [已证] | `verify.py`（10/10）|
 | [5a_archive/](5a_archive/README.md) | $(5a)$ 的 $A$-桥形式（早期，Lean）| [Lean] | `lean/ABridge.lean`、`Factor.lean` |
 | [5b_upper_bound/](5b_upper_bound/README.md) | $(5b)$ 的上界构造（早期）| 部分 [Lean] + [已证] | `scripts/verify_upper_bound.py` |
+| [s_j_family/](s_j_family/README.md) | $S=\mathcal J$ 族：$q_{\min}=n$（杀死 R1/R3）| [已证] | `tools/certificates/c190_invariant_family.py` |
 | [refuted/](refuted/README.md) | 四个被推翻的闭式 | **推翻**（有反例）| `certificates/` |
 
 ## 复核一键跑

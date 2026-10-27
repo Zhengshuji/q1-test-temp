@@ -4,9 +4,20 @@
 > 全部 Python 复核（精确算术的实例检查）**不在本文件**——它们在 `proof/<claim>/verify.py`，只算"验证"，不算"证明"。
 > 每条：陈述 → 证明 → 等级 → 证明位置。
 
-> **关于"证明"栏的硬度**：本文件每条给出的是**证明要点（一页内可独立核验）**。
-> 展开版在 `proof/<claim>/`（如 `theorem.md`）；有展开版的条目按 [已证] 处理，
-> 只有要点、没有展开版的条目按 **[已证·要点]** 处理——后者在写论文前必须补成完整证明。
+> **关于"证明"栏的硬度**：本文件每条都写了证明要点，并给出**展开版**的位置。
+> 截至 2026-10-27，**全部 13 条都有展开版**（见下表的"完整证明"列），故一律按 [已证] 计。
+
+| 条目 | 完整证明 |
+|---|---|
+| A.1 A.2 A.3 | [proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) |
+| B.1 | [proof/pencil_equivalence/README.md](../proof/pencil_equivalence/README.md) |
+| B.2 | [proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md) |
+| B.3 | [proof/rho0_layer/README.md](../proof/rho0_layer/README.md) |
+| B.4 | [proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md) §2 引理 2.3 |
+| B.5 | [proof/cyclic_vector_criterion/README.md](../proof/cyclic_vector_criterion/README.md) |
+| C.1 | [proof/s_j_family/theorem.md](../proof/s_j_family/theorem.md) |
+| D.1 D.2 D.3 | [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) + [algorithm.md](../proof/p_is_polynomial/algorithm.md) |
+| E.1 E.2 | [proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md) |
 
 ---
 
@@ -54,7 +65,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。
 *证明*：$(5a)$ 强制 $\mathcal V$ 是 $A$-不变且 $\supseteq\mathcal J$，故 $\supseteq\langle\mathcal J\rangle_A=\mathbb C^n$。**等级**：[已证]。
-**用途**：严格推翻 $d+\max(c_0,1)$ 与 $\dim V+1$。位置：[proof/5b_upper_bound/](../proof/5b_upper_bound/README.md) 与 `tools/certificates/c190_invariant_family.py`。
+**用途**：严格推翻 $\dim V+1$（R1）与 $\max(r,\rho^*+1)$（R3）；**不**推翻 $F_3$（R4）。**完整证明** + 用途表：[proof/s_j_family/theorem.md](../proof/s_j_family/theorem.md)；复核 `tools/certificates/c190_invariant_family.py`（$8/8$）。
 
 ---
 
@@ -79,7 +90,7 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 ## E. 算术侧
 
 **E.1** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。
-*证明*：$(5a)\iff T(U)\subseteq U+B$ 且 $U\supseteq U_0$（取 $H=0$ 即可），而 $\rho=\dim U$；对 $U$ 取最小即得。**等级**：[已证]（依赖 $(5a)$ 的商形式）。
+*证明*：$(5a)\iff T(U)\subseteq U+B$ 且 $U\supseteq U_0$，而 $\rho=\dim U$；对 $U$ 取最小即得。**等级**：[已证]（**完整证明**：[proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md)，含 $T$ 的良定义）。
 
 **E.2** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。**等级**：由 D.3。
 
