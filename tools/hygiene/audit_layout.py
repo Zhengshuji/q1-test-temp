@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = '.'
-TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash'}
+TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
 ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']
 ATTEMPT_SECTIONS = ['## 目标', '## 最终结论', '## 相关文件']
 
@@ -28,7 +28,7 @@ def main():
             if f not in TOP_DIRS:
                 add('布局', f'未登记的顶层目录: {f}')
         else:
-            if not f.endswith('.md'):
+            if not f.endswith('.md') and f not in ('.gitignore',):
                 add('布局', f'根目录出现非 md 文件: {f}')
     root_md = sorted(f for f in os.listdir(ROOT) if f.endswith('.md'))
     if root_md != ROOT_MD:

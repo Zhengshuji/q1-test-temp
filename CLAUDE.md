@@ -28,7 +28,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 | `workspace/q1_false/` | 方向：证多项式。`attempts/` + `tests/` | 同上 |
 | `tools/` | 按**类别**：`exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/ hygiene/`（`hygiene/` = `audit_layout.py` 布局审计 + `backup_before_edit.py` 覆盖前备份） | 脚本必须在类别目录里，不放 `tools/` 根 |
 | `literature/` | **仅参考文献**：`pdf/ txt/ papers_2026/ notes/` | 不放本项目的结论 |
-| `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的 |
+| `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的 |
 | `trash/` | **回收站**：不用的文件先移到这里，不删除 | 只有 `README.md` + 登记过的文件 |
 
 **根目录只允许 4 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`。别的进上面某个目录。
@@ -122,6 +122,16 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
 9. 文档里的每条断言都要能点到一个文件；点不到的删掉（先移 `trash/`）。
 10. 一个会话只推进**一个**命题；跨命题的发现先记 `workspace/`，随后归类。
 11. **拿不准就问**：目录归类、是否算定理、是否与已有结论冲突——先问再做。
+12. **稀有/薄集不许采样**：可行集常是余维 $\ge1$ 的代数集。已知两例：$q_0$ 下界 0/300×8；
+    $n{=}4,p{=}1,d{=}2$ 精确 $1/133$ vs 采样 $0/300$。要么精确枚举，要么**构造**。
+13. **数值与推导冲突时，用手算最小反例定案**（旧框架第 11/12 处即"数值错、推导对"）。
+14. **矩阵乘法前断言维数**（旧 `mm(X,Y)` 不检查、静默算错，第 13 处）。
+15. **齐次系统"相容"≠"有解"**（右端为 $0$ 时零解恒在，判定会空洞；第 16 处）。
+16. **旧框架只作参考**：引用前查 [`archive/framework_map/`](archive/framework_map/README.md)，
+    标 ❌ 的禁止引用；研究工作一律在**新框架** $(\rho,c,(5a),(5b))$ 下开展。
+17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS → archive/handovers/STATUS_* →
+    archive/expert_correspondence/expert_qa_*/REPLY → workspace/*/attempts/`。
+    **不许凭摘要或记忆动手**（本项目已因此重复劳动两次）。
 
 ---
 
@@ -152,3 +162,42 @@ python proof/pencil_equivalence/verify.py            # B.1
 python proof/rho0_layer/verify.py                    # B.3
 python proof/top_layer_observability/verify.py       # B.4
 ```
+
+---
+
+## 10. 历史教训速查（禁区 / 有效做法）
+
+> 来源：旧框架 20 处自我更正（`archive/process_logs/CLAUDE_旧记忆_2026-10-23前.md` §3/§5）+
+> 新框架的尝试记录（`ATTEMPTS.md`）。**读一遍再动手。**
+
+### 10.1 禁区（已证实会出错，不要重复）
+
+| 禁区 | 为什么会错 |
+|---|---|
+| 用只对 $q_0=2$ 成立的 (I)∧(II) 表述处理 $q_0\ge3$ | 连续 4 处错误的根源 |
+| 矩阵乘法不检查维数（旧 `mm`）| 静默算错，看不出 |
+| 把齐次系统的"相容"当"有解" | 零解恒存在 ⟹ 判定空洞 |
+| 用随机采样找稀有实例 | 薄集必错过（0/300 × 8）|
+| 用"随机方向"验证下界 | 可行集是零测代数集 |
+| 用优化器"没找到"当"不存在" | 两次误判 |
+| 用过时的判据（旧 `condS`）| 只在 $A$ 的特征值处检验，而 $(5b)$ 必须对所有 $\lambda$ |
+| 只用 $L_0$ 的第一行做"平行"判据 | 对 $r\ge2$ 太弱，选出的是假平行 |
+| 固定 $\ell$（$\Lambda$ 的后 $k$ 列）再扫网格 | $\ell$ 本身自由，固定它是对轨迹取子集 |
+| 用"坐标层"结论直接推非坐标层 | 需要 $(T)$，而 $(T)$ 已被 $n{=}6$ 反例推翻 |
+| 引用旧框架的"已证"结论 | 多数已被 $n{=}5$ 反例推翻（查 framework_map）|
+
+### 10.2 有效做法（已验证可用）
+
+| 做法 | 说明 |
+|---|---|
+| **最大子式的 gcd 判据** | $(5b)\iff$ 全部 $k\times k$ 子式的 $\gcd$ 为常数（[docs/02](docs/02_theorems_proven.md) B.1）|
+| **精确单变量消元 / 子式插值** | 把子式插值成多项式，比较 gcd，判定"恒不相容" |
+| **带断言矩阵运算** | 每次调用前断言维数 |
+| **地基检查** | 任何"等价性"检验必须含至少一个 **True 点**（否则可能空转）|
+| **手算最小反例定案** | 推导 vs 数值冲突时的唯一仲裁 |
+| **构造实例，不采样** | 如 $L_0=CA^m$ 造 $k\ge2$；块对角/不可见块造中间层 |
+| **每个 claim 配 `verify.py`** | 精确算术复核；标注"验证 ≠ 证明" |
+
+### 10.3 已死的路线（不要在没新想法时重走）
+
+见 [ATTEMPTS.md](ATTEMPTS.md) 与 [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)（约 30 条，各有死因与出处）。
