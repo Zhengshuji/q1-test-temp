@@ -1,0 +1,91 @@
+# 层程序（$c=1$ 部分）：完整状态
+
+> 这是 $c=1$ 这一支的**总览**，把 [proof/rho1_layer/theorem.md](../rho1_layer/theorem.md) §9–§19 串成一篇可独立阅读的文档。
+> 写作原则：每条都标等级；**没证的地方明说没证**（纪律 18）。
+
+---
+
+## 0. 为什么只看 $c=1$
+
+$$q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(T,B,U_0)\ \text{已可算}\ (O(n^4)).$$
+
+层程序的目标是逐层判定"$(\rho,c)$ 是否可达"。
+$c=1$ 是 $c$ 的下界（[docs/02](../../docs/02_theorems_proven.md) A.2：$c\ge\max(c_0,1)$），
+所以 $(k,1)$ 层是**最先可能可行**的层，也是把层程序跑通的最小测试。
+
+---
+
+## 1. 基本形状
+
+固定 $(\mathcal U,\mathcal H)$：$\dim\mathcal U=k$、$\mathcal H=\langle h\rangle$、$w=\beta(h)\in B$。$Q_{\mathcal V}(\lambda)$ 的行是
+$$\lambda u_i-r_i(\tau)\ (i=1,\dots,k),\qquad -w .$$
+
+$$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=k\quad\forall\lambda\iff\text{全部 }k\times k\text{ 子式无公根}.$$
+
+---
+
+## 2. 已证的定理（按逻辑顺序）
+
+| # | 命题 | 等级 | 位置 |
+|---|---|---|---|
+| T1 | $(5b)$ 失败 $\iff\exists\lambda$ 与 $\dim\le k-1$ 的 $W_0\ni w$ 装下所有行 | [已证] | theorem.md 引理 14.1 |
+| T2 | 固定 $W_0$ 时 $\{(\tau,\lambda):\lambda u_i-r_i\in W_0\}$ 是**仿射**的 | [已证] | 引理 14.2 |
+| T3 | $\mathrm{Bad}=\bigcup_{W_0}\pi_\tau(\mathfrak S_{W_0})$：Grassmannian 上一族仿射集的并 | [已证] | 定理 14.3 |
+| T4 | $k=2$ 时 $W_0=\langle w\rangle$ **唯一** ⟹ $\mathrm{Bad}$ **仿射** | [已证] | 推论 14.4 |
+| T5 | $k\ge3$ 时 $W_0=\langle w,x\rangle$ 不唯一 ⟹ $\mathrm{Bad}$ 是投影 | [已证] | 推论 14.5 |
+| T6 | $(2,1)$：$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A$ | [已证] | 定理 10.1 |
+| T7 | $(2,1)$，$w\ne0$：失败 $\iff\exists\lambda:\lambda u_i-r_i\in\langle w\rangle$（坏集仿射） | [已证] | 定理 9.10 |
+| T8 | $(2,1)$，$w=0$：该 $(\mathcal U,\mathcal H)$ **恒不可行**（首一二次必有根）| [已证] | 定理 9.12 |
+| T9 | Bézout 线性化：$\exists\tau:\rank\Phi_D(\tau)$ 满 $=$ 存在极大子式在 $\mathcal A$ 上不恒零 | [已证]（⟸ 方向）| 引理 17.1 |
+| T10 | $m=2$ 时 $\rank\Phi_D=D+\max\deg q_j+1$ ⟹ $\gcd=1\Rightarrow$ 行满秩（$D\ge d$）| [已证] | 定理 18.1/推论 18.2 |
+| T11 | $m\ge3$ 的同款断言 | **[待证]**；[精确验证 192/192] | §19 |
+
+---
+
+## 3. 逻辑路径
+
+$$\underbrace{(2,1)\ \text{完整可判}}_{\text{T6–T8}}\qquad
+\underbrace{(k,1)\ \text{要}\ \text{T9}+\text{T11}}_{\text{缺 T11}}$$
+
+- **$(2,1)$**：$W_0$ 唯一 ⟹ 坏集仿射 ⟹ "$\mathcal A\subseteq\mathrm{Bad}$" 是两个仿射子空间的包含 ⟹ 线性代数 ⟹ 多项式。
+  再加 $w=0$ 的排除（T8），$(2,1)$ 层**完全结束**。
+- **$(k,1)$，$k\ge3$**：坏集是投影 ⟹ 直接判定是 $\forall\exists$ 型。**绕过办法**（T9）：不用 $\mathrm{Bad}$ 的方程，
+  直接选 Bézout 乘法映射 $\Phi_D$ 的一个极大子式 $\Delta$，判"$\Delta$ 在 $\mathcal A$ 上是否恒零"——系数比较，与次数无关。
+  T9 的"⟸"已证；T9 需要的"⟹"就是 T11（$\gcd=1\Rightarrow$ 某 $D$ 满秩）。
+
+---
+
+## 4. 唯一的缺口（T11）
+
+**待证引理**：设 $p_1,\dots,p_m\in\mathbb C[\lambda]$、$\deg\le d$、$\gcd=1$。则 $D\ge D_0(d,m)$ 时
+$$\dim\{(a_j):\textstyle\sum_j a_jp_j=0,\ \deg a_j\le D\}=(m-1)(D+1)-d .$$
+
+**已做**：$m=2$ 完整证明（定理 18.1）。
+**已查**：$m=3,4$ 的 192 个样本（$d\le3$，$D=0..5$）在 $D\ge d$ 时全部满秩（3 个失败都在 $D=0<d$）。
+**未做**：$m\ge3$ 的证明。缺的是 **syzygy 模的 Hilbert 函数**：
+$\mathrm{Syz}$ 是自由模（$0\to\mathrm{Syz}\to R^m\to R\to0$ 分裂），但**分级**不平凡——
+Koszul 关系生成它，而它们之间有"第二 syzygy"，所以 Koszul 计数只是高估（§19.2 有手算反例）。
+
+---
+
+## 5. 这一支对 $q1$ 的意义
+
+| 情形 | 结论 |
+|---|---|
+| T11 成立 | 所有 $(k,1)$ 层多项式可判 ⟹ $c=1$ 的层程序闭环 ⟹ 对 $q1$ 的"假"提供了**一个完整分支** |
+| T11 为假 | 那 $(k,1)$ 层的判定需要别的方法；$q1$ 的"强 hard"路线仍开放 |
+
+**注意范围**：即使 $c=1$ 全部解决，$c\ge2$ 的层仍未处理（那里 $\mathcal H$ 的维数 $\ge2$，$W_0$ 的自由度更大）。
+所以 $c=1$ 闭环**不等于** $q1$ 解决；它的价值是：**给出第一个"整层可判"的非平凡例子**，为 $c\ge2$ 提供模板。
+
+---
+
+## 6. 文件
+
+| 文件 | 内容 |
+|---|---|
+| [../rho1_layer/theorem.md](../rho1_layer/theorem.md) | 全部证明：§9–§13（$(2,1)$）、§14（$(k,1)$ 结构）、§15–§16（次数与结）、§17–§19（Bézout 与缺口）|
+| [../rho1_layer/README.md](../rho1_layer/README.md) | 状态摘要 |
+| `../rho1_layer/verify.py` | T7 的逐点复核（1605/1605，**验证非证明**）|
+| `../rho1_layer/verify_conv114.py` | 猜想 11.4 的反例（5/5，**验证非证明**）|
+| `../rho1_layer/strat_d3.py` | $d=3$ 分层实验（**验证非证明**）|

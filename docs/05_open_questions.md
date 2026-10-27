@@ -80,3 +80,6 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > 用 Bézout 线性化 $\Phi_D(\tau)$，层可行 $\iff$ **某个极大子式在 $\mathcal A$ 上不恒为零**（系数比较，线性代数，与次数无关）。
 > 条件是要一个**次数界引理（17.2）**：$\gcd=1\Rightarrow$ 某 $D$ 使 $\Phi_D$ 行满秩。该引理现在 **$m=2$ 已完整证明**（定理 18.1/推论 18.2：$\operatorname{rank}\Phi_D=D+\max\deg p_j+1$）；**$m\ge3$ 仍缺**（需要 syzygy 模的 Hilbert 函数）。
 > 若 17.2 成立 ⟹ 所有 $(k,1)$ 层多项式可判 ⟹ 层程序在 $c=1$ 时成立 ⟹ $q1$ = 假（在 $c=1$ 这部分上）。
+
+> **$c=1$ 一支的总览**（含 T1–T11 与唯一缺口）：[proof/layer_program/](../proof/layer_program/README.md)。
+> 一句话：$(2,1)$ **已完全可判**；$(k\ge3,1)$ 只差一个 syzygy 模的 Hilbert 函数（$m\ge3$ 的次数界）。
