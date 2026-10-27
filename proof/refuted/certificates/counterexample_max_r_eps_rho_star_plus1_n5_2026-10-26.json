@@ -86,6 +86,6 @@
   ],
   "supports": true,
   "proof": "row(L0) = J and J is not A-invariant, so (5a) makes V A-invariant; V >= J forces dim(V n J) = j = 2 and V >= <J>_A = C^n, hence V = C^n; C^n satisfies (5a)(5b) exactly, so q_min = n. rho* = d because C^n is the only feasible V.",
-  "verifier": "q1_true/scripts/c190_invariant_family.py (Q exact), c189_ledger.py",
+  "verifier": "tools/certificates/c190_invariant_family.py (Q exact), c189_ledger.py",
   "field_convention": "L rational (all searches in this project are rational)"
 }

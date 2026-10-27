@@ -205,7 +205,7 @@ def certify(q, r, eps):
 def certificates():
     """every lit/*.json and q1_true/evidence/*.json with A, C, L0 (+ witness)"""
     out = []
-    for sub in ("lit", os.path.join("q1_true", "evidence")):
+    for sub in ("proof/refuted/certificates", "lit"):
         folder = os.path.join(_ROOT, sub)
         if not os.path.isdir(folder):
             continue

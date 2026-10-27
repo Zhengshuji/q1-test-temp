@@ -299,7 +299,7 @@ def main():
         verifier="tools/certificates/c190_invariant_family.py (Q exact), c189_ledger.py",
         field_convention="L rational (all searches in this project are rational)",
     )
-    path = os.path.join(_ROOT, "q1_true", "evidence",
+    path = os.path.join(_ROOT, "proof", "refuted", "certificates",
                         f"counterexample_max_r_eps_rho_star_plus1_n{info['n']}_2026-10-26.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
