@@ -104,3 +104,13 @@ $$\mathrm{Bad}=\{\tau:\exists\lambda:\ \text{全部 }k\times k\ \text{子式为�
 $$\boxed{\ q1\ \text{的难度} \iff \text{"}\deg_\lambda\ge3\text{ 的互素条件在仿射集上是否恒不满足"}\ }$$
 
 这是目前对 $q1$ 最精确的定位：一个**次数**问题，而不是一个"组合"问题。
+
+## 10. 补记：结不在次数上（更正 §9）
+
+§15 曾说"$q1$ 的难度 $\iff$ $\deg_\lambda\ge3$"。**这是错的**（theorem.md §16）：
+
+- 子问题的答案：三个三次式"有公根"需要**结式**（对系数次数 $6$、不可约）⟹ **二次方程不可能**；
+- 但**次数不是结**：判定"一个多项式在整个仿射空间上是否恒零"与次数无关（系数比较，线性代数）；
+- 真正的结是 **$\mathrm{Bad}$ 是投影**：$(5b)$ 失败 $\iff\exists\lambda$，所以判定 $\mathcal A\subseteq\mathrm{Bad}$ 是 $\forall\tau\exists\lambda$ 型。
+
+$$\boxed{\ \text{结}=\text{"}W_0\text{ 是否唯一"}\iff k=2\ \text{vs}\ k\ge3\iff\text{仿射 vs 投影}\ }$$

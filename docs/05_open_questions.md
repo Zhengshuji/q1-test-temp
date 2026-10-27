@@ -72,4 +72,6 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > $(k,1)$ 层的失败条件是"某个 $k\times k$ 子式组在 $\lambda$ 上恒有公根"，子式对 $(\lambda,\tau)$ 次数 $\le k$。
 > $k=2$ 时坏集是**仿射**的（$W_0$ 唯一）⟹ 线性代数；$k\ge3$ 时是**投影**⟹ $\forall\exists$ 型。
 > 于是
-> $$q1\ \text{的难度}\iff\ \text{"}\deg_\lambda\ge3\text{ 的互素条件在仿射集上是否恒不满足"的复杂度}.$$
+> $$q1\ \text{的难度}\iff\ \text{"}\mathrm{Bad}\text{ 是投影时，}\mathcal A\subseteq\mathrm{Bad}\text{ 能否多项式判定"},
+> 而 $\mathrm{Bad}$ 是不是投影 **只取决于 $W_0$ 是否唯一**（$k=2$ 时唯一；$k\ge3$ 时不唯一），**与子式次数无关**。
+> （更正：§15 曾说"难度 $\iff$ 次数 $\ge3$"，那是错的——次数只影响"能否写成二次方程"，不影响判定形状。）$$

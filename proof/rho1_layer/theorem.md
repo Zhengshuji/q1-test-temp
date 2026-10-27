@@ -508,3 +508,53 @@ $$\boxed{\ \text{$q1$ 的难度精确地落在"$\deg_\lambda\ge3$ 的互素条�
 - 若它 $\exists\mathbb R$-hard ⟹ $(3,1)$ 层就 hard ⟹ **$q1$ 强 hard**。
 
 **这是本项目目前最精确的"$q1$ 之结"的定位**：一个次数为 $3$ 的互素条件 + 仿射集。
+
+## 16. 回答"能否写成二次方程"：**不能**；但这不是 $q1$ 的结
+
+> 本节回答 §15.3 提出的子问题，并**更正** §15 的一个不当表述（"难度 $\iff$ 次数 $\ge3$"）。
+
+### 16.1 命题（二次方程不够）
+
+**命题 16.1** 两个三次多项式 $p,q$ 有公共根 $\iff\operatorname{Res}(p,q)=0$，而 $\operatorname{Res}(p,q)$ 是系数的**不可约**多项式、对每组系数**次数为 $6$**。
+因此"$p,q$ 有公根"这个条件**不能**由次数 $\le5$ 的方程（特别是二次方程）来刻画。
+
+*证明*：$\operatorname{Res}$ 的存在性与次数是经典事实（$3\times3$ 的 Sylvester 矩阵，行列式对 $p$ 的系数 $3$ 次、对 $q$ 的系数 $3$ 次）；不可约性是 $\operatorname{Res}$ 的标准性质。
+若存在次数 $\le5$ 的 $F$ 使 $\{F=0\}=\{\operatorname{Res}=0\}$，则由 $\operatorname{Res}$ 不可约得 $F\mid\operatorname{Res}^{\pm1}$，与次数矛盾。$\square$
+
+于是第三节里"把 $\deg_\lambda\le3$ 的互素条件展开成系数的多项式方程"这条路，
+给出的方程次数至少是 $6$（不是 $2$）——**$(2,1)$ 的"二次型"式线性化不能直接推广**。
+
+### 16.2 但次数**不是** $q1$ 的结（更正 §15）
+
+关键观察：**判定"一个多项式在一整个仿射空间上是否恒零"与它的次数无关**——
+设 $g$ 给定（无论几次），$\mathcal A$ 是仿射空间，则
+$$g|_{\mathcal A}\equiv0\iff g\text{ 的每个单项式在 }\mathcal A\text{ 的坐标下都消失},$$
+这是**系数比较**，线性代数，$O(\deg g\cdot\dim)$。
+
+所以：**若 $\mathrm{Bad}$ 是"由某些多项式方程直接给出的闭集"，则 $\mathcal A\subseteq\mathrm{Bad}$ 的判定总是多项式的，与次数无关**。
+
+真正的障碍不是次数，而是：**$\mathrm{Bad}$ 是投影，不是直接给出的**。
+$(5b)$ 失败 $\iff\exists\lambda$（一个量词被消掉了），于是判定 $\mathcal A\subseteq\mathrm{Bad}$ 需要
+$$\forall\tau\in\mathcal A\ \exists\lambda:\ (\text{子式全为零}),$$
+即一个 $\forall\exists$ 型问题——**这才是结**。
+
+### 16.3 结的精确位置（$(2,1)$ vs $(k\ge3,1)$）
+
+| | $(2,1)$ | $(k\ge3,1)$ |
+|---|---|---|
+| $\mathrm{Bad}$ | 仿射子空间（$W_0=\langle w\rangle$ 唯一，推论 14.4）| 投影（$W_0$ 不唯一）|
+| 判定形状 | 仿射包含 $\Rightarrow$ **直接线性代数** | $\forall\tau\exists\lambda$（投影）|
+| 是否有多项式算法 | 有 | **未知** |
+
+$$\boxed{\ \text{结}=\text{"}W_0\text{ 是否唯一"}\iff\text{"}k=2\text{ 还是 }k\ge3\text{"}\iff\text{"仿射 vs 投影"}\ }$$
+
+**注意**：这与 $\lambda$ 的次数（$\le k$）**无关**。即使子式次数是 $2$，只要 $W_0$ 不唯一，
+$\mathrm{Bad}$ 仍是投影，判定仍是 $\forall\exists$ 型。
+
+### 16.4 于是 $(3,1)$ 的正确待证命题（替换 §15.3 的版本）
+
+> **命题（待证/待否）**：$(3,1)$ 层的判定
+> $$\exists\tau\in\mathcal A:\ \gcd_{\mathbb C[\lambda]}(p_1,\dots,p_m)(\tau,\cdot)=1$$
+> （$p_j$ 为 $k\times k$ 子式，$\deg_\lambda\le3$）是否有多项式算法？
+
+这一版不再提"二次"，因为二次不可能（命题 16.1）；它问的是**投影型条件**的可判性。
