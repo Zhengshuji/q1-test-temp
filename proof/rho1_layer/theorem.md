@@ -558,3 +558,58 @@ $\mathrm{Bad}$ 仍是投影，判定仍是 $\forall\exists$ 型。
 > （$p_j$ 为 $k\times k$ 子式，$\deg_\lambda\le3$）是否有多项式算法？
 
 这一版不再提"二次"，因为二次不可能（命题 16.1）；它问的是**投影型条件**的可判性。
+
+## 17. 把 $(k,1)$ 的判定化成**一个多项式的非恒零**（Bézout 线性化）
+
+> 这一节给出一个实质推进：把"$\exists\tau$ 使一族 $\lambda$-多项式互素"化成"**某个多项式在 $\mathcal A$ 上不恒为零**"，
+> 而后者是**系数比较**（线性代数）。代价是引入一个次数界引理（17.2），它是标准事实但本文只证了容易的方向。
+
+### 17.1 构造
+
+固定 $(\mathcal U,\mathcal H)$。$\mathcal A$ 是 $\tau$ 的仿射空间。$p_1,\dots,p_m\in\mathbb C[\lambda]$ 是命题 15.1 里的子式
+（$\deg_\lambda\le d$，系数对 $\tau$ 多项式）。
+
+取整数 $D\ge0$，定义**乘法映射**
+$$\Phi_D(\tau):\ \bigoplus_{j=1}^{m}\mathbb C[\lambda]_{\le D}\ \longrightarrow\ \mathbb C[\lambda]_{\le d+D},\qquad
+(a_j)_{j}\mapsto\sum_j a_j\,p_j(\tau,\cdot).$$
+$\Phi_D$ 是一个 $((d+D+1)\times m(D+1))$ 的矩阵，**元素是 $\tau$ 的多项式**（次数 $\le\deg_\tau p_j$）。
+
+### 17.2 两个引理
+
+**引理 17.1（满秩 ⟹ 互素）** 若 $\operatorname{rank}\Phi_D(\tau)=d+D+1$（行满秩），则 $p_1(\tau,\cdot),\dots,p_m(\tau,\cdot)$ 的 $\gcd$ 为 $1$。
+
+*证明*：记 $g=\gcd(p_1,\dots,p_m)$。每个 $\sum a_jp_j$ 都被 $g$ 整除，故 $\operatorname{im}\Phi_D\subseteq g\cdot\mathbb C[\lambda]_{\le d+D}$，其维数 $\le d+D+1-\deg g$。
+若 $\Phi_D$ 行满秩，则 $\operatorname{im}\Phi_D=\mathbb C[\lambda]_{\le d+D}$，故 $\deg g=0$。$\square$
+
+**引理 17.2（互素 ⟹ 某 $D$ 满秩）** 若 $\gcd=1$，则存在 $D_0=D_0(d,m)$ 使 $D\ge D_0$ 时 $\Phi_D(\tau)$ 行满秩。
+
+*证明（标准，本文只证骨架）*：$\gcd=1$ 给出 Bézout 恒等式 $1=\sum a_jp_j$；把它乘以 $\mathbb C[\lambda]_{\le d+D}$ 中的单项式并**约化次数**（用 $g\mid p_j$ 的除法），可得
+$\mathbb C[\lambda]_{\le d+D}\subseteq\operatorname{im}\Phi_D$ 对 $D\ge D_0$ 成立，其中 $D_0$ 只依赖 $d,m$。
+$m=2$ 时 $D_0=0$ 就是经典 Sylvester 判据（$\operatorname{rank}$ 与 $\operatorname{Res}\ne0$ 等价）。$\square$
+
+> **诚实标注**：引理 17.2 的"次数约化"这一步本文**没有**完整写出——它是"有效 Nullstellensatz / 一元理想成员问题的次数界"的标准内容，
+> 但按本项目纪律 18，这里必须标 **[待补]**，不能当成已证。
+
+### 17.3 结论（在 17.2 成立的前提下）
+
+$$\text{层可行}\iff\exists\tau\in\mathcal A:\ \operatorname{rank}\Phi_D(\tau)=d+D+1
+\iff\exists\tau\in\mathcal A:\ \text{某个}(d+D+1)\times(d+D+1)\ \text{子式}\ne0 .$$
+
+最后一个条件等价于
+
+$$\boxed{\ \text{存在一个极大子式 }\Delta,\ \text{使 }\Delta\ \text{在}\ \mathcal A\ \text{上不恒为零}\ }$$
+
+而"$\Delta$ 在仿射空间 $\mathcal A$ 上是否恒为零"是**系数比较**（把 $\Delta$ 限制到 $\mathcal A$ 的坐标，检查每个单项式系数），
+复杂度 $O(\#\text{单项式}\cdot\dim\mathcal A)$——**与 $\Delta$ 的次数无关**（§16.2）。
+
+$$\Longrightarrow\ (k,1)\ \text{层的判定是}\ \textbf{多项式时间}\ \text{的（在引理 17.2 之下）}.$$
+
+### 17.4 这解决了 §16.3 的"结"吗？
+
+- $(2,1)$：$\mathrm{Bad}$ 仿射 ⟹ 直接线性代数（已证，§9.10/§10.1）；
+- **$(k,1)$ 一般情形**：由本节，**不需要** $\mathrm{Bad}$ 的显式方程，只需要"某个极大子式不恒零"——**也是线性代数**。
+
+$$\boxed{\ \text{若引理 17.2 成立，则所有 }(k,1)\text{ 层的判定都是多项式的}\ \Longrightarrow\ \text{层程序在 }c=1\text{ 时可推广}\ }$$
+
+这是目前对 $q1$ **最乐观**的硬结果（条件：引理 17.2）。它把"(3,1) 的 $\forall\exists$ 障碍"绕过去了——
+不是通过证明 $\mathrm{Bad}$ 仿射，而是通过换一个**等价的、不需要消元的**判据。

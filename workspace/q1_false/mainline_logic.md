@@ -114,3 +114,17 @@ $$\boxed{\ q1\ \text{的难度} \iff \text{"}\deg_\lambda\ge3\text{ 的互素条
 - 真正的结是 **$\mathrm{Bad}$ 是投影**：$(5b)$ 失败 $\iff\exists\lambda$，所以判定 $\mathcal A\subseteq\mathrm{Bad}$ 是 $\forall\tau\exists\lambda$ 型。
 
 $$\boxed{\ \text{结}=\text{"}W_0\text{ 是否唯一"}\iff k=2\ \text{vs}\ k\ge3\iff\text{仿射 vs 投影}\ }$$
+
+## 11. 突破点：绕过"投影"（theorem.md §17）
+
+我上一节说"结 = $\mathrm{Bad}$ 是投影"。**但不需要 $\mathrm{Bad}$ 的显式方程**：
+
+$$\text{层可行}\iff\exists\tau\in\mathcal A:\ \text{某个极大子式 }\Delta\ \text{在}\ \mathcal A\ \text{上不恒为零}$$
+
+$\Delta$ 是你**自己选的**（Bézout 乘法映射 $\Phi_D$ 的极大子式），不来自消元 ✓。而"$\Delta$ 在仿射空间上恒零吗"是**系数比较** ✓。
+
+$$\Longrightarrow\ \text{不需要处理 }\forall\exists\text{ 的交替，只要选对一个 }\Delta\text{ 并做系数比较}$$
+
+**唯一缺口**：引理 17.2（$\gcd=1\Rightarrow$ 存在 $D$ 使 $\Phi_D$ 行满秩）——标准事实，但本文只写了骨架，标 [待补]。
+
+这一条若补上，$(k,1)$ 全部可判，是 $q1$ 走向"假"的关键一步。

@@ -68,5 +68,6 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 全项目审计 | 885 文件的逐目录审计与清单 | [workspace/inventory/AUDIT_2026-10-27.md](workspace/inventory/AUDIT_2026-10-27.md)|
 | $(2,1)$ 层 | 子式次数 $\le(2,2)$ [已证]；"有公根"的 $\tau$ 集闭 [已证]；**固定 $(\mathcal U,\mathcal H)$ 时该层已完全可判**（$w\ne0$：坏集仿射；$w=0$：恒不可行）；还需模 $B$ 的特征方向（定理 11.1-更正版）⟹ 该层稀有（随机 0/216）；必要条件之一；猜想 11.4 已被证伪（$\dim$ 比较是真判据） | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §9 |
 | Q5 否决 | "可控性"刻画 $(5b)\iff$ 可控**是错的**（输入 $\beta(\mathcal H)\subseteq B$ 恒为零）；层判据只走铅笔形式 | [proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8 |
+| $(k,1)$ 判定 | **Bézout 线性化**：层可行 $\iff$ 某个极大子式在 $\mathcal A$ 上不恒为零（系数比较）——缺口仅引理 17.2（次数界，[待补]）| [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §17 |
 | 主线逻辑自省 | 层程序 ⟹ $q1$ 的二选一；$q1$ 的"结"= $\mathrm{Bad}$ 是投影时的包含判定（$\forall\exists$）；**与次数无关**，只与 $W_0$ 是否唯一有关（$(3,1)$）| [workspace/q1_false/mainline_logic.md](workspace/q1_false/mainline_logic.md) |
 | 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|

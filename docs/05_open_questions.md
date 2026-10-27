@@ -75,3 +75,8 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > $$q1\ \text{的难度}\iff\ \text{"}\mathrm{Bad}\text{ 是投影时，}\mathcal A\subseteq\mathrm{Bad}\text{ 能否多项式判定"},
 > 而 $\mathrm{Bad}$ 是不是投影 **只取决于 $W_0$ 是否唯一**（$k=2$ 时唯一；$k\ge3$ 时不唯一），**与子式次数无关**。
 > （更正：§15 曾说"难度 $\iff$ 次数 $\ge3$"，那是错的——次数只影响"能否写成二次方程"，不影响判定形状。）$$
+
+> **重大进展（2026-10-27 深夜，[theorem.md §17](../proof/rho1_layer/theorem.md)）**：$(k,1)$ 层的判定可以**绕过**"$\mathrm{Bad}$ 是投影"这个障碍：
+> 用 Bézout 线性化 $\Phi_D(\tau)$，层可行 $\iff$ **某个极大子式在 $\mathcal A$ 上不恒为零**（系数比较，线性代数，与次数无关）。
+> 条件是要一个**次数界引理（17.2）**：$\gcd=1\Rightarrow$ 某 $D$ 使 $\Phi_D$ 行满秩。该引理本文只写了骨架，标 **[待补]**。
+> 若 17.2 成立 ⟹ 所有 $(k,1)$ 层多项式可判 ⟹ 层程序在 $c=1$ 时成立 ⟹ $q1$ = 假（在 $c=1$ 这部分上）。
