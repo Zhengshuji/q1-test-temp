@@ -92,3 +92,16 @@ $$\boxed{\ \text{需要一个}\ \textbf{模 }B\ \text{的特征方向}\ v\ }$$
 找 $v$ 是**广义特征值问题**（$Tv-\lambda v\in B$），属钳笔 Kronecker 理论（`literature/` 里 Verdier 2012）。
 
 ~~猜想 11.4~~：**已被证伪**（[theorem.md](theorem.md) §12）：5 个构造实例里 $\dim\mathrm{Bad}=\dim\mathcal A$ 且 $(5b)$ 失败。模 $B$ 特征方向是**必要但不充分**。
+
+## 一般 $(k,1)$（theorem.md §14，纯证明）
+
+| 结论 | 等级 |
+|---|---|
+| $(5b)$ 失败 $\iff\exists\lambda,\ \exists W_0$（$\dim W_0\le k-1$、$w\in W_0$）使所有行落在 $W_0$ 里 | [已证] 引理 14.1 |
+| 每个 $W_0$ 给 $(\tau,\lambda)$ 空间的**仿射**子空间 | [已证] 引理 14.2 |
+| 坏集 = Grassmannian 上一族仿射集的并 | [已证] 定理 14.3 |
+| **$k=2$ 时 $W_0=\langle w\rangle$ 唯一** ⟹ 坏集仿射（定理 9.10 的结构性原因）| [已证] 推论 14.4 |
+| $k=3$ 时 $W_0=\langle w,x\rangle$，多一个射影参数 $[x]$ ⟹ 多一层量词 | [已证] 推论 14.5 |
+| $(3,1)$ 层可行性的复杂度 | **开放**（缺：$\exists[x]$ 上一族二次条件的可判性）|
+
+$$\boxed{\ (2,1)\ \text{的线性代数不是普遍现象，而是 }k=2\text{ 的巧合}\ }$$

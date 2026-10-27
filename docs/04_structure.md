@@ -55,3 +55,8 @@ $$q1\ \text{的复杂度}=\text{"判定 }(\rho,c)\in\mathcal R\ \text{是否成�
 - 若该判定 $\exists\mathbb R$-hard ⟹ **$q1$ 强 hard**。
 
 $q_{\min}$ 是整数且 $0\le q_{\min}\le n$，所以"计算 $q_{\min}$"与"判定 $q_{\min}\le k$"等价。
+
+> **$(k,1)$ 的结构**（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §14，纯证明）：
+> $(5b)$ 失败 $\iff\exists$ 一个 $\dim\le k-1$、含 $w$ 的子空间 $W_0$ 装下所有行。
+> $k=2$ 时 $W_0=\langle w\rangle$ **唯一** ⟹ 坏集仿射（这就是 $(2,1)$ 能用线性代数的原因）；
+> $k\ge3$ 时 $W_0=\langle w,x\rangle$ 多一个射影参数 ⟹ 坏集是一族仿射集的并，判定多一层量词。

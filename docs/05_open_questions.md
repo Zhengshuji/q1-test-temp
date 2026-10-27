@@ -63,3 +63,7 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > **层程序与 $q1$ 的关系**（自省笔记）：[workspace/q1_false/mainline_logic.md](../workspace/q1_false/mainline_logic.md)
 > —— 每层可多项式判定 ⟹ $q1$ 假；某层出现二次型障碍 ⟹ $q1$ 是 $\exists\mathbb R$-hard。
 > $\rho=2$ 恰好是"秩降 = 一次条件"的唯一情形，所以 **$(3,1)$ 是分水岭**。
+
+> **$(3,1)$ 是要证的具体命题**（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §14.4）：
+> 判定 $\exists[x]\in\mathbb P(X/\langle w\rangle)$ 使 $\mathcal A\not\subseteq\pi_\tau(\mathfrak S_{\langle w,x\rangle})$ 且 $\mathcal A\ne\varnothing$，
+> 是否等价于次数 $\le2$ 的多项式系统在射影空间上有解？若是 ⟹ $\exists\mathbb R$ 型（$q1$ 多半强 hard）；若否 ⟹ 层程序可推广（$q1$ = 假）。

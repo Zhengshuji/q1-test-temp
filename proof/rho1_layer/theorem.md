@@ -391,3 +391,68 @@ $$\exists[v]\in\mathbb P(X/B):\ \underbrace{\mathcal A_{\langle w,v\rangle}\ne\v
 
 $(\ast)$ 是 $[v]$ 的线性条件（方程组相容性），维数不等式在每块上是常数——**这正是"分层"想达到的形状**。
 $d=3$ 的实证支持"分层可行"，但没有证明"每块非空性"的多项式判定。
+
+## 14. 一般 $(k,1)$ 的结构定理，以及 $(3,1)$ 为什么不同（纯证明，无实验）
+
+> 本节全部为**纸面证明**；没有任何实验成分。它解释为什么 $(2,1)$ 能被线性代数解决，而 $(3,1)$ 不能照搬。
+
+### 14.1 设定
+
+$\rho=k$、$c=1$、$q=k+1$。$Q_{\mathcal V}(\lambda)$ 的行是
+$$\lambda u_i-r_i(\tau)\ (i=1,\dots,k),\qquad -w\quad(w=\beta(h)\in B).$$
+$(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=k\ \ \forall\lambda\iff$ 不存在 $\lambda$ 使 $\operatorname{rank}\le k-1$。
+
+### 14.2 失败 = 存在一个 $(k-1)$ 维"容器"
+
+**引理 14.1** 固定 $\tau$。$(5b)$ 失败 $\iff\exists\lambda$ 与子空间 $W_0\subseteq X$ 使
+$$\dim W_0\le k-1,\qquad w\in W_0,\qquad \lambda u_i-r_i(\tau)\in W_0\ (i=1,\dots,k).$$
+
+*证明*：$\operatorname{rank}Q_{\mathcal V}(\lambda)\le k-1\iff$ 全部 $k+1$ 行的张成维数 $\le k-1$；取 $W_0$ 为该张成 ✓（它含 $-w$ 故含 $w$ ✓）。反之若所有行落在某个 $\dim\le k-1$ 的 $W_0$ 里，则秩 $\le k-1$ ✓。$\square$
+
+**引理 14.2** 固定 $W_0$（$w\in W_0$、$\dim W_0\le k-1$），则
+$$\mathfrak S_{W_0}:=\{(\tau,\lambda):\ \lambda u_i-r_i(\tau)\in W_0\ (\forall i)\}$$
+是 $\mathbb C^{kj}\times\mathbb C$ 里的**仿射子空间**。
+
+*证明*：取 $W_0^\perp$ 的一组基 $q_1,\dots,q_{d-\dim W_0}$。"$x\in W_0$" $\iff\langle q_a,x\rangle=0\ \forall a$，对 $x$ 线性；而 $x=\lambda u_i-r_i(\tau)$ 对 $(\lambda,\tau)$ 联合仿射。$\square$
+
+**定理 14.3（坏集的结构）**
+$$\mathrm{Bad}=\bigcup_{W_0\in\mathrm{Gr}_{\le k-1}(X),\ w\in W_0}\pi_\tau\big(\mathfrak S_{W_0}\big),$$
+即：**一族仿射集的并**，指标集是一个 Grassmannian（$w\in W_0$ 的 $(\le k-1)$ 维子空间）。
+
+*证明*：引理 14.1（失败 $\iff$ 落在某个 $W_0$ 的解里）+ 引理 14.2（每个 $W_0$ 给仿射集）+ 投影保持仿射。$\square$
+
+### 14.3 两个推论（这是本节真正的产出）
+
+**推论 14.4（$k=2$ 为什么可以被线性代数解决）** 当 $k=2$ 时 $\dim W_0\le1$ 且 $w\in W_0$、$w\ne0$，故
+$$W_0=\langle w\rangle\quad\textbf{唯一}.$$
+于是定理 14.3 的并只有**一项**，$\mathrm{Bad}$ 是**仿射**的——这正是定理 9.10 的**结构性原因**（在那里是"算出来的"，这里是"看出来的"）。$\square$
+
+**推论 14.5（$k=3$ 起结构真的变了）** 当 $k=3$ 时 $\dim W_0\le2$ 且 $w\in W_0$，故
+$$W_0=\langle w,\ x\rangle,\qquad [x]\in\mathbb P\big(X/\langle w\rangle\big),$$
+即 $W_0$ 有**一个射影参数**的自由度。于是 $\mathrm{Bad}$ 是**正维数族**的仿射集的并，
+$(3,1)$ 层的判定变成
+
+$$\exists\,(\mathcal U,\mathcal H)\ \exists\,W_0:\ \mathcal A\not\subseteq\pi_\tau(\mathfrak S_{W_0})\ \wedge\ \mathcal A\ne\varnothing,$$
+
+比 $(2,1)$ **多一层量词**（$[x]\in\mathbb P(X/\langle w\rangle)$）。$\square$
+
+### 14.4 所以 $(3,1)$ 的诚实状态
+
+| 项 | 状态 |
+|---|---|
+| 失败条件的精确刻画（引理 14.1）| [已证] |
+| 每个 $W_0$ 给仿射集（引理 14.2）| [已证] |
+| 坏集 = Grassmannian 上一族仿射集的并（定理 14.3）| [已证] |
+| $(2,1)$ 的仿射性来自 $W_0$ 的唯一性（推论 14.4）| [已证] |
+| $(3,1)$ 需要额外射影参数 $[x]$（推论 14.5）| [已证] |
+| **$(3,1)$ 层可行性的复杂度** | **开放**（缺：$\exists[x]$ 的一族二次条件的可判性）|
+
+$$\boxed{\ \text{$(2,1)$ 的线性代数不是"层程序"的普遍性质，而是 }k=2\text{ 的巧合（}W_0\text{ 唯一）}\ }$$
+
+**下一步要证的东西**（明确写出，便于接手）：
+
+> **命题（待证/待否）**：对 $(3,1)$ 层，$\exists[x]\in\mathbb P(X/\langle w\rangle)$ 使
+> $\mathcal A\not\subseteq\pi_\tau(\mathfrak S_{\langle w,x\rangle})$ 且 $\mathcal A\ne\varnothing$ 的判定，
+> 是否等价于某个**次数 $\le2$ 的多项式系统**在射影空间上有解？
+> 若是 ⟹ 仍是 $\exists\mathbb R$ 型（且次数有界），则 $q1$ 的答案多半是"强 hard"；
+> 若否（能化成线性/维数比较）⟹ 层程序可推广，$q1$ = 假。

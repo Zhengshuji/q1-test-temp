@@ -148,6 +148,9 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
 17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS → archive/handovers/STATUS_* →
     archive/expert_correspondence/expert_qa_*/REPLY → workspace/*/attempts/`。
     **不许凭摘要或记忆动手**（本项目已因此重复劳动两次）。
+18. **实验永远不能替代证明**。任何 `[精确验证]`/`[数值]` 结论都必须**在同一处写明缺什么证明**；
+    对 $q1$ 的最终结论（无论真假）**必须**是纸面证明或 Lean 检查，实验只用于**筛假**和**找方向**。
+    这条是对 §4"验证分级"的操作化：分级不是终点，只是标记"证明还差什么"。
 
 ---
 
