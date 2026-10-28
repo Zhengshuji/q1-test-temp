@@ -865,3 +865,65 @@ $$(5b)\iff(\mathrm{a})\iff k\times k\ \text{子式无公根}\iff\gcd=1 .$$
 > "上界是 $(5a)$ 的推论，对一切 $\lambda$ 自动成立；它不提供任何硬度。**所有困难都在下界**。"
 
 ——我们的层程序重走了同一条路，并把它精确化为：**困难 = "无公根"这一开条件在 Grassmannian 上的存在性**（即 §17 的 Bézout 化与 T11）。
+
+## 22. S1 区（$c\ge\rho-1$）：层判定塌成**一个等式条件**
+
+> 本节把 [STRATEGY](../../workspace/q1_false/STRATEGY_2026-10-28.md) 的 S1 第一步**做完**：
+> 在 $\dim\beta(\mathcal H)=\rho-1$ 的区域里，"$\dim\mathrm{Bad}<\dim\mathcal A$"被算成一条**极简**的线性代数条件。
+
+### 22.1 两个维数的显式公式
+
+记 $m=\dim B$、$\mu:=\dim(B\cap\mathcal U)$、$\nu:=\dim(B\cap W_0)$，其中 $W_0=\operatorname{span}\beta(\mathcal H)$。
+
+由 §21（$W_0=\operatorname{span}\beta(\mathcal H)$ 唯一，$\dim W_0=\rho-1$）：
+$$\dim\mathcal A=\rho\,(j-m+\mu),\qquad \dim\mathrm{Bad}_\lambda=\rho\,(j-m+\nu)\quad(\text{每个 }\lambda),$$
+因为两个集合的方向分别是 $\{\tau:\beta(\tau_i)\in\mathcal U\}$ 与 $\{\tau:\beta(\tau_i)\in W_0\}$，而
+$$\dim\{\tau_i:\beta(\tau_i)\in \mathcal U\}=j-m+\dim(B\cap\mathcal U).$$
+
+因为 $W_0\subseteq\mathcal U$，故 $\nu\le\mu$，且 $\mathrm{Bad}_\lambda\subseteq\mathcal A$ ✓。
+
+### 22.2 关键的维数计数
+
+$\mathrm{Bad}=\bigcup_{\lambda\in\mathbb C}\mathrm{Bad}_\lambda$ 是**一参数族**，故
+$$\dim\mathrm{Bad}\ \le\ \dim\mathrm{Bad}_\lambda+1\ =\ \rho(j-m+\nu)+1 .$$
+于是
+$$\dim\mathrm{Bad}<\dim\mathcal A\ \Longleftarrow\ \rho(\mu-\nu)\ \ge\ 2 .$$
+反过来，对**每个** $\lambda$ 都有 $\mathrm{Bad}_\lambda\subseteq\mathcal A$ 且 $\dim\mathrm{Bad}_\lambda=\dim\mathcal A$ 时 $\mathrm{Bad}_\lambda=\mathcal A$，故 $\mu=\nu\Rightarrow\mathrm{Bad}=\mathcal A$。
+
+### 22.3 定理（$\mu>\nu$ 时可行）—— 严格证明
+
+**定理 22.1** 设 $\dim\beta(\mathcal H)=\rho-1$（故 $\nu=\dim(B\cap W_0)=\rho-1$）且 $\mu=\dim(B\cap\mathcal U)>\nu$、$\rho\ge2$。
+则 $\dim\mathrm{Bad}<\dim\mathcal A$，故该 $(\mathcal U,\mathcal H)$ **可行**（由定理 10.1）。
+
+*证明*：令 $r:=\rho(\mu-\nu)\ge2$。令 $V:=\{(\tau,\lambda):\lambda u_i-r_i(\tau)\in W_0\ \forall i\}\subseteq\mathcal A\times\mathbb C$，
+这是**代数簇**（每个条件是 $\lambda$ 线性、$\tau$ 仿射的方程）。对固定 $\lambda$，纤维 $V_\lambda=\mathrm{Bad}_\lambda$ 是 $\mathcal A$ 的仿射子集，维数
+$$\dim V_\lambda=\rho(j-m+\nu)=\dim\mathcal A-r\quad(\text{或}\ -\infty\ \text{若空}).$$
+故 $\dim V\le \dim\mathcal A-r+1$，于是
+$$\dim\mathrm{Bad}=\dim\pi_{\mathcal A}(V)\le\dim V\le\dim\mathcal A-r+1<\dim\mathcal A\qquad(\text{因 }r\ge2).$$
+由定理 10.1（$\mathrm{Bad}\subseteq\mathcal A$ 仿射），$\exists\tau\in\mathcal A\setminus\mathrm{Bad}$ ✓。$\square$
+
+### 22.4 边界情形 $\mu=\nu$：**不是**自动不可行（更正）
+
+写第一版时我断言"$\mu=\nu\Rightarrow\mathrm{Bad}=\mathcal A\Rightarrow$ 不可行"。**这一步是错的**：$\mu=\nu$ 时每个 $\mathrm{Bad}_\lambda$
+要么**空**、要么等于 $\mathcal A$，故
+
+$$\mathrm{Bad}\in\{\varnothing,\ \mathcal A\},\qquad \text{可行}\iff \mathrm{Bad}=\varnothing\iff\text{不存在让条件相容的 }\lambda .$$
+
+也就是说：$\mu=\nu$ 时可行性退化成**一个一维相容性问题**（"是否有某个 $\lambda$ 使 $\lambda u_i+W_0$ 与 $T(u_i)+B$ 相交，$\forall i$"），
+不能只靠维数判定。**这一段留作待做**。
+
+### 22.5 结论（S1 的可靠部分）
+
+$$\boxed{\ \dim(B\cap\mathcal U)\ \ge\ \rho\ \Longrightarrow\ \text{该 }(\mathcal U,\mathcal H)\ \text{可行}\ (\rho\ge2)\ }$$
+
+于是**层级别的充分条件**是
+
+$$\dim\{b\in B:\ T(b)\in B\}\ \ge\ \rho\ \Longrightarrow\ \text{第 }(\rho,c)\ \text{层可行}\ (c\ge\rho-1,\ \rho\ge2,\ \dim B\ge\rho-1).$$
+
+$\mu=\rho-1$ 的层**可能**仍然可行（见 22.4），需要单独的一维相容性判定。
+
+### 22.6 待核（诚实）
+
+1. 22.4 的一维相容性问题需给出显式判据（它是 $\lambda$ 的一维问题，应当是线性代数）；
+2. $\rho=1$ 的退化情形（$r=\mu-\nu\in\{0,1\}$）需单独处理；
+3. 若 $\dim B<\rho-1$，则 $\nu<\rho-1$ 固定，定理 22.1 的形式不变（条件仍是 $\mu>\nu$）。
