@@ -226,6 +226,8 @@ python proof/top_layer_observability/verify.py       # B.4
 | **手算最小反例定案** | 推导 vs 数值冲突时的唯一仲裁 |
 | **构造实例，不采样** | 如 $L_0=CA^m$ 造 $k\ge2$；块对角/不可见块造中间层 |
 | **每个 claim 配 `verify.py`** | 精确算术复核；标注"验证 ≠ 证明" |
+| **新推导先用真实实例跑一遍** | 维数计数只给单向结论；把"$\dim\mathrm{Bad}<\dim\mathcal A$"的**逆否**当充要，会写出假定理（2026-10-28：S1 判据被 $n{=}4$ 的精确反例推翻，见 [proof/refuted/S1_criterion_iff.md](proof/refuted/S1_criterion_iff.md)）|
+
 
 ### 10.3 已死的路线（不要在没新想法时重走）
 
