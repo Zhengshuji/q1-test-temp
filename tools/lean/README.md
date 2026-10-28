@@ -32,6 +32,7 @@
 | **`inducedQuotient`**（`PRecursionInduced.lean`）| **level-1 映射 $\Phi'$ 的良定义**：$\Phi M\le C'$ 时 $x\mapsto\Phi x$ 下降到 $Y/M\to Y/C'$ |
 | **`inducedQuotient_mkQ`**（同上）| 定义性质：$\Phi'(x+M)=\Phi x+C'$ |
 | **`inducedQuotient_map_T_le`**（同上）| 递归里的 $T'\subseteq C'$ 一步 |
+| **`perturb` / `perturb_eq_of_mem_ker` / `perturb_eigen_of_mem_ker` / `exists_eigenvector_forall_s`**（`Perturbation.lean`）| **秩一扰动在 $\ker\varphi$ 上不动** —— $(3,1)$ 层 $\mu=1$ 判据（定理 5）的核心引理 |
 | **`Pval` / `Pval_spec` / `Pval_min` / `Pval_le`**（`PVal.lean`）| **$\mathcal P$ 的形式化定义（$\mathrm{Nat.find}$）与接口**：可达性、下界、任意可行解的上界 |
 | **`step_le`**（`PRecursionStep.lean`）| **一步递归的 $({\le})$ 半（无 $\sigma$）**：level-1 可行 ⟹ 存在 level-0 可行 $U$，$T\le U$，$\dim U=\dim T+\dim U'$ |
 | **`exists_sigma`**（`PRecursionLin.lean`）| **$\sigma$ 存在性（线性版，完整）**：level-1 可行 $\Rightarrow$ $\exists$ **线性** $\sigma:U'\to M$ 使 $\pi(\Phi(su+\sigma u))\in U'$ |

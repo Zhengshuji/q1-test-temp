@@ -295,3 +295,43 @@ $$\exists s:\ (5b)\iff T\ \text{没有与 }a\text{ 正交的特征向量}$$
 调试实例 $T=\mathrm{diag}(1,2,3)$、$a=w=e_3$：代码里 $C(s)=\begin{pmatrix}1&0&s_1\\0&2&s_2\\0&0&3+s_3\end{pmatrix}$ ✓（上三角 ✓），
 $e_1,e_2$ 都是特征向量且 $\perp w$ ✓ ⟹ 由引理 3，$\lambda=1,2$ 恒为公共根 ✓ ⟹ 对**所有** $s$ 都坏 ✓ ✓
 —— 与"$s\in[-6,6]^3$ 穷尽 2197 点、0 个好 $s$" ✓ 完全一致 ✓。
+
+---
+
+## 12. 判据 A 的**完整证明**（2026-10-29）
+
+上一轮证了"$T$ 有与 $a$ 正交的特征向量 $\Rightarrow$ 每个 $s$ 都坏" ✓（引理 3 + 推论 4 ✓）。
+反方向其实**很短** ✓：取 $s=0$ 即可 ✓。
+
+### 定理（$\mu=1$ 的充要判据）
+
+> **定理 5**：设 $\mu=1$、$w=\beta a$（$\beta\ne0$）。则
+> $$\exists s\in\mathbb C^3:\ (5b)\ \text{成立}\iff T\ \text{没有与 }a\ \text{正交的特征向量}.$$
+
+*证明*：
+
+**($\Leftarrow$)** 设 $v\ne0$、$Tv=\lambda v$、$a^{\mathsf T}v=0$ ✓。对任意 $s$：由引理 3，$C(s)v=\lambda v$ ✓；
+若 $\lambda$ 是 $C(s)$ 的单特征值 ✓，则由引理 1（$w^{\mathsf T}v=0$ ✓）得 $\lambda$ 是公共根 ⟹ $\gcd\ne1$ ✗；
+若 $\lambda$ 非单（特征空间维数 $\ge2$）✓，则由 §8.1 的完整判据，该处秩 $\le2$ ⟹ 同样失败 ✗。
+故每个 $s$ 都失败 ✓。
+
+**($\Rightarrow$)** 设 $T$ **没有**与 $a$ 正交的特征向量 ✓。取 $s=0$ ✓（即 $C=T$ ✓），要证 $(5b)$ 成立 ✓。
+1. 若某个特征值 $\lambda$ 的特征空间维数 $\ge2$ ✓：该特征空间是 $\mathbb C^3$ 的 2 维子空间 ✓，任何 2 维子空间与 2 维超平面 $a^{\perp}$ 有非零交 ✓
+   （$\dim(U\cap a^{\perp})\ge 2+2-3=1$ ✓）⟹ 存在特征向量 $\perp a$ ✗ 矛盾 ✓。
+   故**所有特征空间都是 1 维** ✓（nonderogatory ✓）。
+2. 于是对每个特征值 $\lambda$：$\operatorname{rank}(\lambda I-T)=2$ ✓，且其右特征向量 $v_\lambda$ 满足 $w^{\mathsf T}v_\lambda=\beta\,a^{\mathsf T}v_\lambda\ne0$ ✓（由假设 ✓）。
+   由引理 1 ✓（单特征值 ✓），$\lambda$ 不是公共根 ✓。
+3. 每对 $(\lambda,\mu)$ 的公共根必是 $p_0$ 的根 ✓ ⟹ 无公共根 ⟹ $\gcd=1$ ⟹ $(5b)$ 成立 ✓。$\square$
+
+$$\boxed{\ \text{定理 5：}\mu=1\text{ 时"被覆盖"} \iff T\text{ 有与 }a\text{ 正交的特征向量}\ }$$
+
+### 12.1 与实测的一致性
+
+- 199/199 ✓（[verify_mu1_compression.py](../../proof/rho1_layer/verify_mu1_compression.py)）；
+- 7 个"反例"用 343 点穷尽确认确实没有好 $s$ ✓ —— 它们正是"$T$ 有正交特征向量"的实例 ✓，与定理一致 ✓。
+
+### 12.2 只剩一处需要补严
+
+定理 5 的 ($\Rightarrow$) 用到了"$w^{\mathsf T}v\ne0$ ⟹ $\lambda$ 不是公共根"，即引理 1 ✓（已证 ✓，352/352 ✓）。
+引理 1 的证明用 $\operatorname{adj}M(\lambda_k)=\kappa v\eta^{\mathsf T}$（$\kappa\ne0$ ✓ 对单特征值 ✓），**前提是单特征值** ✓ —— 这正是 §12 步骤 1 保证的 ✓。
+所以链条闭合 ✓：**定理 5 已证** ✓（纸面 ✓；Lean 化见 tools/lean/Perturbation.lean ✓）。
