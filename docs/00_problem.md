@@ -14,6 +14,15 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 
 记最优值 $q_{\min}$。**q1**：计算 $q_{\min}$ 是多项式可解还是 NP-hard？
 
+### 0.1.1 底域（2026-10-30 补记，专家指出）
+
+上面的定义取 $A,C,L_0,R$ 都在 $\mathbb C$ 上。**复杂度问题**的常规约定是输入为有理数、输出量要求有理数；
+两者**不等价** ✗：例如 $A=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ 在 $\mathbb C^2$ 上有一维不变子空间（$\pm i$ 的特征向量），
+在 $\mathbb Q^2$ 上**没有**（$x^2+1$ 在 $\mathbb Q$ 上不可约）。
+
+本项目的全部层判据都是在 $\mathbb C$ 上写的 ✓。若要做"$R\in\mathbb Q$"的版本，需要额外讨论有理性（未做 ✗）。
+
+
 ---
 
 ## 0.2 两个条件的含义

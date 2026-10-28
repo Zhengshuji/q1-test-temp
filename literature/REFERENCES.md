@@ -51,3 +51,15 @@
 | **Toker–Özbay**、**Fu–Luo** 原文 | 更贴合的 gadget |
 
 > 检索记录与"不要重复做"的索引见 [SEARCH_LOG.md](SEARCH_LOG.md) 与 [notes/SURVEY_2026-10-28.md](notes/SURVEY_2026-10-28.md)。
+
+## 铅笔补全（专家 2026-10-30 提供，待读）
+
+| # | 条目 |
+|---|---|
+| 1 | **M. Dodig**, *Matrix pencils completion problems*, Linear Algebra Appl. 428(1) (2008) 259–304. DOI 10.1016/j.laa.2007.08.029 —— 行/列补全指定 Kronecker 不变量 |
+| 2 | **M. Dodig**, *Matrix pencils completion problems II*, Linear Algebra Appl. 429(2–3) (2008) 633–648. DOI 10.1016/j.laa.2008.03.021 —— 含**指定子铅笔**的补全，必要充分条件 |
+| 3 | **M. Dodig, M. Stošić**, *The general matrix pencil completion problem: a minimal case*, SIAM J. Matrix Anal. Appl. 40(1) (2019) 347–369. DOI 10.1137/17M1155041 —— 经典补全问题的最小规模情形 |
+| 4 | **M. Dodig**, *Matrix pencils completions of size two*, Linear Algebra Appl. 737 (2026) 119–145. DOI 10.1016/j.laa.2026.02.005 —— 补全规模为二的完整 Kronecker 不变量描述 |
+
+> 状态：**未读** ✗（仅据专家转述登记）。与本项目的关系：它们的自由度是"新增行/列"，本项目是"子空间 $\mathcal V$ + $(5a)$ + 维数型"，
+> 三项耦合；专家意见：没有找到能直接覆盖的现成定理 ✗。

@@ -109,8 +109,14 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 **要点（曾两次写错）**：$\pi(xA)$ 在 $X=\mathbb C^n/\mathcal J$ 上**不是良定义的单值映射**，因为 $A(\mathcal J)\not\subseteq\mathcal J$；
 这里的偏差恰好是 $B=\pi(\mathcal J A)$。因此正确说法是：
 
-$$\pi(\mathcal V A)\subseteq\pi(\mathcal V)\iff T(U)\subseteq U+B\quad(\text{其中 }T\text{ 在 }X/B\text{ 上良定义}),$$
+**与此相关的只有单向蕴含**：令 $\overline T:X/B\to X/B$ 由 $A$ 诱导（良定义，因为 $B=\pi(\mathcal J A)$）、
+$\overline U=(U+B)/B$，则
 
-而**不是** $T(U)\subseteq U$（后者只在 $A(\mathcal J)\subseteq\mathcal J$ 时才等价 ✗）。
+$$\overline T(\overline U)\subseteq\overline U\iff\pi(\mathcal V A)\subseteq U+B,$$
+
+而 $(5a)$ 是 $\pi(\mathcal V A)\subseteq U$ —— **更强**。于是只有
+$$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U,$$
+反过来**不成立** ✗（专家 2026-10-30 指出，已核实）。所以枚举 $\overline T$-不变子空间**不能**替代 $(5a)$ ✗ ——
+即使枚举完整，仍需再判定哪些子空间有满足 $(5a)$ 的实际提升 ✗。
 $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)$）✗ —— 在层框架里它等价于 $\tau\in\mathcal A$（$\mathcal A$ 是仿射集）✓。
 

@@ -564,6 +564,11 @@ $\mathrm{Bad}$ 仍是投影，判定仍是 $\forall\exists$ 型。
 > **⚠️ 2026-10-29 更正（专家指出、已核实）**：本节的结论应理解为**有限代数判据**，不是多项式时间算法 ✗。
 > 子式个数 $N=\binom{\rho+c}{\rho}\binom{d}{\rho}$ 与 Bézout 矩阵规模在 $\rho$ 随 $n$ 增长时是**指数级** ✗；
 > 只有 $\rho$ **固定**（如 $\rho=2$）时才是多项式 ✓。R4 的"系数比较"亦是如此 ✓。
+>
+> **另一个更正（2026-10-30，专家指出）**：T11 的次数界必须用**实际**最大次数 $d_*(\tau)=\max_j\deg_\lambda p_j(\tau,\cdot)$ ✗。
+> 它在 $\tau$ 上会跳变 ⟹ 正确写法是对"实际次数分层"求**有限析取**：
+> $$\exists\tau:\gcd=1\iff\bigvee_{\text{分层 }s}\Big[\exists\tau\in\mathcal A_s:\ \text{某个极大子式}\not\equiv0\Big],$$
+> 其中 $\mathcal A_s$ 是"次数型为 $s$"的仿射子集 ✓。这不破坏有限性 ✓，但**必须**写出来 ✗。
 
 > 这一节给出一个实质推进：把"$\exists\tau$ 使一族 $\lambda$-多项式互素"化成"**某个多项式在 $\mathcal A$ 上不恒为零**"，
 > 而后者是**系数比较**（线性代数）。代价是引入一个次数界引理（17.2），它是标准事实但本文只证了容易的方向。
@@ -1204,7 +1209,12 @@ $\lambda\cdot\operatorname{im}\Phi_D\subseteq\operatorname{im}\Phi_{D+1}$（把�
 
 ### 27.2 主证明（对 $m$ 归纳）
 
-**定理 27.2** 若 $\gcd(p_1,\dots,p_m)=1$、$\deg p_j\le d$，则存在 $D$（可取 $D\le 2d(m-1)$）使 $\Phi_D$ 满射。
+**定理 27.2（次数必须是**实际**最大次数）** 设 $d_*:=\max_j\deg p_j$，且 $\gcd(p_1,\dots,p_m)=1$。则存在 $D\le 2d_*(m-1)$ 使 $\Phi_D$ 满射（此处 $\Phi_D$ 的目标空间取 $\mathbb C[\lambda]_{\le d_*+D}$）。
+
+> **⚠️ 2026-10-30 更正（专家指出、已核实）**：若把 $d$ 换成**松的**上界而不是 $d_*$，结论**不成立** ✗。
+> 反例：$p_1=1,\ p_2=2$（实际次数 0）、取上界 $d=1$。则对任意 $D$，$\operatorname{im}\Phi_D\subseteq\mathbb C[\lambda]_{\le D}$，
+> 而目标空间 $\mathbb C[\lambda]_{\le D+1}\ni\lambda^{D+1}$ ⟹ **永不**满射 ✗（即使 $\gcd=1$）。
+> 同理，"$m=2$ 用 Sylvester 矩阵"这一步也要求用**实际**次数构造 Sylvester 矩阵 ✗。
 
 *证明*：对 $m$ 归纳。
 
