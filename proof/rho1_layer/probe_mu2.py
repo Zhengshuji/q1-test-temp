@@ -93,27 +93,97 @@ def cond_5b(C, w):
 
 
 def main():
-    rng = random.Random(13579)
-    stats = {'found': 0, 'none': 0}
-    for inst in range(120):
-        gamma = [Fr(rng.randint(-3, 3)) for _ in range(3)]         # C 的第三列（固定）
-        w = [Fr(rng.randint(-2, 2)) for _ in range(3)]             # w ∈ U，可落在 E 内
+    """E 的方向随机化，且 w ∈ E（mu = 2）。"""
+    rng = random.Random(24680)
+    found_n = 0
+    none_n = 0
+    for inst in range(150):
+        # E = span(a,b) 随机 2 维；w ∈ E 非零
+        while True:
+            a = [Fr(rng.randint(-3, 3)) for _ in range(3)]
+            b = [Fr(rng.randint(-3, 3)) for _ in range(3)]
+            if AI.rank([a, b]) == 2:
+                break
+        w = [a[i] + Fr(rng.randint(-2, 2)) * b[i] for i in range(3)]
         if not any(w):
             continue
+        # T 的作用：t_i 随机
+        T = [[Fr(rng.randint(-3, 3)) for _ in range(3)] for _ in range(3)]
         found = False
         for _t in range(40):
-            C = [[Fr(rng.randint(-4, 4)), Fr(rng.randint(-4, 4)), gamma[0]],
-                 [Fr(rng.randint(-4, 4)), Fr(rng.randint(-4, 4)), gamma[1]],
-                 [Fr(rng.randint(-4, 4)), Fr(rng.randint(-4, 4)), gamma[2]]]
+            C = []
+            for i in range(3):
+                e = [a[k] * Fr(rng.randint(-3, 3)) + b[k] * Fr(rng.randint(-3, 3)) for k in range(3)]
+                C.append([T[i][k] + e[k] for k in range(3)])
             if cond_5b(C, w):
                 found = True
                 break
         if found:
-            stats['found'] += 1
+            found_n += 1
         else:
-            stats['none'] += 1
-    print(f"mu=2 实例：{stats['found']} 个找到使 (5b) 成立的 C（=> 不被覆盖）；{stats['none']} 个 40 次抽样全失败")
+            none_n += 1
+    print(f"mu=2（E 随机方向、w ∈ E）：{found_n} 个找到好 C；{none_n} 个 40 次全失败")
+
+
+
+
+def main_d4():
+    """同样的探测，但 d = 4（U 是 Q^4 的 3 维子空间）—— 与 PROBE_31 的 (4,2,2) 对齐。"""
+    rng = random.Random(13572468)
+    found_n = none_n = 0
+    for inst in range(150):
+        while True:
+            U = AI.row_basis([[Fr(rng.randint(-3, 3)) for _ in range(4)] for _ in range(5)])
+            if len(U) == 3:
+                break
+        # E ⊆ U：2 维
+        while True:
+            a = [sum(Fr(rng.randint(-3, 3)) * U[i][k] for i in range(3)) for k in range(4)]
+            b = [sum(Fr(rng.randint(-3, 3)) * U[i][k] for i in range(3)) for k in range(4)]
+            if AI.rank([a, b]) == 2:
+                break
+        w = [a[k] + Fr(rng.randint(-2, 2)) * b[k] for k in range(4)]
+        if not any(w):
+            continue
+        T = [[Fr(rng.randint(-3, 3)) for _ in range(3)] for _ in range(3)]
+        found = False
+        for _t in range(40):
+            rows = []
+            for i in range(3):
+                e = [a[k] * Fr(rng.randint(-3, 3)) + b[k] * Fr(rng.randint(-3, 3)) for k in range(4)]
+                ci = [sum(T[i][j] * U[j][k] for j in range(3)) + e[k] for k in range(4)]
+                rows.append((U[i], ci))
+            rows.append(([Fr(0)] * 4, list(w)))
+            if cond_5b_rows(rows):
+                found = True
+                break
+        if found:
+            found_n += 1
+        else:
+            none_n += 1
+    print(f"mu=2, d=4：{found_n} 个找到好配置；{none_n} 个 40 次全失败")
+
+
+def cond_5b_rows(rows):
+    polys = []
+    for rs in itertools.combinations(range(len(rows)), 3):
+        for cs in itertools.combinations(range(4), 3):
+            M = [[[-rows[i][1][j], rows[i][0][j]] for j in cs] for i in rs]
+            v = det_poly(M)
+            if not (len(v) == 1 and v[0] == 0):
+                polys.append(v)
+    if not polys:
+        return False
+    g = polys[0]
+    for q in polys[1:]:
+        g = pgcd(g, q)
+    return len(g) == 1 and g[0] != 0
 
 
 if __name__ == '__main__':
-    main()
+    import sys as _s
+    if len(_s.argv) > 1 and _s.argv[1] == 'd4':
+        main_d4()
+    else:
+        main()
+
