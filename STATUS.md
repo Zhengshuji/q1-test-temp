@@ -1,4 +1,4 @@
-# 项目现状（一页纸）
+﻿# 项目现状（一页纸）
 
 > 最后更新：2026-10-27。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)。
 

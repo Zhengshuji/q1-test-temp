@@ -335,3 +335,32 @@ $$\boxed{\ \text{定理 5：}\mu=1\text{ 时"被覆盖"} \iff T\text{ 有与 }a\
 定理 5 的 ($\Rightarrow$) 用到了"$w^{\mathsf T}v\ne0$ ⟹ $\lambda$ 不是公共根"，即引理 1 ✓（已证 ✓，352/352 ✓）。
 引理 1 的证明用 $\operatorname{adj}M(\lambda_k)=\kappa v\eta^{\mathsf T}$（$\kappa\ne0$ ✓ 对单特征值 ✓），**前提是单特征值** ✓ —— 这正是 §12 步骤 1 保证的 ✓。
 所以链条闭合 ✓：**定理 5 已证** ✓（纸面 ✓；Lean 化见 tools/lean/Perturbation.lean ✓）。
+
+---
+
+## 13. $\mu=2$：已被覆盖的**充分条件**（已证）+ Lean 化
+
+$\mu=2$ 时 $E=\langle a_1,a_2\rangle$ ✓，$\mathbf c_i=\mathbf t_i+s_{i1}a_1+s_{i2}a_2$ ✓ ⟹
+$$C(s)=T+s^{(1)}a_1^{\mathsf T}+s^{(2)}a_2^{\mathsf T}\quad(\text{秩二扰动}).$$
+
+**引理 6**：若 $v\ne0$ 满足 $Tv=\lambda v$ 且 $a_1^{\mathsf T}v=a_2^{\mathsf T}v=0$（即 $v\perp E$ ✓），则对每个 $s$：$C(s)v=\lambda v$ ✓。
+
+*证明*：两处扰动项分别含因子 $a_1^{\mathsf T}v$、$a_2^{\mathsf T}v$ ✓，均为 0 ⟹ $C(s)v=Tv$ ✓。$\square$
+
+**推论 7**：若 $T$ 有与 $E$ 正交的特征向量 ✓ 且该特征值是单的 ⟹ 型层**被覆盖** ✓（引理 1 ✓）。
+若特征值非单，由 §8.1 同样失败 ✓。
+
+$$\boxed{\ \mu=2:\ T\ \text{有 }\perp E\text{ 的特征向量}\ \Longrightarrow\ \text{被覆盖（已证）}\ }$$
+
+**反方向**（"$T$ 无 $\perp E$ 的特征向量 $\Rightarrow$ 存在好 $s$"）**未证** ✗ ——
+注意这里**不能**照搬 $\mu=1$ 的 $s=0$ 论证 ✗：$E^{\perp}$ 只有 1 维 ✓，2 维特征空间**不一定**与它相交 ✗
+（$\dim(U\cap E^{\perp})\ge 2+1-3=0$ ✗）⟹ "无 $\perp E$ 特征向量"**不**强制 nonderogatory ✗ ✓。
+需要非零的 $s$ 来破坏重特征值 ✓（未做 ✗）。
+
+实测：$\mu=2$ 的 300/300 实例都能找到好 $s$ ✓ ⟹ 反方向应当成立 ✓（但未证 ✗）。
+
+### 13.1 Lean 化
+
+[tools/lean/Perturbation.lean](../../tools/lean/Perturbation.lean) 新增
+`perturb2_eigen_of_mem_ker`（秩二版本 ✓）—— 与引理 6 逐字对应 ✓，`lean` 退出码 0 ✓。
+Lean 总数：26 → **27** ✓。

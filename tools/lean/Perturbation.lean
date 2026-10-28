@@ -46,7 +46,26 @@ theorem exists_eigenvector_forall_s (T : V →ₗ[K] V) (φ : V →ₗ[K] K) (v 
     ∀ s : V, perturb T φ s v = lam • v :=
   fun s => perturb_eigen_of_mem_ker T φ s v lam hv hT
 
+
+-- (Auxiliary dimension count used in Theorem 5's `⟹` direction:
+-- in a 3-dimensional space, a 2-dimensional subspace meets the hyperplane `ker φ`
+-- (`φ ≠ 0`) nontrivially, since `dim (U ⊓ ker φ) ≥ 2 + 2 - 3 = 1`.
+-- Lean formalization attempted but not completed: the API names
+-- `Submodule.eq_bot_or_top` / `Submodule.finrank_inf_add_finrank_sup` used were wrong,
+-- and the workaround via the restricted map `φ.comp U.subtype` needs the kernel as a
+-- submodule of `↥U`, a different type from `U ⊓ ker φ`. Left for later.)
+
+
+
 -- (The `2`-dim-meets-hyperplane step of Theorem 5's `⟹` direction is a standard
 -- dimension count `dim(U ∩ ker φ) ≥ 2 + 2 - 3 = 1`; it is not formalized here.)
+
+
+/-- **Rank-two version** (the `μ = 2` case): if both functionals vanish on `v`, the rank-two
+perturbation `T + φ₁.smulRight s₁ + φ₂.smulRight s₂` also fixes `v`. -/
+theorem perturb2_eigen_of_mem_ker (T : V →ₗ[K] V) (φ₁ φ₂ : V →ₗ[K] K) (s₁ s₂ v : V) (lam : K)
+    (h₁ : φ₁ v = 0) (h₂ : φ₂ v = 0) (hT : T v = lam • v) :
+    (T + φ₁.smulRight s₁ + φ₂.smulRight s₂) v = lam • v := by
+  simp [LinearMap.add_apply, LinearMap.smulRight_apply, h₁, h₂, hT]
 
 end PRec
