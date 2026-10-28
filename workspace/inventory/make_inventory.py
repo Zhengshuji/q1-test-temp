@@ -63,7 +63,7 @@ def main(only=None):
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for f in sorted(filenames):
-            p = os.path.join(dirpath, f).replace('\\', '/').lstrip('./')
+            p = os.path.relpath(os.path.join(dirpath, f), ROOT).replace('\\', '/')
             ext, title = describe(p)
             rows.append((p, os.path.getsize(p), ext, title))
     rows.sort()
