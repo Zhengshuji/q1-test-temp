@@ -1236,3 +1236,42 @@ $$\boxed{\ \text{§17 的 Bézout 路线在 }c=1\text{ 时完全闭合（定理 
 1. 定理 27.2 的界 $2d(m-1)$ 只是"存在性"的宽松界，未优化；
 2. 归纳步里 $\deg c_i\le d$ 而非 $d-1$ 是故意的（少一次 bookkeeping），不影响结论；
 3. **尚未 Lean 化**；§27 的证明是纸面的（[已证] 等级），下一步可考虑形式化"单调性"与 Sylvester 情形。
+
+## 28. 现状汇总：$c=1$ 一层的判定**已经"半可判"**
+
+把 §17、§27 与 §22–§26（已反驳部分除外）放在一起，$c=1$（任意 $\rho$）这一层的精确状态是：
+
+### 28.1 已解决的部分：$\tau$ 量词（**已消掉**）
+
+对**固定** $(\mathcal U,\mathcal H)$：
+$$\text{可行}\iff\exists\tau\in\mathcal A:\ \gcd\{\text{全部 }\rho\times\rho\text{ 子式}\}=1
+\iff\exists D\ \exists\text{极大子式 }\Delta\text{ of }\Phi_D:\ \Delta|_{\mathcal A}\not\equiv0 .$$
+（第一步是 §20 的 $\gcd$ 判据；第二步是 §17 的 Bézout 线性化 + §27 的定理 27.2。）
+"$\Delta$ 在仿射集 $\mathcal A$ 上是否恒零"是**系数比较** ⟹ **多项式时间** ✓。
+
+### 28.2 未解决的部分：$\exists(\mathcal U,\mathcal H)$（Grassmannian）
+
+层可行 $=\exists(\mathcal U,\mathcal H)$ 满足上述 ✓。已知：
+
+| 情形 | 结论 | 位置 |
+|---|---|---|
+| $(2,1)$（$\rho=2,c=1$）且 $w\ne0$ | 完全可判（维数比较/仿射坏集）| §9–§13 [已证] |
+| $(2,1)$ 且 $w=0$ | 恒不可行（首一二次必有根）| §9.12 [已证] |
+| $\dim(B\cap\mathcal U)\ge\rho$ | 可行（充分）| 定理 22.1 [已证] |
+| $\dim K\ge\rho$ 且 $U_0\subseteq K$ | 可行（充分，$K=\{b\in B:T(b)\in B\}$）| §25/§26 + 22.1 |
+| "充要 $\iff\dim K\ge\rho$" | **错**（精确反例）| [proof/refuted/S1_criterion_iff.md](../refuted/S1_criterion_iff.md) |
+
+### 28.3 精确的待解问题（$c=1$）
+
+> **Q-C1**：给定 $(A,C,L_0)$ 与 $\rho$，判定"$\exists\mathcal V\ (\dim\pi\mathcal V=\rho,\ \dim(\mathcal V\cap\mathcal J)=1,\ \mathcal V\supseteq\operatorname{row}L_0)$ 满足 $(5a)\wedge(5b)$"
+> 是否多项式时间可判？
+
+- 由 §28.1，**给定 $\mathcal V$ 时**的验证是多项式 ✓；
+- 缺的是**搜索**（Grassmannian）✗ —— 这正是 §19–§22 里"容器不唯一"的那一支 ✗。
+
+$$\boxed{\ \text{$c=1$ 的难度}=\text{"Grassmannian 上的 $\exists$ + 代数条件"}；\text{而 }\tau\text{ 已不成问题}\ }$$
+
+### 28.4 诚实标注
+
+本节只是**汇总**，不含新证明。$q1$ 仍开放；但"$\tau$ 量词已被消掉、$\gcd$ 判据可多项式执行"这一点，
+把 $q1$ 的难点**唯一地**定位到了 Grassmannian 搜索上 ✓。
