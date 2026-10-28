@@ -85,7 +85,7 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > 一句话：$(2,1)$ **已完全可判**；$(k\ge3,1)$ 只差一个 syzygy 模的 Hilbert 函数（$m\ge3$ 的次数界）。
 
 > **拆分（[theorem.md §20](../proof/rho1_layer/theorem.md)）**：$(5b)=(\mathrm{b})\wedge(\mathrm{a})$。
-> $(\mathrm{b})$（全部 $(k+1)\times(k+1)$ 子式 $\equiv0$）是**闭条件**，判定是系数比较（[已证] 命题 20.1）；
+> $(\mathrm{b})$（全部 $(k+1)\times(k+1)$ 子式 $\equiv0$）**在 $(5a)$ 之下自动成立**（[proof/5b_upper_bound/](../proof/5b_upper_bound/README.md)，[已证]+[Lean]）⟹ 只剩
 > $(\mathrm{a})$（$k\times k$ 子式无公根）是开条件，需 T11。
 > 由此得到一个**完全证明的充分判据**：某两个 $k\times k$ 子式互素 ⟹ 层可行（定理 20.2）。
 

@@ -845,3 +845,23 @@ $(c\ge2)$ 层此前只有 $c\ge\max(c_0,1)$ 这个下界。本节给出：
 3. 于是 $c\ge\rho-1$ 的层与 $(2,1)$ 同属"维数比较"一类，**不需要** Bézout/T11。
 
 **未做**：把"选 $\mathcal H$"这件事也化成多项式判定（现在它还是一个 Grassmannian 上的秩条件存在性问题）。
+
+### 20.6 更正：$(\mathrm{b})$ 其实是**自动的**（引用 [proof/5b_upper_bound/](../5b_upper_bound/README.md)）
+
+写 §20 时我把 $(\mathrm{b})$（"秩 $\le\rho$ 恒成立"）当成一个需要检验的条件。**这是多余的**：
+
+**定理（5b 的上界，已证 + [Lean] + 数值）** 若 $(5a)$ 成立，则对一切 $\lambda$
+$$\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le\operatorname{rank}[\mathcal L;CA;C]=\rho+j .$$
+对 $\mathcal J$ 取商即得
+$$\operatorname{rank}Q_{\mathcal V}(\lambda)=\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]-j\le\rho .$$
+
+$$\boxed{\ \text{在 }(5a)\ \text{之下，}(\mathrm{b})\ \text{自动成立}\ }$$
+
+于是 §20 的拆分退化成一句：
+
+$$(5b)\iff(\mathrm{a})\iff k\times k\ \text{子式无公根}\iff\gcd=1 .$$
+
+**这解释了旧归档里那句话**（[proof/5b_upper_bound/README.md](../5b_upper_bound/README.md)）：
+> "上界是 $(5a)$ 的推论，对一切 $\lambda$ 自动成立；它不提供任何硬度。**所有困难都在下界**。"
+
+——我们的层程序重走了同一条路，并把它精确化为：**困难 = "无公根"这一开条件在 Grassmannian 上的存在性**（即 §17 的 Bézout 化与 T11）。
