@@ -35,3 +35,9 @@
 | 两篇 Fernando 新论文 | ⚠️ **重复**：`papers_2026/2609.33615.pdf` = `pdf/A Minimum-Order ... .pdf`；`2609.37992.pdf` = `pdf/Complete Characterization ... .pdf`（内容 hash 相同）|
 | `txt/` 下两篇是 `.md` 而非 `.txt` | 命名不一致（内容正确）|
 | `archive/data/p1..p3*.txt` | 同一批论文的**早期抽取版本**（尺寸不同），与 `txt/` 重复 |
+
+## 关键复杂度参照（2026-10-28 新增）
+
+| 论文 | 结论 | 对本项目的意义 |
+|---|---|---|
+| **Löfberg, _Static output-feedback stabilization is NP-hard_**（arXiv:2609.16886, 2026-09）| SOF1（$\exists K\!:A+BKC$ Hurwitz）**NP-hard**（归约自 Betweenness；$D=6(m+n)$）；推论 3.3：仿射参数化多项式族含 Hurwitz 成员问题是 NP-hard | **否定了"NP-hard 只在结构型问题上"的启发式**——数值型控制问题也能 NP-hard；且给出可迁移的归约模板（三次源 + Routh 符号 + 频率分离 + anchor）。见 [workspace/q1_true/attempts/08_sof_betweenness.md](../workspace/q1_true/attempts/08_sof_betweenness.md) |

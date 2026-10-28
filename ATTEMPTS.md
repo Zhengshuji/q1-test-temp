@@ -14,6 +14,7 @@
 | T6 | 混合情形（代数⊗谱）分离 | [workspace/q1_true/attempts/06_mixed_case.md](workspace/q1_true/attempts/06_mixed_case.md) | 2026-10-27 | 死 | 混合情形无额外组合结构 |
 | T7 | 线性截面秩一（Lovitz 型） | [workspace/q1_true/attempts/07_linear_section.md](workspace/q1_true/attempts/07_linear_section.md) | 2026-10-27 | 受阻 | 落在公开问题（线性截面是否含秩一矩阵）|
 | T8 | 五次归约尝试总结 | [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md) | 2026-10-27 | 记录 | 五个具体失败点 |
+| T9 | 静态输出反馈的 NP-hardness 传递（Löfberg 2026，Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 2026-10-28 | **提出，未做** | 形状匹配（∃参数+根条件+开条件）；有一套可迁移归约模板 |
 
 ## q1_false（目标：证多项式）
 
