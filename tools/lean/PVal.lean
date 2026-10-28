@@ -25,7 +25,6 @@ open Submodule
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 /-- The set of admissible dimensions is nonempty: `V` is always admissible. -/
-omit [FiniteDimensional K V] in
 theorem Pval_exists (Φ : V →ₗ[K] V) (C S : Submodule K V) :
     ∃ n : ℕ, ∃ U : Submodule K V,
       S ≤ U ∧ Submodule.map Φ U ≤ U ⊔ C ∧ Module.finrank K ↥U = n := by
