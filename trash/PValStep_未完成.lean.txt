@@ -1,0 +1,108 @@
+import MyProof.PVal
+
+/-!
+# PValStep
+
+The **level-1 quantity** `𝒫'` and the `(⊇)` half of the one-step recursion
+
+  `𝒫(Φ, C, T) = dim T + 𝒫'(Φ, C, T)`.
+
+Level-1 data: `M := T ⊔ C`, `π := M.mkQ`, the input subspace `C' := π (Φ M)`, and the seed
+`S' := π (Φ T)`.  A subspace `U' ≤ V ⧸ M` is level-1 admissible when
+
+  `S' ≤ U'`  and  `∀ x, π x ∈ U' → π (Φ x) ∈ U' ⊔ C'`.
+
+We show `dim T + 𝒫' ≤ 𝒫` (the `⊇` half), using
+`admissible_image` (level-0 admissible ⟹ level-1 admissible) and `dim_lower_quotient`.
+-/
+namespace PRec
+
+open Submodule
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- The level-1 "input" subspace `C' = π (Φ M)`, `M = T ⊔ C`. -/
+def Cprime (Φ : V →ₗ[K] V) (C T : Submodule K V) : Submodule K (V ⧸ (T ⊔ C)) :=
+  Submodule.map ((T ⊔ C).mkQ.comp (Φ.comp (T ⊔ C).subtype)) ⊤
+
+/-- The level-1 seed `S' = π (Φ T)`. -/
+def Sprime (Φ : V →ₗ[K] V) (C T : Submodule K V) : Submodule K (V ⧸ (T ⊔ C)) :=
+  Submodule.map ((T ⊔ C).mkQ.comp Φ) T
+
+/-- Level-1 admissibility of `U' ≤ V ⧸ (T ⊔ C)`. -/
+def Level1Admissible (Φ : V →ₗ[K] V) (C T : Submodule K V)
+    (U' : Submodule K (V ⧸ (T ⊔ C))) : Prop :=
+  Sprime Φ C T ≤ U' ∧ ∀ x : V, (T ⊔ C).mkQ x ∈ U' → (T ⊔ C).mkQ (Φ x) ∈ U' ⊔ Cprime Φ C T
+
+theorem level1_exists (Φ : V →ₗ[K] V) (C T : Submodule K V) :
+    ∃ n : ℕ, ∃ U' : Submodule K (V ⧸ (T ⊔ C)),
+      Level1Admissible Φ C T U' ∧ Module.finrank K ↥U' = n := by
+  classical
+  refine ⟨Module.finrank K ↥(⊤ : Submodule K (V ⧸ (T ⊔ C))), ⊤, ?_, rfl⟩
+  refine ⟨le_top, ?_⟩
+  intro x _
+  exact Submodule.mem_sup_left (Submodule.mem_top)
+
+/-- `𝒫'` = the level-1 minimum. -/
+noncomputable def PvalQ (Φ : V →ₗ[K] V) (C T : Submodule K V) : ℕ := by
+  classical
+  exact Nat.find (level1_exists Φ C T)
+
+/-- Attainment at level 1. -/
+theorem PvalQ_spec (Φ : V →ₗ[K] V) (C T : Submodule K V) :
+    ∃ U' : Submodule K (V ⧸ (T ⊔ C)),
+      Level1Admissible Φ C T U' ∧ Module.finrank K ↥U' = PvalQ Φ C T := by
+  classical
+  exact Nat.find_spec (level1_exists Φ C T)
+
+/-- Any level-1 admissible `U'` bounds `𝒫'` from above. -/
+theorem PvalQ_le (Φ : V →ₗ[K] V) (C T : Submodule K V)
+    {U' : Submodule K (V ⧸ (T ⊔ C))} (h : Level1Admissible Φ C T U') :
+    PvalQ Φ C T ≤ Module.finrank K ↥U' := by
+  classical
+  exact Nat.find_min' (level1_exists Φ C T) ⟨U', h, rfl⟩
+
+/-- **`(⊇)` half of the one-step recursion**: `dim T + 𝒫' ≤ 𝒫`. -/
+theorem Pval_ge_step (Φ : V →ₗ[K] V) (C T : Submodule K V) :
+    Module.finrank K ↥T + PvalQ Φ C T ≤ Pval Φ C T := by
+  classical
+  obtain ⟨U, hTU, hU, hdim⟩ := Pval_spec Φ C T
+  set M : Submodule K V := T ⊔ C with hM
+  -- level-1 admissibility of `π U`
+  have hseed : Sprime Φ C T ≤ Submodule.map M.mkQ U := by
+    intro y hy
+    obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+    obtain ⟨t, ht, rfl⟩ := Submodule.mem_map.mp hx
+    have hx' : Φ t ∈ U ⊔ C := hU (Submodule.mem_map.mpr ⟨t, hTU ht, rfl⟩)
+    obtain ⟨u, hu, c, hc, rfl⟩ := Submodule.mem_sup.mp hx'
+    refine Submodule.mem_map.mpr ⟨u, hu, ?_⟩
+    have hc0 : M.mkQ c = 0 := by
+      have : c ∈ M := Submodule.mem_sup_right hc
+      rw [← LinearMap.mem_ker, Submodule.ker_mkQ]
+      exact this
+    rw [map_add, hc0, add_zero]
+  have hadm : Level1Admissible Φ C T (Submodule.map M.mkQ U) := by
+    refine ⟨hseed, ?_⟩
+    intro x hx
+    have hx' : Φ x ∈ U ⊔ C := hU (Submodule.mem_map.mpr ⟨x, ?_, rfl⟩)
+    · obtain ⟨u, hu, c, hc, rfl⟩ := Submodule.mem_sup.mp hx'
+      refine Submodule.mem_sup_left ?_
+      refine Submodule.mem_map.mpr ⟨u, hu, ?_⟩
+      have hc0 : M.mkQ c = 0 := by
+        have : c ∈ M := Submodule.mem_sup_right hc
+        rw [← LinearMap.mem_ker, Submodule.ker_mkQ]
+        exact this
+      rw [LinearMap.comp_apply, map_add, hc0, add_zero]
+    · -- `x ∈ U` from `π x ∈ π U`
+      obtain ⟨u, hu, hxu⟩ := Submodule.mem_map.mp hx
+      have : x - u ∈ M := by
+        have : M.mkQ (x - u) = 0 := by
+          rw [map_sub, hxu, sub_self]
+        rwa [← LinearMap.mem_ker, Submodule.ker_mkQ] at this
+      obtain ⟨m, hm, rfl⟩ := Submodule.mem_sup.mp (show x - u ∈ T ⊔ C from this)
+      sorry
+  have hle := PvalQ_le Φ C T hadm
+  have hdim2 := dim_lower_quotient T U M hTU (Submodule.le_sup_left)
+  sorry
+
+end PRec
