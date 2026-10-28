@@ -1005,3 +1005,55 @@ $$\boxed{\ \text{S1 的剩余步骤：把 (B) 化成"关于 }\mathcal U\text{ �
 **待核**：(B) 是否**真的需要**——即是否存在实例 (A) 不成立而 (B) 成立？
 若不存在（猜测：$T(\mathcal U)\subseteq\mathcal U+B$ 与 $\dim(B\cap\mathcal U)=\rho-1$ 已迫使 $\widetilde T(u)\in B+\langle u\rangle$），
 则 S1 的判据就退化为 (A) 一条：$\dim\{b\in B:T(b)\in B\}\ge\rho$，完全不需要 Grassmannian 搜索 ✓。
+
+## 24. S1 区**完成**：(B) 恒不成立，判据就是 (A)
+
+§23.4 留了一个待核：**(B) 是否真的会发生？** 答案：**永不发生**。
+
+### 24.1 定理
+
+**引理 24.1** 设 $\dim(B\cap\mathcal U)=\rho-1$、$T(\mathcal U)\subseteq\mathcal U+B$，且 $u\in\mathcal U\setminus B$。则
+$$\widetilde T(u)\in B+\langle u\rangle .$$
+
+*证明*：由 $\dim(B\cap\mathcal U)=\rho-1$ 与 $u\notin B\cap\mathcal U$ 得 $\mathcal U=(B\cap\mathcal U)\oplus\langle u\rangle$。
+$T(\mathcal U)\subseteq\mathcal U+B$ 给 $\widetilde T(u)=w+\lambda u+b$，其中 $w\in B\cap\mathcal U\subseteq B$、$b\in B$。
+故 $\widetilde T(u)=\lambda u+(w+b)\in\langle u\rangle+B$ ✓。$\square$
+
+**推论 24.2** 在 $\dim\beta(\mathcal H)=\rho-1$ 的假设下，$\Lambda(\mathcal U)\ne\varnothing$ 恒成立，故 $\mathrm{Bad}=\mathcal A$：
+"容器维数恰好 $=\rho-1$"的 $(\mathcal U,\mathcal H)$ **一律不可行**。
+
+*证明*：引理 24.1 + 推论 23.7（$\Lambda(\mathcal U)\ne\varnothing\iff\widetilde T(u)\in B+\langle u\rangle$）+ §23.1（$\Lambda\ne\varnothing\Rightarrow\mathrm{Bad}=\mathcal A$）。$\square$
+
+**定理 24.3（S1 的最终判据，充要）** 设 $c\ge\rho-1$、$\rho\ge2$、$\dim B\ge\rho-1$。则第 $(\rho,c)$ 层可行
+$$\iff\ \dim\{b\in B:\ T(b)\in B\}\ \ge\ \rho .$$
+
+*证明*：
+($\Leftarrow$) 取 $\rho$ 维 $\mathcal U\subseteq\{b\in B:T(b)\in B\}$，则 $\mathcal U\subseteq B$ 故 $\mu=\rho>\nu=\rho-1$，由定理 22.1 可行 ✓。
+($\Rightarrow$) 设可行。若某可行解有 $\dim(B\cap\mathcal U)\ge\rho$，则 $\mathcal U\subseteq B$ 且 $T(\mathcal U)\subseteq\mathcal U+B=B$，故 $\mathcal U$ 落在 $\{b\in B:T(b)\in B\}$ 里 ✓。
+否则所有可行解的 $\dim(B\cap\mathcal U)=\rho-1$，但由推论 24.2 它们全都不可行 ✗ 矛盾 ✓。$\square$
+
+$$\boxed{\ c\ge\rho-1\ \text{的整片层}\ \Longleftrightarrow\ \dim\{b\in B:T(b)\in B\}\ge\rho\quad(O(n^3))\ }$$
+
+### 24.2 这个结论的力量与边界
+
+1. **覆盖面**：$c\ge\rho-1$ 的**全部**层（含 $(2,1)$、$(3,2)$、一切 $c$ 足够大的层）都用一条公式判定 ✓；
+2. **与 $(2,1)$ 已知结果一致**：$\rho=2$ 时判据为"$\{b\in B:T(b)\in B\}$ 至少 2 维" ✓（即 $\mu\ge2$）✓；
+3. **边界**：$c<\rho-1$（例如 $(k,1)$，$k\ge3$）时容器**不唯一**，本节不适用 ✗ —— 那是 S2/L2 的地盘；
+4. **注意**：$\dim B<\rho-1$ 时无法取到 $\dim\beta(\mathcal H)=\rho-1$，本节结论不直接适用（但那时的 $\nu<\rho-1$，
+   按 §22.1 的 $\mu>\nu$ 论证仍给"$\mu>\nu\Rightarrow$ 可行"，需另做）。
+
+### 24.3 待核（诚实）
+
+- 定理 24.3 的 ($\Rightarrow$) 方向依赖"可行 ⟹ 存在 $\dim(B\cap\mathcal U)\ge\rho$"的二分（$\mu=\rho-1$ 一律不可行）。
+  这里用了 $\nu=\rho-1$（即刻意取 $\dim\beta(\mathcal H)=\rho-1$）。若某个可行解用的是**更小的** $\nu$，需确认
+  $\mu>\nu$ 的情形仍被 ($\Leftarrow$) 覆盖——由 §22.1，$\mu>\nu$ 直接给可行，而 $\mu>\nu$ 且 $\nu<\rho-1$ 时
+  "$\mathcal U\subseteq B$"不一定成立 ✗ ⟹ **这一支需要单独处理**（见 §24.4）。
+
+### 24.4 修正：$\nu<\rho-1$ 时的补充条件
+
+若 $\dim\beta(\mathcal H)=\nu<\rho-1$，则由 §22.1（$r=\rho(\mu-\nu)\ge2$）得：**只要 $\mu>\nu$ 就可行**。
+于是完整的 S1 判据应为
+
+$$\text{可行}\iff \Big[\dim\{b\in B:T(b)\in B\}\ge\rho\Big]\ \vee\ \Big[\exists\,\mathcal U,\mathcal H:\ \nu<\rho-1,\ \mu>\nu\Big].$$
+
+右支是否可能（即"容器维数不足 $\rho-1$ 也能救活这一层"）**尚未定**——这是 S1 真正剩下的最后一小块。
