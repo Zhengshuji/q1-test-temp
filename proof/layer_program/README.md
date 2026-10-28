@@ -136,6 +136,7 @@ $\mathcal A$ 是固定 $(\mathcal U,\mathcal H)$ 后 $\tau$ 的仿射可行集�
 | $(2,1)$，$w=0$ | **恒不可行** | **[已证]** + 423/423 | theorem.md §9.12 + verify_9_12.py |
 | $c\ge\rho-1$、$\dim\beta(\mathcal H)=\rho-1$、**固定** $(\mathcal U,\mathcal H)$ | $\mathrm{Bad}$ 仿射、$\mathrm{Bad}\subseteq\mathcal A$ ⟹ 可行 $\iff\dim\mathrm{Bad}<\dim\mathcal A$（$O(n^3)$）| **[已证]** + 200 例（0 mix）| theorem.md 定理 29.1 + verify_29_1.py |
 | $c\ge\rho-1$、**固定** $(\mathcal U,\mathcal H)$、$\dim\beta(\mathcal H)<\rho-1$ | 容器不唯一 ⟹ 只知"$\dim\beta(\mathcal H)$ 取最大不劣"（单调性）| 部分 | theorem.md §25.1 |
+| $(3,1)$、$\mathcal U\subseteq B$（$\tau$ 自由）、$w\ne0$ | 型层**不被**覆盖 ⟹ 可行（构造 $C$ 对角互异）| **[已证]** + 200/200 | [rho3c1_free_tau.md](../rho1_layer/rho3c1_free_tau.md) |
 | **层级别**（$\exists(\mathcal U,\mathcal H)$）| **无判据** ✗ | 开放 | theorem.md §28.3 |
 | $\tau$ 量词 | "某极大子式在 $\mathcal A$ 上不恒零" = **有限**代数判据 ✓；$\rho$ 固定时多项式 ✓，$\rho$ 随 $n$ 增长时规模指数级 ✗（2026-10-29 更正）| 部分 | theorem.md §17/§27 |
 | 复杂度 | 可判定（$\exists\mathbb C$-消去）✓；能否多项式 ✗ | 开放 | theorem.md §30 |
