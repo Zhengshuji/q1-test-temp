@@ -80,7 +80,8 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard。
 
 **定理 4.1（Bézout 线性化）** 层可行 $\iff\exists D\ \exists$ 极大子式 $\Delta$ of $\Phi_D$：$\Delta$ 在 $\mathcal A$ 上不恒为零，
 其中 $\Phi_D(\tau):\bigoplus_j\mathbb C[\lambda]_{\le D}\to\mathbb C[\lambda]_{\le d+D}$，$(a_j)\mapsto\sum a_jp_j(\tau,\cdot)$。
-"$\Delta$ 在仿射集上恒零"是**系数比较**（与次数无关）。
+"$\Delta$ 在仿射集上恒零"是**系数比较**（与次数无关）——但这是**有限**判据，
+**不是**多项式时间算法 ✗：子式个数与 Bézout 矩阵规模在 $\rho$ 随 $n$ 增长时是指数级（2026-10-29 更正，见 QA_2026-10-29）。
 
 **定理 4.2（T11）** 若 $\gcd(p_1,\dots,p_m)=1$、$\deg\le d$，则存在 $D_0\le 2d(m-1)$ 使 $\Phi_{D_0}$ 行满秩。
 *证明*：单调性（满秩在 $D$ 上向上封闭）+ 对 $m$ 归纳（$m=2$ 用 Sylvester；$m\ge3$ 用 $\gcd(p_1,p_2)$ 约化）。$\square$

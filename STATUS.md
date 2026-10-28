@@ -113,7 +113,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | # | 结论 | 位置 |
 |---|---|---|
 | 1 | **T11**：$\gcd=1\Rightarrow$ 存在 $D_0\le 2d(m-1)$ 使 $\Phi_D$ 行满秩（对 $m$ 归纳，$m{=}2$ 用 Sylvester）| [§27](proof/rho1_layer/theorem.md) [已证]；[精确验证 195/195](proof/rho1_layer/verify_t11.py) |
-| 2 | **$\tau$ 量词可消**：固定 $(\mathcal U,\mathcal H)$ 时，层可行 $\iff$ 某极大子式在 $\mathcal A$ 上不恒零（系数比较，多项式）| §17 + §27 [已证] |
+| 2 | **$\tau$ 量词可消**：固定 $(\mathcal U,\mathcal H)$ 时，层可行 $\iff$ 某极大子式在 $\mathcal A$ 上不恒零（**有限**代数判据；$\rho$ 固定时多项式，$\rho$ 随 $n$ 增长时规模指数级）| §17 + §27 [已证]；2026-10-29 更正 |
 | 3 | $(5a)\iff T(\mathcal U)\subseteq\mathcal U$（商形式）| [docs/02 A.0](docs/02_theorems_proven.md) [已证] |
 | 4 | 单调性：$\beta(\mathcal H_1)\subseteq\beta(\mathcal H_2)$ ⟹ $\mathcal H_2$ 可行 $\Leftarrow$ $\mathcal H_1$ 可行 | §25.1 [已证] |
 | 5 | Lean：$\sigma$ 存在性的**区间包含**（一般形式，3 条）| [tools/lean/PRecursionSigmaRange.lean](tools/lean/PRecursionSigmaRange.lean) [Lean] 退出码 0 |

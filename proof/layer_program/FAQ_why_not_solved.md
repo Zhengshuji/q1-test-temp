@@ -19,7 +19,9 @@ $$\text{"在解集里，哪一个（若有）成员还满足 }(5b)\text{"}$$
 ## 2. 关键区分：**验证**是多项式的，**搜索**不是
 
 - **给定** $\mathcal L$ 时，验证 $(5b)$ 是多项式的 ✓ —— 就是"全部 $\rho\times\rho$ 子式的 $\gcd$ 是否非零常数"；
-  更进一步，我们证明了"$\exists\tau$ 使 $\gcd=1$"等价于"某个极大子式在仿射集 $\mathcal A$ 上不恒为零"（系数比较）✓。
+  更进一步，"$\exists\tau$ 使 $\gcd=1$"等价于"某个极大子式在仿射集 $\mathcal A$ 上不恒为零"（**有限**代数判据）✓。
+  **但注意（2026-10-29 专家指出、已核实）**：子式个数 $N=\binom{\rho+c}{\rho}\binom{d}{\rho}$ 与 Bézout 矩阵规模在 $\rho$ 随 $n$ 增长时是**指数级** ✗，
+  所以这一步是"**有限判定程序**"，只有在 $\rho$ **固定**（如 $\rho=2$）时才是多项式 ✗✓。
 - **搜索** $\mathcal L$（或 $(\mathcal U,\mathcal H)$）时，参数族是：
 
 $$\{\mathcal V:\ \pi(\mathcal V)\ \text{是 }T\text{-不变},\ \dim\pi(\mathcal V)=\rho,\ \dim(\mathcal V\cap\mathcal J)=c,\ \mathcal V\supseteq\operatorname{row}L_0\}$$

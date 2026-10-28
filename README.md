@@ -74,6 +74,10 @@ workspace/   临时文件 + 两个工作方向
 
 - [archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md) —— **接手先读这一页**（30 秒速览 / 必读顺序 / 已证 / 已否定 / 剩余两条路 / 复现命令）。
 
+## 专家问答
+
+- [archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md) —— 提问 + 专家回复 + 更正记录（含 R4"多项式"说法的重要更正）。
+
 ## 技术报告
 
 - [archive/paper_drafts/TECHNICAL_REPORT_2026-10-29.md](archive/paper_drafts/TECHNICAL_REPORT_2026-10-29.md) —— 已证结果、已否定路线、$q1$ 的精确剩余内容（一页可读的汇总）。
