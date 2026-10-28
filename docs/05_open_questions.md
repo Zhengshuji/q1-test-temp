@@ -88,3 +88,9 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > $(\mathrm{b})$（全部 $(k+1)\times(k+1)$ 子式 $\equiv0$）是**闭条件**，判定是系数比较（[已证] 命题 20.1）；
 > $(\mathrm{a})$（$k\times k$ 子式无公根）是开条件，需 T11。
 > 由此得到一个**完全证明的充分判据**：某两个 $k\times k$ 子式互素 ⟹ 层可行（定理 20.2）。
+
+> **一个更干净的等价说法（2026-10-28）**：由恒等式 $Q_{\mathcal V}(\lambda)=\pi(\mathcal L(\lambda I-A))$，
+> $$(5b)\iff\text{铅笔 }\mathcal L(\lambda I-A)\ \text{的 Kronecker 型只含零块与行最小指标（无有限/无穷初等因子）}.$$
+> 即"$\mathcal V$ 在 $\mathrm{mod}\ \mathcal J$ 意义下无剩余特征结构"。型条件是多面体式不等式
+> （Dodig 2008 的 Theorem 4），但我们的自由部分是**子空间**而非任意行 ⟹ 只是必要条件。
+> 见 [literature/notes/DODIG_2008_row_completion.md](../literature/notes/DODIG_2008_row_completion.md)。

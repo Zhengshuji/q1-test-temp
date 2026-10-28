@@ -56,3 +56,14 @@ $(5b)$ 是"$\operatorname{rank}(\lambda\mathcal L-\mathcal L A)=$ 常数 $\foral
 
 - 一个**新的判据语言**（Kronecker 型 / 完成问题），与 §21 的维数比较判据独立，可交叉验证；
 - 明确了两篇必读文献的位置。
+
+## 进展（2026-10-28 补读 Dodig 2008 之后）
+
+1. **型条件是有限条不等式**（Theorem 4：$\tilde\gamma_i\mid\tilde\alpha_i\mid\tilde\gamma_{i+\bar r-r}$、$\bar r_{i+\bar r-r}\le r_i$、求和不等式）⟹
+   "能否补成指定 Kronecker 型"是**多项式判定** ✓ —— 这正是本路线想要的形状；
+2. **但我们的铅笔不自由**：恒等式
+   $$Q_{\mathcal V}(\lambda)=\pi\big(\mathcal L(\lambda I-A)\big)$$
+   说明我们的行空间与 $\lambda$-系数**是同一个** $\mathcal L$；Dodig 的 $B(\lambda)$ 是任意铅笔 ⟹ 他的条件对我们是**必要不充分** ✗；
+3. 于是本路线的正确提法变成：**子空间补全**（$\mathcal V\supseteq L_0$ 且 $\mathcal L(\lambda I-A)$ 的 Kronecker 型被钉住）。
+
+详见 [literature/notes/DODIG_2008_row_completion.md](../../../literature/notes/DODIG_2008_row_completion.md)。
