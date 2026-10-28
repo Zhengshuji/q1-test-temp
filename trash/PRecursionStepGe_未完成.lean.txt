@@ -1,0 +1,65 @@
+import MyProof.PRecursion
+
+/-!
+# PRecursionStepGe
+
+**One step of the recursion, `(⊇)` direction.**
+
+If `U` is admissible at level 0 (`T ≤ U` and `Φ U ⊆ U ⊔ C`), then its image `π U` (`π := M.mkQ`,
+`M = T ⊔ C`) is admissible at level 1, and the dimension inequality
+
+  `dim T + dim (π U) ≤ dim U`
+
+holds. Together with `step_le` this gives both halves of the one-step recursion
+
+  `𝒫(Y,C,Φ,T) = dim T + 𝒫(Y',C',Φ')`.
+-/
+namespace PRec
+
+open Submodule
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- **One recursion step, `(⊇)` direction.** -/
+theorem step_ge
+    (Φ : V →ₗ[K] V) (C T U : Submodule K V)
+    (hT : T ≤ U) (hU : Submodule.map Φ U ≤ U ⊔ C) :
+    Submodule.map (T ⊔ C).mkQ (Submodule.map Φ T) ≤ Submodule.map (T ⊔ C).mkQ U ∧
+      Submodule.map ((T ⊔ C).mkQ.comp Φ) U ≤
+        Submodule.map (T ⊔ C).mkQ U ⊔ Submodule.map ((T ⊔ C).mkQ.comp (Φ.comp (T ⊔ C).subtype)) ⊤ ∧
+      Module.finrank K ↥T + Module.finrank K ↥(Submodule.map (T ⊔ C).mkQ U) ≤
+        Module.finrank K ↥U := by
+  classical
+  set M : Submodule K V := T ⊔ C with hM
+  refine ⟨?_, ?_, ?_⟩
+  · -- `T' ⊆ π U`
+    intro y hy
+    obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+    obtain ⟨t, ht, rfl⟩ := Submodule.mem_map.mp hx
+    have htU : t ∈ U := hT ht
+    have hx' : Φ t ∈ U ⊔ C := hU (Submodule.mem_map.mpr ⟨t, htU, rfl⟩)
+    obtain ⟨u, hu, c, hc, rfl⟩ := Submodule.mem_sup.mp hx'
+    refine Submodule.mem_map.mpr ⟨u, hu, ?_⟩
+    have hc0 : M.mkQ c = 0 := by
+      have : c ∈ M := Submodule.mem_sup_right hc
+      rw [← LinearMap.mem_ker, Submodule.ker_mkQ]
+      exact this
+    rw [map_add, hc0, add_zero]
+  · -- level-1 admissibility of `π U`
+    intro y hy
+    obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+    have hx' : Φ x ∈ U ⊔ C := hU (Submodule.mem_map.mpr ⟨x, hx, rfl⟩)
+    obtain ⟨u, hu, c, hc, rfl⟩ := Submodule.mem_sup.mp hx'
+    refine Submodule.mem_sup_left ?_
+    refine Submodule.mem_map.mpr ⟨u, _, ?_⟩
+    · exact hu
+    · have hc0 : M.mkQ c = 0 := by
+        have : c ∈ M := Submodule.mem_sup_right hc
+        rw [← LinearMap.mem_ker, Submodule.ker_mkQ]
+        exact this
+      rw [LinearMap.comp_apply, map_add, hc0, add_zero]
+  · -- dimension inequality
+    have hTM : T ≤ M := Submodule.le_sup_left
+    exact dim_lower_quotient Φ C T U hT hTM hU
+
+end PRec
