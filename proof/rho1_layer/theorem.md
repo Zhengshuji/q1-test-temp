@@ -1290,3 +1290,18 @@ $$(\mathrm{i})\ \exists\tau:\ \gcd(p_1(\tau,\cdot),\dots,p_m(\tau,\cdot))=1
 
 **局限（诚实）**：本测试取 $\mathcal A=\mathbb R^j$（无仿射约束）；带仿射约束的 $\mathcal A$ 情形
 等价于"$\Delta|_{\mathcal A}\not\equiv0$"，那正是 §17 陈述的形式，**未在测试中覆盖**。
+
+### 27.6 带仿射约束的端到端检验
+
+[verify_bezout_affine.py](verify_bezout_affine.py)：把 $\mathcal A$ 取成一条**仿射直线** $\tau(s)=\tau_0+s\,d$，
+直接对拍
+
+$$(\mathrm{i})\ \exists s:\ \gcd=1\qquad\text{vs}\qquad
+(\mathrm{ii})\ \exists D:\ \Phi_D(\tau(\cdot))\ \text{在}\ \mathbb Q(s)\ \text{上行满秩}.$$
+
+| 样本 | 一致 | 不一致 |
+|---|---|---|
+| 40（$m\in\{2,3\}$、$d\in\{1,2\}$）| **40** | **0** |
+
+这补上了 §27.5 的缺口（那里 $\mathcal A=\mathbb R^j$ 无约束）✓。
+**局限**：$\mathcal A$ 取的是直线（1 维）而非一般的仿射子空间；$\dim\mathcal A\ge2$ 的情形未覆盖。
