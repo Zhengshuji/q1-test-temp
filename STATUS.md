@@ -78,13 +78,17 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 ---
 
-## 7. 下一步（已确定，按顺序）
+## 7. 下一步（2026-10-28 重排）
 
-| 序 | 任务 | 完成判据 | 若成功的后果 |
+思路整理见 [workspace/q1_false/STRATEGY_2026-10-28.md](workspace/q1_false/STRATEGY_2026-10-28.md)。
+整个 $q1$ 塌成三个子问题，按此排序：
+
+| 序 | 子问题 | 任务 | 为什么排这个位置 |
 |---|---|---|---|
-| **1** | 用 Dodig 2008 的 Theorem 4 型条件（必要条件）检查：它是否已经把允许的 $\rho$ 钉死 | 写出 $\mathcal L(\lambda I-A)$ 在 $X/\mathcal J$ 上的型条件，与 §21 的 $\dim\beta(\mathcal H)=\rho-1$ 判据对照 | 若钉死 ⟹ 层判定多项式 ⟹ $q1$ 更可能"假" |
-| **2** | 补 T11：$m\ge3$ 的 syzygy 模 Hilbert 函数 | 证出 $\dim K_D=(m-1)(D+1)-d$ | $(k,1)$ 全部层闭环 |
-| **3** | 读 Emre–Hautus 1980（**尚未获得**）| 判断 $P\in\mathbf P$ 是否新结果 | 决定论文的贡献声明 |
-| **4** | T9：把 Löfberg 的 gadget 塞进 $\tau$ 的仿射约束 | 给出 Betweenness 到某层的归约 | $q1$ = 真 |
+| **1** | **S1**（$c\ge\rho-1$）| 把 $P$ 的递归推广成"**带整数不等式约束的最小维数**"：$\exists(\mathcal U,\mathcal H)$ 使 $(5a)$、$\dim\beta(\mathcal H)=\rho-1$、$\dim\mathrm{Bad}<\dim\mathcal A$ | 这一区**全是线性+整数条件**，与已解决的 $P$ 同型；且从未被攻击过 |
+| 2 | S2（$c<\rho-1$）| 补 T11（$m\ge3$ 的 syzygy Hilbert 函数）| $m=2$ 已证，工程量大但风险低 |
+| 3 | S2（替代）| Kronecker 型条件（Dodig / Emre–Hautus）| 理论现成，但"子空间补全"版本要自己证 |
+| 4 | S3 / 硬度 | T9：Löfberg gadget 归约 | 风险高收益大，等 1–3 有结论后再试 |
 
-> 1 与 2 是**数学**任务（可独立推进）；3 是**文献**任务（不改变数学，只改变措辞）；4 是**风险**任务（成则翻盘）。
+**里程碑（任务 1 的第一步）**：把 $\dim\mathrm{Bad}$、$\dim\mathcal A$ 写成 $(\mathcal U,\mathcal H)$ 的显式线性代数表达式，
+判断"$\dim\mathrm{Bad}<\dim\mathcal A$"是否等价于关于 $\mathcal U$ 的**线性/秩不等式组**。

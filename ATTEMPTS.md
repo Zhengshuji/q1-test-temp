@@ -32,6 +32,7 @@
 | F10 | (5a) 地板 $\rho_{ci}$ vs 真实 $\rho^*$ | [workspace/q1_false/attempts/08_floor_gap.md](workspace/q1_false/attempts/08_floor_gap.md) | 2026-10-27 | 测量完成 | 地板不紧（gap 分布 $\{0{:}7,1{:}8,2{:}1\}$）；地板层失败有线性/二次型判据 |
 | F11 | "可控性"刻画 $(5b)\iff(S_\tau,\beta|_H)$ 可控（Q5）| [proof/controllability_equivalence/](proof/controllability_equivalence/README.md) | 2026-10-27 | **否决** | $\beta(\mathcal H)\subseteq B$ 恒成立，输入算子为零 |
 | F12 | 矩阵铅笔完成问题（Kronecker 型判据）| [workspace/q1_false/attempts/09_pencil_completion.md](workspace/q1_false/attempts/09_pencil_completion.md) | 2026-10-28 | **提出，未做** | $(5b)$ 是 Kronecker 型条件；完成问题有经典多项式解 |
+| F13 | **P 的扩展**：带整数不等式约束的最小维数（S1 区，$c\ge\rho-1$）| [workspace/q1_false/STRATEGY_2026-10-28.md](workspace/q1_false/STRATEGY_2026-10-28.md) | 2026-10-28 | **确定为主攻**，未做 | S1 只有线性+整数条件，与 $P$ 同型 |
 
 ## 文献
 
