@@ -203,3 +203,31 @@ $$\boxed{\ \text{结论：商坐标实现仍有 bug（自检 297/298、重建 0/
 对**候选反例自己的 $\mathcal V$** 做端到端核对 —— 取它的 $\pi(\mathcal V)$ 坐标，验证
 $\dim=3$、$T(\mathcal U)\subseteq\mathcal U$、以及 $\operatorname{im}(T-1)$ 是否等于它 ✗。
 这一步能把 bug 定位到"坐标映射"还是"不变子空间的计算" ✗。
+
+---
+
+## 11. A′ 为什么**注定**跑不通（一个更深的发现，2026-10-30）
+
+自检的 1/298 不一致不是实现细节，而是**概念错误** ✗：
+
+$\pi(xA)$ 在 $X=\mathbb C^n/\mathcal J$ 上**不是良定义的单值映射** ✗ —— 因为 $A(\mathcal J)\not\subseteq\mathcal J$，
+偏差恰好是 $B=\pi(\mathcal J A)$。于是：
+
+$$\pi(\mathcal V A)\subseteq\pi(\mathcal V)\iff T(U)\subseteq U+B\quad(\text{而**不是**}T(U)\subseteq U),$$
+
+其中 $T$ 只在商 $X/B$ 上良定义 ✓。（这一条已在 [docs/02 A.0](../../docs/02_theorems_proven.md) 里更正 ——
+我此前把 $T(U)\subseteq U+B$ "更正"成 $T(U)\subseteq U$ 是**错的** ✗，现已回正 ✓。）
+
+**后果（对 A′）**：$(5a)$ **依赖 $\mathcal V$ 的提升**，不只依赖 $U=\pi(\mathcal V)$ ✗ ⟹
+"枚举 $T$-不变子空间"这个做法**没有意义** ✗ —— 不存在把 $(5a)$ 化归为 $U$ 上条件的单值映射 ✗。
+
+**对已有结论的影响**：
+
+| 结论 | 是否受影响 |
+|---|---|
+| 候选反例（$(5a)$ 真 / $(5b)$ 假）| **不受影响** ✓ —— 两个值都用 $C^n$ 上的**堆叠判据**直接算 ✓ |
+| $\mathbb F_3$ 穷尽（18 候选 / 0 可行）| **不受影响** ✓ —— 用的是同一个堆叠判据 `cond_5a_orig` ✓ |
+| PROBE_31 的测量 | **不受影响** ✓（同一个判据）|
+| A′ 的"商算子枚举" | **作废** ✗ —— 基于错误判据 ✗ |
+
+$$\boxed{\ \text{A′ 作废}；\ \mathbb C\ \text{侧只能靠 }(5a)\text{ 的仿射形式（} \tau\in\mathcal A\text{）直接搜索}}\ }$$
