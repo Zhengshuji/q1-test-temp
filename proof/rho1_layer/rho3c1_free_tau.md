@@ -65,7 +65,7 @@ $\gcd(p_0,p_1,p_2,p_3)=1$ ✓（若 $\gcd$ 非常数，则它的每个根是 $p_
 （正是 C31 在 $\rho=3$、$\tau$ 自由时的情形 ✓）。
 
 而 $\tau$ 不自由时（$\dim(B\cap\mathcal U)<3$ ✓）才是真正困难的情形 ✗ —— 这也解释了 §2/§15 的测量中
-"覆盖"总是发生在 $\mu=\dim(B\cap\mathcal U)$ 较小的实例上 ✓（见 [PROBE_31](PROBE_31.md) §2 的分组 ✓）。
+"覆盖"总是发生在 $\mu=\dim(B\cap\mathcal U)$ 较小的实例上 ✓（见 [PROBE_31](../layer_program/PROBE_31.md) §2 的分组 ✓）。
 
 ## 6. 验证
 
