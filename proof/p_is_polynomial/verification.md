@@ -61,3 +61,4 @@ wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$P
 python tools/p_algorithm/c195_P_q.py
 python tools/p_algorithm/c195_P_q.py --n 5
 ```
+| `inducedQuotient` / `inducedQuotient_mkQ` / `inducedQuotient_map_T_le`（`PRecursionInduced.lean`）| **机器验证**：level-1 映射 $\Phi'$ 的良定义 + 定义性质 + $T'\subseteq C'$ |

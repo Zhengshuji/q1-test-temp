@@ -29,8 +29,12 @@
 | **`exists_mem_eq_mkQ_of_mem_sup`**（`PRecursionSigmaRange.lean`）| $w\in U'\sqcup C'$ ⟹ $w$ 与某个 $c\in C'$ 模 $U'$ 同余（区间包含的实质）|
 | **`class_mem_range_of_mem_sup`**（同上）| 若 $\psi$ 的像覆盖 $C'$ 的类，则 $w$ 的类在 $\psi$ 的像里 |
 | **`range_le_of_forall_mem_sup`**（同上）| **区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$**（$\sigma$ 存在性缺的最后一步）|
+| **`inducedQuotient`**（`PRecursionInduced.lean`）| **level-1 映射 $\Phi'$ 的良定义**：$\Phi M\le C'$ 时 $x\mapsto\Phi x$ 下降到 $Y/M\to Y/C'$ |
+| **`inducedQuotient_mkQ`**（同上）| 定义性质：$\Phi'(x+M)=\Phi x+C'$ |
+| **`inducedQuotient_map_T_le`**（同上）| 递归里的 $T'\subseteq C'$ 一步 |
 
-> 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条），`lake env lean` 退出码 0、0 error。
+
+> 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义），均 `lake env lean` 退出码 0。
 > 注意：这 3 条是**一般形式**；把它们实例化到具体递归数据（$\psi:m\mapsto\pi(\Phi m)$、$\varphi:u\mapsto\pi(\Phi(su))$）仍是纸面层面。
 
 ## 尚未机器验证
