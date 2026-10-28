@@ -384,7 +384,7 @@ Lean 总数：26 → **27** ✓。
 ### 14.1 它服务于哪一步
 
 $q1$ 的整个难点被归约到 **CQ**：给定实例与 $(\rho,c)$，判定"（类型+$(5a)$）的型层是否被 $\mathrm{Bad}$ 完全覆盖"✓
-（见 [STRATEGY_methods](STRATEGY_methods.md)）。
+（见 [STRATEGY_methods](../layer_program/STRATEGY_methods.md)）。
 
 定理 5 的作用是：在 **$(\rho,c)=(3,1)$、$\mu=1$** 这一格里，把 CQ 从"投影型覆盖问题"变成**一条特征值条件** ✓：
 $$\text{该格被覆盖}\iff T\ \text{有与 }a\text{ 正交的特征向量}.$$
