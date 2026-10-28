@@ -45,7 +45,7 @@
 | `exists_lift_of_range_le`（`PRecursionSigma`）| 机器验证（$\sigma$ 存在性的通用核心）|
 | $({\le})$ 的构造（给定 $\sigma$）| 机器验证（`lift_admissible`）|
 | $({\le})$ 的 $\sigma$ 存在性：**区间包含（一般形式）** | **机器验证**（`PRecursionSigmaRange.lean`，2026-10-28）|
-| $({\le})$ 的 $\sigma$ 存在性：**实例化到具体数据** | 纸面已证，Lean 未做 |
+| $({\le})$ 的 $\sigma$ 存在性：**实例化到具体数据（线性版）** | **机器验证**（`PRecursionLin.lean` 的 `exists_sigma`，2026-10-29）|
 | 数值对拍 | 精确验证（非证明）|
 | $q1$ 的复杂度 | **开放** |
 
