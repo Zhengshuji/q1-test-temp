@@ -119,3 +119,32 @@ $$\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal
 | $c\ge\rho-1$ 的层 | 可取等号 | **✓**（$\mathcal H$ 可选）|
 
 $$\boxed{\ \dim\beta(\mathcal H)=\rho-1\ \text{的层，判定 = 维数比较（线性代数）}\ }$$
+
+---
+
+## 9. 层判据总表（2026-10-29 定稿）
+
+记号：$\mathsf L(\rho,c)$ = "第 $(\rho,c)$ 层可行"；$j=\dim\mathcal J$、$d=n-j$；$\beta(h)=\pi(hA)$；
+$\mathcal A$ 是固定 $(\mathcal U,\mathcal H)$ 后 $\tau$ 的仿射可行集；$\mathrm{Bad}$ 是 $(5b)$ 的失效集。
+
+| 层 / 情形 | 判据 | 等级 | 位置 |
+|---|---|---|---|
+| $\rho=0$ | $\mathcal V\subseteq\mathcal J$，$(5b)$ 自动 | **[已证]** | docs/02 B.3 |
+| $\rho=d$ | $(D_W^{\mathsf T},T_W)$ **可观测**（PBH）| **[已证]** + 65/65 | proof/top_layer_observability |
+| $\rho=d$ 且 $c_0=1$ | $v_W$ 是 $T_W$ 的**循环向量** | **[已证]** + 35/35 | proof/cyclic_vector_criterion |
+| $(2,1)$，$w\ne0$ | $\mathrm{Bad}$ 仿射 ⟹ $\exists\tau\in\mathcal A\setminus\mathrm{Bad}\iff\dim\mathrm{Bad}<\dim\mathcal A$ | **[已证]** + 1605/1605 | theorem.md §9.10/§10.1 |
+| $(2,1)$，$w=0$ | **恒不可行** | **[已证]** + 423/423 | theorem.md §9.12 + verify_9_12.py |
+| $c\ge\rho-1$、$\dim\beta(\mathcal H)=\rho-1$、**固定** $(\mathcal U,\mathcal H)$ | $\mathrm{Bad}$ 仿射、$\mathrm{Bad}\subseteq\mathcal A$ ⟹ 可行 $\iff\dim\mathrm{Bad}<\dim\mathcal A$（$O(n^3)$）| **[已证]** + 200 例（0 mix）| theorem.md 定理 29.1 + verify_29_1.py |
+| $c\ge\rho-1$、**固定** $(\mathcal U,\mathcal H)$、$\dim\beta(\mathcal H)<\rho-1$ | 容器不唯一 ⟹ 只知"$\dim\beta(\mathcal H)$ 取最大不劣"（单调性）| 部分 | theorem.md §25.1 |
+| **层级别**（$\exists(\mathcal U,\mathcal H)$）| **无判据** ✗ | 开放 | theorem.md §28.3 |
+| 复杂度 | 可判定（$\exists\mathbb C$-消去）✓；能否多项式 ✗ | 开放 | theorem.md §30 |
+
+### 已排除的"判据"（不要重试）
+
+| 曾以为是判据的东西 | 否证方式 |
+|---|---|
+| $\dim K\ge\rho$（$K=\{b\in B:T(b)\in B\}$）| 精确反例（$n{=}4,\rho{=}2,c{=}1$）|
+| 任何只看 $(\rho,c,\mu,\nu)$ 的判据 | $(3,1,1,0)$：354 可行 / 160 不可行 |
+| 任何只看 $(\rho,\mu,\nu,\kappa)$ 的判据（$\kappa$ 为 $E$ 的零方向维数）| 4 个组合全部分歧 |
+
+$$\boxed{\ \text{层程序的难点}=\exists(\mathcal U,\mathcal H)\ \text{（Grassmannian 搜索）},\ \text{且它不可能由任何秩型不变量决定}\ }$$
