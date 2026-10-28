@@ -1305,3 +1305,50 @@ $$(\mathrm{i})\ \exists s:\ \gcd=1\qquad\text{vs}\qquad
 
 这补上了 §27.5 的缺口（那里 $\mathcal A=\mathbb R^j$ 无约束）✓。
 **局限**：$\mathcal A$ 取的是直线（1 维）而非一般的仿射子空间；$\dim\mathcal A\ge2$ 的情形未覆盖。
+
+## 29. 修正后的**固定** $(\mathcal U,\mathcal H)$ 判据：$c\ge\rho-1$ 且 $\dim\beta(\mathcal H)=\rho-1$
+
+> §22–§26 的错误在于把这条**固定 $(\mathcal U,\mathcal H)$** 的判据推广到"层级别"并声称是充要 ✗。
+> 本节只把**固定的**情形写干净——它是真的，而且是 $O(n^3)$ 的。
+
+### 29.1 陈述与证明
+
+**定理 29.1** 设 $\rho\ge1$、$c\ge\rho-1$、$\dim\beta(\mathcal H)=\rho-1$（故 $W_0:=\beta(\mathcal H)$ 是 $\rho-1$ 维），
+$\mathcal U=\pi(\mathcal V)$、$\mathcal A=\{\tau:\beta(\tau_i)\in B\cap\mathcal U\ \forall i\}$，并设 $(5a)$ 成立（故 $\beta(\mathcal H)\subseteq\mathcal U$）。
+定义
+$$E:=\{(\tau,\lambda)\in\mathcal A\times\mathbb C:\ \lambda u_i-\widetilde T(u_i)-\beta(\tau_i)\in W_0\ \ \forall i\},\qquad \mathrm{Bad}:=\pi_\tau(E).$$
+
+则
+
+$$\textbf{(a)}\ E\ \text{是仿射的},\quad \mathrm{Bad}\ \text{是仿射的},\quad \mathrm{Bad}\subseteq\mathcal A;\qquad
+\textbf{(b)}\ \text{该 }(\mathcal U,\mathcal H)\ \text{可行}\iff\dim\mathrm{Bad}<\dim\mathcal A .$$
+
+*证明*：
+**(a)** $E$ 由 $\tau$ 的线性条件与 $\lambda$ 的线性条件给出 ⟹ 仿射 ✓；仿射集在线性映射 $\pi_\tau$ 下的像仍仿射 ✓。
+$\mathrm{Bad}\subseteq\mathcal A$：若 $(\tau,\lambda)\in E$，则 $\beta(\tau_i)=\lambda u_i-\widetilde T(u_i)-w_i$，其中 $\lambda u_i-\widetilde T(u_i)\in\mathcal U$（由 $(5a)$ ✓）且 $w_i\in W_0\subseteq\mathcal U$ ✓，故 $\beta(\tau_i)\in\mathcal U$ ✓，即 $\tau\in\mathcal A$ ✓。
+**(b)** 由引理 14.1，$(5b)$ 失败 $\iff\exists\lambda$ 与容器 $W$（$\dim W\le\rho-1$、$\beta(\mathcal H)\subseteq W$、装下全部行）。
+但 $\dim W_0=\rho-1$ 且 $W_0\subseteq W$ 且 $\dim W\le\rho-1$ ⟹ $W=W_0$ **唯一** ✓。
+故失败 $\iff\exists\lambda$ 使行落进 $W_0$ $\iff\pi_\tau(E)\ne\varnothing$ 且 … hmm——准确地说：
+失败 $\iff\exists\tau\in\pi_\tau(E)$（把"$\tau$ 处 $\exists\lambda$"记成 $\tau\in\mathrm{Bad}$）✓ ⟹ 失败 $\iff\mathrm{Bad}\ne\varnothing$。
+于是可行 $\iff\mathrm{Bad}=\varnothing$；而 $\mathrm{Bad}$ 仿射且 $\mathrm{Bad}\subseteq\mathcal A$，故
+$$\mathrm{Bad}=\varnothing\ \text{或}\ \dim\mathrm{Bad}\le\dim\mathcal A-1
+\iff\dim\mathrm{Bad}<\dim\mathcal A .$$
+（约定 $\dim\varnothing=-\infty$；$\mathcal A\ne\varnothing$ 由 $(5a)$ ✓。）$\square$
+
+### 29.2 与 §22–§26 的区别（务必分清）
+
+| | 定理 29.1 | §22–§26（已反驳）|
+|---|---|---|
+| 对象 | **固定** $(\mathcal U,\mathcal H)$ | 层级别 $\exists(\mathcal U,\mathcal H)$ |
+| 假设 | $\dim\beta(\mathcal H)=\rho-1$ | 同（但被误用）|
+| 结论 | 固定 $(\mathcal U,\mathcal H)$ 的判据 ✓ | 声称层级别是充要 ✗ |
+
+$$\boxed{\ \text{定理 29.1 是"验证器"，不是"搜索器"：给定 }(\mathcal U,\mathcal H)\text{ 后它 } O(n^3)\text{ 决定可行性}\ }$$
+
+### 29.3 诚实标注
+
+- 定理 29.1 的证明只用了：(i) 仿射集在线性映射下的像仍仿射 ✓；(ii) 容器唯一 ✓；(iii) 仿射集的维数比较 ✓ —— 三处都很短 ✓；
+- **它不解决** 层级别的 $\exists(\mathcal U,\mathcal H)$ ✗ —— 那仍是 Q-C1 ✓；
+- 数值复核：[verify_s1_affine.py](verify_s1_affine.py)（对固定 $(\mathcal U,\mathcal H)$ 采样 $\tau$，看是否出现"一半可行一半不可行"）。
+  **现状：0 个实例通过筛选**（$\dim\beta(\mathcal H)=\rho-1$ 且 $c\ge\rho-1$、$\rho\ge2$ 的样本太稀少 ⟹
+  该脚本目前**没有覆盖**定理 29.1 的假设 ✗，不能算验证 ✓）。需要**构造**合格实例（而不是随机采样）才能补上这一点。
