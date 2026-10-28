@@ -255,3 +255,43 @@ $$\operatorname{rank}\begin{pmatrix}\lambda I-C\\ w^{\mathsf T}\end{pmatrix}\le2
 | $\mu=3$ 不被覆盖 | **已证** ✓（定理 2 ✓）|
 | $\mu=2$ 不被覆盖 | 实证 300/300 ✓，证明 ✗ |
 | $\mu=1$ 的判据 A | 实证 199/199 + 343 点穷尽 ✓，证明 ✗ |
+
+---
+
+## 11. 关键引理**已证**（并入账为什么 §6.3 的"更正"本身是错的）
+
+### 11.1 正确的扰动方向
+
+$\mu=1$ 时 $\mathbf c_i=\mathbf t_i+s_i a$ ✓（每行加 $s_i a$ ✓）⟹ 矩阵形式是
+$$C(s)=T+s\,a^{\mathsf T}\qquad\big((s a^{\mathsf T})_{ij}=s_i a_j\ \checkmark\big),$$
+**不是** $T+a\,s^{\mathsf T}$ ✗。（[verify_mu1_criterion.py](../../proof/rho1_layer/verify_mu1_criterion.py) 里写的是 `a[j]*s[i]` ✓，即 $s a^{\mathsf T}$ ✓，与模型一致 ✓；
+而我在 §6.3 手推时误用了 $a\,s^{\mathsf T}$ ✗ —— 那次"自我更正"**本身**是错的 ✗，现在撤回 ✓。）
+
+### 11.2 引理（已证）
+
+> **引理 3**：设 $\mu=1$、$w=\beta a$（$\beta\ne0$）、$C(s)=T+s\,a^{\mathsf T}$。
+> 若 $v\ne0$ 满足 $Tv=\lambda v$ 且 $a^{\mathsf T}v=0$，则对**每个** $s$：$C(s)v=\lambda v$ ✓。
+
+*证明*：
+$$C(s)v=Tv+s\,(a^{\mathsf T}v)=Tv+0=\lambda v .$$
+（$a^{\mathsf T}v$ 是**标量** ✓，乘以向量 $s$ ✓；它为零 ⟹ 扰动项整项消失 ✓。）$\square$
+
+**推论 4**：在上面的情形下，若 $\lambda$ 是 $C(s)$ 的**单**特征值，则 $(5b)$ 在每个 $s$ 上都失败 ⟹ 该层**被覆盖** ✓。
+
+*证明*：$v$ 是 $C(s)$ 的（单）特征向量 ✓ 且 $w^{\mathsf T}v=\beta\,a^{\mathsf T}v=0$ ✓ ⟹ 由引理 1（已证 ✓）$\lambda$ 是 $p_1,p_2,p_3$ 的公共根 ⟹ $\gcd\ne1$ ⟹ $(5b)$ 失败 ✓。$\square$
+
+（若 $\lambda$ 非单：由 §8.1 的完整判据，$C$ 在 $\lambda$ 处的特征空间维数 $\ge2$ ⟹ 该处秩 $\le2$ ⟹ 同样失败 ✓。）
+
+### 11.3 由此得到的完整判据（$\mu=1$）
+
+$$\exists s:\ (5b)\iff T\ \text{没有与 }a\text{ 正交的特征向量}$$
+
+- "⟸"（即：有 $\implies$ 无好 $s$）：**已证** ✓（引理 3 + 推论 4 / §8.1 ✓）；
+- "⟹"（即：没有 $\implies$ 存在好 $s$）：**未证** ✗ —— 需要在"$T$ 无正交特征向量"时构造 $s$ ✓；
+  实测支持（199/199 ✓ + 343 点穷尽 ✓）。
+
+### 11.4 与计算的一致性
+
+调试实例 $T=\mathrm{diag}(1,2,3)$、$a=w=e_3$：代码里 $C(s)=\begin{pmatrix}1&0&s_1\\0&2&s_2\\0&0&3+s_3\end{pmatrix}$ ✓（上三角 ✓），
+$e_1,e_2$ 都是特征向量且 $\perp w$ ✓ ⟹ 由引理 3，$\lambda=1,2$ 恒为公共根 ✓ ⟹ 对**所有** $s$ 都坏 ✓ ✓
+—— 与"$s\in[-6,6]^3$ 穷尽 2197 点、0 个好 $s$" ✓ 完全一致 ✓。
