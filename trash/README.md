@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 2026-10-27 | `q1_true/README.md` 的旧正文（约 10 KB，含 **§2 的 20 条死路线清单**）| 根目录 `q1_true/README.md` | **被覆盖（不可恢复）**：重构时用 2 KB 的新方向 README 整体替换，未先备份。教训已写入 CLAUDE.md 纪律 1（任何覆盖前先复制到 `trash/`）。**内容已从下列档案重建**：`archive/handovers/STATUS_2026-10-25.md` §3、`STATUS_2026-10-26.md` §8、`archive/session_history/54_handoff.md`、`archive/attack_A2V0/TECHNICAL_QUESTIONS.md` §5、`OPEN_PROBLEM.md` §2.4、`THE_MISSING_PIECE.md` §3.3 → 新清单见 `archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md` |
 | 2026-10-27 | `archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md` 的旧正文（7 KB："五次归约尝试与失败点"）| 同路径 | **再次被覆盖（不可恢复）**：我在重建清单时直接整体替换，未先备份——**同一会话第二次犯**。其 5 条路线已并入新清单的 A1/A3/A4/A6/A9（细节表述丢失）。已加纪律：**任何文件在整体替换前必须先 `Copy-Item` 到 `trash/` 并在本表登记**。|
+| 2026-10-29 | `PRecursionSigmaLin_未完成.lean.txt` | `tools/lean/` | $\sigma$ 的**线性化** Lean 尝试：写成 $U'$ 上的映射时类型推断把输入钉死在 $\U'$，改成"先在整个商上定义再限制"需要重构全部陈述；本轮未完成，移出以保持"所有 Lean 文件都能编译"的不变式 |
 | 2026-10-28 | `page_extracts/`（6 个 `x_*.txt`，每篇只抽了前 2 页）| `workspace/` | 一次性抽取的中间产物；全文抽取已正式放进 `literature/txt/` |
 | 2026-10-27 | `self_bounded_2009.pdf`（229 B，实为 HTML 跳转页，原名保留）| `literature/pdf/` | 下载失败的空壳：内容 `<script>location.assign(...)</script>`。真正的 self-bounded 论文**仍缺**，见 `literature/README.md` 的待补清单 |
 | 2026-10-27 | `bbox2.html`（121 KB）| `archive/data/` | 早期网页抓取的无关素材（bbox 字样，与论文无关）；无人引用 |
