@@ -32,9 +32,10 @@
 | **`inducedQuotient`**（`PRecursionInduced.lean`）| **level-1 映射 $\Phi'$ 的良定义**：$\Phi M\le C'$ 时 $x\mapsto\Phi x$ 下降到 $Y/M\to Y/C'$ |
 | **`inducedQuotient_mkQ`**（同上）| 定义性质：$\Phi'(x+M)=\Phi x+C'$ |
 | **`inducedQuotient_map_T_le`**（同上）| 递归里的 $T'\subseteq C'$ 一步 |
+| **`exists_correction_pointwise`**（`PRecursionSigmaPoint.lean`）| **$\sigma$ 的逐点校正**：level-1 可行性 $\pi(\Phi(su))\in U'+C'$ + $C'\subseteq\pi\Phi(M)$ ⟹ $\exists m\in M:\ \pi(\Phi(su))-\pi(\Phi m)\in U'$（线性化未做）|
 
 
-> 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义），均 `lake env lean` 退出码 0。
+> 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。
 > 注意：这 3 条是**一般形式**；把它们实例化到具体递归数据（$\psi:m\mapsto\pi(\Phi m)$、$\varphi:u\mapsto\pi(\Phi(su))$）仍是纸面层面。
 
 ## 尚未机器验证
