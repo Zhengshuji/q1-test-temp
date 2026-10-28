@@ -1104,3 +1104,15 @@ $$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \te
 | $c<\rho-1$ 的层（含 $(k,1),k\ge3$）| **不适用**：容器不唯一，$\mathrm{Bad}$ 是投影型 ✗ ⟹ 属 S2/L2 |
 
 **一句话**：$c$ 足够大（$c\ge\rho-1$）时，层判定**塌成一条维数公式**；难的是 $c$ 小、容器不唯一的情形。
+
+> ## ⚠️ §22–§25 待重审（2026-10-28 晚）
+>
+> 这四节把 $(5a)$ 写成了 $T(\mathcal U)\subseteq\mathcal U+B$，但**正确形式是 $T(\mathcal U)\subseteq\mathcal U$**
+> （[docs/02 A.0](../../docs/02_theorems_proven.md)）。$U+B$ 是 conditioned invariance（$P$ 递归用的），比 $(5a)$ 弱。
+> 另外 [verify_s1.py](verify_s1.py) 的抽象模型在修正 $\mathrm{cond\_5b}$（两个方向都查）后仍有 17 处不一致，
+> 说明抽象模型不是真实几何的有效代理（它不自动满足 5b_upper_bound）。
+>
+> **结论：§22–§25 的定理（尤其定理 24.3 / 25.3）目前标记为 [待核]，不得引用。**
+> 正确做法：在**真实实例** $(A,C,L_0)$ 上验证（用 `tools/verification/c164_trusted_baseline.py` 的精确判据），
+> 或按 $T(\mathcal U)\subseteq\mathcal U$ 重做推导。
+

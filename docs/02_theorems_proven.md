@@ -99,3 +99,16 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 ## 附：复核
 
 精确算术的实例复核（**验证，不是定理**）在 [proof/README.md](../proof/README.md)。
+
+**A.0（$(5a)$ 的商形式，校正版）** 记 $U=\pi(\mathcal V)$、$\mathcal J=\operatorname{row}[C;CA]$、$T$ 为 $A$ 在 $\mathbb C^n/\mathcal J$ 上的诱导作用。则
+$$(5a)\iff T(U)\subseteq U .$$
+
+*证明*：$(5a)$ 即 $\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]$，
+而 $\operatorname{rank}[\mathcal L;CA;C]=\dim(\operatorname{row}\mathcal L+\mathcal J)$，故
+$$(5a)\iff \operatorname{row}(\mathcal LA)\subseteq \operatorname{row}\mathcal L+\mathcal J
+\iff \pi(\operatorname{row}\mathcal LA)\subseteq \pi(\operatorname{row}\mathcal L)=U .$$
+$\pi(\operatorname{row}\mathcal L A)$ 正是 $T(U)$（对 $\mathcal L$ 的每一行取 $\pi(\ell A)$）✓。$\square$
+
+> **注意**：**不要**把 $(5a)$ 写成 $T(U)\subseteq U+B$ —— 那是 conditioned-invariance（$P$ 的递归用的条件），
+> 比 $(5a)$ **弱**。这个混淆曾出现在 [docs/01_notation](01_notation.md) 与
+> [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §22–§25（已标注待重审）。
