@@ -129,3 +129,15 @@ $$\text{(A) }\exists\mathcal V\ \text{的 Grassmannian 搜索是否多项式}\qu
 **现状**：A 的 $\tau$ 部分已完成 ✓、$\mathcal V$ 的验证是多项式 ✓，缺搜索 ✗；B 只有形状论证 ✗。
 
 $$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面两行}\ }$$
+
+## 9. 一键检查（2026-10-29 复核通过）
+
+| 检查 | 结果 |
+|---|---|
+| `python tools/hygiene/audit_layout.py` | **0 issue** ✓ |
+| `proof/rho1_layer/verify_9_12.py` | 423/423 不可行 ✓ |
+| `proof/rho1_layer/verify_t11.py` | 195/195 ✓ |
+| `proof/rho1_layer/verify_bezout_affine.py` | 40/40 ✓ |
+| `proof/rho1_layer/verify_29_1.py` | 200 例（110 可行 / 90 不可行 / 0 mix）✓ |
+| `proof/rho1_layer/verify_bezout_equivalence.py` | 300/300 ✓ |
+| Lean（9 个文件，23 条）| 全部 `lean` 退出码 0 ✓ |

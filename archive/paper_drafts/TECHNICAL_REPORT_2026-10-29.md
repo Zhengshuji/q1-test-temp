@@ -56,8 +56,21 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard。
 
 **定理 3.3（算术侧闭合）** $\rho_{ci}=P(T,B,U_0)$；于是 $q_{\min}\ge\max(r+\varepsilon,\ \rho_{ci}+\max(c_0,1))$。
 
-**Lean**：10 条（$(\ge)$ 半、可行性下降、$\Phi'$ 良定义、截面、构造、提升引理）+ **3 条区间包含**（2026-10-28 新增），
-全部 `lean` 退出码 0（[tools/lean/](../../tools/lean/README.md)）。
+**Lean（2026-10-29 汇总，23 条，全部 `lean` 退出码 0）**：
+
+| 模块 | 条数 | 内容 |
+|---|---|---|
+| `PRecursion` | 7 | $(\ge)$ 半、可行性下降（`admissible_image`）、$\Phi'$ 良定义、截面、构造 |
+| `PRecursionLift` | 1 | 构造步（给定 $\sigma$）|
+| `PRecursionSigma` | 1 | 通用提升引理 |
+| `PRecursionSigmaRange` | 3 | **区间包含**（$\sigma$ 存在性的核心）|
+| `PRecursionSigmaPoint` | 1 | $\sigma$ 的逐点校正 |
+| `PRecursionInduced` | 3 | level-1 映射 $\Phi'$ 良定义 |
+| `PRecursionLin` | 1 | **$\sigma$ 存在性（线性版，完整）** |
+| `PRecursionStep` | 1 | **一步递归 $({\le})$ 半（无 $\sigma$）** |
+| `PVal` | 4 | **$\mathcal P$ 的定义（`Nat.find`）与接口**（可达/下界/上界）|
+
+**未形式化**：一步递归的**组装**（把两半合成关于 $\mathcal P$ 的等式）、$n$ 步迭代、$O(n^4)$ 复杂度（后者纸面即可）。
 
 ---
 
