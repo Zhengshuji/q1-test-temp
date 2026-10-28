@@ -213,6 +213,7 @@ python proof/top_layer_observability/verify.py       # B.4
 | **"某对象在采样里恒为零"当成"某结构定理成立"** | 例：$(5b)\iff$ 可控的"输入"$\beta(\mathcal H)\subseteq B$ 恒为零 ⟹ 可控退化；16276/16276 的"验证"只是没碰到非退化情形 |
 | 用别的判据的**退化项**做等价 | 先把每个对象在两端都算出来，看它是否恒为 0 / 恒满秩 |
 | 写出一个"因为对象恒在子空间里"而**自动成立**的充要/必要条件 | 例：$\beta(h)\in B$ 恒成立 ⟹"$\beta(h)$ 的模 $B$ 闭包 $\le2$"是空话，不能解释任何稀有性（本项目第二次踩到，已更正为"需要模 $B$ 的特征方向"）|
+| **层号 $\rho$ 必须由 $\operatorname{rank}[\mathcal L;CA;C]-j$ 算出** | 不能用 $\dim\mathcal L$ 或 $\dim(\mathcal L\cap\mathcal J)$ 推；2026-10-28 曾因此把一个 $(1,1)$ 层实例误当成 $(2,1)$，险些误报"基线有 bug" |
 | 用**一个**左零向量刻画"秩降" | 一个 $\varphi$ 只给 $\operatorname{rank}\le d-1$；要刻画 $\operatorname{rank}\le\rho-1$ 必须用**全部** $\times$ 子式（本项目在 $(2,1)$ 层踩到，已自我更正）|
 
 ### 10.2 有效做法（已验证可用）
