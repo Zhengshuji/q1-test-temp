@@ -1,0 +1,31 @@
+Control theory for linear systems
+
+           Harry L. Trentelman
+     Research Institute of Mathematics
+          and Computer Science
+         University of Groningen
+    P.O. Box 800, 9700 AV Groningen
+             The Netherlands
+           Tel. +31-50-3633998
+          Fax. +31-50-3633976
+    E-mail. h.l.trentelman@math.rug.nl
+            Anton A. Stoorvogel
+Dept. of Mathematics and Computing Science
+       Eindhoven Univ. of Technology
+     P.O. Box 513, 5600 MB Eindhoven
+              The Netherlands
+           Tel. +31-40-2472378
+           Fax. +31-40-2442489
+       E-mail. A.A.Stoorvogel@tue.nl
+                Malo Hautus
+Dept. of Mathematics and Computing Science
+       Eindhoven Univ. of Technology
+     P.O. Box 513, 5600 MB Eindhoven
+              The Netherlands
+           Tel. +31-40-2472628
+           Fax. +31-40-2442489
+        E-mail. M.L.J.Hautus@tue.nl
+
+              May 15, 2002
+2
+

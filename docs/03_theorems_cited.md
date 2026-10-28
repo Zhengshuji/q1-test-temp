@@ -75,3 +75,17 @@ $$\boxed{\ \text{在声称 }P\in\mathbf P\ \text{是新结果之前必须读它}
 **结论**：受控不变/conditioned invariant 的标准理论；$\mathcal V^*,\mathcal S^*$ 等。**没有**"最小维数含给定子空间"的算法或复杂度结果（项目已逐章核过）。
 
 **注意**：书里的 "no zeros" 20 处**全部**指传递矩阵零点，不是 $(5b)$ 的铅笔无零点。
+
+---
+
+## 引用 8–12（复杂度与铅笔理论，2026-10-28 补）
+
+| # | 文献 | 我们引它的哪一条 |
+|---|---|---|
+| 8 | **Dodig**, *Matrix pencils completion problems*, LAA 428 (2008) 259–304 | **行/列补全**下铅笔的 Kronecker 不变量能被赋成什么（解 Loiseau 等人的挑战问题）——支撑路线 F12 |
+| 9 | **Varga**, *Reliable algorithms for computing minimal dynamic covers*, MTNS 2004 | 最小维动态覆盖的**低复杂度算法**（服务于最小阶功能观测器设计）——决定我们对 $P\in\mathbf P$ 的**新颖性声明** |
+| 10 | **Jaffe–Karcanias**, IJC 33(1) 1981, 51–93 | almost $(A,Z)$-不变子空间的**铅笔刻画**与几何概念分类 |
+| 11 | **Löfberg**, *Static output-feedback stabilization is NP-hard*, arXiv:2609.16886 (2026) | SOF1 **NP-hard**（Betweenness 归约）；by-product：仿射多项式族含 Hurwitz 成员 NP-hard |
+| 12 | *Hardness Results for Structured Linear Systems*, FOCS 2017 | **结构型**（0/1）线性系统的硬度总纲——说明"结构型硬度不能直接搬到数值型" |
+
+> 全表与"能给我们什么/不能给什么"见 [literature/notes/SURVEY_2026-10-28.md](../literature/notes/SURVEY_2026-10-28.md)。

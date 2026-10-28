@@ -1,0 +1,106 @@
+      International Journal of Control
+
+
+
+
+      ISSN: 0020-7179 (Print) 1366-5820 (Online) Journal homepage: www.tandfonline.com/journals/tcon20
+
+
+
+
+Matrix pencil characterization of almost ( A, Z) -
+invariant subspaces : A classiﬁcation of geometric
+concepts
+
+S. JAFFE & N. KARCANIAS
+
+To cite this article: S. JAFFE & N. KARCANIAS (1981) Matrix pencil characterization of almost
+( A, Z) -invariant subspaces : A classiﬁcation of geometric concepts, International Journal of
+Control, 33:1, 51-93, DOI: 10.1080/00207178108922907
+
+To link to this article: https://doi.org/10.1080/00207178108922907
+
+
+
+
+       Published online: 22 Oct 2007.
+
+
+
+       Submit your article to this journal
+
+
+
+       Article views: 62
+
+
+
+       View related articles
+
+
+
+       Citing articles: 1 View citing articles
+
+
+
+
+                      Full Terms & Conditions of access and use can be found at
+             https://www.tandfonline.com/action/journalInformation?journalCode=tcon20
+INT. J. CONTROL, 1981, VOL. 33, No.1, 51-93
+
+
+
+
+Matrix pencil characterization of almost (A, B)-invariarlt
+subspaces: A classification of geometric concepts
+
+         S. JAFFEt andN. KARCANIASj:
+
+         The equivalence between the algebraic, matrix pencil, characterization of the sub-
+         spaces of the . extended' geometric theory and their dynamic characterization is
+         established. As a result, a ,completo classification of Almost {A, B)-invariant.
+         (A, B)-invariant, Almost controllability and controllability subspaces in derived in
+         terms of matrix pencil invariants. The frequency propagation aspecte of infinite
+         spectrum (A, B).invariant eubepaces are investigated and it is shown that they are
+         limits of closed-Ioop eigenspaces with arbitrarily large eigenvalues. Einally, the
+         importance of the infinite frequency subepeces in the study of the asymptotic behaviour
+         of the closed-loop oigenspacee and eigenvalues under scalar gain output feedback is
+         discussed.
+
+
+
+1. Introduction
+    The association of frequencies with subspaces of a linear vector space is
+an idea familiar from the modal theory of dynamical systems. For the case
+of forced linear systems such an association has been formally established
+by the introduction of the concept of (A, B)-invariant and controllability
+subspaces by Wonham and Morse (1970), Wonham (1974). Following the
+classical modal approach, (A, B)-invariant subspaces are thought of as direct
+sums of simpler (A, B)-invariant subspaces, each of which is associated with
+the transmission of a single frequency (Karcanias 1976, Karcanias and
+Kouvaritakis 1978). The constituent (A, B)-invariant subspaces are known
+as candidate closed-loop eigenspaces (Kimura 1975, Karcanias 1976, Moore
+1976, Shaked and Karcanias 1976) which may have either simple or Jordan
+structure. The use of matrix pencils (Karcanias 1978), provides an algebraic
+tool which generalizes the Jordan canonical form, associated with the modal
+decomposition of A-invariant subspaces, to the class of (A, B)-invariant sub-
+spaces. The fundamental dynamical problem behind the concept of an
+(A, B)-invariant subspace "F' is that of restricting the state trajectory to
+"F' by using a finite control input; the modal decomposition of such subspaces
+involves finite frequencies.
+    Recently the concept of (A, B)-invariance was generalized bytwo different
+approaches. The first (MacFarlane and Karcanias 1978) considers the fre-
+quency propagation aspects of (A, B)-invariant subspaces, and using the tools
+of matrix pencils defines the concept of an infinite spectrum (A, B)-invariant
+subspace, as a subspace whose restriction pencil is characterized by infinite
+elementary divisors. The second approach (Willems 1979) starts from the
+dynamic characterization of (A, B)-invariance; by relaxing the condition
+
+
+   Received 30 May 1980.
+   t Microbiology Department, University College Cardiff, Newport Road, Cardiff
+CF2 ITA.
+   j: Systems Science Department, The City University, Northampton Square,
+London EC1V QHB.
+                   0020-7179/81/3301 0051 802·00   e 1981 Taylor & Francis Ltd
+

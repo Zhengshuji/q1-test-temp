@@ -41,3 +41,17 @@
 | 论文 | 结论 | 对本项目的意义 |
 |---|---|---|
 | **Löfberg, _Static output-feedback stabilization is NP-hard_**（arXiv:2609.16886, 2026-09）| SOF1（$\exists K\!:A+BKC$ Hurwitz）**NP-hard**（归约自 Betweenness；$D=6(m+n)$）；推论 3.3：仿射参数化多项式族含 Hurwitz 成员问题是 NP-hard | **否定了"NP-hard 只在结构型问题上"的启发式**——数值型控制问题也能 NP-hard；且给出可迁移的归约模板（三次源 + Routh 符号 + 频率分离 + anchor）。见 [workspace/q1_true/attempts/08_sof_betweenness.md](../workspace/q1_true/attempts/08_sof_betweenness.md) |
+
+## 综述与检索（先读这两份，避免重复劳动）
+
+| 文件 | 内容 |
+|---|---|
+| [notes/SURVEY_2026-10-28.md](notes/SURVEY_2026-10-28.md) | 四条线（设计算法 / 几何理论 / 铅笔-Kronecker / 复杂度）的综述 + "不要重复做"索引 + 待读清单 |
+| [SEARCH_LOG.md](SEARCH_LOG.md) | 检索查询式、日期、命中；含检索缺陷反思 |
+| [notes/LOFBERG_2026_GADGETS.md](notes/LOFBERG_2026_GADGETS.md) | Löfberg 2026 的六个可迁移归约 gadget |
+
+## ⚠️ 文件名勘误
+
+`txt/On_the_Dimensions_of_Controllability_Subspaces.md` 的**真实作者是 Warren–Eckberg**（SIAM J. Control 13(2), 1975），
+**不是** Emre–Hautus。Emre–Hautus 1980（SIAM JCO 18(4)）**仍未获取**——它是判断 $P\in\mathbf P$ 新颖性的关键。
+另外 `pdf/Feedback_invariants_of_linear_multivaria.pdf` 实为 **Varga, MTNS 2004（minimal dynamic covers）**。

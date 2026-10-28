@@ -1,0 +1,105 @@
+                                 Available online at www.sciencedirect.com
+
+
+
+
+                         Linear Algebra and its Applications 428 (2008) 259–304
+                                                                                      www.elsevier.com/locate/laa
+
+
+
+
+                     Matrix pencils completion problems
+                                               Marija Dodig 1
+                   Centro de Estruturas Lineares e Combinatórias, CELC, Universidade de Lisboa,
+                                 Av. Prof. Gama Pinto 2, 1649-003 Lisboa, Portugal
+
+                                 Received 28 February 2007; accepted 21 August 2007
+                                          Available online 22 October 2007
+                                              Submitted by R.A. Brualdi
+
+
+
+
+Abstract
+
+   In this paper we give a partial solution to the challenge problem posed by Loiseau et al. in [J. Loiseau,
+S. Mondié, I. Zaballa, P. Zagalak, Assigning the Kronecker invariants of a matrix pencil by row or column
+completion, Linear Algebra Appl. 278 (1998) 327–336], i.e. we assign the Kronecker invariants of a matrix
+pencil obtained by row or column completion. We have solved this problem over arbitrary fields.
+© 2007 Elsevier Inc. All rights reserved.
+
+AMS classification: 15A21; 15A22
+
+Keywords: Matrix pencils; Kronecker canonical form; Kronecker invariants; Completion
+
+
+
+1. Introduction
+
+   Problems of determining the properties of a matrix when some of its entries are prescribed
+and the others vary are studied for a long time and are related to a wide spectrum of different
+problems and areas. Majority of the existing work is done in the case when entries that vary form
+a submatrix. There are various results solving many interesting particular cases of this problem,
+see for example papers by de Oliveira [15–18], de Sá [22], Thompson [25], Zaballa [27–29], Silva
+[23,24], and the others [3,6,9,12,21,26].
+   All these problems can be generalized in the language of matrix pencils completions. The
+general matrix pencil completion problem is to determine the possible Kronecker invariants of
+
+
+   E-mail address: dodig@cii.fc.ul.pt
+ 1 The author is supported by Fundação para a Ciência e a Tecnologia/(FCT), grant no. SFRH/BPD/26607/2006.
+
+
+0024-3795/$ - see front matter ( 2007 Elsevier Inc. All rights reserved.
+doi:10.1016/j.laa.2007.08.029
+260                     M. Dodig / Linear Algebra and its Applications 428 (2008) 259–304
+
+a matrix pencil (i.e., its strict equivalence class), when a subpencil is prescribed. Some partial
+solutions of this problem can be found in e.g. [2,4,5,22,25].
+   In this paper we study and completely solve the following problem:
+
+Problem 1. Let F be a field. Let A(λ) ∈ F[λ](n+p)×(n+l+m) be a matrix pencil. Give necessary
+and sufficient conditions for the existence of a matrix pencil X(λ) ∈ F[λ]l×(n+l+m) , such that the
+matrix pencil
+                      
+                  A(λ)
+      M(λ) =             ∈ F[λ](n+p+l)×(n+l+m)                                                  (1)
+                 X(λ)
+has prescribed strict equivalence class.
+
+   Moreover, the solution of this problem can be extended, involving various existential quantifi-
+cators, to a solution of the challenge problem of determining the possible strict equivalence class
+of a pencil when an arbitrary subpencil is prescribed, posed by Loiseau et al. in [13].
+   Because of the generality of the problem, the complexity of the conditions and of the proof
+was expected. However, Lemma 9 from Section 4 allows us to split the problem into two less
+general ones. Indeed, in order to give a complete solution to Problem 1, we first solve it in the
+case when both pencils A(λ) and M(λ) do not have row (column) minimal indices as Kronecker
+invariants. We give the solutions to both of these problems separately, and then we “glue” them
+together for the solution of Problem 1.
+   The paper is organized as follows: in Section 2 the basic definitions and properties that will
+be used throughout the paper are given. Since the main result uses the result given in [8], we
+shall state the most important theorems and definitions from it in Section 3. Section 4 is mostly
+technical one, where 8 lemmas are given. The most essential ones are Lemmas 8–11. In Sections
+5 and 6 partial solutions of Problem 1 are given. Indeed, in Section 5, we solve Problem 1 in the
+case when both pencils A(λ) and M(λ) do not have row minimal indices, and in Section 6, we
+solve Problem 1 in the case when both A(λ) and M(λ) do not have column minimal indices. In
+Section 7, these results are unified and the complete solution to Problem 1 is given. Finally, in
+Section 8, various corollaries of the main result are presented.
+
+2. Notation
+
+   Let F be a field. All the polynomials in this paper we consider to be monic. If f is a polynomial,
+d(f ) denotes its degree. Let f = λk − ak−1 λk−1 − · · · −a1 λ − a0 ∈ F[λ], k > 0, then C(f )
+denotes the following matrix
+                              T
+      C(f ) = [e2k · · · ekk a] ,
+where eik is ith column of the identity matrix Ik ∈ Fk×k and a = [a0 · · · ak−1 ]T . Also, we shall
+denote by
+      C(f ) := λIk + C(f ).
+   Throughout the paper, F[λ] denotes the ring of polynomials over the field F with variable λ,
+and F[λ]n×m denotes the ring of matrices of dimension n × m with entries from F[λ]. The ring
+of polynomials in two distinct variables λ and μ is denoted by F[λ, μ]. By f |g, where f, g ∈
+F[λ](or F[λ, μ]) we mean that g is divisible by f , i.e. that there exists h ∈ F[λ](or, respectively in
+F[λ, μ]) such that g = hf .
+

@@ -1,0 +1,94 @@
+    Symp. on Mathematical Theory of Networks and Systems, Leuven, Belgium, July 5-9, 2004
+
+
+
+
+     Reliable algorithms for computing minimal dynamic covers for descriptor systems
+
+
+                                                   A. Varga
+                                         German Aerospace Center
+                                          DLR - Oberpfaffenhofen
+                                  Institute of Robotics and Mechatronics
+                                       D-82234 Wessling, Germany.
+                                   E-mail: Andras.Varga@dlr.de
+
+
+                                                    Abstract
+          Minimal dimension dynamic covers play an important role in solving the structural synthesis prob-
+      lems of minimum order functional observers or fault detectors, or in computing minimal order inverses
+      or minimal degree solutions of rational equations. We propose numerically reliable algorithms to com-
+      pute two basic types of minimal dimension dynamic covers for a linear system. The proposed ap-
+      proach is based on a special controllability staircase condensed form of a structured descriptor pair
+      (A − λE, [B1 , B2 ]), which can be computed using exclusively orthogonal similarity transformations.
+      Using such a condensed form minimal dimension covers and corresponding feedback/feedforward ma-
+      trices can be easily computed. The overall algorithm has a low computational complexity and is provably
+      numerically reliable.
+
+
+1 Introduction
+Our motivation to address the computational aspects of determining minimal dimension dynamic covers
+is the following concrete problem encountered in the design of minimal order fault detectors [8]: for a
+given linear descriptor system (A − λE, [B 1 , B2 ], C, [D1 , D2 ]) with invertible E, one wants to compute a
+state feedback matrix F and a feedforward matrix G to achieve the cancellation of a maximum number of
+uncontrollable poles of the transfer-function matrix
+
+                  R(λ) = (C + D1 F )(λE − A − B1 F )−1 (B1 G + B2 ) + (D1 G + D2 )                              (1)
+
+Different instances of this problem for the standard case E = I appear in solving various structural synthesis
+problems, as for example, the design of minimum order functional observers [3], determining minimal order
+inverses [1] or computation of minimal degree solutions of rational equations [4]. The proposed solution
+procedures reformulate these problems as minimum dynamic cover problems, which can be solved using the
+”standard” method of [12] relying on subspace manipulation techniques employed in the geometric theory
+of linear systems [11]. This approach has been turned recently into an efficient and numerically reliable
+algorithm [9] and can be also employed in the case of a general invertible E by replacing the matrices E,
+A, B1 and B2 by I, E −1 A, E −1 B1 and E −1 B2 , respectively.
+
+
+                                                        1
+     From a numerical point of view it is advisable to avoid any matrix inversions in early phases of computa-
+tional algorithms, especially if rank decisions follow in a later stage. For our problem the explicit inversion
+of an ill-conditioned E can lead to severe loss of accuracy of the computed results. Since rank decisions
+are performed later on the transformed data, such an accuracy loss can even lead to a complete failure of
+computations. It follows that employing the algorithms of [9] on the transformed matrices is not a satisfac-
+tory computational approach to determine minimal dynamic covers in the case of a general E. Therefore,
+it is important to develop more general algorithms able to address such computational problems without
+inverting E.
+     In this paper we propose a numerically reliable and computationally efficient approach to compute a
+feedback matrix F and a possibly nonzero feedforward matrix G to achieve the desired cancellation of
+maximum number of uncontrollable poles in (1). We solve the problems of determining both F and G or
+only F which lead to cancellation of maximum number of uncontrollable poles. Solving these problems in-
+volves to compute bases for subspaces representing minimal dimension dynamic covers of Type II and Type
+I, respectively (see [3]). The main computational ingredient in these computations is bringing the system
+matrices in condensed forms which exhibit the structural information necessary to solve the problem. For
+the matrices in the resulting condensed forms the computation of appropriate F and G is a simple, almost
+trivial task. The algorithm to compute the condensed form has two stages: (1) an orthogonal reduction of the
+structured descriptor pair (A − λE, [B 1 , B2 ]) to a special controllability staircase form followed by special
+row/column block permutations; and (2) a non-orthogonal transformation to zero additionally a minimum
+number of elements. The orthogonal reduction part is based on employing techniques similar to that used
+in the controllability staircase form algorithms for descriptor systems [5]. This part involves many rank de-
+cisions which can be computed by using reliable techniques (e.g., singular values based rank evaluations).
+The non-orthogonal part of the reduction does not involve any rank computations and is performed to al-
+low an easy computation of appropriate feedback/feedforward matrices. The overall algorithm has a low
+computational complexity and is provably numerically reliable.
+     In the last part we also address shortly the solution of minimum cover problems with stability constraints.
+In the case the minimum cover problem with stabilization is solvable, we propose a reliable computational
+solution to this problem by exploiting the existing parametric freedom in the cover determination problem.
+
+
+2 Computation of Type II minimal dynamic covers
+The computational problem which we solve is the following: given the descriptor pair (A − λE, B) with
+A, E ∈ IRn×n , B ∈ IRn×m , and B partitioned as B = [ B1 B2 ] with B1 ∈ IRn×m1 , B2 ∈ IRn×m2 ,
+determine the matrices F and G such that the pair (A + B 1 F − λE, B1 G + B2 ) has maximal number of
+uncontrollable eigenvalues. This problem is essentially equivalent [4] to compute a subspace V having least
+possible dimension satisfying
+
+                                (A + B 1 F )V ⊂ V,     span (B 1 G + B 2 ) ⊂ V                               (2)
+
+where A = E −1 A, B 1 = E −1 B1 , and B 2 = E −1 B2 . If we denote B 1 = span B 1 and B 2 = span B 2 , then
+the above condition can be rewritten also as a condition defining a Type II minimum dynamic cover [2, 3]
+
+
+
+                                                       2
+
