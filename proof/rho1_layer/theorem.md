@@ -1105,7 +1105,14 @@ $$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \te
 
 **一句话**：$c$ 足够大（$c\ge\rho-1$）时，层判定**塌成一条维数公式**；难的是 $c$ 小、容器不唯一的情形。
 
-> ## ⚠️ §22–§25 待重审（2026-10-28 晚）
+> ## ⛔ §22–§26 已被**反驳**（2026-10-28 深夜）
+>
+> 反例（精确、可复核）：[counterexample_s1.json](counterexample_s1.json)，说明见
+> [proof/refuted/S1_criterion_iff.md](../refuted/S1_criterion_iff.md)：$n{=}4,\rho{=}2,c{=}1$ 时
+> 判据（$\dim K\ge\rho$）为**假**而 $(5a)\wedge(5b)$ 为**真** ⟹ 定理 24.3/25.3/26.2 的"(⟹)"方向错误。
+> **幸存的只有**：定理 22.1（充分方向）、引理 25.1（单调性）、推论 23.6/23.7、docs/02 A.0。
+>
+> ## ⚠️ §22–§25 待重审（2026-10-28 晚，已被上面取代）
 >
 > 这四节把 $(5a)$ 写成了 $T(\mathcal U)\subseteq\mathcal U+B$，但**正确形式是 $T(\mathcal U)\subseteq\mathcal U$**
 > （[docs/02 A.0](../../docs/02_theorems_proven.md)）。$U+B$ 是 conditioned invariance（$P$ 递归用的），比 $(5a)$ 弱。

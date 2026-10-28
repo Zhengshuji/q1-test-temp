@@ -100,3 +100,7 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > 因此本项目若干"判据/观察"**已被覆盖**（见 [literature/notes/FERNANDO_2026_min_order.md](../literature/notes/FERNANDO_2026_min_order.md) §2）。
 > 但两篇**均无任何复杂度声明**："complexity" 出现 0 次；判定条件是"某个 chart + 连续参数 $\Theta$ 使 (14a)(14b) 成立"，
 > 是**半代数可行性**而非有限检验 ⟹ $$\boxed{\ q1\ \text{（复杂度）}\ \textbf{仍开放}\ }$$
+
+> **2026-10-28 深夜（重要）**：本项目曾把 S1 区（$c\ge\rho-1$）的充要判据写成 $\dim K\ge\rho$（$K=\{b\in B:T(b)\in B\}$），
+> **已被精确反例反驳**（[proof/refuted/S1_criterion_iff.md](../proof/refuted/S1_criterion_iff.md)）。仍成立的只有**充分方向**（定理 22.1）。
+> 教训：维数计数只能给单向结论，把"$\dim\mathrm{Bad}<\dim\mathcal A$"的逆否当充要是错的。

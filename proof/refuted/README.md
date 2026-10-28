@@ -58,3 +58,4 @@
 python tools/p_algorithm/c196_f3_counterexample.py     # R4（含 JSON 写出）
 python tools/verification/c164_trusted_baseline.py     # (5a)/(5b) 的有理数判据
 ```
+| **S1 判据的充要性**（$\dim K\ge\rho$）| [S1_criterion_iff.md](S1_criterion_iff.md) | `counterexample_s1.json`（$n{=}4,\rho{=}2,c{=}1$：判据假但 $(5a)\wedge(5b)$ 真）| 2026-10-28 |

@@ -17,6 +17,8 @@
   (I)  判据成立 => 照判据构造的 L 确实满足 (5a)∧(5b)；
   (II) 判据不成立 => 大量随机构造的 L（dim pi(V)=rho、V ⊇ row L0）**都不**满足 (5a)∧(5b)。
 """
+import io
+import json
 import random
 import sys
 from fractions import Fraction as Fr
@@ -88,6 +90,11 @@ def inspan(basis, v):
     return len(rbasis([r[:] for r in basis] + [v[:]])) == len(rbasis([r[:] for r in basis]))
 
 
+def cap_dim(L, J):
+    """dim(row L ∩ row J)"""
+    return len(rbasis(L)) + len(rbasis(J)) - len(rbasis([r[:] for r in L] + [r[:] for r in J]))
+
+
 def data(A, C, L0):
     n = len(A)
     CA = mm(C, A)
@@ -101,7 +108,10 @@ def data(A, C, L0):
         preA = nullspace(eqs)
     else:
         preA = [[Fr(1) if k == i else Fr(0) for k in range(n)] for i in range(n)]
-    S = rbasis([r for r in preA if inspan(S1, r)])       # (J+JA) ∩ A^{-1}(J+JA)
+    # 交空间必须用"正交补之和"来算：S1 ∩ preA = (S1^⊥ + preA^⊥)^⊥
+    # （**不能**用"筛选 preA 的基向量"——交可能由组合张成）
+    comp = rbasis([r[:] for r in nullspace(S1)] + [r[:] for r in nullspace(preA)])
+    S = nullspace(comp) if comp else [r[:] for r in S1]
     return dict(n=n, J=J, JA=JA, S=S, j=len(J),
                 dK=len(S) - len(J), U0=rbasis(L0), U0S=all(inspan(S, r) for r in rbasis(L0)))
 
@@ -143,6 +153,8 @@ def main():
                 if len(cand) - len(rbasis(L0)) >= rho:
                     break
             L = rbasis(cand)
+            if cap_dim(L, D['J']) != rho - 1:
+                continue
             a = AI.cond_5a_orig(A, C, L)
             b = AI.cond_5b_orig(A, C, L)
             nI += 1
@@ -161,10 +173,23 @@ def main():
                         cand = rbasis(cand + [v])
                     tries += 1
                 L = cand
+                if cap_dim(L, D['J']) != rho - 1:
+                    continue
                 if AI.cond_5a_orig(A, C, L) and AI.cond_5b_orig(A, C, L):
                     found = True
                     break
             nII += 1
+            if found and not globals().get('_dumped'):
+                globals()['_dumped'] = True
+                cert = dict(n=n, A=[[str(x) for x in r] for r in A],
+                            C=[[str(x) for x in r] for r in C],
+                            L0=[[str(x) for x in r] for r in L0],
+                            L=[[str(x) for x in r] for r in L],
+                            j=D['j'], dimK=D['dK'], rho=rho, c=rho-1,
+                            note="判据(dim K >= rho)为假但 (5a)&(5b) 成立 => 命题 24.3/25.3/26.2 的(=>)方向被反驳")
+                txt = json.dumps(cert, ensure_ascii=False, indent=1, default=str)
+                io.open('proof/rho1_layer/counterexample_s1.json','w',encoding='utf-8',newline='\n').write(txt)
+                print("  已写出反例证书 proof/rho1_layer/counterexample_s1.json")
             if found:
                 badII += 1
                 if badII <= 3:
