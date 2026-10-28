@@ -978,3 +978,30 @@ $$\boxed{\ \text{S1 区（}c\ge\rho-1\text{）的层判定 = 两个 Grassmannian
 1. (A) 是"在 $B$ 里找 $\rho$ 维 $T$-不变（模 $B$）子空间"，等价于 $\dim\{b\in B:T(b)\in B\}\ge\rho$ ✓（见 §22.5）；
 2. (B) 里的 $\mathcal H$ 自由度：只要 $\dim B\ge\rho-1$ 且 $\mathcal U$ 含一个 $(\rho-1)$ 维、落在 $B$ 里的子空间即可取到 ✓；
 3. (B) 的 $\bigcap_i S_i=\varnothing$ 依赖于 $\mathcal U$，尚未化成一个"关于 $\mathcal U$ 的秩/线性条件"——这是 S1 仅剩的一步。
+
+### 23.4 关键简化：$W_0=B\cap\mathcal U$，故 $V=B$
+
+在 (B) 里 $\dim(B\cap\mathcal U)=\rho-1$ 且 $\beta(\mathcal H)=W_0\subseteq\mathcal U$、$W_0\subseteq B$，故
+$$W_0\ \subseteq\ B\cap\mathcal U\quad\text{且}\quad \dim(B\cap\mathcal U)=\rho-1=\dim W_0
+\ \Longrightarrow\ W_0=B\cap\mathcal U .$$
+于是 $V=B+W_0=B$ ✓ —— **$V$ 与 $\mathcal H$ 无关**。
+
+**推论 23.6** $S_i=\{\lambda:\lambda u_i-\widetilde T(u_i)\in B\}$，且
+$$\Lambda(\mathcal U):=\bigcap_{u\in\mathcal U}S(u)=\{\lambda:\lambda\mathcal U\subseteq \widetilde T(\mathcal U)+B\} .$$
+
+*证明*：$S(u)$ 的定义是线性的；条件"对一组基成立"$\iff$"对全部 $u\in\mathcal U$ 成立" ✓。$\square$
+
+**推论 23.7** $\Lambda(\mathcal U)$ 与 $\mathcal U$ 的基无关，且 $\Lambda(\mathcal U)$ 是 $\varnothing$、单点、或 $\mathbb C$ 之一。
+具体地：若 $\mathcal U\subseteq B$ 则 $\Lambda(\mathcal U)=\mathbb C$（此时 (A) 已成立）；若 $\mathcal U\not\subseteq B$，取 $u\in\mathcal U\setminus B$，
+则 $\Lambda(\mathcal U)$ 至多是单点，且
+$$\Lambda(\mathcal U)\ne\varnothing\iff \widetilde T(u)\in B+\langle u\rangle .$$
+
+**于是 (B) 的判定形状**：
+$$\text{(B)}\iff\exists\,\mathcal U:\ T(\mathcal U)\subseteq\mathcal U+B,\quad \dim(B\cap\mathcal U)=\rho-1,\quad
+\widetilde T(u)\notin B+\langle u\rangle\ (u\in\mathcal U\setminus B).$$
+
+$$\boxed{\ \text{S1 的剩余步骤：把 (B) 化成"关于 }\mathcal U\text{ 的秩/线性条件"}$$
+
+**待核**：(B) 是否**真的需要**——即是否存在实例 (A) 不成立而 (B) 成立？
+若不存在（猜测：$T(\mathcal U)\subseteq\mathcal U+B$ 与 $\dim(B\cap\mathcal U)=\rho-1$ 已迫使 $\widetilde T(u)\in B+\langle u\rangle$），
+则 S1 的判据就退化为 (A) 一条：$\dim\{b\in B:T(b)\in B\}\ge\rho$，完全不需要 Grassmannian 搜索 ✓。
