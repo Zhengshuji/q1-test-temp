@@ -18,7 +18,7 @@
 | $\rho^*$ | 可行解中 $\rho$ 的最小值（$=\rho_{ci}$ 当 $(5a)$ 层最小可行时） |
 | $U=\pi(\mathcal V)$ | 约化坐标里的子空间（$\subseteq\mathbb C^n/\mathcal J$，$\dim=d$） |
 | $H=\mathcal V\cap\mathcal J$ | 约化坐标里的"$\mathcal J$ 部分" |
-| $T$ | $A$ 在商上的作用。**$(5a)\iff T(U)\subseteq U$**（见 docs/02 A.0；$U+B$ 那个形式属于 $P$ 的 ci 条件，**不是** $(5a)$） |
+| $T$ | $A$ 在商 $X/B$ 上的作用。**$(5a)\iff T(U)\subseteq U+B$**（见 docs/02 A.0：$\pi(xA)$ 在 $X$ 上不良定义，偏差正是 $B$）|
 | $B$ | $=\pi(\mathcal J A)$，商里的"控制方向" |
 | $M=T+C$（或 $M=U_0+B$） | $P$ 的递归里的"已占空间" |
 | $P(A,B,S)$ | $\min\{\dim W:\ W\supseteq S,\ AW\subseteq W+B\}$ |

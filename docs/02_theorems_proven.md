@@ -100,15 +100,17 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 
 精确算术的实例复核（**验证，不是定理**）在 [proof/README.md](../proof/README.md)。
 
-**A.0（$(5a)$ 的商形式，校正版）** 记 $U=\pi(\mathcal V)$、$\mathcal J=\operatorname{row}[C;CA]$、$T$ 为 $A$ 在 $\mathbb C^n/\mathcal J$ 上的诱导作用。则
-$$(5a)\iff T(U)\subseteq U .$$
+**A.0（$(5a)$ 的商形式——**再次校正**）** 记 $\mathcal J=\operatorname{row}[C;CA]$、$U=\pi(\mathcal V)$、$B=\pi(\mathcal J A)$。
+则
+$$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
-*证明*：$(5a)$ 即 $\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]$，
-而 $\operatorname{rank}[\mathcal L;CA;C]=\dim(\operatorname{row}\mathcal L+\mathcal J)$，故
-$$(5a)\iff \operatorname{row}(\mathcal LA)\subseteq \operatorname{row}\mathcal L+\mathcal J
-\iff \pi(\operatorname{row}\mathcal LA)\subseteq \pi(\operatorname{row}\mathcal L)=U .$$
-$\pi(\operatorname{row}\mathcal L A)$ 正是 $T(U)$（对 $\mathcal L$ 的每一行取 $\pi(\ell A)$）✓。$\square$
+*证明*：$(5a)\iff\operatorname{row}(\mathcal L A)\subseteq\operatorname{row}\mathcal L+\mathcal J$，两边取 $\pi$。$\square$
 
-> **注意**：**不要**把 $(5a)$ 写成 $T(U)\subseteq U+B$ —— 那是 conditioned-invariance（$P$ 的递归用的条件），
-> 比 $(5a)$ **弱**。这个混淆曾出现在 [docs/01_notation](01_notation.md) 与
-> [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §22–§25（已标注待重审）。
+**要点（曾两次写错）**：$\pi(xA)$ 在 $X=\mathbb C^n/\mathcal J$ 上**不是良定义的单值映射**，因为 $A(\mathcal J)\not\subseteq\mathcal J$；
+这里的偏差恰好是 $B=\pi(\mathcal J A)$。因此正确说法是：
+
+$$\pi(\mathcal V A)\subseteq\pi(\mathcal V)\iff T(U)\subseteq U+B\quad(\text{其中 }T\text{ 在 }X/B\text{ 上良定义}),$$
+
+而**不是** $T(U)\subseteq U$（后者只在 $A(\mathcal J)\subseteq\mathcal J$ 时才等价 ✗）。
+$(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)$）✗ —— 在层框架里它等价于 $\tau\in\mathcal A$（$\mathcal A$ 是仿射集）✓。
+
