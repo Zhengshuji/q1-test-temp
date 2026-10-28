@@ -134,7 +134,8 @@ $$\boxed{\ \text{在 }\mathbb F_3\text{ 上，该实例的 }(3,1)\text{ 层}\tex
 
 ### 7.3 为什么 $\mathbb F_3$ 的结论不能直接搬到 $\mathbb C$
 
-$\mathbb C$ 上的型层（固定 $(ho,c)$ 且 $(5a)$ 成立的 $\mathcal V$ 全体）是**正维数**的 ✓，
+$\mathbb C$ 上的型层（固定 $(
+ho,c)$ 且 $(5a)$ 成立的 $\mathcal V$ 全体）是**正维数**的 ✓，
 而 $\mathbb F_3$ 上只有 18 个点 ✓。所以"$\mathbb F_3$ 上无解"**不**推出"$\mathbb C$ 上无解" ✗。
 反过来，$\mathbb F_3$ 上有解会推出 $\mathbb C$ 上有解 ✓（同一个整数矩阵 ✓）——这个方向有用 ✓。
 
@@ -143,3 +144,33 @@ $\mathbb C$ 上的型层（固定 $(ho,c)$ 且 $(5a)$ 成立的 $\mathcal V$ �
 需要 $\mathbb C$ 上的**覆盖判定**（专家 Q3）：即证明/否证"$\mathrm{Bad}$ 覆盖 $(3,1)$ 型层"。
 $\mathbb F_3$ 上的 18 个点可以作为一个**起点**：它们的 $\mathbb Q$-提升给出 18 个"特别"的候选 ✗，
 但 $\mathbb C$ 上还有无穷多 ✗。
+
+---
+
+## 8. $\mathbb C$（$\mathbb Q$）侧的搜索：进展与**未解决的技术障碍**
+
+尝试把 §7 的 $\mathbb F_3$ 穷尽做法搬到 $\mathbb Q$：$\mathbb Q$ 上不能枚举，只能**参数化**型层：
+
+1. $T$-不变的 3 维 $\mathcal U$：用 Krylov 闭包**构造** ✓（[scan_31_param.py](../../proof/rho1_layer/scan_31_param.py) 扫到 84–101 个不同的 $\mathcal U$）；
+2. $\mathcal H$：需 $\beta(h)\in\mathcal U$，$h\in\mathcal J$（$\dim\mathcal J=2$，$h$ 的选取是 1 维族 ✓ 已抽样）；
+3. $\tau$（lift 自由度）：给 $\mathcal U$ 的代表元加 $\mathcal J$ 元素 ✓。
+
+**结果**：所有尝试都没能得到一个同时满足"$\dim\mathcal V=4$、$\rho=3$、$c=1$、$(5a)$"的 $\mathcal V$ ✗ ——
+即**构造本身**没跑通 ✗：在抽样到的 $T$-不变 $\mathcal U$ 上，
+"$\{L_0$ 的行$,\ u_2,\ u_3\}$ 与 $\mathcal J$ 的并"秩常小于 $j+3$ ✗，说明这些 $\mathcal U$ 多半满足 $\mathcal U\cap\mathcal J\neq0$ ✗
+（于是 $\mathcal V\cap\mathcal J\supseteq(\mathcal U\cap\mathcal J)+\langle h\rangle$ 维数 $\ge2$ ✗，根本不是 $(3,1)$ 型 ✗）。
+
+**结论（诚实）**：
+
+- $\mathbb Q/\mathbb C$ 侧的型层**没有被有效采样** ✗ —— 这需要一个正确的"型层参数化"实现 ✗，本轮**没做成** ✗；
+- 因此 $\mathbb C$ 上 C31 的状态仍是**开放** ✗✓；
+- 已有的两个**确定**结论（$\rho=2$ 假 ✓、$\mathbb F_3$ 假 ✓）不依赖这个失败 ✗。
+
+## 9. C31 的最终状态（本轮收官）
+
+| 域 / 情形 | 状态 | 依据 |
+|---|---|---|
+| $\rho=2$ | **假** ✓ | 定理 9.12（$(2,1),w=0$ 恒不可行）+ 423/423 复核 |
+| $\mathbb F_3$（$\rho=3$，候选实例） | **假** ✓ | [enum_31_finitefield.py](../../proof/rho1_layer/enum_31_finitefield.py)：18 个型层候选，0 个满足 $(5b)$，**穷尽** |
+| $\mathbb C$（$\rho=3$） | **开放** ✗✓ | 候选反例 1 个（20+14 个样本全失败）+ 型层参数化未跑通 ✗ |
+| 支持侧 | 200 例 2%、层级别 7/7 | PROBE_31 |
