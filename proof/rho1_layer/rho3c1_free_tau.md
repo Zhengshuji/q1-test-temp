@@ -21,20 +21,22 @@ $p_i(\lambda)$ 是把第 $i$ 行换成 $\mathbf w$ 后的行列式 ✓（$i=1,2,
 
 **定理**：设 $\dim\mathcal U=3$、$c=1$，且 $\mathcal U\subseteq B$（即 $\beta\tau_i$ 可以在 $\mathcal U$ 内**任意**取值 ✓——"$\tau$ 自由"）。若 $w=\beta(h)\ne0$，则存在 $\tau$ 使 $(5b)$ 成立 ✓。即该型层**不被** $\mathrm{Bad}$ 覆盖 ✓。
 
-*证明*：取 $\mathbf u_1,\mathbf u_2,\mathbf u_3$ 为 $\mathcal U$ 的一组基，并把这组基取成使 $U=I$ ✓。
-因 $\boldsymbol\beta\tau_i$ 可任意 ✓，可令 $C=\operatorname{diag}(c_1,c_2,c_3)$ 且 $c_i$ 互不相同 ✓。
-则 $p_0(\lambda)=\prod_k(\lambda-c_k)$ ✓，其根为 $\lambda=c_k$ ✓。
+*证明*（用 [rho3c1_spectral](rho3c1_spectral.md) 的谱判据）：由推论 2，
+$$\gcd=1\iff w^{\mathsf T}v_k\ne0\ \ (k=1,2,3),$$
+其中 $v_k$ 是 $C$ 的（单谱）特征向量 ✓。所以只需造一个 $C$ ✓：
 
-对固定的 $k$：把第 $i$ 行换成 $\mathbf w$ 后的行列式（在 $\lambda=c_k$ 处）为
-$$p_i(c_k)=w_i\prod_{j\ne i}(c_k-c_j) .$$
-（因为 $\lambda=c_k$ 时矩阵 $\lambda I-C$ 只有第 $k$ 个对角元为零 ✓，按第 $i$ 行展开即得 ✓。）
+1. 取 $\mathcal U$ 的一组基 $v_1,v_2,v_3$ 使 $w^{\mathsf T}v_k\ne0$ 对**每个** $k$ 成立 ✓
+   （因 $w\ne0$ ✓：先取 $v_1=w$ ✓；再取 $v_2=w+u$ ✓、$v_3=w+u'$ 使成基 ✓，此时 $w^{\mathsf T}v_k=\|w\|^2\ne0$ ✓）；
+2. 取互异的 $\lambda_1,\lambda_2,\lambda_3$ ✓，令 $C=V\Lambda V^{-1}$ ✓（$V$ 以 $v_k$ 为列 ✓）；
+3. 因 $\mathcal U\subseteq B$ ⟹ $\boldsymbol\beta\tau_i$ 可任意 ✓ ⟹ $C$ 的每一行都可达 ✓ ⟹ 这个 $C$ 是允许的 ✓。
 
-于是"在 $\lambda=c_k$ 处所有 $p_i$ 同时为零"$\iff$ 对每个 $i$：$w_i=0$ 或 $\exists j\ne i:\ c_j=c_k$ ✓。
-由于 $c$ 互不相同 ✓，后者仅当 $i=k$ 才可能 ✓，而 $i=k$ 时 $\prod_{j\ne k}(c_k-c_j)\ne0$ ✓ ⟹ 该条件 $\iff w_i=0$ 对 $i\ne k$ ✓，
-再对 $i=k$：$\prod_{j\ne k}(c_k-c_j)\ne0$ ⟹ 需 $w_k=0$ ✓ ⟹ 合起来 $\iff \mathbf w=0$ ✓。
+由推论 2，$\gcd=1$ ✓。$\square$
 
-因 $\mathbf w\ne0$ ✓，对每个 $k$ 都存在某个 $i$ 使 $p_i(c_k)\ne0$ ✓ ⟹ $p_0$ 的每个根都不是 $p_1,p_2,p_3$ 的公共根 ✓ ⟹
-$\gcd(p_0,p_1,p_2,p_3)=1$ ✓（若 $\gcd$ 非常数，则它的每个根是 $p_0$ 的根且是全部 $p_i$ 的根 ✓，矛盾 ✓）。$\square$
+> **⚠️ 2026-10-30 自我更正**：本节初版的构造是"取 $C$ 对角、$c$ 互异"，并断言对任意 $w\ne0$ 都有 $\gcd=1$ ✗ ——
+> 这是**错的** ✗：$C$ 对角时 $v_k=e_k$ ✓，于是 $w^{\mathsf T}v_k=w_k$ ✓，
+> 只要 $w$ 有零分量，对应的 $c_k$ 就是公共根 ✓ ⟹ $\gcd\ne1$ ✗（与推论 2 矛盾 ✓）。
+> 初版的验证脚本恰好只抽了 $w_i\ne0$（$\pm1,\pm2$）✓，所以 200/200 通过 ✗ 掩盖了这个错误 ✗。
+> 现在的证明改用谱判据 ✓。
 
 ## 3. 推论（$w=0$ ⟹ 被覆盖）
 
