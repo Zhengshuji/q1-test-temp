@@ -73,6 +73,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | $(\rho,c)$ 判据 | **$\dim\beta(\mathcal H)=\rho-1$ ⟹ 层判定 = 维数比较**（[已证] 定理 21.4/推论 21.5）；覆盖 $(2,1)$、$(3,2)$、$c\ge\rho-1$ | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §21 |
 | $c=1$ 总览 | T1–T11、$(2,1)$ 完整可判、$(k\ge3,1)$ 只差一个 Hilbert 函数 | [proof/layer_program/](proof/layer_program/README.md) |
 | 主线逻辑自省 | 层程序 ⟹ $q1$ 的二选一；$q1$ 的"结"= $\mathrm{Bad}$ 是投影时的包含判定（$\forall\exists$）；**与次数无关**，只与 $W_0$ 是否唯一有关（$(3,1)$）| [workspace/q1_false/mainline_logic.md](workspace/q1_false/mainline_logic.md) |
+| **文献综述（docs）** | 最小阶功能观测器的进展：存在性 2026 已被完整刻画；**复杂度仍开放** | [docs/07_literature_review.md](docs/07_literature_review.md) |
 | 文献综述 | 四条线（设计算法/几何/铅笔-Kronecker/复杂度）+ "不要重复做"索引 + 待读清单 | [literature/notes/SURVEY_2026-10-28.md](literature/notes/SURVEY_2026-10-28.md) |
 | 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|
 

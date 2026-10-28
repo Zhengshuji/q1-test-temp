@@ -1,0 +1,160 @@
+# 研究进展综述：最小阶功能观测器（MIN-ROWS / $q1$ 的文献面）
+
+> 2026-10-28 整理。本文件放在 `docs/` 是按用户要求；它是**文献综述**，
+> 每条都指向 `literature/` 里的全文/摘要，**不含本项目自己的新结论**（那些在 `proof/` 与 `docs/02`）。
+> 文献总表：[literature/REFERENCES.md](../literature/REFERENCES.md)；检索日志：[literature/SEARCH_LOG.md](../literature/SEARCH_LOG.md)。
+
+---
+
+## 0. 问题
+
+给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足
+
+$$(5a)\ \operatorname{rank}[\mathcal L A;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C],\qquad
+(5b)\ \operatorname{rank}[\lambda\mathcal L-\mathcal L A;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\ \ \forall\lambda .$$
+
+这正是**最小阶线性功能观测器**的存在性问题（[Fernando–Trinh–Jennings 2010](https://ieeexplore.ieee.org/document/4303853/) 的 Condition 1/2 与 $(5a)/(5b)$ 逐项相同）。
+$q1$ 问：计算 $q_{\min}$ 的**复杂度**。（**截至 2026-10-28 仍开放**，见 §5。）
+
+### 记号对照
+
+| 本项目 | 文献（Fernando 2026）| 含义 |
+|---|---|---|
+| $q$ | $q$（order）| 观测器行数 |
+| $c_0=r$ | $r$ | 待估功能数（$L_0$ 的独立行数）|
+| $\mathcal J=\operatorname{row}[CA;C]$，$j=\dim\mathcal J$ | $p$ = 独立测量数；$n_0=\operatorname{rank}O_C$ | 可测/可观测部分 |
+| $X=\mathbb C^n/\mathcal J$，$d=n-j$ | $d=n-p-q$（每个阶对应的 nullspace 维数）| 商/零空间维数 |
+| $\rho=\dim\pi(\mathcal V)$，$c=\dim(\mathcal V\cap\mathcal J)$ | —（他们用 $q$ 与 augmentation）| 本项目的分解 |
+| $\mathcal A$（$\tau$ 的仿射可行集）| condition (A) 的解族 | 代数条件 |
+| $\mathrm{Bad}$（$\lambda$ 的坏集）| condition (S) 的失效集 | 谱条件 |
+
+---
+
+## 1. 时间线
+
+| 年 | 工作 | 贡献 |
+|---|---|---|
+| 1994 | **Darouach** 等 | 低阶功能观测器的经典存在条件（$q=r$ 的情形）|
+| 2006–2009 | **Fernando–Trinh** 系列（含 *On the existence and design of functional observers for linear systems*）| 把存在性化为秩条件；给出构造 |
+| **2010** | **Fernando–Trinh–Jennings**, IEEE TAC 55(5) | **与 $(5a)/(5b)$ 逐项相同**的 Condition 1/2；枚举子集的构造算法 |
+| 2014 | **Pequito–Kar–Aguiar** | **结构型**最小输入/传感器选择 —— NP-hard |
+| 2024 | **Fernando**（arXiv:2411.xxxx 系列）、**Montanari** 等 | 新的构造；结构功能可观测 + 最优传感器配置 |
+| **2026-09** | **Fernando**, arXiv:2609.33615 | 介于 Darouach 与 Luenberger 之间的最小阶框架 |
+| **2026-09-29** | **Fernando**, arXiv:2609.37992 | **阶谱完整刻画**（下节详述）|
+| **2026-09** | **Löfberg**, arXiv:2609.16886 | 相邻判定问题 **SOF1 NP-hard** |
+
+---
+
+## 2. 最小阶问题目前的"最强结果"（Fernando 2026）
+
+### 2.1 阶谱（arXiv:2609.37992, Thm 7/9）
+
+$$r\ \le\ q_0=\sum_{j=1}^{r}\eta_j\ \le\ \nu_{\min}\ \le\ n_0-p\ \le\ n-p,$$
+
+其中 $\eta_j$ 是**功能可观测指标**；$q_0$ 是"代数上允许的最小阶"（Darouach 阶是 $q_0=r$ 的特例；$n_0-p$ 是 Luenberger 端点）。
+阶谱 $\Sigma_{FO}(L)=\{q_k=q_0+k\}$，$\nu_{\min}=q_0+\min\{k:\mathcal Z^{AS}_{d_k}\neq\varnothing\}$。
+
+### 2.2 两个条件的矩阵形式（Thm 4、Thm 6）
+
+- **代数条件（A）**：秩检验（$\operatorname{rank}[Z\ AZ\ RZ]=d$，$R$ 取自 $\ker(CAZ)$）；
+- **谱条件（S）**：
+$$\operatorname{rank}\big[(\lambda I-A)VZ\big]=\operatorname{rank}[VZ],\qquad \lambda\in\Omega_S ;$$
+等价地 $$g_{I,\Theta}(\lambda):=\gcd_\lambda\{\Delta_j(\lambda)\}\neq0,$$ 其中 $\Delta_j$ 是 $P_{I,\Theta}(\lambda)=(\lambda I-A)VZ_I(\Theta)$ 的极大子式。
+
+> 这正是本项目 [docs/02](02_theorems_proven.md) B.1 的 $\gcd$ 判据（**独立发现，已被覆盖**）。
+
+### 2.3 完整性的形式
+
+> **Thm 6/9**：阶 $q$ 存在功能观测器 $\iff$ **存在某个 matrix chart** $Z_I(\Theta)$（$I$ 是 $d$ 个行指标，$\Theta\in\mathbb R^{(m_L-d)\times d}$ 自由）
+> 使 (14a)(14b) 成立。$\Sigma_{FO}$ 由所有这样的 $q$ 组成。
+
+$\Theta$ 的自由度：每个 chart 有 $d(m_L-d)$ 个实参数；chart 个数 $\binom{m_L}{d}$。
+
+---
+
+## 3. 五条研究线
+
+### A. 设计/构造线（工程主流）
+
+Darouach → Fernando–Trinh → Fernando 2010/2024/2026。
+给**条件**与**构造算法**；**从不谈复杂度类**。
+
+### B. 结构型线（图论/网络）
+
+Pequito–Kar–Aguiar 2014、Olshevsky 2013、Zhang–Fernando（最优传感器配置）、Montanari（结构功能可观测）。
+结论多为 **NP-hard**，但数据是 **0/1 结构模式**，与本文的**数值**问题模型不同。
+
+### C. 复杂度线（判定问题）
+
+Blondel–Tsitsiklis（综述；区间约束 NP-hard，无约束当时开放）→ Toker–Özbay（BMI/同时镇定）→ Fu–Luo（固定阶矩阵不等式）
+→ **Löfberg 2026（SOF1 无约束、数值数据、**NP-hard**）**。
+**没有任何一条**给出"最小阶功能观测器"的复杂度结论。
+
+### D. 几何线（子空间语言）
+
+Wonham–Morse（$(A,B)$-不变、可控性子空间）、Warren–Eckberg 1975（可控性子空间维数由不变量决定）、
+Willems 1981（almost invariant）、Jaffe–Karcanias 1981（almost $(A,Z)$-不变的**铅笔刻画**）、
+Emre–Hautus 1980（**多项式刻画** + supremal 的构造；**不涉及最小维数**）。
+
+### E. 铅笔/Kronecker 线（判据语言）
+
+Verdier 2012（标准形）、**Dodig 2008**（行/列补全下 Kronecker 不变量的可达集 = **有限条不等式**）。
+→ 支撑"$(5b)$ 是 Kronecker 型条件"的看法（$Q_{\mathcal V}(\lambda)=\pi(\mathcal L(\lambda I-A))$）。
+
+---
+
+## 4. 与本项目的关系
+
+| 本项目结论 | 文献状态 |
+|---|---|
+| $\gcd$ 判据（$(5b)\iff$ 极大子式 $\gcd$ 为常数）| **已被覆盖**（Fernando 2026 Thm 6）|
+| 阶谱观察 $\{q_0,q_0+1,\dots\}$ | **已被覆盖且更强**（Thm 7/9，含 $n_0-p$ 端点）|
+| 中间层/中间阶存在性 | **已被覆盖**（2026 两篇）|
+| $\rho$ 一侧的多项式性 $P\in\mathbf P$ | **未被覆盖**（Emre–Hautus 只做 supremal）|
+| §21/§22 的"容器唯一 $\iff\dim\beta(\mathcal H)=\rho-1$"与维数比较判据 | **未被覆盖**（文献无此形式）|
+| $(5b)$ 的 Kronecker 型解释 | 与 Jaffe–Karcanias/Dodig 同族，但未见同款陈述 |
+| **复杂度**（$q1$）| **无人做过**（见 §5）|
+
+---
+
+## 5. 复杂度问题的现状（2026-10-28）
+
+$$\boxed{\ q1\ \text{仍开放}\ }$$
+
+依据：
+
+1. 两篇 2026 论文里 **"complexity" 出现 0 次**，无任何多项式时间/硬度声明；
+2. 其判定条件是"**某个 chart + 连续参数 $\Theta$** 使 (14a)(14b) 成立"——**半代数可行性**，非有限检验：
+   - chart 数 $\binom{m_L}{d}$ 是指数级；
+   - 每个 chart 里 $\Theta$ 连续自由；
+3. 他们自称 Thm 9 是 **"completeness statement"**（完备性），不是可计算性；
+4. 相邻问题的硬度（Löfberg 2026）**不蕴含**本问题的硬度（条件不同：Hurwitz vs 常数秩）。
+
+### 缺的那一步（两种坐标，同一困难）
+
+| 他们 | 我们 |
+|---|---|
+| $\exists\Theta$（连续）使 $\gcd_\lambda\{\Delta_j\}\ne0$，某个 chart | $\exists\tau$（仿射）使 $\gcd=1$，即"某极大子式在 $\mathcal A$ 上不恒零"（Bézout 化）|
+
+$$q1\ \text{等价于}\ \text{"这类 }\exists\text{-代数条件能否化成有限（多项式）检验"}$$
+
+---
+
+## 6. 开放问题清单
+
+| # | 问题 | 现状 |
+|---|---|---|
+| O1 | 最小阶功能观测器判定问题的**复杂度类** | 完全开放（$q1$）|
+| O2 | "$\exists\Theta$ 使 $\gcd=1$"是否有**多项式**判定 | 开放（对应本项目的 T11）|
+| O3 | 最小维数 $(A,B)$-不变子空间（$P$）的算法是否已有人给出 | 未见（Emre–Hautus 只做 supremal）|
+| O4 | 数值型 vs 结构型的硬度边界 | Löfberg 2026 表明数值型也能 NP-hard |
+| O5 | 中间阶的**构造**（不只存在性）| Fernando 2026 给出参数化，未给多项式构造 |
+
+---
+
+## 7. 一句话总结
+
+$$\underbrace{\text{存在性刻画}}_{\substack{\text{2026 已完整}\\[1pt]\text{(Fernando 2026)}}}\quad\Longrightarrow\quad
+\underbrace{\text{判定/构造的复杂度}}_{\substack{\text{仍完全开放}\\[1pt]\text{(q1)}}}$$
+
+文献把"什么时候存在"讲清楚了，把"能否多项式地决定/构造"留空了。

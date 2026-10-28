@@ -16,3 +16,5 @@
 **不在本目录的**：经验数据（在 `workspace/q1_false/notes_data_shapes.md`）、
 被推翻的命题（在 `proof/refuted/`）、尝试记录（在 `workspace/*/attempts/`）、
 Python 复核（在 `proof/<claim>/verify.py`）。
+
+- [`07_literature_review.md`](07_literature_review.md) — **研究进展综述**（最小阶功能观测器的文献面；含记号对照、五条研究线、时间复杂度现状）
