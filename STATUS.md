@@ -95,3 +95,33 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 **里程碑（任务 1 的第一步）**：把 $\dim\mathrm{Bad}$、$\dim\mathcal A$ 写成 $(\mathcal U,\mathcal H)$ 的显式线性代数表达式，
 判断"$\dim\mathrm{Bad}<\dim\mathcal A$"是否等价于关于 $\mathcal U$ 的**线性/秩不等式组**。
+
+---
+
+## 8. $q1$ 的**证明支撑状态**（2026-10-29 汇总，不含任何实验替代）
+
+### 已证（可用于论文）
+
+| # | 结论 | 位置 |
+|---|---|---|
+| 1 | **T11**：$\gcd=1\Rightarrow$ 存在 $D_0\le 2d(m-1)$ 使 $\Phi_D$ 行满秩（对 $m$ 归纳，$m{=}2$ 用 Sylvester）| [§27](proof/rho1_layer/theorem.md) [已证]；[精确验证 195/195](proof/rho1_layer/verify_t11.py) |
+| 2 | **$\tau$ 量词可消**：固定 $(\mathcal U,\mathcal H)$ 时，层可行 $\iff$ 某极大子式在 $\mathcal A$ 上不恒零（系数比较，多项式）| §17 + §27 [已证] |
+| 3 | $(5a)\iff T(\mathcal U)\subseteq\mathcal U$（商形式）| [docs/02 A.0](docs/02_theorems_proven.md) [已证] |
+| 4 | 单调性：$\beta(\mathcal H_1)\subseteq\beta(\mathcal H_2)$ ⟹ $\mathcal H_2$ 可行 $\Leftarrow$ $\mathcal H_1$ 可行 | §25.1 [已证] |
+| 5 | Lean：$\sigma$ 存在性的**区间包含**（一般形式，3 条）| [tools/lean/PRecursionSigmaRange.lean](tools/lean/PRecursionSigmaRange.lean) [Lean] 退出码 0 |
+| 6 | 算术侧 $P\in\mathbf P$（$O(n^4)$）+ Lean 10 条 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md) [已证]/[Lean] |
+
+### 已反驳（有证书，按规范保留）
+
+| 结论 | 证书 |
+|---|---|
+| S1 充要判据 $\dim K\ge\rho$ | [proof/refuted/S1_criterion_iff.md](proof/refuted/S1_criterion_iff.md) |
+| 任何只看 $(\rho,c,\mu,\nu)$ 的判据 | [workspace/q1_false/S1_dimension_route_dead.md](workspace/q1_false/S1_dimension_route_dead.md)（$(3,1,1,0)$：354 可行 / 160 不可行）|
+
+### 仍开放（$q1$ 的两条候选路）
+
+$$\text{(A) }\exists\mathcal V\ \text{的 Grassmannian 搜索是否多项式}\quad\text{(B) 硬度 gadget}$$
+
+**现状**：A 的 $\tau$ 部分已完成 ✓、$\mathcal V$ 的验证是多项式 ✓，缺搜索 ✗；B 只有形状论证 ✗。
+
+$$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面两行}\ }$$
