@@ -58,7 +58,7 @@ $$\rho_{ci}\ \text{只是}\ (5a)\ \text{一侧的最小}\ \rho;\qquad\text{真�
 
 $$\boxed{\ \text{算术侧已闭合：}\rho\ \text{这一侧的困难被完全消除；剩下的只有}\ (5b)\ \text{决定的}\ c\ \text{与可达性。}}$$
 
-实测的 gap $\rho^*-\rho_{ci}$ 分布见 [workspace/q1_false/attempts/08_floor_gap.md](../../workspace/q1_false/attempts/08_floor_gap.md)（**地板通常不紧**，故不能只用 $\rho_{ci}$）。
+实测的 gap $\rho^*-\rho_{ci}$ 分布见 [archive/attempts_2026-10/q1_false/08_floor_gap.md](../../archive/attempts_2026-10/q1_false/08_floor_gap.md)（**地板通常不紧**，故不能只用 $\rho_{ci}$）。
 
 ## 5. 复核
 

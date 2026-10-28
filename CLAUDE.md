@@ -59,7 +59,7 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
 
 - **已解决**：算术侧 $\rho_{ci}=P(T,B,U_0)$（[proof/p_is_polynomial/](proof/p_is_polynomial/README.md)）。
 - **开放**：$(5b)$ 决定的**可达集** $\{(\rho,c)\}$ ⟹ $q1$ 的唯一真问题（[docs/05](docs/05_open_questions.md) Q1）。
-- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP（[workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md)）、**"可控性"刻画**（[proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8：输入 $\beta(\mathcal H)\subseteq B$ 恒为零）。
+- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP（[archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md)）、**"可控性"刻画**（[proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8：输入 $\beta(\mathcal H)\subseteq B$ 恒为零）。
 
 ---
 
@@ -229,7 +229,7 @@ python proof/top_layer_observability/verify.py       # B.4
 
 ### 10.3 已死的路线（不要在没新想法时重走）
 
-见 [ATTEMPTS.md](ATTEMPTS.md) 与 [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)（约 30 条，各有死因与出处）。
+见 [ATTEMPTS.md](ATTEMPTS.md) 与 [archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md](archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md)（约 30 条，各有死因与出处）。
 
 ---
 

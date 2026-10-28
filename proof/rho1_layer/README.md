@@ -22,7 +22,7 @@ $$(5b)\ \text{在该层可满足}\ \Longleftarrow\ \det\,[\,b;\ S_\tau b\,]\ \no
 
 ## 相关
 
-- 复现：`tools/layer_search/c192_reduced_search.py`（穷举对照）、`workspace/q1_false/attempts/07_quadratic_criterion.md`
+- 复现：`tools/layer_search/c192_reduced_search.py`（穷举对照）、`archive/attempts_2026-10/q1_false/07_quadratic_criterion.md`
 - 上下文：[docs/04](../../docs/04_structure.md) §4.3
 
 ## 关于 verify.py

@@ -57,7 +57,7 @@ $$\exists\ I\in\tbinom{[m_L]}{d},\ \Theta\in\mathbb R^{(m_L-d)\times d}:\quad (1
 
 ### Π5（首选）：Z-FORM —— 最大化子空间维数
 
-由 [Z_FORMULATION](attempts/03_z_formulation.md)：
+由 [Z_FORMULATION](../../archive/attempts_2026-10/q1_true/03_z_formulation.md)：
 
 $$q_{\min}=n-p-d_{\max},\qquad
 d_{\max}=\max\Big\{\dim Z:\ Z\subseteq\ker C,\ Z\subseteq L_0^{\perp},\

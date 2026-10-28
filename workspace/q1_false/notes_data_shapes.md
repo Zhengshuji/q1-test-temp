@@ -24,4 +24,4 @@
 ## 相关
 
 - 工具：`tools/layer_search/c192_reduced_search.py`、`c194_layer2.py`
-- 方向记录：`workspace/q1_false/attempts/02_layer_formula.md`、`03_middle_layer.md`
+- 方向记录：`archive/attempts_2026-10/q1_false/02_layer_formula.md`、`03_middle_layer.md`

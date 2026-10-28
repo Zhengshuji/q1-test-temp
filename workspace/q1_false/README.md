@@ -6,14 +6,14 @@
 
 | # | 路线 | 文件 | 状态 |
 |---|---|---|---|
-| 1 | $q_{\min}=\dim V+1$ | [attempts/01_dimV_plus_1.md](attempts/01_dimV_plus_1.md) | **推翻**（$n{=}5$ 反例）|
-| 2 | 层公式（$q(\rho)$ 表）| [attempts/02_layer_formula.md](attempts/02_layer_formula.md) | 部分有效 |
-| 3 | 中间层 | [attempts/03_middle_layer.md](attempts/03_middle_layer.md) | 有证书，不可放大 |
-| 4 | $\rho_{ci}$ 闭式 | [attempts/04_rho_ci.md](attempts/04_rho_ci.md) | **推翻** |
-| 5 | 贪心闭包 | [attempts/05_greedy_closure.md](attempts/05_greedy_closure.md) | **死** |
-| 6 | 两值假设 | [attempts/06_two_values.md](attempts/06_two_values.md) | **推翻** |
-| 7 | $\rho=d_0{+}1$ 二次型判据 | [attempts/07_quadratic_criterion.md](attempts/07_quadratic_criterion.md) | **有效**（46/47）|
-| 8 | 层紧性引理 | [attempts/00_the_lemma.md](attempts/00_the_lemma.md) | 部分有效 |
+| 1 | $q_{\min}=\dim V+1$ | [attempts/01_dimV_plus_1.md](../../archive/attempts_2026-10/q1_false/01_dimV_plus_1.md) | **推翻**（$n{=}5$ 反例）|
+| 2 | 层公式（$q(\rho)$ 表）| [attempts/02_layer_formula.md](../../archive/attempts_2026-10/q1_false/02_layer_formula.md) | 部分有效 |
+| 3 | 中间层 | [attempts/03_middle_layer.md](../../archive/attempts_2026-10/q1_false/03_middle_layer.md) | 有证书，不可放大 |
+| 4 | $\rho_{ci}$ 闭式 | [attempts/04_rho_ci.md](../../archive/attempts_2026-10/q1_false/04_rho_ci.md) | **推翻** |
+| 5 | 贪心闭包 | [attempts/05_greedy_closure.md](../../archive/attempts_2026-10/q1_false/05_greedy_closure.md) | **死** |
+| 6 | 两值假设 | [attempts/06_two_values.md](../../archive/attempts_2026-10/q1_false/06_two_values.md) | **推翻** |
+| 7 | $\rho=d_0{+}1$ 二次型判据 | [attempts/07_quadratic_criterion.md](../../archive/attempts_2026-10/q1_false/07_quadratic_criterion.md) | **有效**（46/47）|
+| 8 | 层紧性引理 | [attempts/00_the_lemma.md](../../archive/attempts_2026-10/q1_false/00_the_lemma.md) | 部分有效 |
 | 9 | $P$ 定理（算术侧）| [../proof/p_is_polynomial/](../../proof/p_is_polynomial/README.md) | **成功** |
 
 ## 结论（诚实）

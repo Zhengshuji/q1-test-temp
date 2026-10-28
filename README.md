@@ -28,7 +28,7 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
   - $\rho=d_0{+}1$ 层：二次型判据 ⟹ [proof/rho1_layer/](proof/rho1_layer/README.md)
   - $\rho=0$ 层：$\mathcal V\subseteq\mathcal J$ ⟹ [proof/rho0_layer/](proof/rho0_layer/README.md)
 
-**已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约（[workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md)）。
+**已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约（[archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md)）。
 
 ---
 

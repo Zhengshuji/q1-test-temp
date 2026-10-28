@@ -34,7 +34,7 @@ $$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }(\rho+c)\ \text{分解中的
 | $q_{\min}=d+\max(c_0,1)$ | `counterexample_candidate.json`、`counterexample_d4.json`、`counterexample_p2.json` |
 | $q_{\min}=\max(r+\varepsilon,\rho^*+1)$ | `counterexample_max_r_eps_rho_star_plus1_n5/n6_*.json`、`counterexample_refute_layer_formula_2026-10-25.json` |
 | $q_{\min}=\max(r+\varepsilon,\rho^*+\max(c_0,1))$（$F_3$）| `counterexample_f3_n4_2026-10-27.json` |
-| 拟阵/TAP 归约（"坐标层 NP-hard 传递"）| [workspace/q1_true/attempts/01_matroid_tap.md](workspace/q1_true/attempts/01_matroid_tap.md) §7.9 的显式反例 |
+| 拟阵/TAP 归约（"坐标层 NP-hard 传递"）| [archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md) §7.9 的显式反例 |
 
 全部证书在 [proof/refuted/certificates/](proof/refuted/certificates/)。
 
@@ -63,8 +63,8 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 项 | 内容 | 位置 |
 |---|---|---|
 | 逐层判据 #2 | $c_0=1$、$\rho=d$：**循环向量判据**（可行 $\iff v_W$ 是 $T_W$ 的循环向量）| [proof/cyclic_vector_criterion/](proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）|
-| 路线总表 | **约 30 条**历史路线 + 三个降落点（重建版）| [workspace/q1_true/attempts/00_attempts_and_barriers.md](workspace/q1_true/attempts/00_attempts_and_barriers.md)|
-| 地板测量 | $\rho^*$ 与 $\rho_{ci}$ 的 gap 分布 $\{0{:}7,1{:}8,2{:}1\}$（$d\le3$）| [workspace/q1_false/attempts/08_floor_gap.md](workspace/q1_false/attempts/08_floor_gap.md)|
+| 路线总表 | **约 30 条**历史路线 + 三个降落点（重建版）| [archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md](archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md)|
+| 地板测量 | $\rho^*$ 与 $\rho_{ci}$ 的 gap 分布 $\{0{:}7,1{:}8,2{:}1\}$（$d\le3$）| [archive/attempts_2026-10/q1_false/08_floor_gap.md](archive/attempts_2026-10/q1_false/08_floor_gap.md)|
 | 全项目审计 | 885 文件的逐目录审计与清单 | [workspace/inventory/AUDIT_2026-10-27.md](workspace/inventory/AUDIT_2026-10-27.md)|
 | $(2,1)$ 层 | 子式次数 $\le(2,2)$ [已证]；"有公根"的 $\tau$ 集闭 [已证]；**固定 $(\mathcal U,\mathcal H)$ 时该层已完全可判**（$w\ne0$：坏集仿射；$w=0$：恒不可行）；还需模 $B$ 的特征方向（定理 11.1-更正版）⟹ 该层稀有（随机 0/216）；必要条件之一；猜想 11.4 已被证伪（$\dim$ 比较是真判据） | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §9 |
 | Q5 否决 | "可控性"刻画 $(5b)\iff$ 可控**是错的**（输入 $\beta(\mathcal H)\subseteq B$ 恒为零）；层判据只走铅笔形式 | [proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8 |

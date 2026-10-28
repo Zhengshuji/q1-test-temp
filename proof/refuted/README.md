@@ -11,7 +11,7 @@
 **推翻**：$n{=}5$、$p{=}2$、$q{=}1<\dim V+1=2$。
 **证书**：`certificates/counterexample_refute_dimV1.json`
 **崩点**：$S\not\subseteq\mathcal A$（Gap A）。
-**历史**：这是最早的主攻方向，见 [workspace/q1_false/attempts/01_dimV_plus_1.md](../../workspace/q1_false/attempts/01_dimV_plus_1.md)。
+**历史**：这是最早的主攻方向，见 [archive/attempts_2026-10/q1_false/01_dimV_plus_1.md](../../archive/attempts_2026-10/q1_false/01_dimV_plus_1.md)。
 
 ---
 

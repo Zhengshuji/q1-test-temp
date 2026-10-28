@@ -53,10 +53,10 @@ $q_{\min}$ 是"最小行数"，与 min-rank / 覆盖 / 低秩补全同形；且 
 | C2 | $q_{\min}=\max(r,\rho^*+1)$ | **死**：$S=\mathcal J$ 族 $q_{\min}=n$ | R3 |
 | C3 | $q_{\min}=\max(r+\varepsilon,\rho^*+1)$ | **死**：同上 | R3 |
 | C4 | $F_3=\max(r+\varepsilon,\rho^*+\max(c_0,1))$ | **死**：$n{=}4$ 反例 | R4 |
-| C5 | 两值假设 $\rho^*\in\{\rho_0,\dim V\}$ | **死**：中间层证书 | `workspace/q1_false/attempts/06_two_values.md` |
-| C6 | $\rho_{ci}$ 闭式 / "最小 ci 唯一" | **死**：极小元不唯一、$\rho$ 不恒定 | `workspace/q1_false/attempts/04_rho_ci.md` |
-| C7 | 贪心闭包 | **死**：20/24 | `workspace/q1_false/attempts/05_greedy_closure.md` |
-| C8 | 层紧性 $q(\rho)=\rho+1$ | **部分**：70 对中 69 紧，1 例外已解释 | `workspace/q1_false/attempts/00_the_lemma.md` |
+| C5 | 两值假设 $\rho^*\in\{\rho_0,\dim V\}$ | **死**：中间层证书 | `archive/attempts_2026-10/q1_false/06_two_values.md` |
+| C6 | $\rho_{ci}$ 闭式 / "最小 ci 唯一" | **死**：极小元不唯一、$\rho$ 不恒定 | `archive/attempts_2026-10/q1_false/04_rho_ci.md` |
+| C7 | 贪心闭包 | **死**：20/24 | `archive/attempts_2026-10/q1_false/05_greedy_closure.md` |
+| C8 | 层紧性 $q(\rho)=\rho+1$ | **部分**：70 对中 69 紧，1 例外已解释 | `archive/attempts_2026-10/q1_false/00_the_lemma.md` |
 
 ### D. $(5b)$ 的局部 / 代数尝试
 
