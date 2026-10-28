@@ -1,7 +1,7 @@
 # $(\rho,c)=(3,1)$：固定 $U,\mathcal H$ 时 $\mathrm{Bad}$ 是否覆盖 $\mathcal A$（测量）
 
 > 2026-10-29。回应专家"目标 2"：**先固定 $\mathcal U$**，看坏集是否覆盖 $\mathcal A$。
-> 脚本：[probe_31_bad.py](probe_31_bad.py)（精确有理算术）。
+> 脚本：[probe_31_bad.py](../../proof/rho1_layer/probe_31_bad.py)（精确有理算术）。
 
 ## 1. 设定
 
