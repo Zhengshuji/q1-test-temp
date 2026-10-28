@@ -1403,3 +1403,25 @@ $$\boxed{\ q1\ \text{的"是否可判定"}=是；\text{但上面的判定是}\ \
 
 本节**没有**推进复杂度问题 ✗；它只是把"层判定是 $\exists\mathbb C$-型、因而可判定"这一点写下来 ✓，
 从而明确 $q1$ 的真正内容是**复杂度**而不是可判定性 ✓。
+
+## 31. 层程序与 $q_{\min}$ 之间的桥（结构引理）
+
+> 前三十节都在判"某一层可行吗"。本节把"逐层判定"与"算出 $q_{\min}$"之间的那一步写成引理，
+> 使"层算法 $\Rightarrow$ $q_{\min}$ 算法"成为一句可引用的话。
+
+**引理 31.1（分层桥）** 设 $\mathsf{L}(\rho,c)\in\{0,1\}$ 表示"第 $(\rho,c)$ 层可行"。
+则
+$$q_{\min}=\min\{\rho+c:\ 1\le\rho\le d,\ 1\le c\le j,\ \mathsf L(\rho,c)=1\},$$
+并约定空集的最小值为 $+\infty$（此时无解）。此外 $q_{\min}\ge r$（因为 $\mathcal L$ 必须含 $\operatorname{row}L_0$ 的 $r$ 个独立行）。
+
+*证明*：由定义，可行解 $\mathcal L$ 给出 $(\rho,c)=(\dim\pi(\mathcal V),\dim(\mathcal V\cap\mathcal J))$，且 $q=\dim\mathcal V=\rho+c$ ✓；
+反之给定满足 $(5a)\wedge(5b)$ 的 $\mathcal V$ 就得到一个可行解 ✓。故可行解的 $q$ 集合与 $\{\rho+c:\mathsf L(\rho,c)=1\}$ 相同 ✓；
+取最小即得 ✓。$r$ 的下界由 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ 给出 ✓。$\square$
+
+**推论 31.2（复杂度归约）** 若 $\mathsf L$ 可在 $T(n)$ 内判定，则 $q_{\min}$ 可在 $O(n^2\,T(n))$ 内算出
+（$\rho$ 至多 $d\le n$ 种、$c$ 至多 $j\le n$ 种 ✓）。
+
+$$\boxed{\ q1\ \text{的复杂度}=\text{层判定 }\mathsf L\text{ 的复杂度}\ +\ O(n^2)\ }$$
+
+**诚实标注**：引理 31.1 是**平凡**的结构事实 ✓（写下来只是为了让"逐层"与"$q_{\min}$"之间的归约显式化 ✓）；
+它**不**提供任何新的层判据 ✗。当前 $\mathsf L$ 的已知情形见 §28.2 与定理 29.1（固定 $(\mathcal U,\mathcal H)$）✗。
