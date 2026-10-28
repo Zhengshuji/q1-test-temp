@@ -26,12 +26,17 @@
 | `section_image` | 提升副本 `s '' U'` 满足 `π (s '' U') = U'` 且 `s '' U' ⊓ M = ⊥` |
 | **`lift_admissible`**（`PRecursionLift.lean`）| **$({\le})$ 的构造步**：给定 $\sigma$，$U=T\sqcup(s+\sigma)''U'$ 可行且 $\dim U=\dim T+\dim U'$ |
 | **`exists_lift_of_range_le`**（`PRecursionSigma.lean`）| **$\sigma$ 存在性的可复用核心**：若 $\operatorname{range}g\le\operatorname{range}\psi$，则 $g$ 沿 $\psi$ 提升为线性映射 |
+| **`exists_mem_eq_mkQ_of_mem_sup`**（`PRecursionSigmaRange.lean`）| $w\in U'\sqcup C'$ ⟹ $w$ 与某个 $c\in C'$ 模 $U'$ 同余（区间包含的实质）|
+| **`class_mem_range_of_mem_sup`**（同上）| 若 $\psi$ 的像覆盖 $C'$ 的类，则 $w$ 的类在 $\psi$ 的像里 |
+| **`range_le_of_forall_mem_sup`**（同上）| **区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$**（$\sigma$ 存在性缺的最后一步）|
+
+> 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条），`lake env lean` 退出码 0、0 error。
+> 注意：这 3 条是**一般形式**；把它们实例化到具体递归数据（$\psi:m\mapsto\pi(\Phi m)$、$\varphi:u\mapsto\pi(\Phi(su))$）仍是纸面层面。
 
 ## 尚未机器验证
 
-**$\sigma$ 存在性里唯一剩下的一步**：区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$
-（即把 level-1 可行性"$U'$"解包成"$\pi(\Phi(su))\in U'+C'$"）。
-纸面证明见 `P_THEOREM.md` §3；Lean 里的通用水准（`exists_lift_of_range_le`）已就位。
+~~$\sigma$ 存在性里唯一剩下的一步：区间包含~~ —— **2026-10-28 已机器验证其一般形式**（`PRecursionSigmaRange.lean`）。
+剩余：把一般形式实例化到具体递归数据（纸面 §3 已给出，Lean 未做）。
 （另有：递归迭代本身与 $O(n^4)$ 算法的形式化。）
 
 ## 数值对拍（独立于 Lean）

@@ -19,7 +19,8 @@
 | **`lift_admissible`**（`PRecursionLift.lean`）| **$({\le})$ 的构造步**：给定 $\sigma$，$U=T\sqcup(s+\sigma)''U'$ 可行且 $\dim U=\dim T+\dim U'$ |
 | **`exists_lift_of_range_le`**（`PRecursionSigma.lean`）| **$\sigma$ 存在性的可复用核心**：$\operatorname{range}g\le\operatorname{range}\psi\Rightarrow$ $g$ 沿 $\psi$ 提升 |
 
-**未做**：$\sigma$ 存在性中唯一剩下的区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$（解包 level-1 可行性），以及递归迭代本身。
+**已做（2026-10-28）**：区间包含的一般形式 $\operatorname{range}\varphi\le\operatorname{range}\psi$ 已在 `PRecursionSigmaRange.lean` 中机器验证（3 条，`lean` 退出码 0）。
+~~未做~~：解包 level-1 可行性），以及递归迭代本身。
 
 ### 5.2 数值
 
@@ -43,7 +44,8 @@
 | Lean 9 条（`PRecursion` + `PRecursionLift`）| 机器验证 |
 | `exists_lift_of_range_le`（`PRecursionSigma`）| 机器验证（$\sigma$ 存在性的通用核心）|
 | $({\le})$ 的构造（给定 $\sigma$）| 机器验证（`lift_admissible`）|
-| $({\le})$ 的 $\sigma$ 存在性 | 纸面已证，Lean **未做** |
+| $({\le})$ 的 $\sigma$ 存在性：**区间包含（一般形式）** | **机器验证**（`PRecursionSigmaRange.lean`，2026-10-28）|
+| $({\le})$ 的 $\sigma$ 存在性：**实例化到具体数据** | 纸面已证，Lean 未做 |
 | 数值对拍 | 精确验证（非证明）|
 | $q1$ 的复杂度 | **开放** |
 
