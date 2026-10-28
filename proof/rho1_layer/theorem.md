@@ -1275,3 +1275,18 @@ $$\boxed{\ \text{$c=1$ 的难度}=\text{"Grassmannian 上的 $\exists$ + 代数�
 
 本节只是**汇总**，不含新证明。$q1$ 仍开放；但"$\tau$ 量词已被消掉、$\gcd$ 判据可多项式执行"这一点，
 把 $q1$ 的难点**唯一地**定位到了 Grassmannian 搜索上 ✓。
+
+### 27.5 端到端检验（验证 ≠ 证明）
+
+[verify_bezout_equivalence.py](verify_bezout_equivalence.py) 在**随机仿射族**上直接对拍两条判据：
+
+$$(\mathrm{i})\ \exists\tau:\ \gcd(p_1(\tau,\cdot),\dots,p_m(\tau,\cdot))=1
+\qquad\text{vs}\qquad
+(\mathrm{ii})\ \exists D:\ \Phi_D(\tau)\ \text{在一般 }\tau\ \text{处行满秩}$$
+
+| 样本 | 一致 | 不一致 |
+|---|---|---|
+| 300（$m\in\{2,3\}$，$d\in\{1,2\}$，$j\in\{1,2\}$）| **300** | **0** |
+
+**局限（诚实）**：本测试取 $\mathcal A=\mathbb R^j$（无仿射约束）；带仿射约束的 $\mathcal A$ 情形
+等价于"$\Delta|_{\mathcal A}\not\equiv0$"，那正是 §17 陈述的形式，**未在测试中覆盖**。
