@@ -1,7 +1,7 @@
 # Dodig 2008（矩阵铅笔完成问题）对本项目的可用性
 
 > M. Dodig, *Matrix pencils completion problems*, Linear Algebra Appl. 428 (2008) 259–304。
-> 全文抽取：`workspace/dodig2008.txt`。本文只记**我们能用什么、缺什么**。
+> 全文抽取：`txt/dodig2008_matrix_pencils_completion.txt`。本文只记**我们能用什么、缺什么**。
 
 ## 1. 论文解决了什么
 

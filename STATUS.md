@@ -75,3 +75,16 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 主线逻辑自省 | 层程序 ⟹ $q1$ 的二选一；$q1$ 的"结"= $\mathrm{Bad}$ 是投影时的包含判定（$\forall\exists$）；**与次数无关**，只与 $W_0$ 是否唯一有关（$(3,1)$）| [workspace/q1_false/mainline_logic.md](workspace/q1_false/mainline_logic.md) |
 | 文献综述 | 四条线（设计算法/几何/铅笔-Kronecker/复杂度）+ "不要重复做"索引 + 待读清单 | [literature/notes/SURVEY_2026-10-28.md](literature/notes/SURVEY_2026-10-28.md) |
 | 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|
+
+---
+
+## 7. 下一步（已确定，按顺序）
+
+| 序 | 任务 | 完成判据 | 若成功的后果 |
+|---|---|---|---|
+| **1** | 用 Dodig 2008 的 Theorem 4 型条件（必要条件）检查：它是否已经把允许的 $\rho$ 钉死 | 写出 $\mathcal L(\lambda I-A)$ 在 $X/\mathcal J$ 上的型条件，与 §21 的 $\dim\beta(\mathcal H)=\rho-1$ 判据对照 | 若钉死 ⟹ 层判定多项式 ⟹ $q1$ 更可能"假" |
+| **2** | 补 T11：$m\ge3$ 的 syzygy 模 Hilbert 函数 | 证出 $\dim K_D=(m-1)(D+1)-d$ | $(k,1)$ 全部层闭环 |
+| **3** | 读 Emre–Hautus 1980（**尚未获得**）| 判断 $P\in\mathbf P$ 是否新结果 | 决定论文的贡献声明 |
+| **4** | T9：把 Löfberg 的 gadget 塞进 $\tau$ 的仿射约束 | 给出 Betweenness 到某层的归约 | $q1$ = 真 |
+
+> 1 与 2 是**数学**任务（可独立推进）；3 是**文献**任务（不改变数学，只改变措辞）；4 是**风险**任务（成则翻盘）。

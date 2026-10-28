@@ -1,7 +1,7 @@
 # Löfberg 2026 的 gadget 清单（可迁移的归约技术）
 
 > 论文：J. Löfberg, *Static output-feedback stabilization is NP-hard*, arXiv:2609.16886 (2026-09)。
-> 本文档只提取**可迁移的技术**，不复制论文内容。全文抽取：[`workspace/static_of.txt`](../../workspace/static_of.txt)。
+> 本文档只提取**可迁移的技术**，不复制论文内容。全文抽取：[`txt/lofberg2026_static_output_feedback.txt`](../txt/lofberg2026_static_output_feedback.txt)。
 
 ## 目标问题与结论
 
