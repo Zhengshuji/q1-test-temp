@@ -1,6 +1,6 @@
 # 负结果：S1 的可行性**不由** (rho, c, mu, nu) 决定
 
-> 2026-10-29。脚本：[probe_s1_invariants.py](probe_s1_invariants.py)（精确算术，4000 次采样）。
+> 2026-10-29。脚本：[probe_s1_invariants.py](../../proof/rho1_layer/probe_s1_invariants.py)（精确算术，4000 次采样）。
 
 ## 结果
 
