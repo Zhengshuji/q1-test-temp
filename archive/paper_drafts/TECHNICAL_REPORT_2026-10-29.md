@@ -156,3 +156,55 @@ $$\underbrace{\text{算术侧 }P\in\mathbf P}_{\text{已证 + Lean}}\quad+\quad
 \underbrace{\tau\text{ 量词已消（T11）}}_{\text{已证 + 对拍}}\quad+\quad
 \underbrace{(2,1)\text{ 层完整}}_{\text{已证}}\quad\Longrightarrow\quad
 \underbrace{q1\ \text{仍开放}}_{\text{缺 (i) 或 (ii)}}$$
+
+---
+
+## 附录 A. 摘要（可投稿版）
+
+> **最小阶线性功能观测器的算术侧与 $	au$ 量词的消除**
+>
+> 我们研究最小阶线性功能观测器（等价地，本文的 MIN-ROWS 问题）的判定问题。已知该问题的**存在性刻画**已完整
+> （Fernando 2026 的阶谱 + chart 参数化），但其**计算复杂度**仍开放。本文给出三组有完整证明的结果。
+>
+> **(1) 算术侧多项式性**：只满足代数条件（即本文的 $(5a)$）的最小维数 $ho_{ci}=P(T,B,U_0)$ 可在 $O(n^4)$ 内算出，
+> 依据是一步递归定理 $\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y',C',\Phi')$（两个方向都有证明），
+> 并在 Lean 4 中机器验证了 23 条引理（含递归两半、$\sigma$ 存在性、$\mathcal P$ 的定义与接口）。
+>
+> **(2) $	au$ 量词的消除**：固定 $(\mathcal U,\mathcal H)$ 后，谱条件可等价地写成"某个极大子式在仿射集 $\mathcal A$ 上不恒为零"，
+> 其判定是**系数比较**（多项式时间）。关键引理（T11）：若 $\gcd(p_1,\dots,p_m)=1$、$\deg\le d$，
+> 则存在 $D_0\le 2d(m-1)$ 使乘法映射 $\Phi_{D_0}$ 行满秩（对 $m$ 归纳；$m{=}2$ 用 Sylvester）。
+>
+> **(3) 一串否定结果**：4 个闭式、拟阵/TAP 归约、"可控性"刻画、以及**任何只看 $(\rho,c)$ 与秩型不变量的判据**
+> 都被显式反例否定（附精确证书）。
+>
+> **结论**：$q1$ 等价于"上述 constructible 集的非空性能否多项式判定"，或"能否编码一个 $\exists\mathbb R$-难问题"；
+> 两条都未解决。
+
+## 附录 B. 相关工作（按结论排列）
+
+| 文献 | 结论 | 与本项目的关系 |
+|---|---|---|
+| **Darouach** 1994 | 低阶功能观测器的经典存在条件（$q=r$ 情形）| 本问题的特例 |
+| **Fernando–Trinh–Jennings**, TAC 2010 | 与 $(5a)/(5b)$ **逐项相同**的 Condition 1/2 | 本问题的真身 |
+| **Fernando** 2026（arXiv:2609.33615, 2609.37992）| **阶谱完整刻画**、chart 参数化、铅笔形式、$\gcd$ 判据 | 覆盖了本文的 $\gcd$ 判据与阶谱观察；**无复杂度声明** |
+| **Varga**, MTNS 2004 | "最小维动态覆盖"的**低复杂度算法** | 说明相关的子问题已在 $\mathbf P$ |
+| **Emre–Hautus**, SICO 1980 | $(A,B)$-不变子空间的**多项式刻画** + supremal 的构造 | **只做 supremal**，不涉最小维数 ⟹ 本文 $P$ 的结果不被覆盖 |
+| **Wonham–Morse** 1972；**Warren–Eckberg** 1975 | 几何框架；可控性子空间维数由不变量决定 | 背景 |
+| **Blondel–Tsitsiklis** 2000 综述 | 区间约束镇定 NP-hard；无约束静态输出反馈当时开放 | 复杂度线 |
+| **Löfberg** 2026（arXiv:2609.16886）| **无约束静态输出反馈稳定化 NP-hard**（Betweenness 归约）| **否证了"数值型 ⟹ 易"的启发式**；提供可迁移 gadget |
+| **Dodig**, LAA 2008 | 铅笔**行/列补全**的 Kronecker 不变量可达集 = 有限条不等式 | 支撑"$(5b)$ 是 Kronecker 型条件"的看法 |
+
+## 附录 C. 证明细节索引
+
+| 结论 | 完整证明 | 验证 |
+|---|---|---|
+| $(5a)$ 的商形式 | [docs/02 A.0](../docs/02_theorems_proven.md) | — |
+| $(5b)$ 的秩上界（免费）| [proof/5b_upper_bound/](../proof/5b_upper_bound/README.md) | Lean + 数值 |
+| 一步递归（两方向）| [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) | Lean 23 条 |
+| $P\in\mathbf P$（$O(n^4)$）| [proof/p_is_polynomial/algorithm.md](../proof/p_is_polynomial/algorithm.md) | 对拍 |
+| $(2,1)$ 层完整判定 | [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §9–§13 | 1605/1605、423/423 |
+| **T11** | [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §27 | 195/195 |
+| Bézout 线性化 | §17 + §27 | 300/300、40/40 |
+| 定理 29.1（固定 $(\mathcal U,\mathcal H)$ 判据）| §29 | 200 例（0 mix）|
+| 可判定性 | §30 | — |
+| 否定结果 | [proof/refuted/](../proof/refuted/README.md)、[workspace/q1_false/S1_dimension_route_dead.md](../workspace/q1_false/S1_dimension_route_dead.md) | 精确证书 |
