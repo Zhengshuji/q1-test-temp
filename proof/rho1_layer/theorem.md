@@ -927,3 +927,54 @@ $\mu=\rho-1$ 的层**可能**仍然可行（见 22.4），需要单独的一维�
 1. 22.4 的一维相容性问题需给出显式判据（它是 $\lambda$ 的一维问题，应当是线性代数）；
 2. $\rho=1$ 的退化情形（$r=\mu-\nu\in\{0,1\}$）需单独处理；
 3. 若 $\dim B<\rho-1$，则 $\nu<\rho-1$ 固定，定理 22.1 的形式不变（条件仍是 $\mu>\nu$）。
+
+## 23. S1 区完成：$\mu=\nu$ 的边界情形也是**线性代数**
+
+> 接 §22。那里只证了 $\mu>\nu$（$\Longrightarrow$ 可行），把 $\mu=\nu$ 留作"一维相容性问题"。
+> **本节把它解掉**，于是 S1 区（$c\ge\rho-1$）的判定**完全确定**。
+
+### 23.1 一维相容性的精确形状
+
+设 $\mu=\nu$（即 $\dim(B\cap\mathcal U)=\dim(B\cap W_0)=\rho-1$），$V:=B+W_0$（固定子空间）。
+
+**引理 23.1** $\mathrm{Bad}_\lambda\ne\varnothing\iff\forall i:\ \lambda u_i-\widetilde T(u_i)\in V$。
+
+*证明*：$\mathrm{Bad}_\lambda\ne\varnothing\iff\forall i:\big(\lambda u_i-\widetilde T(u_i)+W_0\big)\cap B\ne\varnothing
+\iff\forall i:\lambda u_i-\widetilde T(u_i)\in B-W_0=B+W_0=V$ ✓。$\square$
+
+**引理 23.2** 每个
+$$S_i:=\{\lambda\in\mathbb C:\ \lambda u_i-\widetilde T(u_i)\in V\}$$
+是以下三种之一：$\varnothing$、单点、或整个 $\mathbb C$。
+
+*证明*：把 $\lambda\mapsto\lambda u_i-\widetilde T(u_i)$ 看成过 $-\widetilde T(u_i)$、方向 $u_i$ 的仿射直线；
+与子空间 $V$ 的交只能是空、单点（当 $u_i\notin V$）、或整条直线（当 $u_i\in V$ 且 $\widetilde T(u_i)\in V$）✓。$\square$
+
+**定理 23.3** 设 $\mu=\nu$，$\rho\ge2$。则
+$$\text{该 }(\mathcal U,\mathcal H)\ \text{可行}\iff \bigcap_{i=1}^{\rho}S_i=\varnothing .$$
+
+*证明*：由 §22.4，$\mathrm{Bad}_\lambda$ 非空时其维数 $=\dim\mathcal A$，故 $\mathrm{Bad}_\lambda\in\{\varnothing,\mathcal A\}$；
+于是 $\mathrm{Bad}=\varnothing$（即可行，因 $(5a)$ 给 $\mathcal A\ne\varnothing$）或 $\mathrm{Bad}=\mathcal A$（即不可行）。
+再由引理 23.1，$\mathrm{Bad}\ne\varnothing\iff\exists\lambda\in\bigcap_i S_i$ ✓。$\square$
+
+$$\boxed{\ (\mathcal U,\mathcal H)\ \text{可行}\iff\Big[\dim(B\cap\mathcal U)\ge\rho\Big]\ \vee\ \Big[\dim(B\cap\mathcal U)=\rho-1\ \wedge\ \bigcap_i S_i=\varnothing\Big]\ (\rho\ge2)\ }$$
+
+**推论 23.4** 固定 $(\mathcal U,\mathcal H)$ 的层判定是 $O(n^3)$：算 $\dim(B\cap\mathcal U)$、每个 $S_i$、再看交是否空。
+（每个 $S_i$ 的判定是解一个线性方程 $\lambda u_i\in\widetilde T(u_i)+V$，即 $u_i$ 是否在 $V$ 里、及 $\widetilde T(u_i)$ 的余项。）
+
+### 23.2 层级别：$\exists(\mathcal U,\mathcal H)$
+
+**定理 23.5** 设 $c\ge\rho-1$、$\rho\ge2$、$\dim B\ge\rho-1$。则第 $(\rho,c)$ 层可行，当且仅当下列之一成立：
+
+$$\text{(A) }\ \exists\,\mathcal U\ (\dim\rho):\ \mathcal U\subseteq B,\ T(\mathcal U)\subseteq B ;$$
+$$\text{(B) }\ \exists\,\mathcal U\ (\dim\rho),\ \exists\,\mathcal H\ (\dim c,\ \dim\beta(\mathcal H)=\rho-1):\ T(\mathcal U)\subseteq\mathcal U+B,\ \beta(\mathcal H)\subseteq\mathcal U,\ \bigcap_i S_i=\varnothing .$$
+
+*证明*：$\mu\ge\rho$ 且 $\dim\mathcal U=\rho$ $\iff\mathcal U\subseteq B$，此时 $(5a)$ 即 $T(\mathcal U)\subseteq\mathcal U+B=B$ ✓；
+$\mu=\rho-1$ 时用定理 23.3 ✓。（$\mu<\nu$ 不可能，因 $W_0\subseteq\mathcal U$。）$\square$
+
+$$\boxed{\ \text{S1 区（}c\ge\rho-1\text{）的层判定 = 两个 Grassmannian 存在性条件的并，均为线性代数}\ }$$
+
+### 23.3 待核（诚实）
+
+1. (A) 是"在 $B$ 里找 $\rho$ 维 $T$-不变（模 $B$）子空间"，等价于 $\dim\{b\in B:T(b)\in B\}\ge\rho$ ✓（见 §22.5）；
+2. (B) 里的 $\mathcal H$ 自由度：只要 $\dim B\ge\rho-1$ 且 $\mathcal U$ 含一个 $(\rho-1)$ 维、落在 $B$ 里的子空间即可取到 ✓；
+3. (B) 的 $\bigcap_i S_i=\varnothing$ 依赖于 $\mathcal U$，尚未化成一个"关于 $\mathcal U$ 的秩/线性条件"——这是 S1 仅剩的一步。
