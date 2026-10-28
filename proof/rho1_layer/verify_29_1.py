@@ -132,6 +132,8 @@ def main():
     rng = random.Random(2028)
     tested = mix = 0
     feas_cnt = infeas_cnt = 0
+    from collections import defaultdict
+    prof = defaultdict(lambda: [0, 0])
     for trial in range(200):
         d = rng.choice([3, 4])
         rho = 2 if d == 3 else rng.choice([2, 3])
@@ -146,6 +148,18 @@ def main():
         # beta: Q^c -> W0，恒等嵌入（tau_i 的第 k 个分量乘 e_k）
         beta = lambda tau: [sum(tau[k] * W0[k][i] for k in range(c)) for i in range(d)]
         rows_H = [beta(e(s, c)) for s in range(c)]
+        # kappa = dim ker，即 dim{(dtau,dlam) : dlam*u_i = beta(dtau_i) forall i}
+        # 用线性系统直接算：未知量 (tau_{i,k}, lam)，每个 i 给 d 个方程
+        vars_ = rho * c + 1
+        rows_sys = []
+        for i in range(rho):
+            for jj in range(d):
+                row = [Fr(0)] * vars_
+                for k in range(c):
+                    row[i * c + k] = -W0[k][jj]
+                row[rho * c] = U[i][jj]
+                rows_sys.append(row)
+        kappa = vars_ - AI.rank(rows_sys)
         succ = 0
         N = 12
         for _t in range(N):
@@ -162,6 +176,8 @@ def main():
             if cond_5b(rows, rho, d):
                 succ += 1
         tested += 1
+        key = (rho, min(m, rho), rho - 1, kappa)
+        prof[key][0 if succ == N else 1] += 1
         if succ == N:
             feas_cnt += 1
         elif succ == 0:
@@ -172,6 +188,14 @@ def main():
                 print(f"mix: d={d} rho={rho} m={m} eig={eig} 成功 {succ}/{N}")
     print(f"实例 {tested}：全可行 {feas_cnt}，全不可行 {infeas_cnt}，mix {mix}")
     print("mix = 0 => 与定理 29.1（Bad 仿射）一致（**验证，不是证明**）")
+    print("\n(rho, mu, nu, kappa) -> [全可行, 全不可行]：")
+    mixedkeys = 0
+    for k in sorted(prof):
+        f, i = prof[k]
+        if f and i:
+            mixedkeys += 1
+        print(f"  {k}: [{f}, {i}]" + ("   <== 两种都有" if (f and i) else ""))
+    print(f"\n(feasibility 是否被 (rho,mu,nu,kappa) 决定？分歧组合数 = {mixedkeys})")
 
 
 if __name__ == '__main__':

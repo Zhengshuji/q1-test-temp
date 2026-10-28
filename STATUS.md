@@ -70,7 +70,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | Q5 否决 | "可控性"刻画 $(5b)\iff$ 可控**是错的**（输入 $\beta(\mathcal H)\subseteq B$ 恒为零）；层判据只走铅笔形式 | [proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8 |
 | $(k,1)$ 判定 | **Bézout 线性化**：层可行 $\iff$ 某个极大子式在 $\mathcal A$ 上不恒为零（系数比较）——引理 17.2 的 **m=2 已证**（rank = D+max deg +1）；m≥3 缺 syzygy 计算| [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §17 |
 | $(5b)$ 拆分 | $(\mathrm{b})$ 秩上界 = 系数比较 [已证]；$(\mathrm{a})$ 秩下界需 T11；充分判据（两子式互素）[已证] | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §20 |
-| **S1 维数路线已死** | 可行性**不由** $(\rho,c,\mu,\nu)$ 决定（$(3,1,1,0)$：354 可行 / 160 不可行）⟹ 只剩 Q-C1 或硬度两条路 | [workspace/q1_false/S1_dimension_route_dead.md](workspace/q1_false/S1_dimension_route_dead.md) |
+| **S1 维数路线已死（加细版）** | 可行性**不由** $(\rho,c,\mu,\nu)$ 决定，也**不由** $(\rho,\mu,\nu,\kappa)$ 决定（4 组全部分歧）⟹ 秩型不变量都不够；只剩 constructible 集判定或硬度 | [workspace/q1_false/S1_dimension_route_dead.md](workspace/q1_false/S1_dimension_route_dead.md) |
 | **S1 充要判据被推翻** | $\dim K\ge\rho$ 的"充要"形式被精确反例反驳（$n{=}4,\rho{=}2,c{=}1$）；只剩**充分方向**（定理 22.1 + 单调性）| [proof/refuted/S1_criterion_iff.md](proof/refuted/S1_criterion_iff.md) |
 | $(\rho,c)$ 判据 | **$\dim\beta(\mathcal H)=\rho-1$ ⟹ 层判定 = 维数比较**（[已证] 定理 21.4/推论 21.5）；覆盖 $(2,1)$、$(3,2)$、$c\ge\rho-1$ | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §21 |
 | $c=1$ 总览 | T1–T11、$(2,1)$ 完整可判、$(k\ge3,1)$ 只差一个 Hilbert 函数 | [proof/layer_program/](proof/layer_program/README.md) |
