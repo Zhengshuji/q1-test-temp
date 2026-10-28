@@ -1113,6 +1113,16 @@ $$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \te
 > 说明抽象模型不是真实几何的有效代理（它不自动满足 5b_upper_bound）。
 >
 > **结论：§22–§25 的定理（尤其定理 24.3 / 25.3）目前标记为 [待核]，不得引用。**
+>
+> **v2 验证结果（2026-10-28 晚）**：[verify_s1.py](verify_s1.py) 已按正确的 $(5a)$（$T(\mathcal U)\subseteq\mathcal U$）
+> 重建抽象模型，并把 $\tau$ 限制在 $\mathcal A$ 内、两个方向都查秩条件。结果仍与定理**系统性不一致**：
+> 判据为真的 112 例里 80 例"不可行"、判据为假的 19 例里 11 例"可行"。
+> 对一个 $\rho=2,c=1$ 的手算例子（$T|_{\mathcal U}=\mathrm{id}$、$\tau=0$）可以直接看到
+> $\lambda u-u$ 在 $\lambda=1$ 处退化 ⟹ $(5b)$ 应当失败；但脚本判定"可行" ⟹ **脚本的 $\mathrm{cond\_5b}$ 仍有 bug**
+> （最可能在 $\mathrm{minors\_pencil}$ 的 $(\rho+1)$ 子式分支或行列式展开）。
+>
+> **下一步（明确）**：先用一个 $3\times3$ 的手算例子把 $\mathrm{cond\_5b}$ 校准，再重跑；
+> 在脚本校准前，§22–§25 **一律视为猜想**。
 > 正确做法：在**真实实例** $(A,C,L_0)$ 上验证（用 `tools/verification/c164_trusted_baseline.py` 的精确判据），
 > 或按 $T(\mathcal U)\subseteq\mathcal U$ 重做推导。
 

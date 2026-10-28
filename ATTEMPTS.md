@@ -7,7 +7,7 @@
 
 | # | 研究方向 | 文件 | 状态 | 一句话 |
 |---|---|---|---|---|
-| **L1** | **S1：容器唯一区的判定**（$c\ge\rho-1$）：$\exists(\mathcal U,\mathcal H)$ 使 $(5a)$、$\dim\beta(\mathcal H)=\rho-1$、$\dim\mathrm{Bad}<\dim\mathcal A$ | [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)、[theorem.md §21–§22](proof/rho1_layer/theorem.md) | **主攻** | 定理 22.1 已证 ($\dim(B\cap\mathcal U)\ge\rho\Rightarrow$ 可行)；剩 $\mu=\nu$ 的一维相容性 |
+| **L1** | **S1：容器唯一区的判定**（$c\ge\rho-1$）| [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)、[theorem.md §21–§25](proof/rho1_layer/theorem.md) | **待核** | 已写出定理 22.1/23.3/24.3/25.3，但 (5a) 形式曾写错（已更正为 $T(\mathcal U)\subseteq\mathcal U$），且 verify_s1.py 与定理系统性不一致 ⟹ **§22–§25 一律视为猜想**，下一步先校准验证脚本 |
 | **L2** | **复杂度的核心**：把"$\exists\tau$ 使 $\gcd=1$"化成**有限检验**（= T11 的推广；文献里无人做过） | [theorem.md §17–§19](proof/rho1_layer/theorem.md) | 进行中 | $m=2$ 已证；$m\ge3$ 缺 syzygy Hilbert 函数 |
 | **L3** | **算术侧收尾**：$P\in\mathbf P$ 的 Lean 补全（$\sigma$）+ Emre–Hautus 参数化备选 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md) | 收尾 | 文献未覆盖（Emre–Hautus 只做 supremal）|
 | **L4** | **硬度候选**：Löfberg gadget 迁移（Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 备用 | 风险高、收益大，等 L1/L2 有结论再动 |
