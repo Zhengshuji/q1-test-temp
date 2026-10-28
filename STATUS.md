@@ -98,6 +98,10 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 ---
 
+## 7.5 技术报告
+
+[archive/paper_drafts/TECHNICAL_REPORT_2026-10-29.md](archive/paper_drafts/TECHNICAL_REPORT_2026-10-29.md)：已证、已否定、剩余内容的一份自包含汇总（推荐先读）。
+
 ## 8. $q1$ 的**证明支撑状态**（2026-10-29 汇总，不含任何实验替代）
 
 ### 已证（可用于论文）
