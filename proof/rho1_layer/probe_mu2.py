@@ -180,9 +180,56 @@ def cond_5b_rows(rows):
     return len(g) == 1 and g[0] != 0
 
 
+def main_mu1():
+    """mu = 1：E 是 1 维（tau 只能沿一条线动），d = 3 与 d = 4 两种构型。"""
+    rng = random.Random(112233)
+    for d in (3, 4):
+        found_n = none_n = 0
+        for inst in range(120):
+            while True:
+                U = AI.row_basis([[Fr(rng.randint(-3, 3)) for _ in range(d)] for _ in range(5)])
+                if len(U) == 3:
+                    break
+            a = [sum(Fr(rng.randint(-3, 3)) * U[i][k] for i in range(3)) for k in range(d)]
+            if not any(a):
+                continue
+            w = [a[k] * Fr(rng.randint(-2, 2) or 1) for k in range(d)]
+            T = [[Fr(rng.randint(-3, 3)) for _ in range(3)] for _ in range(3)]
+            found = False
+            for _t in range(60):
+                rows = []
+                for i in range(3):
+                    s_i = Fr(rng.randint(-4, 4))
+                    ci = [sum(T[i][j] * U[j][k] for j in range(3)) + s_i * a[k] for k in range(d)]
+                    rows.append((U[i], ci))
+                rows.append(([Fr(0)] * d, list(w)))
+                polys = []
+                for rs in itertools.combinations(range(4), 3):
+                    for cs in itertools.combinations(range(d), 3):
+                        M = [[[-rows[i_][1][j], rows[i_][0][j]] for j in cs] for i_ in rs]
+                        v = det_poly(M)
+                        if not (len(v) == 1 and v[0] == 0):
+                            polys.append(v)
+                if not polys:
+                    continue
+                g = polys[0]
+                for q in polys[1:]:
+                    g = pgcd(g, q)
+                if len(g) == 1 and g[0] != 0:
+                    found = True
+                    break
+            if found:
+                found_n += 1
+            else:
+                none_n += 1
+        print(f"mu=1, d={d}: 找到好配置 {found_n}；60 次全失败 {none_n}")
+
+
 if __name__ == '__main__':
     import sys as _s
-    if len(_s.argv) > 1 and _s.argv[1] == 'd4':
+    if len(_s.argv) > 1 and _s.argv[1] == 'mu1':
+        main_mu1()
+    elif len(_s.argv) > 1 and _s.argv[1] == 'd4':
         main_d4()
     else:
         main()
