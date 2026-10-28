@@ -101,7 +101,9 @@ def main():
     const_in_all_fail = 0
     nonconst_in_all_fail = 0
     examples = []
-    for trial in range(400):
+    import os
+    NT = int(os.environ.get('NTRIALS', '400'))
+    for trial in range(NT):
         d = rng.choice([4, 5])
         rho = rng.choice([2, 3])
         U = AI.row_basis([[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(rho + 2)])[:rho]
