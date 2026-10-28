@@ -1357,3 +1357,49 @@ $$\boxed{\ \text{定理 29.1 是"验证器"，不是"搜索器"：给定 }(\math
 $$\textbf{结果：200 个实例 —— 全可行 110、全不可行 90、mix 0}\ \checkmark$$
 
 （若 $W_0$ 取成坐标超平面，则 200/200 全不可行 —— 这解释了为什么早期随机抽样看不到可行样本 ✗，也说明**构造**是必要的 ✓。）
+
+## 30. 层判定是**可判定的**（有限签名分解），但复杂度仍未知
+
+> 本节给一个**可证但有局限**的结论：把层判定化成有限多个"带指定秩签名"的存在性问题。
+> 它的价值是**可判定性**（Q-C1 不是不可判定的），缺点是**不给多项式算法** ✗。
+
+### 30.1 层判定只依赖有限多个整数
+
+固定 $(\rho,c)$。对候选 $\mathcal V=\operatorname{row}L$（$\dim\mathcal V=\rho+c$，$\mathcal V\supseteq\operatorname{row}L_0$）定义**签名**
+$$\Sigma(\mathcal V):=\big(\operatorname{rank}[L;CA;C],\ \operatorname{rank}[L;\mathcal J],\
+\operatorname{rank}[LA;L;CA;C],\ \operatorname{rank}[\lambda L-LA;CA;C]\ (\lambda\ \text{符号}),\
+\operatorname{rank}[H A;\mathcal J],\ \ldots\big)$$
+即所有出现过的、由 $L$（与 $L_0$、$A$、$C$ 的固定数据）拼出的矩阵的秩。
+
+**引理 30.1** 以下每条都只是 $\Sigma$ 的函数：
+$$\rho=\dim\pi(\mathcal V),\quad c=\dim(\mathcal V\cap\mathcal J),\quad \nu=\dim\beta(\mathcal H),\quad
+\dim\mathcal A,\quad \dim\mathrm{Bad}.$$
+*证明*：$\rho=\operatorname{rank}[L;CA;C]-j$、$c=\dim L+j-\operatorname{rank}[L;\mathcal J]$ ✓；
+$\nu=\operatorname{rank}[HA;\mathcal J]-j$ ✓；而 $\mathcal A$ 与 $\mathrm{Bad}$ 的方向空间都由 $\beta$ 与 $\widetilde T$ 的像给出，
+其维数是上述秩的显式组合 ✓（§22.1 的公式）；$\mathrm{Bad}$ 仿射（定理 29.1）时 $\dim\mathrm{Bad}$ 亦然 ✓。$\square$
+
+**推论 30.2** 层判定 $=\exists\mathcal V$ 使 $\Sigma(\mathcal V)\in\mathbb N^{k}$ **取某个有限集合** $S$ 里的值。
+（因 $\Sigma$ 的各分量有界 ✓。）
+
+### 30.2 可判定性
+
+**定理 30.3** 对每个固定的 $(\rho,c)$，层判定可判定（在可计算意义下）。
+
+*证明*：由推论 30.2，层判定是有限个命题
+$$P_\sigma:=``\exists\mathcal V:\ \Sigma(\mathcal V)=\sigma\ \text{且}\ (5a)\ \text{且}\ \nu=\rho-1\ \text{且}\ \dim\mathrm{Bad}<\dim\mathcal A"$$
+的析取 ✓。每个 $\Sigma(\mathcal V)=\sigma$ 与 $(5a)$ 都是 $\mathcal V$ 的**秩条件**（多项式方程与 $\ne0$ 条件）✓，
+故 $P_\sigma$ 是 $\mathbb C$ 上一个**构造ible 集**的非空性问题 ✓ —— 由 Chevalley–Tarski（$\mathbb C$ 上的量词消去）可判定 ✓。$\square$
+
+$$\boxed{\ q1\ \text{的"是否可判定"}=是；\text{但上面的判定是}\ \exists\mathbb C\text{-消去，复杂度未知}\ }$$
+
+### 30.3 为什么这不等于 $q1$
+
+- 定理 30.3 只保证**可判定** ✓，不保证多项式 ✗ —— 量词消去的复杂度可以是指数级 ✗；
+- $q_{\min}=\min\{\rho+c\}$ 需要对 $O(n^2)$ 个 $(\rho,c)$ 各判一次 ✓，这不改变上一条 ✗；
+- **要证 $q1$ = 假**，必须把 $P_\sigma$ 的非空性化成**多项式时间**的秩/线性条件 ✗ —— 这才是缺口 ✓；
+- **要证 $q1$ = 真**，必须找到某个 $(\rho,c)$ 使 $P_\sigma$ 编码一个 $\exists\mathbb R$-难问题 ✗ —— 同样未做 ✓。
+
+### 30.4 诚实标注
+
+本节**没有**推进复杂度问题 ✗；它只是把"层判定是 $\exists\mathbb C$-型、因而可判定"这一点写下来 ✓，
+从而明确 $q1$ 的真正内容是**复杂度**而不是可判定性 ✓。
