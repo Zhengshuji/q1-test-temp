@@ -104,3 +104,9 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > **2026-10-28 深夜（重要）**：本项目曾把 S1 区（$c\ge\rho-1$）的充要判据写成 $\dim K\ge\rho$（$K=\{b\in B:T(b)\in B\}$），
 > **已被精确反例反驳**（[proof/refuted/S1_criterion_iff.md](../proof/refuted/S1_criterion_iff.md)）。仍成立的只有**充分方向**（定理 22.1）。
 > 教训：维数计数只能给单向结论，把"$\dim\mathrm{Bad}<\dim\mathcal A$"的逆否当充要是错的。
+
+> **2026-10-29 进展（L2 的 T11 闭合）**：定理 27.2（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §27）**证明了**
+> 引理 17.2 的 $m\ge3$ 情形：$\gcd=1$ $\Rightarrow$ 存在 $D_0\le 2d(m-1)$ 使乘法映射 $\Phi_D$ 行满秩（对 $m$ 归纳；$m{=}2$ 用 Sylvester）。
+> 于是 [精确验证 195/195]。
+> **由此**：$\tau$ 量词在**每个固定** $(\mathcal U,\mathcal H)$ 上被消掉（"某个极大子式在 $\mathcal A$ 上不恒为零"，系数比较，多项式）。
+> **但**：层的可行性还需要 $\exists(\mathcal U,\mathcal H)$（Grassmannian 上），那一步仍未解决 ⟹ **$q1$ 仍开放**。

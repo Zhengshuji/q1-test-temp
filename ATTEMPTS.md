@@ -8,7 +8,7 @@
 | # | 研究方向 | 文件 | 状态 | 一句话 |
 |---|---|---|---|---|
 | **L1** | **S1：容器唯一区的判定**（$c\ge\rho-1$）| [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)、[theorem.md §21–§25](proof/rho1_layer/theorem.md) | **判据被推翻** | 充要判据（$\dim K\ge\rho$）**被精确反例反驳**（[proof/refuted/S1_criterion_iff.md](proof/refuted/S1_criterion_iff.md)，$n{=}4,\rho{=}2,c{=}1$）。仍是主导方向，但只剩**充分条件**（定理 22.1 + 单调性）；下一步：找真正的充要判据 |
-| **L2** | **复杂度的核心**：把"$\exists\tau$ 使 $\gcd=1$"化成**有限检验**（= T11 的推广；文献里无人做过） | [theorem.md §17–§19](proof/rho1_layer/theorem.md) | 进行中 | $m=2$ 已证；$m\ge3$ 缺 syzygy Hilbert 函数 |
+| **L2** | **$\tau$ 量词的消除**（T11）| [theorem.md §17–§19, §27](proof/rho1_layer/theorem.md) | **完成** | 定理 27.2 证明 $m\ge3$（归纳 + 单调性，界 $2d(m-1)$）；[精确验证 195/195]。$\tau$ 量词 = 系数比较（多项式）✓。**剩**：$\exists(\mathcal U,\mathcal H)$ 的 Grassmannian 量词 |
 | **L3** | **算术侧收尾**：$P\in\mathbf P$ 的 Lean 补全（$\sigma$）+ Emre–Hautus 参数化备选 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md) | 收尾 | 文献未覆盖（Emre–Hautus 只做 supremal）|
 | **L4** | **硬度候选**：Löfberg gadget 迁移（Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 备用 | 风险高、收益大，等 L1/L2 有结论再动 |
 

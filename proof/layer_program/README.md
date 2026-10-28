@@ -38,7 +38,7 @@ $$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=k\quad\forall\lambda\iff\t
 | T8 | $(2,1)$，$w=0$：该 $(\mathcal U,\mathcal H)$ **恒不可行**（首一二次必有根）| [已证] | 定理 9.12 |
 | T9 | Bézout 线性化：$\exists\tau:\rank\Phi_D(\tau)$ 满 $=$ 存在极大子式在 $\mathcal A$ 上不恒零 | [已证]（⟸ 方向）| 引理 17.1 |
 | T10 | $m=2$ 时 $\rank\Phi_D=D+\max\deg q_j+1$ ⟹ $\gcd=1\Rightarrow$ 行满秩（$D\ge d$）| [已证] | 定理 18.1/推论 18.2 |
-| T11 | $m\ge3$ 的同款断言 | **[待证]**；[精确验证 192/192] | §19 |
+| T11 | $m\ge3$ 的同款断言 | **[已证]** 定理 27.2（对 $m$ 归纳 + 单调性；界 $2d(m-1)$）；[精确验证 195/195] | §27 |
 
 ---
 
