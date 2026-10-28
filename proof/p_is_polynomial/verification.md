@@ -64,3 +64,7 @@ python tools/p_algorithm/c195_P_q.py --n 5
 | `inducedQuotient` / `inducedQuotient_mkQ` / `inducedQuotient_map_T_le`（`PRecursionInduced.lean`）| **机器验证**：level-1 映射 $\Phi'$ 的良定义 + 定义性质 + $T'\subseteq C'$ |
 | `exists_correction_pointwise`（`PRecursionSigmaPoint.lean`）| **机器验证**：$\sigma$ 的逐点校正（线性化未做）|
 | `step_le`（`PRecursionStep.lean`）| **机器验证**：一步递归 $({\le})$ 半（无 $\sigma$）|
+
+> **注（2026-10-29）**：$({\ge})$ 半（level-0 可行 => level-1 可行 + 维数不等式）**早已机器验证**：
+> `admissible_image`（结构性）+ `dim_lower_quotient`（维数）。所以 Lean 里"一步递归"的两半都齐了；
+> 剩下的是把两半**组装成关于 $\mathcal P$ 的等式**（需要先形式化 $\mathcal P$ 的定义与最小性）。
