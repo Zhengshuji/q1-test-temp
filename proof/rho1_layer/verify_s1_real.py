@@ -25,26 +25,85 @@ sys.path.insert(0, 'tools/exact_linalg')
 import audit_independent as AI
 
 
+def mm(X, Y):
+    """矩阵乘：X (r x k) * Y (k x c)，全部用本文件的局部实现，避免外部约定差异。"""
+    r = len(X); k = len(Y); c = len(Y[0]) if Y else 0
+    return [[sum(X[i][t] * Y[t][j] for t in range(k)) for j in range(c)] for i in range(r)]
+
+
+def _rref(M):
+    M = [row[:] for row in M]
+    r = len(M); c = len(M[0]) if M else 0
+    piv = []
+    i = 0
+    for j in range(c):
+        p = None
+        for t in range(i, r):
+            if M[t][j] != 0:
+                p = t
+                break
+        if p is None:
+            continue
+        M[i], M[p] = M[p], M[i]
+        pv = M[i][j]
+        M[i] = [x / pv for x in M[i]]
+        for t in range(r):
+            if t != i and M[t][j] != 0:
+                f = M[t][j]
+                M[t] = [a - f * b for a, b in zip(M[t], M[i])]
+        piv.append(j)
+        i += 1
+        if i == r:
+            break
+    return M, piv
+
+
+def rbasis(M):
+    if not M:
+        return []
+    R, piv = _rref(M)
+    return [R[i] for i in range(len(piv))]
+
+
+def nullspace(M):
+    """{x : M x = 0} 的基（每个是长度 n 的向量）。"""
+    if not M:
+        return []
+    R, piv = _rref(M)
+    n = len(M[0])
+    free = [c for c in range(n) if c not in piv]
+    out = []
+    for f in free:
+        v = [Fr(0)] * n
+        v[f] = Fr(1)
+        for i, pc in enumerate(piv):
+            v[pc] = -R[i][f]
+        out.append(v)
+    return out
+
+
+def inspan(basis, v):
+    if not basis:
+        return all(x == 0 for x in v)
+    return len(rbasis([r[:] for r in basis] + [v[:]])) == len(rbasis([r[:] for r in basis]))
+
+
 def data(A, C, L0):
-    n = AI.cols(A)
-    J = AI.row_basis(AI.vstack([C, AI.mul(C, A)]))
-    JA = AI.row_basis(AI.mul(J, A))
-    S1 = AI.row_basis(J + JA)                 # J + JA
-    # A^{-1}(J + JA)：{x : xA ∈ J+JA}，即解 (xA) 的坐标属于 S1
-    # 用行向量：条件 = x * A 属于 S1 张成的行空间
-    # 求解 nullspace(A * (I - Proj_{S1})) 更方便：x A ∈ S1 ⟺ x 在 S1 A^{-T} 的核之外
-    # 直接做法：xA ∈ S1 ⟺ 对 S1 的正交补里的每个 q， <xA, q> = 0 ⟺ <x, A q> = 0
-    Qs = AI.nullspace(S1)                     # S1 的正交补（向量 q，S1 q = 0）
+    n = len(A)
+    CA = mm(C, A)
+    J = rbasis(C + CA)                                  # J = row[C; CA]
+    JA = rbasis(mm(J, A))                               # J A
+    S1 = rbasis([r[:] for r in J] + [r[:] for r in JA])  # J + J A
+    # {x : x A in S1}：对 S1 的正交补中每个 q，<x A, q> = <x, A q> = 0
+    Qs = nullspace(S1)
     if Qs:
-        # x A in S1  <=>  对每个 q in S1^⊥: <x A, q> = 0  <=>  <x, A q> = 0
-        eqs = [[sum(A[i][k] * q[i] for i in range(n)) for k in range(n)] for q in Qs]
-        preA = AI.nullspace(eqs)
+        eqs = [[sum(A[i][k] * q[k] for k in range(n)) for i in range(n)] for q in Qs]
+        preA = nullspace(eqs)
     else:
         preA = [[Fr(1) if k == i else Fr(0) for k in range(n)] for i in range(n)]
-    S = AI.row_basis([r for r in preA if AI.in_span(S1, r)])   # (J+JA) ∩ A^{-1}(J+JA)
-    j = len(J)
-    K = AI.row_basis([r for r in S])           # 作为 C^n 里的子空间，dim K = dim S - j
-    return dict(n=n, J=J, JA=JA, S=S, j=j, dK=len(S) - j, U0=AI.row_basis(L0))
+    S = rbasis([r for r in preA if inspan(S1, r)])       # (J+JA) ∩ A^{-1}(J+JA)
+    return dict(n=n, J=J, JA=JA, S=S, j=len(J),
+                dK=len(S) - len(J), U0=rbasis(L0), U0S=all(inspan(S, r) for r in rbasis(L0)))
 
 
 def make_L(D, L0, Urows, rng=None):
@@ -64,24 +123,26 @@ def main():
         L0 = [[Fr(rng.randint(-1, 1)) for _ in range(n)]]
         try:
             D = data(A, C, L0)
-        except Exception:
+        except Exception as ex:
             skipped += 1
+            if skipped <= 3:
+                print("  skip:", type(ex).__name__, ex)
             continue
         if D['j'] == 0 or D['j'] >= n:
             skipped += 1
             continue
         rho = rng.choice([2, 3]) if D['dK'] >= 3 else 2
-        # 判据
-        crit = (D['dK'] >= rho) and all(AI.in_span(D['S'], r) for r in AI.row_basis(L0))
+        # 判据（命题 26.2）
+        crit = (D['dK'] >= rho) and D['U0S']
         if crit:
             # 构造：在 S 中取 rho 个与 J 独立的向量 + row L0
-            cand = [r[:] for r in AI.row_basis(L0)]
+            cand = [r[:] for r in rbasis(L0)]
             for r in D['S']:
-                if not AI.in_span(D['J'], r):
-                    cand = AI.row_basis(cand + [r])
-                if len(cand) - len(AI.row_basis(L0)) >= rho:
+                if not inspan(D['J'], r):
+                    cand = rbasis(cand + [r])
+                if len(cand) - len(rbasis(L0)) >= rho:
                     break
-            L = AI.row_basis(cand)
+            L = rbasis(cand)
             a = AI.cond_5a_orig(A, C, L)
             b = AI.cond_5b_orig(A, C, L)
             nI += 1
@@ -92,12 +153,12 @@ def main():
         else:
             found = False
             for _k in range(8):
-                cand = [r[:] for r in AI.row_basis(L0)]
+                cand = [r[:] for r in rbasis(L0)]
                 tries = 0
-                while len(cand) - len(AI.row_basis(L0)) < rho and tries < 40:
+                while len(cand) - len(rbasis(L0)) < rho and tries < 40:
                     v = [Fr(rng.randint(-1, 1)) for _ in range(n)]
                     if any(v):
-                        cand = AI.row_basis(cand + [v])
+                        cand = rbasis(cand + [v])
                     tries += 1
                 L = cand
                 if AI.cond_5a_orig(A, C, L) and AI.cond_5b_orig(A, C, L):

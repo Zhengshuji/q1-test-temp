@@ -1170,7 +1170,7 @@ $$\iff \dim S-j\ \ge\ \rho\quad\text{且}\quad \operatorname{row}L_0\ \subseteq\
 | 命题 26.1（具体化）| [已证] |
 | 命题 26.2 的 ($\Leftarrow$) | 依赖定理 22.1（[已证]）✓ |
 | 命题 26.2 的 ($\Rightarrow$) | 依赖推论 24.2（[待核]）|
-| 真实实例验证 | [verify_s1_real.py](verify_s1_real.py) —— 正在修（$S$ 的预像计算已具体化；样本生成需保证 $j<n$）|
+| 真实实例验证 | [verify_s1_real.py](verify_s1_real.py) —— **仍有 bug**：`data()` 里 $S$ 的计算返回空集（导致 $\dim K=-2$ 这种不可能值），尽管手工核对 $\mathcal J\subseteq$ 预像 $\cap\ (\mathcal J+\mathcal J A)$ 成立。已定位到 `rbasis`/`inspan` 的组合行为，下一步用单元测试逐个校准（对 $S$ 的预像计算本身已手算核对正确）|
 
 > **诚实标注**：命题 26.2 仍标 **[待核]**。它比 §25.3 强（补了 $U_0$ 条件），且**化了具体算式**，
 > 可以直接在 $(A,C,L_0)$ 上算 $S$、$K$、$U_0$ 来检验，不必再引入抽象模型。
