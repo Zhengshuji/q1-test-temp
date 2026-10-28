@@ -183,6 +183,7 @@ def main():
     # 枚举所有 4 维子空间（RREF 唯一表示）
     count_type = 0
     count_feas = 0
+    all_valid = []
     examples = []
     for pivots in itertools.combinations(range(n), 4):
         free = [c for c in range(n) if c not in pivots]
@@ -209,12 +210,18 @@ def main():
             if not cond_5a(L, A, C):
                 continue
             count_type += 1
-            if cond_5b(L, A, C, n):
+            b5 = cond_5b(L, A, C, n)
+            if b5:
                 count_feas += 1
                 if len(examples) < 2:
                     examples.append(L)
+            all_valid.append([[int(x) % P for x in r] for r in L] + [[1 if b5 else 0]])
     print(f"  满足 (5a) 且类型 (3,1)、V ⊇ row L0 的子空间: {count_type}")
     print(f"  其中 (5b) 成立: {count_feas}")
+    import json as _json
+    io.open('proof/rho1_layer/f3_18_candidates.json', 'w', encoding='utf-8', newline='\n').write(
+        _json.dumps(all_valid, ensure_ascii=False))
+    print(f"  已缓存 {len(all_valid)} 个候选到 proof/rho1_layer/f3_18_candidates.json")
     if count_feas:
         print("  => 该实例的层**可行** ⟹ C31 的候选反例被推翻 ✓")
         for L in examples:
