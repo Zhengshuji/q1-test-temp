@@ -1123,6 +1123,13 @@ $$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \te
 >
 > **下一步（明确）**：先用一个 $3\times3$ 的手算例子把 $\mathrm{cond\_5b}$ 校准，再重跑；
 > 在脚本校准前，§22–§25 **一律视为猜想**。
+>
+> **更新（校准结果）**：`cond_5b` 已用两个手算例子校准通过——
+> *(a)* 全退化例子判 False ✓；*(b)* 正例（两行互为"λx−y"、第三行 −e₁，3×3 子式恒零）判 True ✓。
+> 所以 bug 不在 `cond_5b`，而在脚本的**实例构造**（`T`/`U`/`A` 的生成）或定理本身。
+> 手算最小反例（$B=\langle e_1,e_2\rangle$、$U=\langle e_1,e_3\rangle$、$T=I$、$\tau\in\mathcal A$）直接验证：
+> $\lambda=1$ 时三行都落在 $W_0=\langle e_1\rangle$ 里 ⟹ 秩 1 < 2 ⟹ $(5b)$ 失败 ⟹ **不可行** ✓ 与定理一致。
+> 故定理仍未被推翻，但**验证脚本必须先修好构造**才能作为证据。
 > 正确做法：在**真实实例** $(A,C,L_0)$ 上验证（用 `tools/verification/c164_trusted_baseline.py` 的精确判据），
 > 或按 $T(\mathcal U)\subseteq\mathcal U$ 重做推导。
 
