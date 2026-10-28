@@ -36,5 +36,6 @@ wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$P
 
 ## 风险
 
-- 文献：**Emre–Hautus (1980)** 未读，可能已有同类算法 ⟹ 新颖性待核（[docs/03](../../docs/03_theorems_cited.md) 引用 5）。
+- 文献：**Emre–Hautus (1980) 已读**（[REFERENCES](../../literature/REFERENCES.md) #20）：它只给 **supremal**（最大）$(A,B)$-不变子空间的多项式刻画与构造，**不涉及最小维数** ⟹ 本命题（最小维数 $P$）**不被抢占** ✓。
+  但它的 Thm 3.1 参数化了所有 $(A,B)$-不变子空间，是 $P$ 的**另一条**可能算法路线（未做）。
 - Lean：$\sigma$ 存在性未形式化（缺口在 [verification.md](verification.md) 写明）。
