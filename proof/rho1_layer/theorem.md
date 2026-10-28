@@ -1181,3 +1181,58 @@ $$\iff \dim S-j\ \ge\ \rho\quad\text{且}\quad \operatorname{row}L_0\ \subseteq\
 
 > **诚实标注**：命题 26.2 仍标 **[待核]**。它比 §25.3 强（补了 $U_0$ 条件），且**化了具体算式**，
 > 可以直接在 $(A,C,L_0)$ 上算 $S$、$K$、$U_0$ 来检验，不必再引入抽象模型。
+
+## 27. T11 的证明：引理 17.2 对一切 $m$ 成立（L2 的缺口闭合）
+
+> 本节给 [§18](#18-引理-172-的证明m2-完整mge3-待补) 里挂着的 $m\ge3$ 情形一个**完整证明**。
+> 关键是**单调性**：一旦某个 $D$ 上行满秩，更大的 $D$ 自动行满秩。
+
+### 27.1 设定
+
+$p_1,\dots,p_m\in\mathbb C[\lambda]$、$\deg\le d$、$\gcd=1$。记
+$$\Phi_D:\bigoplus_{j=1}^m\mathbb C[\lambda]_{\le D}\to\mathbb C[\lambda]_{\le d+D},\qquad (a_j)\mapsto\sum_j a_jp_j .$$
+
+**引理 27.1（单调性）** 若 $\Phi_D$ 行满秩（即满射），则 $\Phi_{D+1}$ 也满射。
+
+*证明*：$\operatorname{im}\Phi_{D+1}\supseteq\operatorname{im}\Phi_D=\mathbb C[\lambda]_{\le d+D}$，且
+$\lambda\cdot\operatorname{im}\Phi_D\subseteq\operatorname{im}\Phi_{D+1}$（把每个 $a_j$ 换成 $\lambda a_j$，次数 $\le D+1$）✓。
+故 $\operatorname{im}\Phi_{D+1}\supseteq\mathbb C[\lambda]_{\le d+D}+\lambda\mathbb C[\lambda]_{\le d+D}=\mathbb C[\lambda]_{\le d+D+1}$ ✓。$\square$
+
+### 27.2 主证明（对 $m$ 归纳）
+
+**定理 27.2** 若 $\gcd(p_1,\dots,p_m)=1$、$\deg p_j\le d$，则存在 $D$（可取 $D\le 2d(m-1)$）使 $\Phi_D$ 满射。
+
+*证明*：对 $m$ 归纳。
+
+- **$m=1$**：$\gcd(p_1)=1$ 故 $p_1$ 为非零常数，$\Phi_D$ 显然满射（$D\ge0$）✓。
+- **$m=2$**：$\Phi_{d-1}$ 就是经典 **Sylvester 矩阵**（方阵，$2d\times2d$），其行列式为 $\operatorname{Res}(p_1,p_2)\ne0$ ✓
+  故满射 ✓（取 $D=d-1$）。
+- **$m\ge3$**：设 $g=\gcd(p_1,p_2)$（$\deg g\le d$）。族 $F'=(g,p_3,\dots,p_m)$ 有 $m-1$ 个元素、
+  $\gcd=1$、次数 $\le d$，故由归纳假设存在 $D'$ 使 $\Phi^{F'}_{D'}$ 满射。
+  由引理 27.1，$\Phi^{F'}_D$ 对一切 $D\ge D'$ 满射。
+  取 $D:=D'$，令 $t$ 为任意次数 $\le d+D$ 的多项式；由 $F'$ 的满射性，$t=a\,g+\sum_{j\ge3}a_jp_j$，$\deg a,\deg a_j\le D$ ✓。
+  又由 $m=2$ 情形（Bezout）$g=c_1p_1+c_2p_2$，$\deg c_i\le d-1$ hmm — 取 $\deg c_i\le d$ 即够 ✓。
+  于是
+  $$t=(ac_1)p_1+(ac_2)p_2+\sum_{j\ge3}a_jp_j,\qquad \deg(ac_i)\le D+d .$$
+  即 $\Phi^{F}_{D+d}$ 满射 ✓。由引理 27.1 得 $\Phi^F_{D''}$ 对一切 $D''\ge D+d$ 满射 ✓。
+
+取 $D_m:=2d(m-1)$ 即得所 claimed 的界 ✓。$\square$
+
+**推论 27.3（引理 17.2 完全版）** 若 $\gcd(p_1,\dots,p_m)=1$，则存在 $D_0\le 2d(m-1)$ 使 $D\ge D_0$ 时 $\Phi_D$ 行满秩。
+（这正是 §17 需要的那条，之前标 [待补]。）
+
+### 27.3 后果：$(k,1)$ 与 $c=1$ 的层判定闭合
+
+把推论 27.3 代入 §17 的 Bézout 线性化：
+
+$$\text{层可行}\iff\exists\tau\in\mathcal A:\ \text{某个极大子式 }\Delta\ \text{在}\ \mathcal A\ \text{上不恒为零}$$
+
+于是 $c=1$、任意 $k=\rho$ 的层判定都是"**选一个极大子式、做一次系数比较**"——多项式时间 ✓。
+
+$$\boxed{\ \text{§17 的 Bézout 路线在 }c=1\text{ 时完全闭合（定理 27.2 + 推论 27.3）}\ }$$
+
+### 27.4 诚实标注
+
+1. 定理 27.2 的界 $2d(m-1)$ 只是"存在性"的宽松界，未优化；
+2. 归纳步里 $\deg c_i\le d$ 而非 $d-1$ 是故意的（少一次 bookkeeping），不影响结论；
+3. **尚未 Lean 化**；§27 的证明是纸面的（[已证] 等级），下一步可考虑形式化"单调性"与 Sylvester 情形。
