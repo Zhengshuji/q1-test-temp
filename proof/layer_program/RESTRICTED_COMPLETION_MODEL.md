@@ -1,0 +1,114 @@
+# 受限铅笔补全模型（专家优先级 2 的第一份草案）
+
+> 2026-10-30。目标：把本项目的"层判定"写成一个**受限矩阵铅笔补全问题**，并逐项对照 Dodig 的行/列补全理论，
+> 说明多出来的约束在哪、为什么现成定理不能直接用。
+> 本文是**问题重述**，不含新定理 ✗。
+
+---
+
+## 1. 数据与层
+
+给定 $A\in\mathbb C^{n\times n}$、$C\in\mathbb C^{p\times n}$、$L_0\in\mathbb C^{r\times n}$、维数型 $(\rho,c)$。
+记 $\mathcal J=\operatorname{row}[C;CA]$、$X=\mathbb C^n/\mathcal J$、$\pi$ 为商映射、$B=\pi(\mathcal J A)$、$d=n-\dim\mathcal J$。
+
+**候选族**
+
+$$\mathfrak F_{\rho,c}=\Big\{\mathcal V\subseteq\mathbb C^n:\ \operatorname{row}L_0\subseteq\mathcal V,\ \dim\pi(\mathcal V)=\rho,\ \dim(\mathcal V\cap\mathcal J)=c,\ \pi(\mathcal V A)\subseteq\pi(\mathcal V)\Big\}.$$
+
+（第三、四条就是"类型条件 + $(5a)$"。）
+
+**铅笔**：取 $\mathcal V$ 的一组行 $\ell_1,\dots,\ell_q$（$q=\rho+c$），则
+$$Q_{\mathcal V}(\lambda)=\big[\lambda\ell_i-\ell_iA\ ;\ CA\ ;\ C\big],$$
+它是 $(\rho+\dim\mathcal J)\times d$ 型的**线性铅笔**（$\lambda$ 一次）。$(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ 对一切 $\lambda$。
+
+---
+
+## 2. 要问的补全问题
+
+> **受限补全问题（RCP）**：$\mathfrak F_{\rho,c}$ 中的 $\mathcal V$ 能实现哪些 **Kronecker 型**？
+> 特别地：能否实现"**没有正则初等因子**"这一型（即 $(5b)$ 成立）？
+
+按 Kronecker 标准形，$Q_{\mathcal V}$ 的型由下列数据组成：
+- 有限初等因子（对应有限特征值 $\lambda$）；
+- 无穷初等因子；
+- 左最小指标 $\varepsilon_1\le\dots\le\varepsilon_p$；
+- 右最小指标 $\eta_1\le\dots\le\eta_m$。
+
+在层归一化（以 $\mathcal U$ 的坐标为准）下，$Q_{\mathcal V}$ 的 $\lambda$-系数矩阵是 $[I_\rho;0]$ ⟹ $\operatorname{rank}Q_1=\rho$ ✓
+⟹ **无穷初等因子自动没有** ✓（与专家 2026-10-30 的说法一致 ✓）。故
+$$(5b)\iff\text{无有限初等因子}\iff\text{无正则块}.$$
+
+---
+
+## 3. 与 Dodig 行/列补全的逐项对照
+
+| 项 | Dodig 的行/列补全 | 本项目（RCP）|
+|---|---|---|
+| 已知部分 | 一个**子铅笔**（若干行/列给定）| 一个**子空间** $\mathcal V\supseteq\operatorname{row}L_0$、以及**类型** $(\rho,c)$ |
+| 自由部分 | 新增的**行或列**，彼此**独立**（任意取值）| 行必须**同出一个子空间** $\mathcal V$，且 $\dim\pi(\mathcal V)=\rho$、$\dim(\mathcal V\cap\mathcal J)=c$ ✗（不独立 ✗）|
+| 附加动力学 | 无 | $(5a)$：$\pi(\mathcal V A)\subseteq\pi(\mathcal V)$ ✗（把 $\mathcal V$ 与 $A$ 耦合）|
+| 结论形式 | 有限条关于不变量（次数、最小指标）的不等式 ✓ | 未知 ✗ |
+| 复杂度 | 未见 ✗ | 未知 ✗ |
+
+**关键差异（为什么不能直接套用）**：
+
+1. **自由度不是"独立的行"** ✗：Dodig 的自由度是"任意新增行"，其可达 Kronecker 型只受**行数/列数**约束；
+   本项目的自由度是"子空间 $\mathcal V$ 的选取" ✓ —— 一旦选定 $\mathcal V$，**所有**行同时确定（可以换基，但那只是基变换 ✗）。
+   换言之：Dodig 的自由参数是 $\mathbb C^{k\times n}$（整个空间），本项目的是 $\mathrm{Gr}(\rho+\dim\mathcal J,n)$ 的一个代数子集 ✓。
+2. **$(5a)$ 把 $\mathcal V$ 与 $A$ 耦合** ✗：$\mathcal V$ 不能任意取，必须"$\pi$-不变" ✓ —— 这是一个**非代数无关**的约束
+   （它依赖 $A$ 的作用 ✓），使可达集变小 ✗。
+3. **类型条件是等式** ✗：$\dim\pi(\mathcal V)=\rho$、$\dim(\mathcal V\cap\mathcal J)=c$ —— 在格拉斯曼坐标下是"秩恰为 $\rho$"型条件 ✓（既有 $\le$ 又有 $\ge$ ✓），
+   因此可达集**不是**开集 ✗，也不是闭集 ✗（是 constructible ✓）。
+
+$$\boxed{\ \text{RCP} = \text{"在 } \mathrm{Gr}\text{ 的一个 constructible 子集上，铅笔能达到哪些 Kronecker 型"}\ }$$
+
+---
+
+## 4. 三个必要的子问题（按可判定性递增）
+
+### （a）单点问题（已解）
+
+给定 $\mathcal V$，判定 $(5b)$：**多项式** ✓（常秩铅笔判定 / 全部极大子式的 gcd）。
+
+### （b）内层覆盖问题（未解 ✗）
+
+固定 $(\mathcal U,\mathcal H)$（即固定 $\mathcal V$ 的"骨架"），问 $\tau$ 的仿射集 $\mathcal A$ 是否**完全**落在 $\mathrm{Bad}$ 里。
+- $\rho=2$：$\mathrm{Bad}$ 仿射 ⟹ 维数比较 ✓（定理 29.1）；
+- $\rho\ge3$：$\mathrm{Bad}$ 是投影 ✗ ⟹ 未解 ✗。
+- **专家建议的技术路线**：按子式对 $\lambda$ 的**实际次数**分层；每层上 $\mathrm{Bad}$ 是**确定的秩退化条件** ✓（$\Phi_D(\tau)$ 不满秩 ✓），
+  再逐层判定覆盖 ✓ —— 但分层的规模与层内判定成本未算 ✗。
+
+### （c）外层问题（未解 ✗）
+
+$\exists(\mathcal U,\mathcal H)$：即 $\mathfrak F_{\rho,c}\ne\varnothing$ **且**对应内层不被覆盖 ✓。这是 CQ 的另一半。
+注意 $(5a)$ **依赖提升** ✗（$\pi(xA)$ 在 $X$ 上不良定义 ✓），所以不能把它化归为"$\overline T$-不变子空间"✗
+（只有 $(5a)\Rightarrow\overline T$-不变 ✓，反向不成立 ✗，见 [docs/02 A.0](../../docs/02_theorems_proven.md)）。
+
+---
+
+## 5. 一个"够用"的精确子问题
+
+若能把 RCP 化到下面这个形式，层判定就是有限检验（$\rho$ 固定时多项式）：
+
+> **目标形式 T**：存在**有限**个由 $(\rho,c,d)$ 决定的整数元组集合 $\mathcal K$，使
+> $$\mathfrak F_{\rho,c}\ne\varnothing\ \text{且内有可行的 Kronecker 型}\iff \exists\kappa\in\mathcal K:\ \kappa\ \text{在}\ \mathfrak F_{\rho,c}\ \text{上可实现},$$
+> 且"$\kappa$ 可实现"是**有限条关于不变量（次数、最小指标）的不等式** ✓。
+
+已知的类比：Dodig（2008 I/II）、Dodig–Stošić（2019）、Dodig（2026）证明了**行/列补全**版有这种形式 ✓
+（有限条不等式 ✓）。RCP 是否也有，**未知** ✗。
+
+---
+
+## 6. 目前的一点点实证（不能当证明 ✗）
+
+- $(2,1)$：$(5b)$ 失败 ⟺ $\mathrm{Bad}\ne\varnothing$（容器唯一）⟹ 型层可行的判据已完整 ✓；
+- $(3,1)$：在 $\mathbb F_3$ 上穷尽一个实例的型层（18 个候选）⟹ **全部**失败 ✓ ⟹ "型层被完全覆盖"**可以发生** ✓
+  （但这不说明 $\mathbb C$ 上如何 ✗，也不给可达 Kronecker 型的刻画 ✗）。
+
+---
+
+## 7. 下一步（按专家优先级 3）
+
+1. 把 **(b) 内层**写成"按实际次数分层 + 每层秩退化条件"的形式 ✓（纸面 ✓，可核对 ✓）；
+2. 在 $(3,1)$ 上**枚举验证**这个分层形式与直接 gcd 判定一致 ✓（实验 ✓）；
+3. 然后才谈 (c) 外层 ✗。
