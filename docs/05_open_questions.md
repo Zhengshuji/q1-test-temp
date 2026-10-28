@@ -94,3 +94,9 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > 即"$\mathcal V$ 在 $\mathrm{mod}\ \mathcal J$ 意义下无剩余特征结构"。型条件是多面体式不等式
 > （Dodig 2008 的 Theorem 4），但我们的自由部分是**子空间**而非任意行 ⟹ 只是必要条件。
 > 见 [literature/notes/DODIG_2008_row_completion.md](../literature/notes/DODIG_2008_row_completion.md)。
+
+> **2026-10-28 文献核查（重要）**：Fernando 的两篇 2026 预印本给出了**最小阶功能观测器的完整刻画**
+> （阶谱端点 $q_0\le\nu_{\min}\le n_0-p$、每阶的 chart 参数化、Thm 4 铅笔形式、Thm 6 的 $\gcd$ 判据、Thm 9 的完备性），
+> 因此本项目若干"判据/观察"**已被覆盖**（见 [literature/notes/FERNANDO_2026_min_order.md](../literature/notes/FERNANDO_2026_min_order.md) §2）。
+> 但两篇**均无任何复杂度声明**："complexity" 出现 0 次；判定条件是"某个 chart + 连续参数 $\Theta$ 使 (14a)(14b) 成立"，
+> 是**半代数可行性**而非有限检验 ⟹ $$\boxed{\ q1\ \text{（复杂度）}\ \textbf{仍开放}\ }$$

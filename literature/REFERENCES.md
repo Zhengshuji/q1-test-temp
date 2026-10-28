@@ -8,8 +8,8 @@
 | # | 文献 | 用它的什么 | 全文 |
 |---|---|---|---|
 | 1 | **Fernando, Trinh, Jennings**, *Functional observability and the design of minimum order linear functional observers*, IEEE TAC 55(5), 2010, 1268–1273 | Condition 1/2 与 $(5a)/(5b)$ **逐项相同**；构造算法（枚举子集）| `pdf/Functional Observability and the Design of Minimum order linear functional observers.pdf`；`txt/fernando2010.txt` |
-| 2 | **Fernando**, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, arXiv 2609.33615 | 最小阶构造的新情形 | `papers_2026/2609.33615.{pdf,txt}` |
-| 3 | **Fernando**, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*, arXiv 2609.37992 | 最小阶观测器的完整刻画 | `papers_2026/2609.37992.{pdf,txt}` |
+| 2 | **Fernando**, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, arXiv:2609.33615 (2026) | 最小阶框架：功能可观测指标决定最小代数阶；谱可行性充要条件；含中间阶 | `papers_2026/2609.33615.{pdf,txt}`; 摘要见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
+| 3 | **Fernando**, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*, arXiv:2609.37992 (2026) | **阶谱完整刻画**（$q_0\le\nu_{\min}\le n_0-p$）、Thm 4 铅笔形式、Thm 6 的 gcd 判据、Thm 9 的 chart 完备性。**无复杂度声明** | `papers_2026/2609.37992.{pdf,txt}`; 详见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
 | 4 | **Varga**, *Reliable algorithms for computing minimal dynamic covers for descriptor systems*, MTNS 2004 | **最小维动态覆盖**的低复杂度算法（服务于最小阶功能观测器）| `pdf/Feedback_invariants_of_linear_multivaria.pdf`（⚠️ 文件名误导）|
 | 5 | **Karcanias, Vafiadis**, *On the cover problems of geometric theory*, Kybernetika 29(6), 1993 | cover 问题：只覆盖 $(5a)$ 一侧 | `pdf/Karcanias_Vafiadis_1993_cover.pdf`；`txt/Karcanias_Vafiadis_1993_cover.txt` |
 
