@@ -63,3 +63,4 @@ python tools/p_algorithm/c195_P_q.py --n 5
 ```
 | `inducedQuotient` / `inducedQuotient_mkQ` / `inducedQuotient_map_T_le`（`PRecursionInduced.lean`）| **机器验证**：level-1 映射 $\Phi'$ 的良定义 + 定义性质 + $T'\subseteq C'$ |
 | `exists_correction_pointwise`（`PRecursionSigmaPoint.lean`）| **机器验证**：$\sigma$ 的逐点校正（线性化未做）|
+| `step_le`（`PRecursionStep.lean`）| **机器验证**：一步递归 $({\le})$ 半（无 $\sigma$）|

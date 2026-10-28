@@ -32,6 +32,7 @@
 | **`inducedQuotient`**（`PRecursionInduced.lean`）| **level-1 映射 $\Phi'$ 的良定义**：$\Phi M\le C'$ 时 $x\mapsto\Phi x$ 下降到 $Y/M\to Y/C'$ |
 | **`inducedQuotient_mkQ`**（同上）| 定义性质：$\Phi'(x+M)=\Phi x+C'$ |
 | **`inducedQuotient_map_T_le`**（同上）| 递归里的 $T'\subseteq C'$ 一步 |
+| **`step_le`**（`PRecursionStep.lean`）| **一步递归的 $({\le})$ 半（无 $\sigma$）**：level-1 可行 ⟹ 存在 level-0 可行 $U$，$T\le U$，$\dim U=\dim T+\dim U'$ |
 | **`exists_sigma`**（`PRecursionLin.lean`）| **$\sigma$ 存在性（线性版，完整）**：level-1 可行 $\Rightarrow$ $\exists$ **线性** $\sigma:U'\to M$ 使 $\pi(\Phi(su+\sigma u))\in U'$ |
 | **`exists_correction_pointwise`**（`PRecursionSigmaPoint.lean`）| **$\sigma$ 的逐点校正**：level-1 可行性 $\pi(\Phi(su))\in U'+C'$ + $C'\subseteq\pi\Phi(M)$ ⟹ $\exists m\in M:\ \pi(\Phi(su))-\pi(\Phi m)\in U'$（线性化未做）|
 
