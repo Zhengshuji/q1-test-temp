@@ -239,7 +239,7 @@ $$\text{成比例}\iff \det\begin{pmatrix}\lambda-a_1 & -b_1\\ -a_2 & \lambda-b_
 | 情形 | 结论 | 等级 |
 |---|---|---|
 | $w\ne0$ | $(5b)$ 失败 $\iff\exists\lambda:\lambda u_i-r_i(\tau)\in\langle w\rangle$；坏集是 $\tau$ 空间的**仿射子空间** ⟹ 可行性 $=\mathcal A\not\subseteq\mathrm{Bad}$，$O((2j+d)^3)$ | [已证] 定理 9.10，数值 1605/1605 |
-| $w=0$ | 该 $(\mathcal U,\mathcal H)$ **恒不可行**（不论 $\tau$）| [已证] 定理 9.12，数值 625/625 |
+| $w=0$ | 该 $(\mathcal U,\mathcal H)$ **恒不可行**（不论 $\tau$）| [已证] 定理 9.12；**[精确验证 423/423]（按层号正确辨识的复核，见 [verify_9_12.py](verify_9_12.py)）** |
 | 层判定 | $=\exists(\mathcal U,\mathcal H)$ 满足 $(5a)$、$w\ne0$、且 $\mathcal A\not\subseteq\mathrm{Bad}$ | 剩 Grassmannian 量词（§9.11）|
 
 $$\boxed{\ \text{固定 }(\mathcal U,\mathcal H)\text{ 时，}(2,1)\text{ 层已}\,\textbf{完全可判}\,\text{（线性代数）}\ }$$
