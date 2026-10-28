@@ -52,3 +52,25 @@ $$\exists\rho\text{-维 }U,\ \dim U_0\subseteq U,\ T(U)\subseteq U,\ \dim(B\cap 
 - 本猜想**未证**，也**未被否** ✗✓；
 - 支持证据来自小样本（$n\le6$、7 个实例）与固定 $(\mathcal U,\mathcal H)$ 的 200 例测量 ✗；
 - 它与已知的否定结果（R7：秩型不变量不决定可行性）**不冲突** ✗：C31 讲的是"存在性"，不是"判据"。
+
+---
+
+## 6. 2026-10-30 更新：找到**候选反例**（但还不是反例）
+
+放大扫描（[scan_31_refute.py](../../proof/rho1_layer/scan_31_refute.py)，$n\in\{6,7\}$、模 $\mathcal J$ 的 $A$-闭包、$\tau$ 方向 20 个）找到
+**1 个实例**：$n=6$、$\dim\mathcal J=2$、$\dim\mathcal V=4$、$(\rho,c)=(3,1)$，其中
+
+$$(5a)=\mathrm{True},\qquad (5b)=\ \textbf{False}$$
+
+且该实例上**所有**（20 个方向的）$\tau$ 变体都让 $(5b)$ 失败 ✗。
+数据：[candidate_c31_counterexample.json](../../proof/rho1_layer/candidate_c31_counterexample.json)（已独立复核上面的两个布尔值 ✓）。
+
+**为什么它还只是"候选"** ✗：C31 的否证要求"**不存在**任何满足类型 + $(5a)$ 的 $\mathcal V$ 使 $(5b)$ 成立"，
+而扫描只检查了"从该 $\mathcal V$ 出发的 20 个 $\tau$ 变体" ✗ ——
+类型层 $\{(\mathcal U,\mathcal H)\}$ 是一个 Grassmannian，未被穷尽 ✗。
+
+**要坐实它需要**：证明该实例的整个 (3,1) 型层上 $(5b)$ 恒失败 ✗（等价于"$\mathrm{Bad}$ 覆盖全族"，即专家 Q3 的问题）。
+目前没有工具 ✗。
+
+**注记**：这个候选反例**不与** §2 的"200 例中 2% 覆盖"矛盾 ✓（那是固定 $(\mathcal U,\mathcal H)$ 的统计 ✓），
+也与 §5 的"7/7 可行"不矛盾 ✓（不同实例 ✓）。
