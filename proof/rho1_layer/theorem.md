@@ -1049,7 +1049,7 @@ $$\boxed{\ c\ge\rho-1\ \text{的整片层}\ \Longleftrightarrow\ \dim\{b\in B:T(
   $\mu>\nu$ 的情形仍被 ($\Leftarrow$) 覆盖——由 §22.1，$\mu>\nu$ 直接给可行，而 $\mu>\nu$ 且 $\nu<\rho-1$ 时
   "$\mathcal U\subseteq B$"不一定成立 ✗ ⟹ **这一支需要单独处理**（见 §24.4）。
 
-### 24.4 修正：$\nu<\rho-1$ 时的补充条件
+### 24.4 （**已被 §25 取代**）$\nu<\rho-1$ 时的补充条件
 
 若 $\dim\beta(\mathcal H)=\nu<\rho-1$，则由 §22.1（$r=\rho(\mu-\nu)\ge2$）得：**只要 $\mu>\nu$ 就可行**。
 于是完整的 S1 判据应为
@@ -1057,3 +1057,50 @@ $$\boxed{\ c\ge\rho-1\ \text{的整片层}\ \Longleftrightarrow\ \dim\{b\in B:T(
 $$\text{可行}\iff \Big[\dim\{b\in B:T(b)\in B\}\ge\rho\Big]\ \vee\ \Big[\exists\,\mathcal U,\mathcal H:\ \nu<\rho-1,\ \mu>\nu\Big].$$
 
 右支是否可能（即"容器维数不足 $\rho-1$ 也能救活这一层"）**尚未定**——这是 S1 真正剩下的最后一小块。
+
+> **更正（见 §25）**：本小节的"$\mu>\nu\Rightarrow$ 可行"是**错的**——§22.1 的维数公式只在容器唯一时成立；
+> $\nu<\rho-1$ 时容器族更大，$\mathrm{Bad}$ 更大，"$\mu>\nu$"不能保证可行。§25 用**单调性**（引理 25.1）把它修正为
+> "取最大 $\nu$ 最优"，从而给出定理 25.3。
+
+## 25. S1 区彻底完成：单调性 + 全维数覆盖
+
+§24.4 留了一个分支（$\nu<\rho-1$）并给了一个**错误**的方向判断（"$\mu>\nu$ 就可行"）。
+错因：§22.1 的 $\dim\mathrm{Bad}$ 公式是在**容器唯一**（$\dim\beta(\mathcal H)=\rho-1$）时成立的；
+$\nu<\rho-1$ 时容器族**更大**，$\mathrm{Bad}$ 也更大 ✗。本节用单调性把这一支彻底关掉。
+
+### 25.1 单调性引理
+
+**引理 25.1** 固定 $\mathcal U$。若 $\beta(\mathcal H_1)\subseteq\beta(\mathcal H_2)$（同样的 $\mathcal U$），则
+$$\mathcal H_2\ \text{可行}\ \Longleftarrow\ \mathcal H_1\ \text{可行}.$$
+
+*证明*：$(5b)$ 失败 $\iff\exists\lambda$ 与容器 $W_0$（$\dim\le\rho-1$、$\supseteq\beta(\mathcal H)$、装下全部行）✓（引理 14.1）。
+$\beta(\mathcal H_1)\subseteq\beta(\mathcal H_2)$ 时，$\mathcal H_2$ 的任一容器也是 $\mathcal H_1$ 的容器，故
+"$\mathcal H_2$ 失败 $\Rightarrow$ $\mathcal H_1$ 失败"，取逆否 ✓。$\square$
+
+**推论 25.2** 在 $(5a)$ 允许的范围内，**取 $\dim\beta(\mathcal H)$ 最大**（即 $=\min(c,\dim B)$）是最优选择。
+
+### 25.2 全维数覆盖的判据
+
+**定理 25.3（S1 的最终判据）** 设 $c\ge\rho-1$、$\rho\ge2$。则第 $(\rho,c)$ 层可行
+$$\iff\ \dim\{b\in B:\ T(b)\in B\}\ \ge\ \rho .$$
+
+*证明*：
+由推论 25.2，取 $\nu=\min(c,\dim B)$ 最优。
+- **情形 $\dim B\ge\rho-1$**（故 $\nu=\rho-1$）：即定理 24.3 ✓。
+- **情形 $\dim B<\rho-1$**（故 $\nu=\dim B=m$）：因 $B\cap\mathcal U\subseteq B$，$\mu=\dim(B\cap\mathcal U)\le m=\nu$，
+  于是由 §22.2 的"$\mu=\nu\Rightarrow\mathrm{Bad}=\mathcal A$"得**不可行** ✓；而 $\dim B<\rho$ 时
+  $\dim\{b\in B:T(b)\in B\}\le\dim B<\rho$，判据也为假 ✓ 一致。$\square$
+
+$$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \text{层可行}\iff\dim\ker\big((I-P_B)T|_{B}\big)\ge\rho\ }$$
+
+其中 $\{b\in B:T(b)\in B\}=\ker\big((I-P_B)T|_B\big)$、$P_B$ 是到 $B$ 的投影 ✓ —— **一次 $O(n^3)$ 计算**。
+
+### 25.3 意义与边界
+
+| 项 | 状态 |
+|---|---|
+| $c\ge\rho-1$ 的**全部**层 | **已定**（定理 25.3，充要，纸面证明）✓ |
+| 与 $(2,1)$ 已知结果 | 一致（$\rho=2$ 时判据为"$\{b\in B:T(b)\in B\}$ 至少 2 维"）✓ |
+| $c<\rho-1$ 的层（含 $(k,1),k\ge3$）| **不适用**：容器不唯一，$\mathrm{Bad}$ 是投影型 ✗ ⟹ 属 S2/L2 |
+
+**一句话**：$c$ 足够大（$c\ge\rho-1$）时，层判定**塌成一条维数公式**；难的是 $c$ 小、容器不唯一的情形。
