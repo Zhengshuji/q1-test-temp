@@ -1231,7 +1231,7 @@ $\lambda\cdot\operatorname{im}\Phi_D\subseteq\operatorname{im}\Phi_{D+1}$（把�
 
 $$\text{层可行}\iff\exists\tau\in\mathcal A:\ \text{某个极大子式 }\Delta\ \text{在}\ \mathcal A\ \text{上不恒为零}$$
 
-于是 $c=1$、任意 $k=\rho$ 的层判定都是"**选一个极大子式、做一次系数比较**"——多项式时间 ✓。
+于是 $c=1$、任意 $k=\rho$ 的层判定都是"**选一个极大子式、做一次系数比较**"——**有限**判据 ✓；只有 $\rho$ 固定时才是多项式 ✗（见 §17 的更正面）。
 
 $$\boxed{\ \text{§17 的 Bézout 路线在 }c=1\text{ 时完全闭合（定理 27.2 + 推论 27.3）}\ }$$
 
@@ -1251,7 +1251,7 @@ $$\boxed{\ \text{§17 的 Bézout 路线在 }c=1\text{ 时完全闭合（定理 
 $$\text{可行}\iff\exists\tau\in\mathcal A:\ \gcd\{\text{全部 }\rho\times\rho\text{ 子式}\}=1
 \iff\exists D\ \exists\text{极大子式 }\Delta\text{ of }\Phi_D:\ \Delta|_{\mathcal A}\not\equiv0 .$$
 （第一步是 §20 的 $\gcd$ 判据；第二步是 §17 的 Bézout 线性化 + §27 的定理 27.2。）
-"$\Delta$ 在仿射集 $\mathcal A$ 上是否恒零"是**系数比较** ⟹ **多项式时间** ✓。
+"$\Delta$ 在仿射集 $\mathcal A$ 上是否恒零"是**系数比较** ⟹ **有限判据** ✓（多项式性只在 $\rho$ 固定时成立 ✗，见 §17 的更正面）。
 
 ### 28.2 未解决的部分：$\exists(\mathcal U,\mathcal H)$（Grassmannian）
 

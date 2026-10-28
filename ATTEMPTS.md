@@ -8,7 +8,7 @@
 | # | 研究方向 | 文件 | 状态 | 一句话 |
 |---|---|---|---|---|
 | **L1** | **S1：容器唯一区的判定**（$c\ge\rho-1$）| [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)、[theorem.md §21–§25](proof/rho1_layer/theorem.md) | **维数路线已死** | 判据 $\dim K\ge\rho$ 被反例反驳；更强的负结果：可行性**不由** $(\rho,c,\mu,\nu)$ 决定 ⟹ **没有维数捷径**。剩两条路：Q-C1（Grassmannian）或硬度 |
-| **L2** | **$\tau$ 量词的消除**（T11）| [theorem.md §17–§19, §27](proof/rho1_layer/theorem.md) | **完成** | 定理 27.2 证明 $m\ge3$（归纳 + 单调性，界 $2d(m-1)$）；[精确验证 195/195]。$\tau$ 量词 = 系数比较（多项式）✓。**剩**：$\exists(\mathcal U,\mathcal H)$ 的 Grassmannian 量词 |
+| **L2** | **$\tau$ 量词的消除**（T11）| [theorem.md §17–§19, §27](proof/rho1_layer/theorem.md) | **完成**（判据层面）| 定理 27.2 证明 $m\ge3$（归纳 + 单调性，界 $2d(m-1)$）；[精确验证 195/195]。$\tau$ 量词 = 系数比较（多项式）✓。**剩**：$\exists(\mathcal U,\mathcal H)$ 的 Grassmannian 量词 |
 | **L3** | **算术侧收尾**：$P\in\mathbf P$ 的 Lean 补全（$\sigma$）+ Emre–Hautus 参数化备选 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md) | 收尾 | 文献未覆盖（Emre–Hautus 只做 supremal）|
 | **L4** | **硬度候选**：Löfberg gadget 迁移（Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 备用 | 风险高、收益大，等 L1/L2 有结论再动 |
 

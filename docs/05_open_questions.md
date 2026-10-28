@@ -108,5 +108,5 @@ $B=\pi(\mathcal J A)=\operatorname{span}\{\beta(J_k)\}$，故 $\beta(\mathcal H)
 > **2026-10-29 进展（L2 的 T11 闭合）**：定理 27.2（[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §27）**证明了**
 > 引理 17.2 的 $m\ge3$ 情形：$\gcd=1$ $\Rightarrow$ 存在 $D_0\le 2d(m-1)$ 使乘法映射 $\Phi_D$ 行满秩（对 $m$ 归纳；$m{=}2$ 用 Sylvester）。
 > 于是 [精确验证 195/195]。
-> **由此**：$\tau$ 量词在**每个固定** $(\mathcal U,\mathcal H)$ 上被消掉（"某个极大子式在 $\mathcal A$ 上不恒为零"，系数比较，多项式）。
+> **由此**：$\tau$ 量词在**每个固定** $(\mathcal U,\mathcal H)$ 上被消掉（"某个极大子式在 $\mathcal A$ 上不恒为零"，系数比较；这是**有限**代数判据，$\rho$ 固定时才是多项式 ✗）。
 > **但**：层的可行性还需要 $\exists(\mathcal U,\mathcal H)$（Grassmannian 上），那一步仍未解决 ⟹ **$q1$ 仍开放**。
