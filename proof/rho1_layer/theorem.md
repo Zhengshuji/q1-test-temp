@@ -1133,3 +1133,44 @@ $$\boxed{\ \text{对一切 }c\ge\rho-1,\ \rho\ge2:\quad \text{第 }(\rho,c)\ \te
 > 正确做法：在**真实实例** $(A,C,L_0)$ 上验证（用 `tools/verification/c164_trusted_baseline.py` 的精确判据），
 > 或按 $T(\mathcal U)\subseteq\mathcal U$ 重做推导。
 
+## 26. S1 判据的**具体形式**（修正 §25.3 遗漏 $U_0$）
+
+§25.3 把判据写成"$\dim\{b\in B:T(b)\in B\}\ge\rho$"——**漏了 $U_0=\pi(\operatorname{row}L_0)\subseteq U$**
+（那是 $V\supseteq\operatorname{row}L_0$ 与 $(5a)$ 的一部分）。本节把它补上，并化成**只用 $(A,C,L_0)$ 的具体算式**。
+
+### 26.1 具体化
+
+记 $\mathcal J=\operatorname{row}[C;CA]$、$j=\dim\mathcal J$，
+$$S:=(\mathcal J+\mathcal J A)\cap A^{-1}(\mathcal J+\mathcal J A),\qquad K:=\pi(S)=\{b\in B:T(b)\in B\}.$$
+
+*（$\pi^{-1}(B)=\mathcal J+\mathcal J A$，因为 $B=\pi(\mathcal J A)$ ✓；于是 $T(b)\in B\iff b$ 的提升 $x$ 满足 $xA\in\mathcal J+\mathcal J A$ ✓。）*
+
+**命题 26.1** $\dim K=\dim S-j$，且 $U_0\subseteq K\iff \operatorname{row}L_0\subseteq S+\mathcal J$。
+
+*证明*：$\mathcal J\subseteq S$（$\mathcal J\subseteq\mathcal J+\mathcal J A$ 且 $\mathcal J A\subseteq\mathcal J+\mathcal J A$ 故 $\mathcal J\subseteq A^{-1}(\mathcal J+\mathcal J A)$ ✓），故 $\dim K=\dim S-j$ ✓；
+$\pi(x)\in\pi(S)\iff x\in S+\mathcal J$ ✓。$\square$
+
+### 26.2 修正后的判据
+
+**命题 26.2（S1 判据，具体形式；[待核]）** 设 $c\ge\rho-1$、$\rho\ge2$、$\dim B\ge\rho-1$。则第 $(\rho,c)$ 层可行
+$$\iff \dim S-j\ \ge\ \rho\quad\text{且}\quad \operatorname{row}L_0\ \subseteq\ S+\mathcal J .$$
+
+*证明思路*：
+($\Leftarrow$) 取 $\rho$ 维 $\mathcal U\subseteq K$ 且 $U_0\subseteq\mathcal U$（由第二条 ✓ 存在），任一提升给 $\mathcal V\supseteq\operatorname{row}L_0$；
+由 $\mathcal U\subseteq K$ 得 $T(\mathcal U)\subseteq\mathcal U\subseteq B$，故 $(5a)$ ✓；又 $\mu=\dim(B\cap\mathcal U)=\rho>\nu=\rho-1$，
+由**定理 22.1** 得 $(5b)$ 可满足 ✓。
+($\Rightarrow$) 若可行，取 $\mathcal U=\pi(\mathcal V)$。若 $\dim(B\cap\mathcal U)=\rho-1$，由**推论 24.2**（$\Lambda(\mathcal U)\ne\varnothing$）得不可行 ✗ 矛盾；
+故 $\dim(B\cap\mathcal U)=\rho$，即 $\mathcal U\subseteq B$，于是 $T(\mathcal U)\subseteq\mathcal U\subseteq B$，故 $\mathcal U\subseteq K$ ✓，
+而 $U_0\subseteq\mathcal U\subseteq K$ ✓。$\square$
+
+### 26.3 状态与验证
+
+| 项 | 状态 |
+|---|---|
+| 命题 26.1（具体化）| [已证] |
+| 命题 26.2 的 ($\Leftarrow$) | 依赖定理 22.1（[已证]）✓ |
+| 命题 26.2 的 ($\Rightarrow$) | 依赖推论 24.2（[待核]）|
+| 真实实例验证 | [verify_s1_real.py](verify_s1_real.py) —— 正在修（$S$ 的预像计算已具体化；样本生成需保证 $j<n$）|
+
+> **诚实标注**：命题 26.2 仍标 **[待核]**。它比 §25.3 强（补了 $U_0$ 条件），且**化了具体算式**，
+> 可以直接在 $(A,C,L_0)$ 上算 $S$、$K$、$U_0$ 来检验，不必再引入抽象模型。
