@@ -3565,3 +3565,49 @@ $$\boxed{\ \text{"26/30"\ 不是对不变性的反证}\ ✗;\ \text{而是我的
 而这一形式**尚未写出** ✗。下一步就是把它写出来 ✓ ✓：
 
 $$\text{对族里每个 }\mathcal U\ \text{与每个特征值 }\lambda_k:\quad w\in(\lambda_kI-C)(\mathcal U)$$
+
+---
+
+## 80. 写出**正确的秩/包含形式** ✓ —— 取代 §75 的"$\perp$"版本 ✗
+
+### 80.1 判据的正确形式（已证，无内积 ✓）
+
+> **命题 80.1**：固定格子 ✓。则
+> $$\text{格子被覆盖}\iff\exists\ \text{特征值}\ \lambda\ \text{使}\ \mathrm{rank}[\lambda I-T;\ w]\le2\iff w\in(\lambda I-T)(\mathcal U).$$
+
+*证明*：$\lambda$ 不是特征值 ⟹ $\lambda I-T$ 可逆 ⟹ $[\lambda I-T;w]$ 秩 $=\rho$ ✓ 不降 ✓。
+$\lambda$ 是特征值 ⟹ $\mathrm{im}(\lambda I-T)$ 是 $\rho-1$ 维 ✓ ⟹ $\mathrm{rank}[\lambda I-T;w]\le\rho-1\iff w\in\mathrm{im}(\lambda I-T)$ ✓ ✓。$\square$
+
+$$\boxed{\ \text{“被覆盖”}\iff \exists\lambda:\ w\in(\lambda I-T)(\mathcal U)\ }$$
+
+**这个形式没有 $\perp$ ✓、没有内积 ✓、换基不变 ✓** ✓。
+
+### 80.2 等价的对偶写法（也用配对，但**正确**地用在左特征向量上 ✓）
+
+若 $\lambda$ 是**简单**特征值 ✓，$v$ 右特征向量 ✓、$\eta$ 左特征向量 ✓（$\eta^{\mathsf T}T=\lambda\eta^{\mathsf T}$ ✓），则
+$$w\in(\lambda I-T)(\mathcal U)\iff \eta^{\mathsf T}w=0 ✓$$
+（因为 $\mathrm{im}(\lambda I-T)=\{\eta\}^{\circ}$ ✓ ✓ —— 这是**对偶**配对 ✓，不是点积 ✗ ✓。）
+—— 注意：这里的 $\eta$ 是**左**特征向量 ✗ 而 §75 用的是"$w\perp v$（右）" ✗ ⟹ 两者不同 ✓ ✓。
+
+### 80.3 修正后的充分条件（取代命题 75.1 ✗）
+
+> **命题 80.2（充分条件）**：若对族里**每个** $\mathcal U$ 有 $\mathbf{w\in\mathrm{im}(f|_{\mathcal U})}$ ✓，
+> 且 $\dim\mathrm{im}(f|_{\mathcal U})\le\rho-1$ ✓（于是 $0$ 是 $T$ 的特征值 ✓），
+> 则该族**每个格子的 $\lambda=0$ 处都秩降** ⟹ **每个格子被覆盖** ✗ ✓。
+
+*证明*：$w\in\mathrm{im}(T)=\mathrm{im}(0\cdot I-T)$ ✓ ⟹ 由命题 80.1（$\lambda=0$ ✓）被覆盖 ✓。$\square$
+
+$$\boxed{\ \text{正确的"整族都坏"条件：}\forall\mathcal U:\ w\in\mathrm{im}(f|_{\mathcal U})\ \text{且}\ \mathrm{rank}(f|_{\mathcal U})\le\rho-1\ }$$
+
+—— 这是**包含 + 秩**条件 ✓ ✓，不需要任何内积 ✓ ✓。
+
+### 80.4 于是反例的构造目标（明确 ✓）
+
+$$\text{找一个 }(A,C_0,L_0)\ \text{与 }W_0\ \text{使：}\forall\ \text{3 维}\ \mathcal U\supseteq W_0:\ w\in\mathrm{im}(f|_{\mathcal U})\ \wedge\ \mathrm{rank}(f|_{\mathcal U})\le2$$
+
+**最省事的实现** ✓：让 $f$ 在**整个 $X$** 上秩 $\le2$ ✓（$\mathrm{rank}f\le2$ ✓），
+且 $w\in\mathrm{im}f$ ✓ ✓ —— 那么**任何** $z$ 都满足 ✓ ✓，与 $\mathcal U$ 无关 ✓ ✓ ⟹ 构造立刻成功 ✓ ✓。
+
+$$w=\beta(h)\in\mathrm{im}f\ \text{且}\ \mathrm{rank}f\le2\ \Longrightarrow\ \text{整族都坏}\ ✓$$
+
+**注**：若 $w=0$ ✓ 则本来就覆盖 ✓（C.5 ✓）⟹ 要有意思需 $w\ne0$ ✓ 且 $w\in\mathrm{im}f$ ✓ ✓。
