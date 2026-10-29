@@ -65,6 +65,13 @@
 
 ---
 
+## 5.1 端到端验证（2026-10-29 新增）
+
+[verify_end2end_genuine.py](verify_end2end_genuine.py)：从"格子判据说可行"出发，**反解 $\tau$、构造真正的
+$\mathcal V\subseteq\mathbb C^n$**，再用**堆叠判据**（独立于商空间实现 ✓）验 $(5a)\wedge(5b)$：
+
+$$12/12\ \text{成功}\ ✓$$
+
 ## 6. 一键复核清单（按此顺序跑，全部通过才算基础可靠）
 
 ```bash
