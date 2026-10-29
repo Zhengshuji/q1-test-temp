@@ -28,15 +28,23 @@ C_MAT = [[-2,0,-2,2,-1,-2,1,-2,-2],[2,1,2,2,-1,0,1,1,-1]]
 
 
 def find_W0(Q, A, tries=400):
-    """找一个 L0，使 dim W0 = 2 且 W0 ∩ B ≠ 0。"""
+    """**构造** L0 使 W0 ∩ B ≠ 0（不靠随机 ✗）。
+
+    取 L0 的行 ℓ0 ∈ J·A（即 ℓ0 = j A 的线性组合）⟹ π(ℓ0) ∈ B ✓ ⟹ W0 ∩ B ∋ π(ℓ0) ✓。
+    """
     import random
     rng = random.Random(11)
+    JA = [mm([j], A)[0] for j in Q.J]
     for _ in range(tries):
-        L0 = [[Fr(rng.randint(-2, 2)) for _ in range(n)]]
+        coeffs = [Fr(rng.randint(-2, 2)) for _ in JA]
+        l0 = [sum(coeffs[i] * JA[i][k] for i in range(len(JA))) for k in range(n)]
+        if not any(Q.pi(l0)):
+            continue
+        L0 = [l0]
         W0 = rb([Q.pi(r) for r in L0] + [Q.pi(mm([r], A)[0]) for r in L0])
         if len(W0) != 2:
             continue
-        if rank([r[:] for r in W0] + [r[:] for r in Q.B]) < 4:   # W0 ∩ B ≠ 0
+        if rank([r[:] for r in W0] + [r[:] for r in Q.B]) < 4:
             return L0, W0
     return None, None
 
@@ -115,7 +123,29 @@ def main():
     print(f"Gröbner 基 = {list(G.exprs)[:3]}{' ...' if len(G.exprs) > 3 else ''}")
     no_sol = (list(G.exprs) == [sp.Integer(1)])
     print("=> 1 ∈ I（无解）？", no_sol)
-    print("   => P2 =", "NO ✗" if no_sol else "YES（可能有解）✓")
+    if no_sol:
+        print("   => P2 = NO ✗")
+        return
+    # 解出 (s,t)：Gröbner 基应为 {s-c1, t-c2}
+    sols = sp.solve([p.as_expr() for p in polys], [s, t], dict=True)
+    print(f"   解：{sols}")
+    if not sols:
+        print("   （solve 没找到显式解，但 I 不是 1-ideal）")
+        return
+    sv0, tv0 = sols[0][s], sols[0][t]
+    zval = [sp.Rational(z1[i].numerator, z1[i].denominator)
+            + sv0 * sp.Rational(z2[i].numerator, z2[i].denominator)
+            + tv0 * sp.Rational(z3[i].numerator, z3[i].denominator) for i in range(d)]
+    zf = [Fr(int(sp.nsimplify(x).p), int(sp.nsimplify(x).q)) for x in zval]
+    U = rb([r[:] for r in W0] + [zf])
+    mu = len(B) + len(U) - rank([r[:] for r in B] + [r[:] for r in U])
+    fU = [Q.pi(mm([Q.lift(u)], A)[0]) for u in U]
+    N_ok = all(rank([r[:] for r in U] + [r[:] for r in B] + [v]) ==
+               rank([r[:] for r in U] + [r[:] for r in B]) for v in fU)
+    W0ok = all(rank(U + [w]) == len(U) for w in W0)
+    print(f"   取 z = {[str(x) for x in zf]}")
+    print(f"   dim U = {len(U)}, W0 ⊆ U: {W0ok}, (N): {N_ok}, mu = {mu}")
+    print("   => P2 =", "YES ✓（已验证）" if (W0ok and N_ok and mu >= 1) else "NO（条件不满足）✗")
 
 
 if __name__ == '__main__':
