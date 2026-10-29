@@ -2056,3 +2056,34 @@ $$\boxed{\ \text{这个设计给出的 }\mu=1\text{ 格子属于 }(\rho,c)=(2,2)
 
 **余下的任务（明确）**：构造 $(3,1)$ 型、$\mu=1$、且自由行的 $A$-像**无需 $\mathcal J$-补偿**的实例 ✓ ——
 这需要"补空间在 $A$ 下模 $\mathcal U$ 稳定" ✓，是一个具体的设计问题 ✗，本轮不再尝试 ✗。
+
+### 52.7 第六次尝试的**修正**：找到了 $(3,1)$ 型、$\mu=1$ 的真实实例 ✓（$(5b)$ 失败 ✓）
+
+上一小节漏了一点 ✓：**不要**用 $\mathrm{lift}+\tau$ 造行 ✓，直接把 $\mathcal V$ 取成
+
+$$\mathcal V=\widetilde W\oplus\langle\ell_0\rangle,\qquad \widetilde W=A\text{-不变 3 维},\ \widetilde W\cap\mathcal J=0,\ \ell_0\in\mathcal J\ (\text{固定行})$$
+
+就行 ✓ —— 因为 $\widetilde W$ 的 $A$-像仍在 $\widetilde W$ 里 ✓ ⟹ $\pi(\mathcal VA)=\pi(\widetilde W)\subseteq\mathcal U$ ✓ ⟹ $(5a)$ ✓ ✓，
+而且 $\mathcal V\cap\mathcal J=\langle\ell_0\rangle$ 恰好 1 维 ✓ ⟹ $c=1$ ✓ ✓，$\pi(\mathcal V)=3$ 维 ⟹ $\rho=3$ ✓ ✓。
+
+**实测**（$n=6$、$W=\langle e_1,e_2,e_3\rangle$ 不变块、$C=L_0=e_5$、$\mathcal V=\langle e_1,e_2,e_3,e_5\rangle$）：
+
+| 检查 | $\alpha,\beta$ 三组 |
+|---|---|
+| $\dim\mathcal V=4$、$\operatorname{row}(L_0)\subseteq\mathcal V$、类型 $(3,1)$、$\mu=1$、$(N)$、$(5a)$ | **全部 PASS** ✓ ✓ |
+| **$(5b)$** | **FAIL** ✗（三组都一样）|
+
+$$\boxed{\ \text{第一个 }(3,1)\text{ 型、}\mu=1\text{ 的}\textbf{真实实例}\ ✓;\ \text{且它的 }(5b)\text{ 确实失败}\ ✓\ }$$
+
+### 52.8 这次成功的意义
+
+1. **$\mu=1$ 的真实实例终于有了** ✓（前六次都没有 ✓）—— 构造要点是"用 $A$-不变块 + 固定行"，而不是"任意 lift + $\tau$ 修正" ✓；
+2. 这个实例的格子是**坏**的 ✓（$(5b)$ 失败 ✓）—— 正好可以用来验证 C.2 的"**被覆盖**"方向 ✓；
+3. **未完成**：把 C.2 的判据在这个实例上算出来并比对 ✗ —— 我的格子数据代码在这次运行时抛了 `IndexError` ✗（`mm` 的形状不对 ✗），没跑通 ✗。
+
+### 52.9 余下（明确、有限）
+
+| 待办 | 内容 |
+|---|---|
+| A | 修掉格子数据代码的形状错误 ✓，在 §52.7 的实例上算 C.2 判据 ✓，与"$(5b)$ 失败"比对 ✓ |
+| B | 造一个 $\mu=1$ 且 $(5b)$ **成立**的实例 ✓（把不变块或 $\ell_0$ 换一下 ✓），验证 C.2 的"好"方向 ✓ |
