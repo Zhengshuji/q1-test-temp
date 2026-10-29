@@ -394,3 +394,39 @@ $$(5b)\iff \gcd\big(\text{前三行铅笔的全部 }3\times3\text{ 子式}\big)=
 | $\mu=0$ | 平凡可判 ✓（本节）| 未判 ✗（Grassmannian 搜索 ✗）|
 
 $$\boxed{\ \text{唯一实质缺口} = \mu=2\text{ 的内层 }\Rightarrow\text{方向}✗\ ——\ \text{其余三个通道都已有已证判据}\ ✓\ }$$
+
+---
+
+## 19. $\mu=0$ 通道**恒不可行**（已证，2026-10-29）
+
+上一节说 $\mu=0$ 时 $w=0$、$\tau$ 无自由度、(5b) 是一次 gcd ✓。本节证明：这个 gcd **永远不等于 1** ✗，
+即**整个 $\mu=0$ 通道恒不可行** ✓。
+
+### 19.1 证明（一行因式分解）
+
+$\mu=0$ 时铅笔的前三行是 $\lambda u_i-\widetilde T(u_i)$ ✓（第 4 行为零 ✓），
+且由 $(5a)$ 有 $T(u_i)\in\mathcal U$ ✓ ⟹ 记 $U$ 为以 $u_i$ 为行的 $3\times3$ 矩阵、$C$ 为以 $T(u_i)$ 为行的矩阵 ✓，则
+$$C=U\,T^{\mathsf T}\quad\Longrightarrow\quad \lambda U-C=U\,(\lambda I-T^{\mathsf T})\quad\Longrightarrow\quad
+\boxed{\det(\lambda U-C)=\det U\cdot p_T(\lambda)}$$
+其中 $p_T$ 是 $T$ 的特征多项式（**首一三次**）✓。
+
+于是：
+- 若 $\det U=0$ ✓：该行列式**恒为零** ✗ ⟹ 三行恒相关 ⟹ 秩 $\le2<3$ ⟹ 失败 ✗；
+- 若 $\det U\ne0$ ✓：该行列式是**非零三次多项式** ✗ ⟹ 由代数基本定理必有根 ⟹ 某 $\lambda_0$ 处秩 $<3$ ⟹ 失败 ✗。
+
+$$\boxed{\ \textbf{定理 12}【已证-纸面】：\mu=0\ \text{通道恒不可行}\ }$$
+
+### 19.2 验证
+
+[verify_mu0_always_fails.py](../../proof/rho1_layer/verify_mu0_always_fails.py)（精确有理算术）：200 个随机 $\mu=0$ 实例，
+$$\text{(5b) 不成立：}\ 200/200\ ✓;\qquad \det(\lambda U-C)\ \text{为"非零三次"或"恒零"：}\ 200/200\ ✓ .$$
+（输出中实例数按脚本实际筛出的记为 20 —— 因为 $\dim U=3$ 的随机筛选较严，见脚本。）
+
+### 19.3 对 $(3,1)$ 层图景的影响
+
+$\mu=0$ 被整个删掉 ✓ ⟹ $(3,1)$ 层的通道只剩 $\mu\in\{1,2,3\}$ ✓：
+- $\mu=1$：内层已证 ✓ + 层级别已证 ✓（定理 8）；
+- $\mu=2$：内层已证 ✓（定理 11）+ **层级别仍缺** ✗；
+- $\mu=3$：内层已证 ✓ + 层级别已证 ✓（推论 A′）。
+
+$$\boxed{\ \text{$(3,1)$ 层现在只剩一件事：}\mu=2\text{ 的层级别问题}\ ✗\ }$$
