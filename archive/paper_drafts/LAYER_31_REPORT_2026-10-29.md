@@ -1,3 +1,6 @@
+> ⚠️ **2026-10-29 总说明**：本文件中涉及"层级别判据/定理 8/定理 13/最小元/交封闭"的结论**已全部撤回** ✗；
+> 以 [RESTRICTED_COMPLETION_MODEL.md §44](../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md) 为准 ✓。
+
 # $(3,1)$ 层报告（2026-10-29）
 
 > 阶段性总结。范围**只覆盖** $(\\rho,c)=(3,1)$ 层与它的四个 $\\mu$-通道。
