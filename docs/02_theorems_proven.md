@@ -129,13 +129,19 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 > $E=B\cap\mathcal U$、$\mu=\dim E$；$\tau$ 的自由度使每行可加 $E$ 中元素，故 $C=T+\sum_{k}s_ka_k^{\mathsf T}$（$T$ 以 $\mathbf t_i$ 为行）。
 > 格子被**覆盖** ⟺ 所有 $\tau$ 都使 $(5b)$ 失败。
 
-**定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$），则格子**不被覆盖** ✓。
+**定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$）**且 $w\ne0$**，则格子**不被覆盖** ✓。
 
-**定理 C.2（$\mu=1$）**：格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
+**定理 C.2（$\mu=1$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
 
-**定理 C.3（$\mu=2$）**：格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
+**定理 C.3（$\mu=2$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
 
 **定理 C.4（$\mu=0$）**：格子**恒被覆盖**（恒不可行）✓。
+
+**定理 C.5（任意 $\mu$，$w=0$）**：若 $w=0$，则格子**恒被覆盖** ✓（与 $\mu$ 无关）。
+
+*证明*：$w=0$ ⟹ 第 4 行恒为零 ⟹ 铅笔秩 = 前三行的秩 ⟹ $(5b)$ ⟺ $\det(\lambda U - C)\ne0$ 对一切 $\lambda$ ✓；
+而该行列式是 $\lambda$ 的**三次**多项式（或恒为零）⟹ 由代数基本定理必有根 ⟹ 该处秩降 ⟹ 失败 ✓。$\square$
+（2026-10-29 专家指出：C.1–C.3 的陈述漏了 $w\ne0$ ✗；本条补上缺口 ✓。精确验证：$w=0$ 的 120 个格子无一可行 ✓。）
 
 - **证明**：[rho3c1_spectral.md](../proof/rho1_layer/rho3c1_spectral.md)（引理 1、定理 2、定理 5、定理 11）
   与 [RESTRICTED_COMPLETION_MODEL.md](../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)（定理 2、19）。
