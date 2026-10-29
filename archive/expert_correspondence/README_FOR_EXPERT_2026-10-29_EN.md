@@ -2,6 +2,8 @@
 
 > Date: 2026-10-29. This page is only an index; each linked item is self-contained.
 
+> **Newest (2026-10-30)**: `COUNTEREXAMPLE_2026-10-30_EN.md` — a concrete counterexample to the dichotomy.
+>
 > **Newest**: `PROGRESS_AND_PLAN_2026-10-30_EN.md` (progress since the last report + the plan).
 >
 > **Single-document version**: `REPORT_FOR_EXPERT_2026-10-29_EN.md` merges all four documents below
