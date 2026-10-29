@@ -1,0 +1,75 @@
+"""核对 mu = 0 通道（rho3c1_spectral.md §18）：
+
+mu = dim(B ∩ U) = 0  =>  w = beta(h) ∈ B ∩ U = 0（由 (5a) 强制 w ∈ U）
+  => 第 4 行是零行，且 beta(tau_i) ∈ B ∩ U = 0 => tau 没有自由度 => C = T（固定）。
+
+于是 (5b) <=> 铅笔的 3x3 子式恒不为零。含零行的子式恒为零，故只剩
+    det(lam U - C)  != 0 对一切 lam
+<=> det(lam U - C) 是**非零常数**（它是 lam 的 3 次多项式）。
+
+本脚本对随机 U、T 验证这个等价。
+"""
+import itertools
+import random
+import sys
+from fractions import Fraction as Fr
+
+sys.path.insert(0, 'tools/exact_linalg')
+import audit_independent as AI
+
+import importlib.util
+spec = importlib.util.spec_from_file_location('V', 'proof/rho1_layer/verify_mu1_criterion.py')
+V = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(V)
+
+
+def pencil_minors_gcd_one(rows, ncols):
+    polys = []
+    for rs in itertools.combinations(range(len(rows)), 3):
+        for cs in itertools.combinations(range(ncols), 3):
+            M = [[rows[i][k] for k in cs] for i in rs]
+            v = V.det_poly(M)
+            if not (len(v) == 1 and v[0] == 0):
+                polys.append(v)
+    if not polys:
+        return False
+    g = polys[0]
+    for q in polys[1:]:
+        g = V.pgcd(g, q)
+    return len(g) == 1 and g[0] != 0
+
+
+def main():
+    rng = random.Random(31337)
+    agree = 0
+    tot = 0
+    feas = 0
+    for _ in range(200):
+        d = 4
+        U = AI.row_basis([[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(4)])
+        if len(U) != 3:
+            continue
+        # T 保 U：T(u_i) = sum Cc_ij u_j（C = 以 T(u_i) 为行）
+        Cc = [[Fr(rng.randint(-2, 2)) for _ in range(3)] for _ in range(3)]
+        rows = []
+        for i in range(3):
+            Ti = [sum(Cc[i][j] * U[j][k] for j in range(3)) for k in range(d)]
+            rows.append((U[i], Ti))
+        rows.append(([Fr(0)] * d, [Fr(0)] * d))       # 第 4 行 = 0（mu=0 且 w=0）
+        b5 = pencil_minors_gcd_one(rows, d)
+        # 判据：det(lam U - C) 是否非零常数
+        M = [[[-rows[i][1][j], rows[i][0][j]] for j in range(d)] for i in range(3)]
+        # 取前 3 列的行列式（U 是 3x4，选一个 3x3 子式；这里按列 0,1,2）
+        det3 = V.det_poly([[M[i][j] for j in range(3)] for i in range(3)])
+        isconst = (len(det3) == 1 and det3[0] != 0)
+        tot += 1
+        if b5:
+            feas += 1
+        if b5 == isconst:
+            agree += 1
+    print(f"mu=0：{tot} 实例；其中 (5b) 成立 {feas}")
+    print(f"  「(5b) <=> det(lam U - C) 是非零常数」一致: {agree}/{tot}")
+
+
+if __name__ == '__main__':
+    main()

@@ -361,3 +361,36 @@ $$\text{输入 }(A,C,L_0),(\rho,c)=(3,1):$$
 3. 若 $T$ **有** $B^{\perp}$ 内的特征向量，且所有 $\mu=1$ 的 $\mathcal U$ 都被覆盖 ⟹ 该通道**不可行** ✗，但整体仍 **UNKNOWN** ✗（$\mu=2$、$\mu=0$ 未判 ✗）。
 
 $$\boxed{\ \text{已能做到：}\textbf{充分条件两条}（A′、定理 8）\ +\ \textbf{一条通道的完全判定}（\mu=1）\ }$$
+
+---
+
+## 18. $\mu=0$ 通道：平凡的"可判定"，但外层依旧难（2026-10-29）
+
+### 18.1 为什么 $\mu=0$ 时没有自由度
+
+$\mu=\dim(B\cap\mathcal U)=0$。由 (5a) 有 $\beta(\mathcal H)=\pi(\mathcal H A)\subseteq\pi(\mathcal V A)\subseteq\pi(\mathcal V)=\mathcal U$
+（用了 $\mathcal H\subseteq\mathcal V$ ✓）⟹ $w=\beta(h)\in B\cap\mathcal U=0$ ✓ ⟹ **$w=0$** ✓；
+于是 $\tau_i\in\beta^{-1}(B\cap\mathcal U)=\ker\beta$ ✓ ⟹ $\beta\tau_i=0$ ✓ ⟹ **$\tau$ 完全不起作用** ✓。
+
+所以该通道的铅笔是**唯一固定的**：
+$$\lambda u_i-\widetilde T(u_i)\ (i=1,2,3),\qquad \text{第 4 行}=0 .$$
+
+### 18.2 于是 $(5b)$ 是一次 gcd
+
+含零行的 $3\times3$ 子式恒为零 ✓ ⟹ 只需看前三行的子式 ✓ ⟹
+$$(5b)\iff \gcd\big(\text{前三行铅笔的全部 }3\times3\text{ 子式}\big)=\text{非零常数}.$$
+
+**结论**：$\mu=0$ 的**每一个格子**都只有一个候选 ✓ ⟹ 逐格判定是**平凡的**（一次 gcd ✓，多项式 ✓）。
+但它**没有**给出层级别的判据 ✗ —— 因为层级别要问"是否存在 $\mathcal U$ 使该格可行"✗，
+那还是 Grassmannian 搜索 ✗。
+
+### 18.3 $(3,1)$ 层现在的完整图景
+
+| 通道 | 内层判定 | 层级别（$\exists\mathcal U$）|
+|---|---|---|
+| $\mu=3$ | **已证**：不被覆盖 ✓（定理 2）| **已证**：$\dim B\ge3\wedge U_0\subseteq B\Rightarrow$ 可行 ✓（推论 A′）|
+| $\mu=2$ | $\Leftarrow$ 已证 ✓；$\Rightarrow$ **开放** ✗ | 未判 ✗ |
+| $\mu=1$ | **已证**充要 ✓（定理 5）| **已证**：$\iff T$ 无 $B^{\perp}$ 内特征向量 ✓（定理 8）|
+| $\mu=0$ | 平凡可判 ✓（本节）| 未判 ✗（Grassmannian 搜索 ✗）|
+
+$$\boxed{\ \text{唯一实质缺口} = \mu=2\text{ 的内层 }\Rightarrow\text{方向}✗\ ——\ \text{其余三个通道都已有已证判据}\ ✓\ }$$
