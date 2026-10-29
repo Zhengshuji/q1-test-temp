@@ -88,21 +88,42 @@ def analyze(alpha, beta):
     E = [b for b in B if rank(U + [b]) == len(U)]
     mu = len(E)
 
-    # 格子 T：f(u_i) 的 U 分量
-    Wcomp = complement(U, d)
-    Linv2 = AI.inv(U + Wcomp)
-    Trows = []
-    for u in U:
-        f_u = pi(mul([lift(u)], A, 'f(u)')[0])
-        c = mul([f_u], Linv2, 'T')[0]
-        Trows.append(c[:len(U)])
+    # 格子 T：**解线性方程组** f(u_i) = Σ_j T_{ji} u_j + Σ_k c_{ik} B_k
+    # （不能用补空间坐标：U ∩ B ≠ 0 时坐标 ≠ 分量 —— 见 §53 的教训）
+    fU = [pi(mul([lift(u)], A, 'f(u)')[0]) for u in U]
+    dd = len(U)                      # 3（不是 d = dim X）
+    nunk = dd * dd + dd * len(B)
+    eqs = []
+    for i in range(dd):
+        for k in range(d):
+            row = [Fr(0)] * nunk + [fU[i][k]]
+            for j in range(dd):
+                row[j * dd + i] = U[j][k]
+            for t in range(len(B)):
+                row[dd * dd + i * len(B) + t] = B[t][k]
+            eqs.append(row)
+    R = AI.rref(eqs)[0]
+    sol = [Fr(0)] * nunk
+    for row in R:
+        piv = next((j for j in range(nunk) if row[j] != 0), None)
+        if piv is None:
+            continue
+        sol[piv] = row[nunk] / row[piv]
+    Trows = [[sol[j * dd + i] for j in range(dd)] for i in range(dd)]
 
-    rho3 = len(U)
+    rho3 = dd
     # C.2 判据（mu = 1）：[λI - T; E] 的 (rho)×(rho) 子式 gcd
     Erows = []
     for er in E:
-        c = mul([er], Linv2, 'E')[0]
-        Erows.append(c[:rho3])
+        eeqs = [[U[j][k] for j in range(dd)] + [er[k]] for k in range(d)]
+        ER = AI.rref(eeqs)[0]
+        a = [Fr(0)] * dd
+        for row in ER:
+            piv = next((j for j in range(dd) if row[j] != 0), None)
+            if piv is None:
+                continue
+            a[piv] = row[dd] / row[piv]
+        Erows.append(a)
     rows = [[[-Trows[i][k], Fr(1) if i == k else Fr(0)] for k in range(rho3)] for i in range(rho3)]
     for er in Erows:
         rows.append([[er[k]] for k in range(rho3)])
