@@ -23,6 +23,8 @@ mm, rank, rb = CHK.mm, CHK.rank, CHK.rb
 def main():
     rng = random.Random(443322)
     succ = tried = 0
+    from collections import Counter
+    MUS = Counter()
     for trial in range(40):
         n = rng.choice([6, 7])
         p = rng.choice([1, 2])
@@ -99,8 +101,11 @@ def main():
             tried += 1
             if all(conds.values()):
                 succ += 1
+                from collections import Counter
+                MUS[len(E)] += 1
                 break
     print(f"尝试构造 {tried} 次；**全部 10 条都通过**的：{succ}")
+    print(f"  这些成功实例的 mu 分布：{dict(MUS)}")
     print("（dim V=4、类型 (3,1)、row(L0) ⊆ V、(5a)(5b) 都成立 => 真正的 (3,1) 见证）")
 
 
