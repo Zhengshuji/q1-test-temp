@@ -88,3 +88,39 @@ $$\\text{P1}\\not\\Rightarrow\\text{P2}\\not\\Rightarrow\\text{P3}\\qquad(\\text
 A1–A3、A5–A7 与 $(5a)(5b)$（**十条**）✓ —— 它正是本规格的**字面实现** ✓。
 它此前抓到过一次真实漏检（"$\\operatorname{row}(L_0)\\subseteq\\mathcal V$" 从未被检查 ✓），
 所以规格与实现是**同一条** ✓，不是两套说法 ✓。
+
+---
+
+## 6. 完整枚举的一次尝试（$\mathbb F_p$）与它的**结论边界** ✗
+
+按专家 Step 3 的要求 ✓（"枚举全部可允许格子，不要抽样" ✗），在 §55 的"好"实例**模 3** 之后
+做了**完整枚举** ✓（[verify_dichotomy_fp.py](verify_dichotomy_fp.py)）：
+
+| 量 | $\mathbb F_3$ |
+|---|---|
+| $X$ 的 3 维子空间总数 | 108 |
+| 结构可允许（A2、A3、A6）| 12 |
+| 其中有 $\mu\ge1$ | **1** |
+| 其中"未覆盖"的 | **0** |
+
+$$\text{字面上：}\mu\ge1\ \text{的格子存在但全被覆盖} \Longrightarrow \text{二分猜想在 }\mathbb F_3\text{ 上"不成立"}\ ✗$$
+
+### 6.1 但这**不是**猜想的反例 ✗（重要）
+
+判据"未覆盖"的实现是"铅笔最大子式的 $\gcd$ 为 1" ✓ —— 在 $\mathbb F_3$ 上这意味着
+**在 $\overline{\mathbb F_3}$ 里没有公共根** ✗，与"在 $\mathbb C$ 里没有公共根"**不是**同一件事 ✗ ✓。
+
+而**同一个实例在 $\mathbb Q/\mathbb C$ 上**：§55 的 $\mathcal V$ 明确满足 $(5a)\wedge(5b)$ ✓ ⟹
+该层**可行** ✓ ⟹ 二分猜想的第二个分支成立 ✓ ✓。
+
+$$\boxed{\ \text{有限域完整枚举得到的"反例"是}\textbf{域伪影}\ ✗\ ——\ \text{正是专家提醒过的那一点}\ ✓\ }$$
+
+### 6.2 对下一步的意义
+
+- **枚举方法本身可用** ✓（108 个子空间、12 个可允许，都在有理算术下完全枚举 ✓）；
+- 但**判据的"覆盖"必须在 $\mathbb C$ 语义下判** ✓ —— 即 $\gcd$ 要在 $\mathbb Q[\lambda]$ 上算 ✓
+  （这我们已经有 ✓：`CV.V.pgcd` 就是有理算术 ✓），而**子空间**的枚举在 $\mathbb Q$ 上是无限的 ✗；
+- ⟹ 若要做有理语义下的完整枚举 ✗，只能：(a) 在**数域**上枚举（有限 ✗ 仍无限 ✗），或
+  (b) 把 $\mathcal U$ 的族限制到**可证明有限**的部分（例如由不变子空间给出的 ✓）。
+
+**因此**：二分猜想的检验需要一个新的思路 ✗ —— 见 [../layer_program/RESTRICTED_COMPLETION_MODEL.md §58](../layer_program/RESTRICTED_COMPLETION_MODEL.md)。
