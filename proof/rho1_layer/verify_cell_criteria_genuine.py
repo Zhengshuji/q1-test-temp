@@ -46,18 +46,18 @@ def solve_for_h(Q, w):
 
 
 def pencil_minors_gcd_one(rows, rho, d):
-    polys = []
+    g = None
     for rs in itertools.combinations(range(len(rows)), rho):
         for cs in itertools.combinations(range(d), rho):
             M = [[[-rows[i][1][j], rows[i][0][j]] for j in cs] for i in rs]
             v = V.det_poly(M)
-            if not (len(v) == 1 and v[0] == 0):
-                polys.append(v)
-    if not polys:
+            if len(v) == 1 and v[0] == 0:
+                continue
+            g = v if g is None else V.pgcd(g, v)
+            if len(g) == 1 and g[0] != 0:
+                return True
+    if g is None:
         return False
-    g = polys[0]
-    for q in polys[1:]:
-        g = V.pgcd(g, q)
     return len(g) == 1 and g[0] != 0
 
 

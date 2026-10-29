@@ -120,3 +120,30 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U,$$
 即使枚举完整，仍需再判定哪些子空间有满足 $(5a)$ 的实际提升 ✗。
 $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)$）✗ —— 在层框架里它等价于 $\tau\in\mathcal A$（$\mathcal A$ 是仿射集）✓。
 
+---
+
+## C. $(3,1)$ 层的四条**格子级**判据（2026-10-29）
+
+> 记号见 [01_notation](01_notation.md)：$\mathcal J$、$X=\mathbb C^n/\mathcal J$、$\pi$、$B=\pi(\mathcal J A)$；
+> 层 $(\rho,c)=(3,1)$；一个**格子** = 固定 $(\mathcal U,\mathcal H)$（$\dim\mathcal U=3$、$\mathcal H\subseteq\mathcal J$ 一维、$\beta(\mathcal H)\subseteq\mathcal U$）；
+> $E=B\cap\mathcal U$、$\mu=\dim E$；$\tau$ 的自由度使每行可加 $E$ 中元素，故 $C=T+\sum_{k}s_ka_k^{\mathsf T}$（$T$ 以 $\mathbf t_i$ 为行）。
+> 格子被**覆盖** ⟺ 所有 $\tau$ 都使 $(5b)$ 失败。
+
+**定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$），则格子**不被覆盖** ✓。
+
+**定理 C.2（$\mu=1$）**：格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
+
+**定理 C.3（$\mu=2$）**：格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
+
+**定理 C.4（$\mu=0$）**：格子**恒被覆盖**（恒不可行）✓。
+
+- **证明**：[rho3c1_spectral.md](../proof/rho1_layer/rho3c1_spectral.md)（引理 1、定理 2、定理 5、定理 11）
+  与 [RESTRICTED_COMPLETION_MODEL.md](../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)（定理 2、19）。
+- **等级**：**【已证-纸面】**（C.4 的因式分解部分还有 **Lean**：`tools/lean/Theorem12.lean`）。
+- **验证**（[VERIFICATION_STATUS](../proof/rho1_layer/VERIFICATION_STATUS.md)）：
+  - 抽象模型：C.1 200/200、C.2 199/199、C.3 295/295、C.4 42/42 ✓；
+  - **真实实例**：C.1 200/200、C.2 17/17、C.3 43/43 ✓；
+  - **端到端**（判据 ⟹ 构造出真正的 $\mathcal V$ 并用堆叠判据验 $(5a)\wedge(5b)$）：$\mu=1$ 12/12、$\mu=2$ 60/60、$\mu=3$ 12/12 ✓。
+
+> **边界**：以上都是**格子级**（给定 $(\mathcal U,\mathcal H)$）✓。**层级别**（$\exists(\mathcal U,\mathcal H)$）**没有** iff 判据 ✗ ——
+> 曾写过的定理 8、13 因"$T$ 随格子变"而被撤回 ✗（见 RESTRICTED_COMPLETION_MODEL §21）。

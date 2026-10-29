@@ -99,9 +99,9 @@ def main():
     which = _s.argv[1] if len(_s.argv) > 1 else '12'
     for mu in [int(c) for c in which]:
         if mu == 3:
-            tot = run(3, 6, 2, 40, rng)      # n=6,p=2：dim B <= 4，尽量凑 mu=3
+            tot = run(3, 9, 3, 12, rng)      # n=9,p=3 -> (j,d,dimB)=(6,3,3)，mu=3（已加提前退出）
         else:
-            tot = run(mu, 6, 1, 120, rng)
+            tot = run(mu, 7, 2, 60, rng)   # n=7,p=2：dim J<=4 => d>=3，dim B 常为 2
         print(f"mu={mu}: 尝试 {tot[0]} 个格子，判据可行 {tot[1]}，端到端成功 {tot[2]}")
 
 

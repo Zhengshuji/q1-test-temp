@@ -62,18 +62,18 @@ def cond5b(V, A, C):
         rows.append(([Fr(0)] * len(r), list(r)))
     for r in C:
         rows.append(([Fr(0)] * len(r), list(r)))
-    polys = []
+    g = None
     for rs in itertools.combinations(range(len(rows)), r0):
         for cs in itertools.combinations(range(len(V[0])), r0):
             M = [[[-rows[i][1][j], rows[i][0][j]] for j in cs] for i in rs]
             v = CV.V.det_poly(M)
-            if not (len(v) == 1 and v[0] == 0):
-                polys.append(v)
-    if not polys:
+            if len(v) == 1 and v[0] == 0:
+                continue
+            g = v if g is None else CV.V.pgcd(g, v)
+            if len(g) == 1 and g[0] != 0:
+                return True            # 提前退出：已是非零常数
+    if g is None:
         return False
-    g = polys[0]
-    for q in polys[1:]:
-        g = CV.V.pgcd(g, q)
     return len(g) == 1 and g[0] != 0
 
 
