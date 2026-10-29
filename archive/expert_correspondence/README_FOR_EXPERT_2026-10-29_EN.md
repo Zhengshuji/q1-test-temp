@@ -6,7 +6,7 @@
 
 | # | file | what it is | why read it |
 |---|---|---|---|
-| 1 | `STATUS_FOR_EXPERT_2026-10-29_EN.md` | the problem, the layer/cell reduction, and the five **proved cell criteria** `C.1`–`C.5` for the `(3,1)` layer | this is what currently stands |
+| 1 | `STATUS_FOR_EXPERT_2026-10-29_EN.md` | the problem, the layer/cell reduction, the five **proved cell criteria** `C.1`–`C.5`, **plus an addendum** with the ten-condition checker, the `μ = 2` end-to-end result and the `μ = 1` genuine instance | this is what currently stands |
 | 2 | `LAYER_ATTEMPTS_2026-10-29_EN.md` | the **eight** layer-level claims I had to retract, each with its counterexample or reason, plus the five layer-level findings that survived | this is what does *not* stand, and why |
 | 3 | `ERROR_PATTERN_2026-10-29_EN.md` | a self-audit: the retractions share one shape (a dropped necessary condition during a construction step) | so the failure mode is not repeated |
 | 4 | `../paper_drafts/LAYER_31_REPORT_2026-10-29.md` | the long Chinese stage report (same content, more detail, with reproduction commands) | optional; for the record |

@@ -175,3 +175,50 @@ theorem perturb2_eigen_of_mem_ker (T) (φ₁ φ₂) (s₁ s₂ v) (lam)
 theorem det_smul_sub_mul_transpose (U T : Matrix n n K) (lam : K) :
     (lam • U - U * Tᵀ).det = U.det * (lam • (1 : Matrix n n K) - Tᵀ).det
 ```
+
+---
+
+## Addendum (later the same day): what changed after the retraction list
+
+Three things, all in the repo, all checkable.
+
+**1. A ten-condition checker, and a gap it immediately found.**
+I wrote `verify_cell_all_conditions.py`, which prints ten necessary conditions separately
+(`dim U = 3`, `W₀ ⊆ U`, `h ∈ J`, `w = β(h) ∈ U` and `w ≠ 0`, `(N)`, `μ ≥ 1`,
+**`row(L₀) ⊆ V`**, `dim V = 4`, `(5a)`, `(5b)`). On a previously "successful" end-to-end instance it
+failed on exactly one: `row(L₀) ⊆ V`. The cause: a `V` built from an arbitrary section of `π`
+generally does **not** contain `L₀`; adjoining `L₀` changes `dim V` from 4 to 5 and the type from
+`(3,1)` to `(3,2)`. The fix is to choose the section so that `s(u₀) := ℓ₀`. This is the same
+"quotient-space condition is not the original-space condition" error you flagged earlier, now caught
+mechanically.
+
+**2. `μ = 2`: end-to-end, twelve instances, all ten conditions.**
+After the fix, twelve constructed instances pass all ten conditions one by one
+(`verify_end2end_fixed.py`), all in the `μ = 2` channel. The earlier numbers (12/12, 60/60, 12/12)
+are withdrawn.
+
+**3. `μ = 1`: a genuine instance, with an independent proof that its cell is covered.**
+This is the first `(3,1)`, `μ = 1` instance I could build (`n = 6`, `A` has a 3-dimensional invariant
+block, `C = L₀ = e₅`, `V = W ⊕ ⟨e₅⟩`). Six of the ten conditions hold, `(5b)` fails, and the failure
+is forced: with `r₀ = rank[V;CA;C] = 5`, the pencils `r₀`-minors have degrees 3 and 4, so their gcd
+is never a nonzero constant, and adding `τ ∈ β⁻¹(E)` only changes coefficients, not degrees.
+Separately, computing `T` correctly (by solving the defining linear system, not by taking
+complement coordinates — those differ when `U ∩ B ≠ 0`) gives
+
+  `T = [[1,0,0],[0,1,0],[1,0,0]]`, `a = (1,0,0)`, eigenvector `(0,0,1)` with `a·v = 0`,
+
+so criterion C.2 says "covered" — **agreeing with the independent argument**. So for `μ = 1` the
+"covered" direction of C.2 is now verified on a genuine instance, by two independent routes.
+
+What is still missing at `μ = 1` is a "good" instance (one where `(5b)` holds); the "good" direction
+of my criteria is currently verified only in the `μ = 2` channel.
+
+---
+
+### Appendix 2: the failure mode, third occurrence
+
+The `T`-computation bug has the same shape as the two earlier ones: I computed something
+"in coordinates" when the object was only defined by a property (here: the `U`-component of `f(u_i)`,
+which is not the `U`-coordinate when `U ∩ B ≠ 0`). The remedy that worked was to stop computing
+"components" and instead solve the defining equation. I record it because it is the third instance
+in one session of the same underlying mistake.
