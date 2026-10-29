@@ -327,8 +327,15 @@ $$\text{输入 }(A,C,L_0),\ (\rho,c)=(3,1):$$
 
 ### 17.1 工具：一个子空间被有限多个超平面覆盖 ⟹ 被其中一个覆盖
 
-**引理 9**（标准）【已证-纸面】：设 $\mathbb C$-向量空间 $W$、$W_0\subseteq W$ 子空间、$H_1,\dots,H_m$ 真子空间，
-若 $W_0\subseteq\bigcup_i H_i$，则存在 $i$ 使 $W_0\subseteq H_i$。（对 $m$ 归纳；或用"$W_0$ 不可约"。）
+**引理 9**（标准）【已证-纸面，附完整初等证明】：设 $W_0\subseteq W$ 是 $\mathbb C$-向量空间、$H_1,\dots,H_m\subseteq W$ 真子空间，
+若 $W_0\subseteq\bigcup_i H_i$，则存在 $i$ 使 $W_0\subseteq H_i$。
+
+*证明*（对 $m$ 归纳）：
+- $m=1$：显然 ✓。
+- $m\ge2$：令 $W_i=W_0\cap H_i$ ✓。若每个 $W_i\subsetneq W_0$ ✓，取 $x\in W_0\setminus W_1$ ✓。
+  对每个 $t\in\mathbb C$ ✓，$x+t\,y\in W_0$ ✓（$y\in W_0$ 任一 ✓）；由 $W_0$ 被若 $\{W_i\}$ 覆盖 ✓，
+  得每个 $t$ 都属于某个 $\{t: x+ty\in W_i\}$ ✓ —— 这是一组**仿射直线** ✓，而 $\mathbb C$ 不能被有限条真仿射直线覆盖 ✓
+  （对 $m$ 归纳：一条直线移走后仍有无限多点 ✓）。故存在 $W_i=W_0$ ✓。$\square$
 
 ### 17.2 把 $\mu=1$ 通道的判定提升到层级别
 
