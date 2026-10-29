@@ -566,3 +566,20 @@ $$\textbf{结果：17 个格子，判据与直接测量一致 }17/17\ ✓$$
 
 **限制（诚实）**：这 17 个格子全部是 $\mu=1$ ✗（随机取 $\mathcal U$ 时 $\dim(B\cap\mathcal U)=2$ 的情形没被抽到 ✗）⟹
 本节实际核对的是**定理 5** 的格子级版本 ✓；$\mu=2$（定理 11）与 $\mu=3$（定理 2）在真实实例上**尚未验证** ✗。
+
+### 17.1 $\mu=2$ 的真实实例验证：**43/43**（2026-10-29）
+
+[verify_cell_mu23_genuine.py](verify_cell_mu23_genuine.py)：**定向构造** $\mathcal U$（使 $\dim(B\cap\mathcal U)=\mu$ ✓），
+在真实商空间里比较：
+- **直接**：抽样 $e_i\in E$ 判 $(5b)$ ✓；
+- **判据**（定理 11）：$T=(\mathbf t_i)$ 是否有落在 $E^{\perp}$ 里的特征向量 ✓
+  （用 $\begin{pmatrix}\lambda I-T\\ E\text{ 的基}\end{pmatrix}$ 的 $3\times3$ 子式 gcd ✓）。
+
+$$\textbf{mu=2：判据与直接测量一致 }43/43\ ✓$$
+
+**这一步修正了两个实现 bug**（都不是定理的错 ✗）：
+1. 铅笔里 $u_i$ 的坐标写成了 $X$ 坐标 ✗ —— 应为 $\mathcal U$ 基下的 $e_i$ ✓；
+2. **判据写成了"$v\perp w$" ✗ —— 应为"$v\perp E$"** ✓（定理 11 的陈述是 $E^{\perp}$ ✓；$\mu=2$ 时 $E^\perp\subsetneq w^\perp$ ✗）。
+
+**限制**：$\mu=3$ 的实例数为 **0** ✗ —— 因为 $\dim B\ge3$ 需要 $\dim\mathcal J$ 较大、同时 $d=n-\dim\mathcal J\ge3$ ✗，
+随机 $(p\le3,n\le8)$ 里几乎凑不出 ✗ ⟹ 定理 2 在真实实例上**仍未验证** ✗（它的抽象模型验证 200/200 ✓ 仍在）。
