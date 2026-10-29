@@ -149,7 +149,18 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 - **验证**（[VERIFICATION_STATUS](../proof/rho1_layer/VERIFICATION_STATUS.md)）：
   - 抽象模型：C.1 200/200、C.2 199/199、C.3 295/295、C.4 42/42 ✓；
   - **真实实例**：C.1 200/200、C.2 17/17、C.3 43/43 ✓；
-  - **端到端**（判据 ⟹ 构造出真正的 $\mathcal V$ 并用堆叠判据验 $(5a)\wedge(5b)$）：$\mu=1$ 12/12、$\mu=2$ 60/60、$\mu=3$ 12/12 ✓。
+  - **端到端**（判据 ⟹ 构造出真正的 $\mathcal V$，并用堆叠判据验 $(5a)\wedge(5b)$）：
+    **C.3（$\mu=2$）12/12，且每条实例都逐项检查 10 个条件** ✓ ——
+    $\dim\mathcal U=3$、$W_0\subseteq\mathcal U$、$w\ne0$、$(N)$、$\mu\ge1$、
+    **$\operatorname{row}(L_0)\subseteq\mathcal V$**、$\dim\mathcal V=4$、类型 $(3,1)$、$(5a)$、$(5b)$
+    （[verify_end2end_fixed.py](../proof/rho1_layer/verify_end2end_fixed.py) ✓）。
+    **C.1、C.2 的端到端未做** ✗。
+
+> **更正说明（2026-10-29）**：此前记录的端到端数字（$\mu=1$ 12/12、$\mu=2$ 60/60、$\mu=3$ 12/12）
+> **验证不完整** ✗ —— 它们没有检查 $\operatorname{row}(L_0)\subseteq\mathcal V$，而用任意截面构造的
+> $\mathcal V$ 一般**不含** $L_0$ ✗（把它并入后 $\dim\mathcal V$ 从 4 变 5、类型从 $(3,1)$ 变 $(3,2)$ ✗）。
+> 取截面时令 $s(u_0):=\ell_0$ 即修复 ✓；用修法重跑得 **12/12 且 10 条全 PASS** ✓，全部落在 $\mu=2$ ✓。
+> 旧的三个数字**作废** ✗。
 
 > **边界**：以上都是**格子级**（给定 $(\mathcal U,\mathcal H)$）✓。**层级别**（$\exists(\mathcal U,\mathcal H)$）**没有** iff 判据 ✗ ——
 > 曾写过的定理 8、13 因"$T$ 随格子变"而被撤回 ✗（见 RESTRICTED_COMPLETION_MODEL §21）；
