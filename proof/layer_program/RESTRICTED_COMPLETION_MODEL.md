@@ -2904,3 +2904,46 @@ $$\text{找到满足 }(N)\text{ 且 }\mu\ge1\text{ 的 }\mathcal U_L:\ \mathbf{0
 | $d=4$、$\dim B=1$ | 可判 ✓ + **实例跑通** ✓（§64）|
 | $d=5$、$\dim B=2$（$\dim W_0=2$、$W_0\cap B=0$）| **化成单变量** ✓；判定待做 ✗ |
 | 其余 $d\ge5$ | 开放 ✗ |
+
+---
+
+## 66. 一条新引理：**$\mathcal J$ 若是"循环的"，则 $\dim B\le1$** ✓ —— 它解释了为什么我的设计总拿到 $\dim B\le1$
+
+### 66.1 引理
+
+> **引理 66.1**：若 $\mathcal J=\operatorname{row}[c;\,cA;\,\dots;\,cA^{j-1}]$（即由**单行** $c$ 的 Krylov 序列张成 ✓），
+> 则 $\mathcal J A\subseteq\mathcal J+\langle cA^{j}\rangle$ ✓，于是
+> $$\dim B=\dim\pi(\mathcal J A)\le1 ✓.$$
+
+*证明*：$\mathcal J$ 的生成元是 $cA^{0},\dots,cA^{j-1}$ ✓，乘 $A$ 得 $cA^{1},\dots,cA^{j}$ ✓；
+前 $j-1$ 个仍在 $\mathcal J$ 里 ✓，只剩 $cA^{j}$ ✓ ⟹ $\mathcal J A\subseteq\mathcal J+\langle cA^j\rangle$ ✓ ⟹
+$\pi(\mathcal J A)\subseteq\langle\pi(cA^j)\rangle$ ✓ ✓。$\square$
+
+### 66.2 后果：**要 $\dim B\ge2$，$\mathcal J$ 必须"非循环"**
+
+$$\dim B\ge2\ \Longrightarrow\ \mathcal J\ \text{不能由单行的 Krylov 序列张成}\ ✓$$
+—— 也就是说 $C$ 必须有多行 ✓，且 $\mathcal J$ 由 **≥2 条** Krylov 序列张成 ✓（$j=2p$ 的一般情形 ✓）。
+
+这解释了我此前**所有** $p=1$ 的构造为什么都只有 $\dim B\le1$ ✗ ✓
+（§52、§55、§64、§65 的设计都是 $p=1$ 或单 Krylov 序列 ✓）。
+
+### 66.3 于是 §65 的实例必须重造
+
+[verify_P2_d5_decision.py](verify_P2_d5_decision.py) 里用的 $n=7$、$C=e_7$ 设计 ✓ 实测 $\dim B=1$ ✗、
+$\operatorname{rank}[W_0;B]=3$ ✗ —— 与引理 66.1 一致 ✓ ✓（不是实现 bug ✗，是我**设计错了** ✗）。
+
+**正确的设计**：$C$ 取 **2 行** ✓、$n$ 使 $d=5$ 且 $j\ge3$ ✓ —— 例如 $n=8$、$j=3$ ✓、$d=5$ ✓；
+且两条 Krylov 序列要**独立** ✓（才能 $\dim B\ge2$ ✓）。
+
+### 66.4 §65 的归约**仍然有效** ✓
+
+$d=5$、$\dim B=2$、$\dim W_0=2$、$W_0\cap B=0$ ⟹ P2 ⟺ $\exists$ 线 $L\subseteq B$ 使 $\mathcal U_L$ 满足 $(N)$ ✓
+—— 这个归约只用维数与"$L\subseteq B$ ✓"，**与引理 66.1 无关** ✓ ✓。
+缺的只是一个**合法的实例** ✓（$\dim B=2$ ✓），不是归约本身 ✗。
+
+### 66.5 判定算法（已写好，等实例 ✓）
+
+[verify_P2_d5_decision.py](verify_P2_d5_decision.py) 实现了完整的判定 ✓：
+$[W_0;L(t);B;f(u)]$ 的全部 5 阶子式是 $t$ 的**一次**多项式 ✓ ⟹ 公共解要么空、要么单点、要么全体 ✓ ⟹
+**两次取值即可判定** ✓ ✓（对 $t=0$、$t=1$ 取值 ✓；若都为零 ⟹ 恒为零 ⟹ P2 = YES ✓）。
+—— 缺的只是一个 $\dim B=2$ 的实例 ✓，算法本身已就绪 ✓ ✓。
