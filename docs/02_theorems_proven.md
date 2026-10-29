@@ -152,4 +152,5 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
   - **端到端**（判据 ⟹ 构造出真正的 $\mathcal V$ 并用堆叠判据验 $(5a)\wedge(5b)$）：$\mu=1$ 12/12、$\mu=2$ 60/60、$\mu=3$ 12/12 ✓。
 
 > **边界**：以上都是**格子级**（给定 $(\mathcal U,\mathcal H)$）✓。**层级别**（$\exists(\mathcal U,\mathcal H)$）**没有** iff 判据 ✗ ——
-> 曾写过的定理 8、13 因"$T$ 随格子变"而被撤回 ✗（见 RESTRICTED_COMPLETION_MODEL §21）。
+> 曾写过的定理 8、13 因"$T$ 随格子变"而被撤回 ✗（见 RESTRICTED_COMPLETION_MODEL §21）；
+> "条件不变子空间对交封闭 / 有最小元"也已被专家反例推翻 ✗（同文件 §30）。
