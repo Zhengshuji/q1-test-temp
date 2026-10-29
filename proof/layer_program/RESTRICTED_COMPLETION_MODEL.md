@@ -2436,3 +2436,84 @@ $$\text{60 个随机实例（筛 }j=d=3,\ \dim B=3,\ B+\mathcal J=\mathbb Q^6\te
 **原因**：这些实例本身**极难随机命中** ✗（五个巧合同时成立 ✓），不是判据的问题 ✓。
 
 $$\boxed{\ \mu=3\ \text{的端到端仍未做成}\ ✗\ ——\ \text{但}\ \mu=3\ \text{的判据已在 200 个真实实例上验证}\ ✓\ }$$
+
+---
+
+## 57. 按专家（QA6）的建议重构：**精确规格**（Step 1）+ P1/P2/P3 + 二分猜想
+
+### 57.1 可允许格子的**精确规格** $\mathfrak A_{3,1}$（专家建议的形式化 ✓）
+
+一个对 $(\mathcal U,\mathcal H)$ 满足下列**全部**条件时，称为**可允许** ✓：
+
+| # | 约束 | 依赖 |
+|---|---|---|
+| A1 | $\mathcal U\subseteq X$，$\dim\mathcal U=3$ | 仅 $\mathcal U$ |
+| A2 | 固定行像：$\pi(\operatorname{row}L_0)\subseteq\mathcal U$ | 仅 $\mathcal U$ |
+| A3 | **固定行相容**：$\pi(\operatorname{row}(L_0A))\subseteq\mathcal U$ | 仅 $\mathcal U$ |
+| A4 | $\mathcal H\subseteq\mathcal J$，$\dim\mathcal H=1$ | 仅 $\mathcal H$ |
+| A5 | $eta(\mathcal H)\subseteq\mathcal U$ | $\mathcal U,\mathcal H$ |
+| A6 | $(N)$：$f(\mathcal U)\subseteq q_B(\mathcal U)$ | 仅 $\mathcal U$ |
+| A7 | 提升存在：$\exists$ 4 维 $\mathcal V\subseteq\mathbb C^n$，$\operatorname{row}(L_0)\subseteq\mathcal V$，$\pi(\mathcal V)=\mathcal U$，$\dim(\mathcal V\cap\mathcal J)=1$，且 $(5a)$ | $\mathcal U,\mathcal H$、提升 |
+
+**关键分离** ✓（专家要求明确标注 ✓）：A1、A2、A3、A6 **只依赖 $\mathcal U$** ✓；
+A4 只依赖 $\mathcal H$ ✓；A5、A7 依赖两者 ✓ ✓。
+
+**关于 A7 的一个已知事实**（§27.1b ✓）：在 A3 成立的前提下，**自由行**的提升总能做到 ✓；
+固定行需要 A3 ✓ —— 所以 A7 里"新"的条件只有**类型 $(3,1)$**（$\dim(\mathcal V\cap\mathcal J)=1$ ✓）与 $(5a)$ ✓。
+
+### 57.2 定理（按定义即得 ✓，但要写清 ✓）
+
+$$oxed{\ 	ext{$(3,1)$ 层可行}\iff\mathfrak G_{3,1}:=\{(\mathcal U,\mathcal H)\in\mathfrak A_{3,1}:\ 	ext{格子未被覆盖}\}
+earnothing\ }$$
+
+*证明*：(⇐) 若 $(\mathcal U,\mathcal H)\in\mathfrak G_{3,1}$ ✓，由"未被覆盖"存在 $s$ 使 $(5b)$ 成立 ✓，
+由 A7 的 $(5a)$ 成立 ✓ ⟹ 该 $\mathcal V$ 是层见证 ✓。
+(⇒) 若层的 $\mathcal V$ 存在 ✓，取 $\mathcal U=\pi(\mathcal V)$ ✓、$\mathcal H=\mathcal V\cap\mathcal J$ ✓ ⟹ A1–A7 成立 ✓，
+且该格子未被覆盖 ✓ ✓。$\square$
+
+**注**：这个等价是"按定义"的 ✓ —— 但正如专家指出 ✓，它的价值在于把问题变成
+**受约束的存在性问题** ✓，而不是去构造**不存在的** $X$ 上算子 ✗。
+
+### 57.3 ⚠️ 撤回：**不要**用 $f$ 的广义特征空间 ✗
+
+专家明确 ✓：$f:X	o X/B$ **不是**自同态 ✓ ⟹ **它的广义特征空间没有定义** ✗ ✓。
+
+$$\boxed{\ \text{此前建议的"取 }\mathcal U\text{ 在 }f\text{ 的广义特征空间里"}\ \textbf{作废}\ ✗\ }$$
+
+（这与 §42 撤回的定理 8/13 是同一类错误 ✓ —— 我明知 $f$ 不良定义 ✓ 却又用了它 ✗。
+若要用不变子空间 ✓，必须先指出一个**良定义的自同态** ✓ 并证明其不变子空间对应合法提升 ✓。）
+
+### 57.4 P1 / P2 / P3 分解（专家提出 ✓）
+
+$$\begin{aligned}\text{P1}\quad&\exists\ \text{结构可允许的}\ \mathcal U\quad(\text{即 A1,A2,A3,A6})\\ \text{P2}\quad&\text{P1 且 }\dim(B\cap\mathcal U)\ge1\\ \text{P3}\quad&\exists\ \text{完全可允许且未被覆盖的格子}\ (= \mathfrak G_{3,1}\ne\varnothing)\end{aligned}$$
+
+$$\text{P1}\not\Rightarrow\text{P2}\not\Rightarrow\text{P3}\qquad(\text{专家指出 ✓})$$
+
+**P2 的正确形状** ✓：$B\cap\mathcal U\ne0\iff\exists[b]\in\mathbb P(B):\ \exists\mathcal U\ni b$ 满足 A1–A3,A6 ✓
+—— 是**射影搜索** ✓，**不是**对 $b$ 的线性检验 ✗ ✓（这正是 §47 被推翻那件事 ✓）。
+
+### 57.5 二分猜想（专家的**研究猜想** ✓，不是已建立 ✓）
+
+> **候选二分**：每个结构可允许的 $(3,1)$ 层，**要么**无 $\mu\ge1$ 的可允许格子，**要么**有未被覆盖的可允许格子。
+
+若成立 ⟹ 主问题塌缩为 P2 ✓；若不成立 ✗ ⟹ 反例隔离出**谱障碍**是层级别独立困难 ✓。
+**检验顺序**（专家给 ✓）：先找 $\mu=1,2$ 通道里确有可允许格子的精确实例 ✓ →
+**枚举/符号刻画全部**可允许格子 ✓ → 检查是否全被覆盖 ✓ → 失败则最小化反例 ✓。
+
+### 57.6 $\mu=3$ 的新路线：**系数比较**（取代随机搜索 ✓）
+
+把铅笔行列式在 $\lambda$ 上展开 ✓，要求**每个正次数系数为零** ✓，再与固定行/提升约束联立 ✓：
+- 得矛盾 ⟹ $\mu=3$ 通道**不可能** ✓；
+- 得解 ⟹ 具体构造 ✓（满足原始堆叠条件的 $\mathcal V$ ✓）。
+
+（专家认为这比继续随机搜索好 ✓；§56.5 的两次搜索记录保留作记录 ✓。）
+
+### 57.7 下一阶段：P2 + 二分猜想（专家最终建议 ✓）
+
+| 序 | 任务 |
+|---|---|
+| 1 | 把 §57.1 的规格写成**检查器实现**（每个约束单独断言 ✓）—— 大部分已在 `verify_cell_all_conditions.py` ✓ |
+| 2 | 攻 **P2**：$\mathbb P(B)$ 上的射影存在性 ✓；先在 $\mu=1$、$\mu=2$ 通道各取精确实例 ✓ |
+| 3 | 检验**二分猜想** ✓（枚举全部可允许格子 ✓，不抽样 ✗）|
+| 4 | $\mu=3$ 的系数比较 ✓ |
+| 5 | 之后才谈复杂度 ✓ |
