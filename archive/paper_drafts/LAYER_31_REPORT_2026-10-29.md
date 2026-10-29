@@ -65,11 +65,22 @@ $$q_{\\min}=\\min\\{\\rho+c:\\ (\\rho,c)\\ \\text{可达}\\},\\qquad \\text{层�
 |---|---|---|
 | **(a) 抽象模型** | 手工设定的 $(\\mathcal U,B,\\beta,T)$ 数据 | C.1 200/200、C.2 199/199、C.3 295/295、C.4 42/42 |
 | **(b) 真实实例** | 真 $(A,C,L_0)$ + **实现**的商空间（$X,B,f$）| C.1 200/200、C.2 17/17、C.3 43/43 |
-| **(c) 端到端** | 从判据说"可行"出发，**构造**真正的 $\\mathcal V\\subseteq\\mathbb C^n$，用**堆叠判据**（独立于商空间实现）验 $(5a)\\wedge(5b)$ | $\\mu=1$ 12/12、$\\mu=2$ 60/60、$\\mu=3$ 12/12 |
+| **(c) 端到端** | 从判据说"可行"出发，**构造**真正的 $\\mathcal V\\subseteq\\mathbb C^n$，用**堆叠判据**（独立于商空间实现）验 $(5a)\\wedge(5b)$ | **C.3（$\\mu=2$）12/12，10 条逐项全 PASS** ✓；C.1/C.2 未做 ✗ |
 
 **商空间实现的自检**（五条，全部 100%）：坐标往返、$\\pi(xA)-\\pi((x+j)A)\\in B$、$f$ 良定义、
 **堆叠判据 $\\iff\\pi(\\mathcal VA)\\subseteq\\pi(\\mathcal V)$（120/120，最关键）**、维数公式。
 （这一条曾以 297/298 暴露过"把差一个 $B$ 的量当成良定义"的错误。）
+
+### 3.0 更正（2026-10-29 晚）
+
+**旧的端到端数字（$\mu=1$ 12/12、$\mu=2$ 60/60、$\mu=3$ 12/12）作废** ✗ ——
+它们没有检查 $\operatorname{row}(L_0)\subseteq\mathcal V$ ✗：用任意截面构造的 $\mathcal V$ 一般**不含** $L_0$；
+把它并入后 $\dim\mathcal V$ 从 4 变 5、类型从 $(3,1)$ 变 $(3,2)$ ✗。
+修法：取截面时令 $s(u_0):=\ell_0$ ✓。用修法重跑：**12/12，且每条实例逐项通过 10 个条件**
+（$\dim\mathcal U=3$、$W_0\subseteq\mathcal U$、$w\ne0$、$(N)$、$\mu\ge1$、$\operatorname{row}(L_0)\subseteq\mathcal V$、
+$\dim\mathcal V=4$、类型 $(3,1)$、$(5a)$、$(5b)$），全部落在 $\mu=2$ ✓。
+脚本：[verify_end2end_fixed.py](../proof/rho1_layer/verify_end2end_fixed.py)、
+逐项检查器：[verify_cell_all_conditions.py](../proof/rho1_layer/verify_cell_all_conditions.py)。
 
 ### 3.1 Lean 覆盖（32 条，12 模块，全部 `lean` 退出码 0）
 
