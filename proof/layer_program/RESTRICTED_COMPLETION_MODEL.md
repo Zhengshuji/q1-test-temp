@@ -320,3 +320,44 @@ $$\text{输入 }(A,C,L_0),\ (\rho,c)=(3,1):$$
 3. 否则 **UNKNOWN** ✗（$\mu=2$ 的一般命题未证 ✗；$\mu=0$ 也没判据 ✗）。
 
 **注意**：第 2 步要遍历 Grassmannian ✗，所以它只是"部分判定"✓，不是算法 ✗。
+
+---
+
+## 17. 层级别的第二、三条已证结论（$\mu=1$ 通道 + 超平面覆盖的整除性质）
+
+### 17.1 工具：一个子空间被有限多个超平面覆盖 ⟹ 被其中一个覆盖
+
+**引理 9**（标准）【已证-纸面】：设 $\mathbb C$-向量空间 $W$、$W_0\subseteq W$ 子空间、$H_1,\dots,H_m$ 真子空间，
+若 $W_0\subseteq\bigcup_i H_i$，则存在 $i$ 使 $W_0\subseteq H_i$。（对 $m$ 归纳；或用"$W_0$ 不可约"。）
+
+### 17.2 把 $\mu=1$ 通道的判定提升到层级别
+
+固定 $a\in B$ 非零（它将是 $E=B\cap\mathcal U$ 的生成元 ✓）。由**定理 5**，该 $(\mathcal U,\mathcal H)$ 被覆盖
+$$\iff T\ \text{有与 }a\text{ 正交的特征向量}\iff \exists\ \text{特征向量 }v:\ a^{\mathsf T}v=0 .$$
+于是"存在某个 $a$ 使通道可行"$\iff$
+$$\exists a\in B\setminus0:\ \forall\ \text{特征向量 }v:\ a^{\mathsf T}v\ne0
+\iff B\not\subseteq\bigcup_{v}v^{\perp}.$$
+
+由引理 9，$B\subseteq\bigcup_v v^{\perp}$ $\iff$ 存在某个特征向量 $v$ 使 $B\subseteq v^{\perp}$ $\iff$ 存在特征向量 $v\in B^{\perp}$ ✓。
+
+$$\boxed{\ \textbf{定理 8}【已证-纸面】:\ (3,1)\ \text{层经 }\mu=1\text{ 通道可行}\iff T\ \text{没有落在 }B^{\perp}\text{ 里的非零特征向量}\ }$$
+
+**证明**：由定理 5 ✓（每个 $a$ 的覆盖判据 ✓）+ 引理 9 ✓（把"对每个 $a$ 都被某个 $v$ 挡住"化为"某个 $v$ 挡住所有 $a$"✓）。$\square$
+
+### 17.3 这条结论的意义与边界
+
+| 项 | 内容 |
+|---|---|
+| **好处** | 把 $\mu=1$ 通道从"逐个 $(\mathcal U,\mathcal H)$ 判定"升到**层级别** ✓ —— 只需算"$T$ 有没有 $B^{\perp}$ 内的特征向量"✓（一次 gcd ✓，多项式 ✓）|
+| **边界 1** | 只管 $\mu=1$ 的 $\mathcal U$ ✗；$\mu=2$（未证 ✗）、$\mu=0$（无判据 ✗）的情形不覆盖 |
+| **边界 2** | 定理假设存在 $\mu=1$ 的 $\mathcal U$ ✓（即存在 3 维 $\mathcal U\supseteq U_0$ 且 $B\cap\mathcal U$ 一维 ✓）；若不存在，则该通道为空 ✗ |
+| **与推论 A′ 的关系** | 两者互补 ✓：$\dim B\ge3$ 走定理 2（$\mu=3$ ✓）；$\dim B$ 小时走定理 8（$\mu=1$ ✓）|
+
+### 17.4 现在能写出的最完整判定流程
+
+$$\text{输入 }(A,C,L_0),(\rho,c)=(3,1):$$
+1. 若 $\dim B\ge3$ 且 $U_0\subseteq B$ ⟹ **可行** ✓（推论 A′，已证 ✓）；
+2. 若 $T$ **没有** $B^{\perp}$ 内的特征向量 ⟹ **可行** ✓（定理 8，已证 ✓，需存在 $\mu=1$ 的 $\mathcal U$ ✓）；
+3. 若 $T$ **有** $B^{\perp}$ 内的特征向量，且所有 $\mu=1$ 的 $\mathcal U$ 都被覆盖 ⟹ 该通道**不可行** ✗，但整体仍 **UNKNOWN** ✗（$\mu=2$、$\mu=0$ 未判 ✗）。
+
+$$\boxed{\ \text{已能做到：}\textbf{充分条件两条}（A′、定理 8）\ +\ \textbf{一条通道的完全判定}（\mu=1）\ }$$
