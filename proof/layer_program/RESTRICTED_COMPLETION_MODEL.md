@@ -1750,3 +1750,37 @@ $$\boxed{\ \textbf{$(3,1)$ 层：一般位置不可行（}$\mu=0$\textbf{ 主导
 $$\boxed{\ (3,1)\ \text{层的主要难点：}\exists\,\mathcal U:\ (N)\ \wedge\ \mu\ge1\ \text{（即 }B\cap\mathcal U\ne0\text{）}\ }$$
 
 这正是专家最初指出的**"固定行 + 提升 + 通道条件"**那一侧 ✓，而不是我一直在追的谱条件 ✗。
+
+---
+
+## 47. 又一个被立即推翻的想法：$S=\{b:\ W_0+\langle b\rangle\ \text{可允许}\}$ **不是**子空间
+
+### 47.1 我的想法（错）✗
+
+当 $\dim W_0=2$ 时，若能取 $\mathcal U=W_0+\langle b\rangle$ ✓（$b\in B\setminus0$ ✓），则"$\exists b$ 使 $\mathcal U$ 可允许"
+看起来是一个**线性**判定 ✓ —— 于是 $(3,1)$ 层可判 ✓。
+
+### 47.2 检验：**不成立** ✗
+
+[verify_S_subspace.py](../../proof/rho1_layer/verify_S_subspace.py)：60 个实例（$n=5$、$\dim W_0=2$、$B$ 3 维），
+收集使 $W_0+\langle b\rangle$ 满足 $(N)$ 的 $b$ ✓，检查两两之和是否仍满足 ✓：
+
+$$\text{通过 }\mathbf{0}\ \text{次}\ ✗$$
+
+⟹ $S$ **不**对加法封闭 ✗ ⟹ 不是线性条件 ✗。
+
+### 47.3 为什么（事后看很清楚）
+
+$(N)$ 有两部分 ✓：
+- $f(b)\in W_0+\langle b\rangle+B$ ✓ —— 对 $b$ **线性** ✓；
+- $f(W_0)\subseteq W_0+\langle b\rangle+B$ ✓ —— 要求 $\langle b\rangle$ 与某个**给定方向**相交 ✓，这一步**不是**线性的 ✗ ✓（$\langle b\rangle$ 是被 $b$ 张成的**线** ✓，条件沿单条线成立 ✓，不是沿子空间 ✓）。
+
+### 47.4 这是本会话第 7 次"提出即被自己推翻"
+
+$$\text{定理 8/13} \to \text{交封闭} \to \text{37.1} \to \text{37.2} \to \text{232/232} \to \text{Krylov} \to \text{§47 的 } S\text{ 线性}$$
+
+**模式完全一致** ✗：我在"构造 + 单一检验"之后马上写结论 ✓，没有先检查**全部**必要条件 ✓。
+
+### 47.5 现状（不再加新说法）
+
+$$\boxed{\ (3,1)\ \text{层：格子级 5 条判据}\ ✓;\ \text{层级别——本会话没有产出可信结论}\ ✗\ }$$
