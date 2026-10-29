@@ -159,6 +159,10 @@ ho$ 增长时指数 ✗ |
 
 问答复盘全文（含专家回复与我方更正记录）：[archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md)。
 
+## 10.5 (3,1) 层阶段报告
+
+[archive/paper_drafts/LAYER_31_REPORT_2026-10-29.md](archive/paper_drafts/LAYER_31_REPORT_2026-10-29.md) —— 四条格子级判据（C.1–C.5）、三层验证、四步路线的三个结构结果、两个缺口（=q1）、未形式化清单、复现命令。
+
 ## 11. 技术债（挡住所有层级别验证）
 
 [proof/layer_program/TECH_DEBT_quotient.md](proof/layer_program/TECH_DEBT_quotient.md)：商空间 $X=\mathbb C^n/\mathcal J$ **已实现并通过 5 条自检** ✓（S4 最关键的堆叠判据对齐 **120/120** ✓）。
