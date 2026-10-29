@@ -196,6 +196,17 @@ ho$ 增长时指数 ✗ |
 | 引理 36.1（2 维标量片 ⟹ 坏）| 已证 ✓ |
 | $j=1\Rightarrow(5b)$ 必失败 | 已证 ✓（§52.16）|
 
+### 12.1b **新结果（2026-10-30）**：层级别二分猜想的**反例** ✓
+
+> $n=6$、$\operatorname{rank}(A)=2$、$j=3$、$d=3$、$\dim B=1$ 的实例：由 $d=3$，3 维 $\mathcal U$ **唯一**；
+> $\mu=1$（P2 = YES ✓）；而 $\operatorname{rank}(f)=1\le2$ 且 $w\in\operatorname{im}f$（自动 ✓）
+> ⟹ 该唯一格子**被覆盖** ✗ ⟹ **层不可行**。
+> 实测 $\mathcal V$（4 维、$\mathrm{row}(L_0)\subseteq\mathcal V$、类型 $(3,1)$）：$(5a)$=True、$(5b)$=**False** ✓。
+>
+> $$\textbf{P2 = YES}\ \text{且无好格子}\ \Longrightarrow\ \text{专家 §5 的二分猜想为假}\ ✓$$
+>
+> 详见 RCP §80–§81；脚本 `verify_counterexample_final.py`。
+
 ### 12.2 撤回的 ✗（**不要引用**）
 
 定理 8、13（层级别 iff）✗ · c.i. 交封闭/最小元/推论 15′ ✗ · 引理 37.1（可对角化 ⟹ 全坏）✗ ·

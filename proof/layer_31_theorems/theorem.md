@@ -92,6 +92,18 @@ $p\\not\\equiv0$ ✓：$a\\ne0$ 时 $s$ 的系数 $a^2\\ne0$ ✓；$a=0$ 时 $b\
 
 【Lean】$p$ 的展开与非恒零已机器检查（`QuadraticMu2.lean` 的 `quad_det`、`quad_exists_ne_zero`）。
 
+
+### 关于「$\perp$」的注（2026-10-30 补 ✓）
+
+C.2 与 C.3 的陈述用了「特征向量与 $a$ / $E$ **正交**」。这句话在**证明所用的坐标**里是对的 ✓，
+但「$\perp$」**不是**不变量 ✗ —— 换一组非正交基，点积会变（实测 28/30 会变 ✓）。
+
+**不变形式**（无内积 ✓、换基不变 ✓）是**秩/包含**条件：
+$$(5b)\ \text{在}\ \lambda\ \text{处成立}\iff \operatorname{rank}[\lambda I-T;\ w]=\rho\iff w\notin(\lambda I-T)(\mathcal U).$$
+等价地：**被覆盖** $\iff\exists\lambda:\ w\in(\lambda I-T)(\mathcal U)$ ✓。
+
+**所有验证脚本用的都是这个秩形式**（铅笔最大子式的 $\gcd$ ✓）⟹ 那些计算**不受影响** ✓ ✓。
+
 ### C.4 / C.5（$w=0$）【已证-纸面 + Lean 因式分解】
 
 > **定理 C.5**：若 $w=0$ ✓（任意 $\\mu$ ✓），则该格子**恒被覆盖** ✓。
