@@ -460,7 +460,19 @@ $$E\subseteq B\ \Longrightarrow\ B^{\perp_{\mathcal U}}\subseteq E^{\perp_{\math
 - 若 $\mu=1$ 且 $\dim B=2$ ✓：$E$ 是 $B$ 的 1 维子空间 ✓ ⟹ $E^{\perp}\supseteq B^{\perp}$ ✓，且 $\dim E^{\perp}=2=\dim B^{\perp}+1$ ✓；
   此时 $T$ 有 $E^{\perp}$ 内特征向量 $\Rightarrow$$T$ 有 $B^{\perp}$ 内特征向量 ✓（单向 ✓）。
 
-### 20.2 定理 13
+### 20.2 ⚠️ 定理 13 的**表述有问题**（2026-10-29 自查，降级为"待澄清"）
+
+**降级理由**：定理 13 写的是"$T$ 没有落在 $B^{\perp}$ 里的特征向量"，但在这个语境里 **"$T$" 并不良定义** ✗：
+$A$ 在 $X$ 上**没有**诱导映射（$\pi(xA)$ 不良定义，偏差是 $B$ —— 见 [docs/02 A.0](../../docs/02_theorems_proven.md)），
+只有在 $X/B$ 上才有诱导映射 ✗。而"特征向量落在 $B^{\perp}$ 里"混用了两个空间（$X$ 与 $X/B$）✗。
+
+**受影响的只有本条** ✓：定理 2、5、8、11、12 都是**给定一个格子**后的陈述，
+那里的"$T$"是 $\mathbf t_i$ 组成的**具体 3×3 矩阵**（$\mathcal U$ 坐标下的固定数据 ✓）⟹ 良定义 ✓。
+
+**处理**：定理 13 **降级为【待澄清】** ✗；§20.3 的"完整判定表"里 $\dim B\le2$ 那一行相应改为"待重述" ✗。
+下面保留原陈述与推导，供后续修正（不要当作已证结论引用 ✗）。
+
+### 20.2b 原陈述（待修正，勿引用）
 
 > **定理 13**：设 $(3,1)$ 层、$\dim B\le2$，且存在 3 维 $\mathcal U\supseteq U_0$ 使 $B\subseteq\mathcal U$
 > （即 $\dim(U_0+B)\le3$）。则
@@ -478,7 +490,7 @@ $$E\subseteq B\ \Longrightarrow\ B^{\perp_{\mathcal U}}\subseteq E^{\perp_{\math
 |---|---|---|
 | $\ge3$ | $U_0\subseteq B$ | **可行** ✓（推论 A′，已证）|
 | $\ge3$ | $U_0\not\subseteq B$ | 若 $\dim(U_0+B)\le3$ 用定理 13 ✗（$\dim B\ge3$ 时 $B\subseteq\mathcal U$ 不可能 ✗）⟹ 需 $\mu<3$ 的通道 ✗ **未判** ✗ |
-| $\le2$ | $\dim(U_0+B)\le3$ | **判据**：可行 $\iff$ $T$ 无 $B^{\perp}$ 内特征向量 ✓（定理 13）|
+| $\le2$ | $\dim(U_0+B)\le3$ | **待重述** ✗（定理 13 的 "$T$" 不良定义，见 §20.2）|
 | 任意 | 其它 | **未判** ✗ |
 
 $$\boxed{\ \text{$(3,1)$ 层在 }\dim(U_0+B)\le3\text{ 时：}\ \dim B\ge3\Rightarrow\text{自动可行}\ ✓;\ \dim B\le2\Rightarrow\text{有精确判据}\ ✓\ }$$
