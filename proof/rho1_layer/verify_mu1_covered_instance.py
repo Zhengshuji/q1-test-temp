@@ -100,7 +100,16 @@ def main():
         e = [[Fr(1) if t == i else Fr(0) for t in range(n)] for i in range(n)]
         U = rb([Q.pi(w) for w in [e[0], e[1], e[2]]])
         assert len(U) == 3, 'dim U != 3'
-        E = [b for b in Q.B if rank(U + [b]) == 3]
+        # μ = dim(B ∩ U)：维数公式（§61：不能数"B 的基向量里有多少个落在 U 里" ✗）
+        mu = len(Q.B) + len(U) - rank(Q.B + U)
+        E = []
+        if mu > 0:
+            _rows = [[Q.B[i][k] for i in range(len(Q.B))] + [-U[j][k] for j in range(len(U))] for k in range(Q.d)]
+            for _sol in AI.nullspace(_rows):
+                _v = [sum(_sol[i] * Q.B[i][k] for i in range(len(Q.B))) for k in range(Q.d)]
+                if any(_v):
+                    E.append(_v)
+            E = rb(E)
         assert len(E) == 1, 'mu != 1'
 
         # T：解定义方程

@@ -9,6 +9,8 @@ from fractions import Fraction as Fr
 
 sys.path.insert(0, 'tools/exact_linalg')
 import importlib.util as iu
+sys.path.insert(0, 'tools/exact_linalg')
+import audit_independent as AI
 
 spec = iu.spec_from_file_location('CHK', 'proof/rho1_layer/verify_cell_all_conditions.py')
 CHK = iu.module_from_spec(spec)
@@ -47,7 +49,16 @@ def main():
             W0 = rb([u0] + [Q.pi(mm([r], A)[0]) for r in L0])
             if not all(rank(U + [x]) == 3 for x in W0):
                 continue
-            E = [b for b in Q.B if rank(U + [b]) == 3]
+            # μ = dim(B ∩ U)：维数公式（§61：不能数"B 的基向量里有多少个落在 U 里" ✗）
+            mu = len(Q.B) + len(U) - rank(Q.B + U)
+            E = []
+            if mu > 0:
+                _rows = [[Q.B[i][k] for i in range(len(Q.B))] + [-U[j][k] for j in range(len(U))] for k in range(Q.d)]
+                for _sol in AI.nullspace(_rows):
+                    _v = [sum(_sol[i] * Q.B[i][k] for i in range(len(Q.B))) for k in range(Q.d)]
+                    if any(_v):
+                        E.append(_v)
+                E = rb(E)
             if not E:
                 continue
             w = next((e for e in E if any(e)), None)

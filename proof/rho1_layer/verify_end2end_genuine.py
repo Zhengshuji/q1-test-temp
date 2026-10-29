@@ -96,7 +96,16 @@ def main():
             U = rb(U0 + [[Fr(rng.randint(-2, 2)) for _ in range(Q.d)] for _ in range(3)])
             if len(U) == 3:
                 break
-        E = [b for b in Q.B if rank(U + [b]) == len(U)]
+        # μ = dim(B ∩ U)：维数公式（§61：不能数"B 的基向量里有多少个落在 U 里" ✗）
+        mu = len(Q.B) + len(U) - rank(Q.B + U)
+        E = []
+        if mu > 0:
+            _rows = [[Q.B[i][k] for i in range(len(Q.B))] + [-U[j][k] for j in range(len(U))] for k in range(Q.d)]
+            for _sol in AI.nullspace(_rows):
+                _v = [sum(_sol[i] * Q.B[i][k] for i in range(len(Q.B))) for k in range(Q.d)]
+                if any(_v):
+                    E.append(_v)
+            E = rb(E)
         if not E:
             continue
         w = E[0]
