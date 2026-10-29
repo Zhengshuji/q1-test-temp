@@ -22,9 +22,10 @@ def main():
         if mB >= d:
             continue
         A = [[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(d)]
-        B = rb([[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(mB + 1)])
-        if len(B) != mB:
-            continue
+        while True:
+            B = rb([[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(mB)])
+            if len(B) == mB:
+                break
         while True:
             U = rb([[Fr(rng.randint(-2, 2)) for _ in range(d)] for _ in range(3)])
             if len(U) == 3:

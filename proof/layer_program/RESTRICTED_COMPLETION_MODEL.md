@@ -1009,3 +1009,18 @@ $$\boxed{\ \text{在 }d=4\text{ 的 }\mu=2\text{ 通道上，}(N)\text{ 极强�
 - 要得到**非空**且**非平凡**的族，需要 $d\ge5$ ✓（使 $q_B(U)$ 的维数 $\ge2$ ✓），
   或取结构化的 $f$（例如 $f$ 把 $U$ 映入一个 2 维的 $U/B$ ✓）；
 - 这一步**没有**得到任何关于覆盖的结论 ✗ —— 只得到一个尺度选择上的教训 ✓。
+
+### 31.3 一个**必要**条件（已证 + 已验证）与一个我差点写错的说法
+
+由 $(N)$ 的定义：$f(\mathcal U)\subseteq q_B(\mathcal U)=(\mathcal U+B)/B\cong\mathcal U/(\mathcal U\cap B)$ ✓，而
+$$\dim q_B(\mathcal U)=3-\mu .$$
+于是 **$(N)$ 蕴含** $\operatorname{rank}(f|_{\mathcal U})\le3-\mu$ ✓ —— 这是**必要条件** ✓。
+
+$$\boxed{\ \mu=2\Rightarrow\operatorname{rank}(f|_{\mathcal U})\le1,\qquad \mu=3\Rightarrow\operatorname{rank}(f|_{\mathcal U})=0\ }$$
+
+**我差点写错的说法** ✗：我曾想写"$(N)\iff\operatorname{rank}(f|_{\mathcal U})\le3-\mu$" —— **错** ✗：
+$(N)$ 要求的是**含入** $f(\mathcal U)\subseteq\mathcal U/B$ ✓（一个**特定**的 $3-\mu$ 维子空间 ✓），
+不是"像的维数小" ✗。数值核对（`verify_N_rank.py`，$\mu=1$ 的 2 个实例）给出不一致 ✓ 正说明这一点 ✗。
+
+**意义**：$\mu\ge2$ 时 $(N)$ 自动要求 $f|_{\mathcal U}$ **降秩** ✓ ⟹ 可允许族是 Grassmannian 的
+**determinantal** 子集 ✓（比"任意子集"强得多 ✓）—— 这是 M2 里应当利用的结构 ✓。
