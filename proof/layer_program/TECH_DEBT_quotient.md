@@ -78,7 +78,7 @@ $$\underbrace{\pi(\mathcal VA)\subseteq\pi(\mathcal V)}_{\text{商空间版本}}
 
 | 解锁项 | 说明 |
 |---|---|
-| **已完成**：真实实例上的格子级验证 | [verify_cell_criteria_genuine.py](../../proof/rho1_layer/verify_cell_criteria_genuine.py)：17/17（全为 $\mu=1$）✓ |
+| **已完成**：真实实例上的四条格子判据 | $\mu=1$ 17/17、$\mu=2$ 43/43、$\mu=3$ 200/200、$\mu=0$ 42/42 ✓ |
 | 定理 13 / 定理 8 的**重述** | 在 $\bar T$ 语言下重写并验证（现在已撤回 ✗）|
 | 引理 14 / 推论 15 的**验证** | $\mathfrak L$ 的求和封闭、Krylov 极小元、supremal，都需要实现 ✓ |
 | 层级别的**独立复核** | 例如"$\dim B\le2$ 时层可行 $\iff\cdots$"这类陈述 |

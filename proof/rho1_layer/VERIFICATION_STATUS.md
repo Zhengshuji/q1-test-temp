@@ -21,7 +21,7 @@
 | 3 | $(5a)\iff\pi(\mathcal VA)\subseteq\pi(\mathcal V)$ | 纸面 | — | 标准事实 ✓ |
 | 4 | $(2,1)$ 层完整判据（$w\ne0$ 维数比较 / $w=0$ 恒不可行）| 纸面 | 1605/1605、423/423 | ✓ |
 | 5 | 定理 29.1（固定 $(\mathcal U,\mathcal H)$、$c\ge\rho-1$、$\dim\beta(\mathcal H)=\rho-1$：$\dim\mathrm{Bad}<\dim\mathcal A$）| 纸面 | 200 例（110/90/0）| ✓ |
-| 6 | **定理 2**（$\mu=3$：不被覆盖）| 纸面 | 200/200（抽象模型）；**真实实例上未验证** ✗（凑不出 $\dim B\ge3$ 的实例）| ✓/待补 |
+| 6 | **定理 2**（$\mu=3$：不被覆盖）| 纸面 | 200/200（抽象模型）+ **真实实例 200/200** ✓（[verify_mu3_genuine.py](verify_mu3_genuine.py)）| ✓ |
 | 7 | **引理 1 / 推论 2**（单特征值处 $\lambda_k$ 是公共根 $\iff w^{\mathsf T}v_k=0$）| 纸面 | 352/352、114/114 | ✓ |
 | 8 | **完整谱判据**（$\operatorname{rank}[(\lambda I-C);w^{\mathsf T}]=3$ 对所有特征值 $\lambda$）| 纸面 | 由 7 + 7 例穷尽 | ✓ |
 | 9 | **引理 3**（秩一扰动在 $\ker\varphi$ 上不动）| 纸面 | **Lean** | ✓ |
