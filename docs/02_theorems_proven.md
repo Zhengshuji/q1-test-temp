@@ -124,6 +124,8 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 
 ## C. $(3,1)$ 层的四条**格子级**判据（2026-10-29）
 
+> **冻结版定理包**：[proof/layer_31_theorems/](../proof/layer_31_theorems/README.md)（C.1–C.5 连同全部假设与证明 ✓；本节保留为索引）。
+
 > 记号见 [01_notation](01_notation.md)：$\mathcal J$、$X=\mathbb C^n/\mathcal J$、$\pi$、$B=\pi(\mathcal J A)$；
 > 层 $(\rho,c)=(3,1)$；一个**格子** = 固定 $(\mathcal U,\mathcal H)$（$\dim\mathcal U=3$、$\mathcal H\subseteq\mathcal J$ 一维、$\beta(\mathcal H)\subseteq\mathcal U$）；
 > $E=B\cap\mathcal U$、$\mu=\dim E$；$\tau$ 的自由度使每行可加 $E$ 中元素，故 $C=T+\sum_{k}s_ka_k^{\mathsf T}$（$T$ 以 $\mathbf t_i$ 为行）。
