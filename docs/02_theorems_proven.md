@@ -132,6 +132,7 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 **定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$）**且 $w\ne0$**，则格子**不被覆盖** ✓。
 
 **定理 C.2（$\mu=1$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
+（**真实实例验证**（"被覆盖"方向）：$n=6$ 的构造实例上，独立论证（铅笔 $r_0$ 阶子式次数 3、4 ⟹ 对所有 $\tau$ 失败）与判据（$T$ 有 $\perp a$ 的特征向量）**一致** ✓，见 [VERIFICATION_STATUS §5.3](../proof/rho1_layer/VERIFICATION_STATUS.md)。）
 
 **定理 C.3（$\mu=2$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
 
