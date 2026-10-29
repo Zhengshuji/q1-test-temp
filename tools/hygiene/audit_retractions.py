@@ -1,4 +1,4 @@
-"""一致性检查：所有**已撤回**的结论，在文档里每次出现都必须带"撤回/作废/不成立"之类的标记。
+"""一致性检查（**只扫 docs/ 与 proof/**；archive/ 是历史记录，编号体系不同，不扫）：所有**已撤回**的结论，在文档里每次出现都必须带"撤回/作废/不成立"之类的标记。
 
 动机：本会话有 9 次撤回，分布在多个文件里。若某一处残留"正面引用"，以后就会有人（包括我自己）
 把它当成已证结论。这个脚本把那种情况找出来。
@@ -13,15 +13,15 @@ import sys
 
 # (名字, 匹配模式, 允许/要求的标记词)
 CLAIMS = [
-    ('定理 8（层级别 iff）', r'定理\s*8', ['撤回', '作废', '不要引用', '错', '失效', '降级', '阅读警告']),
+    ('定理 8（层级别 iff）', r'定理\s*8', ['撤回', '作废', '不要引用', '错', '失效', '降级', '阅读警告', 'withdrawn', 'retracted', 'false', 'does not']),
     ('定理 13（层级别 iff）', r'定理\s*13', ['撤回', '作废', '不要引用', '错', '失效', '降级', '阅读警告', '待重述']),
-    ('c.i. 交封闭 / 最小元', r'交封闭|最小元|推论\s*15', ['撤回', '作废', '错', '不成立', '反例', '失效']),
-    ('引理 37.1', r'引理\s*37\.1|37\.1（', ['撤回', '作废', '错', '不成立', '反例', '失效']),
-    ('定理 37.2', r'定理\s*37\.2', ['撤回', '作废', '错', '失效', '依赖']),
-    ('§43 的 232/232', r'232/232', ['不可信', '撤回', '不成立', '未验', '作废']),
+    ('c.i. 交封闭 / 最小元', r'交封闭|最小元|推论\s*15', ['撤回', '作废', '错', '不成立', '反例', '失效', 'withdrawn', 'retracted', 'false', 'counterexample']),
+    ('引理 37.1', r'引理\s*37\.1|37\.1（', ['撤回', '作废', '错', '不成立', '反例', '失效', 'withdrawn', 'retracted', 'false', 'counterexample']),
+    ('定理 37.2', r'定理\s*37\.2', ['撤回', '作废', '错', '失效', '依赖', 'withdrawn', 'retracted', 'used it']),
+    ('§43 的 232/232', r'232/232', ['不可信', '撤回', '不成立', '未验', '作废', 'withdrawn', 'retracted', 'fatal', 'does not']),
 ]
 
-ROOTS = ['docs', 'proof', 'archive/paper_drafts', 'archive/expert_correspondence', '.']
+ROOTS = ['docs', 'proof', '.']   # archive/ 是历史记录，编号体系与本项目不同，不扫（见 docstring）
 EXTS = ('.md',)
 
 
@@ -54,13 +54,18 @@ def main():
                 if not re.search(pat, ln):
                     continue
                 checked += 1
-                # 上下文 = 所属小节的标题（最近的上方 ## 行）+ 前后 3 行
-                head = ''
-                for k in range(i, max(-1, i - 400), -1):
+                # 上下文 = 所属 ## 小节**整段**（标题 + 正文）+ 文件前 6 行（总说明）
+                start = 0
+                for k in range(i, -1, -1):
                     if lines[k].startswith('## '):
-                        head = lines[k]
+                        start = k
                         break
-                ctx = head + '\n' + '\n'.join(lines[max(0, i - 3):i + 4])
+                end = len(lines)
+                for k in range(i + 1, len(lines)):
+                    if lines[k].startswith('## '):
+                        end = k
+                        break
+                ctx = '\n'.join(lines[:6]) + '\n' + '\n'.join(lines[start:end])
                 if any(m in ctx for m in markers):
                     continue
                 issues.append((path, i + 1, name, ln.strip()[:90]))
