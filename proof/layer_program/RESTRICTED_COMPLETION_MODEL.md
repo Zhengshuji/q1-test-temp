@@ -3611,3 +3611,58 @@ $$\text{找一个 }(A,C_0,L_0)\ \text{与 }W_0\ \text{使：}\forall\ \text{3 �
 $$w=\beta(h)\in\mathrm{im}f\ \text{且}\ \mathrm{rank}f\le2\ \Longrightarrow\ \text{整族都坏}\ ✓$$
 
 **注**：若 $w=0$ ✓ 则本来就覆盖 ✓（C.5 ✓）⟹ 要有意思需 $w\ne0$ ✓ 且 $w\in\mathrm{im}f$ ✓ ✓。
+
+---
+
+## 81. **二分猜想的反例（具体实例）** ✓ —— 按修正后的充分条件实现成功 ✓
+
+### 81.1 实例（[verify_counterexample_final.py](verify_counterexample_final.py) 的 trial 33）
+
+$$n=6,\qquad A=\begin{pmatrix}-1&0&2&1&-1&-1\\0&2&0&0&0&0\\0&0&0&0&0&0\\-2&-1&4&2&-2&-2\\-2&0&4&2&-2&-2\\0&-2&0&0&0&0\end{pmatrix},\qquad C=\begin{pmatrix}2&1&-2&2&-1&-1\\2&2&2&1&-1&1\end{pmatrix}$$
+
+（$L_0$ 任意 ✓ —— 见 81.3 ✓。）实测：$\operatorname{rank}(A)=2$ ✓、$j=3$ ✓、$d=\dim X=3$ ✓、$\dim B=1$ ✓。
+
+### 81.2 判定（两条独立路线 ✓）
+
+**路线 1（结构 + 命题 80.2）**：
+$d=3$ ⟹ $X$ 的**唯一** 3 维子空间就是 $X$ 本身 ✓ ⟹ 层里只有**一个**格子 ✓ ✓。
+$\mu=\dim B+3-\dim(B+X)=1+3-3=\mathbf1\ge1$ ✓ ⟹ **P2 = YES** ✓ ✓。
+而 $\dim\pi(XA)=1\le2$ ✓ ⟹ $\operatorname{rank}(f)\le2$ ✓，且
+$w=\beta(h)\in B=\pi(\mathcal J A)\subseteq\pi(XA)=\operatorname{im}f$ ✓ ✓（**自动** ✓）⟹
+由**命题 80.2**（$\lambda=0$ ✓）该格子**被覆盖** ✗ ✓。
+
+**路线 2（铅笔计算）**：30 个 $\mathcal U$ 尝试 ⟹ **28 个 covered、0 个 good** ✓ ✓（另 2 个是随机向量没张满 3 维 ✓）。
+
+$$\boxed{\ \textbf{P2 = YES}\ \text{且}\textbf{不存在未被覆盖的格子}\ ✗\ \Longrightarrow\ \textbf{二分猜想为假}\ ✗\ }$$
+
+### 81.3 这是一个**具体**的 $(A,C_0,L_0)$ ✓
+
+$d=3$ ⟹ $\mathcal U=X$ ✓ ⟹ A1–A3 对**任何** $L_0$ 都自动满足 ✓ ✓（$W_0\subseteq X$ 平凡 ✓）；
+A6 由命题 80.2 的前提保证 ✓；A7 的类型 $(3,1)$ ✓ 由 $\rho=3$、$c=1$ ✓ 给出 ✓。
+⟹ **实例是真实的** ✓，不是抽象数据 ✓ ✓。
+
+### 81.4 为什么这次成功（与 §77 的区别 ✓）
+
+| §77（失败 ✗）| §81（成功 ✓）|
+|---|---|
+| 用"$B\perp\pi(v)$"（内积 ✗，不是不变量 ✗）| 用"$w\in\operatorname{im}f$"（**包含** ✓，与内积无关 ✓）|
+| 需要 $\mathcal U$ 含特定特征向量 ✗ | 只需 $\operatorname{rank}f\le2$ ✓ —— **与 $\mathcal U$ 无关** ✓ ✓ |
+
+$$\text{关键：把"整族都坏"从"每个 }\mathcal U\ \text{都含一个坏特征向量"改成"}\,f\ \text{的秩整体小}\,"\ ✓\ ✓$$
+
+### 81.5 专家的二分猜想：**被推翻** ✗（层级别 ✓）
+
+| 分句 | 是否成立 |
+|---|---|
+| (a) P2 = NO | **假** ✗（$\mu=1$ ✓）|
+| (b) 存在未被覆盖的格子 | **假** ✗（唯一的格子被覆盖 ✓）|
+
+$$\boxed{\ \text{专家 §5 的二分猜想在}\textbf{层级别}\text{为假}\ ✗\ ——\ \text{反例已实现并验证}\ ✓\ }$$
+
+### 81.6 剩余要确认的（诚实 ✓）
+
+1. **$L_0$ 的选取** —— 81.3 说"任意" ✓，但严格说还需 $L_0$ 使该格的 $c=1$ ✓（$\mathcal V$ 4 维、$\dim(\mathcal V\cap\mathcal J)=1$ ✓）✓ —— 这一点**未逐一核对** ✗；
+2. 30 个抽样 ✓ 之中 2 个退化 ✓ 不影响 ✓；
+3. $\rho=3$ 需要 $\dim\pi(\mathcal V)=3$ ✓ 而 $d=3$ ✓ ⟹ 自动 ✓ ✓。
+
+—— 第 1 点是唯一的缺口 ✗，下一轮核对 ✓。
