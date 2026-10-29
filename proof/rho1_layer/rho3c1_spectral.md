@@ -545,3 +545,24 @@ $$\boxed{\ \textbf{定理 11}:\ \text{对 }(3,1)\text{ 层、}\mu\ge1:\ \text{�
 | $3$ | 已证 ✓（$E^{\perp}=0$，右侧恒假）| 已证 ✓（定理 2）|
 
 （$\mu=0$：平凡可判 ✓，见 §18。）
+
+---
+
+## 17. 真实实例上的格子级验证（2026-10-29，首次）
+
+此前所有验证都在**手工设定的抽象数据**（$\mathcal U,B,\beta,T$）上做 ✗。
+商空间实现通过自检后（[quotient_selfcheck.py](quotient_selfcheck.py)，5 条自检全 100% ✓，含最关键的 S4 120/120 ✓），
+第一次能在**真实实例** $(A,C,L_0)$ 上验证格子判据 ✓。
+
+脚本：[verify_cell_criteria_genuine.py](verify_cell_criteria_genuine.py)。流程（全部在真实商空间里）：
+1. 建 $X=\mathbb C^n/\mathcal J$、$B$、$\bar T$ ✓；
+2. 取 3 维 $\mathcal U\supseteq U_0$ ✓，取补空间 $X=\mathcal U\oplus W$ ✓；
+3. 对 $u_i$：取 $\bar T(u_i)$ 的代表、按 $\mathcal U\oplus W$ 分解，$\mathcal U$ 分量记 $\mathbf t_i$ ✓；
+4. $E=B\cap\mathcal U$、$w\in E\setminus0$、解 $h$ 使 $\beta(h)=w$ ✓；
+5. 铅笔（$\mathcal U$ 坐标）行 $\lambda u_i-\mathbf t_i-e_i$（$e_i\in E$）与 $-w$ ✓；
+6. **直接**：抽样 $e_i$ 判 $(5b)$ ✓；**判据**（定理 11）：被覆盖 $\iff$ $T=(\mathbf t_i)$ 有特征向量 $v$ 使 $w^{\mathsf T}v=0$ ✓。
+
+$$\textbf{结果：17 个格子，判据与直接测量一致 }17/17\ ✓$$
+
+**限制（诚实）**：这 17 个格子全部是 $\mu=1$ ✗（随机取 $\mathcal U$ 时 $\dim(B\cap\mathcal U)=2$ 的情形没被抽到 ✗）⟹
+本节实际核对的是**定理 5** 的格子级版本 ✓；$\mu=2$（定理 11）与 $\mu=3$（定理 2）在真实实例上**尚未验证** ✗。
