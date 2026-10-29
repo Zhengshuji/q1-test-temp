@@ -603,9 +603,10 @@ $\bar T$-不变性给的是一个**子空间格** ✓；若 $\dim X$ 小，这�
 $$\bar T(\mathcal U_1+\mathcal U_2)=\bar T(\mathcal U_1)+\bar T(\mathcal U_2)\subseteq\overline{\mathcal U_1}+\overline{\mathcal U_2}
 =\overline{(\mathcal U_1+\mathcal U_2)}$$
 （最后一个等号是 $(\mathcal U_1+\mathcal U_2+B)/B = (\mathcal U_1+B)/B+(\mathcal U_2+B)/B$ ✓）。故 $\mathcal U_1+\mathcal U_2\in\mathfrak L$ ✓。
-最小元：迭代 $\mathcal U\mapsto\mathcal U+\bar T^{-1}(\overline{\mathcal U})$hmm —— 具体地取
-$$\mathcal U_0^{\mathrm{cl}}:=\sum_{k\ge0}\bar T^{-k}\big(\overline{U_0}\big)\ \text{的 }X\text{ 内版本}$$
-（有限维 ⟹ 迭代稳定 ✓）。$\square$
+最小元：从 $\mathcal U^{(0)}=U_0$ 起迭代
+$$\mathcal U^{(k+1)}:=\mathcal U^{(k)}+\bar T^{-1}\big(\overline{\mathcal U^{(k)}}\big)\qquad(\bar T^{-1}\text{ 取的是 }X/B\text{ 中子空间的原像}\subseteq X)$$
+单调递增 ✓、有限维故稳定 ✓；稳定值 $\mathcal U_0^{\mathrm{cl}}$ 满足 $\mathcal U_0^{\mathrm{cl}}\subseteq\bar T^{-1}(\overline{\mathcal U_0^{\mathrm{cl}}})$
+$\iff\bar T(\mathcal U_0^{\mathrm{cl}})\subseteq\overline{\mathcal U_0^{\mathrm{cl}}}$ ✓，且每一步都是**被迫的** ⟹ 它是最小元 ✓。$\square$
 
 ### 23.2 推论：候选 $\mathcal U$ 的存在性可判
 
