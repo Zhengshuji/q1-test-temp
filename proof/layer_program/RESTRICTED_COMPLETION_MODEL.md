@@ -920,3 +920,19 @@ $$\text{3 维子空间总数 }1\ (=\{X\})\quad\text{满足 }(N)\text{ 的 }1\qua
 但 $\left[\begin{smallmatrix}7\\4\end{smallmatrix}\right]_3$ 约 $10^5$ ✗，本轮**没有**跑 ✗。所以上面的 INFEASIBLE 目前是**单侧**结论（判据说不可行 ✓），没有第二证据 ✗。
 
 > **诚实标注**：§28.4 的"6（穷尽）"现在**部分实现** ✓（枚举 $\mathcal U$ 的部分 ✓；$\mathcal V$ 的直接核对 ✗）。
+
+### 28.6 交叉核对完成（同一实例，两条独立路线）✓
+
+[decide_layer_fp.py](../../proof/rho1_layer/decide_layer_fp.py)（枚举 $\mathcal U$ + C.2/C.3）
+与 [crosscheck_layer_fp.py](../../proof/rho1_layer/crosscheck_layer_fp.py)（**直接枚举** $\mathcal V$ + 堆叠判据）
+现在跑**同一个** $\mathbb F_3$ 实例（seed 2468，$n=6$，$p_{\text{rows}}=1$，$j=2$，$d=4$，$\dim B=1$，$\dim W_0=2$）：
+
+| 路线 | 枚举量 | 结论 |
+|---|---|---|
+| 判定链（枚举 $\mathcal U$）| 108 个 3 维子空间 / 10 个满足 $(N)$ | **INFEASIBLE** ✓ |
+| 直接枚举（$\mathcal V$）| 19 个 $(3,1)\wedge(5a)$ 候选 | **INFEASIBLE** ✓（无一个满足 $(5b)$）|
+
+$$\boxed{\ \text{两条独立路线在同一实例上结论一致}\ ✓\ }$$
+
+**局限**：这是**一个**实例的核对 ✓（proof of concept ✓），不是统计结论 ✗；
+$\mathcal V$ 的枚举量随 $n$ 增长很快 ✗（$n=6$ 时约 $10^5$ 次候选，可跑 ✓；$n=8$ 起不现实 ✗）。

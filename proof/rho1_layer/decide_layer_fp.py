@@ -133,9 +133,9 @@ def gcd_one(polys):
 def main():
     import random
     from collections import Counter
-    rng = random.Random(31415)
+    rng = random.Random(2468)
     # 取一个小实例：n=5, p=1 或 2
-    n, p = 7, 2
+    n, p = 6, 1
     A = [[rng.randrange(P) for _ in range(n)] for _ in range(n)]
     C = [[rng.randrange(P) for _ in range(n)] for _ in range(p)]
     L0 = [[rng.randrange(P) for _ in range(n)]]
