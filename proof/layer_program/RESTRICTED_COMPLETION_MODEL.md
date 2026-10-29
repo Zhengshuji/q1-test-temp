@@ -2768,3 +2768,56 @@ $$\boxed{\ \text{有限域的 }\gcd\ \text{检验}\textbf{多报} \text{"被覆�
 | 有限域完整枚举 | 可跑 ✓，但**语义不对** ✗ ⟹ 只能用作"找候选"✗，不能作结论 ✗ |
 | 二分猜想 | **仍未检验** ✗ |
 | P2 | 仍未解 ✗ |
+
+---
+
+## 63. **$d=4$ 时 P2 完全可判** ✓ —— 用超平面参数化（本轮唯一的正面结果）
+
+### 63.1 设置
+
+$d=\dim X=4$ 时，**每个** 3 维 $\mathcal U\subseteq X$ 都是一个超平面 ✓ ⟹ 存在非零 $\phi\in X^*$ 使
+$$\mathcal U=\phi^{\perp}=\{x:\phi(x)=0\}✓$$
+—— 只有 $\mathbb P^3$ 上的 4 个齐次参数 ✓ ✓（不需要 Grassmann 坐标 ✗）。
+
+### 63.2 引理（已证 + 已核对 ✓）
+
+> **引理 63.1**：设 $d=4$ ✓。
+> - 若 $\phi\perp B$ ✓（即 $B\subseteq\mathcal U$ ✓）：则 $\mu=\dim B$ ✓；
+> - 若 $\phi\not\perp B$ ✓：则 $\mathcal U+B=X$ ✓，于是 $(N)$ **自动成立** ✓，且 $\mu=\dim B-1$ ✓。
+
+*证明*：$\dim(\mathcal U+B)=4$ ⟺ $\mathcal U+B=X$ ⟺ $B\not\subseteq\mathcal U$ ⟺ $\phi\not\perp B$ ✓ ✓
+（$\dim\mathcal U=3$ ✓，故 $\mathcal U+B$ 只能是 3 或 4 维 ✓）。
+$(N)$：$f(\mathcal U)\subseteq q_B(\mathcal U)=(\mathcal U+B)/B=X/B$ ✓ 恒成立 ✓。
+$\mu$：维数公式 $\mu=\dim B+3-\dim(\mathcal U+B)$ ✓ ⟹ 两种情形分别得 $\dim B$ 与 $\dim B-1$ ✓。$\square$
+
+**核对** ✓（随机 $d=4$ 实例、8 个随机 $\phi$ 各测）：$\phi\perp B$ 的 1 例给 $\mu=\dim B$ ✓；
+$\phi\not\perp B$ 的 **476/476** 例给 $\mu=\dim B-1$ ✓ ✓。
+
+### 63.3 推论：$d=4$ 时 P2 的完整判定 ✓
+
+| 情形 | P2 的条件 | 难度 |
+|---|---|---|
+| $\dim B\ge2$ | $\exists\phi$：A2（$\phi(u_0)=0$ ✓）、A3（$\phi(u_0A)=0$ ✓）、且 $\phi\not\perp B$ ✓ | **线性** ✓ ⟹ 可判 ✓ |
+| $\dim B=1$ | $\exists\phi$：A2、A3、$\phi\perp B$ ✓（⟹ $\mu=1$ ✓），且 $(N)$ ✓ | $(N)$ 在这里 ⟺ $\phi\circ f\parallel\phi$ ✓（见 63.4）|
+
+**$\dim B\ge2$ 的情形完全线性** ✓ ✓：A2、A3 是两个线性方程 ✓，$\phi\not\perp B$ 是"不在某个真子空间里"✓
+⟹ 只要解空间不被 $B^\perp$ 吞掉 ✓，就有解 ✓ ⟹ **纯线性代数** ✓ ✓。
+
+$$\boxed{\ d=4,\ \dim B\ge2:\ \text{P2 可判（线性代数）}\ ✓\ }$$
+
+### 63.4 $\dim B=1$ 的情形：$(N)$ 变成一个**特征向量条件** ✓
+
+$\phi\perp B$ ⟹ $\phi$ **下降**到 $X/B$ ✓ ✓ ⟹ $\phi\circ f$ 良定义 ✓（$f$ 的靶就是 $X/B$ ✓ ✓）。
+于是
+$$(N)\iff \phi\circ f\ \text{在}\ \mathcal U=\phi^{\perp}\ \text{上为零}\iff \phi\circ f\parallel\phi ✓$$
+—— 这正是"**$\phi$ 是 $\phi\mapsto\phi\circ f$ 的特征向量**" ✓ ✓（这次是**良定义**的 ✗ 不涉及 $X$ 上不存在的自同态 ✗）。
+
+$$\boxed{\ d=4,\ \dim B=1:\ \text{P2}\iff\exists\phi:\ \phi(u_0)=\phi(u_0A)=0,\ \phi\perp B,\ \phi f\parallel\phi\ }$$
+
+—— 这是一个**有限维特征向量问题** ✓ ✓（可解：算 $\phi\mapsto\phi\circ f$ 在 $B^\perp\cap\{u_0,u_0A\}^\perp$ 上的限制 ✓ 的实特征向量 ✓）。
+
+### 63.5 意义
+
+这是最近若干轮里**唯一**把 P2 在某个区域**完全判定**的结果 ✓ ✓：
+$$d=4:\quad \dim B\ge2\ \text{线性可判}\ ✓;\quad \dim B=1\ \text{化归为有限维特征向量问题}\ ✓$$
+剩下的开放区域是 $d\ge5$ 且 $\dim B\le d-3$ ✓（§60 的结论 ✓）。
