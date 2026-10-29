@@ -284,3 +284,39 @@ $$\Longrightarrow\ \text{§13 的"公共根计数"猜想在 41 个样本上被�
 
 **附带的稳定观察**：全失败比例 ≈ 41/965 ≈ 4.2% ✓，与 §2 的"覆盖约 2%"同量级 ✓
 ⟹ "型层被覆盖"在 $\mathbb Q$ 上**确实是少数情形** ✓（这与 $\mathbb F_p$ 那个特定实例的全部覆盖并不矛盾：那是**特意挑出来的**反例 ✗）。
+
+---
+
+## 16. 回到外层：一条**已证**的层级别结论（2026-10-29）
+
+前面几节都在解**内层**（固定 $(\mathcal U,\mathcal H)$ 时 $\mathrm{Bad}=\mathcal A$ 与否）。
+本节回到外层（$\exists(\mathcal U,\mathcal H)$），用已证的内层判据得到一条**层级别**的充分条件 ✓。
+
+### 16.1 推论 A′（已证）【已证-纸面】
+
+> 对 $(\rho,c)=(3,1)$ 层，若 $\dim B\ge3$ 且 $\pi(\operatorname{row}L_0)\subseteq B$（记 $U_0$），则该层**可行** ✓。
+
+*证明*：
+1. 取 $\mathcal U\subseteq B$、$\dim\mathcal U=3$，并要求 $U_0\subseteq\mathcal U$ ✓（由 $\dim B\ge3$、$U_0\subseteq B$ 可做到 ✓：先放 $U_0$ 再在 $B$ 内补到 3 维 ✓）；
+2. 于是 $E=B\cap\mathcal U=\mathcal U$，即 $\mu=3$ ✓；
+3. 取 $w\in\mathcal U$ 非零 ✓，由 $\beta$ 满射到 $B$ ✓ 取 $h$ 使 $\beta(h)=w$ ✓ ⟹ 得 $(\mathcal H=\langle h\rangle,\ \dim\mathcal H=1=c)$ ✓；
+4. 由**定理 2**（$\mu=3$ 时型层不被覆盖 ✓），存在 $\tau$ 使 $(5b)$ 成立 ✓；
+5. 这就是一个满足 $(5a)\wedge(5b)$、类型 $(3,1)$、含 $\operatorname{row}L_0$ 的 $\mathcal V$ ✓ ⟹ 层可行 ✓。$\square$
+
+$$\boxed{\ \dim B\ge3\ \text{且}\ U_0\subseteq B\ \Longrightarrow\ (3,1)\ \text{层可行（已证）}\ }$$
+
+### 16.2 它的意义
+
+- 这是本项目**第一条层级别**的已证结论 ✓（此前所有层级别结论都是"未解"或"实证" ✗）；
+- 它说明：**当 $B$ 足够大时，$(3,1)$ 层自动可行** ✓ —— 复杂的情形只能出现在 $\dim B\le2$ ✗；
+- 与 [STRATEGY_methods](STRATEGY_methods.md) 的"难度定位"一致 ✓：不可行必须来自 $\mathrm{Bad}$ 的覆盖，而覆盖需要 $B$ 小 ✓（$\tau$ 自由度小 ✓）。
+
+### 16.3 部分判定流程（当前能做的全部）
+
+$$\text{输入 }(A,C,L_0),\ (\rho,c)=(3,1):$$
+1. 若 $\dim B\ge3$ 且 $U_0\subseteq B$ ⟹ **可行** ✓（推论 A′，已证 ✓）；
+2. 否则，对每个 $\mathcal U$（$\dim3$、含 $U_0$）使 $\mu=\dim(B\cap\mathcal U)=1$：
+   由**定理 5**逐个判定 ✓；只要有一个"不被覆盖" ⟹ **可行** ✓；
+3. 否则 **UNKNOWN** ✗（$\mu=2$ 的一般命题未证 ✗；$\mu=0$ 也没判据 ✗）。
+
+**注意**：第 2 步要遍历 Grassmannian ✗，所以它只是"部分判定"✓，不是算法 ✗。
