@@ -2867,3 +2867,40 @@ $$\mu\ge1\iff \dim(\mathcal U+B)\le4\iff \mathcal U+B\ne X$$
 | $d=4$、$\dim B\ge2$ | 线性可判 ✓（§63 ✓）|
 | $d=4$、$\dim B=1$ | **可判且已在实例上跑通** ✓（§63 + 本节 ✓）|
 | $d\ge5$、$\dim B\le d-3$ | 开放 ✗ |
+
+---
+
+## 65. $d=5$、$\dim B=2$：把 P2 化成**单变量**问题 ✓（附一次未决的检验 ✗）
+
+### 65.1 归约（已证 ✓）
+
+设 $d=5$ ✓、$\dim B=2$ ✓、$\dim W_0=2$ ✓、$W_0\cap B=0$ ✓。
+
+则对**每条**直线 $L\subseteq B$ ✓（即 $[L]\in\mathbb P(B)\cong\mathbb P^1$ ✓）：
+$$\mathcal U_L:=W_0+L\ \text{是 3 维}\ ✓,\qquad W_0\subseteq\mathcal U_L\ ✓,\qquad \mu=\dim(B\cap\mathcal U_L)=1\ ✓$$
+（$W_0\cap B=0$ ⟹ $\dim(W_0+L)=3$ ✓；$L\subseteq B\cap\mathcal U_L$ ⟹ $\mu\ge1$；$\dim B=2$、$\dim\mathcal U=3$、$d=5$ ⟹ $\mu\le1$ ✓。）
+
+$$\boxed{\ \text{P2}\iff\exists[L]\in\mathbb P^1:\ (N)\ \text{对}\ \mathcal U_L\ \text{成立}\ ✓\ }$$
+
+—— 一个**单变量**问题 ✓ ✓（$L$ 由 $t\in\mathbb P^1$ 参数化 ✓）。而"$(N)$ 对固定 $\mathcal U$ 成立"是**线性条件** ✓
+（$f(\mathcal U)\subseteq\mathcal U+B$ ✓）⟹ 化成 $t$ 的**多项式/秩条件** ✓ ⟹ 可判 ✓（结式或有限点 + 次数界 ✓）。
+
+### 65.2 一次检验（**未决** ✗）
+
+[verify_P2_d5_mu1.py](verify_P2_d5_mu1.py)：显式构造 $d=5$、$\dim B=2$、$\dim W_0=2$、$W_0\cap B=0$ 的实例 ✓
+（$n=7$、$C=e_7$、$A:e_7\mapsto e_6\mapsto e_5\mapsto e_1$ ✓），在 $\mathbb P^1$ 上取 13 个 $t$（含 $\infty$ ✓）：
+
+$$\text{找到满足 }(N)\text{ 且 }\mu\ge1\text{ 的 }\mathcal U_L:\ \mathbf{0}\ ✗$$
+
+**但这**不足以**断定 P2 = NO ✗**：13 个点不是穷尽 ✗ ✓（$(N)$ 的 $t$-次数未算 ✗）。
+**正确的做法**：把 $(N)$ 展成 $t$ 的多项式/秩条件 ✓，再用次数界 + 有限点判定 ✓ —— 留给下一步 ✗。
+
+### 65.3 现状（P2）
+
+| 区域 | 状态 |
+|---|---|
+| $\dim B\ge d-2$ | ⟺ P1 ✓（§60）|
+| $d=4$、$\dim B\ge2$ | 线性可判 ✓（§63）|
+| $d=4$、$\dim B=1$ | 可判 ✓ + **实例跑通** ✓（§64）|
+| $d=5$、$\dim B=2$（$\dim W_0=2$、$W_0\cap B=0$）| **化成单变量** ✓；判定待做 ✗ |
+| 其余 $d\ge5$ | 开放 ✗ |
