@@ -145,7 +145,7 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 
 - **证明**：[rho3c1_spectral.md](../proof/rho1_layer/rho3c1_spectral.md)（引理 1、定理 2、定理 5、定理 11）
   与 [RESTRICTED_COMPLETION_MODEL.md](../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)（定理 2、19）。
-- **等级**：**【已证-纸面】**（C.4 的因式分解部分还有 **Lean**：`tools/lean/Theorem12.lean`）。
+- **等级**：**【已证-纸面】**；其中三处已 **Lean** 化：C.4 的因式分解（`Theorem12.lean`）、C.3 的二次式与其非恒零（`QuadraticMu2.lean`）、C.2/C.3 的扰动引理（`Perturbation.lean`）。
 - **验证**（[VERIFICATION_STATUS](../proof/rho1_layer/VERIFICATION_STATUS.md)）：
   - 抽象模型：C.1 200/200、C.2 199/199、C.3 295/295、C.4 42/42 ✓；
   - **真实实例**：C.1 200/200、C.2 17/17、C.3 43/43 ✓；

@@ -32,6 +32,7 @@
 | **`inducedQuotient`**（`PRecursionInduced.lean`）| **level-1 映射 $\Phi'$ 的良定义**：$\Phi M\le C'$ 时 $x\mapsto\Phi x$ 下降到 $Y/M\to Y/C'$ |
 | **`inducedQuotient_mkQ`**（同上）| 定义性质：$\Phi'(x+M)=\Phi x+C'$ |
 | **`inducedQuotient_map_T_le`**（同上）| 递归里的 $T'\subseteq C'$ 一步 |
+| **`quad_det` / `quad_exists_ne_zero`**（`QuadraticMu2.lean`）| **定理 C.3 的二次式**：$\det[z,Dz]=a^2s+a(u-c)y-by^2$，且 $(a,b)\ne(0,0)$ 时该二次式**不恒为零**（专家构造的核心）|
 | **`smul_sub_mul_transpose` / `det_smul_sub_mul_transpose` / `det_smul_sub_mul_transpose_eq_zero`**（`Theorem12.lean`）| **定理 12 的因式分解**：$\det(\lambda\bullet U-U T^{\mathsf T})=\det U\cdot\det(\lambda I-T^{\mathsf T})$，以及 $\det U=0$ 时恒零 |
 | **`perturb` / `perturb_eq_of_mem_ker` / `perturb_eigen_of_mem_ker` / `exists_eigenvector_forall_s` / `perturb2_eigen_of_mem_ker`**（`Perturbation.lean`）| **秩一/秩二扰动在 $\ker\varphi$ 上不动** —— $(3,1)$ 层 $\mu=1$（定理 5）与 $\mu=2$（引理 6）判据的核心引理 |
 | **`Pval` / `Pval_spec` / `Pval_min` / `Pval_le`**（`PVal.lean`）| **$\mathcal P$ 的形式化定义（$\mathrm{Nat.find}$）与接口**：可达性、下界、任意可行解的上界 |
