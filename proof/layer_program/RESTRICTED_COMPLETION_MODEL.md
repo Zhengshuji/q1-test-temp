@@ -1123,3 +1123,32 @@ $$\boxed{\ \text{该 3 参数族在可允许子簇上}\textbf{整族被覆盖}\ 
 
 **关键障碍**：$(N)$ 极强 ✓（§31.3）⟹ 可允许族通常是**低维甚至点** ✗ ⟹ 符号计算规模小 ✓ 但也可能
 "整数个点" ⟹ 那就退化成有限判定 ✓ ✓ —— 这本身是个有用的结论 ✓。
+
+### 32.10 一个重要发现：**在 $\mathbb Q$ 上可允许族几乎总是空的**（方法性）
+
+测量（[verify_thin_family.py](../../proof/rho1_layer/verify_thin_family.py)）：$X=\mathbb Q^5$、$B=\langle e_5\rangle$、
+60 个随机有理 $f$、**7141 个随机 3 维** $\mathcal U\supseteq B$（$\mu=1$）：
+
+$$(N)\ \text{成立：}\ \mathbf{0\ /\ 7141}\ ✗\qquad\text{有非空可允许族的 }f:\ \mathbf{0\ /\ 60}\ ✗$$
+
+**原因（结构性的）**：$B\subseteq\mathcal U$ ⟹ $\mathcal U+B=\mathcal U$ ⟹ $(N)\iff f(\mathcal U)\subseteq\mathcal U$ ✓ ——
+这是 $\mathcal U$ 的**不变性**条件 ✓，对**有理**的 $f$ 而言，有理的不变 3 维子空间**非常稀有** ✗
+（一般要解高次方程 ✓，解通常不在 $\mathbb Q$ 里 ✗）。
+
+$$\boxed{\ \text{在 }\mathbb Q\text{ 上统计}(N)\text{的可允许族是}\textbf{有偏的}✗：一般位置下族为空}✗ }$$
+
+**但**：在 $\mathbb C$ 上，任何算子**总有**每个维数的不变子空间 ✓ ✓ ⟹ **$\mathbb C$ 上族永远非空** ✓
+⟹ 覆盖问题在 $\mathbb C$ 上才是真问题 ✓ ✓。
+
+### 32.11 这解释了此前多次"退化" ✗
+
+| 退化现象 | 原因 |
+|---|---|
+| §31 的 $d=4$、$\mu=2$ 全覆盖 | $(N)$ 要求 $f(U)\subseteq U/B$（1 维 ✓）⟹ 几乎为空 ✗ |
+| §32.6 的随机 $f$（可允许 $t$ 平均 0.01）| 同上 ✓ |
+| §32.10 的 0/7141 | 有理不变子空间稀有 ✗ |
+
+$$\boxed{\ \text{此前所有基于"随机有理 }f\text{"的统计都有偏}✗\ ——\ \text{要谈覆盖，必须在 }\mathbb C\ (\text{或 }\overline{\mathbb Q})\text{ 上做}✓ }$$
+
+**对方向判断的修正**：我此前用 $\mathbb Q$ 上的频率支持"B 方向" ✗ —— 那个证据**不成立** ✗。
+正确的说法是：**覆盖问题在 $\mathbb C$ 上无法用采样研究** ✗ ⟹ 只能用**符号/代数**方法 ✓（sympy ✓，但要在 $\overline{\mathbb Q}$ 上 ✗）。
