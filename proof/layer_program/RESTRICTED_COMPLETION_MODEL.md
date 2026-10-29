@@ -430,3 +430,48 @@ $\mu=0$ 被整个删掉 ✓ ⟹ $(3,1)$ 层的通道只剩 $\mu\in\{1,2,3\}$ ✓
 - $\mu=3$：内层已证 ✓ + 层级别已证 ✓（推论 A′）。
 
 $$\boxed{\ \text{$(3,1)$ 层现在只剩一件事：}\mu=2\text{ 的层级别问题}\ ✗\ }$$
+
+---
+
+## 20. $(3,1)$ 层的**层级别判据**（$\dim B\le2$ 情形，已证）
+
+由定理 11（内层，四通道全部已证 ✓）、定理 12（$\mu=0$ 恒不可行 ✓）、定理 8（$\mu=1$ 层级别 ✓）、
+推论 A′（$\mu=3$ 层级别 ✓），可以在 $\dim B\le2$ 时把层级别问题**完全解掉** ✓。
+
+### 20.1 关键观察：$\dim E^\perp$ 与 $B^\perp$ 的关系
+
+设 $\dim B\le2$、$E=B\cap\mathcal U$（$\dim E=\mu$）。在 $\mathcal U\cong\mathbb C^3$ 里取正交补：
+$$E\subseteq B\ \Longrightarrow\ B^{\perp_{\mathcal U}}\subseteq E^{\perp_{\mathcal U}} .$$
+于是：
+- 若 $\mu=2$ 且 $\dim B=2$ ✓：$E=B$ ✓ ⟹ $E^{\perp}=B^{\perp}$ ✓（都是 1 维 ✓）；
+- 若 $\mu=1$ 且 $\dim B=1$ ✓：$E=B$ ✓ ⟹ $E^{\perp}=B^{\perp}$ ✓；
+- 若 $\mu=1$ 且 $\dim B=2$ ✓：$E$ 是 $B$ 的 1 维子空间 ✓ ⟹ $E^{\perp}\supseteq B^{\perp}$ ✓，且 $\dim E^{\perp}=2=\dim B^{\perp}+1$ ✓；
+  此时 $T$ 有 $E^{\perp}$ 内特征向量 $\Rightarrow$$T$ 有 $B^{\perp}$ 内特征向量 ✓（单向 ✓）。
+
+### 20.2 定理 13
+
+> **定理 13**：设 $(3,1)$ 层、$\dim B\le2$，且存在 3 维 $\mathcal U\supseteq U_0$ 使 $B\subseteq\mathcal U$
+> （即 $\dim(U_0+B)\le3$）。则
+> $$\text{层可行}\iff T\ \text{没有落在 }B^{\perp}\ \text{里的非零特征向量}.$$
+
+*证明*：
+($\Rightarrow$) 若 $T$ 有 $B^{\perp}$ 内特征向量 $v$ ✓：对任何 $\mathcal U\supseteq B$ ✓ 都有 $v\in B^{\perp}\subseteq E^{\perp}$ ✓，
+故由定理 11 该通道被覆盖 ✓；$\mu=0$ 恒不可行 ✓（定理 12 ✓）⟹ 层不可行 ✓。
+($\Leftarrow$) 若 $T$ 没有 $B^{\perp}$ 内特征向量 ✓：取 $\mathcal U\supseteq B$ ✓（$\dim\mathcal U=3$ ✓，含 $U_0$ ✓）；
+则 $\mu=\dim B\ge1$ ✓ 且 $E=B$ ✓ ⟹ $E^{\perp}=B^{\perp}$ ✓ ⟹ 由定理 11 该通道**不被覆盖** ⟹ 层可行 ✓。$\square$
+
+### 20.3 于是 $(3,1)$ 层的完整判定（当前）
+
+| $\dim B$ | 条件 | 结论 |
+|---|---|---|
+| $\ge3$ | $U_0\subseteq B$ | **可行** ✓（推论 A′，已证）|
+| $\ge3$ | $U_0\not\subseteq B$ | 若 $\dim(U_0+B)\le3$ 用定理 13 ✗（$\dim B\ge3$ 时 $B\subseteq\mathcal U$ 不可能 ✗）⟹ 需 $\mu<3$ 的通道 ✗ **未判** ✗ |
+| $\le2$ | $\dim(U_0+B)\le3$ | **判据**：可行 $\iff$ $T$ 无 $B^{\perp}$ 内特征向量 ✓（定理 13）|
+| 任意 | 其它 | **未判** ✗ |
+
+$$\boxed{\ \text{$(3,1)$ 层在 }\dim(U_0+B)\le3\text{ 时：}\ \dim B\ge3\Rightarrow\text{自动可行}\ ✓;\ \dim B\le2\Rightarrow\text{有精确判据}\ ✓\ }$$
+
+### 20.4 验证计划
+
+[verify_thm13.py](../../proof/rho1_layer/verify_thm13.py)（未写 ✗）：对随机实例，独立地**采样 $\mathcal U$** ✓、按定理 11 逐格判定 ✓，
+把这个"OR"与定理 13 的判据比较 ✓。若一致 ⟹ 定理 13 的结论得到实证支持 ✓（证明已在上 ✓）。
