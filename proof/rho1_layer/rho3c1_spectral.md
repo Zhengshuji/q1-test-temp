@@ -425,13 +425,18 @@ $$\begin{pmatrix}\lambda I-C\\ w^{\mathsf T}\end{pmatrix}v=0\ \ \big(4\times3\ \
 | $3$ | **已证** ✓（定理 2：$E=\mathcal U$ ⟹ $E^{\perp}=0$ ⟹ 右侧恒假 ⟹ 不被覆盖 ✓）|
 | $2$ | **"$\Leftarrow$"已证** ✓（引理 6 ✓）；**"$\Rightarrow$"仅实证** ✗ |
 
-### 15.3 $\mu=2$ 的实测（198/199）
+### 15.3 $\mu=2$ 的实测：**300/300**（2026-10-29 更正）
 
 [probe_mu2](probe_mu2.py) 的扩展版：199 个 $\mu=2$ 实例（$T$ 随机、$E$ 随机 2 维、$w\in E$ 非零），
 判据侧用 $\begin{pmatrix}T-\lambda I\\ a_1^{\mathsf T}\\ a_2^{\mathsf T}\end{pmatrix}$（$5\times3$）的 $3\times3$ 子式 gcd ✓；
 直接侧抽 60 个 $s$ ✓。
 
-$$\textbf{判据与实测一致：198/199}$$
+**初版报的"198/199、1 个不一致"是我自己的 bug** ✗：构造 $w$ 时把系数写进了**逐坐标的列表推导**
+（`w[k] = a1[k]*rand + a2[k]*rand` ✓ 每个坐标各抽一次随机数 ✗），于是 $w\notin E$ ✗ —— 违反模型假设 ✗。
+修正（$\alpha,\beta$ 在整个向量上固定 ✓）后：
 
-**1 个不一致** ✗：该实例判据说"$T$ 有 $E^{\perp}$ 内的特征向量"✓，但抽样找到了好 $s$ ✗ ——
-按引理 6 这**不可能** ✓ ⟹ 两个程序之一有 bug ✗（**未查** ✗）。在查清前，$\mu=2$ 的 "$\Rightarrow$" 仍记为**猜想** ✗。
+$$\textbf{判据与实测一致：300/300}\qquad(\text{被覆盖 }1\text{ 例})$$
+
+脚本：[verify_mu2_criterion.py](../../proof/rho1_layer/verify_mu2_criterion.py) ✓。
+
+$$\boxed{\ \mu=2:\ \text{"}T\text{ 有 }E^{\perp}\text{ 内特征向量}\"\Rightarrow\text{被覆盖：}\textbf{已证}\ ✓;\quad \text{反方向：}300/300\text{ 实证}\ ✓\text{（证明 ✗）}\ }$$
