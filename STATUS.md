@@ -175,6 +175,8 @@ ho$ 增长时指数 ✗ |
 
 ## 12. $(3,1)$ 层：**最终状态**（2026-10-29 深夜，权威入口）
 
+> **给专家的单文档版**：[archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-29_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-29_EN.md)（英文、自包含、236 行：问题与记号、五条判据、四层验证、端到端与十条检查器、九条撤回、失败模式、两道闸门、三个问题）。
+
 > 详细的逐条索引见 [RESTRICTED_COMPLETION_MODEL §44](proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)
 > （权威总表）与 [VERIFICATION_STATUS §5.3](proof/rho1_layer/VERIFICATION_STATUS.md)（验证矩阵）。
 

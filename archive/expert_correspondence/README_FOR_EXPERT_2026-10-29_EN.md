@@ -2,6 +2,9 @@
 
 > Date: 2026-10-29. This page is only an index; each linked item is self-contained.
 
+> **Single-document version**: `REPORT_FOR_EXPERT_2026-10-29_EN.md` merges all four documents below
+> into one self-contained report (236 lines). If you only read one file, read that one.
+
 ## 1. Reading order
 
 | # | file | what it is | why read it |
