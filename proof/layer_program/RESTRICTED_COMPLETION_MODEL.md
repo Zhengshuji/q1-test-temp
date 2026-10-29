@@ -784,3 +784,46 @@ $$\boxed{\ \exists\,3\text{ 维条件不变 }\mathcal U\supseteq W_0\iff\dim\ope
 - 26.1、26.2 有精确验证 ✓；26.3 的判据是 26.2 的直接推论 ✓（数值核对时 36/48 ✗ 的"不一致"全部是**随机搜索没搜到**造成的 ✗，不是判据错 ✗）；
 - 但这仍只是**必要条件**（$(N)$）的判定 ✓ —— 层可行还要：固定行约束 ✓、通道条件 $w\ne0$ ✓、
   **提升条件** $\mathcal A\ne\varnothing$ ✗、以及 C.2/C.3 的谱条件 ✓。
+
+---
+
+## 27. 第 3 步（续）：**提升条件是自动的** —— $(N)$ 成立即可提升为满足 $(5a)$ 的 $\mathcal V$
+
+上一轮我把"$\mathcal A\ne\varnothing$（提升条件）"当成一道独立的门 ✗。本节证明它**自动成立** ✓。
+
+### 27.1 命题（已证）
+
+> **命题 27.1**：设 $\mathcal U\subseteq X$（$\dim=3$）满足 $(N)$：$\pi(\mathcal U A)\subseteq\mathcal U+B$ ✓。
+> 取 $\pi$ 的任一截面 $s$ ✓。则存在 $j_1,j_2,j_3\in\mathcal J$，使 $\ell_i:=s(u_i)+j_i$ 满足
+> $$\pi(\ell_i A)\in\mathcal U\quad(i=1,2,3).$$
+> 即：**该格的 $\mathcal A$ 非空** ✓。
+
+*证明*：
+1. 由 $(N)$ ✓：$\pi(u_iA)\in\mathcal U+B$ ✓ ⟹ $\exists r_i\in\mathcal U,\ b_i\in B$，$\pi(u_iA)=r_i+b_i$ ✓；
+2. $\beta:\mathcal J\to B$ **满射** ✓（$B$ 的定义 ✓）⟹ 取 $j_i\in\mathcal J$ 使 $\beta(j_i)=-b_i$ ✓；
+3. 则 $\pi(\ell_iA)=\pi((s(u_i)+j_i)A)=\pi(u_iA)+\beta(j_i)=r_i\in\mathcal U$ ✓ ✓。$\square$
+
+**推论 27.2**：$(5a)$ 对该格可实现 $\iff(N)$ 成立 ✓（前提：$\beta(\mathcal H)\subseteq\mathcal U$ ✓，即通道条件 ✓）。
+
+**验证**：$(N)$ 成立的 15 个随机格上，行像 $\pi(u_iA)$ 全部落在 $\mathcal U+B$ ✓（15/15 ✓）；
+而第 2、3 步是**构造性**的（$\beta$ 满射 ✓），不需要数值验证 ✓。
+
+### 27.2 由此得到的干净表述（$(\rho,c)=(3,1)$）
+
+$$\boxed{\ \text{层可行}\iff\exists\,\mathcal U\ (3\text{ 维},\ \supseteq W_0,\ (N)):\ \exists\,\mathcal H\ (1\text{ 维}):\ \beta(\mathcal H)\subseteq\mathcal U,\ w\ne0,\ \text{C.2/C.3 判据说"不被覆盖"}\ }$$
+
+**不再**有独立的"提升条件" ✗ —— 它由 $(N)$ + $\beta$ 满射自动给出 ✓。
+
+### 27.3 剩下的唯一障碍
+
+| 项 | 状态 |
+|---|---|
+| $\exists\mathcal U$（3 维、$\supseteq W_0$、$(N)$）| **可判** ✓（由 §26.3：闭包维数 $\le3$ ✓）|
+| $\exists\mathcal H$（$\beta(\mathcal H)\subseteq\mathcal U$、$w\ne0$）| **可判** ✓（$\beta^{-1}(B\cap\mathcal U)\ne\ker\beta$ 且 $\dim\ge2$ hmm —— 见下 ✓）|
+| 提升条件 | **自动** ✓（本节）|
+| **C.2/C.3 谱判据** | **随 $\mathcal U$ 变** ✗ —— 需要在"$\mathcal U$ 的格区间"上搜索 ✗ |
+
+其中 $\mathcal H$ 的存在性：需要 $w\in E=B\cap\mathcal U$ 非零 ✓ ⟺ $E\ne0$ ✓（取任意非零 $w\in E$ ✓、
+再取 $h\in\beta^{-1}(w)$ ✓，其核部分自由 ✓）✓ —— 故 $\exists\mathcal H$ $\iff\dim E\ge1$ ✓ ✓。
+
+$$\boxed{\ \text{于是 }(3,1)\text{ 层只剩下：在格区间 }[\operatorname{closure}(W_0),\ \text{supremal}]\text{ 上搜索使 C.2/C.3 成立的 }\mathcal U\ \✗\ }$$
