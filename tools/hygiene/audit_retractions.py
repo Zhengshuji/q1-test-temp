@@ -29,7 +29,8 @@ def iter_md():
     seen = set()
     for root in ROOTS:
         for dirpath, _, files in os.walk(root):
-            if 'trash' in dirpath.replace('\\', '/').split('/'):
+            parts = dirpath.replace('\\', '/').split('/')
+            if 'trash' in parts or 'archive' in parts or 'literature' in parts:
                 continue
             for f in files:
                 if f.endswith(EXTS):
