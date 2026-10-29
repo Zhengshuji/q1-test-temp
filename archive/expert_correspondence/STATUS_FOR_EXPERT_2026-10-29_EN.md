@@ -82,7 +82,16 @@ I distinguish three levels, because conflating them caused me to state things I 
 |---|---|---|
 | (a) **Abstract model** | synthetic data $(\mathcal U, B, \beta, T)$ with the right relations | C.1 200/200, C.2 199/199, C.3 295/295, C.4 42/42 |
 | (b) **Genuine instances** | real $(A, C_0, L_0)$, with the quotient $X$, $B$, $\bar T$ actually implemented | C.1 200/200, C.2 17/17, C.3 43/43 |
-| (c) **End-to-end** | from "criterion says feasible", **construct** the actual $\mathcal V \subseteq \mathbb{C}^n$ and re-check $(5a)\wedge(5b)$ with the *stacked* (original) criteria, independent of the quotient implementation | $\mu=1$ 12/12, $\mu=2$ 60/60, $\mu=3$ 12/12 |
+| (c) **End-to-end** | from "criterion says feasible", **construct** the actual $\mathcal V \subseteq \mathbb{C}^n$ and re-check $(5a)\wedge(5b)$ with the *stacked* (original) criteria, independent of the quotient implementation | **C.3 ($\mu=2$): 12/12, with all ten conditions checked one by one**; C.1 and C.2: not done |
+
+**Correction (2026-10-29, evening).** The end-to-end numbers reported in the previous version of this
+note (`\mu=1` 12/12, `\mu=2` 60/60, `\mu=3` 12/12) are **withdrawn**. They never checked
+`row(L_0) ⊆ V`, and a `V` built from an arbitrary section generally does *not* contain `L_0`; adjoining
+`L_0` changes `dim V` from 4 to 5 and the type from `(3,1)` to `(3,2)`. The fix is to choose the section
+so that `s(u_0) := ℓ_0`. After the fix, a rewritten script (`verify_end2end_fixed.py`) produces
+**12/12 instances that pass all ten conditions one by one** (`dim U = 3`, `W_0 ⊆ U`, `w ≠ 0`, `(N)`,
+`μ ≥ 1`, `row(L_0) ⊆ V`, `dim V = 4`, type `(3,1)`, `(5a)`, `(5b)`), all of them in the `μ = 2` channel.
+`C.1` and `C.2` still have no end-to-end check.
 
 Two methodological points that matter:
 
