@@ -495,3 +495,53 @@ $$\text{覆盖}\ =\ \forall s\in\mathbb C^6\ \exists\lambda:\ \operatorname{rank
    对 $V,\Lambda$ 是 6 条**非线性**方程 ✗，我没解出来 ✗。
 
 **结论（诚实）**：$\mu=2$ 的一般命题**仍开放** ✗；本节只把它精确地写成上面的形式 ✓，并说明为什么"逐实例验证"不能替代它 ✗。
+
+---
+
+## 16. 命题 P（$\mu=2$ 的存在性方向）：**已证**（专家显式构造，2026-10-29）【已证-纸面】+ 295/295 验证
+
+### 16.1 坐标与假设
+
+取坐标使 $E=\operatorname{span}(e_1^{\mathsf T},e_2^{\mathsf T})$、$w^{\mathsf T}=e_1^{\mathsf T}$。
+则"$C-T$ 的每行 $\in E$" $\iff$ **$C-T$ 的第三列为零** ✓。于是
+$$T=\begin{pmatrix}*&*&a\\ *&*&b\\ *&*&c\end{pmatrix},\qquad
+C=\begin{pmatrix}x&y&a\\ 0&u&b\\ 0&s&c\end{pmatrix}\ (x,y,u,s\ \text{自由}).$$
+又 $E^{\perp}=\operatorname{span}(e_3)$ ✓ ⟹ "**$T$ 没有 $E^{\perp}$ 内特征向量**" $\iff Te_3\notin\langle e_3\rangle$ $\iff$ $\boxed{(a,b)\ne(0,0)}$ ✓。
+
+### 16.2 坏条件是一个**二次多项式**（回答 Q4）
+
+写 $C=\begin{pmatrix}x&g^{\mathsf T}\\ 0&D\end{pmatrix}$，$D=\begin{pmatrix}u&b\\ s&c\end{pmatrix}$，$g^{\mathsf T}=(y,a)$ ✓。
+第一坐标为零的 $C$-特征向量存在 $\iff$ $\exists z\ne0$: $Dz=\lambda z$ 且 $g^{\mathsf T}z=0$ ✓。
+取 $z=(a,-y)^{\mathsf T}$ 张成 $\ker g^{\mathsf T}$ ✓（若 $g\ne0$ ✓），故坏 $\iff Dz\in\langle z\rangle$ $\iff\det[z,Dz]=0$ ✓，展开得
+$$\boxed{\ p(y,u,s)=a^2s+a(u-c)y-by^2=0\ }$$
+
+**$p\not\equiv0$**：若 $a\ne0$ ✓ 则 $s$ 的系数 $a^2\ne0$ ✓；若 $a=0$ ✓ 则 $b\ne0$ ✓ 且 $p=-by^2$ ✓。$\square$
+
+### 16.3 显式构造（命题 P 的证明）
+
+取 $s=0$ ✓、$u\ne c$ ✓（$D$ 的特征值 $u,c$ 互异 ✓，特征向量 $v_u=(1,0)$、$v_c=(-b/(u-c),1)$ ✓）。
+- 若 $a\ne0$：取 $y\ne0$ 且 $a-\dfrac{yb}{u-c}\ne0$ ✓（只排除有限个值 ✓）⟹ $g^{\mathsf T}v_u=y\ne0$ ✓、$g^{\mathsf T}v_c=a-\dfrac{yb}{u-c}\ne0$ ✓；
+- 若 $a=0$：则 $b\ne0$ ✓，取任意 $y\ne0$ ✓ ⟹ $g^{\mathsf T}v_c=-\dfrac{yb}{u-c}\ne0$ ✓。
+
+再取 $x\notin\{u,c\}$ ✓ ⟹ $C=\begin{pmatrix}x&y&a\\ 0&u&b\\ 0&0&c\end{pmatrix}$ 是上三角、三特征值 $x,u,c$ **两两不同** ✓。
+
+- 对应 $x$ 的特征向量是 $e_1$ ✓（第一坐标 $1\ne0$ ✓）；
+- 对应 $\lambda\in\{u,c\}$ 的特征向量 $v=(v_1,v_2,v_3)$：由第一行 $(x-\lambda)v_1+yv_2+av_3=0$ ✓，
+  其中 $(v_2,v_3)$ 是 $D$ 的特征向量 ✓ 且 $yv_2+av_3\ne0$ ✓、$x-\lambda\ne0$ ✓ ⟹ $v_1\ne0$ ✓。
+
+于是谱简单 ✓、每个特征向量都满足 $w^{\mathsf T}v\ne0$ ✓ ⟹ 由 (T1) 得 $(5b)$ 成立 ✓。$\square$
+
+**验证**：在 295 个随机实例上按上述配方构造 $C$ ✓，逐个测 $(5b)$（精确有理算术）：
+$$295/295\ \text{成立}\ ✓;\qquad \text{构造出的 }C\ \text{上 }p=0\ \text{的实例：}0\ ✓ .$$
+
+### 16.4 结论：$(3,1)$ 层的**统一判据**（四个通道全部已证）
+
+$$\boxed{\ \textbf{定理 11}:\ \text{对 }(3,1)\text{ 层、}\mu\ge1:\ \text{型层被覆盖}\iff T\ \text{有落在 }E^{\perp}\ \text{里的非零特征向量}\ }$$
+
+| $\mu$ | "有 $E^{\perp}$ 内特征向量 ⟹ 被覆盖" | "无 ⟹ 不被覆盖" |
+|---|---|---|
+| $1$ | 已证 ✓（引理 3 + 推论 4）| 已证 ✓（定理 5 的 $\Rightarrow$）|
+| $2$ | 已证 ✓（引理 6）| **已证** ✓（**本节 16.3**，专家构造）|
+| $3$ | 已证 ✓（$E^{\perp}=0$，右侧恒假）| 已证 ✓（定理 2）|
+
+（$\mu=0$：平凡可判 ✓，见 §18。）
