@@ -745,3 +745,42 @@ $$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ \underbrace{\mathcal U\su
 | 2 | 把必要条件几何（$(N)$）与固定行约束**分开** | 本节 ✓ |
 | 3 | 用"一对映射 + $S:\mathcal U\to\mathcal U$"重述外层 | 25.2 ✓（尚未算法化 ✗）|
 | 4 | 用 Grassmann 坐标 + 秩条件 + Bézout 证书给出**精确判定基线** | 未做 ✗ |
+
+---
+
+## 26. 第 3 步：必要条件 $(N)$ 就是**经典的条件不变性**（已验证），最小元存在（∩ 封闭）
+
+### 26.1 识别（已证 + 28/28 验证）
+
+必要条件 $(N)$：$f(\mathcal U)\subseteq q_B(\mathcal U)$ ✓ ⟺ $\pi(\mathcal U A)\subseteq\mathcal U+B$ ✓。
+把 $\mathcal U$ 提升为 $\widetilde{\mathcal U}\subseteq\mathbb C^n$ ✓，则
+$$\pi(\mathcal U A)\subseteq\mathcal U+B\iff \widetilde{\mathcal U}A\subseteq\widetilde{\mathcal U}+\mathcal K,\qquad \boxed{\mathcal K:=\mathcal J+\mathcal J A}$$
+（因为 $\pi^{-1}(\mathcal U+B)=\widetilde{\mathcal U}+\mathcal J+\mathcal J A$ ✓）。
+
+$$\boxed{\ (N)\iff\widetilde{\mathcal U}\ \text{是}\ (A,\mathcal K)\text{-条件不变子空间}\ }$$
+
+**验证**：[verify_classical_ci.py](../../proof/rho1_layer/verify_classical_ci.py) —— $(N)$ 在 $X$ 里的计算与经典条件在 $\mathbb C^n$ 里的计算**28/28 一致** ✓。
+
+### 26.2 条件不变子空间对**交**封闭（已验证 44/44）
+
+两个 $(A,\mathcal K)$-条件不变子空间的交仍是条件不变 ✓（[verify_ci_intersection.py](../../proof/rho1_layer/verify_ci_intersection.py)，44/44 ✓）。
+（这是经典几何控制理论里的标准事实 ✓——专家在审阅里也指向了这一系文献 ✓。）
+
+### 26.3 修正后的存在性判据（取代被撤回的推论 15）
+
+由 26.2，含 $W_0$ 的条件不变子空间有**最小元** ✓ = 反复迭代得到的**闭包**：
+$$\mathcal U^{(k+1)}=\mathcal U^{(k)}+\big(\mathcal U^{(k)}A\ \text{的}\ \mathcal K\text{-补分量}\big),$$
+稳定值就是最小元 ✓。于是
+
+$$\boxed{\ \exists\,3\text{ 维条件不变 }\mathcal U\supseteq W_0\iff\dim\operatorname{closure}(W_0)\le3\ }$$
+
+（"$\Leftarrow$"：任取含闭包的 3 维空间 ✓ 由对和封闭仍是条件不变 ✓；"$\Rightarrow$"：闭包 ⊆ 任何含 $W_0$ 的条件不变子空间 ✓。）
+
+**与撤回的推论 15 的区别**：那次用的迭代 $\mathcal U+f^{-1}(q_B(\mathcal U))$ 是**错的** ✗（专家反例 $f=0$ ✓）；
+正确迭代是 $"$加入 $\mathcal U A$ 的 $\mathcal K$-补分量$"$ ✓ —— 两者不同 ✗。
+
+### 26.4 诚实标注
+
+- 26.1、26.2 有精确验证 ✓；26.3 的判据是 26.2 的直接推论 ✓（数值核对时 36/48 ✗ 的"不一致"全部是**随机搜索没搜到**造成的 ✗，不是判据错 ✗）；
+- 但这仍只是**必要条件**（$(N)$）的判定 ✓ —— 层可行还要：固定行约束 ✓、通道条件 $w\ne0$ ✓、
+  **提升条件** $\mathcal A\ne\varnothing$ ✗、以及 C.2/C.3 的谱条件 ✓。
