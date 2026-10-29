@@ -196,9 +196,36 @@ def main():
         if not all(rank(U + B + [v]) == rank(U + B) for v in fU):
             continue
         adm += 1
-        E = [b for b in B if rank(U + [b]) == 3]
-        if not E:
+        # μ = dim(B ∩ U)：维数公式（§61 的教训：不能数"基向量里有多少个落在 U 里" ✗）
+        mu_ = len(B) + 3 - rank([r[:] for r in B] + [r[:] for r in U])
+        if mu_ == 0:
             continue
+        # B ∩ U 的一组基（解 sum c_i B_i = sum a_j U_j）
+        E = []
+        _rows = [[B[i][k] for i in range(len(B))] + [(-U[j][k]) % P for j in range(len(U))]
+                 for k in range(d)]
+        _R, _ = rref(_rows)
+        _free = [c for c in range(len(B) + 3) if c not in _R and False]
+        # 用零空间：解 _rows · z = 0，取 z 的前 len(B) 部分作 B∩U 的元素
+        _ns = []
+        _piv = []
+        _M = [r[:] for r in _rows]
+        _MR, _pivs = rref(_M)
+        _piv = _pivs
+        _cols = len(B) + 3
+        for _f in [c for c in range(_cols) if c not in _piv]:
+            z = [0] * _cols
+            z[_f] = 1
+            for _i, _pc in enumerate(_piv):
+                z[_pc] = (-_MR[_i][_f]) % P
+            _ns.append(z)
+        for z in _ns:
+            v = [sum(z[i] * B[i][k] for i in range(len(B))) % P for k in range(d)]
+            if any(v):
+                E.append(v)
+        E = rb(E)
+        if len(E) != mu_:
+            E = E[:mu_]
         with_mu += 1
         # 格子判据：解 T
         fU2 = [pi(mm([lift(u)], A)[0]) for u in U]
