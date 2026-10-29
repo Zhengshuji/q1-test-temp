@@ -3665,4 +3665,25 @@ $$\boxed{\ \text{专家 §5 的二分猜想在}\textbf{层级别}\text{为假}\ 
 2. 30 个抽样 ✓ 之中 2 个退化 ✓ 不影响 ✓；
 3. $\rho=3$ 需要 $\dim\pi(\mathcal V)=3$ ✓ 而 $d=3$ ✓ ⟹ 自动 ✓ ✓。
 
-—— 第 1 点是唯一的缺口 ✗，下一轮核对 ✓。
+### 81.7 缺口已补 ✓：真实的 $\mathcal V$ 与 $L_0$
+
+取 $L_0$ 任意一行 ✓、$\mathcal V=\langle\mathrm{lift}(X)\rangle\oplus\langle\ell_0-\mathrm{lift}(\pi(\ell_0))\rangle$ ✓（4 维 ✓，
+$\mathrm{row}(L_0)\subseteq\mathcal V$ ✓，$\pi(\mathcal V)=X$ ✓）。实测：
+
+| 项 | 值 |
+|---|---|
+| $\dim\mathcal V$ | 4 ✓ |
+| $\operatorname{row}(L_0)\subseteq\mathcal V$ | **True** ✓ |
+| $(\rho,c)$ | **$(3,1)$** ✓ |
+| $\pi(\mathcal V)=X$ | True ✓ |
+| **$(5a)$** | **True** ✓ |
+| **$(5b)$** | **False** ✗ |
+
+$$\boxed{\ (5a)\ \text{成立而}\ (5b)\ \text{失败}\ ✗\ ——\ \text{而这是唯一的 }\mathcal U\ (d=3)\ \Longrightarrow\ \textbf{层不可行}\ ✗\ }$$
+
+**注**：这里只直接检查了**一个** $\mathcal V$ ✗；但命题 80.2 断言**所有**这样的 $\mathcal V$ 都失败 ✓ ✓
+（$\operatorname{rank}f\le2$ 且 $w\in\operatorname{im}f$ ✓），直接检查与之一致 ✓ ✓。
+
+### 81.8 结论（最终）
+
+$$\boxed{\ \textbf{层级别的二分猜想为假}\ ✗\ ——\ \text{反例：}n=6、\operatorname{rank}(A)=2、j=3、d=3、\dim B=1\ ✓;\ \text{P2=YES 且唯一的格子被覆盖}\ ✓\ }$$
