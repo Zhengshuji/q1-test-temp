@@ -158,3 +158,13 @@ ho$ 增长时指数 ✗ |
 | 4 | 三篇文献的确切帮助 | [proof/layer_program/LIT_review_constant_rank.md](proof/layer_program/LIT_review_constant_rank.md) | Rubei 2022 / de Seguins Pazzis 2025 / Fuhrmann–Helmke 2001 都只提供结构或参数化，**不提供** $\exists\tau$ 的判定 ✗ |
 
 问答复盘全文（含专家回复与我方更正记录）：[archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md)。
+
+## 11. 技术债（挡住所有层级别验证）
+
+[proof/layer_program/TECH_DEBT_quotient.md](proof/layer_program/TECH_DEBT_quotient.md)：**商空间 $X=\mathbb C^n/\mathcal J$ 未实现** ✗。
+
+- 需要的对象：$\pi$ 的坐标、$B=\pi(\mathcal J A)$、$\bar T:X\to X/B$、$\overline{\mathcal U}$、格 $\mathfrak L$；
+- 自检协议（必须先过）：5 条，其中**自检 4** 是最关键的 ——
+  对随机 $\mathcal V$ 比较"$(5a)$ 堆叠判据"与"$\pi(\mathcal V A)\subseteq\pi(\mathcal V)$"，要求 **100% 一致** ✓（我曾得到 297/298 ✗）；
+- 常见坑（我犯过 4 次）：把"差一个 $B$"的量当成良定义的量 ✗；
+- 做对之后立刻解锁：定理 8/13 的重述与验证、引理 14/推论 15 的验证、$(\rho,c)$ 扫描。

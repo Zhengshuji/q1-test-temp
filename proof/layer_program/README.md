@@ -150,3 +150,5 @@ $\mathcal A$ 是固定 $(\mathcal U,\mathcal H)$ 后 $\tau$ 的仿射可行集�
 | 任何只看 $(\rho,\mu,\nu,\kappa)$ 的判据（$\kappa$ 为 $E$ 的零方向维数）| 4 个组合全部分歧 |
 
 $$\boxed{\ \text{层程序的难点}=\exists(\mathcal U,\mathcal H)\ \text{（Grassmannian 搜索）},\ \text{且它不可能由任何秩型不变量决定}\ }$$
+
+> **技术债**：商空间 $X=\mathbb C^n/\mathcal J$ 尚未实现 ✗ —— 见 [TECH_DEBT_quotient.md](TECH_DEBT_quotient.md)。
