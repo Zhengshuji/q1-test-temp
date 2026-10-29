@@ -2601,3 +2601,37 @@ $$\text{P2}\iff\exists[b]\in\mathbb P(B):\ \exists\ \text{3 维}\ \mathcal U\ni 
 本题材里没有比"定维数 + 过给定向量"更难处理的**经典**算法 ✗（经典理论给的是 supremal ✓ 不是"恰好 3 维" ✗）。
 
 $$\boxed{\ \text{本轮的净结果：排除了一个看似可行的捷径}\ ✗;\quad \text{P2 仍是开放的}\ ✗\ }$$
+
+---
+
+## 60. 一条**真**引理（维数下界）—— P2 的一个充分条件 ✓
+
+### 60.1 引理（已证，只用维数公式 ✓）
+
+> **引理 60.1**：对任意 3 维 $\mathcal U\subseteq X$ ✓，
+> $$\mu=\dim(B\cap\mathcal U)\ \ge\ \dim B+3-d,\qquad d=\dim X .$$
+
+*证明*：维数公式 $\dim(B\cap\mathcal U)=\dim B+\dim\mathcal U-\dim(B+\mathcal U)$ ✓，
+而 $B+\mathcal U\subseteq X$ ⟹ $\dim(B+\mathcal U)\le d$ ✓。$\square$
+
+**推论 60.2** ✓：若 $\dim B\ge d-2$ ✓，则**每个** 3 维 $\mathcal U$ 都满足 $\mu\ge1$ ✓ ⟹
+$$\text{只要 P1 成立}\ (\exists\ \text{结构可允许的}\ \mathcal U)\ \text{，P2 就自动成立}\ ✓$$
+
+$$\boxed{\ \dim B\ge d-2\ \Longrightarrow\ \text{P2}\iff\text{P1}\ }$$
+
+### 60.2 这条引理的用处
+
+- 它把 P2 的**有趣区域**限制到 $\dim B\le d-3$ ✓ ✓；
+- 在 $\dim B\ge d-2$ 的区域 ✓，层可行性问题退化为"是否存在结构可允许的 $\mathcal U$"（P1 ✓）；
+- 它也解释了 §56 的 $\mu=3$ 刚性 ✓ 与 §52.2 的算术障碍 ✓ 为什么集中在特定的 $(d,\dim B)$ 组合上 ✓。
+
+### 60.3 ⚠️ 一处**工具不一致**（如实记录 ✗）
+
+我用一个快速脚本核这条引理 ✓，结果报告 **86/604 违反** ✗（例如 $d=4$、$\dim B=2$、$\mu=0$ ✗）。
+
+$$\text{但引理 60.1 只用维数公式 ✓，是}\textbf{确定的}\ ✓\ \Longrightarrow\ \text{是那个脚本错}\ ✗.$$
+
+可能原因（未查 ✓）：`Quotient` 里 `Q.d`、`Q.B`、`Q.pi` 的约定与脚本假设不一致 ✗。
+
+**因此**：本引理以**证明**为准 ✓；那个脚本的数字**不引用** ✗。
+（这也是本项目反复出现的模式：数值与推导冲突时，以**手算最小反例/证明**定案 ✓ —— 纪律 §13 ✓。）
