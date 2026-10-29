@@ -547,3 +547,45 @@ $$\text{层可行}\iff\exists(\mathcal U,\mathcal H)\ \text{使该格子的（�
 - 但"$\exists(\mathcal U,\mathcal H)$"这一步**没有**化为关于 $\bar T$ 的单一谱条件 ✗ ——
   我此前以为能做到（定理 8/13），那是错的 ✗；
 - 现在唯一**已证**的层级别陈述是**推论 A′**（充分条件 ✓）✗。
+
+---
+
+## 22. 用 $\bar T$ 语言把外层问题**正确地**写出来（2026-10-29）
+
+§21 撤回了定理 8 与 13。本节把"层可行"这件事在**良定义的对象**上重写一遍 ——
+这是后续任何外层工作的正确出发点 ✓（本节不含新定理 ✗）。
+
+### 22.1 唯一的良定义映射
+
+$$\bar T:X\longrightarrow X/B,\qquad \bar T(\pi x):=\pi(xA)\bmod B .$$
+良定义 ✓（$x-x'\in\mathcal J\Rightarrow\pi((x-x')A)\in\pi(\mathcal J A)=B$ ✓）。
+但它**不**下降到 $X/B$ 上 ✗：$x\in B$ 时 $\bar T(x)$ 未必为 $0$ ✗。
+
+### 22.2 $(5a)$ 的正确分解
+
+取 $\mathcal V'$ 为 $\mathcal U$ 的一个提升（3 维、$\pi$ 单射、$\pi(\mathcal V')=\mathcal U$ ✓），$\mathcal V=\mathcal V'\oplus\mathcal H$ ✓。则
+$$\pi(\mathcal V A)\subseteq\pi(\mathcal V)\iff\underbrace{\pi(\mathcal V'A)\subseteq\mathcal U}_{(i)}\ \wedge\ \underbrace{\beta(\mathcal H)\subseteq\mathcal U}_{(ii)} .$$
+
+- $(ii)$ 是关于 $\mathcal H$ 的**条件** ✓（层框架里 $\beta(\mathcal H)\subseteq\mathcal U$ ✓）；
+- $(i)$ 是关于**提升**的条件 ✓ —— 注意 $\pi(\mathcal V'A)$ 的模 $B$ 类是 $\bar T(\mathcal U)$ ✓（与提升无关 ✓），
+  由此得**必要条件**
+  $$\bar T(\,\overline{\mathcal U}\,)\subseteq\overline{\mathcal U},\qquad \overline{\mathcal U}:=(\mathcal U+B)/B ,$$
+  但它**不充分** ✗ —— 还需要一个提升使 $(i)$ 成立 ✓（层框架里这就是"$\tau\in\mathcal A$"，$\mathcal A$ 是仿射集 ✓）。
+
+### 22.3 层可行的正确表述
+
+$$\boxed{\ \text{层 }(3,1)\ \text{可行}\iff\exists\mathcal U\ (\dim3),\ \mathcal H\ (\dim1):\ \mathcal A_{(\mathcal U,\mathcal H)}\ne\varnothing\ \wedge\ \text{Theorem 11 的格子判据成立}\ }$$
+
+其中 Theorem 11 的判据是**给定格子后**的陈述 ✓（$T$ = 该格子的具体 $3\times3$ 矩阵 ✓），这是唯一已证的形式 ✓。
+
+### 22.4 由此得到的诚实结论
+
+| 项 | 状态 |
+|---|---|
+| 格子级判据（定理 2、5、11、12）| **已证** ✓（且各有验证 ✓）|
+| 层级别（$\exists\mathcal U,\mathcal H$）| **只有充分条件**（推论 A′ ✓，构造性 ✓）|
+| 层级别的"单一谱判据" | **不存在** ✗（定理 8/13 已撤回 ✗）|
+| 外层问题的正确形式 | 本节 §22.3 ✓（尚未求解 ✗）|
+
+**下一步的正确问题**：在 §22.3 的形式下，能否把 $\exists\mathcal U$ 化成**有限**个候选（例如 $\bar T$-不变子空间的格）✓？
+$\bar T$-不变性给的是一个**子空间格** ✓；若 $\dim X$ 小，这个格是有限的 ✓；一般情形则不 ✗。
