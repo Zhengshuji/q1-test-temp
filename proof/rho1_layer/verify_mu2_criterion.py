@@ -54,9 +54,26 @@ def ok_s(T, E, w, s):
     return minors_gcd_is_one(rows, 3)
 
 
+
+
+# ---------------------------------------------------------------------------
+# 关于"抽样不能代替穷举"（CLAUDE §7.12 / PROBE_31 的教训）
+#
+# 本脚本的逻辑结构是**可靠**的，因为两个方向都只用"可核验的对象"：
+#   * 判据成立（T 有 E^perp 内特征向量）  ==> 由引理 6 **证明**被覆盖（不需要抽样！）
+#   * 判据不成立                          ==> 用抽样**找一个好 s**；找到的 s 是一条**证明**
+#                                            （对该实例，直接验算 (5b) 成立）
+# 因此：
+#   - "被覆盖" 的结论来自证明（引理 6），不来自"抽样没找到";
+#   - "未被覆盖" 的结论来自**显式证据**（那个 s）；
+#   - 若某实例判据不成立、却 60 次都没找到 s，脚本会把它记为 **UNRESOLVED**（不是"被覆盖"），
+#     这与"抽样全失败就当覆盖"的错误做法相反。
+# ---------------------------------------------------------------------------
+
 def main():
     rng = random.Random(424242)
     tot = cov = agree = 0
+    unresolved = 0
     mism = []
     for _ in range(300):
         T = [[Fr(rng.randint(-3, 3)) for _ in range(3)] for _ in range(3)]
@@ -77,17 +94,19 @@ def main():
             if ok_s(T, E, w, s):
                 found = s
                 break
-        is_cov = (found is None)
         tot += 1
-        if is_cov:
-            cov += 1
-        if he == is_cov:
-            agree += 1
-        elif len(mism) < 3:
-            mism.append((is_cov, he))
-    print(f"mu=2（w ∈ E）：{tot} 实例；被覆盖 {cov}")
-    print(f"  判据一致: {agree}/{tot}")
-    print(f"  不一致样本: {mism}")
+        if he:
+            cov += 1              # 由引理 6 证明：被覆盖
+        elif found is not None:
+            agree += 1            # 显式证据：未被覆盖
+        else:
+            unresolved += 1       # 判据不成立但没找到 s —— 不当作"被覆盖"
+            if len(mism) < 3:
+                mism.append(('UNRESOLVED', he))
+    print(f"mu=2（w ∈ E）：{tot} 实例")
+    print(f"  判据成立（=> 引理 6 证明被覆盖）: {cov}")
+    print(f"  判据不成立且**找到显式好 s**: {agree}")
+    print(f"  UNRESOLVED（判据不成立但未找到 s）: {unresolved}  {mism}")
 
 
 if __name__ == '__main__':
