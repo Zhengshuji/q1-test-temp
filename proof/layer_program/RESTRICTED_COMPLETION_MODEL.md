@@ -3182,3 +3182,51 @@ $$\boxed{\ \text{要真正检验二分猜想，需要 }\mu\ge1\ \text{族是}\te
 | 顺序 ①（三解是否同一点）| **完成** ✓（是 ✓）|
 | 顺序 ②（更多实例）| **完成** ✓（+3，共 4，0 反例 ✓）；但**偏弱** ✗（族是单点）|
 | 顺序 ③（$d=5$、$\dim B=1$）| 未做 ✗ |
+
+---
+
+## 72. 顺序 ③：$d=5$、$\dim B=1$ —— 分析（已证 ✓）与决定它的**经典缺口** ✗
+
+### 72.1 关键化简（已证 ✓）
+
+$d=5$、$\dim\mathcal U=3$、$\dim B=1$ ✓ ⟹ 维数公式
+$$\mu=\dim B+3-\dim(\mathcal U+B)=4-\dim(\mathcal U+B)\qquad(\dim(\mathcal U+B)\in\{3,4\})$$
+⟹ $$\boxed{\ \mu\ge1\iff\dim(\mathcal U+B)=3\iff B\subseteq\mathcal U\ }$$
+
+（与 $d=4$、$\dim B=1$ 的 §63.2 一致 ✓：那里 $\phi\perp B$ 也等价于 $B\subseteq\mathcal U$ ✓。）
+
+### 72.2 于是 P2 的形状
+
+$B\subseteq\mathcal U$ ⟹ $\mathcal U=B\oplus\bar{\mathcal U}$ ✓，$\bar{\mathcal U}$ 是 $X/B$ 里的 **2 维**子空间 ✓ ✓，且 $(N)$ 变成
+$$f(B\oplus\bar{\mathcal U})\subseteq\frac{B\oplus\bar{\mathcal U}}{B}\ \cong\ \bar{\mathcal U}\qquad(\text{2 维})$$
+
+$$\boxed{\ d=5,\ \dim B=1:\quad \text{P2}\iff\exists\ 2\text{ 维 }\bar{\mathcal U}\subseteq X/B:\ f(B\oplus\bar{\mathcal U})\subseteq\bar{\mathcal U},\ \text{且}\ W_0\subseteq B\oplus\bar{\mathcal U}\ }$$
+
+### 72.3 但它落回**经典缺口** ✗
+
+记 $\mathfrak F=\{\mathcal U:\ B\subseteq\mathcal U,\ (N)\}$ ✓。则 $\mathfrak F$ 对 **+** 封闭 ✓（§23 ✓），
+且 $X\in\mathfrak F$ ✓ ✓ ⟹ **最大元 $=X$** ✗ ✓（与 §59 同一个现象 ✓）。
+
+$$\therefore\ \text{"}\exists\ \text{恰好 3 维的}\ \mathcal U\in\mathfrak F\text{"}\ \text{不能由 supremal 算法得到}\ ✗$$
+
+—— 这就是 §59 记录过的缺口 ✓：**经典理论给 supremal，不给"恰好定维数"** ✗。
+
+### 72.4 结论（顺序 ③）
+
+| 项 | 状态 |
+|---|---|
+| $\mu\ge1\iff B\subseteq\mathcal U$ | **已证** ✓ |
+| P2 的等价形式（2 维 $\bar{\mathcal U}$ 存在性）| **已证** ✓ |
+| 决定它 | **落回经典缺口** ✗（supremal ≠ 定维数）|
+
+$$\boxed{\ d=5,\ \dim B=1\ \text{的 P2：化成了经典问题的形状}\ ✓;\ \text{但不因此可判}\ ✗\ }$$
+
+### 72.5 顺序的完成情况
+
+| 顺序 | 事项 | 状态 |
+|---|---|---|
+| ① | 三个解是否同一点 | **完成** ✓（是）|
+| ② | 更多实例 | **完成** ✓（+3，共 4，0 反例）✓；但**偏弱** ✗（族是单点）|
+| ③ | $d=5$、$\dim B=1$ | **分析完成** ✓；决定它落回经典缺口 ✗ |
+
+—— 原顺序的三项**都做完了** ✓ ✓。
