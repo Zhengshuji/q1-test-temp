@@ -827,3 +827,54 @@ $$\boxed{\ \text{层可行}\iff\exists\,\mathcal U\ (3\text{ 维},\ \supseteq W_
 再取 $h\in\beta^{-1}(w)$ ✓，其核部分自由 ✓）✓ —— 故 $\exists\mathcal H$ $\iff\dim E\ge1$ ✓ ✓。
 
 $$\boxed{\ \text{于是 }(3,1)\text{ 层只剩下：在格区间 }[\operatorname{closure}(W_0),\ \text{supremal}]\text{ 上搜索使 C.2/C.3 成立的 }\mathcal U\ \✗\ }$$
+
+---
+
+## 28. 第 4 步：精确判定基线（规格说明书）
+
+专家的第 4 步是"用 Grassmann 坐标 + 秩条件 + Bézout 证书给出**精确判定基线**" ✓。
+本节把它写成可实现的规格 ✓ —— **不含新定理** ✗，但把"层判定"的每个环节都钉成可计算的谓词 ✓。
+
+### 28.1 输入与输出
+
+- 输入：$A\in\mathbb Q^{n\times n}$、$C_0\in\mathbb Q^{p\times n}$、$L_0\in\mathbb Q^{r\times n}$、目标层 $(\rho,c)=(3,1)$；
+- 输出：`FEASIBLE`（附见证 $\mathcal V$）/ `INFEASIBLE`（附证书）/ `UNKNOWN`（实现无法判定时的诚实回答 ✗）。
+
+### 28.2 判定链（每一步都是可计算的谓词）
+
+1. **固定行**：$W_0=\pi(\operatorname{row}L_0)+\pi(\operatorname{row}(L_0A))$ ✓；
+   若 $\dim W_0>3$ ⟹ `INFEASIBLE`（维数不够 ✓）。
+2. **必要条件闭包**：$C_{\min}=\operatorname{closure}_{(A,\mathcal K)}(W_0)$（$\mathcal K=\mathcal J+\mathcal J A$ ✓，迭代见 §26.3 ✓）；
+   若 $\dim C_{\min}>3$ ⟹ `INFEASIBLE` ✓（§26.3 ✓）。
+3. **候选集**：$\mathfrak C=\{\mathcal U:\ \dim\mathcal U=3,\ C_{\min}\subseteq\mathcal U\subseteq S_{\max}\}$，
+   其中 $S_{\max}$ 是含 $W_0$ 的条件不变子空间的 supremal ✓（标准迭代 ✓）。
+   若 $\dim S_{\max}<3$ ⟹ `INFEASIBLE` ✓；若 $\dim C_{\min}=3$ ✓ 则 $\mathfrak C=\{C_{\min}\}$（**唯一** ✓）。
+4. **通道**：对每个 $\mathcal U\in\mathfrak C$：$E=B\cap\mathcal U$ ✓；若 $\dim E=0$ ⟹ 该 $\mathcal U$ 不可行 ✓（C.5 ✓，$w$ 只能为 0 ✓）；
+   否则取 $w\in E\setminus0$ ✓、$\mathcal H=\langle h\rangle$（$\beta(h)=w$ ✓）。
+5. **谱判据**（C.2/C.3 ✓）：算 $T_{\mathcal U}$ ✓，判"$T_{\mathcal U}$ 是否有落在 $E^{\perp}$ 里的特征向量" ✓
+   —— 用 $\begin{pmatrix}\lambda I-T\\ E\text{ 的基}\end{pmatrix}$ 的 $3\times3$ 子式 gcd ✓（精确有理算术 ✓）。
+   若某 $\mathcal U$ **无**这样的特征向量 ⟹ `FEASIBLE` ✓，并构造见证（§27 ✓ + 端到端 ✓）。
+6. 若 $\mathfrak C$ 中每个 $\mathcal U$ 都**有** ⟹ `INFEASIBLE` ✓（**需要 $\mathfrak C$ 被穷尽** ✗ —— 见 28.3 ✓）。
+
+### 28.3 唯一的非有限性：$\mathfrak C$ 一般无限 ✗
+
+$\mathfrak C$ 是格区间里的 3 维元素 ✓ —— 当 $\dim S_{\max}>3$ 时它通常**无限** ✗（一个 Grassmannian 子簇 ✗）。
+两条可行路线：
+
+| 路线 | 做法 | 代价 |
+|---|---|---|
+| **有限域穷尽** | 把实例模一个小素数 $p$ ✓，在 $\mathbb F_p$ 上 $\mathfrak C$ **有限** ✓ ⟹ 可完全枚举 ✓ | 只给 $\mathbb F_p$ 上的结论 ✗（不能推 $\mathbb Q/\mathbb C$ ✗）|
+| **随机化 + 证书** | 谱判据是**开条件** ✓ ⟹ 若某 $\mathcal U$ 好 ✓ 则附近都好 ✓ ⟹ Schwartz–Zippel 给出**单边**随机算法 ✓ | 只能证 `FEASIBLE` ✓，不能证 `INFEASIBLE` ✗ |
+
+$$\boxed{\ \text{"}q1\text{ 的难点"最终压缩为：}\mathfrak C\text{ 无限时如何穷尽 —— 这与我 2026-10 的判断一致}\ ✗\ }$$
+
+### 28.4 已实现 / 未实现
+
+| 环节 | 状态 |
+|---|---|
+| 1（固定行）| 已实现 ✓（`verify_cell_criteria_genuine.py` 等构造时用到 ✓）|
+| 2（闭包）| 已实现 ✓（`verify_classical_ci.py` / `verify_ci_intersection.py` 的 `close`/`ci_closure` ✓）|
+| 3（候选集）| **未实现** ✗（需要 supremal 的迭代 + 格区间采样 ✗）|
+| 4（通道）| 已实现 ✓（端到端脚本 ✓）|
+| 5（谱判据）| 已实现 ✓（C.2/C.3 的 gcd 判定 ✓）|
+| 6（穷尽）| **未实现** ✗（28.3 的两条路线都没跑 ✗）|
