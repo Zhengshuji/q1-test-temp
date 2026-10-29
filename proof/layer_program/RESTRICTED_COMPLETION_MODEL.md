@@ -699,3 +699,49 @@ $$\boxed{\ \text{端到端目前只在 }\mu=1\text{ 上确认（12/12 ✓）；}
 
 **要补的话**：把 $\mu=3$ 的实例规模压到 $n=6,p=2$（$\dim\mathcal J=4,d=2$ ✗ 不够 ✗），
 或给 $\mathrm{cond5b}$ 换成"随机 $\lambda$ 处取秩 + 结式"的快速判定 ✗ —— 都需要额外实现 ✗。
+
+---
+
+## 25. 专家 2026-10-29 的更正与建议（已采纳；本节记为工作框架）
+
+### 25.1 正确的对象：**一对**映射
+
+$A$ 在 $X$ 上无诱导映射 ✓；正确对象是**同靶的一对**
+$$f:X\to X/B,\qquad q_B:X\to X/B,\quad q_B(x)=x+B .$$
+必要条件（记 $(N)$）：
+$$f(\mathcal U)\subseteq q_B(\mathcal U)=\overline{\mathcal U} .$$
+
+**对和封闭** ✓（§23 保留部分）：$f(\mathcal U_1+\mathcal U_2)=f\mathcal U_1+f\mathcal U_2\subseteq q_B\mathcal U_1+q_B\mathcal U_2=q_B(\mathcal U_1+\mathcal U_2)$ ✓ ⟹
+含 $U_0$ 的族非空且**有最大元** ✓（$X$ 本身满足 ✓）。**但没有"最小元"** ✗（见 §23 的撤回 ✓）。
+
+### 25.2 提升映射刻画（专家给出，已证）
+
+$$(N)\iff\exists\,S:\mathcal U\to\mathcal U\ \text{线性},\ q_B\,S=f|_{\mathcal U}.$$
+
+*证明*：$q_B|_{\mathcal U}:\mathcal U\to q_B(\mathcal U)$ 满射 ✓，取右逆 $r$ ✓，令 $S=r\circ f|_{\mathcal U}$ ✓；
+反之 $f(\mathcal U)=q_B(S(\mathcal U))\subseteq q_B(\mathcal U)$ ✓。$\square$
+
+**用处**：把 $(N)$ 变成"存在与一对映射相容的**自同态** $S$" ✓ —— 这是 Kronecker 表示/矩阵铅笔的标准语言 ✓
+（专家引 Han 2005、Dodig–Stošić 2019 ✓）。
+**局限**：$\mathcal U$ 上的 $S$ 有不变旗 ✓，但那**不**自动包含 $(5a)$ 的固定行约束 ✗（见 25.3 ✓）。
+
+### 25.3 被我漏掉的固定行约束（专家指出）
+
+$(5a)$ 不只需要 $U_0=\pi(\operatorname{row}L_0)\subseteq\mathcal U$ ✓，还需要
+$$\pi(\operatorname{row}(L_0A))\subseteq\mathcal U .$$
+**理由**：$\operatorname{row}(L_0)\subseteq\mathcal V$ ✓ 且 $(5a)$ ⟹ $\pi(\operatorname{row}(L_0)A)\subseteq\pi(\mathcal V)=\mathcal U$ ✓。
+**影响**：我此前所有"$\exists\mathcal U$"的表述都只写了 $U_0\subseteq\mathcal U$ ✗ ⟹ 该条件**必须**补上 ✓；
+端到端验证不受影响（那里直接验 $(5a)$ ✓），但**表述**不完整 ✗。
+
+### 25.4 现在的正确表述（取代 §22.3）
+
+$$\text{层可行}\iff\exists(\mathcal U,\mathcal H):\ \underbrace{\mathcal U\supseteq\pi(\operatorname{row}L_0)+\pi(\operatorname{row}(L_0A))}_{\text{固定行}},\ \underbrace{\beta(\mathcal H)\subseteq\mathcal U,\ w\ne0}_{\text{通道条件}},\ \underbrace{\mathcal A_{(\mathcal U,\mathcal H)}\ne\varnothing}_{\text{提升}},\ \underbrace{\text{C.2/C.3 判据说"不被覆盖"}}_{\text{谱条件}} .$$
+
+### 25.5 专家建议的四步（本项目后续按此推进）
+
+| 步 | 内容 | 状态 |
+|---|---|---|
+| 1 | 冻结格子级定理（C.1–C.5，含 $w\ne0$ ✓），形式化 $\mu=2$ 的二次构造 | 定理已冻结 ✓；形式化 ✗ |
+| 2 | 把必要条件几何（$(N)$）与固定行约束**分开** | 本节 ✓ |
+| 3 | 用"一对映射 + $S:\mathcal U\to\mathcal U$"重述外层 | 25.2 ✓（尚未算法化 ✗）|
+| 4 | 用 Grassmann 坐标 + 秩条件 + Bézout 证书给出**精确判定基线** | 未做 ✗ |
