@@ -23,17 +23,29 @@ Qm = iu.module_from_spec(spec)
 spec.loader.exec_module(Qm)
 mm, rank, rb = Qm.mm, Qm.rank, Qm.rb
 
-n = 7
+n = 9
+
+A_MAT = [[1,-1,-2,2,1,1,0,0,-1],[2,1,-2,1,-1,-1,2,1,-2],[-2,-1,2,-1,-1,0,-2,-1,-1],
+         [2,-1,1,-2,0,0,-2,0,-1],[2,0,0,2,1,1,0,0,-1],[0,2,2,1,0,1,-2,1,0],
+         [-1,2,-1,0,1,0,-2,-2,1],[1,1,1,-1,1,-1,-2,2,1],[1,2,1,-1,-1,0,-1,2,1]]
+C_MAT = [[-2,0,-2,2,-1,-2,1,-2,-2],[2,1,2,2,-1,0,1,1,-1]]
 
 
-def instance():
-    A = [[Fr(0)] * n for _ in range(n)]
-    A[6][5] = Fr(1)      # e7 -> e6
-    A[5][4] = Fr(1)      # e6 -> e5
-    A[4][0] = Fr(1)      # e5 -> e1
-    C = [[Fr(1) if t == 6 else Fr(0) for t in range(n)]]
-    L0 = [[Fr(1), Fr(2), Fr(3), Fr(4), Fr(5), Fr(6), Fr(7)]]
-    return A, C, L0
+def instance(seed=1):
+    """n=9、p=2、j=4、d=5、dim B=2 的实例（§66 要求 J 非循环 ✓）。"""
+    import random
+    rng = random.Random(seed)
+    A = [[Fr(x) for x in row] for row in A_MAT]
+    C = [[Fr(x) for x in row] for row in C_MAT]
+    for _ in range(200):
+        L0 = [[Fr(rng.randint(-2, 2)) for _ in range(n)]]
+        Q = Qm.Quotient(A, C)
+        if Q.d != 5 or len(Q.B) != 2:
+            return None
+        W0 = rb([Q.pi(r) for r in L0] + [Q.pi(mm([r], A)[0]) for r in L0])
+        if len(W0) == 2 and rank([r[:] for r in W0] + [r[:] for r in Q.B]) == 4:
+            return A, C, L0
+    return None
 
 
 def det_affine(M):
@@ -66,7 +78,11 @@ def det_affine(M):
 
 
 def main():
-    A, C, L0 = instance()
+    out = instance()
+    if out is None:
+        print('没有找到合适的 L0')
+        return
+    A, C, L0 = out
     Q = Qm.Quotient(A, C)
     d = Q.d
     B = Q.B
