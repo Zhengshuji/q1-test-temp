@@ -904,3 +904,19 @@ $$\boxed{\ \text{"}q1\text{ 的难点"最终压缩为：}\mathfrak C\text{ 无�
 $$\boxed{\ \mathfrak C=\{\mathcal U:\dim3,\ C_{\min}\subseteq\mathcal U,\ (N)\}\ \text{一般无穷}\ ✗\ ——\ \text{穷尽它 = }q1\text{ 的难度所在}\ }$$
 
 两条路线（§28.3）：**有限域穷尽** ✓（只给 $\mathbb F_p$ 的结论 ✗）、**随机化 + 证书** ✓（只能证 FEASIBLE ✓）。
+
+### 28.5 有限域实现：跑通了（2026-10-29）
+
+[decide_layer_fp.py](../../proof/rho1_layer/decide_layer_fp.py)：在 $\mathbb F_p$ 上按 §28 的判定链实现
+（枚举 $X$ 里所有 3 维子空间 ✓、筛 $(N)$ 与 $W_0\subseteq\mathcal U$ ✓、对每格用 C.2/C.3 判据 ✓）。
+
+一个具体实例（$\mathbb F_3$，$n=7$，$p_{\text{rows}}=2$，$j=4$，$d=3$，$\dim B=2$，$\dim W_0=2$）：
+
+$$\text{3 维子空间总数 }1\ (=\{X\})\quad\text{满足 }(N)\text{ 的 }1\quad\text{判据说"不被覆盖"的 }0\ \Longrightarrow\ \textbf{INFEASIBLE}$$
+
+这是在 $\mathbb F_3$ 上的**完全**结论 ✓（$d=3$ 时候选集只有 1 个 ✓）。
+
+**未做的独立交叉检验** ✗：本应再枚举 $\mathbb F_3$ 上所有 $\mathcal V$（4 维、$\dim\pi(\mathcal V)=3$、$\dim(\mathcal V\cap\mathcal J)=1$、$\supseteq\mathrm{row}L_0$ ✓）并直接验 $(5a)\wedge(5b)$ ✓ ——
+但 $\left[\begin{smallmatrix}7\\4\end{smallmatrix}\right]_3$ 约 $10^5$ ✗，本轮**没有**跑 ✗。所以上面的 INFEASIBLE 目前是**单侧**结论（判据说不可行 ✓），没有第二证据 ✗。
+
+> **诚实标注**：§28.4 的"6（穷尽）"现在**部分实现** ✓（枚举 $\mathcal U$ 的部分 ✓；$\mathcal V$ 的直接核对 ✗）。
