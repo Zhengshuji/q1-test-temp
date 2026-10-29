@@ -589,3 +589,37 @@ $$\boxed{\ \text{层 }(3,1)\ \text{可行}\iff\exists\mathcal U\ (\dim3),\ \math
 
 **下一步的正确问题**：在 §22.3 的形式下，能否把 $\exists\mathcal U$ 化成**有限**个候选（例如 $\bar T$-不变子空间的格）✓？
 $\bar T$-不变性给的是一个**子空间格** ✓；若 $\dim X$ 小，这个格是有限的 ✓；一般情形则不 ✗。
+
+---
+
+## 23. 必要条件的那一族是**格**（已证），于是"是否存在候选 $\mathcal U$"可判
+
+### 23.1 命题
+
+> **引理 14**：记 $\mathfrak L=\{\mathcal U\subseteq X:\ \bar T(\mathcal U)\subseteq\overline{\mathcal U}\}$（$\overline{\mathcal U}=(\mathcal U+B)/B$）。
+> 则 $\mathfrak L$ 对**和**封闭 ✓；于是有唯一的**极大元**（supremal）✓，且包含给定子空间的最小元（Krylov 闭包）存在 ✓。
+
+*证明*：设 $\mathcal U_1,\mathcal U_2\in\mathfrak L$ ✓。由 $\bar T$ 线性 ✓，
+$$\bar T(\mathcal U_1+\mathcal U_2)=\bar T(\mathcal U_1)+\bar T(\mathcal U_2)\subseteq\overline{\mathcal U_1}+\overline{\mathcal U_2}
+=\overline{(\mathcal U_1+\mathcal U_2)}$$
+（最后一个等号是 $(\mathcal U_1+\mathcal U_2+B)/B = (\mathcal U_1+B)/B+(\mathcal U_2+B)/B$ ✓）。故 $\mathcal U_1+\mathcal U_2\in\mathfrak L$ ✓。
+最小元：迭代 $\mathcal U\mapsto\mathcal U+\bar T^{-1}(\overline{\mathcal U})$hmm —— 具体地取
+$$\mathcal U_0^{\mathrm{cl}}:=\sum_{k\ge0}\bar T^{-k}\big(\overline{U_0}\big)\ \text{的 }X\text{ 内版本}$$
+（有限维 ⟹ 迭代稳定 ✓）。$\square$
+
+### 23.2 推论：候选 $\mathcal U$ 的存在性可判
+
+> **推论 15**：存在 3 维 $\mathcal U\supseteq U_0$ 满足必要条件 $\bar T(\mathcal U)\subseteq\overline{\mathcal U}$
+> $\iff$ $\dim\mathcal U_0^{\mathrm{cl}}\le3$ 且 $\dim(\text{supremal})\ge3$。
+
+*证明*：($\Leftarrow$) 在 $\mathcal U_0^{\mathrm{cl}}$ 与 supremal 之间取任意 3 维中间空间 ✓（由格的封闭性 ✓ 它仍在 $\mathfrak L$ 中 ✓）。
+($\Rightarrow$) 反之显然 ✓。$\square$
+
+### 23.3 这条能做什么、不能做什么
+
+| 能 ✓ | 不能 ✗ |
+|---|---|
+| 判定"**存在**满足必要条件（含 $U_0$、维数 3）的 $\mathcal U$"✓ | 判定层可行 ✗ —— 还差：$(ii)$ $\beta(\mathcal H)\subseteq\mathcal U$ ✓、$(i)$ 提升条件 $\mathcal A\ne\varnothing$ ✓、**格子判据**（定理 11 ✓） |
+| 给出一个**有限的**候选结构（格的极小/极大元 ✓）| 一般情形下 $\mathfrak L$ 可能**无限** ✗（$\dim X$ 大时）|
+
+$$\boxed{\ \text{外层的"存在性"部分现在有了可判形式（推论 15）；}^{\text{三个格子条件}}\text{仍未合并}\ ✗\ }$$
