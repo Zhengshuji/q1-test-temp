@@ -1784,3 +1784,48 @@ $$\text{定理 8/13} \to \text{交封闭} \to \text{37.1} \to \text{37.2} \to \t
 ### 47.5 现状（不再加新说法）
 
 $$\boxed{\ (3,1)\ \text{层：格子级 5 条判据}\ ✓;\ \text{层级别——本会话没有产出可信结论}\ ✗\ }$$
+
+---
+
+## 48. 逐条检查器上线 —— 它**立刻抓到了上一轮没抓到的错误** ✗
+
+### 48.1 检查器
+
+[verify_cell_all_conditions.py](../../proof/rho1_layer/verify_cell_all_conditions.py)：给候选 $(\mathcal U,\mathcal H,\tau)$，
+**逐条**打印 10 个必要条件 ✓：
+
+1. $\dim\mathcal U=3$；2. $W_0\subseteq\mathcal U$；3. $h\in\mathcal J$ 非零；4. $w=\beta(h)\in\mathcal U$ 且 $w\ne0$；
+5. $(N)$；6. $\mu$；7. 提升 $\pi(\tau_iA)\in\mathcal U$；8. **$\operatorname{row}(L_0)\subseteq\mathcal V$**；
+9. $(5a)$、$(5b)$ 的**堆叠判据**（ground truth ✓）。
+
+### 48.2 它抓到了什么 ✗
+
+在之前 "end-to-end 12/12" 的一个成功实例上跑检查器 ✓：**第 8 项 FAIL** ✗
+
+```
+[PASS] 1..7 ；[FAIL] 8. row(L0) ⊆ V ；[PASS] 9. (5a)(5b)
+```
+
+**原因**：我构造 $\mathcal V$ 时用的是 $\pi$ 的**任意截面** $s$ ✓，行是 $s(u_i)+\tau_i$ ✓ —— 而问题要求
+$\operatorname{row}(L_0)\subseteq\operatorname{row}(\mathcal L)=\mathcal V$ ✓ ✓。固定行 $\ell_0$ 与 $s(u_0)$ 只差一个 $\mathcal J$ 元素 ✓ ⟹
+**一般不在** $\mathcal V$ 里 ✗ ✓。
+
+**进一步核对**（同一实例）：
+
+| 构造 | $\dim\mathcal V$ | $(\rho,c)$ | $(5a)$ | $(5b)$ | 含 $L_0$？ |
+|---|---|---|---|---|---|
+| 只用 4 行（3 lifts + $h$）| 4 | $(3,1)$ ✓ | True ✓ | True ✓ | **否** ✗ |
+| 再并入 $\operatorname{row}(L_0)$（旧做法）| **5** ✗ | **$(3,2)$** ✗ | True | True | 是 ✓ |
+
+$$\boxed{\ \textbf{旧的 end-to-end（12/12、60/60、12/12）没有验证 $\operatorname{row}(L_0)\subseteq\mathcal V$}\ ✗\ ——\ \text{撤回}\ ✗\ }$$
+
+### 48.3 修法（很轻）
+
+取截面时**把固定行定成 $s(u_0):=\ell_0$** ✓ ✓（$\ell_0$ 是 $u_0$ 的一个合法 lift ✓，因为 $\pi(\ell_0)=u_0$ ✓）。
+这样 $\ell_0=s(u_0)+0$ 就是其中一行 ✓ ✓，第 8 项自动通过 ✓ —— **前提**是 $\gamma$ 方向的 $\tau$ 取 $0$ ✓，
+而 $\tau$ 的自由度允许这样选 ✓ ✓。
+
+### 48.4 教训（这是本项目第 9 次同类错误 ✗）
+
+"$\pi(\operatorname{row}L_0)\subseteq\mathcal U$"（我检查了 ✓）**不等于** "$\operatorname{row}(L_0)\subseteq\mathcal V$"（我**没**检查 ✗）——
+**又一次**把商空间里的条件当成了原空间里的条件 ✗。这正是专家在 §30.3 提醒过的那件事 ✓，我在端到端脚本里仍然漏了 ✗。
