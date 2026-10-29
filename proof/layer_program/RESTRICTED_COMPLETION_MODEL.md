@@ -414,9 +414,14 @@ $$C=U\,T^{\mathsf T}\quad\Longrightarrow\quad \lambda U-C=U\,(\lambda I-T^{\math
 - 若 $\det U=0$ ✓：该行列式**恒为零** ✗ ⟹ 三行恒相关 ⟹ 秩 $\le2<3$ ⟹ 失败 ✗；
 - 若 $\det U\ne0$ ✓：该行列式是**非零三次多项式** ✗ ⟹ 由代数基本定理必有根 ⟹ 某 $\lambda_0$ 处秩 $<3$ ⟹ 失败 ✗。
 
-$$\boxed{\ \textbf{定理 12}【已证-纸面】：\mu=0\ \text{通道恒不可行}\ }$$
+$$\boxed{\ \textbf{定理 12}【已证-纸面】+【Lean】（因式分解部分）：\mu=0\ \text{通道恒不可行}\ }$$
 
 ### 19.2 验证
+
+**Lean**（[tools/lean/Theorem12.lean](../../tools/lean/Theorem12.lean)，`lean` 退出码 0 ✓，3 条）：
+`smul_sub_mul_transpose`（$\lambda\bullet U-U T^{\mathsf T}=U(\lambda I-T^{\mathsf T})$）、
+`det_smul_sub_mul_transpose`（行列式因式分解 ✓）、`det_smul_sub_mul_transpose_eq_zero`（$\det U=0$ 时恒零 ✓）。
+**未形式化**："非零三次必有根"（FTA）✗ —— 由下面的精确验证覆盖 ✓。
 
 [verify_mu0_always_fails.py](../../proof/rho1_layer/verify_mu0_always_fails.py)（精确有理算术）：200 个随机 $\mu=0$ 实例，
 $$\text{(5b) 不成立：}\ 200/200\ ✓;\qquad \det(\lambda U-C)\ \text{为"非零三次"或"恒零"：}\ 200/200\ ✓ .$$
@@ -471,7 +476,9 @@ $$E\subseteq B\ \Longrightarrow\ B^{\perp_{\mathcal U}}\subseteq E^{\perp_{\math
 
 $$\boxed{\ \text{$(3,1)$ 层在 }\dim(U_0+B)\le3\text{ 时：}\ \dim B\ge3\Rightarrow\text{自动可行}\ ✓;\ \dim B\le2\Rightarrow\text{有精确判据}\ ✓\ }$$
 
-### 20.4 验证计划
+### 20.4 验证状态
 
-[verify_thm13.py](../../proof/rho1_layer/verify_thm13.py)（未写 ✗）：对随机实例，独立地**采样 $\mathcal U$** ✓、按定理 11 逐格判定 ✓，
-把这个"OR"与定理 13 的判据比较 ✓。若一致 ⟹ 定理 13 的结论得到实证支持 ✓（证明已在上 ✓）。
+- 定理 13 的**证明**只是把四条已证/已验证的结论串起来（定理 11 ✓、定理 12 ✓、定理 8 ✓、推论 A′ ✓）⟹ 本身不需要新计算 ✓；
+- **独立验证**（采样 $\mathcal U$、按定理 11 逐格判、与判据比）**没有写** ✗ ——
+  它需要在商空间 $X$ 上做（$\dim X\ge3$），而本项目的商坐标实现一直没做对 ✗（见 §4.3）。
+  因此这一条目前是**"证明已给、独立复核缺"** ✗。
