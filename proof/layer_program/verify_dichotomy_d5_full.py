@@ -92,9 +92,10 @@ def cell_is_good(Q, A, U):
     return (len(g) == 1 and g[0] != 0), mu
 
 
-def main():
-    A = [[Fr(x) for x in row] for row in A_MAT]
-    C = [[Fr(x) for x in row] for row in C_MAT]
+def run(A, C, quiet=False):
+    def P(*a):
+        if not quiet:
+            print(*a)
     Q = Qm.Quotient(A, C)
     d = Q.d
     B = Q.B
@@ -113,7 +114,7 @@ def main():
             W0 = W0c
             break
     if W0 is None:
-        print("没找到 W0"); return
+        P("没找到 W0"); return (0, 0, 0)
     K = []
     span = [r[:] for r in W0]
     for i in range(d):
@@ -175,13 +176,13 @@ def main():
                 if det != 0:
                     polys.append(det)
         if not polys:
-            print(f"chart {chart}: 无子式"); continue
+            P(f"chart {chart}: 无子式"); continue
         G = sp.groebner(polys, s, t, order='lex')
         if list(G.exprs) == [sp.Integer(1)]:
-            print(f"chart {chart}: 无解 ✗")
+            P(f"chart {chart}: 无解 ✗")
             continue
         sols = sp.solve(polys, [s, t], dict=True)
-        print(f"chart {chart}: 解的个数 = {len(sols)}")
+        P(f"chart {chart}: 解的个数 = {len(sols)}")
         for so in sols[:6]:
             sv0, tv0 = so[s], so[t]
             zval = zval(sv0, tv0)
@@ -191,19 +192,61 @@ def main():
                 continue
             good, mu = cell_is_good(Q, A, U)
             if mu >= 1:
-                total_U.append((chart, mu, good))
+                total_U.append((chart, mu, good, U))
 
+    P()
+    P(f"所有 μ≥1 的结构可允许 U：{len(total_U)} 个")
+    for chart, mu, good, U in total_U:
+        P(f"  chart {chart}: μ={mu}, 不被覆盖={good}")
+    distinct = []
+    for chart, mu, good, U in total_U:
+        if not any(rank([r[:] for r in U] + [r[:] for r in V2]) == len(U) and
+                   rank([r[:] for r in V2] + [r[:] for r in U]) == len(V2)
+                   for V2 in distinct):
+            distinct.append(U)
+    P(f"其中**互不相同**的 U 个数 = {len(distinct)}")
+    n_total = len(total_U)
+    n_good = sum(1 for _, _, g, _ in total_U if g)
+    if n_total and n_good == n_total:
+        P("=> 二分猜想在此实例上**成立** ✓（有 μ≥1，且都不是坏格子）")
+    elif n_good > 0:
+        P("=> 二分猜想成立 ✓（至少有一个好格子）")
+    elif n_total:
+        P("=> **候选反例** ✗（所有 μ≥1 的格子都被覆盖）")
+    return (len(distinct), n_good, n_total)
+
+
+def main():
+    A = [[Fr(x) for x in row] for row in A_MAT]
+    C = [[Fr(x) for x in row] for row in C_MAT]
+    return run(A, C, quiet=False)
+
+
+def driver(n_instances=3):
+    """在若干不同的 (A,C) 上重复"三图完整检验"。"""
+    import random
+    rng = random.Random(2026)
+    results = []
+    for k in range(n_instances):
+        for _ in range(400):
+            A = [[Fr(rng.randint(-2,2)) for _ in range(n)] for _ in range(n)]
+            C = [[Fr(rng.randint(-2,2)) for _ in range(n)] for _ in range(2)]
+            CA = mm(C, A); J = rb(C+CA)
+            if len(J) != 4: continue
+            Q = Qm.Quotient(A, C)
+            if Q.d != 5 or len(Q.B) != 2: continue
+            break
+        else:
+            continue
+        print(f"=== 实例 {k+1} ===")
+        r = run(A, C, quiet=True)
+        print(f"  distinct U = {r[0]}, 好格子 = {r[1]}, μ≥1 总数 = {r[2]}")
+        results.append(r)
     print()
-    print(f"所有 μ≥1 的结构可允许 U：{len(total_U)} 个")
-    for chart, mu, good in total_U:
-        print(f"  chart {chart}: μ={mu}, 不被覆盖={good}")
-    if total_U and all(g for _, _, g in total_U):
-        print("=> 二分猜想在此实例上**成立** ✓（有 μ≥1，且都不是坏格子）")
-    elif any(g for _, _, g in total_U):
-        print("=> 二分猜想成立 ✓（至少有一个好格子）")
-    elif total_U:
-        print("=> **候选反例** ✗（所有 μ≥1 的格子都被覆盖）")
-
-
-if __name__ == '__main__':
-    main()
+    print("汇总（distinct, good, total）：", results)
+    if results and all(r[1] == r[2] and r[2] > 0 for r in results):
+        print("=> 所有实例上二分猜想都成立 ✓（0 反例）")
+    elif any(r[2] > 0 and r[1] == 0 for r in results):
+        print("=> 有 **候选反例** ✗")
+    else:
+        print("=> 混合（有些实例没有 μ≥1）")
