@@ -77,17 +77,19 @@ def attempt(A, C, L0, rng):
     if Q.d < 3 or Q.m < 1:
         return None
     u0 = Q.pi(L0[0])
-    if not any(u0):
-        return None
+    zero_u0 = not any(u0)      # L0 的行在 J 里时 pi(ℓ0)=0 —— 这是合法情形
     W0 = rb([u0] + [Q.pi(mm([r], A)[0]) for r in L0])
+    if len(W0) > 1:
+        return None      # 只要 dim W0 <= 1 的实例，否则 mu 会被 W0 逼到 >= 2
     for _k in range(12):
         # 强制 mu=1：U 里放**一个** B 的方向（b）+ 一个随机方向
         bdir = [sum(Fr(rng.randint(-2, 2)) * Q.B[j][k] for j in range(len(Q.B))) for k in range(Q.d)]
-        U = rb([u0, bdir] + [[Fr(rng.randint(-2, 2)) for _ in range(Q.d)] for _ in range(2)])
+        seed = [] if zero_u0 else [u0]
+        U = rb(seed + [bdir] + [[Fr(rng.randint(-2, 2)) for _ in range(Q.d)] for _ in range(2)])
         if len(U) != 3:
             continue
-        U = rb([u0, bdir] + [r for r in U if rank([u0, bdir] + [r]) == 3][:1])
-        if len(U) != 3 or rank([u0] + U) != 3:
+        U = rb(seed + [bdir] + [r for r in U if rank(seed + [bdir] + [r]) == 3][:1])
+        if len(U) != 3:
             continue
         if not all(rank(U + [x]) == 3 for x in W0):
             continue
@@ -133,7 +135,7 @@ def main():
         p = rng.choice([1, 2])
         A = [[Fr(rng.randint(-2, 2)) for _ in range(n)] for _ in range(n)]
         C = [[Fr(rng.randint(-2, 2)) for _ in range(n)] for _ in range(p)]
-        L0 = [[Fr(rng.randint(-2, 2)) for _ in range(n)]]
+        L0 = [list(C[0])]     # L0 取 C 的第一行 => pi(ℓ0)=0 => dim W0 = 1
         out = attempt(A, C, L0, rng)
         if out is None:
             continue
