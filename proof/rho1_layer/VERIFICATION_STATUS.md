@@ -62,3 +62,43 @@
 - **主要结论全部有验证** ✓（Lean 27 条 + 五组精确验证：195/195、423/423、1605/1605、200/200、352/352、199/199、295/295、300/300）；
 - **6 条没有机器检查**，但都是"一行推理"或"教科书事实"✓，且其中 2 条的**可计算部分**本轮已补 ✓；
 - **没有**遗留的"结论靠抽样支持"的情形 ✓（$\mu=2$ 的三分法协议见 [rho3c1_spectral.md §15.4](rho3c1_spectral.md)）。
+
+---
+
+## 6. 一键复核清单（按此顺序跑，全部通过才算基础可靠）
+
+```bash
+# 1) 布局/一致性
+python tools/hygiene/audit_layout.py                  # 必须 0 issue
+
+# 2) 精确验证（有理算术）
+python proof/rho1_layer/verify_checkpoint.py          # 维数计数 200/200、坏二次式恒等式 300/300
+python proof/rho1_layer/verify_mu0_always_fails.py    # 定理 12：42/42
+python proof/rho1_layer/verify_propP_triangle.py      # 定理 11（mu=2）：295/295
+python proof/rho1_layer/verify_mu2_criterion.py       # mu=2 三分法：300/300（覆盖靠证明、可行靠见证）
+python proof/rho1_layer/verify_mu1_criterion.py       # mu=1 判据（旧版脚本）
+python proof/rho1_layer/verify_spectral_criterion.py  # 引理 1（352/352）、推论 2（114/114）
+python proof/rho1_layer/verify_bezout_actual_degree.py# T11 实际次数版：19/19
+python proof/rho1_layer/verify_9_12.py                # (2,1)/w=0：423/423
+python proof/rho1_layer/verify_29_1.py                # 定理 29.1：200 例（0 mix）
+
+# 3) Lean（WSL）
+cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH"
+lake env lean MyProof/Perturbation.lean   # 5 条（秩一/秩二扰动）
+lake env lean MyProof/Theorem12.lean      # 3 条（定理 12 的因式分解）
+lake env lean MyProof/PVal.lean           # 4 条（P 的定义与接口）
+# 以及 PRecursion 系列（需先 lake build MyProof.<Module>）
+```
+
+**注意**：`lake env lean` 不会自动构建被 import 的模块；先 `lake build MyProof.<Module>`（CLAUDE §6）。
+
+## 7. 当前"纸面但未机器检查"的清单（可接受，需知情）
+
+| 条 | 内容 | 为什么可接受 |
+|---|---|---|
+| #3 | $(5a)$ 的商等价 | 一行（取商）|
+| #14 | 引理 9（子空间被有限超平面覆盖）| 教科书事实 |
+| #15 | 定理 8 | = 定理 5（已验证）+ 引理 9 |
+| #16 | 推论 A′ | = 定理 2（已验证）的直接应用 |
+| #18 | 定理 13 | = 定理 11+12+8+A′ 串联；**独立复核缺** ✗（需商坐标）|
+| #17 的一部分 | 定理 12 的"非零三次必有根" | FTA；Lean 未接通（API 名），由 42/42 精确验证覆盖 |
