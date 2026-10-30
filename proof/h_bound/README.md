@@ -1,4 +1,4 @@
-# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
+﻿# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
 
 > 本文件经历过一次更正：原先把结论写成"$h=n-p\Rightarrow(S)$ 失败"（无条件），**错了**；
 > 宽矩阵反例见 [proof/refuted/README.md](../refuted/README.md) **R13**。
@@ -61,4 +61,5 @@ $A$ 让 $W=\operatorname{span}(e_2,e_3,e_4)$ 不变、$Z=W$：$(A)$ 成立、$h=
 1. **互补障碍**（定理）：$\ker C=\mathcal V\oplus Z$ ⟹ 必失败；
 2. **$Z\subseteq\mathcal V$ 且有 $A$-结构**（R14）：宽矩阵也可失败。
 
-⟹ "唯一障碍"不成立；$(S)$ 的失败集比互补位置大。
+⟹ 无前提的"唯一障碍"**不成立**；$(S)$ 的失败集比互补位置大。\n\n**但注意**：R14 的实例**不满足 P2 的前提**（不是功能可观测，$\operatorname{row}L_0\not\subseteq\operatorname{row}\mathcal O_C$）。\n所以"**在功能可观测前提下** $(S)$ 只可能在互补位置失败"**仍是未决问题**（不是已推翻）。
+
