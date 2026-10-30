@@ -99,6 +99,48 @@ def run(tag, N, C, A, L0, Z, verbose=True):
     ok['R·J=I'] = AI.mul(R, J) == [[Fr(1) if i == j else Fr(0) for j in range(q)] for i in range(q)]
     RQW = AI.mul(R, QW)
     ok['rank(RQ_W)=t'] = AI.rank(RQW) == t
+    # 左逆证书：X(λ)=Σ_{k<t} λ^k X_k，X(λ)P(λ)=I_t，P(λ)=λRQW − RAQW
+    RAQW = AI.mul(R, AQW)
+    nv = t * t * q
+    def vid(k, i, j):
+        return k * t * q + i * q + j
+    rows_eq, rhs = [], []
+    for j in range(t + 1):
+        for i in range(t):
+            for c in range(t):
+                co = [Fr(0)] * nv
+                if j - 1 >= 0:
+                    for rr in range(q):
+                        co[vid(j - 1, i, rr)] += RQW[rr][c]
+                if j < t:
+                    for rr in range(q):
+                        co[vid(j, i, rr)] -= RAQW[rr][c]
+                rows_eq.append(co)
+                rhs.append(Fr(1) if (j == 0 and i == c) else Fr(0))
+    aug = [rows_eq[i][:] + [rhs[i]] for i in range(len(rows_eq))]
+    Rr, _ = AI.rref(aug)
+    sol = [Fr(0)] * nv
+    bad = False
+    for row in Rr:
+        p2 = next((tt for tt in range(nv + 1) if row[tt] != 0), None)
+        if p2 is None:
+            continue
+        if p2 == nv:
+            bad = True
+            break
+        sol[p2] = row[nv]
+    ok['左逆系统可解'] = not bad
+    if not bad:
+        good = True
+        for lam in (Fr(0), Fr(1), Fr(2), Fr(-1)):
+            P = [[lam * RQW[r][c] - RAQW[r][c] for c in range(t)] for r in range(q)]
+            Xl = [[sum((lam ** k) * sol[vid(k, i, rr)] for k in range(t)) for rr in range(q)]
+                  for i in range(t)]
+            prod = [[sum(Xl[i][rr] * P[rr][c] for rr in range(q)) for c in range(t)]
+                    for i in range(t)]
+            if prod != [[Fr(1) if i == c else Fr(0) for c in range(t)] for i in range(t)]:
+                good = False
+        ok['X(λ)P(λ)=I'] = good
     if verbose:
         for k2, vv in ok.items():
             print(f'   {k2}: {"✓" if vv else "✗"}')
