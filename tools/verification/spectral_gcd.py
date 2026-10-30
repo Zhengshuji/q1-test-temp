@@ -156,6 +156,16 @@ def spectral_gcd(A, C, Lmat, verbose=False):
     return g, h, len(minors)
 
 
+def apply_col(A, Z, name='Z'):
+    """$A\\cdot Z$（**列作用**），带方向断言：$Z$ 必须是 $n\\times d$（每列一个基向量）。
+
+    2026-10-30 教训（R16 撤回）：$(A)$、$A$-不变性等检查必须用列作用；
+    把 $v^{\\mathsf T}A$（行作用）误当 $Av$ 会得出假反例。
+    """
+    assert len(Z) == len(A), f'{name} 的行数应 = n = {len(A)}（列基是 n×d）'
+    return AI.mul(A, Z)
+
+
 def spectral_gcd_Z(A, C, Z, verbose=False):
     """直接给 Z（n×d，列满秩）的版本：P(λ)=[(λI−A)V | Z]，V 张成 ker[C;CA]。"""
     n = len(A)
@@ -164,6 +174,8 @@ def spectral_gcd_Z(A, C, Z, verbose=False):
     V = [[Vv[k][i] for k in range(len(Vv))] for i in range(n)]
     AV = AI.mul(A, V)
     Z = [[Fr(x) for x in row] for row in Z]
+    assert len(Z) == n, 'Z 的行数应 = n（列基；方向断言）'
+    assert AI.mul(C, Z) == [[Fr(0)] * len(Z[0]) for _ in range(len(C))], 'Z 的列应被 C 消灭（CZ=0；方向断言）'
     P = []
     for i in range(n):
         row = [[-AV[i][k], V[i][k]] for k in range(len(Vv))]

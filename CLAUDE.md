@@ -1,4 +1,4 @@
-﻿# CLAUDE.md — 项目规范（2026-10-27）
+# CLAUDE.md — 项目规范（2026-10-27）
 
 > 本文件是**唯一**的开发规范（也是给后续会话/协作者的"提示词"）。
 > 开始工作前：读本文件 → `README.md` → `STATUS.md` → `ATTEMPTS.md`。
@@ -251,6 +251,7 @@ python proof/top_layer_observability/verify.py       # B.4
 | **地基检查** | 任何"等价性"检验必须含至少一个 **True 点**（否则可能空转）|
 | **手算最小反例定案** | 推导 vs 数值冲突时的唯一仲裁 |
 | **构造实例，不采样** | 如 $L_0=CA^m$ 造 $k\ge2$；块对角/不可见块造中间层 |
+| **用 `apply_col(A,Z)`（带方向断言）算 $A\cdot Z$** | 2026-10-30 R16 撤回后加入：[spectral_gcd.py](tools/verification/spectral_gcd.py) 的 `apply_col` 断言 $Z$ 是 $n\times d$；`spectral_gcd_Z` 断言 $CZ=0$ |
 | **每个 claim 配 `verify.py`** | 精确算术复核；标注"验证 ≠ 证明" |
 | **新推导先用真实实例跑一遍** | 维数计数只给单向结论；把"$\dim\mathrm{Bad}<\dim\mathcal A$"的**逆否**当充要，会写出假定理（2026-10-28：S1 判据被 $n{=}4$ 的精确反例推翻，见 [proof/refuted/S1_criterion_iff.md](proof/refuted/S1_criterion_iff.md)）|
 
@@ -323,5 +324,6 @@ git diff <hash1> <hash2> -- <path>    # 两次提交之间的差异
 ```
 
 > 记住：`trash/` 是"人肉"回收站，**git 才是真正的历史**。被覆盖的文件优先用 `git checkout` 恢复。
+
 
 
