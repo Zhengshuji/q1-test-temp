@@ -26,3 +26,5 @@
 
 - 进 `trash/` 时**不要**改内容，只改位置；在 `trash/README.md` 的表格里登记。
 - `trash/` 不参与链接检查，也不被 `docs/` 引用。
+
+- lean_scratch/：2026-10-30 的 Lean 草稿（TheoremE.lean）；正式副本在 	ools/lean/MyProof/TheoremE.lean（已 Lean 验证）。
