@@ -78,3 +78,17 @@ $\operatorname{rank}(A)=2$ 与 $\dim\pi(XA)=1$ 给 $\operatorname{rank}[-\mathca
 **崩点**：P2 只保证"结构上有一个与 $B$ 相交的通道"；谱条件可以被 $A$ 的**低秩**性质**一致地**违反，与 $\mathcal U$ 的选取无关。
 
 **详情**：`proof/layer_program/RESTRICTED_COMPLETION_MODEL.md` §80–§82；专家往来 `archive/expert_correspondence/QA7_2026-10-30.md`、`QA8_2026-10-30.md`。
+
+## R13 · 可行 ⟹ $h<n-p$（**错误**：只在方阵情形成立）
+
+**陈述（被推翻）**：若 $h=\operatorname{rank}[V\mid Z]=n-p$ 则 $(S)$ 必失败，故可行必 $h<n-p$。
+
+**反例**（[../layer_program/c217_wide_counterexample.py](../layer_program/c217_wide_counterexample.py)，固定种子可复现）：
+$n=5$、$p=1$、$r=1$、$q=2$：$r_1=2$、$d=2$、$h=4=n-p$、铅笔列数 $N_c=5>h$（**宽矩阵**），
+精确极大子式 gcd $=1$ ⟹ $(S)$ 成立。
+
+**原因**：$h=n-p$ 时极大子式只能取 $\ker C$ 基下的前 $h$ 行；但 $N_c>h$ 时它们是 $h\times h$ **子矩阵**（可多个、次数更低），
+gcd 可非常数。只有方阵情形（$N_c=h$）才有"唯一极大子式 = 非零次数的行列式"的论证。
+
+**仍成立的部分**：方阵情形（$N_c=h=n-p$）的定理 —— 见 [../h_bound/README.md](../h_bound/README.md)；
+P2 例子 $q=4$ 恰是方阵（$N_c=6=h$），其 all-bad 仍是确定的。
