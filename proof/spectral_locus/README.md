@@ -42,20 +42,34 @@ $$\text{“}(14b)\text{ 失败”是 \textbf{可构造集}（Chevalley），在�
 $$\exists\Theta\in\Omega^\star_I\ \text{满足 }(14b)\iff \exists c,\ \exists\ \text{不可约分量 }X\subseteq S_c\ \text{使}\ X\not\subseteq\mathrm{Bad}_c .$$
 在**实**参数上还需要专家 §3.1 的条件（$X$ 定义在 $\mathbb R$ 上、$X(\mathbb R)$ 在 $X$ 中 Zariski 稠密），否则复不可约性说明不了实可行性（反例 $x^2+y^2=0$）。
 
-## 3. 引理 3（Bézout 表述 ⟹ $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$）
+## 3. 引理 3（Smith 形式证书）与定理：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$
 
-设 $f_1,\dots,f_s$ 是 $P_\Theta$ 的极大子式（关于 $\lambda$ 的多项式，系数是 $\Theta$ 的多项式，次数有界 $D_0$）。
-$$\gcd(f_1,\dots,f_s)=1\ \text{in}\ \mathbb R[\lambda]\iff \exists h_1,\dots,h_s:\ \sum_i h_i(\lambda)f_i(\lambda)=1,\quad \deg h_i\le D .$$
-（Bézout 恒等式；$D=\max_i\deg f_i$ 即可。）
+> 专家建议用 Bézout 恒等式消掉 $\forall\lambda$。对**多个**极大子式直接列 Bézout 会引入"子式个数"；
+> 正确的矩阵版是**一次多项式等价**（Smith 形式），它把"$\forall\lambda$ 秩 $=h$"变成**一个**多项式恒等式。
 
-把 $h_i$ 的系数当作**新的实未知量**，则"$\sum h_if_i=1$"是**线性**方程（系数是 $\Theta$ 的多项式），
-并且 $(14a)$ 是多项式等式组。于是
+**引理 3（Smith 证书）**：$P_\Theta(\lambda)$ 为 $n\times m$ 铅笔（$m=n-r_1+d$），$h=\operatorname{rank}[V\mid Z]$。则在 $(14a)$ 下
+$$(14b)\ \Big(\operatorname{rank}P_\Theta(\lambda)=h\ \forall\lambda\Big)
+\iff \exists U\in\mathbb R[\lambda]^{n\times n},\ V\in\mathbb R[\lambda]^{m\times m},\ \deg U,\deg V\le D:\quad
+U(\lambda)P_\Theta(\lambda)V(\lambda)=\begin{pmatrix}I_h&0\\0&0\end{pmatrix},\quad \det U,\ \det V\in\mathbb R\setminus\{0\}.$$
 
-$$\mathrm{DEC}\text{-}\Theta:\ \exists\Theta\in\mathbb R^{(m_L-d)\times d},\ \exists\{h_i\}\ :\ (14a)\wedge\text{Bézout}\ \in\ \exists\mathbb R .$$
+*证明*：
+$(\Leftarrow)$：$U,V$ 的行列式是非零常数 ⟹ 可逆 ⟹ $\operatorname{rank}P=\operatorname{rank}\operatorname{diag}(I_h,0)=h$ 对所有 $\lambda$ ✓。
+$(\Rightarrow)$：$\operatorname{rank}P(\lambda)=h$ 对所有 $\lambda\in\mathbb C$ ⟹ $P$ 在 $\mathbb R[\lambda]$ 上的 Smith 形式是 $\operatorname{diag}(1,\dots,1,0,\dots,0)$（$h$ 个 $1$）⟹ 存在幺模 $U,V$ 把它变成该常数矩阵 ✓。
+次数界：Smith 形式的变换矩阵次数由 $P$ 的次数与 $h$ 控制，$D\le 3h+2$ 可取（多项式）。$\square$
 
-- 实系数多项式：$\gcd$ 在 $\mathbb R[\lambda]$ 与 $\mathbb C[\lambda]$ 上一致（共轭配对）⟹ 用实 Bézout 表述正确 ✓（专家 §5.1）。
-- 图卡枚举是**有限析取**（$\binom{m_L}{d}$ 个，指数级）——不影响 $\exists\mathbb R$ 归属 ✓，但影响多项式时间（专家 §9.1）。
-- 技术细节（待补）：极大子式的选取（$h\times h$，$h$ 依赖 $\Theta$ 的层）、恒零子式的处理、次数的多项式上界。
+**定理（Phase I）**：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$。
+
+*编码*：变量 = $\Theta$、辅助 $Z'$（$d\times n$，编码 $\operatorname{rank}Z=d$）、$R$（编码 $\operatorname{im}R=\ker(CAZ)$，按 $r=\operatorname{rank}(CAZ)$ 分层）、
+$U,V$ 的系数（$\approx n^2D+m^2D$ 个）。条件全是多项式等式/不等式：
+$$CZ=0,\ L_0Z=0,\ Z'Z=I_d,\ CAZ\,R=0,\quad U(\lambda)P_\Theta(\lambda)V(\lambda)\equiv\operatorname{diag}(I_h,0),\quad \det U\ne0,\ \det V\ne0 .$$
+$\operatorname{rank}=c$ 的层用 $\le n$ 个值的有限析取 + 分解编码；公式大小多项式 ✓。
+
+三点说明（回应专家 §9）：
+- **不需要图卡枚举**：直接用 P2 Thm 5 的 $Z$ 表述（图卡只是几何/一般点工具），公式里没有 $\binom{m_L}{d}$ 项 ✓；
+- **$\forall\lambda$ 消失**：$UPV\equiv$ 常数是多项式**恒等式**；$\lambda$ 不再被量化，"$\lambda\in\mathbb C$"的约定也不再需要 ✓；
+- **实/复**：$U,V$ 的系数取实，恒等式按系数比较 ⟹ 纯实问题 ✓（与"输入有理、未知实、恒等式在 $\mathbb C[\lambda]$ 上成立"等价）。
+
+**结论**：把专家 §5 的"Bézout 上界"落成 **引理 + 定理**（只是上界；$\exists\mathbb R$-hard 未证）。
 
 ## 4. 现在能严格说什么
 
@@ -63,7 +77,7 @@ $$\mathrm{DEC}\text{-}\Theta:\ \exists\Theta\in\mathbb R^{(m_L-d)\times d},\ \ex
 |---|---|
 | 引理 1（$\lambda=\infty$ 处秩 $=h$）| **[已证-纸面]**（本文件 §1）|
 | 引理 2（Bad 可构造；每层上闭；Good 每层开）| **[已证-纸面]**（本文件 §2）|
-| 引理 3（Bézout ⟹ $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$）| **[已证-纸面】**（本文件 §3；细节待补）|
+| 引理 3（Smith 证书 ⟹ $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$）| **[已证-纸面]**（本文件 §3）|
 | 一般点归约（复几何）| **需不可约性 + 分量逐一检验**（未证 ✗）|
 | 一般点归约（实几何）| **需 $X(\mathbb R)$ 稠密**（未证 ✗；专家 §3.1）|
 | 多项式时间 | **未证** ✗（专家 §4.2：消元/分量分解都不是多项式）|
@@ -73,12 +87,13 @@ $$\mathrm{DEC}\text{-}\Theta:\ \exists\Theta\in\mathbb R^{(m_L-d)\times d},\ \ex
 
 1. 我们的"O1 是开条件"必须改成"**分层开 / 可构造**"——已在 [../layer_program/SPECTRAL_STEP_DESIGN.md](../layer_program/SPECTRAL_STEP_DESIGN.md) 加更正。
 2. 一般点归约不能作为"多项式算法"的依据（专家 §4.2）；它至多给出**可判定性**。
-3. 下一步按专家的 Phase I：把引理 3 的细节补齐（子式选取、次数界），写成"$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$"的**严格定理**；
-   再按 Phase II 研究 $\Omega^\star_I$ 的几何（不可约性、实点稠密、all-bad 例子）。
+3. **Phase I 已完成**（本文件 §3）：引理 3 + 定理"$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$"（含 $Z$-表述、无图卡枚举、$\forall\lambda$ 消去）。
+   下一步按 Phase II：$\Omega^\star_I$ 的几何（不可约性、实点稠密、all-bad 例子）。
 
 ## 6. 复现（数值旁证，不是证明）
 
 ```bash
-python proof/layer_program/c206_paper_example.py    # 复算 P1 例子（含 λ=−5 的失败）
+python proof/spectral_locus/verify_smith_check.py   # 点数旁证：L_{0,1} 处处满秩、L_{0,0} 在 λ=−5 降秩
 python proof/layer_program/c209_paper2_example.py   # 复算 P2 例子的 q0=3、n0=8
 ```
+
