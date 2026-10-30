@@ -46,18 +46,19 @@ $h=\operatorname{rank}[V\mid Z]$，铅笔 $P(\lambda)=[(\lambda I-A)V\mid Z]$，
 - "可行 $\Rightarrow h<n-p$"：**已推翻**（R13）。
 - 推论：**只有阶 $q=n-r_1$ 可能被互补障碍挡住**（因为 $d=r_1-p$ 是唯一的相容条件）。
 
-## 猜想（唯一障碍）与数据
+## 猜想（唯一障碍）—— **已被 R14 推翻**（2026-10-30）
 
-**猜想**：设 $Z$ 满足 $(A)$（$CZ=L_0Z=0$、$\operatorname{rank}Z=d$、$\operatorname{rank}[Z,AZR_Z]=d$）。则
-$$(S)\ \text{失败}\ \Longrightarrow\ \ker C=\mathcal V\oplus Z\quad(\text{等价地 }N_c=h=n-p,\ q=n-r_1).$$
-若成立，则：**阶 $q\ne n-r_1$ 上"$(A)$ 可行 $\iff$ 该阶可行"**（谱条件不再添障碍），阶搜索就只剩一个"被挡住的阶"。
+曾经的猜想：$(S)$ 失败仅当 $\ker C=\mathcal V\oplus Z$（互补）。**错。**
 
-**数据**（[c218_wide_case.py](../layer_program/c218_wide_case.py)，随机 $n=5,6$、$p=1,2$、全部 $q$，精确 gcd）：
+**反例**（[c219_wide_failure.py](../layer_program/c219_wide_failure.py)）：$n=5$、$p=1$、$C=e_1$、$L_0=e_5$，
+$A$ 让 $W=\operatorname{span}(e_2,e_3,e_4)$ 不变、$Z=W$：$(A)$ 成立、$h=4=n-p$、但 $N_c=7>h$（非互补），
+精确 gcd 次数 $=1$ ⟹ $(S)$ 失败。
 
-| 情形 | 采样 | $(S)$ 成立 |
-|---|---|---|
-| 互补（方阵 $\wedge$ $h=n-p$）| 177 | **0** |
-| 其余全部 | 351 | **351** |
+**为什么上一轮的 528 点数据没发现**：那些点用**随机** $Z$ 采样；失败点落在"$Z\subseteq\mathcal V$ 且 $A|_Z$ 有结构"的**薄集**上
+（CLAUDE §7.12：薄集不许采样）。
 
-即采样中 $(S)$ 失败**当且仅当**互补。这是 `[精确验证 528 个点]`，**不是证明**；
-反向（"互补 ⟹ 失败"）是上面的定理 ✓，正向（"失败 ⟹ 互补"）只是数据。
+**现在的图景**：已确认的 $(S)$ 失败机制至少两种：
+1. **互补障碍**（定理）：$\ker C=\mathcal V\oplus Z$ ⟹ 必失败；
+2. **$Z\subseteq\mathcal V$ 且有 $A$-结构**（R14）：宽矩阵也可失败。
+
+⟹ "唯一障碍"不成立；$(S)$ 的失败集比互补位置大。

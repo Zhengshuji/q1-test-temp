@@ -1,4 +1,4 @@
-﻿# 被推翻的命题（反例库）
+# 被推翻的命题（反例库）
 
 > 这些命题**曾经**是本项目的主猜想。全部被精确反例推翻，证书保留在此。
 > 证书 = 带矩阵数字的 JSON，可用 `tools/verification/c164_trusted_baseline.py` 的有理数判据复核。
@@ -92,4 +92,15 @@ gcd 可非常数。只有方阵情形（$N_c=h$）才有"唯一极大子式 = �
 
 **仍成立的部分**：方阵 + 互补情形（$N_c=h=n-p$，即 $\ker C=\mathcal V\oplus Z$）的**互补障碍**定理 —— 见 [../h_bound/README.md](../h_bound/README.md)；
 P2 例子 $q=4$ 恰是方阵（$N_c=6=h$），其 all-bad 仍是确定的。
+
+## R14 · 唯一障碍 = 互补（**错误**）
+
+**陈述（被推翻）**：$(S)$ 失败的唯一机制是 $\ker C=\mathcal V\oplus Z$（互补）。
+
+**反例**（[../layer_program/c219_wide_failure.py](../layer_program/c219_wide_failure.py)）：
+$n=5$、$p=1$、$C=e_1$、$L_0=e_5$，$A$ 让 $W=\operatorname{span}(e_2,e_3,e_4)$ **不变**，取 $Z=W$（$d=3$）：
+$(A)$ 成立（$\operatorname{rank}[Z,AZR]=3=d$），$h=4=n-p$，但列数 $N_c=7>h$（**非互补**），精确 gcd 次数 $=1$ ⟹ $(S)$ 失败。
+
+**教训**：上一轮的 528 点数据用**随机** $Z$ 采样，没覆盖"$Z\subseteq V$ 且 $A|_Z$ 有结构"这种薄集
+（正是 CLAUDE §7.12 的"薄集不许采样"）。互补障碍定理仍成立，但**不是唯一机制**。
 
