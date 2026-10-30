@@ -391,20 +391,27 @@ $$Z(a,\mu)=\big[e_4+a e_7+\mu a e_8,\ \ e_5,\ \ e_6\big],\qquad (a,\mu)\ne(0,0),
 $$\ker(CAZ)=Z\cap\mathcal V=S,\qquad \operatorname{rank}(CAZ)=d-\dim S,\qquad (A)\iff A(S)\subseteq Z .$$
 它把辅助的 $R_Z$ 从几何问题里消掉，应作为后续的核心工具。
 
-### 关联分层纤维维数公式（专家 QA13）
+### 关联分层纤维维数公式（专家 QA13，**QA14 更正**）
 
-固定 $S\subseteq\mathcal V\cap H$（$s=\dim S$、$r=d-s$），$T_S=(A(S)+S)/S\subseteq H/S$、$k=\dim T_S$、$m=\dim(H/S)$。
-则纤维 $\{Z:\dim Z=d,\ Z\subseteq H,\ Z\cap\mathcal V=S,\ A(S)\subseteq Z\}$ 的维数为
-$$\boxed{(r-k)(m-r)} .$$
+> **更正（QA14）**：一般 $V\not\subseteq H$（R17 中 $\dim(V+H)=6\ne5$），所以 $V/S$ **不是** $H/S$ 的子空间；
+> 横截对象应为 $B_S=(V\cap H)/S$（[c256](../layer_program/c256_incidence_fix.py) 核实）。
 
-**R17 上的两个实例核对**（[c255](../layer_program/c255_incidence.py)）：
+固定 $S\subseteq V\cap H$（$s=\dim S$、$r=d-s$），$B_S=(V\cap H)/S$（$b=\dim B_S$）、
+$T_S=(A(S)+S)/S\subseteq H/S$（$k=\dim T_S$）、$m=\dim(H/S)$。则纤维
+$\{Z:\dim Z=d,\ Z\subseteq H,\ Z\cap\mathcal V=S,\ A(S)\subseteq Z\}$ 的维数为
+$$\boxed{(r-k)(m-r)},\qquad\text{可非空条件}\ \boxed{r\le m-b}.$$
 
-| $S$ | $s$ | $r$ | $k$ | $m$ | 公式 | 实际 |
-|---|---|---|---|---|---|---|
-| $\operatorname{span}(e_5,e_6)$（二维族）| 2 | 1 | 0 | 3 | **2** | 2 ✓ |
-| $\operatorname{span}(e_5,e_4+e_6)$（专家反例）| 2 | 1 | 1 | 3 | **0** | 0 ✓ |
+**R17 上的两个实例核对**（[c255](../layer_program/c255_incidence.py)、[c256](../layer_program/c256_incidence_fix.py)）：
+
+| $S$ | $s$ | $r$ | $b$ | $k$ | $m$ | 公式 | 实际 |
+|---|---|---|---|---|---|---|---|
+| $\operatorname{span}(e_5,e_6)$（二维族）| 2 | 1 | 1 | 0 | 3 | **2** | 2 ✓ |
+| $\operatorname{span}(e_5,e_4+e_6)$（专家反例）| 2 | 1 | 1 | 1 | 3 | **0** | 0 ✓ |
 
 ⟹ 公式与两个分支都吻合：$k=0$ 时族自由（2 维），$k=1$ 时被 $A(S)$ 钉死（0 维）。
+
+> **再更正**：上文"该 chart 内 $r=1$ 的 $(A)$-点**恰好就是**这族"的说法**已被专家 $Z_*$ 反例否定**——
+> 还有 $a=b=c=0$ 的分支（$d\ne0$、$e(d+1)=0$、$f(d+1)=0$，全部谱坏）。正确表述见本节上方的更正块。
 
 **族在 $\mu=0$ 的边界仍可行**（$Z=[e_4+a e_7,\ e_5,\ e_6]$，$a=1,2,-1$ 全部 $(A)\wedge(S)$ ✓）。
 所以在 $c=0$ 这个 chart 内，$r=1$ 的 $(A)$-点**恰好就是**这族 $\{(a,\mu):a\ne0\}$（2 维），
