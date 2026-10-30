@@ -158,8 +158,12 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 **定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$）**且 $w\ne0$**，则格子**不被覆盖** ✓。
 
 **定理 C.2（$\mu=1$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
-（**真实实例验证**——只覆盖**"被覆盖"方向**：$n=6$ 的构造实例上，独立论证（铅笔 $r_0$ 阶子式次数 3、4 ⟹ 对所有 $\tau$ 失败）与判据（$T$ 有 $\perp a$ 的特征向量）**一致** ✓，见 [VERIFICATION_STATUS §5.3](../proof/rho1_layer/VERIFICATION_STATUS.md)。
-**"不被覆盖"方向的实例检验未通过** ✗：`verify_mu1_instance_cell.py` 的 3 个实例全部"判据说可行、格子里搜不到 $(5b)$"，且它与 `verify_mu1_covered_instance.py` 算出的 $T$ 互相矛盾 ⟹ 这两个脚本**不可引用**；见 [layer_31_theorems/verification.md](../proof/layer_31_theorems/verification.md) §3 第 5 条。C.2 的**纸面证明**不受影响 ✓。）
+（**真实实例的状态**（2026-10-30 更正）✗→✓：§52.7 那个 $n=6$ 实例**其实 $w=0$**
+——$H=\langle e_5\rangle$、$w=\beta(e_5)=\pi(e_6)=0$ ⟹ 归 **C.5**（恒被覆盖），**不是** C.2 的实例；
+修正后的 [verify_mu1_covered_instance.py](../proof/rho1_layer/verify_mu1_covered_instance.py) 三组一致 ✓。
+**仍缺**：C.2 的 $w\ne0$ 真实实例（"被覆盖"与"不被覆盖"两个方向都还没有）。
+旧的两个 $\mu=1$ 脚本：一个（`verify_mu1_instance_cell.py`）的 $E$ 取成 $B\setminus U$、且把 $a$ 当 $w$，
+已标为不可引用 ✗；C.2 的**纸面证明**不受影响 ✓。）
 
 **定理 C.3（$\mu=2$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
 

@@ -1,6 +1,7 @@
-# ⚠️ 2026-10-30 接手者警告：本脚本与 verify_mu1_instance_cell.py 算出的 T **互相矛盾**。
-#    两者都不能作为 C.2 "判据 vs 实例一致" 的证据 ✗；保留仅为历史记录。
-#    见 proof/layer_31_theorems/verification.md §3 第 5 条。
+# ✔ 2026-10-30 接手者更正：本脚本现在是**权威**的复核（根因已定位）。
+#    该实例实际 w = β(e5) = π(e6) = 0 ⟹ 归 C.5（恒被覆盖），C.2 不适用；
+#    旧版把 a（E 的方向）当 w 代进判据，故显示"不一致"。现在会打印 w 并自动分流。
+#    正确的 T = [[0,1,0],[0,0,1],[1,1,0]]（残差恰为零）。
 """§52.7 的实例（μ = 1、"被覆盖"）：一个**干净**的复核脚本。
 
 不用"补空间坐标"算 T（§53 的教训：U ∩ B ≠ 0 时坐标 ≠ 分量），而是**解定义方程**：
@@ -138,18 +139,34 @@ def main():
         a = solve_in_U(U, E[0])
         assert a is not None
 
-        perp = pencil_minors_gcd_is_one(T, [a], 3)
-        covered_by_criterion = not perp
+        # w = β(h)：H = V∩J 的生成元。C.2 的假设是 w ≠ 0；本实例 w = 0 ⟹ 归 C.5（恒被覆盖）。
+        CA_ = mm(C, A)
+        J = rb(C + CA_)
+        rows_int = [[V[i][k] for i in range(len(V))] + [-J[j][k] for j in range(len(J))]
+                    for k in range(n)]
+        ns = AI.nullspace(rows_int)
+        assert len(ns) == 1, f'dim(V∩J) != 1（实际 {len(ns)}）'
+        h = [sum(ns[0][i] * V[i][k] for i in range(len(V))) for k in range(n)]
+        w = Q.pi(mm([h], A)[0])
+
+        if not any(w):
+            covered_by_criterion = True
+            why = 'C.5（w = 0 ⟹ 恒被覆盖）'
+        else:
+            covered_by_criterion = not pencil_minors_gcd_is_one(T, [w], 3)
+            why = 'C.2（w ≠ 0）'
         measured = not cond5b(V, A, C)
         agree = (covered_by_criterion == measured)
         ok_all = ok_all and agree
         print(f"alpha={alpha}, beta={beta}")
         print(f"  T = {[[str(x) for x in r] for r in T]}")
-        print(f"  a = {[str(x) for x in a]}")
-        print(f"  判据: {'被覆盖' if covered_by_criterion else '不被覆盖'};  "
+        print(f"  a = {[str(x) for x in a]}  (E = B∩U 的方向)")
+        print(f"  h = {[str(x) for x in h]}、w = β(h) = {[str(x) for x in w]}")
+        print(f"  判据: {why} ⟹ {'被覆盖' if covered_by_criterion else '不被覆盖'};  "
               f"实测 (5b): {'失败' if measured else '成立'}  => {'一致 ✓' if agree else '不一致 ✗'}")
     print()
-    print('=>', '三组全部一致：该实例的格子**被覆盖** ✓' if ok_all else '有不一致 ✗')
+    print('=>', '三组全部一致：该实例的格子**被覆盖**（原因是 w = 0，即 C.5，不是 C.2）✓'
+          if ok_all else '有不一致 ✗')
 
 
 if __name__ == '__main__':

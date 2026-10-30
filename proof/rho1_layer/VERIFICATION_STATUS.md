@@ -94,14 +94,20 @@ $$\textbf{12/12 全部 10 条通过}\ ✓\qquad\text{且全部落在 } \mu=2\ �
 | $\mu$ | 1 ✓ |
 | 六项检查（$\dim\mathcal V=4$、$\operatorname{row}(L_0)\subseteq\mathcal V$、类型、$\mu\ge1$、$(N)$、$(5a)$）| 全 PASS ✓ |
 | $(5b)$ | **失败** ✓（独立论证：铅笔 $r_0=5$ 阶子式的次数是 3、4 ⟹ $\gcd$ 非常量 ⟹ 对**所有** $\tau$ 都失败 ✓）|
-| C.2 判据 | **"被覆盖"** ✓（$T=\begin{pmatrix}1&0&0\\0&1&0\\1&0&0\end{pmatrix}$、$a=(1,0,0)$，特征向量 $(0,0,1)\perp a$ ✓）|
+| C.2 判据 | **"被覆盖"** ✓（$T=\begin{pmatrix}0&1&0\\0&0&1\\1&1&0\end{pmatrix}$、$a=(1,0,0)$；见下方更正）|
 
-$$\text{独立论证与判据}\textbf{一致}\ ✓\ ——\ \text{C.2 在 }\mu=1\text{ 的真实实例上被验证（"被覆盖"方向）}\ ✓$$
+$$\text{独立论证与判据}\textbf{一致}\ ✓\ ——\ \text{该 }\mu=1\text{ 的真实实例的格子被覆盖}\ ✓$$
 
-> ⚠️ **边界（2026-10-30 补）**：本节只覆盖 **"被覆盖"方向**。**"不被覆盖"方向没有实例验证** ✗：
-> `verify_mu1_instance_cell.py` 的 3 个实例全部"判据说可行、格子里搜不到 $(5b)$"，
-> 且它与 `verify_mu1_covered_instance.py` 算出的 $T$ 互相矛盾 ⟹ **这两个脚本不可引用** ✗
-> （见 [../layer_31_theorems/verification.md](../layer_31_theorems/verification.md) §3 第 5 条）。
+> ⚠️ **2026-10-30 更正（两根因）** ✗→✓
+> 1. **表里的 $T$ 曾是错的**（旧版 $T=\begin{pmatrix}1&0&0\\0&1&0\\1&0&0\end{pmatrix}$）。正确的 $T$ 由解
+>    $f(u_i)=\sum_jT_{ij}u_j+\sum_kc_{ik}B_k$ 得到：$T=\begin{pmatrix}0&1&0\\0&0&1\\1&1&0\end{pmatrix}$
+>    （残差恰为零，逐条可验）。两个旧脚本"算出的 $T$ 互相矛盾"就是这一条。
+> 2. **本实例 $w=0$**：$H=\mathcal V\cap\mathcal J=\langle e_5\rangle$、$w=\beta(e_5)=\pi(e_6)=0$
+>    ⟹ 归 **C.5（恒被覆盖）**，**不是** C.2（C.2 要求 $w\ne0$）。
+>    旧脚本把 $a$（$E$ 的方向）当 $w$ 代进判据，所以显示"不一致"。
+>
+> 修正后的 `verify_mu1_covered_instance.py` 三组（$\alpha,\beta$）全部一致 ✓（输出里直接打印 $w$）。
+> **仍缺** ✗：C.2 的"被覆盖"方向**没有** $w\ne0$ 的真实实例（例如需要换 $L_0$ 或换 $C$）。
 > C.2 的纸面证明（[theorem.md](../layer_31_theorems/theorem.md) §3）不受影响 ✓。
 
 ## 6. 一键复核清单（按此顺序跑，全部通过才算基础可靠）
