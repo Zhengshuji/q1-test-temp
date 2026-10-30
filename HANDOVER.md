@@ -217,3 +217,44 @@ python tools/hygiene/audit_retractions.py   # 必须 RC=0
 | `ROADMAP_STATUS_2026-10-30.md` | 6 条 checklist 的完成情况 + 缺口 |
 
 **给下一位**：如果要再问专家，请把问题写成**自包含的英文单文档**，不要用链接（这是用户的要求 —— 专家只看那一份）。
+
+---
+
+## 11. 2026-10-30 晚间进展（按专家 QA9 的 Phase I–III）
+
+> 详细内容见各文件；这里只记"下次接手先从哪读"。
+
+### 11.1 文献裁决（已定）
+
+[P1] arXiv:2609.33615 与 [P2] arXiv:2609.37992 已完成**刻画**；项目定位改为"只做复杂度"。
+对照：[literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
+假设核对（4/5 一致，第 2 条由 [proof/l0_reduction/](proof/l0_reduction/README.md) 解决）：[literature/notes/P1P2_ASSUMPTIONS_CHECK.md](literature/notes/P1P2_ASSUMPTIONS_CHECK.md)。
+
+### 11.2 Phase I（完成）
+
+[proof/spectral_locus/](proof/spectral_locus/README.md)：引理 1（$\lambda=\infty$）、引理 2（修正版 O1：分层闭/可构造）、
+引理 3（Smith 证书）⟹ **$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$**（用 $Z$-表述、不枚举图卡、$\forall\lambda$ 消去）。
+新工具：[tools/verification/spectral_gcd.py](tools/verification/spectral_gcd.py)（极大子式 gcd，精确）。
+
+### 11.3 Phase II 的结构结果（读 [proof/h_bound/README.md](proof/h_bound/README.md)）
+
+| 结果 | 等级 |
+|---|---|
+| **互补障碍**：$\ker C=\mathcal V\oplus Z$ ⟹ $(S)$ 必失败（只在 $q=n-r_1$ 可能发生）| [已证-纸面] |
+| **顶层定律**：$\operatorname{rank}(CAZ)=d$ 时 $\mathcal V\cap Z=0$、$h=N_c$，故 $(S)$ 失败 $\iff q=n-r_1$ | 定理 + 数据 188/188 |
+| **阶谱猜想**：可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$ | 数据 53/53 + 薄层探针未推翻 |
+| **公根两型**：结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值）| 精确例子 |
+| 已推翻（登记）：R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
+
+### 11.4 Phase III（进行中）
+
+[workspace/q1_true/attempts/02_hardness_skeleton.md](workspace/q1_true/attempts/02_hardness_skeleton.md)：两段式骨架，
+Stage 1 的双线性基元、Stage 2 的 $Z\subseteq\mathcal V\iff\operatorname{row}[C;CA]\subseteq\operatorname{row}[C;L_0]$（300/300）、
+$d>p$ 的薄层是难点。**下一步**：薄层的 $(A)$-点构造 → 若能在 $d>p$ 找到 $(A)\wedge(S)$ 点，阶谱猜想被推翻；否则需要新思路。
+
+### 11.5 已踩过的坑（这十轮的）
+
+- 有限实 $\lambda$ 采样判 $(S)$ 会造假"通过"（CLAUDE §10.1）；
+- det 论证必须先确认方阵/宽矩阵（R13）；
+- 随机采样找不到薄集（R14/R15 的失败点都是薄集）；
+- $q=n-r_1$ 是唯一可能被互补障碍挡住的阶。
