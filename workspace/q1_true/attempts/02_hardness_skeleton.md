@@ -34,6 +34,21 @@ $$f_1(\Theta,\lambda)=\lambda+a(\Theta),\qquad f_2(\Theta,\lambda)=\lambda b(\Th
 ⟹ **可控的自由度**：$(V,Z)$ 的包含关系、$B$、以及 $Z$ 在 $\ker[C;L_0]$ 里的 $d$ 维子空间（$W$）。
 **不可控**：$V$ 必须恰是 $\ker[C;CA]$（不是任意子空间）。
 
+### Lemma（$Z\subseteq\mathcal V$ 时 $(A)$ 等价于不变性）
+
+**若 $Z\subseteq\mathcal V$，则** $\operatorname{rank}[Z,AZR_Z]=d\iff AZ\subseteq Z$（$Z$ 是 $A$-不变子空间）。
+
+*证明*：$Z\subseteq\mathcal V=\ker[C;CA]$ ⟹ $CAZ=0$ ⟹ $\ker(CAZ)=\mathbb R^d$ ⟹ $R_Z=I_d$ ⟹ $AZR_Z=AZ$；
+于是 $\operatorname{rank}[Z,AZ]=d\iff AZ$ 的列落在 $\operatorname{im}Z$ 里 ✓。$\square$
+
+这条解释了 $L_0=CA$ 的实例里"$(A)$ 恰好只对 $A$-不变的 $Z$ 成立"的现象（[c223](c223_stage2_probe.py) 的探针：网格上 $(A)$ 全为假、$(S)$ 全为真）。
+
+### Stage 2 探针（$L_0=CA$，$n=5,p=1,q=2$）的观察
+
+- $Z\subseteq\mathcal V$ 由构造保证 ✓；
+- 网格点上 $(A)$ **全部为假**（$Z$ 不是 $A$-不变的），而 $(S)$ 全部为真（gcd 次数 $0$）；
+- 即：这个实例在探测范围内"$(A)$-空"，不能用它测试"坏集的多项式形状"——需要**构造 $A$-不变的 $Z$**（与 R14/R15 同法）。
+
 ## 进展
 
 - 骨架成形：Stage 1 的基元（双线性）与 Stage 2 的自由度（$A$ 可解 $AV=B$）都已明确；
