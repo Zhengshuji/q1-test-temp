@@ -15,12 +15,19 @@ $$\operatorname{cov}(\varphi)\iff \exists\lambda:\ \operatorname{rank}\big[\lamb
 
 层可行 $\iff\exists[\varphi]\in\Phi$ 使 $\operatorname{cov}(\varphi)$ 为假，且 $(N)$ 成立、$W_0\subseteq\mathcal U$。
 
-## 2. 观察 A（闭性）：**"被覆盖"是闭条件**
+## 2. 观察 A（**更正版**：分层闭 / 可构造，不是无条件闭）
+
+> **2026-10-30 更正（专家 QA9 指出）**：仿射簇的投影**一般不必闭**（反例 $\{(\theta,\lambda):\theta\lambda-1=0\}$ 投影到 $\theta$ 是 $\mathbb C\setminus\{0\}$）。
+> 正确的陈述是**分层闭**：在每个秩层 $S_c=\{h=c\}$ 上，$\mathrm{Bad}\cap S_c$ 闭、$\mathrm{Good}\cap S_c$ 开；
+> 整体上 $\mathrm{Bad}$ 只是**可构造集**（Chevalley）。完整证明（含 $\lambda=\infty$ 的紧化）见
+> [../spectral_locus/README.md](../spectral_locus/README.md) 引理 1–2。
 
 $$\operatorname{cov}(\varphi)\iff (\varphi,\lambda)\in W\ \text{对某个}\ \lambda,\qquad
 W=\{(\varphi,\lambda):\ \text{所有 3 阶子式}=0\}\subseteq\Phi\times\mathbb P^1 .$$
 
-$W$ 是射影簇（多项式方程），$\Phi\times\mathbb P^1\to\Phi$ 是**proper**映射，故像 $\operatorname{cov}(\Phi)$ 是**闭集**。
+$W$ 是射影簇（多项式方程），$\Phi\times\mathbb P^1\to\Phi$ 是**proper**映射，故像 $\operatorname{cov}(\Phi)$ 是**闭集**——
+**但只当 $\varphi$ 在射影空间上、且 $\lambda$-纤维在 $\infty$ 处不产生假失败时**；对仿射参数与"$h$ 随参数变"的情形，
+必须按秩层分开（见上）。
 
 **推论**（这条有实际价值）：
 - "**不被覆盖**"是**开**集 ⟹ 只要找到一个点不被覆盖，层就可证可行 ✓（附具体 $\mathcal L$）；

@@ -19,9 +19,12 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 **已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。
 **未证**：$0<\rho<d$ 的一般层。$(2,1)$ 层（$\rho=2,c=1$）曾有一个"经可控性"的判据，但那条桥（Q5）**已否决**（见下），所以该层现在只有**铅笔形式**的刻画（三个 $2\times2$ 子式的 $\gcd$）。已证：子式对 $(\lambda,\tau)$ 次数 $\le2$、"有公根"的 $\tau$ 集是闭集 ⟹ 判定**可判定**；$w\ne0$ 时 $\tau$-量词已由**线性代数**解决（坏集仿射，[proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) 定理 9.10）；$w=0$ 时恒不可行（定理 9.12）；可行还需 一个模 $B$ 的特征方向（定理 11.1-更正版，随机 216 例 0 命中 ⟹ 该层稀有）。最终形式是 $\exists\mathcal U$ 的维数比较（定理 10.1）；模 $B$ 特征方向必要但不充分（猜想 11.4 已否）。
 
-**两种结局**
-- 多项式 ⟹ 逐层扫描 ⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
-- $\exists\mathbb R$-hard ⟹ **$q1$ 强 hard**。
+**两种结局**（**2026-10-30 更正**，专家 QA9 §7）：$\mathrm{NP}\subseteq\exists\mathbb R$ ⟹ **$\exists\mathbb R$-hard 蕴含 NP-hard**，两者不是互斥的。
+正确的目标表述是：**固定阶判定的精确复杂度**（在 P / NP-hard / $\exists\mathbb R$-complete 之间），
+以及**决策版的优化问题** $q_{\min}\le k$（固定阶判定与优化是两个问题，需单独的归约）。
+- 若固定阶判定 $\in\mathbf P$（且图卡可避开枚举）⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
+- 若固定阶判定 $\exists\mathbb R$-complete ⟹ **$q1$ 强 hard**（且自动 NP-hard）。
+- 已知上界（本轮）：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$（[proof/spectral_locus/README.md](../proof/spectral_locus/README.md) 引理 3）。
 
 **入口建议**：从 $\rho=\rho_{ci}$ 层开始（$\rho_{ci}=P(T,B,U_0)$ 已可算）。若该层可行性等价于"某多项式在仿射空间上不恒零"，则层判定是线性的 ⟹ $q1$ 假。
 
