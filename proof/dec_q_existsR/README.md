@@ -83,7 +83,13 @@ $\operatorname{rank}[D;DB;\dots;DB^{t-1}]=t$ 等价；再取 $G_j$ 使 $\sum G_j
 | R17 | $n=8,p=2,q=3,s=2,r=1,t=2$ | 3 个族点 × 7 项结构（[c260](../../proof/layer_program/c260_encoding_check.py)）；左逆 1 点（[c259](../../proof/layer_program/c259_chartfree_full.py)）|
 | 第二实例 | $n=6,p=1,q=2,s=3,r=0,t=1$ | **10/10**（[c264](../../proof/layer_program/c264_general_check.py)，含 $(S)$ 与左逆）|
 
-**待补的边界用例**（QA15 §8）：$s=0$、$t=0$、$q=t$、$q<t$、$Z=H$、$V\cap H=0$、$q=0$。
+**边界用例目录**（QA15 §8）：
+
+| 用例 | 实例 | 状态 |
+|---|---|---|
+| $t=0$（谱条件空、无 $X_j$）| R15 型、$q=1$（[c265](../../proof/layer_program/c265_boundary_cases.py)）| ✓ |
+| $V\cap H=0$、$s=0$、$Z=H$、$q=t$（剪枝）| $n=5,p=2$（[c266](../../proof/layer_program/c266_s0_case.py)）| ✓ |
+| $q<t$、$q=0$ | — | 逻辑已写，实例待补 |
 
 ## 6. Lean 覆盖
 
