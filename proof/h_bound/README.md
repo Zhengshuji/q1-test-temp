@@ -125,7 +125,16 @@ $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\la
 **等级**：**部分 [Lean]** —— [tools/lean/MyProof/QuotientPencil.lean](../../tools/lean/MyProof/QuotientPencil.lean)
 机器验证了第一步：`range_coprod_eq`（$[T\mid Z]$ 的像 $=\operatorname{range}T\sqcup Z$），退出码 0（2026-10-30）。
 **第二步**（$\operatorname{finrank}(\operatorname{range}T\sqcup Z)=\operatorname{finrank}Z+\operatorname{finrank}(\operatorname{range}(q_Z\circ T))$）
-仍是纸面：需要商空间维数公式 + $\ker P\cong\ker(q_Z\circ T)$ 的线性等价，本轮未完成（记在 HANDOVER 的待办里）。
+仍是纸面。**2026-10-30 的 Lean 尝试**（草稿 [trash/lean_scratch/QuotientPencil2.lean](../../trash/lean_scratch/QuotientPencil2.lean)）：
+证明骨架已完整（设 $U'=\operatorname{range}T\sqcup Z$，对 $q_Z$ 限制到 $U'$ 用秩-零化度），
+只剩两个 Mathlib 名字没对上：
+
+| 需要的事实 | 实际存在的引理（实测）|
+|---|---|
+| $\operatorname{map}q_Z\,Z=\bot$ | ✗ 无 `Submodule.map_mkQ_eq_bot`；但 `Submodule.map_mkQ_eq_top` 存在（$=\top$ 版本）|
+| $\operatorname{finrank}(Z\text{ 在 }U'\text{ 中的原像})=\operatorname{finrank}Z$ | ✗ 无 `finrank_submoduleOf`；有 `Submodule.map_comap_subtype`（$\operatorname{map}p.\mathrm{subtype}\,(\operatorname{comap}p.\mathrm{subtype}\,p')=p\sqcap p'$）|
+| 秩-零化度 | ✓ `LinearMap.finrank_range_add_finrank_ker` |
+| 子空间维数公式 | ✓ `Submodule.finrank_sup_add_finrank_inf_eq`（注意**不是** `finrank_sup_add_finrank_inf`）|
 
 **定理 D（维数障碍）**：若 $t>0$ 且 $(S)$ 成立，则 $q>t$。等价地 $q\le t$ ⟹ $(S)$ 失败。
 
