@@ -1,4 +1,9 @@
-r"""**反例（R16）**：阶谱猜想被推翻 —— 在 $q=n-r_1$ 上存在 $(A)\wedge(S)$ 的点。
+r"""**已于 2026-10-30 撤回**：本脚本的 $A$-不变性检查用了**行作用** $\operatorname{row}(v)\cdot A$，
+而 $(A)$ 需要**列作用** $A Z$（$Z$ 的列是基向量）。按列作用重算原实例：
+$\operatorname{rank}[Z,AZR]=2\ne d=1$ ⟹ $(A)$ 不成立 ⟹ 反例无效。
+更正版：[c227b_order_conj_recheck.py](c227b_order_conj_recheck.py)（正确方向，200 个点全为终端阶，无反例）。
+
+**原说明（保留作记录）**：阶谱猜想被推翻 —— 在 $q=n-r_1$ 上存在 $(A)\wedge(S)$ 的点。
 
 构造：$n=4$、$p=2$、$r=1$，取 $r_1=\operatorname{rank}[C;CA]=3$（故 $h=\dim V=1$），
 $V=\operatorname{span}(v)$、$L_0$ 使 $\ker[C;L_0]=V$、且 $Av=\lambda v$（$V$ 是一维不变子空间）。
