@@ -32,3 +32,4 @@
 - lean_scratch/Probe.lean：Mathlib API 探测文件（#check 批量）。
 - lean_scratch/c244_realization_draft.py：路线 04（实现定理）的**未完成**数值验证草稿；定理本身是纸面证明（workspace/q1_true/attempts/04_realization.md），数值验证待补。
 - lean_scratch/c248_A_equiv_tautology.py：想验证 (A) ⟺ A(Z·ker(CAZ)) ⊆ Z，但该式只是 (A) 的定义改写（AZR 就是 A K'），**同义反复**，无可验证内容；未运行。
+- lean_scratch/c257_chartfree_wip.py：chart-free ExistsR 编码的**未完成**实现（专家 QA14 方案）。K/J 的左逆构造与 RQ_W 的秩检查未通过（应为 t=2，得 1），需下一轮调试。
