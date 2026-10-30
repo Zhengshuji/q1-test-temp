@@ -2456,7 +2456,7 @@ $$\boxed{\ \mu=3\ \text{的端到端仍未做成}\ ✗\ ——\ \text{但}\ \mu=
 | A2 | 固定行像：$\pi(\operatorname{row}L_0)\subseteq\mathcal U$ | 仅 $\mathcal U$ |
 | A3 | **固定行相容**：$\pi(\operatorname{row}(L_0A))\subseteq\mathcal U$ | 仅 $\mathcal U$ |
 | A4 | $\mathcal H\subseteq\mathcal J$，$\dim\mathcal H=1$ | 仅 $\mathcal H$ |
-| A5 | $eta(\mathcal H)\subseteq\mathcal U$ | $\mathcal U,\mathcal H$ |
+| A5 | $\beta(\mathcal H)\subseteq\mathcal U$ | $\mathcal U,\mathcal H$ |
 | A6 | $(N)$：$f(\mathcal U)\subseteq q_B(\mathcal U)$ | 仅 $\mathcal U$ |
 | A7 | 提升存在：$\exists$ 4 维 $\mathcal V\subseteq\mathbb C^n$，$\operatorname{row}(L_0)\subseteq\mathcal V$，$\pi(\mathcal V)=\mathcal U$，$\dim(\mathcal V\cap\mathcal J)=1$，且 $(5a)$ | $\mathcal U,\mathcal H$、提升 |
 
@@ -2468,7 +2468,7 @@ A4 只依赖 $\mathcal H$ ✓；A5、A7 依赖两者 ✓ ✓。
 
 ### 57.2 定理（按定义即得 ✓，但要写清 ✓）
 
-$$oxed{\ 	ext{$(3,1)$ 层可行}\iff\mathfrak G_{3,1}:=\{(\mathcal U,\mathcal H)\in\mathfrak A_{3,1}:\ 	ext{格子未被覆盖}\}
+$$\boxed{\ 	ext{$(3,1)$ 层可行}\iff\mathfrak G_{3,1}:=\{(\mathcal U,\mathcal H)\in\mathfrak A_{3,1}:\ 	ext{格子未被覆盖}\}
 earnothing\ }$$
 
 *证明*：(⇐) 若 $(\mathcal U,\mathcal H)\in\mathfrak G_{3,1}$ ✓，由"未被覆盖"存在 $s$ 使 $(5b)$ 成立 ✓，

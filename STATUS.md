@@ -1,4 +1,4 @@
-﻿# 项目现状（一页纸）
+# 项目现状（一页纸）
 
 > 最后更新：2026-10-27。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)。
 
@@ -103,6 +103,9 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 **根目录 [HANDOVER.md](HANDOVER.md)**（2026-10-30，最新）—— 接手先读这一份 ✓。
 更早的：[archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md)、
 [archive/handovers/STATUS_2026-10-26.md](archive/handovers/STATUS_2026-10-26.md)。
+
+**接手者的独立复核**：[archive/handovers/HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md)
+—— 第二任接手者写的"我读懂了什么 / 我独立算了什么 / 10 个疑问 / 下一步建议"，**建议与 HANDOVER.md 一起读**。
 
 ## 7.5 技术报告
 
@@ -211,6 +214,12 @@ $$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面
 >
 > 详见 RCP §80–§82；脚本 `verify_counterexample_final.py`（§81）与
 > `verify_counterexample_certificate.py`（**§82 的可审计证书**：28 个 6 阶子式在**全部提升参数**下恒为零 ✓）。
+
+> ⚠️ **2026-10-30 接手者更正**：§82 的证书脚本有 bug（`lift` 里的 `% 1` 把 `e_i` 打成零 ⟹ 脚本中的 "V" 秩 1
+> ⟹ `0/28` 平凡成立；打印的 `r0` 也是假值）。**反例结论仍然成立**，但证明应换成一行：
+> `rank(A)=2 ⟹ dim π(C^n A)=1 ≤ ρ−1 ⟹ λ=0 处 rank[-LA;CA;C] ≤ 4 < 6 = rank[L;CA;C] ⟹ (5b) 全败`。
+> 详见 [archive/handovers/HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md) §3；
+> 复核脚本 [workspace/review_2026-10-30/verify_handover2_checks.py](workspace/review_2026-10-30/verify_handover2_checks.py)。
 
 ### 12.2 撤回的 ✗（**不要引用**）
 

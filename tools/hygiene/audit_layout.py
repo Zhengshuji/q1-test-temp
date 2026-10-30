@@ -32,7 +32,7 @@ def main():
                 add('布局', f'根目录出现非 md 文件: {f}')
     root_md = sorted(f for f in os.listdir(ROOT) if f.endswith('.md'))
     if root_md != ROOT_MD:
-        add('布局', f'根目录 md 不是约定的 4 个: {root_md}')
+        add('布局', f'根目录 md 不是约定的 {len(ROOT_MD)} 个: {root_md}')
 
     # 2) proof/<claim>/README.md
     for name in sorted(os.listdir('proof')):
@@ -68,7 +68,8 @@ def main():
         add('workspace', '缺 README.md')
     for name in sorted(os.listdir('workspace')):
         p = os.path.join('workspace', name)
-        if os.path.isdir(p) and name not in ('q1_true', 'q1_false', 'inventory'):
+        if os.path.isdir(p) and name not in ('q1_true', 'q1_false', 'inventory') \
+                and not name.startswith('review'):
             add('workspace', f'未登记的方向目录: {name}')
 
     # 7) tools: scripts must live in a category dir

@@ -77,7 +77,7 @@ cond5a = True
 cond5b = 1        # 1 = gcd 的次数 1 ≠ 0 ⟹ (5b) 失败!
 ```
 
-$$oxed{\ 	ext{这不是反例 —— }(5b)\ 	ext{不成立};\ 	ext{采样 3 个 }\lambda\ 	ext{会漏掉非}\lambda\in\{0,\pm1\}	ext{ 的零点}\ }$$
+$$\boxed{\ 	ext{这不是反例 —— }(5b)\ 	ext{不成立};\ 	ext{采样 3 个 }\lambda\ 	ext{会漏掉非}\lambda\in\{0,\pm1\}	ext{ 的零点}\ }$$
 
 **教训（加入纪律）**：
 
