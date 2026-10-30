@@ -113,6 +113,42 @@ e n-r_1$ | 84 | 全成立 | **84**（全成立）|
 **对判定的含义**：顶层（占 $(A)$-可行点的"厚"部分）上，$(S)$ 的判定**只看 $q=n-r_1$**——一个纯整数条件；
 薄层（$r<d$）才是真正需要 $\Theta$ 的地方。
 
+## 商铅笔恒等式与维数障碍（Theorem D，2026-10-30，据专家 QA10 的建议）
+
+记 $S=\mathcal V\cap Z$、$s=\dim S$、$t=\dim(\mathcal V/S)=\dim\mathcal V-s$、$q=n-p-d$。
+
+**引理（商铅笔恒等式）**：在 $(A)$ 下
+$$\operatorname{rank}P_\Theta(\lambda)=d+\operatorname{rank}T_\lambda,\qquad
+T_\lambda:\ \mathcal V/S\to\ker C/Z,\quad T_\lambda(v+S)=(\lambda I-A)v+Z .$$
+
+*证明*：由 $(A)$（$\operatorname{rank}[Z,AZR_Z]=d$）得 $AZR_Z\subseteq\operatorname{im}Z$；
+对 $x\in S$ 有 $x=Z\alpha$、$CAZ\alpha=0$ ⟹ $\alpha=R_Z\beta$ ⟹ $Ax=AZR_Z\beta\in\operatorname{im}Z$。
+于是对 $x\in S$：$(\lambda I-A)x=\lambda x-Ax\in\operatorname{im}Z$ ⟹ $v\mapsto(\lambda I-A)v+Z$ 在 $S$ 上为零，
+下降到 $\mathcal V/S$。而 $P$ 的列是 $(\lambda I-A)\mathcal V$ 与 $Z$，故
+$\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\lambda$ ✓。
+
+**定理 D（维数障碍）**：若 $t>0$ 且 $(S)$ 成立，则 $q>t$。等价地 $q\le t$ ⟹ $(S)$ 失败。
+
+*证明*：$T_\lambda$ 的值域在 $\ker C/Z$（$\dim=q$）里。
+- $q<t$：值域维数 $<t$，$T_\lambda$ 永不单射 ⟹ $\operatorname{rank}P<d+t=h$ ⟹ 失败；
+- $q=t$：方阵，$T_\lambda=\lambda\iota-\bar A$ 且 $\iota$ 可逆 ⟹ $\det T_\lambda=\det\iota\cdot\det(\lambda I-\iota^{-1}\bar A)$
+  是次数 $t>0$ 的**首一**多项式 ⟹ 有复根 ⟹ 该处奇异 ⟹ 失败；
+- $q>t$：无维数障碍。$\square$
+
+**推论（顶层）**：顶层上 $\mathcal V\cap Z=0$ ⟹ $t=\dim\mathcal V=n-r_1$ ⟹ **$q\le n-r_1$ 时 $(S)$ 必失败**。
+
+> **这修正了本文件之前的表述**："顶层失败 $\iff q=n-r_1$" 不完整——失败对所有 $q\le n-r_1$ 都成立；
+> $q>n-r_1$ 才是"可能成立"的区域。我们之前 84 个顶层通过点应全在 $q>n-r_1$，与定理相容。
+
+**实例核对**（[c230](../layer_program/c230_dimension_obstruction.py)，随机 $n=5,6$、$p=1,2$、随机 $\Theta$）：
+$q\le t$ 的 40 个 $(A)$-点：$(S)$ 成立 **0** 个；$q>t$ 的 36 个：$(S)$ 成立 **36** 个 ✓ 与定理一致。
+商铅笔恒等式本身在 P2 例子上逐 $\lambda$ 核对通过（[c229](../layer_program/c229_quotient_pencil.py)）：
+
+| 阶 | $d$ | $t$ | $q>t$ | rank 恒等式 | $(S)$ |
+|---|---|---|---|---|---|
+| $q=4$ | 2 | 4 | 否 | ✓ | 失败 ✓（定理 D 预测）|
+| $q=5$ | 1 | 4 | 是 | ✓ | 成立 ✓ |
+
 ## 公根的两种来源（[c222_root_origin.py](../layer_program/c222_root_origin.py)）
 
 $\lambda_0$ 是公根 $\iff\exists x
