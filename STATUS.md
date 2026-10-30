@@ -177,6 +177,8 @@ ho$ 增长时指数 ✗ |
 
 > **冻结的定理包**：[proof/layer_31_theorems/](proof/layer_31_theorems/README.md)（C.1–C.5 全部假设 + 证明 + 等级 + 独立性 + 精确规格 A1–A7 + 验证矩阵）。
 
+> **专家路线图的完成情况**：[archive/expert_correspondence/ROADMAP_STATUS_2026-10-30.md](archive/expert_correspondence/ROADMAP_STATUS_2026-10-30.md)（QA8 的 6 条 checklist 全部完成 ✓，附五个明确缺口 ✗ 与四步建议）。
+
 > **给专家的最新单文档（反例）**：[archive/expert_correspondence/COUNTEREXAMPLE_2026-10-30_EN.md](archive/expert_correspondence/COUNTEREXAMPLE_2026-10-30_EN.md)（英文、自包含、130 行：不变形式的修正（命题 1、2）、反例实例与直接验证、能/不能settle什么、三处自我更正、四个问题）。
 
 > **最新的进展与计划（给专家）**：[archive/expert_correspondence/PROGRESS_AND_PLAN_2026-10-30_EN.md](archive/expert_correspondence/PROGRESS_AND_PLAN_2026-10-30_EN.md)（英文、自包含、170 行：μ 的 bug 与影响、A1–A7 规格与归约定理、P2 的可判区域与两个完整判定（NO/YES）、三条结构引理、二分猜想的四次检验及"偏弱"说明、开放区域、三步计划、三个问题）。
