@@ -363,7 +363,17 @@ $$\operatorname{im}\bar A\subseteq\operatorname{im}\iota\ (t>0)\ \Rightarrow\ \t
 
 ⟹ **部分相交并不决定成败**：要看 $\bar A$ 在"像落入 $\iota$"的子空间上是否与 $\iota$ 成比例。
 所以 Theorem E 的横截条件是**充分不必要**；Theorem C 的包含条件是**充分**（在 $t>0$ 时）失败。
-**开放**：这两个抽象例子能否被功能可观测的 $(A,C,L_0)$ 实现（R17 只实现了横截那一类；
-"部分相交且失败"的观察者实现已有候选构造，见下）。
+
+**观察者实例**（[c242](../layer_program/c242_partial_intersection.py)）：$n=6$、$p=1$、$C=e_1$、$Ae_6=e_1$（故 $\mathcal V=\operatorname{span}(e_2,e_3,e_4,e_5)$）、
+$Z=\operatorname{span}(e_4,e_5)$（$s=2$、$t=2$、$q=3$）。两种情形都实现了：
+
+| 例 | $Ae_2$ | $Ae_3$ | $\dim(\operatorname{im}\bar A\cap\operatorname{im}\iota)$ | $\bar A\subseteq\iota$？ | $(A)$ | $(S)$ |
+|---|---|---|---|---|---|---|
+| 失败 | $e_2$ | $e_3+e_6$ | **1** | 否 | ✓ | **失败**（gcd 次数 1）|
+| 成立 | $2e_3$ | $e_2+e_6$ | **1** | 否 | ✓ | **成立**（gcd 次数 0）|
+
+⟹ **中间情形在观察者问题里真实存在**，且两种结局都可能。
+**注意**：这两例的 $q=3$ 超过了 $n_0-p=1$（P2 的阶范围之外）；所以它们证明的是"$(A)\wedge(S)$ 的代数结构"层面，
+在 P2 的阶谱框架内是否允许这种 $q$ 仍需按他们的范围约定核对。
 
 
