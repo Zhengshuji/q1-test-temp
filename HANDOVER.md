@@ -258,3 +258,30 @@ $d>p$ 的薄层是难点。**下一步**：薄层的 $(A)$-点构造 → 若能�
 - det 论证必须先确认方阵/宽矩阵（R13）；
 - 随机采样找不到薄集（R14/R15 的失败点都是薄集）；
 - $q=n-r_1$ 是唯一可能被互补障碍挡住的阶。
+
+### 11.6 阶谱猜想的证据（2026-10-30 收尾）
+
+$$\text{可行阶}\ =\ \{n_0-p\}\ \cup\ \{q:\ d\le p,\ q\ne n-r_1\}.$$
+
+| 来源 | 结果 |
+|---|---|
+| P2 例子 | 预测 $\{5\}$ = $\nu_{\min}$ ✓ |
+| R15 例子 | 预测 $\{1\}$ = 实际 ✓ |
+| 随机逐阶（c225）| 53/53 ✓ |
+| 幂零不可观测块（全阶穷举）| 4/4 ✓ |
+| 薄层大搜索（块对角族，675 个 $d>p$ 点）| **0 反例** ✓ |
+
+**待证的核心命题**：薄层 $(A)$-点（$Z\subseteq\mathcal V$ 且 $A$-不变）是否必然谱坏？
+$d=1$ 时单个消失列给 $\operatorname{rank}\le h$，**不足**；$d\ge2$ 需要 $A|_Z$ 的极小多项式论证。**未证** ✗。
+
+### 11.7 关键脚本（回归已跑）
+
+```bash
+python tools/verification/spectral_gcd.py            # gcd 工具自检
+python proof/spectral_locus/verify_smith_check.py    # 点数旁证
+python proof/l0_reduction/verify.py                  # row(C) 归约 100/100
+python proof/layer_program/c206_paper_example.py     # P1 例子
+python proof/layer_program/c209_paper2_example.py    # P2 例子 q0/n0
+python proof/layer_program/c212_allbad_exact.py      # q=4 all-bad、q=5 可行
+python proof/layer_program/c225_order_conjecture.py  # 阶谱 53/53
+```
