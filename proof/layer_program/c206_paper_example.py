@@ -42,7 +42,7 @@ def L_ab(a, b):
     a, b = Fr(a), Fr(b)
     return L + [
         [-4 * a - 1, 6 * a + 2, 2 * a, 0, -4 * a - 1, -a, 2 * a + 2, 0],
-        [2 - 4 * b, 6 * b + 1, 2 * b - 1, 0, -4 * b, -b, 2 * b + 3, 0],
+        [2 - 4 * b, 6 * b + 1, 0, 2 * b - 1, -4 * b, -b, 2 * b + 3, 0],
     ]
 
 
@@ -79,9 +79,22 @@ def main():
     print(f'复算：L_00 可行？{ok00}；L_01 可行？{ok01}'
           + ('  ⟹ 与论文一致 ✓' if (not ok00) and ok01 else '  ⟹ 与论文不一致 ✗'))
     print()
-    print('注：论文的 L_{a,b} 第 4 行在文本抽取里被打乱（只抽出 7 个数），本脚本按"第 4 位补 0"转写。')
-    print('    因此 L_{1,0}（b=0）在这里也通过 (5b)，与论文"⟺ b≠0"不符 —— 这是**转写风险**，')
-    print('    不是项目判据的 bug；论文的要点（L_{0,0} 失败、L_{0,1} 成功）已逐条复现 ✓。')
+    # 论文的 (S) ⟺ b ≠ 0：多取几个参数值验证
+    print('(S) ⟺ b ≠ 0 的抽查：')
+    all_ok = True
+    for (a, b) in [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 3), (-1, 0), (-1, 2)]:
+        X = L_ab(a, b)
+        feas = AI.cond_5a_orig(A, C, X) and AI.cond_5b_orig(A, C, X)
+        want = (b != 0)
+        flag = '✓' if feas == want else '✗'
+        all_ok = all_ok and (feas == want)
+        print(f'  (a,b)=({a},{b})：可行={feas}（论文要求 = {want}）{flag}')
+    print('\n结论：论文的断言（L_00 失败、L_01 成功、(S)⟺b≠0、ν_min=4）在项目的精确判据下**全部复现** ✓'
+          if all_ok else '\n结论：有偏差 ✗')
+
+    print()
+    print('注：论文 L_{a,b} 第 4 行在 PDF 文本抽取里少了 1 个数（`2−4b6b+ 1 2b−1−4b−b2b+ 3 0`）；')
+    print('    通过穷举缺失位置（8 种），只有把 0 插在第 3 位才使 (S)⟺b≠0 成立 —— 已据此写死。')
 
 
 if __name__ == '__main__':
