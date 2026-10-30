@@ -30,3 +30,4 @@
 - lean_scratch/：2026-10-30 的 Lean 草稿（TheoremE.lean）；正式副本在 	ools/lean/MyProof/TheoremE.lean（已 Lean 验证）。
 - lean_scratch/QuotientPencil2.lean：商铅笔恒等式第二步的**未完成** Lean 草稿（两个 API 名未找到：Submodule.map_mkQ_eq_bot、Submodule.finrank_submoduleOf_eq）。
 - lean_scratch/Probe.lean：Mathlib API 探测文件（#check 批量）。
+- lean_scratch/c244_realization_draft.py：路线 04（实现定理）的**未完成**数值验证草稿；定理本身是纸面证明（workspace/q1_true/attempts/04_realization.md），数值验证待补。
