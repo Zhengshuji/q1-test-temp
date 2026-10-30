@@ -72,6 +72,24 @@ $(\Rightarrow)$：$\operatorname{rank}P(\lambda)=h$ 对所有 $\lambda\in\mathbb
 **为什么不用 Bézout 证书**：$\gcd(f_1,\dots,f_s)=1$ 的 Bézout 系数 $a_i$（$\deg a_i<\deg f_i$）次数有经典界，
 但极大子式的个数 $s=\binom{m}{h}$ 可能指数大 ⟹ 证书**不是多项式大小**。Smith 证书只有 $n^2+m^2$ 个多项式 ✓。
 
+### 引理 3′（次数界）—— **状态：未证**
+
+**陈述**：设 $P(\lambda)=P_0+\lambda P_1$（$\deg\le1$，$n\times m$），Smith 形式为 $\operatorname{diag}(I_h,0)$。
+则存在幺模 $U,V$ 使 $UPV=\operatorname{diag}(I_h,0)$ 且 $\deg U,\deg V\le(n+m)^2$。
+
+**依据**：标准 Smith 算法（逐次 GCD 消元）的次数估计；$\deg P\le1$、不变因子全为 $1$ 时增长最慢。
+
+**缺口（如实记录）**：本项目**尚未独立证明**。需要 (a) 算法正确性（标准结果），(b) 每步次数增长的核算。
+这是 $\exists\mathbb R$ 证明的**唯一**剩余缺口。
+
+### 已证的子情形：$n=h$（方铅笔）**不需要** Smith 证书
+
+当 $P$ 是**方阵**（$n=h$，即 $r_1=d$）时，$(S)\iff\det P(\lambda)$ 是**非零常数**（$h+1$ 个多项式等式）✓ [已证]。
+一般情形（$n>h$ 的"高"铅笔或 $N_c>h$ 的"宽"铅笔）需要 $\gcd$ 全部 $h\times h$ 极大子式 $=1$，
+子式个数 $\binom{n}{h}$ / $\binom{N_c}{h}$ 可能指数大 ⟹ 才需要 Smith 证书（多项式大小）。
+这与 [proof/h_bound](../h_bound/README.md) 的"顶层定律"一致：顶层（$\mathcal V\cap Z=0$，$h=N_c$）结构简单，
+难度集中在薄层。
+
 **定理（Phase I）**：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$。
 
 *编码*：变量 = $\Theta$、辅助 $Z'$（$d\times n$，编码 $\operatorname{rank}Z=d$）、$R$（编码 $\operatorname{im}R=\ker(CAZ)$，按 $r=\operatorname{rank}(CAZ)$ 分层）、
