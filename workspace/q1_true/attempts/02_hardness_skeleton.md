@@ -24,6 +24,16 @@ $$f_1(\Theta,\lambda)=\lambda+a(\Theta),\qquad f_2(\Theta,\lambda)=\lambda b(\Th
 **可满足性的普查**（随机 $n=4,p=1,r=1$）：$(\dim V,\dim\ker[C;L_0],\ker[C;L_0]\subseteq V)$ 的分布
 为 $(2,2,\text{否})$：595、$(3,2,\text{是})$：1（596 个实例）——即**一般情形 $Z\not\subseteq V$**。
 
+### Stage 2 的部分刻画（已核验）
+
+1. $V=\ker[C;CA]$、$Z=\ker[C;L_0]$；两者都含于 $\ker C$。
+2. **$Z\subseteq V\iff\operatorname{row}[C;CA]\subseteq\operatorname{row}[C;L_0]$**
+   （等价地 $\operatorname{rank}[C;CA;L_0]=\operatorname{rank}[C;L_0]$）—— **[精确验证 300/300]**。
+   ⟹ 我们可以**通过选 $L_0$ 来控制 $Z\subseteq V$**（例如取 $L_0$ 含 $CA$ 的行模 $C$ 的分量）。
+3. 铅笔的 $\lambda$-部分是 $[V\mid0]$；$A$ 只通过 $AV=B$ 进入，$V$ 列满秩时**恒可解**。
+⟹ **可控的自由度**：$(V,Z)$ 的包含关系、$B$、以及 $Z$ 在 $\ker[C;L_0]$ 里的 $d$ 维子空间（$W$）。
+**不可控**：$V$ 必须恰是 $\ker[C;CA]$（不是任意子空间）。
+
 ## 进展
 
 - 骨架成形：Stage 1 的基元（双线性）与 Stage 2 的自由度（$A$ 可解 $AV=B$）都已明确；
