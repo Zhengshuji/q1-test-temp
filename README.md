@@ -17,18 +17,20 @@ $$(5a)\ \operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\ma
 
 ---
 
-## 2. 当前图景（一句话）
+## 2. 当前图景（一句话，2026-10-30 更新）
 
-$$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(T,B,U_0)\ \text{已可算}\ }$$
+> **刻画已完成（文献）**：Fernando 2026 两篇（[P1] arXiv:2609.33615、[P2] arXiv:2609.37992）给出**逐阶完整刻画**：
+> 阶谱 $\Sigma_{FO}\subseteq[q_0,n_0-p]$、每阶充要条件、$\nu_{\min}=\min\Sigma_{FO}$、构造；$q_0=\sum_j\eta_j$ 多项式可算。
+> 其中 P2 Thm 5 的 $\exists Z$ **就是**本项目的 $\exists(\mathcal U,\mathcal H)$（换坐标）。
+> 对照：[literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
 
-- **$\rho$ 一侧（$(5a)$）** = "包含 $U_0$ 的最小 $(T,B)$-不变子空间"，即 $P$。
-  **已解决**：递归定理 + $O(n^4)$ 算法 + Lean 验证 ⟹ [proof/p_is_polynomial/](proof/p_is_polynomial/README.md)。
-- **$c$ 一侧与可达性（$(5b)$）** = 哪些 $(\rho,c)$ 真有解。**开放**，这就是 $q1$ 的唯一真问题。
-  - 顶层 $\rho=d$：$(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测** ⟹ [proof/top_layer_observability/](proof/top_layer_observability/README.md)
-  - $\rho=d_0{+}1$ 层：二次型判据 ⟹ [proof/rho1_layer/](proof/rho1_layer/README.md)
-  - $\rho=0$ 层：$\mathcal V\subseteq\mathcal J$ ⟹ [proof/rho0_layer/](proof/rho0_layer/README.md)
+$$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}\ \text{——这就是 }q1\ }$$
 
-**已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约（[archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md)）。
+- **已被文献解决（不要重复"证明"）**：存在性、阶谱、逐阶充要、最小阶 = 最小谱可行阶、构造、$q_0$。
+- **本项目的既有结果**（写作时必须降级为"对接/重新发现"，引用 P1/P2）：$\rho_{ci}=P(T,B,U_0)$（弱于 $q_0$）、
+  层分解 $(\rho,c)$、格判据 C.1–C.5（Thm 5 的特例）、$\tau$ 消除（同 Thm 6 的 gcd 检验）。
+- **可能独有**（先查文献再声称）：秩屏障 $\rho\le\min_\lambda r(\lambda)$、$\exists\mathbb R$ 框架、$d=4$ 的有限性观察。
+- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约、**"可控性"刻画**（$\beta(\mathcal H)\subseteq B$ 恒为零）。
 
 ---
 
@@ -97,6 +99,7 @@ $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ �
 
 ## 专家问答
 
+- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md) —— **最新**（英文、自包含、无链接）：项目现状 + 文献裁决（P1/P2 已完成刻画）+ 唯一靶子 DEC-$\Theta$ + 研究计划 + 5 个问题。
 - [archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md) —— 提问 + 专家回复 + 更正记录（含 R4"多项式"说法的重要更正）。
 
 ## 技术报告

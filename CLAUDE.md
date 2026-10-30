@@ -55,11 +55,21 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 
 ## 3. 当前主线（写文档前先对齐）
 
-$$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(T,B,U_0)\ \text{已可算}\ (O(n^4))\ }$$
+> **2026-10-30 定位更新（最重要的一条）**：本项目的"刻画"目标**已被文献完成**。
+> [P1] arXiv:2609.33615 与 [P2] arXiv:2609.37992（Fernando, 2026-09）给出**逐阶完整刻画**：
+> 阶谱 $\Sigma_{FO}(L)\subseteq[q_0,\,n_0-p]$、每阶充要条件（P2 Thm 5 的 $\exists Z$；Thm 6 的图卡 $Z_I(\Theta)$：
+> $q$ 阶观测器存在 $\iff\exists$ 图卡与 $\Theta$ 使 $(14a)(14b)$）、$\nu_{\min}=\min\Sigma_{FO}$、以及构造。
+> 其中 $\exists Z$ 判据**就是**本项目的 $\exists(\mathcal U,\mathcal H)$（换坐标）；$q_0=\sum_j\eta_j$ 也是多项式。
+> 对照见 [literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
 
-- **已解决**：算术侧 $\rho_{ci}=P(T,B,U_0)$（[proof/p_is_polynomial/](proof/p_is_polynomial/README.md)）。
-- **开放**：$(5b)$ 决定的**可达集** $\{(\rho,c)\}$ ⟹ $q1$ 的唯一真问题（[docs/05](docs/05_open_questions.md) Q1）。
-- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP（[archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md)）、**"可控性"刻画**（[proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8：输入 $\beta(\mathcal H)\subseteq B$ 恒为零）。
+$$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}\ \text{——即 }q1\ }$$
+
+- **已由文献解决（不要再"证明"）**：存在性、阶谱、逐阶充要、最小阶 = 最小谱可行阶、构造；
+  以及 $q_0=\sum_j\eta_j$（$(A)$ 侧的最小维数，多项式）。
+- **本项目的既有结果**（一律**降级**为"对接/重新发现"，写作时必须引用 P1/P2）：
+  $\rho_{ci}=P(T,B,U_0)$（弱于 $q_0$）、层分解 $(\rho,c)$、格判据 C.1–C.5（Thm 5 的特例）、$\tau$ 消除（同 Thm 6 的 gcd 检验）。
+- **可能独有**（需先查文献再声称）：秩屏障 $\rho\le\min_\lambda r(\lambda)$；$\exists\mathbb R$ 框架；$d=4$ 的有限性观察。
+- **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP、**"可控性"刻画**（$\beta(\mathcal H)\subseteq B$ 恒为零）。
 
 ---
 

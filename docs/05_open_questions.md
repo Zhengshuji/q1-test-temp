@@ -6,6 +6,14 @@
 
 ## Q1（主问题）· 可达性的复杂度
 
+> **2026-10-30 定位更新**：$q_{\min}$ 的**刻画**已由文献完成（[P1] arXiv:2609.33615、[P2] arXiv:2609.37992）：
+> 阶谱 $\Sigma_{FO}\subseteq[q_0,n_0-p]$、每阶充要（P2 Thm 5 的 $\exists Z$；Thm 6 的图卡 $Z_I(\Theta)$）、$\nu_{\min}=\min\Sigma_{FO}$。
+> **本项目唯一还开放的问题**（= $q1$）：
+> $$\textbf{DEC-}\Theta:\quad \text{给定 }(A,C,L)\ \text{与阶 }q,\ \text{判定 }\exists\ \text{图卡 }I,\ \Theta\in\mathbb R^{d(m_L-d)}\ \text{使 }(14a)(14b)\ \text{成立}$$
+> 这是**图卡 × 半代数**的可行性问题：多项式 ⟹ $q1$ = 假；$\exists\mathbb R$-hard ⟹ $q1$ 强 hard。
+> 现状：两篇论文只给存在性刻画、只在例子中精确求值；**复杂度类无人给出**（[docs/07 §5.2](07_literature_review.md)）。
+> 下面的旧文字保留作历史；"$\rho,c$ 层程序"已被 P2 Thm 9 覆盖（写作时必须引用）。
+
 $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(\mathcal V)=\rho,\ c(\mathcal V)=c,\ (5a)\wedge(5b)"\text{ 的复杂度？}$$
 
 **已证可判的层**：$\rho=0$（B.3）、$\rho=d$（B.2）、以及 $\mathcal V=\mathbb C^n$ 的可行性（B.4）。

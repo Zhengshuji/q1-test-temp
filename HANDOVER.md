@@ -11,9 +11,15 @@
 
 ---
 
-## 0. 一句话现状
+## 0. 一句话现状（**2026-10-30 定位更新**）
 
-$$\boxed{\ q1\ \textbf{仍开放};\qquad \text{算术侧已解决};\qquad (3,1)\ \text{层的格子级理论站得住、层级别无定理}\ }$$
+$$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }q_{\min}\ \text{的\textbf{刻画}已由 Fernando 2026 两篇完成（[P1] 2609.33615、[P2] 2609.37992）};\qquad \text{唯一剩下的靶子 = 复杂度}\ }$$
+
+- 文献的刻画：阶谱 $\Sigma_{FO}\subseteq[q_0,n_0-p]$、每阶充要（P2 Thm 5 的 $\exists Z$ = 本项目的 $\exists(\mathcal U,\mathcal H)$）、
+  $\nu_{\min}=\min\Sigma_{FO}$、构造；$q_0=\sum_j\eta_j$ 多项式。对照见
+  [literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
+- 本项目的旧结果（$\rho_{ci}$、层分解、格判据、$\tau$ 消除）一律**降级为对接/重新发现**，写作时引用 P1/P2。
+- **唯一开放**：$\exists\Theta$（图卡 × 半代数）的判定复杂度 = $q1$。
 
 ---
 
@@ -66,7 +72,7 @@ $d=\dim X$。层号 $q=\rho+c$，其中 $\rho=\dim\pi(\mathcal V)$、$c=\dim(\ma
 
 | 问题 | 说明 |
 |---|---|
-| **$q1$** | 判定 $(\rho,c)$ 可达性的复杂度；若多项式 ⟹ $q1$ 假；若 $\exists\mathbb R$-hard ⟹ $q1$ 强 hard |
+| **$q1$** | **DEC-$\Theta$**：给定 $(A,C,L)$ 与阶 $q$，判定 $\exists$ 图卡 $I$、$\Theta\in\mathbb R^{d(m_L-d)}$ 使 P2 的 $(14a)(14b)$ 成立。多项式 ⟹ $q1$ 假；$\exists\mathbb R$-hard ⟹ $q1$ 强 hard。**这是现在唯一的问题**。 |
 | **$d=4$ 的谱步** | 2026-10-30 已推进：$\dim B=1$ 时可行 $\varphi$ **至多 2 个**（转移映射），批量 12 例全部落定；仅"二次域候选"未实现 ✗ | `proof/layer_program/SPECTRAL_STEP_DESIGN.md` |
 | **EDCI**（定维数条件不变子空间存在性）| 只表述清楚，**未解**；见 `proof/layer_31_theorems/edci.md` |
 | 层级别判定 | 无定理（只有格子级 + 若干区域）|
