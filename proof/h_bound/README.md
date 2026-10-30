@@ -83,6 +83,29 @@ $(3I-A)\mathcal V=\operatorname{span}(e_2,e_3)$，加 $Z$ 仍是 $\operatorname{
 **注意**："$Z\subseteq\mathcal V$ 且 $A$-不变 ⟹ 失败"**没有**被证明；上例的失败来自"特征方向未被覆盖"，
 而不是单凭不变性。R14/R15 的族里 $(A)$ 恰好只对不变 $Z$ 成立，所以才看起来像"不变性导致失败"。
 
+## 顶层定律（定理 + 数据，2026-10-30）
+
+**定理**：在**顶层**（$\operatorname{rank}(CAZ)=d$）上，
+$$\mathcal V\cap Z=0,\qquad h=\operatorname{rank}[\mathcal V\mid Z]=N_c=(n-r_1)+d .$$
+*证明*：若 $0\ne z\in\mathcal V\cap Z$，则 $CAz=0$ ⟹ $\operatorname{ord}(CAZ)<d$，矛盾 ⟹ $\mathcal V\cap Z=0$ ⟹ $h=\dim\mathcal V+d=N_c$ ✓。
+
+**推论**：顶层上"互补" $\iff h=n-p\iff N_c=n-p\iff q=n-r_1$。于是
+- 若 $q=n-r_1$：顶层**整个**落在互补位置 ⟹ 由互补障碍定理，$(S)$ 在顶层**处处失败**；
+- 若 $q\ne n-r_1$：顶层不是互补 ⟹ 由互补障碍定理不能结论；若 $A$ 在 $\mathcal V$ 里没有特征向量，则 $(S)$ 在顶层**成立**。
+
+**数据**（随机 $n=5,6$、$p=1,2$、全部 $q$、只取顶层点）：
+
+| $q$ 与 $n-r_1$ | 点 | $(A)$ | $(S)$ |
+|---|---|---|---|
+| $q=n-r_1$ | 104 | 全成立 | **0**（全失败）✓ 与定理一致 |
+| $q\ne n-r_1$ | 84 | 全成立 | **84**（全成立）|
+
+⟹ **"顶层上 $(S)$ 失败 $\iff q=n-r_1$"**（在"$A$ 在 $\mathcal V$ 内无特征向量"的随机样本里 188/188 成立）。
+注意这与 R14/R15 不矛盾：那些失败点**不在顶层**（$r=\operatorname{rank}(CAZ)<d$）。
+
+**对判定的含义**：顶层（占 $(A)$-可行点的"厚"部分）上，$(S)$ 的判定**只看 $q=n-r_1$**——一个纯整数条件；
+薄层（$r<d$）才是真正需要 $\Theta$ 的地方。
+
 ## 公根的两种来源（[c222_root_origin.py](../layer_program/c222_root_origin.py)）
 
 $\lambda_0$ 是公根 $\iff\exists x\ne0$：$(\lambda_0I-A)\mathcal V x_{\mathcal V}+Zx_Z=0$。按 $x_Z$ 分两类：
