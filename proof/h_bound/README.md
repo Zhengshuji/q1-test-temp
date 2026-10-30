@@ -351,15 +351,19 @@ $$\operatorname{im}\bar A\subseteq\operatorname{im}\iota\ (t>0)\ \Rightarrow\ \t
 **精确判据**（等价于 $(S)$ 本身）：$(S)$ 成立 $\iff$ 不存在 $x\ne0$ 使 $\bar A(x)\parallel\iota(x)$
 （因为 $T_\lambda x=0\iff\bar A(x)=\lambda\iota(x)$，而 $\iota$ 单射故 $\lambda$ 由 $x$ 定）。
 
-**两个抽象例子**（$t=2$、$q=3$、$\iota(x_1,x_2)=(x_1,x_2,0)$）：
+**两个抽象例子**（$t=2$、$q=3$、$\iota(x_1,x_2)=(x_1,x_2,0)$；[c241](../layer_program/c241_abstract_examples.py) 精确核对）：
 
-| $\bar A(x_1,x_2)$ | $\operatorname{im}\bar A\cap\operatorname{im}\iota$ | $(S)$ | 说明 |
+| $\bar A(x_1,x_2)$ | $\operatorname{im}\bar A\cap\operatorname{im}\iota$ | $(S)$ | 原因 |
 |---|---|---|---|
-| $(x_1,\,0,\,x_2)$ | $\operatorname{span}(e_1)\ne0$（部分相交）| **成立** | $T_\lambda=((\lambda-1)x_1,\ \lambda x_2,\ -x_2)$ 恒单射 |
-| $(x_1,\,x_2,\,x_2)$ | $\operatorname{span}(e_1)\ne0$（部分相交）| **失败** | $\lambda=1$、$x=(1,0)$ 给 $T_1 x=0$ |
+| $(x_1,\,0,\,x_2)$ | $\operatorname{span}(e_1)\ne0$ | **失败**（gcd 次数 1）| $\lambda=1$、$x=(1,0)$ 给 $T_1x=0$ |
+| $(x_2,\,2x_1,\,x_2)$ | $\operatorname{span}(e_2)\ne0$ | **成立**（gcd 次数 0）| $\lambda x_1=x_2$、$\lambda x_2=2x_1$、$x_2=0$ 无 $x\ne0$ 解 |
+
+> **更正**（2026-10-30）：本表最初把 $(x_1,0,x_2)$ 写成"成立"，是漏看了 $x_2=0$ 的方向（$T_1(x_1,0)=0$）。
+> 精确复核后改为"失败"，并补上真正成立的例子 $(x_2,2x_1,x_2)$。
 
 ⟹ **部分相交并不决定成败**：要看 $\bar A$ 在"像落入 $\iota$"的子空间上是否与 $\iota$ 成比例。
 所以 Theorem E 的横截条件是**充分不必要**；Theorem C 的包含条件是**充分**（在 $t>0$ 时）失败。
-**开放**：这两个抽象例子能否被功能可观测的 $(A,C,L_0)$ 实现（R17 只实现了横截那一类）。
+**开放**：这两个抽象例子能否被功能可观测的 $(A,C,L_0)$ 实现（R17 只实现了横截那一类；
+"部分相交且失败"的观察者实现已有候选构造，见下）。
 
 
