@@ -1,44 +1,47 @@
-# 方阵情形：$h=n-p$ 时 $(S)$ 必失败（**更正版 2026-10-30**）
+# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
 
-> 本文件原先把结论写成"若 $h=n-p$ 则 $(S)$ 失败"（无条件），并推出"可行 $\Rightarrow h<n-p$"。
-> **那是错的**：只对**方阵情形**（铅笔列数 $=(n-r_1)+d=h$）成立。
-> 宽矩阵情形 [$h=n-p$ 但列数更多] 有反例：[c217_wide_counterexample.py](../layer_program/c217_wide_counterexample.py)（$n=5,p=1,q=2$，$h=4=n-p$、列数 5，精确 $(S)$ 成立）。
-> 反例登记：[proof/refuted/README.md](../refuted/README.md) **R13**。
+> 本文件经历过一次更正：原先把结论写成"$h=n-p\Rightarrow(S)$ 失败"（无条件），**错了**；
+> 宽矩阵反例见 [proof/refuted/README.md](../refuted/README.md) **R13**。
+> 正确的形式是下面的"互补障碍"，它要求**同时**满足列数 $N_c=h$ 与 $h=n-p$。
 
 ## 记号
 
-$L$ 为 $q$ 行的增广、$\operatorname{rank}[C;L]=p+q$（P2 的假设，[../l0_reduction/README.md](../l0_reduction/README.md) 可保证），
-$d=n-p-q$，$Z$ 的列张成 $\ker[C;L]$，$V$ 的列张成 $\ker[C;CA]$（$\dim=n-r_1$），
-$h=\operatorname{rank}[V\mid Z]$，$P(\lambda)=[(\lambda I-A)V\mid Z]$，列数 $N_c=(n-r_1)+d$。
+$L$ 为 $q$ 行增广、$\operatorname{rank}[C;L]=p+q$（P2 的假设，[../l0_reduction/README.md](../l0_reduction/README.md) 可保证），
+$d=n-p-q$，$Z$ 的列张成 $\ker[C;L]$，$V$ 的列张成 $\ker[C;CA]$（$\dim n-r_1$），
+$h=\operatorname{rank}[V\mid Z]$，铅笔 $P(\lambda)=[(\lambda I-A)V\mid Z]$，列数 $N_c=(n-r_1)+d$。
 
-## 定理（方阵情形）
+## 定理（互补障碍）
 
-**若 $N_c=h=n-p$ 且 $\dim V\ge1$，则 $(S)$ 失败**（对任意满足 $(A)$ 的 $Z$）。
+**若 $V\cap Z=0$ 且 $V+Z=\ker C$（即 $\ker C=\mathcal V\oplus Z$）且 $\dim V\ge1$，则 $(S)$ 失败**（对满足 $(A)$ 的 $Z$）。
+
+注意这两个条件是 $N_c=h$（即 $V\cap Z=0$）与 $h=n-p$（即 $V+Z=\ker C$）的合取；由 $d=r_1-p$ 得它只在 $q=n-r_1$ 时可能发生。
 
 *证明*：
-1. $P(\lambda)$ 的列全在 $\ker C$ 里：$C(\lambda I-A)V=\lambda CV-CAV=0$、$CZ=0$ ⟹ $\operatorname{col}P\subseteq\ker C$，$\dim\ker C=n-p=h$。
-2. 取坐标使 $\ker C=\operatorname{span}\{e_1,\dots,e_h\}$：$P$ 的后 $p$ 行全零 ⟹ 非零的 $h\times h$ 子式只能取前 $h$ 行。
-3. 由 $N_c=h$，$P$ 在 $\ker C$ 基下是**方阵** $\tilde P(\lambda)$，唯一的极大子式是 $\det\tilde P(\lambda)$。
-4. $\det\tilde P$ 的 $\lambda$-次数 $=n-r_1=\dim V\ge1$（$\lambda$ 只在前 $n-r_1$ 列），
-   首项系数 $=\det[V\mid Z]\ne0$（$h=\operatorname{rank}[V\mid Z]=N_c$）⟹ **非常数** ⟹ 有复根 ⟹ 秩降 ⟹ $(S)$ 失败 ✓。∎
+1. $P(\lambda)$ 的列全在 $\ker C$ 里（$C(\lambda I-A)V=\lambda CV-CAV=0$、$CZ=0$）。
+2. $\ker C=\mathcal V\oplus Z$ 且 $N_c=h=\dim\ker C$ ⟹ 取 $\ker C$ 的基，$P$ 是**方阵** $\tilde P(\lambda)$（$h\times h$），唯一极大子式是 $\det\tilde P(\lambda)$。
+3. $\det\tilde P$ 的 $\lambda$-次数 $=n-r_1=\dim V\ge1$，首项系数 $=\det[V\mid Z]\ne0$ ⟹ **非常数** ⟹ 有复根 ⟹ 秩降 ⟹ $(S)$ 失败。∎
 
-**推论（仅限方阵情形）**：在该情形下可行 $\Rightarrow$ 不可能；即该阶恒不可行。
+## 宽矩阵数据（[c218_wide_case.py](../layer_program/c218_wide_case.py)，随机 $n=5,6$、$p=1,2$、所有 $q$）
 
-## 为什么宽矩阵情形失效
+| 情形 | 采样 | $(S)$ 成立 |
+|---|---|---|
+| **方阵**（$N_c=h$）且 $h=n-p$ | 88 | **0** ← 定理 |
+| 方阵且 $h<n-p$ | 54 | 54 |
+| 宽（$N_c>h$），$h=n-p$ | 114 | 114 |
+| 宽，$h<n-p$ | 2 | 2 |
 
-当 $N_c>h$ 时，极大子式是 $h\times h$ 的**子矩阵**行列式（可能多个、次数更低），
-它们的 gcd 可以是常数 —— 于是 $(S)$ 能成立。反例见 R13。
+即：在这些采样里，**唯一的谱障碍就是"互补"情形**；其余情形 $(S)$ 都成立。
+（这是 `[精确验证]`，不是证明；"其余情形恒成立"未证。）
 
 ## 实例
 
-- **P2 例子 $q=4$**：$n=8,p=2,q=4$，$n-r_1=4$，$d=2$ ⟹ $N_c=6=h=n-p$ ✓ **方阵** ⟹ 定理适用 ⟹ $(S)$ 必失败；
+- **P2 例子 $q=4$**：$n=8,p=2,q=4$，$n-r_1=4$ ⟹ $q=n-r_1$，且 $N_c=6=h=n-p$ ⟹ **互补障碍** ⟹ $(S)$ 必失败；
   配合 [c216_rdivisor.py](../layer_program/c216_rdivisor.py)（$r<d$ 除子上 $(A)$ 0/240），得 $q=4$ 的 all-bad 是确定的 ✓。
-- **P2 例子 $q=5$**：$N_c=5=h<6$ ⟹ 非方阵，不受限（且确实可行）✓。
-- **宽矩阵反例**（R13）：$n=5,p=1,q=2$，$h=4=n-p$、$N_c=5$ ⟹ $(S)$ 成立 ✓ 与定理不矛盾（$N_c\ne h$）。
+- **P2 例子 $q=5$**：$q\ne n-r_1$ ⟹ 不可能是互补情形 ⟹ 无障碍（且确实可行）✓。
 
 ## 状态
 
-- 定理：**[已证-纸面]**（方阵情形，本文件 §定理）。
-- 反例：**[精确验证]**（R13，[c217](../layer_program/c217_wide_counterexample.py)）。
-- "可行 $\Rightarrow h<n-p$"：**已推翻**（宽矩阵情形），登记 R13。
-- P2 例子 $q=4$ 的 all-bad：**[精确验证]**（方阵定理 + $r<d$ 除子扫描）。
+- 定理（互补障碍）：**[已证-纸面]**（方阵 + 互补，本文件）。
+- 宽矩阵：**[精确验证 114/114 通过]**；"宽矩阵恒通过"是**猜想**，未证。
+- "可行 $\Rightarrow h<n-p$"：**已推翻**（R13）。
+- 推论：**只有阶 $q=n-r_1$ 可能被互补障碍挡住**（因为 $d=r_1-p$ 是唯一的相容条件）。
