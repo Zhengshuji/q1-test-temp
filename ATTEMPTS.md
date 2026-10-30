@@ -68,3 +68,4 @@
 | L2 | 相邻问题的 NP-hardness | [literature/notes/LITERATURE_COMPLEXITY.md](literature/notes/LITERATURE_COMPLEXITY.md) | 2026-10-24 |
 | L3 | cover 问题 | [literature/notes/LITERATURE_COVER.md](literature/notes/LITERATURE_COVER.md) | 2026-10-24 |
 | L4 | 待补：Emre–Hautus 1980 | — | 待读 |
+| q1_true | [03_hardness_pencil.md](workspace/q1_true/attempts/03_hardness_pencil.md) | 2026-10-30 | 已放弃 | 抽象矩形铅笔 rank-drop 多项式可判，不能作为硬度中间问题；硬度须来自实现约束 |
