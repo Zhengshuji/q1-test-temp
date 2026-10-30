@@ -283,7 +283,7 @@ python tools/hygiene/audit_retractions.py   # 0 处（RC=0）
 | **Phase I 完成** | $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$：Smith 证书（$UPV=\operatorname{diag}(I_h,0)$、$\det\ne0$）+ $Z$-表述（不枚举图卡）+ 谱量词消去 | [proof/spectral_locus/](proof/spectral_locus/README.md) |
 | **互补障碍（定理）** | $\ker C=\mathcal V\oplus Z$ ⟹ 谱条件必失败；只在 $q=n-r_1$ 可能发生 | [proof/h_bound/](proof/h_bound/README.md) |
 | **顶层定律** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、$h=N_c$；谱条件失败 $\iff q=n-r_1$（数据 188/188）| 同上 |
-| **阶谱猜想** | 可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$（P2/R15 吻合、随机 53/53）| 同上、[c225](proof/layer_program/c225_order_conjecture.py) |
+| **阶谱"猜想"**（**已被 R16 推翻**）| 曾断言可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$；反例：$q=n-r_1$ 在 $h=d=1$、$Z=\mathcal V$ 时可以**可行**（[R16](proof/refuted/README.md)、[c227](proof/layer_program/c227_order_conj_refute.py)）。证据仍说明"多数情形如此" | 同上、[c225](proof/layer_program/c225_order_conjecture.py) |
 | **公根两型** | 结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值；P2 $q=4$ 的 4 个根全是耦合型）| 同上、[c222](proof/layer_program/c222_root_origin.py) |
 | **已推翻（登记）** | R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
 | **Phase III（进行中）** | 两段式骨架；Stage 2：$Z\subseteq\mathcal V\iff\operatorname{row}[C;CA]\subseteq\operatorname{row}[C;L_0]$（300/300）；薄层（$d>p$）是缺口 | [L5](workspace/q1_true/attempts/02_hardness_skeleton.md) |

@@ -121,4 +121,21 @@ $n=5$、$p=1$、$C=e_1$、$L_0=e_5$、$A$：$e_1\mapsto e_2$、$e_2\mapsto e_4$�
 **结论**：功能可观测前提下 $(S)$ 也会在非互补位置失败 ⟹ 该版本猜想被推翻。
 **附带现象**：此例 $q_{\min}=n_0-p=1$，而**所有中间阶全部 all-bad**。
 
+## R16 · 阶谱猜想（**错误**：$q=n-r_1$ 也可以可行）
+
+**陈述（被推翻）**：可行阶 $=\{n_0-p\}\cup\{q:\ d\le p,\ q\ne n-r_1\}$（功能可观测前提下）。
+
+**反例**（[../layer_program/c227_order_conj_refute.py](../layer_program/c227_order_conj_refute.py)，固定种子可复现）：
+$n=4$、$p=2$、$r=1$，$A=\begin{pmatrix}1&-1&0&1\\0&-1&0&-1\\0&0&0&0\\-1&1&1&0\end{pmatrix}$、
+$C=\begin{pmatrix}0&-1&0&0\\1&-1&0&0\end{pmatrix}$、$L_0=[0,0,0,1]$。
+则 $r_1=3$（$h=\dim\mathcal V=1$）、$n-r_1=1$、$n_0=4$（$n_0-p=2$）、**功能可观测** ✓。
+取 $q=1=n-r_1$、$Z=\mathcal V=\operatorname{span}(e_3)$（$A$-不变）：
+$(A)$ 成立（$CAZ=0$、$AZR=Av=\lambda v$）、$(S)$ 成立（$P(\lambda)=[(\lambda-\lambda_0)v\mid v]$ 的列空间恒为 $\mathcal V$，$h=1$）。
+⟹ **$q=n-r_1$ 可行**，而 $q\ne n_0-p$ ⟹ 猜想的"$q=n-r_1$ 不可行"错误 ✗。
+
+**机制**：这里 $h=d=1$（$Z=\mathcal V$），互补条件 $N_c=h=n-p$ 不成立（$h=1<n-p=2$），
+所以互补障碍不适用；而 $Z=\mathcal V$ 时 $(S)$ **可以**成立（与 R14/R15 的 $Z\subsetneq\mathcal V$ 情形相反）。
+
+**降级**：阶谱猜想改为**经验观察**（不再是可靠结论）；"顶层定律"（$\operatorname{rank}(CAZ)=d$ 时失败 $\iff q=n-r_1$）**不受影响**（那里的 $Z$ 不在 $\mathcal V$ 内）。
+
 
