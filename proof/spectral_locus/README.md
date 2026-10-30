@@ -9,18 +9,28 @@
 > 其中 $Z(\Theta)=K_LW_I(\Theta)$，$W_I(\Theta)=P_I^{\mathsf T}\binom{I_d}{\Theta}$，$\Theta\in\mathbb R^{(m_L-d)\times d}$；
 > $V$ 的列张成 $\ker[C;CA]$（固定）。
 
-## 1. 引理 1（$\lambda=\infty$ 处没有"假失败"）
+## 1. 引理 1（$\lambda=\infty$ 处没有"假失败"）—— **必须在 $(A)$ 下陈述**（2026-10-30 更正）
 
 记 $\mathcal V=\operatorname{col}V$（$\dim=n-r_1$）。对固定 $\Theta$，写 $Z=Z(\Theta)$、$h=\operatorname{rank}[V\mid Z]$。
 
-**引理 1**：存在 $R>0$（依赖 $\Theta$），使得 $|\lambda|>R$ 时 $\operatorname{rank}P_\Theta(\lambda)=h$。
+**引理 1**（假设 $(A)$）：存在 $R>0$（依赖 $\Theta$），使得 $|\lambda|>R$ 时 $\operatorname{rank}P_\Theta(\lambda)=h$。
 
-*证明*：$(\lambda I-A)V=\lambda\big(V-\tfrac1\lambda AV\big)$，故 $\operatorname{col}\big((\lambda I-A)V\big)\to\mathcal V$（Grassmann 意义，$\lambda\to\infty$）。
-于是 $\operatorname{rank}P_\Theta(\lambda)=\dim\operatorname{col}\big((\lambda I-A)V\big)+\dim\big(Z\bmod \operatorname{col}((\lambda I-A)V)\big)\to\dim\mathcal V+\dim(Z\bmod\mathcal V)=h$。
-秩是整数，收敛 ⟹ 最终恒等于 $h$。$\square$
+> **为什么必须加 $(A)$**（专家 QA10 的反例）：取 $V=[e_1,e_2]$、$Z=[e_1]$、$Ae_1=e_3$、$Ae_2=0$。
+> 则 $\operatorname{rank}[V\mid Z]=2$，但 $P(\lambda)=[\lambda e_1-e_3,\ \lambda e_2,\ e_1]$ 的**一般秩是 3**；
+> $\lambda\to\infty$ 时秩**变大**而不是稳定到 $h$。所以单靠"列空间收敛"不够。
 
-**推论**：在 $\Omega^\star_I=\{\Theta:(14a)\}$ 上（那里已知 $\operatorname{rank}P_\Theta(\lambda)\le h$），“脏”的 $\lambda$ 集合**有界**。
-也就是说：**用 $\mathbb P^1$ 紧化不会把 $\lambda=\infty$ 处的东西误算成失败** —— 因为 $\lambda=\infty$ 恰好给出秩 $h$。
+*证明（用 $(A)$）*：由 $(A)$（$\operatorname{rank}[Z,AZR_Z]=d$、$Z$ 列满秩）得 $AZR_Z\subseteq\operatorname{im}Z$。
+对 $x\in S=\mathcal V\cap\operatorname{im}Z$：$x=Z\alpha$ 且 $CAZ\alpha=0$ ⟹ $\alpha=R_Z\beta$ ⟹ $Ax=AZR_Z\beta\in\operatorname{im}Z$。
+于是 $(\lambda I-A)x=\lambda x-Ax\in\operatorname{im}Z$ 对所有 $\lambda$ 成立，
+故 $v\mapsto(\lambda I-A)v+\operatorname{im}Z$ 在 $S$ 上为零，$\operatorname{rank}P_\Theta(\lambda)\le\dim(\mathcal V+Z)=h$ 对所有 $\lambda$。
+另一方面 $h\times h$ 子式的 $\lambda$-首项系数非零（$\operatorname{rank}[V\mid Z]=h$），
+故 $\operatorname{rank}P_\Theta(\lambda)=h$ 对充分大的 $|\lambda|$ ✓。$\square$
+
+**推论**：在 $\Omega^\star_I=\{\Theta:(14a)\}$ 上（那里 $\operatorname{rank}P_\Theta(\lambda)\le h$），“脏”的 $\lambda$ 集合**有界**；
+即用 $\mathbb P^1$ 紧化不会把 $\lambda=\infty$ 误算成失败。
+
+> **紧化的正确做法**（专家 QA10 §2.2）：不要直接齐次化 $[(tI-sA)V\mid sZ]$（$\infty$ 处给 $[tV\mid0]$、秩是 $\dim V$ 而非 $h$）；
+> 应改用**商铅笔** $\lambda\iota-\bar A$（见 [proof/h_bound/README.md](../h_bound/README.md) 的 Theorem D）再紧化。
 
 ## 2. 引理 2（修正后的 O1：不是"闭"，而是"分层闭/可构造"）
 

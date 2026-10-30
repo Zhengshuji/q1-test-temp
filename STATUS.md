@@ -282,7 +282,8 @@ python tools/hygiene/audit_retractions.py   # 0 处（RC=0）
 |---|---|---|
 | **Phase I 完成** | $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$：Smith 证书（$UPV=\operatorname{diag}(I_h,0)$、$\det\ne0$）+ $Z$-表述（不枚举图卡）+ 谱量词消去 | [proof/spectral_locus/](proof/spectral_locus/README.md) |
 | **互补障碍（定理）** | $\ker C=\mathcal V\oplus Z$ ⟹ 谱条件必失败；只在 $q=n-r_1$ 可能发生 | [proof/h_bound/](proof/h_bound/README.md) |
-| **顶层定律** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、$h=N_c$；谱条件失败 $\iff q=n-r_1$（数据 188/188）| 同上 |
+| **顶层定律（已修正）** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、$h=N_c$；由 **Theorem D**（$t=\dim\mathcal V=n-r_1$）⟹ **$q\le n-r_1$ 时必失败**，$q>n-r_1$ 才可能成立（原表述"失败 $\iff q=n-r_1$"不完整）| 同上、[Theorem D](proof/h_bound/README.md) |
+| **Theorem D（维数障碍，专家 QA10）** | 商铅笔恒等式 $\operatorname{rank}P=d+\operatorname{rank}(\lambda\iota-\bar A)$；$(S)$ 成立 ⟹ **$q>t=\dim\mathcal V-\dim(\mathcal V\cap Z)$**；实例：$q\le t$ 的 40 点全失败、$q>t$ 的 36 点全成立 | [proof/h_bound](proof/h_bound/README.md)、[c229](proof/layer_program/c229_quotient_pencil.py)、[c230](proof/layer_program/c230_dimension_obstruction.py)、[QA10](archive/expert_correspondence/QA10_2026-10-30.md) |
 | **阶谱猜想**（R16 已撤回）| 可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$（P2/R15 吻合、随机 53/53、幂零族 4/4、薄层 675 点 0 反例）；R16 的"反例"是**方向 bug**，已撤回（[R16 记录](proof/refuted/README.md)、[c227b](proof/layer_program/c227b_order_conj_recheck.py) 复检：无反例）| 同上、[c225](proof/layer_program/c225_order_conjecture.py) |
 | **公根两型** | 结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值；P2 $q=4$ 的 4 个根全是耦合型）| 同上、[c222](proof/layer_program/c222_root_origin.py) |
 | **已推翻（登记）** | R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
