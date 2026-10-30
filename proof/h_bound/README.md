@@ -83,3 +83,16 @@ $(3I-A)\mathcal V=\operatorname{span}(e_2,e_3)$，加 $Z$ 仍是 $\operatorname{
 **注意**："$Z\subseteq\mathcal V$ 且 $A$-不变 ⟹ 失败"**没有**被证明；上例的失败来自"特征方向未被覆盖"，
 而不是单凭不变性。R14/R15 的族里 $(A)$ 恰好只对不变 $Z$ 成立，所以才看起来像"不变性导致失败"。
 
+## 公根的两种来源（[c222_root_origin.py](../layer_program/c222_root_origin.py)）
+
+$\lambda_0$ 是公根 $\iff\exists x\ne0$：$(\lambda_0I-A)\mathcal V x_{\mathcal V}+Zx_Z=0$。按 $x_Z$ 分两类：
+
+| 类型 | 条件 | 依赖 | 例子 |
+|---|---|---|---|
+| **结构型** | $x_Z=0$ ⟹ $\lambda_0$ 是 $A\|_{\mathcal V}$ 的特征值（$v\in\mathcal V$ 是特征向量）| **与 $Z$ 无关** | 对角例子：根 $=3$ = $e_4$ 的特征值 |
+| **耦合型** | $x_Z\ne0$ ⟹ 由 $\mathcal V$ 与 $Z$ 的耦合产生 | 依赖 $Z$（因而依赖 $\Theta$）| P2 例子 $q=4$：4 个根全是耦合型（$-1.93\pm0.36i$、$-1.52\pm0.72i$，非 $A$ 的特征值）|
+
+**结构型的推论**：若 $A$ 在 $\mathcal V$ 里有特征向量，则对**任意** $Z$ 都有 $\operatorname{rank}P(\lambda_0)\le N_c-1$；
+当 $N_c=h$（方阵）时这直接给出 $(S)$ 失败 —— 与互补障碍相容。
+**耦合型**：根随 $Z$ 变，是"广义特征值"问题，$(S)$ 的判定要靠 gcd（或 Smith 形式），不能只在 $A$ 的谱上检验。
+
