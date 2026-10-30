@@ -89,7 +89,17 @@ $\operatorname{rank}[D;DB;\dots;DB^{t-1}]=t$ 等价；再取 $G_j$ 使 $\sum G_j
 |---|---|---|
 | $t=0$（谱条件空、无 $X_j$）| R15 型、$q=1$（[c265](../../proof/layer_program/c265_boundary_cases.py)）| ✓ |
 | $V\cap H=0$、$s=0$、$Z=H$、$q=t$（剪枝）| $n=5,p=2$（[c266](../../proof/layer_program/c266_s0_case.py)）| ✓ |
-| $q<t$、$q=0$ | — | 逻辑已写，实例待补 |
+| $q<t$ | **分支为空**（见下）| ✓ 已证 |
+| $q=0$ | 需 $H=W$（即 $L_0\subseteq\operatorname{row}C$），此时 $t=0$ | ✓ 归入 $t=0$ |
+
+**两条边界事实**（[已证-纸面]）：因 $\mathcal V,Z\subseteq W=\ker C$，
+$$\dim(\mathcal V\cap Z)\ \ge\ \dim\mathcal V+\dim Z-\dim W\ =\ v-q,$$
+故 $t=v-s\le q$。于是：
+
+- **$q<t$ 的分支为空**（自动被 Theorem D 剪掉，无需单独处理）；
+- **$q=t$** 只在 $s=v-q$ 时发生——正是 [c266](../../proof/layer_program/c266_s0_case.py) 的实例（$(A)$ 成立、$(S)$ 失败，与 Theorem D 一致）。
+
+数值核对：60 个随机实例上 $s_{\min}=v+d-w=v-q$ 无反例。
 
 ## 6. Lean 覆盖
 
