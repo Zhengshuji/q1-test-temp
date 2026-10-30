@@ -137,6 +137,26 @@ $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\la
 
 **推论（顶层）**：顶层上 $\mathcal V\cap Z=0$ ⟹ $t=\dim\mathcal V=n-r_1$ ⟹ **$q\le n-r_1$ 时 $(S)$ 必失败**。
 
+### 商铅笔的实例化（Q2 的第一步，2026-10-30）
+
+专家指出抽象上 $\iota(x)=\binom{x}{0}$、$\bar A(x)=\binom{0}{x}$ 使 $\lambda\iota-\bar A$ 恒满列秩。
+我们把它**实现成了真正的观察者实例**（[c231](../layer_program/c231_realize_abstract.py)）：
+$n=5,p=1,r=1$、$C=e_1$、$L_0=e_2$、$A\colon e_1\mapsto e_2,\ e_2\mapsto e_5,\ e_5\mapsto e_1,\ e_3\mapsto e_3,\ e_4\mapsto e_4$；
+$\mathcal V=\operatorname{span}(e_2,e_3,e_4)$、$Z=\operatorname{span}(e_3,e_4)$（$d=2$）、$q=2$、$s=2$、$t=1$、$q>t$；
+$A\mathcal V\not\subseteq\mathcal V+Z$（$Ae_2=e_5$）、$(A)$ 成立、$(S)$ 成立、**功能可观测** ✓。
+⟹ **定理 C 的假设 $A\mathcal V\subseteq\mathcal V+Z$ 不是必然的**：$\bar A$ 有落在 $\iota$ 像外的分量，$(S)$ 仍可成立。
+
+**但它是终端阶**（$n_0=3$、$n_0-p=2=q$）。以下是结构性原因：
+
+**引理**：$\ker\mathcal O_C\subseteq\mathcal V$，且若 $Z\subseteq\ker\mathcal O_C$ 则 $q\ge n_0-p$（因为 $d\le n-n_0$）。
+
+*证明*：$\ker\mathcal O_C=\bigcap_k\ker(CA^k)\subseteq\ker C\cap\ker(CA)=\mathcal V$ ✓；
+$Z\subseteq\ker\mathcal O_C$ ⟹ $d\le\dim\ker\mathcal O_C=n-n_0$ ⟹ $q=n-p-d\ge n_0-p$ ✓。
+
+**推论**：由 P2 的阶范围 $q\le n_0-p$，若 $Z\subseteq\ker\mathcal O_C$ 则 **$q=n_0-p$（终端阶）**。
+所以**非终端阶（$q<n_0-p$）必须 $Z\not\subseteq\ker\mathcal O_C$**——$Z$ 必须含"可观测方向"。
+这解释了为什么我们的构造都落在终端阶，也给出下一步搜索的正确方向：$Z$ 要有可观测分量。
+
 > **这修正了本文件之前的表述**："顶层失败 $\iff q=n-r_1$" 不完整——失败对所有 $q\le n-r_1$ 都成立；
 > $q>n-r_1$ 才是"可能成立"的区域。我们之前 84 个顶层通过点应全在 $q>n-r_1$，与定理相容。
 
