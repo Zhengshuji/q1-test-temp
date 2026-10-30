@@ -378,7 +378,18 @@ $$Z(a,\mu)=\big[e_4+a e_7+\mu a e_8,\ \ e_5,\ \ e_6\big],\qquad (a,\mu)\ne(0,0),
 | $[e_4,e_5,e_6,\ e_4+a(e_7+\mu e_8)]$（$q=2,d=4$）| ✗ | 同上：$A e_4=e_8\notin\operatorname{im}Z$ |
 
 ⟹ 族的存在依赖"哪些列落在 $\ker(CAZ)$ 里"与"它们的 $A$-像是否留在 $\operatorname{im}Z$ 内"，
-不是简单的"一列在外、其余在内"。**一般维数公式仍未得到**。
+不是简单的"一列在外、其余在内"。
+
+> **更正（QA13，专家指出）**：上文"该 chart 内 $r=1$ 的 $(A)$-点恰好是这族"**错误**。
+> 漏掉了分支 $a=b=c=0$、$(d,e,f)\ne(0,0,0)$（chart 分析里假设了 $(a,b,c)\ne0$）。
+> 该分支的 $(A)$ 条件是 $d\ne0$、$e(d+1)=0$、$f(d+1)=0$（[c253](../layer_program/c253_missing_branch.py) 逐点验证 ✓），
+> 且该分支上所有 $(A)$-点**全部 $(S)$ 失败**。反例 $Z_*=\operatorname{span}(e_4-e_8,e_5,e_6+e_8)$ 已验证：
+> $CAZ_*=\begin{pmatrix}0&0&0\\-1&0&1\end{pmatrix}$、$(A)$ ✓、gcd 次数 1。
+> 所以 $r=1$ 的 $(A)$-轨迹 = 二维可行族 $\cup$ 该谱坏分支。
+
+**专家的核心引理**（已验证）：$Z\subseteq W=\ker C$ 时
+$$\ker(CAZ)=Z\cap\mathcal V=S,\qquad \operatorname{rank}(CAZ)=d-\dim S,\qquad (A)\iff A(S)\subseteq Z .$$
+它把辅助的 $R_Z$ 从几何问题里消掉，应作为后续的核心工具。
 
 **族在 $\mu=0$ 的边界仍可行**（$Z=[e_4+a e_7,\ e_5,\ e_6]$，$a=1,2,-1$ 全部 $(A)\wedge(S)$ ✓）。
 所以在 $c=0$ 这个 chart 内，$r=1$ 的 $(A)$-点**恰好就是**这族 $\{(a,\mu):a\ne0\}$（2 维），
