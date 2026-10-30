@@ -100,7 +100,9 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 ## 7.4 交接
 
-[archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md) —— 接手先读。
+**根目录 [HANDOVER.md](HANDOVER.md)**（2026-10-30，最新）—— 接手先读这一份 ✓。
+更早的：[archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md)、
+[archive/handovers/STATUS_2026-10-26.md](archive/handovers/STATUS_2026-10-26.md)。
 
 ## 7.5 技术报告
 
@@ -150,10 +152,8 @@ $$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面
 
 | # | 待办 | 产物 | 结论 |
 |---|---|---|---|
-| 1 | 复核 R4 的"多项式"说法 | 全项目 6 处更正 | 正确说法：**有限代数判据**；$
-ho$ 固定时才多项式 ✗✓ |
-| 2 | 显式化 $N,D_0,|M_D|$ 的规模 | [proof/layer_program/SCALE_tau_elimination.md](proof/layer_program/SCALE_tau_elimination.md) | $N=\binom{\rho+c}{\rho}\binom{d}{\rho}$、$D_0\le2\rho(N-1)$、$|M_D|=\Theta(\rho^2N^3)$；$
-ho$ 增长时指数 ✗ |
+| 1 | 复核 R4 的"多项式"说法 | 全项目 6 处更正 | 正确说法：**有限代数判据**；$\rho$ 固定时才多项式 ✗✓ |
+| 2 | 显式化 $N,D_0,|M_D|$ 的规模 | [proof/layer_program/SCALE_tau_elimination.md](proof/layer_program/SCALE_tau_elimination.md) | $N=\binom{\rho+c}{\rho}\binom{d}{\rho}$、$D_0\le2\rho(N-1)$、$|M_D|=\Theta(\rho^2N^3)$；$\rho$ 增长时指数 ✗ |
 | 3 | $(3,1)$ 固定 $(\mathcal U,\mathcal H)$ 的坏集测量 | [proof/layer_program/PROBE_31.md](proof/layer_program/PROBE_31.md) | 约 200 例中 $\mathrm{Bad}=\mathcal A$ 仅 4 例（≈2%）⟹ $(5b)$ 泛型成立、失败是例外；层级别仍开放 ✗ |
 | 4 | 三篇文献的确切帮助 | [proof/layer_program/LIT_review_constant_rank.md](proof/layer_program/LIT_review_constant_rank.md) | Rubei 2022 / de Seguins Pazzis 2025 / Fuhrmann–Helmke 2001 都只提供结构或参数化，**不提供** $\exists\tau$ 的判定 ✗ |
 
@@ -209,7 +209,8 @@ ho$ 增长时指数 ✗ |
 >
 > $$\textbf{P2 = YES}\ \text{且无好格子}\ \Longrightarrow\ \text{专家 §5 的二分猜想为假}\ ✓$$
 >
-> 详见 RCP §80–§81；脚本 `verify_counterexample_final.py`。
+> 详见 RCP §80–§82；脚本 `verify_counterexample_final.py`（§81）与
+> `verify_counterexample_certificate.py`（**§82 的可审计证书**：28 个 6 阶子式在**全部提升参数**下恒为零 ✓）。
 
 ### 12.2 撤回的 ✗（**不要引用**）
 

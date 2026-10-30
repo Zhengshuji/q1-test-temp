@@ -47,7 +47,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 | `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的 |
 | `trash/` | **回收站**：不用的文件先移到这里，不删除 | 只有 `README.md` + 登记过的文件 |
 
-**根目录只允许 4 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`。别的进上面某个目录。
+**根目录只允许 5 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`、`HANDOVER.md`（后者是 2026-10-30 经用户明确要求放在根目录的交接说明；`tools/hygiene/audit_layout.py` 的 `ROOT_MD` 已登记）。别的进上面某个目录。
 
 新方向 → 在 `workspace/` 下新建目录；**不要**建"新/旧"或日期目录。
 

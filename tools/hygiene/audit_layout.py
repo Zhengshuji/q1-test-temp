@@ -11,7 +11,7 @@ import sys
 
 ROOT = '.'
 TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
-ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']
+ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'HANDOVER.md', 'README.md', 'STATUS.md']  # HANDOVER 是用户要求的例外
 ATTEMPT_SECTIONS = ['## 目标', '## 最终结论', '## 相关文件']
 
 issues = []
