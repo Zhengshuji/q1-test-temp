@@ -1,4 +1,4 @@
-﻿# 被推翻的命题（反例库）
+# 被推翻的命题（反例库）
 
 > 这些命题**曾经**是本项目的主猜想。全部被精确反例推翻，证书保留在此。
 > 证书 = 带矩阵数字的 JSON，可用 `tools/verification/c164_trusted_baseline.py` 的有理数判据复核。
@@ -101,7 +101,24 @@ P2 例子 $q=4$ 恰是方阵（$N_c=6=h$），其 all-bad 仍是确定的。
 $n=5$、$p=1$、$C=e_1$、$L_0=e_5$，$A$ 让 $W=\operatorname{span}(e_2,e_3,e_4)$ **不变**，取 $Z=W$（$d=3$）：
 $(A)$ 成立（$\operatorname{rank}[Z,AZR]=3=d$），$h=4=n-p$，但列数 $N_c=7>h$（**非互补**），精确 gcd 次数 $=1$ ⟹ $(S)$ 失败。
 
-**重要补充**：这些实例**不是功能可观测的**（$\operatorname{row}L_0\not\subseteq\operatorname{row}\mathcal O_C$，见 c219 的核对），所以它们违反 P2 的前提"Assume $(A,C,L)$ is functionally observable"。因此 R14 推翻的是**无前提**的"唯一障碍"猜想；**在功能可观测前提下**的版本仍未定。\n\n**教训**：上一轮的 528 点数据用**随机** $Z$ 采样，没覆盖"$Z\subseteq V$ 且 $A|_Z$ 有结构"这种薄集
+**重要补充**：这些实例**不是功能可观测的**（$\operatorname{row}L_0\not\subseteq\operatorname{row}\mathcal O_C$，见 c219 的核对），所以它们违反 P2 的前提"Assume $(A,C,L)$ is functionally observable"。因此 R14 推翻的是**无前提**的"唯一障碍"猜想。[R15](#r15--功能可观测版唯一障碍错误) 给出功能可观测版的反例。
+
+**教训**：上一轮的 528 点数据用**随机** $Z$ 采样，没覆盖"$Z\subseteq V$ 且 $A|_Z$ 有结构"这种薄集
 （正是 CLAUDE §7.12 的"薄集不许采样"）。互补障碍定理仍成立，但**不是唯一机制**。
+
+## R15 · 功能可观测版"唯一障碍 = 互补"（**错误**）
+
+**陈述（被推翻）**：在功能可观测（$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal O_C$）前提下，$(S)$ 失败仅当 $\ker C=\mathcal V\oplus Z$。
+
+**反例**（[../layer_program/c221_funcobs_family.py](../layer_program/c221_funcobs_family.py)）：
+$n=5$、$p=1$、$C=e_1$、$L_0=e_5$、$A$：$e_1\mapsto e_2$、$e_2\mapsto e_4$、$e_3\mapsto e_2$、$e_4\mapsto e_3$、$e_5\mapsto e_1$。
+则 $n_0=2$、$\operatorname{row}\mathcal O_C=\operatorname{span}(e_1,e_5)$ ⟹ **功能可观测** ✓；$V=W=\operatorname{span}(e_2,e_3,e_4)$（$\dim3$）。
+- $q=1$（终端阶 $n_0-p$）：**可行**（$(A)\wedge(S)$ ✓）；
+- $q=2$：$(A)$ 成立 24 个，$(A)\wedge(S)$ **0**；失败点 $h=3$、$N_c=5$（**非互补**）；
+- $q=3$：$(A)$ 2 个，$(A)\wedge(S)$ **0**；$h=3$、$N_c=4$（非互补）；
+- $q=4$：$h=3=N_c$ 但 $V\ne\ker C$ ⟹ 非互补，$(S)$ 失败。
+
+**结论**：功能可观测前提下 $(S)$ 也会在非互补位置失败 ⟹ 该版本猜想被推翻。
+**附带现象**：此例 $q_{\min}=n_0-p=1$，而**所有中间阶全部 all-bad**。
 
 
