@@ -1,4 +1,4 @@
-﻿# 项目现状（一页纸）
+# 项目现状（一页纸）
 
 > 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](HANDOVER.md)**。
 
@@ -276,21 +276,21 @@ python tools/hygiene/audit_retractions.py   # 0 处（RC=0）
 
 第二个是 2026-10-29 新增的 ✓：它保证**已撤回的结论不会被再次正面引用** ✓ —— 这是本会话反复犯的错（9 次撤回）✗ 的自动防护 ✓。
 
-
-
-
-
-
-### 6.6 2026-10-30 晚间（Phase I–III，按专家 QA9 路线图）
+### 12.5 2026-10-30 晚间（Phase I–III，按专家 QA9 路线图）
 
 | 项 | 内容 | 位置 |
 |---|---|---|
-| **Phase I 完成** | $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$：Smith 证书（=\operatorname{diag}(I_h,0)$、$\det\ne0$）+ $-表述（不枚举图卡）+ $\forall\lambda$ 消去 | [proof/spectral_locus/](proof/spectral_locus/README.md) |
-| **互补障碍（定理）** | $\ker C=\mathcal V\oplus Z$ ⟹ $ 必失败；只在 =n-r_1$ 可能发生 | [proof/h_bound/](proof/h_bound/README.md) |
-| **顶层定律** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、=N_c$；$ 失败 $\iff q=n-r_1$（188/188）| 同上 |
+| **Phase I 完成** | $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$：Smith 证书（$UPV=\operatorname{diag}(I_h,0)$、$\det\ne0$）+ $Z$-表述（不枚举图卡）+ 谱量词消去 | [proof/spectral_locus/](proof/spectral_locus/README.md) |
+| **互补障碍（定理）** | $\ker C=\mathcal V\oplus Z$ ⟹ 谱条件必失败；只在 $q=n-r_1$ 可能发生 | [proof/h_bound/](proof/h_bound/README.md) |
+| **顶层定律** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、$h=N_c$；谱条件失败 $\iff q=n-r_1$（数据 188/188）| 同上 |
 | **阶谱猜想** | 可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$（P2/R15 吻合、随机 53/53）| 同上、[c225](proof/layer_program/c225_order_conjecture.py) |
-| **公根两型** | 结构型（$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值，P2 =4$ 全是）| 同上、[c222](proof/layer_program/c222_root_origin.py) |
-| **已推翻（登记）** | R13（<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
-| **Phase III（进行中）** | 两段式骨架；Stage 2：\subseteq\mathcal V\iff\operatorname{row}[C;CA]\subseteq\operatorname{row}[C;L_0]$（300/300）；薄层（>p$）是缺口 | [L5](workspace/q1_true/attempts/02_hardness_skeleton.md) |
-| **精确工具** | [spectral_gcd.py](tools/verification/spectral_gcd.py)：极大子式 gcd（有理多项式）——所有 $ 判定必须用它 | 同左 |
-| **纪律新增** | $\lambda$ 采样会造假"通过"；det 论证先确认方阵/宽矩阵；薄集不许采样 | [CLAUDE §10.1](CLAUDE.md) |
+| **公根两型** | 结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值；P2 $q=4$ 的 4 个根全是耦合型）| 同上、[c222](proof/layer_program/c222_root_origin.py) |
+| **已推翻（登记）** | R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
+| **Phase III（进行中）** | 两段式骨架；Stage 2：$Z\subseteq\mathcal V\iff\operatorname{row}[C;CA]\subseteq\operatorname{row}[C;L_0]$（300/300）；薄层（$d>p$）是缺口 | [L5](workspace/q1_true/attempts/02_hardness_skeleton.md) |
+| **精确工具** | [spectral_gcd.py](tools/verification/spectral_gcd.py)：极大子式 gcd（有理多项式）——所有谱条件判定必须用它 | 同左 |
+| **纪律新增** | 有限实 $\lambda$ 采样会造假"通过"；det 论证先确认方阵/宽矩阵；薄集不许采样 | [CLAUDE §10.1](CLAUDE.md) |
+
+
+
+
+
