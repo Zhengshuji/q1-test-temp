@@ -1,84 +1,106 @@
-# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码）
+# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）
 
-**状态**：**证明（纸面）+ 两实例机器验证**。等级标 **[已证-纸面]**（编码构造与规模），
-**验证**用下面的两个脚本。
+**状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
+**修订依据**：[QA15](../../archive/expert_correspondence/QA15_2026-10-31.md)（专家对本文档上一版的审阅）。
 
 ## 1. 命题
 
 给定有理矩阵 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$（**行满秩**）、$L_0\in\mathbb Q^{r\times n}$
-和整数 $q$，判定"是否存在阶 $q$ 的功能观测器"，即是否存在 $d=n-p-q$ 维子空间 $Z\subseteq H=\ker[C;L_0]$ 使
+与整数 $q$，判定是否存在 $d=n-p-q$ 维子空间 $Z\subseteq H=\ker[C;L_0]$ 使
+$$(A)\ \operatorname{rank}[Z,AZR_Z]=d,\qquad (S)\ \operatorname{rank}P_\Theta(\lambda)=h\ \ \forall\lambda\in\mathbb C .$$
+记该判定问题为 $\mathrm{DEC}(q)$。**定理**：$\mathrm{DEC}(q)\in\exists\mathbb R$。
 
-$$(A)\ \operatorname{rank}[Z,AZR_Z]=d,\qquad (S)\ \operatorname{rank}P_\Theta(\lambda)=h\ \ \forall\lambda\in\mathbb C$$
+## 2. 核心引理（独立命名，QA15 建议）
 
-（$P_\Theta(\lambda)=[(\lambda I-A)\mathcal V\mid Z]$、$\mathcal V=\ker[C;CA]$、$h=\dim(\mathcal V+Z)$）的判定问题记作 $\mathrm{DEC}(q)$。
+**引理 1**：$Z\subseteq W=\ker C$ 时 $\ker(CAZ)=Z\cap\mathcal V=S$，故 $\operatorname{rank}(CAZ)=d-\dim S$，且
+$$(A)\iff A(S)\subseteq Z .$$
+**等级**：**[Lean]** —— [tools/lean/MyProof/CoreLemma.lean](../../tools/lean/MyProof/CoreLemma.lean)（$\ker$ 部分，退出码 0）。
 
-**定理**：$\mathrm{DEC}(q)\in\exists\mathbb R$。
+**引理 2（多项式左逆）**：$P(\lambda)=\lambda E-F$、$\operatorname{rank}E=t$。则
+$$\operatorname{rank}P(\lambda)=t\ \forall\lambda\in\mathbb C\iff\exists X(\lambda):\ X(\lambda)P(\lambda)=I_t,\ \deg X\le t-1 .$$
+**证明路线**（QA15 §5，避免了 Smith/Popov 与伴随矩阵）：归一化 $E\to\binom{I_t}{0}$，得 $\binom{\lambda I-B}{-D}$；
+用**不可观测子空间** $\mathcal N=\bigcap_j\ker(DB^j)$（Cayley–Hamilton 保证 $B$-不变）证明与
+$\operatorname{rank}[D;DB;\dots;DB^{t-1}]=t$ 等价；再取 $G_j$ 使 $\sum G_jDB^j=I_t$，用望远镜恒等式构造 $X$。
 
-## 2. 编码（专家 QA14 方案，无图卡析取）
+## 3. 编码（修订版）
 
-记 $v=\dim\mathcal V$、$w=n-p$、$H=\ker[C;L_0]$、$d=n-p-q$，并对 $s=0,\dots,\min(d,v)$ 逐一取析取（$O(n)$ 项）。
-
-### 变量
+记 $W=\ker C$（$\dim w=n-p$）、$V=\ker[C;CA]$（$\dim v$）、$H=\ker[C;L_0]$、$G=V\cap H$、$d=w-q$。
+对 $s$ 取值 $0\le s\le\min(d,\dim G)$ 逐个析取（$O(n)$ 项）。
 
 | 变量 | 尺寸 | 含义 |
 |---|---|---|
 | $S$ | $n\times s$ | $S=Z\cap\mathcal V$ 的基 |
 | $Q$ | $n\times(v-s)$ | $\mathcal V$ 中 $S$ 的补 |
 | $Y$ | $n\times(d-s)$ | $Z/S$ 的方向 |
-| $K$ | $(v+d-s)\times n$ | 辅助左逆，编码列满秩 |
+| $K$ | $(v+d-s)\times n$ | 辅助左逆 |
 | $G_A$ | $d\times s$ | $A(S)=[S\,Y]G_A$ |
-| $R$ | $q\times w$ | 商映射（$\ker R=\operatorname{im}Z_W$）|
+| $R$ | $q\times w$ | 商映射（$W$ 坐标）|
 | $J$ | $w\times q$ | $R$ 的右逆 |
-| $X_0,\dots,X_{t-1}$ | $t\times q$ 每个 | 左逆证书，$t=v-s$ |
-
-**变量数** $O(n^2)$。
+| $A_Q^W$ | $w\times(v-s)$ | $AQ$ 在固定基 $W_0$ 下的坐标（**新增，QA15 §1.4**）|
+| $X_0,\dots,X_{t-1}$ | $t\times q$ 各 | 左逆证书 |
 
 ### 约束
 
-1. $K[S\,Q\,Y]=I$（等价于 $[S\,Q]$ 张成 $\mathcal V$、$[S\,Y]$ 张成 $Z$、$Z\cap\mathcal V=S$）；
-2. $\operatorname{im}S\subseteq H$、$\operatorname{im}Y\subseteq H$（线性）；
-3. $AS=[S\,Y]G_A$ —— 即 $(A)\iff A(S)\subseteq Z$（专家 QA13 的核心引理）；
-4. $R Z_W=0$、$RJ=I_q$（商映射与右逆；$Z_W$ 是 $Z$ 在固定基下的坐标）；
-5. $\operatorname{rank}(RQ_W)=t$（首项系数满列秩；等价于 $RQ_W$ 有右逆，用辅助矩阵编码）；
-6. $X(\lambda)P(\lambda)=I_t$，其中 $P(\lambda)=R(\lambda Q_W-A_WQ_W)$、$\deg X\le t-1$（按 $\lambda$ 的系数逐项相等）。
+1. $K[S\,Q\,Y]=I_{v+d-s}$（列满秩；配合下面 2、3 得 $\mathcal V=S\oplus Q$、$Z=S\oplus Y$、$Z\cap\mathcal V=S$）；
+2. $\operatorname{im}S,\ \operatorname{im}Q\subseteq\mathcal V$（**QA15 §1.1 要求显式写出**）；
+3. $\operatorname{im}S,\ \operatorname{im}Y\subseteq H$；
+4. $AS=[S\,Y]G_A$（$=A(S)\subseteq Z$，即 $(A)$）；
+5. $R Z_W=0$、$RJ=I_q$（$\ker R=\operatorname{im}Z_W$）；
+6. $W_0A_Q^W=AQ$（$AQ$ 的 $W$-坐标，**QA15 §1.4**）；
+7. $X(\lambda)P(\lambda)=I_t$，$P(\lambda)=R(\lambda Q_W-A_Q^W)$（按 $\lambda$ 系数逐项相等）。
 
-**方程数** $O(n^2)$，次数 $\le t-1\le n$，系数来自有理输入与有理基变换 ⟹ **比特长度多项式**。
+> **两条简化（QA15 §1.3）**：$\operatorname{rank}(RQ_W)=t$ **不必**列为约束——由 1、2、5 自动成立
+> （若 $RQ_Wa=0$ 则 $Qa\in\ker R=Z$，又 $Qa\in\mathcal V$，故 $Qa\in Z\cap\mathcal V=S$，而 $\mathcal V=S\oplus Q$ ⟹ $a=0$）。
+> **$t=0$ 情形（QA15 §6.1）**：$\mathcal V/S$ 零维、谱条件空，公式中不出现 $X_j$；$q\le t$ 的分支直接判假（QA15 §6.2）。
 
-### 为什么充分且必要
+### 规模（**按 QA15 §7 更正**）
 
-- **必要性**：给定可行 $Z$，取 $S=Z\cap\mathcal V$、$Q$ 为补、$Y$ 为 $Z/S$ 的方向，则 1、2 成立；
-  3 由核心引理；4 取 $R$ 为商映射；5 由 $\iota$ 列满秩；6 由左逆次数界（$t-1$）。
-- **充分性**：给定满足 1–6 的变量，令 $Z=\operatorname{im}[S\,Y]$，则 $Z\subseteq H$、$\dim Z=d$、$Z\cap\mathcal V=\operatorname{im}S$（由 1），
-  $(A)$ 由 3，$(S)$ 由 5+6（左逆存在 ⟹ 对每个 $\lambda$ 满列秩）。
+| 项 | 数量 |
+|---|---|
+| $S,Q,Y$ | $O(n^2)$ |
+| $K$ | $O(n^2)$ |
+| $G_A$ | $O(n^2)$ |
+| $R,J,A_Q^W$ | $O(n^2)$ |
+| **$X_0,\dots,X_{t-1}$** | \(t\cdot t\cdot q=t^2q=\) **$O(n^3)$** |
+| 总变量 | **$O(n^3)$** |
+| 方程（含 $X P=I_t$ 的系数匹配） | **$O(n^3)$** |
+| 次数 | $\le t\le n$（$X P=I$ 的每个系数方程对 $X$ 线性、对其它变量二次）|
 
-## 3. 关键引理（引用）
+**系数比特长度**：基 $W_0$ 及 $\mathcal V,H$ 的有理基由有理 Gauss 消元给出；标准精确线性代数界保证其比特长度对输入比特长度多项式。
+（QA15 §7：这句话要写出来，不能只说"有理基变换"。）
 
-- **核心引理**（专家 QA13、[c253](../../proof/layer_program/c253_missing_branch.py) 验证）：
-  $Z\subseteq\ker C$ 时 $\ker(CAZ)=Z\cap\mathcal V$，故 $(A)\iff A(S)\subseteq Z$。
-- **左逆次数界**（专家 QA13、[c254](../../proof/layer_program/c254_left_inverse.py) 4/4 验证）：
-  $P(\lambda)=\lambda E-F$、$\operatorname{rank}E=t$、$\forall\lambda$ 满列秩 ⟹ $\exists X$，$\deg X\le t-1$，$XP=I_t$。
-  证明用 PBH 可观测性；**注**：由 $X_{t-1}E=0$ 与 $E$ 列满秩可再降到 $t-2$。
+## 4. 充要性
 
-## 4. 机器验证记录
+- **必要性**：给定可行 $Z$，取 $S=Z\cap\mathcal V$、$Q$ 为补、$Y$ 为 $Z/S$ 的方向；1、2、3 成立；4 由引理 1；
+  5 取 $R$ 为商映射；6 为坐标定义；7 由引理 2。
+- **充分性**：给定满足 1–7 的变量，令 $Z=\operatorname{im}[S\,Y]$；由 1、2、3 得 $Z\subseteq H$、$\dim Z=d$、$Z\cap\mathcal V=S$；
+  由 4 得 $(A)$；由 7 与引理 2 得 $(S)$。
 
-| 实例 | 参数 | 点 | 检查 |
-|---|---|---|---|
-| R17 | $n=8,p=2,q=3,s=2,r=1,t=2$ | 3 个族点 | 结构 7/7 ×3（[c260](../layer_program/c260_encoding_check.py)）；左逆 ✓（[c259](../layer_program/c259_chartfree_full.py)）|
-| 第二实例 | $n=6,p=1,q=2,s=3,r=0,t=1$ | 搜索到的可行点 | **10/10**（含 $(S)$ 与左逆，[c264](../layer_program/c264_general_check.py)）|
+## 5. 验证记录
 
-两个实例结构不同、都有真正可行的见证 ⟹ 编码不是单点巧合。
+| 实例 | 参数 | 检查 |
+|---|---|---|
+| R17 | $n=8,p=2,q=3,s=2,r=1,t=2$ | 3 个族点 × 7 项结构（[c260](../../proof/layer_program/c260_encoding_check.py)）；左逆 1 点（[c259](../../proof/layer_program/c259_chartfree_full.py)）|
+| 第二实例 | $n=6,p=1,q=2,s=3,r=0,t=1$ | **10/10**（[c264](../../proof/layer_program/c264_general_check.py)，含 $(S)$ 与左逆）|
 
-## 5. 未完成/待补
+**待补的边界用例**（QA15 §8）：$s=0$、$t=0$、$q=t$、$q<t$、$Z=H$、$V\cap H=0$、$q=0$。
 
-1. **一般 $n$ 的形式化陈述**尚未写成 Lean；目前是纸面 + 实例验证；
-2. $s$ 的析取是 $O(n)$ 项（非指数），但**每个 $s$ 的可行性判定**仍是 ∃R 公式，**不做**多项式时间算法；
-3. 比特长度界只写了"多项式"，未给显式常数；
-4. 图卡-free 的商映射 $R$ 需要固定 $W$ 的有理基 —— 已写进约束 4，但基变换的比特长度未估。
+## 6. Lean 覆盖
 
-## 6. 复现
+| 命题 | 文件 | 退出码 |
+|---|---|---|
+| 引理 1（$\ker(CAZ)=Z\cap\mathcal V$）| `CoreLemma.lean` | 0 ✓ |
+| 左逆 ⟹ 单射、$\operatorname{rank}P=\dim V$ | `ExistsRLemmas.lean` | 0 ✓ |
+| Theorem D/E/C 核心、商铅笔第一步 | `TheoremD/E/C.lean`、`QuotientPencil.lean` | 0 ✓ |
+
+**未 Lean 化**：引理 2（PBH + 望远镜恒等式）、编码本身的完整形式化。
+QA15 明确：**Lean 不是 ∃R 定理的前提**，但报告中**不能**说"整个编码已机器验证"。
+
+## 7. 复现
 
 ```bash
 python proof/layer_program/c260_encoding_check.py    # R17 三个族点
 python proof/layer_program/c259_chartfree_full.py    # R17 左逆证书
 python proof/layer_program/c264_general_check.py     # 第二实例（10 项）
+wsl -e bash tools/lean/check_lean.sh                # Lean 回归
 ```
