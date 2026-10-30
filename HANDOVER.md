@@ -283,6 +283,7 @@ $A\colon e_1\mapsto e_3,\ e_2\mapsto e_4,\ e_3\mapsto e_7,\ e_4\mapsto e_8,\ e_5
 | Theorem E（横截 ⟹ 谱条件成立）| tools/lean/MyProof/TheoremE.lean | 0 ✓ |
 | Theorem D 两分支（$q<t$ 与 $q=t$ 的维数障碍）| tools/lean/MyProof/TheoremD.lean | 0 ✓ |
 | Theorem C 的端同态核心（自同态 ⟹ 存在 $lam$ 使 $lam\cdot\mathrm{id}-B$ 不单射）| tools/lean/MyProof/TheoremC.lean | 0 ✓ |
+| 商铅笔恒等式**第一步**（$\operatorname{range}[T\mid Z]=\operatorname{range}T\sqcup Z$）| tools/lean/MyProof/QuotientPencil.lean | 0 ✓ |
 
 复现：把 `tools/lean/MyProof/*.lean` 拷进 WSL 的 `~/WorkSpace/lean4/MyProof/MyProof/`，
 再 `lake env lean MyProof/TheoremE.lean`（Mathlib 已预构建；**只**用 `write` 工具写 Lean 文件，避免 PowerShell 破坏 Unicode）。
