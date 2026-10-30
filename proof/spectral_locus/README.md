@@ -115,3 +115,33 @@ $$\text{与 P2 的 }\nu_{\min}=5\text{ 一致 ✓（[精确验证 24/24 + 24/24]
 
 这说明 **all-bad 是真实机制、不是坐标假象**（专家 QA9 §3.3 的判断成立），因此"$\Omega^\star\subseteq B$"可以作为硬度归约的候选结构。
 
+## 8. $\Omega^\star$ 的分层结构（对专家 Phase II 问题 B 的部分回答）
+
+固定图卡，记 $r(\Theta):=\operatorname{rank}(CAZ(\Theta))$，$Z=Z_I(\Theta)$。
+
+**引理 4（顶层自动）**：若 $r(\Theta)=d$，则 $(14a)$ **自动成立**。
+
+*证明*：$r=d$ ⟹ $\ker(CAZ)=0$ ⟹ $R_Z$ 是 $d\times0$ 的空矩阵 ⟹ $[Z,AZR_Z]=Z$，而 $\operatorname{rank}Z=d$ ✓。$\square$
+
+**推论**：$\Omega^\star=\bigcup_{r=0}^{d} S_r$，其中 $S_r=\{\Theta:\operatorname{rank}(CAZ)=r\}\cap\{\operatorname{rank}[Z,AZR_Z]=d\}$；
+**$S_d=\{\operatorname{rank}(CAZ)=d\}$ 是开稠密集，在其上只剩 $(S)$ 要检验。**
+
+⟹ 这是"$\Omega^\star$ 显式参数化"的第一步：**顶层不需要解任何方程**，
+一般点检验（修正版 O2）在 $S_d$ 上直接可用；只有 $r<d$ 的层需要处理秩条件。
+
+**实例核对**（[c213_strata.py](../layer_program/c213_strata.py)，P2 的例子）：
+
+| 阶 | $d$ | 采样点 | $r=\operatorname{rank}(CAZ)$ | $(A)$ 成立 |
+|---|---|---|---|---|
+| $q=4$ | 2 | 486 | **全部 $r=2=d$** | **486/486**（自动）✓ |
+| $q=3$ | 3 | 108 | 全部 $r=2<d$ | 0/108（$(A)$ 是非平凡的秩条件）|
+
+即 $q=4$ 时 $\Omega^\star$ 就是整个 $\Theta$-空间（顶层），而 $q=3$ 时 $\Omega^\star$ 是余维 1 的薄集 —— 与"$q=4$ 的 all-bad 发生在整个顶层"（§7）吻合：
+$S_d$ 整个落在 bad 集里 ⟹ 该阶不可行。**这正是 all-bad 的结构性解释。**
+
+## 9. 复现（$\Omega^\star$ 分层）
+
+```bash
+python proof/layer_program/c213_strata.py   # q=4：r=d 全部 (A) 自动；q=3：r<d，(A) 非平凡
+```
+
