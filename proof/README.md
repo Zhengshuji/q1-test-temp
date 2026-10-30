@@ -16,6 +16,7 @@
 | [5a_archive/](5a_archive/README.md) | $(5a)$ 的 $A$-桥形式（早期，Lean）| [Lean] | `lean/ABridge.lean`、`Factor.lean` |
 | [5b_upper_bound/](5b_upper_bound/README.md) | $(5b)$ 的上界构造（早期）| 部分 [Lean] + [已证] | `scripts/verify_upper_bound.py` |
 | [s_j_family/](s_j_family/README.md) | $S=\mathcal J$ 族：$q_{\min}=n$（杀死 R1/R3）| [已证] | `tools/certificates/c190_invariant_family.py` |
+| [l0_reduction/](l0_reduction/README.md) | $L_0$ 中 $\operatorname{row}C$ 的行可去掉（$q_{\min}$ 减 1）—— 对接 P2 的"$L$ 独立于 $C$"假设 | [已证-纸面] | `verify.py`（100/100）|
 | [rank_barrier/](rank_barrier/README.md) | **秩屏障**：层可行 $\Rightarrow\rho\le r(\lambda):=\dim\pi(\mathbb C^n(\lambda I-A))$；推论：$\min_\lambda r<\rho_{ci}\Rightarrow$ 无解 | [已证-纸面] | `verify.py`（1484 检查 + 113 定向）|
 | [refuted/](refuted/README.md) | 四个被推翻的闭式 | **推翻**（有反例）| `certificates/` |
 
@@ -33,3 +34,4 @@ python tools/p_algorithm/c197_P_witness.py --n 5
 ```
 
 > 这些数字只说明"实现与证明一致"，**不构成证明**。证明在各自的 `README.md` / `theorem.md` 里。
+
