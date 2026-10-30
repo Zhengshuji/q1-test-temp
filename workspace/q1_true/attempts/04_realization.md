@@ -31,6 +31,10 @@ $W=\ker C$（$\dim n-p$）、$V\subseteq W$、$S=V\cap Z$。分解 $A|_W=\beta+\
 **实现几乎无约束**：给定 $(V,Z,\bar A)$（只需 $V\subseteq\ker C$、$\operatorname{codim}_W V\le p$），总能实现。
 这与专家的猜测（"耦合可能限制、硬度可能藏在实现里"）**相反**。
 
+**数值验证**（[c245](../../../proof/layer_program/c245_realization_verify.py)，规范坐标 $C=[I_p\mid0]$、$n=6$、$p=2$、
+$\bar A=0$、$\gamma(W)\subseteq Z$）：**6/6** 通过——$V=\ker[C;CA]$ 精确匹配、$AV\subseteq Z$、$(A)$ 成立。
+（验证的是这个构造，不是定理的全部情形；定理本身是纸面证明。）
+
 **推论**：硬度不可能来自"实现约束"；它只能来自 $A$ 是**给定**的、而 $Z$ 要选这一侧的结构
 （即 $(A)$ 对 $A$-固定的限制）。这支持"多项式结局"一侧。
 
