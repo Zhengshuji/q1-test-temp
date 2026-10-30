@@ -10,7 +10,7 @@ $$Z=K_LW_I(\Theta),\quad W_I(\Theta)=P_I^{\mathsf T}\binom{I_d}{\Theta},$$
 注意：$\lambda$ 只取有限点 ⟹ $(S)$ 的"通过"是**必要不充分**；因此本脚本对"(S) 失败"是**充分**的（找到失败点即真失败），
 对"(S) 通过"只作参考。这是**点数检查**，不是证明。
 
-用法：python proof/layer_program/c211_allbad_scan.py
+��**已被 c212_allbad_exact.py 取代**（本脚本的 $(S)$ 测试是点数式的，会漏复根/非整数根，见 CLAUDE §10.1）。保留作对照。\n\n用法：python proof/layer_program/c211_allbad_scan.py
 """
 import itertools
 import os
@@ -111,4 +111,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
