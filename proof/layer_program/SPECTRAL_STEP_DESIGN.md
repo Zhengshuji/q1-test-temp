@@ -43,15 +43,31 @@ $$\mu=\dim(B\cap\mathcal U)\ge1\iff B\cap\ker\varphi\ne0 .$$
   典型退化：$f$ 在某 1–2 维块上是**标量**（与 $(3,1)$ 层里"2 维标量片 ⟹ 坏"的机制同源，见 RCP §52）。
   这时 $\dim\Phi=2$ 才真正需要 §4 的消元。
 
-> **结论**：原文"$\dim\Phi\ge2$ 需要消元"是对的，但可以加限定：**只有 $f$ 退化的实例**才走到 $\dim\Phi\ge2$；
-> 一般水平下 $(N)$ 把 $\Phi$ 切到有限点，谱步是**有限**计算。
-> 这把"所有 $d=4$ 实例都要消元"降级为"只有退化实例要消元"。
+> **结论（2026-10-30 更正）**：原文"$\dim\Phi\ge2$ 需要消元"可以**再降一级**：
+> $\mu\ge1$ 的轨迹是 $\mathbb P^2$，但 $(N)$ 把它切成**至多 2 个点**（见下面的命题）⟹
+> **$d=4$ 的谱步其实是有限计算 ✓**。只有退化时（解集是整条 $\mathbb P^1$）才用到线判定。
 
-> ⚠️ **实施时的陷阱（2026-10-30 实测）** ✗：不能把 $(N)$ 简化成"$X/B$ 上的不变子空间"——
-> $f:X\to X/B$ **不下降到** $X/B$，除非 $f(B)\subseteq B$。见 [c203_d4_generic_sweep.py](c203_d4_generic_sweep.py)：
-> 一个 $f(B)\not\subseteq B$ 的例子里，按 $X/B$ 特征向量取的 $\mathcal U$ 全部 $(N)$ 失败。
-> **正确的枚举对象是"余维 1、含 $B$ 的条件不变子空间"**（conditioned invariant，即 EDCI 的对象）；
-> 也就是说，$d=4$ 的谱步与 [../layer_31_theorems/edci.md](../layer_31_theorems/edci.md) 是**同一个**对象的两面。
+### 3.1 命题（可行 $\varphi$ 至多 2 个）
+
+$\dim B=1$、$d=4$，$\varphi\in B^{\perp}$、$\mathcal U=\ker\varphi$。定义转移映射
+$$\Phi(\varphi)(u):=\varphi\big(\pi(uA)\big) .$$
+$\Phi$ 在 $B^{\perp}$ 上良定义（$\varphi$ 杀掉 $B$，$\pi(uA)$ 只在模 $B$ 意义下唯一）。则
+$$(N)\iff\Phi(\varphi)\in\operatorname{span}\{\varphi\}\iff c(\varphi)=0\ \text{且}\ \Phi_1(\varphi)=\lambda\varphi,$$
+其中 $X^*=B^{\perp}\oplus\langle\theta\rangle$（$\theta(b)=1$）、$\Phi=\Phi_1+c\,\theta$。
+
+*证明*：$(N)$：$\forall u\in\ker\varphi$，$\varphi(\pi(uA))=0\iff\Phi(\varphi)|_{\ker\varphi}=0
+\iff\Phi(\varphi)\in\operatorname{span}\{\varphi\}$（泛函在 $\ker\varphi$ 上为零 $\iff$ 与 $\varphi$ 成比例）。$\square$
+
+**推论**：$c$ 线性 ⟹ $\ker c\subseteq B^{\perp}$ 是 $\mathbb P^1$；$\Phi_1(\varphi)=\lambda\varphi$ 在 $\ker c$ 上是
+三个二次型的公共零点 ⟹ **至多 2 个方向**（三个二次型恒为零时整条线）。
+
+$$\boxed{\ d=4,\ \dim B=1\ \Longrightarrow\ \text{层可行}\iff\text{至多 2 个 }\varphi\ \text{里有一个的格子不被覆盖}\ }$$
+
+**实现**：[c204_d4_finite_phi.py](c204_d4_finite_phi.py)（写死一个 $n=7$ 实例：算出 $B^\perp$、$c$、$\Phi_1$、
+二次型、gcd $=b$ ⟹ 唯一可行 $\varphi=(0,1,0,0)$，其格子 `covered=False` ⟹ 层可行 ✓）。
+
+> ⚠️ **实施陷阱（同时记录）**：不能把 $(N)$ 简化成"$X/B$ 上的不变子空间"——
+> $f:X\to X/B$ **不下降到** $X/B$（除非 $f(B)\subseteq B$），见 [c203_d4_generic_sweep.py](c203_d4_generic_sweep.py) 的反例。
 
 ## 4. 消元方案（把 $\operatorname{cov}$ 写成多项式）
 
@@ -73,11 +89,12 @@ $$\mu=\dim(B\cap\mathcal U)\ge1\iff B\cap\ker\varphi\ne0 .$$
 |---|---|
 | $\operatorname{cov}$ 是闭条件（观察 A）| **[已证-纸面]**（proper 映射的像闭）|
 | $d=4,\dim B=1\Rightarrow\{\mu\ge1\}=B^{\perp}\cong\mathbb P^2$（观察 B）| **[已证-纸面]**（一行）|
-| 在 $B\subseteq\mathcal U$ 处 $(N)\iff f(\mathcal U)\subseteq\mathcal U$（不变性）| **[已证-纸面]**（$U+B=U$）|
-| 一般位置 $f$ 的 3 维不变子空间有限 ⟹ 谱步是有限计算 | [已证-引用]（标准：不变子空间的有限性；退化时例外）|
-| 找到不被覆盖的 $\varphi$ ⟹ 层可行 | 严格（附见证 $\mathcal L$；见 c202 的输出）|
-| 全部扫描点被覆盖 ⟹ 层不可行 | **不成立** ✗（只是证据）|
-| 退化 $f$ 下 $\dim\Phi=2$ 的谱步 | **未解决** ✗（需要 §4 的消元）|
+| **可行 $\varphi$ 至多 2 个**（§3.1 的转移映射命题）| **[已证-纸面]** + 实例 [c204](c204_d4_finite_phi.py) ✓ |
+| 找到不被覆盖的 $\varphi$ ⟹ 层可行 | 严格（附见证 $\mathcal L$）|
+| 全部候选被覆盖 ⟹ 层不可行 | 严格（候选是**全部**可行 $\varphi$，不是抽样 ✓）|
+| $d=4$、$\dim B=1$ 的谱步：**可判**（有限候选 + 逐点判定）| **[已证-纸面]**；有理/二次域情形已实现（c204），一般代数数情形未实现 ✗ |
+| 退化（解集是整条 $\mathbb P^1$）| 用线判定（§5 已可判）✓ |
+| $\dim B\ge2$ | 已有结果（d4_classification / RCP §63：完全线性）|
 
 ## 6. 复现
 

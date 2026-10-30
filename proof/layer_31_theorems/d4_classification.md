@@ -102,11 +102,12 @@ $$\text{格子被覆盖}\iff\exists\lambda:\ \operatorname{rank}\big[\lambda I-T
 - $\dim\Phi=1$（一条射影直线 ✓）：$\phi(t)=p+tq$ ✓ ⟹ 铅笔的子式对 $t$ 是**一次**的 ✓ ⟹ 「所有子式有公共根」是**一次方程组的相容性** ✓ ⟹ **两次取值即可判定** ✓（RCP §65/§67 用过的办法 ✓）；
 - $\dim\Phi\ge2$：子式对参数是**高次**多项式 ✗ ⟹ 需要消元/incidence ✓（RCP §73 的 incidence variety ✓），本轮不做 ✓。
 
-> **2026-10-30 补（两个结构性观察，见 [../layer_program/SPECTRAL_STEP_DESIGN.md](../layer_program/SPECTRAL_STEP_DESIGN.md)）**：
-> ① **"被覆盖"是闭条件**（incidence variety 的 proper 像）⟹"不被覆盖"是开条件 ⟹ 找到一个不被覆盖的点就**可证**层可行；
-> 而"全部被覆盖"的证明需要消元（否则只是证据）。
-> ② $d=4$、$\dim B=1$ 时 $\{\mu\ge1\}=B^{\perp}\cong\mathbb P^2$ ⟹ **$\dim\Phi=2$ 不是例外，而是唯一相关的情形**
-> （$\mu=0$ 由 C.4 恒被覆盖）。逐点扫描工具：[../layer_program/c202_d4_spectral_scan.py](../layer_program/c202_d4_spectral_scan.py)。
+> **2026-10-30 补（两个结构性观察 + 一个有限性命题，见 [../layer_program/SPECTRAL_STEP_DESIGN.md](../layer_program/SPECTRAL_STEP_DESIGN.md)）**：
+> ① **"被覆盖"是闭条件**（incidence variety 的 proper 像）⟹"不被覆盖"是开条件 ⟹ 找到一个不被覆盖的点就**可证**层可行。
+> ② $d=4$、$\dim B=1$ 时 $\{\mu\ge1\}=B^{\perp}\cong\mathbb P^2$。
+> ③ **可行 $\varphi$ 至多 2 个**：$(N)\iff\Phi(\varphi)\in\operatorname{span}\{\varphi\}$（转移映射），而 $\varphi$ 还要满足一条**线性**约束 $\ker c\subseteq B^{\perp}\cong\mathbb P^1$，
+>    在 $\mathbb P^1$ 上"$\Phi_1(\varphi)\parallel\varphi$"是三个二次型的公共零点 ⟹ 至多 2 个方向（退化时整条线）。
+>    ⟹ **$\dim\Phi\ge2$ 的担心可以去掉**：$d=4,\ \dim B=1$ 的谱步是**有限**计算 ✓（实现：[../layer_program/c204_d4_finite_phi.py](../layer_program/c204_d4_finite_phi.py)）。
 
 ---
 
