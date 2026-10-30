@@ -95,5 +95,23 @@ $\operatorname{rank}=c$ 的层用 $\le n$ 个值的有限析取 + 分解编码�
 ```bash
 python proof/spectral_locus/verify_smith_check.py   # 点数旁证：L_{0,1} 处处满秩、L_{0,0} 在 λ=−5 降秩
 python proof/layer_program/c209_paper2_example.py   # 复算 P2 例子的 q0=3、n0=8
+python tools/verification/spectral_gcd.py           # 精确 gcd 工具自检（L_{0,0} → λ+5）
 ```
+
+## 7. all-bad 的实例与**精确**判据（2026-10-30）
+
+**(a) 教训**：不能用"有限个实 $\lambda$ 上秩不降"代替 $(14b)$。P2 例子在 $q=4$ 上：
+用 $\lambda\in[-8,8]$ 采样判出"$(S)$ 通过 432/486"，而**精确极大子式 gcd** 显示**全部失败**
+（公根是复根/非整数）⟹ 已写进 [CLAUDE §10.1](../../CLAUDE.md) 禁区。
+
+**(b) 精确工具**：[tools/verification/spectral_gcd.py](../../tools/verification/spectral_gcd.py)
+（有理系数多项式、子式行列式、Euclid gcd）；自检：P1 的 $L_{0,0}$ 给出 $\lambda+5$ ✓。
+
+**(c) all-bad 核查**（[c212_allbad_exact.py](../layer_program/c212_allbad_exact.py)）：P2 的例子
+- $q=4$：$486$ 个 $(A)$-采样点中抽查 24 个，**精确 $(S)$ 全部失败** ⟹ all-bad；
+- $q=5$：抽查 24 个，**全部成立** ⟹ 可行。
+
+$$\text{与 P2 的 }\nu_{\min}=5\text{ 一致 ✓（[精确验证 24/24 + 24/24]；未覆盖全部 }\Theta\text{）}$$
+
+这说明 **all-bad 是真实机制、不是坐标假象**（专家 QA9 §3.3 的判断成立），因此"$\Omega^\star\subseteq B$"可以作为硬度归约的候选结构。
 

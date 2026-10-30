@@ -1,4 +1,4 @@
-# CLAUDE.md — 项目规范（2026-10-27）
+﻿# CLAUDE.md — 项目规范（2026-10-27）
 
 > 本文件是**唯一**的开发规范（也是给后续会话/协作者的"提示词"）。
 > 开始工作前：读本文件 → `README.md` → `STATUS.md` → `ATTEMPTS.md`。
@@ -237,6 +237,7 @@ python proof/top_layer_observability/verify.py       # B.4
 | 用别的判据的**退化项**做等价 | 先把每个对象在两端都算出来，看它是否恒为 0 / 恒满秩 |
 | 写出一个"因为对象恒在子空间里"而**自动成立**的充要/必要条件 | 例：$\beta(h)\in B$ 恒成立 ⟹"$\beta(h)$ 的模 $B$ 闭包 $\le2$"是空话，不能解释任何稀有性（本项目第二次踩到，已更正为"需要模 $B$ 的特征方向"）|
 | **层号 $\rho$ 必须由 $\operatorname{rank}[\mathcal L;CA;C]-j$ 算出** | 不能用 $\dim\mathcal L$ 或 $\dim(\mathcal L\cap\mathcal J)$ 推；2026-10-28 曾因此把一个 $(1,1)$ 层实例误当成 $(2,1)$，险些误报"基线有 bug" |
+| **用有限个（实）$\lambda$ 采样代替 $\forall\lambda$** | 2026-10-30：P2 例子的 $q=4$ 上用 7 个实 $\lambda$ 判出"(S) 通过 432/486"，精确极大子式 gcd 显示**全部失败**（公根是复根/非整数）⟹ 谱条件必须用 gcd（[tools/verification/spectral_gcd.py](tools/verification/spectral_gcd.py)）|
 | 用**一个**左零向量刻画"秩降" | 一个 $\varphi$ 只给 $\operatorname{rank}\le d-1$；要刻画 $\operatorname{rank}\le\rho-1$ 必须用**全部** $\times$ 子式（本项目在 $(2,1)$ 层踩到，已自我更正）|
 
 ### 10.2 有效做法（已验证可用）
@@ -321,3 +322,4 @@ git diff <hash1> <hash2> -- <path>    # 两次提交之间的差异
 ```
 
 > 记住：`trash/` 是"人肉"回收站，**git 才是真正的历史**。被覆盖的文件优先用 `git checkout` 恢复。
+
