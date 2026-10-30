@@ -1,0 +1,20 @@
+import Mathlib
+
+#check @Submodule.finrank_map_mkQ
+#check @Submodule.finrank_quotient_eq
+#check @LinearMap.finrank_map_eq_of_injective
+#check @Submodule.finrank_eq_of_injective
+#check @Submodule.finrank_of_injective
+#check @LinearMap.finrank_map_eq
+#check @Submodule.finrank_map_eq_of_injective
+#check @Submodule.finrank_congr
+#check @Submodule.finrank_submoduleOf_eq_finrank
+#check @Submodule.finrank_comap_eq
+#check @Submodule.finrank_eq_finrank_of_injective
+#check @Submodule.map_subtype_eq_of_le
+#check @Submodule.map_subtype_le
+#check @Submodule.comap_subtype_self
+#check @Submodule.subtype_map
+#check @Submodule.mkQ_apply
+#check @Submodule.Quotient.mk_eq_zero
+#check @Submodule.map_sup
