@@ -145,3 +145,36 @@ $S_d$ 整个落在 bad 集里 ⟹ 该阶不可行。**这正是 all-bad 的结�
 python proof/layer_program/c213_strata.py   # q=4：r=d 全部 (A) 自动；q=3：r<d，(A) 非平凡
 ```
 
+## 10. 顶层上的随机化判定（单侧误差）
+
+记 $U=\{\Theta:\operatorname{rank}(CAZ)=d\}$（**开稠密**），bad 集 $B=\{\Theta\in U:(14b)\text{ 失败}\}$。
+
+由引理 2（$B$ 每层闭）与引理 4（$U$ 上 $(A)$ 自动），在 $U$ 上：
+$$B\ \text{闭},\qquad U\setminus B\ \text{开};\qquad U\not\subseteq B\ \Longrightarrow\ U\setminus B\ \text{非空开}.$$
+
+**命题（随机化，单侧）**：若 $U\not\subseteq B$，则均匀随机 $\Theta\in U$ 落在 $U\setminus B$ 的概率 $\ge 1-D/|S|$
+（$D$ 为"bad 消元多项式"的次数上界，Schwartz–Zippel）。因此
+
+> **算法**：随机取有理 $\Theta$（检查 $\operatorname{rank}(CAZ)=d$），用**精确极大子式 gcd** 判 $(S)$。
+> - 命中 ⟹ **可行**（给定 $Z$ + gcd 常数 = 完整见证，**单侧无误**）；
+> - 连续 $k$ 次不命中 ⟹ "顶层全坏"成立的概率 $\ge 1-(D/|S|)^k$。
+
+**复杂度**：在给定 $\Theta$ 处判 $(S)$ 可由 Smith 标准形在**多项式时间**完成（Kannan–Bachen；本仓库的
+[spectral_gcd.py](../../tools/verification/spectral_gcd.py) 用"全部极大子式"实现，子式个数指数级，只适合小 $n$）。
+**局限**：这是**单侧**结论——"可行"是证明，"全坏"只是概率证据；要把"全坏"变成定理，必须证 bad 消元多项式 $\equiv0$（消元，非多项式时间）。
+
+**实例**（[c214_top_stratum.py](../layer_program/c214_top_stratum.py)，P2 例子）：
+
+| 阶 | 顶层采样 | $(S)$ 成立 | 结论 |
+|---|---|---|---|
+| $q=5$ | 20 | **20** | **可行**（见证：图卡 $(1)$、$\Theta=[1;-2;6]$）✓ |
+| $q=4$ | 20 | 0 | 顶层全坏（概率证据）|
+
+与 P2 的 $\nu_{\min}=5$ 一致 ✓；且 $q=4$ 的"全坏"现在有了**机制解释**（整个 $S_d$ 落在 $B$ 里）。
+
+## 11. 复现（顶层随机化判定）
+
+```bash
+python proof/layer_program/c214_top_stratum.py   # q=5 命中 20/20（可行）；q=4 命中 0/20
+```
+
