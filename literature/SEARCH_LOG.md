@@ -90,3 +90,8 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 
 **结论（2026-10-30）**：截至今日，**没有**查到最小阶功能观测器的复杂度类结果；$q1$ 开放 ✓。
 新增待读：**arXiv:2609.33615**（优先级最高，直接对着 $\exists(\mathcal U,\mathcal H)$）。
+## 2026-10-30：矩形铅笔 rank-drop / ∃R 硬度（QA10 §6.3 的建议）
+
+- 查询：exists R hardness matrix pencil rank drop / existential theory of reals complete matrix pencil / rational matrix pencil singular rank NP-hard
+- 命中：均为一般矩阵铅笔文献（Kronecker 形、Ay=λBy 的根），**没有** ∃R-硬度结果
+- 结论：抽象矩形铅笔的 rank-drop 是多项式可判的（见 [workspace/q1_true/attempts/03_hardness_pencil.md](../workspace/q1_true/attempts/03_hardness_pencil.md)）；硬度必须来自实现约束
