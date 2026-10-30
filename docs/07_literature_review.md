@@ -188,3 +188,23 @@ $$\underbrace{\text{存在性刻画}}_{\substack{\text{2026 已完整}\\[1pt]\te
 \underbrace{\text{判定/构造的复杂度}}_{\substack{\text{仍完全开放}\\[1pt]\text{(q1)}}}$$
 
 文献把"什么时候存在"讲清楚了，把"能否多项式地决定/构造"留空了。
+
+---
+
+## 8. 相邻的 NP-hardness 结果（2025，必须引用）
+
+**Zhang et al., IEEE TAC 2025**，"Functional Observability, Structural Functional Observability, and Optimal
+Sensor Placement"：证明**最优传感器选择**（达到功能可观测性/结构功能可观测性所需的最少传感器数）是 **NP-hard**，
+并给出超模函数与贪心近似。
+
+**与我们的问题不同**：
+
+| 本项目的 q1 | Zhang 2025 |
+|---|---|
+| 给定 $(A,C,L)$，选**增广** $\mathcal L$（连续矩阵）| 给定系统结构与候选传感器，选**子集**（组合）|
+| 最小化**观测器维数** | 最小化**传感器数** |
+| 代数 + 谱条件 | 功能可观测性（结构/数值）|
+
+**不能**直接迁移：需要保持 yes/no 的多项式归约；目前没有。
+**这条结果对我们是"相邻"而非"覆盖"**——专家（QA11）也持同样判断。
+详见 [archive/expert_correspondence/QA11_2026-10-30.md](../archive/expert_correspondence/QA11_2026-10-30.md)。
