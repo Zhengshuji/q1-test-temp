@@ -1,6 +1,6 @@
 # 项目现状（一页纸）
 
-> 最后更新：2026-10-27。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)。
+> 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](HANDOVER.md)**。
 
 ---
 
@@ -54,7 +54,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 ## 5. 待补的两件小事
 
 1. $\sigma$ 存在性的 Lean 化（通用提升引理已进，[tools/lean/PRecursionSigma.lean](tools/lean/PRecursionSigma.lean)）；
-2. 文献核查：**Emre–Hautus (SIAM JCO 18(4), 1980)** 必须读，才能声称 $P\in\mathbf P$ 是新结果。
+2. ~~文献核查：**Emre–Hautus (SIAM JCO 18(4), 1980)** 必须读~~ —— **已读** ✓（`literature/notes/SURVEY_2026-10-28.md` §87：只给 supremal、不抢占、$P$ 的新颖性保住 ✓；STATUS 此条 2026-10-30 更正）。
 
 ---
 
@@ -212,8 +212,10 @@ $$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面
 >
 > $$\textbf{P2 = YES}\ \text{且无好格子}\ \Longrightarrow\ \text{专家 §5 的二分猜想为假}\ ✓$$
 >
-> 详见 RCP §80–§82；脚本 `verify_counterexample_final.py`（§81）与
-> `verify_counterexample_certificate.py`（**§82 的可审计证书**：28 个 6 阶子式在**全部提升参数**下恒为零 ✓）。
+> 详见 RCP §80–§82；**证书** = `verify_counterexample_certificate_v2.py`：
+> $\operatorname{rank}(A)=2$ 与 $\dim\pi(XA)=1$ 给 $\operatorname{rank}[-\mathcal LA;CA;C]\le4<6=r_0$，
+> 故 $(5b)$ 在 $\lambda=0$ 处对**任意** 4 行 $\mathcal L$ 都失败 ✓（598/598 verified ✓）。
+> **注**：§82 原脚本（28 子式）被 HANDOVER2 查出有 bug ✗，已由 v2 取代 ✓。
 
 > ⚠️ **2026-10-30 接手者更正**：§82 的证书脚本有 bug（`lift` 里的 `% 1` 把 `e_i` 打成零 ⟹ 脚本中的 "V" 秩 1
 > ⟹ `0/28` 平凡成立；打印的 `r0` 也是假值）。**反例结论仍然成立**，但证明应换成一行：

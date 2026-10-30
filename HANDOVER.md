@@ -87,11 +87,15 @@ $$
 
 - $j=3$、$d=3$ ⟹ 3 维 $\mathcal U$ **唯一**（$=X$）；
 - $\dim B=1$ ⟹ $\mu=1$ ⟹ **P2 = YES**；
-- 铅笔的全部 $\binom86=28$ 个 6 阶子式在**全部提升参数与 $\lambda$** 下**恒为零** ⟹ $(5b)$ 恒失败 ⟹ **层不可行**。
+- **证书（三行，2026-10-30 修正版）**：$\operatorname{rank}(A)=2$ 且 $\dim\pi(XA)=1$ ⟹ 对**任意** 4 行 $\mathcal L$
+  $$\operatorname{rank}[-\mathcal LA;CA;C]\le j+\dim\pi(XA)=4<6=r_0$$
+  ⟹ $(5b)$ 在 $\lambda=0$ 处必失败 ⟹ **层不可行** ✓（与 $\mathcal U$、截面、提升全都无关 ✓）。
 
 $$\boxed{\ \text{P2 = YES 且无好格子}\ \Longrightarrow\ \text{二分猜想为假}\ }$$
 
-**证书脚本**：`proof/layer_program/verify_counterexample_certificate.py`（符号计算，变量 = 4 个提升参数 + $\lambda$）。
+**证书脚本**：`proof/layer_program/verify_counterexample_certificate_v2.py`（598/598 ✓）。
+**注**：更早的 `verify_counterexample_certificate.py`（28 子式）**有 bug** ✗（`% 1` 把 `lift` 打成零向量），
+已被 HANDOVER2 查出并由 v2 取代 ✓ —— 结论不变，证书换了。
 
 **为什么这条重要**：它证明 **P2 不能替代层问题** —— 存在"结构上完全允许、$\mu\ge1$、但谱条件被一致违反"的实例。
 关键机制：把"整族都坏"从"每个 $\mathcal U$ 含一个坏特征向量"改成"**$A$ 的秩整体小**"（与 $\mathcal U$ 无关）。

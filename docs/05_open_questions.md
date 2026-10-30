@@ -29,7 +29,7 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 ## Q3 · 文献核查（决定"是否新结果"）
 
-$$\textbf{Emre–Hautus (SIAM JCO 18(4), 1980)}\ \text{必须读。}$$
+$$\textbf{Emre–Hautus (SIAM JCO 18(4), 1980)}\ \text{已读（2026-10-28）——只给 supremal，不抢占。}$$
 
 它给 $(A,B)$-不变与可达子空间的多项式矩阵刻画；若其中已有"最小维数"的多项式算法，则 $P\in\mathbf P$ 不是新结果（递归定理仍是独立证明）。见 [docs/03](03_theorems_cited.md) 引用 5。
 

@@ -3708,6 +3708,18 @@ $$\boxed{\ \textbf{层级别的二分猜想为假}\ ✗\ ——\ \text{反例：
 
 ## 82. **可审计证书** ✓：反例的 $(5b)$ 对**所有**提升恒失败（符号计算 ✓）
 
+> ⚠️ **2026-10-30 更正（HANDOVER2 §3）**：本节的**脚本是坏的** ✗ ——
+> `lift` 末尾的 `% 1` 把整数坐标打成 0 ⟹ "V" 实际秩 1 ⟹ 28 个子式**平凡**为零 ✗；
+> `r0` 写成 `rank(...) and n` 是假检查 ✗。**"0/28" cannot serve as a certificate** ✗。
+>
+> **但结论仍成立 ✓，而且有短得多的证明** ✓（见新增的 §82.6）：
+> $$\operatorname{rank}(A)=2,\ \dim\pi(XA)=1\ \Longrightarrow\ \operatorname{rank}[-\mathcal LA;CA;C]\le j+1=4<6=r_0$$
+> —— 与 $\mathcal U$、截面、提升**全都无关** ✓。
+>
+> 另外 §82.2 的"4 个 $\beta$-参数"**不构成对提升的完整参数化** ✗：
+> $\operatorname{span}\{s(u_i)+a_i\tau_0\}=\operatorname{span}\{s(u_i)\}+\langle\tau_0\rangle$ 与 $a_i$ 无关 ✓，
+> 真正的自由度是**截面** $s$ ✗（HANDOVER2 §3.5 ✓）。
+
 （按专家 QA8 第 1 优先级 ✓：写死 $L_0$ ✓、把提升参数符号化 ✓、覆盖**全部**提升 ✓。）
 
 ### 82.1 输入（全部写死 ✓）
@@ -3748,3 +3760,20 @@ $$\boxed{\ \textbf{P2 = YES}\ \text{而层不可行}\ ✗\ \Longrightarrow\ \tex
 **全部**提升都被覆盖 ✓ ✓ —— 这正是专家要求的"可审计证书" ✓ ✓。
 
 （§80 的两处约定错误 ✗ 不影响本节 ✓：本节直接用**铅笔子式**，取向问题不存在 ✓。）
+
+
+### 82.6 正确的证书（三行，取代 82.3 的 28 子式）
+
+> **命题 82.6**：设 $\operatorname{rank}(A)=2$、$j=3$、$\dim\pi(XA)=1$ ✓。则对**任意** 4 行 $\mathcal L$，
+> $$\operatorname{rank}[-\mathcal LA;CA;C]\le j+\dim\pi(XA)=4 .$$
+> 而类型 $(3,1)$ 给 $r_0=\operatorname{rank}[\mathcal L;CA;C]=\dim(\mathcal V+\mathcal J)=4+3-1=6$ ✓。
+> 故 $(5b)$ 在 $\lambda=0$ 处**必失败** ⟹ 层不可行 ✓。
+
+*证明*：$[\mathcal LA;CA;C]$ 的行分两类 ✓：
+$CA,C$ 的行张成 $\mathcal J$（贡献 $\le j=3$ ✓）；
+$\mathcal LA$ 的行模 $\mathcal J$ 落在 $\pi(XA)=\pi(\mathbb C^nA)$ 里（贡献 $\le\dim\pi(XA)=1$ ✓）。
+相加得 $\le4$ ✓。$\square$
+
+**验证**：`verify_counterexample_certificate_v2.py` —— 598/598 个类型 $(3,1)$ 的 $\mathcal V$ 满足 $\operatorname{rank}[-\mathcal LA;CA;C]\le4$ 且 $r_0\equiv6$ ✓ ✓。
+
+$$\boxed{\ \text{这个证明}\textbf{不需要}\text{参数化提升}\ ✓,\ \text{也不需要类型假设}\ ✓\ ——\ \text{是反例证书的正确形式}\ ✓\ }$$

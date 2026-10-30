@@ -70,7 +70,10 @@ python tools/verification/c164_trusted_baseline.py     # (5a)/(5b) 的有理数�
 $j=3$、$d=3$ ⟹ 3 维 $\mathcal U$ **唯一**（$=X$）、$\dim B=1$ ⟹ $\mu=1$（P2 = YES）；
 而对**所有**允许的提升、**所有** $\lambda$，铅笔的 28 个 6 阶子式**恒为零** ⟹ $(5b)$ 恒失败 ⟹ 层不可行。
 
-**证书**：`proof/layer_program/verify_counterexample_certificate.py`（符号计算，变量为 4 个提升参数与 $\lambda$）。
+**证书**：`proof/layer_program/verify_counterexample_certificate_v2.py`（598/598 ✓）：
+$\operatorname{rank}(A)=2$ 与 $\dim\pi(XA)=1$ 给 $\operatorname{rank}[-\mathcal LA;CA;C]\le j+1=4<6=r_0$，
+故 $(5b)$ 在 $\lambda=0$ 处对**任意** 4 行 $\mathcal L$ 都失败 ✓。
+（更早的 `..._certificate.py` 用 28 子式，**有 bug** ✗ —— 已被 HANDOVER2 §3 查出，结论不变、证书已换 ✓。）
 
 **崩点**：P2 只保证"结构上有一个与 $B$ 相交的通道"；谱条件可以被 $A$ 的**低秩**性质**一致地**违反，与 $\mathcal U$ 的选取无关。
 
