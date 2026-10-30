@@ -59,3 +59,19 @@ python tools/p_algorithm/c196_f3_counterexample.py     # R4（含 JSON 写出）
 python tools/verification/c164_trusted_baseline.py     # (5a)/(5b) 的有理数判据
 ```
 | **S1 判据的充要性**（$\dim K\ge\rho$）| [S1_criterion_iff.md](S1_criterion_iff.md) | `counterexample_s1.json`（$n{=}4,\rho{=}2,c{=}1$：判据假但 $(5a)\wedge(5b)$ 真）| 2026-10-28 |
+
+---
+
+## R12 · 专家 QA6 §5 的**二分猜想**（P2 = NO 或存在未被覆盖的格子）
+
+**陈述**（专家 2026-10-29 提出）：每个结构可允许的 $(3,1)$ 层，要么没有 $\mu\ge1$ 的可允许格子，要么存在**未被覆盖**的可允许格子。
+
+**推翻**：$n=6$ 的实例 $A=\begin{pmatrix}-1&0&2&1&-1&-1\\0&2&0&0&0&0\\0&0&0&0&0&0\\-2&-1&4&2&-2&-2\\-2&0&4&2&-2&-2\\0&-2&0&0&0&0\end{pmatrix}$、$C_0=\begin{pmatrix}2&1&-2&2&-1&-1\\2&2&2&1&-1&1\end{pmatrix}$、$L_0=[1,0,0,0,0,0]$：
+$j=3$、$d=3$ ⟹ 3 维 $\mathcal U$ **唯一**（$=X$）、$\dim B=1$ ⟹ $\mu=1$（P2 = YES）；
+而对**所有**允许的提升、**所有** $\lambda$，铅笔的 28 个 6 阶子式**恒为零** ⟹ $(5b)$ 恒失败 ⟹ 层不可行。
+
+**证书**：`proof/layer_program/verify_counterexample_certificate.py`（符号计算，变量为 4 个提升参数与 $\lambda$）。
+
+**崩点**：P2 只保证"结构上有一个与 $B$ 相交的通道"；谱条件可以被 $A$ 的**低秩**性质**一致地**违反，与 $\mathcal U$ 的选取无关。
+
+**详情**：`proof/layer_program/RESTRICTED_COMPLETION_MODEL.md` §80–§82；专家往来 `archive/expert_correspondence/QA7_2026-10-30.md`、`QA8_2026-10-30.md`。
