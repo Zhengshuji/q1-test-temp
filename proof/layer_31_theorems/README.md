@@ -29,3 +29,15 @@ $$\\boxed{\\ \\text{固定格子后，$(3,1)$ 层的"是否被覆盖"由 }\\mu=\
 本目录是**定理包**（按 `proof/<claim>/` 惯例）✓；逐条的工作记录、撤回清单与后续分析在
 [../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md](../layer_program/RESTRICTED_COMPLETION_MODEL.md)（§44 为总表）。
 两者若有冲突，**以本目录的陈述为准**（它是冻结版本），撤回记录仍以 RCP 为准。
+
+### 文件清单（2026-10-30 更新）
+
+| 文件 | 内容 |
+|---|---|
+| `theorem.md` | C.1–C.5（格子级判据）+ 引理 0 + 独立性表 |
+| `admissibility.md` | A1–A7 规格、层归约定理、P1/P2/P3 |
+| `verification.md` | 验证矩阵、复现命令、未形式化清单 |
+| **`criterion.md`** | **覆盖判据的权威表述**：行/列约定显式、基无关性（30/30）、充分条件、我写错的地方 |
+| **`d4_classification.md`** | **$d=4$ 的充要分类**：四条引理 + 定理 6.1 + 谱步可判边界 + 覆盖范围 |
+| **`edci.md`** | **EDCI**（定维数条件不变子空间存在性）的独立表述：与经典三问的区别、MIN-ROWS 多的约束、三条路线 |
+| `verify_dichotomy_fp.py` | $\mathbb F_p$ 上的完整枚举（仅作找候选，语义不对 ✗）|
