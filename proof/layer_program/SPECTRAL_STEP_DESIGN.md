@@ -47,6 +47,12 @@ $$\mu=\dim(B\cap\mathcal U)\ge1\iff B\cap\ker\varphi\ne0 .$$
 > 一般水平下 $(N)$ 把 $\Phi$ 切到有限点，谱步是**有限**计算。
 > 这把"所有 $d=4$ 实例都要消元"降级为"只有退化实例要消元"。
 
+> ⚠️ **实施时的陷阱（2026-10-30 实测）** ✗：不能把 $(N)$ 简化成"$X/B$ 上的不变子空间"——
+> $f:X\to X/B$ **不下降到** $X/B$，除非 $f(B)\subseteq B$。见 [c203_d4_generic_sweep.py](c203_d4_generic_sweep.py)：
+> 一个 $f(B)\not\subseteq B$ 的例子里，按 $X/B$ 特征向量取的 $\mathcal U$ 全部 $(N)$ 失败。
+> **正确的枚举对象是"余维 1、含 $B$ 的条件不变子空间"**（conditioned invariant，即 EDCI 的对象）；
+> 也就是说，$d=4$ 的谱步与 [../layer_31_theorems/edci.md](../layer_31_theorems/edci.md) 是**同一个**对象的两面。
+
 ## 4. 消元方案（把 $\operatorname{cov}$ 写成多项式）
 
 1. **分图卡**：$[\varphi]\in\mathbb P^3$ 用标准图卡 $\varphi_i\ne0$ 覆盖；在每张图卡里把 $\varphi$ 归一化，
