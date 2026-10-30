@@ -66,6 +66,17 @@ $$\boxed{\ d=4,\ \dim B=1\ \Longrightarrow\ \text{层可行}\iff\text{至多 2 �
 **实现**：[c204_d4_finite_phi.py](c204_d4_finite_phi.py)（写死一个 $n=7$ 实例：算出 $B^\perp$、$c$、$\Phi_1$、
 二次型、gcd $=b$ ⟹ 唯一可行 $\varphi=(0,1,0,0)$，其格子 `covered=False` ⟹ 层可行 ✓）。
 
+### 3.2 批量结果（[c205_d4_batch.py](c205_d4_batch.py)，12 个随机实例）
+
+| 结果 | 个数 | 含义 |
+|---|---|---|
+| `none`（二次型无公共零点）| **11** | 没有可允许的 $\varphi$ ⟹ 该实例的 $(3,1)$ 层**不可行** ✓（这是**证明**，不是抽样）|
+| `rational` + `covered=False` | **1** | 层**可行** ✓ |
+| `quadratic`（解在二次域）| 0 | 未实现 ✗ |
+| `degenerate-line` | 0 | 用线判定 |
+
+⟹ 在这批实例上，$d=4$ 的 $(3,1)$ 层要么直接不可行（11/12），要么可行（1/12），**没有**需要消元的中间情形。
+
 > ⚠️ **实施陷阱（同时记录）**：不能把 $(N)$ 简化成"$X/B$ 上的不变子空间"——
 > $f:X\to X/B$ **不下降到** $X/B$（除非 $f(B)\subseteq B$），见 [c203_d4_generic_sweep.py](c203_d4_generic_sweep.py) 的反例。
 
