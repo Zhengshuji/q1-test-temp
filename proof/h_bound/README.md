@@ -1,4 +1,4 @@
-﻿# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
+# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
 
 > 本文件经历过一次更正：原先把结论写成"$h=n-p\Rightarrow(S)$ 失败"（无条件），**错了**；
 > 宽矩阵反例见 [proof/refuted/README.md](../refuted/README.md) **R13**。
@@ -61,5 +61,25 @@ $A$ 让 $W=\operatorname{span}(e_2,e_3,e_4)$ 不变、$Z=W$：$(A)$ 成立、$h=
 1. **互补障碍**（定理）：$\ker C=\mathcal V\oplus Z$ ⟹ 必失败；
 2. **$Z\subseteq\mathcal V$ 且有 $A$-结构**（R14）：宽矩阵也可失败。
 
-⟹ 无前提的"唯一障碍"**不成立**；$(S)$ 的失败集比互补位置大。\n\n**但注意**：R14 的实例**不满足 P2 的前提**（不是功能可观测，$\operatorname{row}L_0\not\subseteq\operatorname{row}\mathcal O_C$）。\n所以"**在功能可观测前提下** $(S)$ 只可能在互补位置失败"**仍是未决问题**（不是已推翻）。
+⟹ 无前提的"唯一障碍"**不成立**；$(S)$ 的失败集比互补位置大。
+
+**但注意**：R14 的实例**不满足 P2 的前提**（不是功能可观测，$\operatorname{row}L_0\not\subseteq\operatorname{row}\mathcal O_C$）。
+所以"**在功能可观测前提下** $(S)$ 只可能在互补位置失败"**仍是未决问题**（不是已推翻）。
+
+## 谱失败的干净判据（把"失败"还原成维数）
+
+$P(\lambda)$ 的列就是 $(\lambda I-A)\mathcal V$ 与 $Z$ 的列，因此
+$$\operatorname{rank}P(\lambda)=\dim\big((\lambda I-A)\mathcal V+Z\big),\qquad
+(S)\iff \dim\big((\lambda I-A)\mathcal V+Z\big)=\dim(\mathcal V+Z)\ \ \forall\lambda.$$
+"失败" $\iff$ 存在 $\lambda$ 使这个和空间**塌缩**。两种典型塌缩：
+- 互补障碍：$\dim(\mathcal V+Z)=n-p$ 已占满 $\ker C$，行列式必为零；
+- **特征方向未被覆盖**：$\lambda$ 是 $A|_{\mathcal V}$ 的特征值、特征向量 $v\in\mathcal V$，而 $Z$ 不含 $v$ 的方向
+  ⟹ $(\lambda I-A)\mathcal V$ 掉一维、（$Z$ 不够大时）和空间随之塌缩。
+
+**例子**（对角）：$A=\operatorname{diag}(0,1,2,3)$、$C=e_1$、$\ker[C;L_0]=\operatorname{span}(e_2,e_3)$（$d=2$）：
+$\mathcal V=\operatorname{span}(e_2,e_3,e_4)$、$h=3$；在 $\lambda=3$（$e_4$ 的特征值，$e_4\notin Z$）处
+$(3I-A)\mathcal V=\operatorname{span}(e_2,e_3)$，加 $Z$ 仍是 $\operatorname{span}(e_2,e_3)$，维数 $2<3$ ⟹ $(S)$ 失败（精确 gcd 次数 $=1$ ✓）。
+
+**注意**："$Z\subseteq\mathcal V$ 且 $A$-不变 ⟹ 失败"**没有**被证明；上例的失败来自"特征方向未被覆盖"，
+而不是单凭不变性。R14/R15 的族里 $(A)$ 恰好只对不变 $Z$ 成立，所以才看起来像"不变性导致失败"。
 
