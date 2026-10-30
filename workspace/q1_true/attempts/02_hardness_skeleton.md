@@ -41,7 +41,7 @@ $$f_1(\Theta,\lambda)=\lambda+a(\Theta),\qquad f_2(\Theta,\lambda)=\lambda b(\Th
 *证明*：$Z\subseteq\mathcal V=\ker[C;CA]$ ⟹ $CAZ=0$ ⟹ $\ker(CAZ)=\mathbb R^d$ ⟹ $R_Z=I_d$ ⟹ $AZR_Z=AZ$；
 于是 $\operatorname{rank}[Z,AZ]=d\iff AZ$ 的列落在 $\operatorname{im}Z$ 里 ✓。$\square$
 
-这条解释了 $L_0=CA$ 的实例里"$(A)$ 恰好只对 $A$-不变的 $Z$ 成立"的现象（[c223](c223_stage2_probe.py) 的探针：网格上 $(A)$ 全为假、$(S)$ 全为真）。
+这条解释了 $L_0=CA$ 的实例里"$(A)$ 恰好只对 $A$-不变的 $Z$ 成立"的现象（[c223](../../../proof/layer_program/c223_stage2_probe.py) 的探针：网格上 $(A)$ 全为假、$(S)$ 全为真）。
 
 ### Stage 2 探针（$L_0=CA$，$n=5,p=1,q=2$）的观察
 
