@@ -259,22 +259,22 @@ $d>p$ 的薄层是难点。**下一步**：薄层的 $(A)$-点构造 → 若能�
 - 随机采样找不到薄集（R14/R15 的失败点都是薄集）；
 - $q=n-r_1$ 是唯一可能被互补障碍挡住的阶。
 
-### 11.6 阶谱猜想（R16 已撤回，仍为猜想）
+### 11.6 阶谱猜想（**已被 R17 推翻**）
 
-$$\text{可行阶}\ =\ \{n_0-p\}\ \cup\ \{q:\ d\le p,\ q\ne n-r_1\}.$$
+**R17 反例**（构造性、方向正确、功能可观测，[c235](proof/layer_program/c235_order_refute_v2.py)、[R17](proof/refuted/README.md)）：
+$n=8$、$p=2$、$r_1=4$、$C=[e_1;e_2]$，
+$A\colon e_1\mapsto e_3,\ e_2\mapsto e_4,\ e_3\mapsto e_7,\ e_4\mapsto e_8,\ e_5\mapsto e_5,\ e_6\mapsto e_6,\ e_7\mapsto e_1,\ e_8\mapsto e_2$，$L_0=e_3$。
+则 $q=2$（$d=4$）与 $q=3$（$d=3$）上都有 $(A)\wedge(S)$ 的点，而 $q<n_0-p=4$、$d>p$、$Z\not\subseteq\mathcal V$。
+**为什么之前找不到**：此前证据都来自 $Z\subseteq\mathcal V$（那时 $(A)\iff$ 不变性 ⟹ $Z\subseteq\ker\mathcal O_C$ ⟹ 终端阶）。
+**R16 撤回**：曾报"$q=n-r_1$ 可行"的反例，实为行/列作用方向 bug（[c227](proof/layer_program/c227_order_conj_refute.py)）。
 
-**证据**：P2 ✓、R15 ✓、随机逐阶 53/53 ✓、幂零不可观测块全阶穷举 4/4 ✓、薄层大搜索 675 点 **0 反例** ✓。
+**仍成立**（不受 R17 影响）：
+- **Theorem D**：$(S)$ 成立 ⟹ $q>t=\dim\mathcal V-\dim(\mathcal V\cap Z)$；
+- **顶层定律**：$\operatorname{rank}(CAZ)=d$ 时 $(S)$ 失败 $\iff q=n-r_1$；
+- **互补障碍**；**薄层部分定理**（$Z\subseteq\mathcal V$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V+Z$ ⟹ 失败）。
 
-**R16 撤回**：曾报"$q=n-r_1$ 可行"的反例，实为**行/列作用方向 bug**（[c227](proof/layer_program/c227_order_conj_refute.py)）；
-按列作用重算 $(A)$ 不成立。更正版 [c227b](proof/layer_program/c227b_order_conj_recheck.py)：同族 200 个点**全是终端阶**，无反例。
-
-**待证的核心命题**：薄层（$Z\subsetneq\mathcal V$、$Z$ 非 $A$-不变或 $r<d$）的 $(A)$-点是否必然谱坏？**未证** ✗。
-
-**已有部分定理（2026-10-30，[proof/h_bound](proof/h_bound/README.md)）**：
-若 $Z\subseteq\mathcal V$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V+Z$ 且 $\dim\mathcal V>\dim Z$，则 $(S)$ 必失败
-（$T_\lambda=\lambda I-\bar\Phi$ 在 $\mathcal V/Z$ 上，$\bar\Phi$ 必有特征值）。
-**开放**：$A\mathcal V\not\subseteq\mathcal V+Z$ 的情形——判据化为"$\Psi(v)=Av\bmod Z$ 没有与 $\iota(v)$ 成比例的方向"，
-既没找到例子、也没证明不可能。
+**开放**：$A\mathcal V\not\subseteq\mathcal V+Z$ 的一般判据（R17 证明它**可以**发生且 $(S)$ 可成立），
+以及 R17 之后的阶谱新刻画。
 
 ### 11.7 关键脚本（回归已跑）
 
