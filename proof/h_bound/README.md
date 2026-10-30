@@ -266,6 +266,13 @@ $\dim\{v\in\mathcal V:(\lambda_0I-A)v\in Z\}>d$ ⟹ $\operatorname{rank}P(\lambd
 **实例**（$n=6$、$p=1$、$q=2$、$V=\ker[C;CA]$、$Z=\ker[C;L_0]$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V$）：
 精确 gcd 次数 $=1$ ⟹ $(S)$ 失败 ✓ 与定理一致。
 
+**等级**：**[Lean]**（端同态核心）—— [tools/lean/MyProof/TheoremC.lean](../../tools/lean/MyProof/TheoremC.lean)，
+`lake env lean` 退出码 0（2026-10-30）。Lean 陈述：
+`theoremC_endomorphism [IsAlgClosed K] [FiniteDimensional K U] [Nontrivial U] (B : U →ₗ[K] U) :
+∃ lam, ¬ Function.Injective (lam • id - B)`。
+**覆盖范围**：Lean 只覆盖"自同态 ⟹ 存在 $lam$ 使 $lam\cdot\mathrm{id}-B$ 不单射"这一步（代数核心）；
+"$T_\lambda$ 何时是自同态（$A\mathcal V\subseteq\mathcal V+Z$）"与"奇异 ⟹ $\operatorname{rank}P<h$"两步仍是纸面。
+
 ### 开放：$A\mathcal V\not\subseteq\mathcal V+Z$ 的情形
 
 此时 $T_\lambda=\lambda\iota-\Psi$ 不是自同态（$\Psi(v)=Av\bmod Z$ 可能落在 $\iota(\mathcal V/Z)$ 之外），
