@@ -360,6 +360,14 @@ $\operatorname{rank}(CAZ)$ 一扰动就跳到 2，而 $r=2$ 层上 $(A)$ 点全�
 **但 $(S)$ 在 $r=1$ 层上也非处处成立**：$\mathbb Q$ 上采样 3000 点，$r=1\wedge(A)$ 只有 2 个，**都 $(S)$ 失败**
 （R17 的人造点在同一个 $r=1$ 层却成功）⟹ $(S)$ 在 $r=1$ 层上仍有正余维的坏集。
 
+### $r=1$ 层的符号计算（sympy，[c250](../layer_program/c250_r1_stratum.py)）
+
+在 chart $c\neq0$ 内（$Z$ 的第三列 = $e_6+c e_7+\lambda c e_8$），$r=1$ 参数化为 $(d,e,f)=\lambda(a,b,c)$，
+$(A)$ 的 $4\times4$ 子式化简后只含因子
+$$a,\quad b,\quad c,\quad a\lambda+1 .$$
+由于 $c\neq0$ 与本 chart 矛盾，唯一自洽分支是 $a=b=0$，但此时 $a\lambda+1=1\ne0$ ⟹ **该 chart 内没有 $(A)$-点**。
+这与 R17 的可行点位于 $c=0$ 的**边界 chart** 一致 ⟹ **$(A)$-轨迹的分支依赖 chart**，必须逐 chart 或整体处理。
+
 ### 算法：在**商铅笔**上做 gcd（比大铅笔小得多）
 
 由商铅笔恒等式，$(S)\iff\operatorname{rank}(\lambda\iota-\bar A)=t\ \forall\lambda$。
