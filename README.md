@@ -37,7 +37,8 @@ $$\boxed{\ q_{\min}=\min\{(\rho+c):(\rho,c)\ \text{可达}\},\qquad \rho_{ci}=P(
 ```
 docs/        问题、记号、已证命题、引用定理、结构、开放问题、术语（只放正确的）
 proof/       按命题组织：p_is_polynomial/ lower_bound/ pencil_equivalence/ top_layer_observability/
-             rho1_layer/ rho0_layer/ 5a_archive/ 5b_upper_bound/ refuted/
+             rho1_layer/ rho0_layer/ cyclic_vector_criterion/ controllability_equivalence/ s_j_family/
+             layer_31_theorems/ layer_program/ 5a_archive/ 5b_upper_bound/ refuted/
 tools/       按类别：exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/
 literature/  仅参考文献：pdf/ txt/ papers_2026/ notes/
 archive/     按内容归档：attack_A2V0/ handovers/ expert_correspondence/ gap_analyses/ proof_audits/
@@ -59,11 +60,29 @@ workspace/   临时文件 + 两个工作方向
 
 ---
 
+## 4.5 复杂度类与底域（写论文前**必须**先钉住）
+
+> 2026-10-30 补（HANDOVER2 的 Q4/Q5，作者与接手者一致同意）。
+
+**（a）目标类：NP-hard 还是 $\exists\mathbb R$-hard？**
+"层 $(\rho,c)$ 可行"是 $\exists(\mathcal U,\mathcal H,\tau)$ 的**半代数可行性**
+（$\mathcal U$ 在 Grassmannian 上、$\tau$ 在仿射空间上，条件为多项式等式/不等式），
+所以它**自然落在 $\exists\mathbb R$**。要得到 **NP-hard**，必须把连续量词显式消掉
+（Grädel–Vorobjov 型的坑；旧笔记 `archive/session_history/proof/01_初始审查.md` 已警告过两次）。
+
+$$\boxed{\ \text{两种结局都算 }q1\text{ 的答案：NP-hard；或 }\exists\mathbb R\text{-hard（"强 hard"但不是 NP-hard）}\ }$$
+
+**（b）底域：$\mathbb C$ 还是 $\mathbb Q$？**
+$q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ 写 ✓），而复杂度的输入/输出约定是 $\mathbb Q$。
+二者**不等价**（docs/00 §0.1.1 的 $x^2+1$ 反例）。论文里必须先声明：
+"**输入在 $\mathbb Q$ 上给、存在性在 $\mathbb C$ 上问**"，否则"可判定"与"复杂度"两句话不能并列。
+
+---
+
 ## 5. 怎么读
 
 > 框架的五个目标（方便接手 / 基础坚实 / 不重复研究 / 不重复错误 / 查找方便）与对应机制见
 > [CLAUDE.md §0](CLAUDE.md)。**第一次接手请先读那一节。**
-
 
 1. 想快速知道"到哪了" → [STATUS.md](STATUS.md)
 2. 想查"某条路线试过没有" → [ATTEMPTS.md](ATTEMPTS.md)

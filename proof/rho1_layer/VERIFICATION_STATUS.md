@@ -98,6 +98,12 @@ $$\textbf{12/12 全部 10 条通过}\ ✓\qquad\text{且全部落在 } \mu=2\ �
 
 $$\text{独立论证与判据}\textbf{一致}\ ✓\ ——\ \text{C.2 在 }\mu=1\text{ 的真实实例上被验证（"被覆盖"方向）}\ ✓$$
 
+> ⚠️ **边界（2026-10-30 补）**：本节只覆盖 **"被覆盖"方向**。**"不被覆盖"方向没有实例验证** ✗：
+> `verify_mu1_instance_cell.py` 的 3 个实例全部"判据说可行、格子里搜不到 $(5b)$"，
+> 且它与 `verify_mu1_covered_instance.py` 算出的 $T$ 互相矛盾 ⟹ **这两个脚本不可引用** ✗
+> （见 [../layer_31_theorems/verification.md](../layer_31_theorems/verification.md) §3 第 5 条）。
+> C.2 的纸面证明（[theorem.md](../layer_31_theorems/theorem.md) §3）不受影响 ✓。
+
 ## 6. 一键复核清单（按此顺序跑，全部通过才算基础可靠）
 
 ```bash

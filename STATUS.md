@@ -23,6 +23,7 @@ $$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }(\rho+c)\ \text{分解中的
 | 7 | **$\rho=d_0{+}1$ 层判据**：二次型 $\det[b;S_\tau b]\not\equiv0$ | [精确验证 46/47] | [proof/rho1_layer/](proof/rho1_layer/README.md) |
 | 8 | **$\rho=0$ 层**：$\mathcal V\subseteq\mathcal J$，$(5b)$ 自动 | [已证] | [proof/rho0_layer/](proof/rho0_layer/README.md) |
 | 9 | **$\rho_{ci}=P(T,B,U_0)$**（算术侧可算） | 由 1–2 得 | [docs/04_structure.md](docs/04_structure.md) |
+| 10 | **秩屏障**：层可行 $\Rightarrow\rho\le\min_\lambda r(\lambda)$（$r(\lambda)=\dim\pi(\mathbb C^n(\lambda I-A))$）；推论 $\min_\lambda r<\rho_{ci}\Rightarrow$ **无解** | [已证-纸面] + [精确验证 1484+113] | [proof/rank_barrier/](proof/rank_barrier/README.md) · [docs/02 F](docs/02_theorems_proven.md) |
 
 ---
 
@@ -78,6 +79,18 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | **文献综述（docs）** | 最小阶功能观测器的进展：存在性 2026 已被完整刻画；**复杂度仍开放** | [docs/07_literature_review.md](docs/07_literature_review.md) |
 | 文献综述 | 四条线（设计算法/几何/铅笔-Kronecker/复杂度）+ "不要重复做"索引 + 待读清单 | [literature/notes/SURVEY_2026-10-28.md](literature/notes/SURVEY_2026-10-28.md) |
 | 新旧框架对照 | 旧 20 条定理的现状（多数已废）| [archive/framework_map/README.md](archive/framework_map/README.md)|
+
+## 6.5 2026-10-30 接手者回合（文档与判据）
+
+| 项 | 内容 | 位置 |
+|---|---|---|
+| **秩屏障（新命题）** | 层可行 $\Rightarrow\rho\le\min_\lambda r(\lambda)$；推论 $\min_\lambda r<\rho_{ci}\Rightarrow$ 无解；§82 反例即 $r(0)=1<3$ | [proof/rank_barrier/](proof/rank_barrier/README.md)、[docs/02 F](docs/02_theorems_proven.md) |
+| §82 证书 | 原脚本有 bug（`lift` 被 `% 1` 清零）；原作者已采纳 λ=0 的三行证明（v2 + RCP §82.6）| [verify_counterexample_certificate_v2.py](proof/layer_program/verify_counterexample_certificate_v2.py) |
+| E3 的等级 | 从 [已证] 降为 **[精确验证 1128/1128]**（纸面证明从未复核）| [docs/00 §0.3](docs/00_problem.md)、[verify_E3.py](proof/pencil_equivalence/verify_E3.py) |
+| C.2 措辞 | 只把"被覆盖"方向算作已验；"不被覆盖"方向的两个脚本互相矛盾，标**不可引用** | [docs/02 §C](docs/02_theorems_proven.md)、[VERIFICATION_STATUS §5.3](proof/rho1_layer/VERIFICATION_STATUS.md) |
+| 复杂度类/底域 | README 新增 §4.5：$\exists\mathbb R$-hard 与 NP-hard 的界线、$\mathbb C$ vs $\mathbb Q$ | [README.md](README.md) |
+| 纪律 | CLAUDE §7 第 **21** 条：证书脚本先打印并 assert 不变量 | [CLAUDE.md](CLAUDE.md) |
+| 闸门 | `audit_layout` 现在查 attempts 的 **8 个**小节 + 是否登记进 ATTEMPTS；T11 入表 | [tools/hygiene/audit_layout.py](tools/hygiene/audit_layout.py)、[ATTEMPTS.md](ATTEMPTS.md) |
 
 ---
 

@@ -47,6 +47,7 @@ $d=\dim X$。层号 $q=\rho+c$，其中 $\rho=\dim\pi(\mathcal V)$、$c=\dim(\ma
 | **$d=4$ 的充要分类**（四条引理 + 定理 6.1）| 已证 + 60/60 + 40/40 | `proof/layer_31_theorems/d4_classification.md` |
 | **T11**（$\gcd=1\Rightarrow$ 存在 $D_0\le2d(m-1)$ 行满秩）| 已证 + 195/195 | `proof/rho1_layer/theorem.md` §27 |
 | $(N)$ = 经典条件不变性 | 已证 + 28/28 | RCP §36 |
+| **秩屏障**：层可行 $\Rightarrow\rho\le\min_\lambda r(\lambda)$；$\min_\lambda r<\rho_{ci}\Rightarrow$ 无解 | 已证-纸面 + 1484+113 | `proof/rank_barrier/`、docs/02 §F |
 | Lean：12 个模块，32 条声明，全部 `lean` 退出码 0 | Lean | `tools/lean/` |
 
 ### 2.2 已推翻（**有证书，禁止正面引用**）

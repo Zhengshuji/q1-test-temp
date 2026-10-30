@@ -16,6 +16,7 @@
 | [5a_archive/](5a_archive/README.md) | $(5a)$ 的 $A$-桥形式（早期，Lean）| [Lean] | `lean/ABridge.lean`、`Factor.lean` |
 | [5b_upper_bound/](5b_upper_bound/README.md) | $(5b)$ 的上界构造（早期）| 部分 [Lean] + [已证] | `scripts/verify_upper_bound.py` |
 | [s_j_family/](s_j_family/README.md) | $S=\mathcal J$ 族：$q_{\min}=n$（杀死 R1/R3）| [已证] | `tools/certificates/c190_invariant_family.py` |
+| [rank_barrier/](rank_barrier/README.md) | **秩屏障**：层可行 $\Rightarrow\rho\le r(\lambda):=\dim\pi(\mathbb C^n(\lambda I-A))$；推论：$\min_\lambda r<\rho_{ci}\Rightarrow$ 无解 | [已证-纸面] | `verify.py`（1484 检查 + 113 定向）|
 | [refuted/](refuted/README.md) | 四个被推翻的闭式 | **推翻**（有反例）| `certificates/` |
 
 ## 复核一键跑

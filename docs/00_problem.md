@@ -46,7 +46,9 @@ $$(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\quad\forall\lambda .$$
 
 **E3**（交维数）令 $F_\lambda=\{v:\ v(\lambda I-A)\in\mathcal J\}$。则
 $$(5b)\iff\dim(\mathcal V\cap F_\lambda)=\dim(\mathcal V\cap\mathcal J)\quad\forall\lambda .$$
-**等级**：[已证]（档案证明：`archive/expert_correspondence/Q1_FOR_EXPERT_7.md` 定理 1；本会话未复核该证明）。
+**等级**：**[精确验证 1128/1128]**（逐 $\lambda$ 比较，[proof/pencil_equivalence/verify_E3.py](../proof/pencil_equivalence/verify_E3.py)）。
+**不是 [已证]** ✗：纸面证明在 `archive/expert_correspondence/Q1_FOR_EXPERT_7.md` 定理 1，
+**本项目从未复核**（2026-10-30 补标：原写 [已证] 是过高的等级）。
 
 **E4**（约化坐标）$\mathcal V$ 由 $(U,H,\tau)$ 参数化：$U=\pi(\mathcal V)$、$H=\mathcal V\cap\mathcal J$、$\tau$ 为提升自由度，且
 $$q=\rho+c,\qquad \rho=\dim U,\ c=\dim H .$$

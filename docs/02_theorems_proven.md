@@ -96,6 +96,30 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 
 ---
 
+## F. 秩屏障：层的 $\rho$ 上界
+
+**F.1（秩屏障）** 设 $\mathcal L$ 是层 $(\rho,c)$ 的任一候选（$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$）。
+对 $\lambda_0\in\mathbb C$ 记
+$$r(\lambda_0):=\dim\pi\big(\mathbb C^n(\lambda_0I-A)\big)=\operatorname{rank}[\lambda_0I-A;\,C;\,CA]-j .$$
+则：**若 $(5b)$ 在 $\lambda_0$ 处成立，必有 $\rho\le r(\lambda_0)$。**
+特别地，若 $\rho>\min_{\lambda}r(\lambda)$，该层**不可行**。
+
+*证明*：$\lambda_0\mathcal L-\mathcal LA=\mathcal L(\lambda_0I-A)$，故其行空间含于 $\mathbb C^n(\lambda_0I-A)$，于是
+$\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{row}(\mathcal L)(\lambda_0I-A)+\mathcal J)\le j+r(\lambda_0)$；
+而 $(5b)$ 在该处要求左端 $=\operatorname{rank}[\mathcal L;CA;C]=j+\rho$。$\square$
+**等级**：[已证-纸面]。**位置**：[proof/rank_barrier/](../proof/rank_barrier/README.md)；
+**[精确验证 1484+113]**（`verify.py`）。
+
+**F.2（无解判据）** 若 $\min_{\lambda}r(\lambda)<\rho_{ci}$，则原问题**没有解**。
+*证明*：任何解满足 $\rho\ge\rho_{ci}$（E.1）与 $\rho\le\min_\lambda r(\lambda)$（F.1），矛盾。$\square$
+**等级**：[已证-纸面]（由 E.1 + F.1）。
+
+**注**：$\lambda\notin\operatorname{spec}(A)$ 时 $r(\lambda)=d$，故 $\min_\lambda r$ 只在**特征值**上取到；
+实践中常取 $\lambda_0=0$ 做快速筛。用途：①过滤层（$\rho>\min_\lambda r$ 的全部不看）；
+②约束 hardness gadget（必须 $r(\lambda)\ge\rho$ 对所有 $\lambda$）；③§82 反例即 $r(0)=1<3=\rho$。
+
+---
+
 ## 附：复核
 
 精确算术的实例复核（**验证，不是定理**）在 [proof/README.md](../proof/README.md)。
@@ -134,7 +158,8 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 **定理 C.1（$\mu=3$）**：若 $E=\mathcal U$（即 $\mathcal U\subseteq B$）**且 $w\ne0$**，则格子**不被覆盖** ✓。
 
 **定理 C.2（$\mu=1$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**与 $a$ 正交的特征向量（$E=\langle a\rangle$）✓。
-（**真实实例验证**（"被覆盖"方向）：$n=6$ 的构造实例上，独立论证（铅笔 $r_0$ 阶子式次数 3、4 ⟹ 对所有 $\tau$ 失败）与判据（$T$ 有 $\perp a$ 的特征向量）**一致** ✓，见 [VERIFICATION_STATUS §5.3](../proof/rho1_layer/VERIFICATION_STATUS.md)。）
+（**真实实例验证**——只覆盖**"被覆盖"方向**：$n=6$ 的构造实例上，独立论证（铅笔 $r_0$ 阶子式次数 3、4 ⟹ 对所有 $\tau$ 失败）与判据（$T$ 有 $\perp a$ 的特征向量）**一致** ✓，见 [VERIFICATION_STATUS §5.3](../proof/rho1_layer/VERIFICATION_STATUS.md)。
+**"不被覆盖"方向的实例检验未通过** ✗：`verify_mu1_instance_cell.py` 的 3 个实例全部"判据说可行、格子里搜不到 $(5b)$"，且它与 `verify_mu1_covered_instance.py` 算出的 $T$ 互相矛盾 ⟹ 这两个脚本**不可引用**；见 [layer_31_theorems/verification.md](../proof/layer_31_theorems/verification.md) §3 第 5 条。C.2 的**纸面证明**不受影响 ✓。）
 
 **定理 C.3（$\mu=2$）**：若 $w\ne0$，则格子不被覆盖 $\iff$ $T$ **没有**落在 $E^{\perp}$ 里的非零特征向量 ✓。
 

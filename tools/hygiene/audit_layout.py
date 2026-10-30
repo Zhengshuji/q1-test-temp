@@ -12,7 +12,8 @@ import sys
 ROOT = '.'
 TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
 ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'HANDOVER.md', 'README.md', 'STATUS.md']  # HANDOVER 是用户要求的例外
-ATTEMPT_SECTIONS = ['## 目标', '## 最终结论', '## 相关文件']
+ATTEMPT_SECTIONS = ['## 目标', '## 设想与理由', '## 做法', '## 进展', '## 最终结论',
+                    '## 放弃原因', '## 残留价值', '## 相关文件']  # CLAUDE §5.3 的 8 个小节（按前缀匹配）
 
 issues = []
 
@@ -40,12 +41,16 @@ def main():
         if os.path.isdir(d) and not os.path.exists(os.path.join(d, 'README.md')):
             add('proof', f'缺 README.md: {d}')
 
-    # 3) attempt logs: required sections
+    # 3) attempt logs: required sections + must be registered in ATTEMPTS.md
+    attempts_md = io.open('ATTEMPTS.md', encoding='utf-8', errors='replace').read() \
+        if os.path.exists('ATTEMPTS.md') else ''
     for f in sorted(__import__('glob').glob('workspace/*/attempts/*.md')):
         s = io.open(f, encoding='utf-8', errors='replace').read()
         miss = [h for h in ATTEMPT_SECTIONS if h not in s]
         if miss:
             add('attempts', f'缺小节 {miss}: {f}')
+        if os.path.basename(f) not in attempts_md:
+            add('attempts', f'未登记进 ATTEMPTS.md: {f}')
 
     # 4) docs rigor: no command blocks, no [数值] assertions
     for f in sorted(__import__('glob').glob('docs/*.md')):

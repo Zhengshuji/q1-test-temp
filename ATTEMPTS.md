@@ -39,6 +39,7 @@
 | T8 | 五次归约尝试总结 | [archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md](archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md) | 2026-10-27 | 记录 | 五个具体失败点 |
 | T9 | 静态输出反馈的 NP-hardness 传递（Löfberg 2026，Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 2026-10-28 | **提出，未做** | 形状匹配（∃参数+根条件+开条件）；有一套可迁移归约模板 |
 | T10 | 硬度归约的**精确目标**（blueprint：形式 A/B/C + Löfberg gadget 对照 + 三大障碍）| [workspace/q1_true/attempts/09_hardness_blueprint.md](workspace/q1_true/attempts/09_hardness_blueprint.md) | 2026-10-29 | **蓝图**，未做 | 障碍：自由度不匹配、Bad 不可设计、$\exists(\mathcal U,\mathcal H)$ 第二层量词 |
+| T11 | 层判定 NP/$\exists\mathbb R$-难的**具体归约尝试**（路线 11c）| [workspace/q1_true/attempts/10_hardness_attempt.md](workspace/q1_true/attempts/10_hardness_attempt.md) | 2026-10-30 | **失败**（有记录）| 用"两个型层成员编码一位布尔变量"；四个卡点：型层非乘积集、$(5b)$ 是闭集命中、正维数族要统一覆盖、$\mathbb F_p$ 构造不可提升到 $\mathbb Q/\mathbb C$ |
 
 ## q1_false（目标：证多项式）
 
