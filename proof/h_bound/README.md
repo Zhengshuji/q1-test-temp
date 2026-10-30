@@ -346,4 +346,20 @@ $$\operatorname{im}\bar A\subseteq\operatorname{im}\iota\ (t>0)\ \Rightarrow\ \t
 | R17（$q=2$ 构造点）| 1 | 2 | 1 | 1 | 否 | **是** | 成立 ✓ |
 | R15 族 $q=1$（$Z=\mathcal V$）| 0 | 1 | 0 | 0 | 平凡 | 平凡 | 成立 ✓ |
 
+### 中间情形（部分相交）：抽象分析
+
+**精确判据**（等价于 $(S)$ 本身）：$(S)$ 成立 $\iff$ 不存在 $x\ne0$ 使 $\bar A(x)\parallel\iota(x)$
+（因为 $T_\lambda x=0\iff\bar A(x)=\lambda\iota(x)$，而 $\iota$ 单射故 $\lambda$ 由 $x$ 定）。
+
+**两个抽象例子**（$t=2$、$q=3$、$\iota(x_1,x_2)=(x_1,x_2,0)$）：
+
+| $\bar A(x_1,x_2)$ | $\operatorname{im}\bar A\cap\operatorname{im}\iota$ | $(S)$ | 说明 |
+|---|---|---|---|
+| $(x_1,\,0,\,x_2)$ | $\operatorname{span}(e_1)\ne0$（部分相交）| **成立** | $T_\lambda=((\lambda-1)x_1,\ \lambda x_2,\ -x_2)$ 恒单射 |
+| $(x_1,\,x_2,\,x_2)$ | $\operatorname{span}(e_1)\ne0$（部分相交）| **失败** | $\lambda=1$、$x=(1,0)$ 给 $T_1 x=0$ |
+
+⟹ **部分相交并不决定成败**：要看 $\bar A$ 在"像落入 $\iota$"的子空间上是否与 $\iota$ 成比例。
+所以 Theorem E 的横截条件是**充分不必要**；Theorem C 的包含条件是**充分**（在 $t>0$ 时）失败。
+**开放**：这两个抽象例子能否被功能可观测的 $(A,C,L_0)$ 实现（R17 只实现了横截那一类）。
+
 
