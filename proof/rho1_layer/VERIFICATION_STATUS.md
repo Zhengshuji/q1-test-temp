@@ -110,7 +110,10 @@ $$\text{独立论证与判据}\textbf{一致}\ ✓\ ——\ \text{该 }\mu=1\tex
 > **补上（2026-10-30）**：C.2 的"被覆盖"方向现在有**真正 $w\ne0$** 的真实实例
 > —— [verify_mu1_w_ne_0_instance.py](verify_mu1_w_ne_0_instance.py)（写死的 $n=6$、$\mu=1$、$w=\pi(e_1)\ne0$）：
 > 判据给出 gcd 次数 $=2>0$（被覆盖）✓，**直接**验（商铅笔的 3 阶子式 gcd）**25/25** 个提升全被覆盖 ✓。
-> **仍缺** ✗：C.2 的"**不被覆盖**"方向的真实实例（需要 $T$ 没有 $w^\perp$ 特征向量）。
+> **"不被覆盖"方向也补上了**（2026-10-30）：[verify_mu1_w_ne_0_not_covered.py](verify_mu1_w_ne_0_not_covered.py)
+> —— 判据 gcd 次数 $=0$（不被覆盖）✓，且给出**具体见证** $\mathcal L=[e_1;e_2;e_3;e_6]$：商铅笔子式 gcd 次数 $=0$
+> ⟹ $(5b)$ 成立，同时 $\operatorname{rank}\mathcal L=4$、$\operatorname{row}(L_0)\subseteq\operatorname{row}\mathcal L$、$(5a)$ ✓。
+> $$\therefore\ \text{C.2 的两个方向现在都各有一个真实实例}\ ✓$$
 
 ## 6. 一键复核清单（按此顺序跑，全部通过才算基础可靠）
 

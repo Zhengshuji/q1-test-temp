@@ -69,7 +69,7 @@ lake env lean MyProof/QuadraticMu2.lean
 | 2 | C.3 的**特征向量–特征值对应**（$v=(0,z)$ 是 $C$ 的特征向量 $\iff$ $z$ 是 $D$ 的特征向量且 $g^{\mathsf T}z=0$）| 纸面 ✓ + 精确验证 |
 | 3 | C.3 构造的**结论**（上三角 $C$ 的三条特征线都不 $\perp w$）| 纸面 ✓ + 12/12 端到端 |
 | 4 | C.4/C.5 的"非零三次必有根"（代数基本定理在 Lean 里的 API 未接通）| 纸面 ✓ + 42/42 |
-| 5 | $\mu=1$ 的"**判据 vs 实例一致**" ✗ | **已定位（2026-10-30）** ✓：该实例实际 **$w=0$**（$H=\langle e_5\rangle$、$w=\pi(e_6)=0$）⟹ 归 **C.5**（恒被覆盖），C.2 不适用；旧表里的 $T$ 是错的，正确 $T=\begin{smallmatrix}0&1&0\\0&0&1\\1&1&0\end{smallmatrix}$，修正后的 [../rho1_layer/verify_mu1_covered_instance.py](../rho1_layer/verify_mu1_covered_instance.py) 三组一致 ✓。**"被覆盖"方向已补** ✓：[../rho1_layer/verify_mu1_w_ne_0_instance.py](../rho1_layer/verify_mu1_w_ne_0_instance.py)（$w\ne0$、判据 gcd 次数 2、直接验 25/25）。**仍缺** ✗："不被覆盖"方向 |
+| 5 | $\mu=1$ 的"**判据 vs 实例一致**" ✗ | **已定位（2026-10-30）** ✓：该实例实际 **$w=0$**（$H=\langle e_5\rangle$、$w=\pi(e_6)=0$）⟹ 归 **C.5**（恒被覆盖），C.2 不适用；旧表里的 $T$ 是错的，正确 $T=\begin{smallmatrix}0&1&0\\0&0&1\\1&1&0\end{smallmatrix}$，修正后的 [../rho1_layer/verify_mu1_covered_instance.py](../rho1_layer/verify_mu1_covered_instance.py) 三组一致 ✓。**"被覆盖"方向已补** ✓：[../rho1_layer/verify_mu1_w_ne_0_instance.py](../rho1_layer/verify_mu1_w_ne_0_instance.py)（$w\ne0$、判据 gcd 次数 2、直接验 25/25）；**"不被覆盖"方向也已补** ✓：[../rho1_layer/verify_mu1_w_ne_0_not_covered.py](../rho1_layer/verify_mu1_w_ne_0_not_covered.py)（判据 gcd 次数 0、见证 $\mathcal L=[e_1;e_2;e_3;e_6]$） |
 
 —— 这四项的**纸面证明是完整的** ✓；缺的只是机器检查 ✓。按用户 2026-10-29 的决定，**暂不形式化** ✓。
 

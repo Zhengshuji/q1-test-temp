@@ -89,7 +89,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 账本屏障审计 | 30 个账本实例：无一被屏障否定；有见证者全满足 $\rho_{ci}\le\rho_{\rm wit}\le\min r$（对 $P$ 的独立交叉检查）| [c201_barrier_audit.py](tools/ledger/c201_barrier_audit.py) |
 | §82 证书 | 原脚本有 bug（`lift` 被 `% 1` 清零）；原作者已采纳 λ=0 的三行证明（v2 + RCP §82.6）| [verify_counterexample_certificate_v2.py](proof/layer_program/verify_counterexample_certificate_v2.py) |
 | E3 的等级 | 从 [已证] 降为 **[精确验证 1128/1128]**（纸面证明从未复核）| [docs/00 §0.3](docs/00_problem.md)、[verify_E3.py](proof/pencil_equivalence/verify_E3.py) |
-| C.2 措辞 | 原"μ=1 实例"其实 **w=0**（$H=\langle e_5\rangle$、$w=\pi(e_6)=0$）⟹ 归 C.5；旧表里的 $T$ 是错的（正确 $T=\begin{smallmatrix}0&1&0\\0&0&1\\1&1&0\end{smallmatrix}$）；修正后的脚本三组一致 ✓。**新造了 $w\ne0$ 的真实实例**（判据 gcd 次数 2 + 直接验 25/25 全被覆盖）✓ | [docs/02 §C](docs/02_theorems_proven.md)、[VERIFICATION_STATUS §5.3](proof/rho1_layer/VERIFICATION_STATUS.md)、[verify_mu1_w_ne_0_instance.py](proof/rho1_layer/verify_mu1_w_ne_0_instance.py) |
+| C.2 措辞 | 原"μ=1 实例"其实 **w=0**（$H=\langle e_5\rangle$、$w=\pi(e_6)=0$）⟹ 归 C.5；旧表里的 $T$ 是错的；修正后三组一致 ✓。**两个方向都补了真实实例**：被覆盖（gcd 次数 2 + 直接验 25/25）、不被覆盖（gcd 次数 0 + 见证 $\mathcal L=[e_1;e_2;e_3;e_6]$）✓ | [docs/02 §C](docs/02_theorems_proven.md)、[VERIFICATION_STATUS §5.3](proof/rho1_layer/VERIFICATION_STATUS.md)、[verify_mu1_w_ne_0_instance.py](proof/rho1_layer/verify_mu1_w_ne_0_instance.py)、[verify_mu1_w_ne_0_not_covered.py](proof/rho1_layer/verify_mu1_w_ne_0_not_covered.py) |
 | 复杂度类/底域 | README 新增 §4.5：$\exists\mathbb R$-hard 与 NP-hard 的界线、$\mathbb C$ vs $\mathbb Q$ | [README.md](README.md) |
 | 纪律 | CLAUDE §7 第 **21** 条：证书脚本先打印并 assert 不变量 | [CLAUDE.md](CLAUDE.md) |
 | 闸门 | `audit_layout` 现在查 attempts 的 **8 个**小节 + 是否登记进 ATTEMPTS；T11 入表 | [tools/hygiene/audit_layout.py](tools/hygiene/audit_layout.py)、[ATTEMPTS.md](ATTEMPTS.md) |

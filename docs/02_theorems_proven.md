@@ -161,9 +161,10 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 （**真实实例的状态**（2026-10-30 更正）✗→✓：§52.7 那个 $n=6$ 实例**其实 $w=0$**
 ——$H=\langle e_5\rangle$、$w=\beta(e_5)=\pi(e_6)=0$ ⟹ 归 **C.5**（恒被覆盖），**不是** C.2 的实例；
 修正后的 [verify_mu1_covered_instance.py](../proof/rho1_layer/verify_mu1_covered_instance.py) 三组一致 ✓。
-**仍缺**：C.2 的 $w\ne0$、"**不被覆盖**"方向的真实实例（"被覆盖"方向已由
-[verify_mu1_w_ne_0_instance.py](../proof/rho1_layer/verify_mu1_w_ne_0_instance.py) 补上 ✓：
-判据 gcd 次数 $=2$、直接验 25/25 提升全被覆盖）。
+**两个方向现在都有真实实例**（2026-10-30）："被覆盖"见
+[verify_mu1_w_ne_0_instance.py](../proof/rho1_layer/verify_mu1_w_ne_0_instance.py)（判据 gcd 次数 $=2$、直接验 25/25）；
+"不被覆盖"见 [verify_mu1_w_ne_0_not_covered.py](../proof/rho1_layer/verify_mu1_w_ne_0_not_covered.py)
+（判据 gcd 次数 $=0$，且 $\mathcal L=[e_1;e_2;e_3;e_6]$ 满足 $(5a)\wedge(5b)$）。
 旧的两个 $\mu=1$ 脚本：一个（`verify_mu1_instance_cell.py`）的 $E$ 取成 $B\setminus U$、且把 $a$ 当 $w$，
 已标为不可引用 ✗；C.2 的**纸面证明**不受影响 ✓。）
 
