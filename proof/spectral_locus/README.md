@@ -72,6 +72,24 @@ $(\Rightarrow)$：$\operatorname{rank}P(\lambda)=h$ 对所有 $\lambda\in\mathbb
 **为什么不用 Bézout 证书**：$\gcd(f_1,\dots,f_s)=1$ 的 Bézout 系数 $a_i$（$\deg a_i<\deg f_i$）次数有经典界，
 但极大子式的个数 $s=\binom{m}{h}$ 可能指数大 ⟹ 证书**不是多项式大小**。Smith 证书只有 $n^2+m^2$ 个多项式 ✓。
 
+### 左逆证书：$t-1$ 的次数界（专家 QA13 给出，2026-10-31 验证）
+
+商铅笔 $T_\lambda=\lambda\iota-\bar A$（$q\times t$）满足 $\operatorname{rank}\iota=t$（列满秩）。
+专家给出（PBH/可观测性论证）：
+
+$$(S)\iff\exists X(\lambda)\in\mathbb R[\lambda]^{t\times q}:\ X(\lambda)T_\lambda=I_t,\qquad \deg X\le t-1 .$$
+
+**证明思路**：常数行变换把 $\iota$ 化为 $\binom{I_t}{0}$，$T_\lambda$ 化为 $\binom{\lambda I_t-B}{-D}$；
+满列秩 $\forall\lambda$ ⟺ PBH 可观测性 ⟺ $\mathcal O=[D;DB;\dots;DB^{t-1}]$ 列满秩
+⟹ 存在常数 $G_k$ 使 $\sum_k G_kDB^k=I_t$ ⟹ 显式构造 $X$（次数 $\le t-1$）。
+
+**数值验证**（[c254](../../proof/layer_program/c254_left_inverse.py)）：随机 $t=3$、$m=5$、$\operatorname{rank}E=3$、
+满列秩铅笔，解线性方程组得 $\deg\le t-1$ 的左逆，$X(\lambda)P(\lambda)=I$ 在 $\lambda=0,1,2,-1$ 全部成立，**4/4** ✓。
+
+**注**：由 $X_{t-1}E=0$ 与 $E$ 列满秩得 $X_{t-1}=0$，所以实际可到 $\deg\le t-2$；$t-1$ 是安全界。
+
+⟹ **证书规模 $O(qt^2)$ 个系数、$O(qt^2+qt)$ 个方程** ⟹ 多项式大小 ✓。这是 $\exists\mathbb R$ 上界的收口候选。
+
 ### 引理 3′（次数界）—— **状态：未证**
 
 **陈述**：设 $P(\lambda)=P_0+\lambda P_1$（$\deg\le1$，$n\times m$），Smith 形式为 $\operatorname{diag}(I_h,0)$。
