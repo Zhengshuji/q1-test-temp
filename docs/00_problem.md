@@ -14,6 +14,11 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 
 记最优值 $q_{\min}$。**q1**：计算 $q_{\min}$ 是多项式可解还是 NP-hard？
 
+> **不是每个实例都有解**（2026-10-30 补）：若 $\min_\lambda\dim\pi(\mathbb C^n(\lambda I-A))<\rho_{ci}$，
+> 则不存在任何 $\mathcal L$（[docs/02 F.2](02_theorems_proven.md)；实例见
+> [proof/rank_barrier/no_solution_certificate.py](../proof/rank_barrier/no_solution_certificate.py)）。
+> 这种实例上 $q_{\min}=\infty$；论文里必须先声明"对**可解**实例求 $q_{\min}$"。
+
 ### 0.1.1 底域（2026-10-30 补记，专家指出）
 
 上面的定义取 $A,C,L_0,R$ 都在 $\mathbb C$ 上。**复杂度问题**的常规约定是输入为有理数、输出量要求有理数；

@@ -85,6 +85,8 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 项 | 内容 | 位置 |
 |---|---|---|
 | **秩屏障（新命题）** | 层可行 $\Rightarrow\rho\le\min_\lambda r(\lambda)$；推论 $\min_\lambda r<\rho_{ci}\Rightarrow$ 无解；§82 反例即 $r(0)=1<3$ | [proof/rank_barrier/](proof/rank_barrier/README.md)、[docs/02 F](docs/02_theorems_proven.md) |
+| **MIN-ROWS 不总有解** | 3 个写死的 $\operatorname{rank}(A)=1$ 实例：$\rho_{ci}>r(0)$ ⟹ **无解**（$q_{\min}=\infty$）；随机族 58/58 同样 | [no_solution_certificate.py](proof/rank_barrier/no_solution_certificate.py) |
+| 账本屏障审计 | 30 个账本实例：无一被屏障否定；有见证者全满足 $\rho_{ci}\le\rho_{\rm wit}\le\min r$（对 $P$ 的独立交叉检查）| [c201_barrier_audit.py](tools/ledger/c201_barrier_audit.py) |
 | §82 证书 | 原脚本有 bug（`lift` 被 `% 1` 清零）；原作者已采纳 λ=0 的三行证明（v2 + RCP §82.6）| [verify_counterexample_certificate_v2.py](proof/layer_program/verify_counterexample_certificate_v2.py) |
 | E3 的等级 | 从 [已证] 降为 **[精确验证 1128/1128]**（纸面证明从未复核）| [docs/00 §0.3](docs/00_problem.md)、[verify_E3.py](proof/pencil_equivalence/verify_E3.py) |
 | C.2 措辞 | 只把"被覆盖"方向算作已验；"不被覆盖"方向的两个脚本互相矛盾，标**不可引用** | [docs/02 §C](docs/02_theorems_proven.md)、[VERIFICATION_STATUS §5.3](proof/rho1_layer/VERIFICATION_STATUS.md) |
