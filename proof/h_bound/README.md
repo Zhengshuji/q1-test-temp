@@ -43,6 +43,12 @@ $$\text{阶 }q\text{ 可行}\ \Longrightarrow\ \operatorname{rank}[V\mid Z]<n-p\
 $$\boxed{\ \text{q=4 的 all-bad 的**确定性解释**：}(A)\ \text{成立的 }Z\ \text{都满足 }r=d\ \Rightarrow\ h=n-p\ \Rightarrow\ (S)\ \text{必失败}\ }$$
 （"$(A)\Rightarrow r=d$" 只是实例内的观察，尚未证明普遍成立；若成立，则任意实例在 $h=n-p$ 的阶上恒不可行。）
 
+### 把"$(A)\Rightarrow r=d$"在实例内查遍（$r<d$ 的除子）
+
+$r<d$ 当且仅当 $\operatorname{im}W$ 与 $N:=\ker(CAK_L)$ 非平凡相交 —— 这是 $\mathrm{Gr}(d,m_L)$ 里的一个**除子**（随机采样碰不到）。
+[c216_rdivisor.py](../layer_program/c216_rdivisor.py) 显式构造该除子上的 240 个 $W$：**$(A)$ 成立 0 个** ⟹ 本实例中 $(A)\Rightarrow r=d$（网格范围内）。
+结合上面的定理：**$q=4$ 的 all-bad 是确定的**（$[精确验证]$；普遍证明未做）。
+
 ## 与项目旧结果的关系
 
 这条"必须严格低于 $n-p$"的退化条件，与本项目旧的"需要模 $B$ 的特征方向"（[../rho1_layer/theorem.md](../rho1_layer/theorem.md) 定理 11.1）
