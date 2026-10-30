@@ -156,6 +156,18 @@ $$\mathcal L=\binom{L}{X_J(\Theta)M_C+KC},\quad J\subseteq\{1..s\},\ |J|=k,\ \Th
 全文 `complexity`/`algorithm`/`polynomial time`/`NP` 命中 **0**。它的例子（$n=8$、$r=2$、$q_0=4$、$\nu_{\min}=4$）
 把 $(S)$ 化成参数的一个显式不等式 $b\ne0$ —— 与项目在 $d=4$ 上"可行 $\varphi$ 至多 2 个"是同一现象（**难度在族的维数**）。
 
+### 5.2 第二篇 **[P2] arXiv:2609.37992** 与项目的总对照（2026-10-30）
+
+[P2] 给出**逐阶**的完整刻画：$\Sigma_{FO}(L)=\{q\in[q_0,\,n_0-p]:\ \exists$ 图卡与 $\Theta$ 使 $(14a)(14b)$ 成立$\}$，
+$\nu_{\min}=\min\Sigma_{FO}$（Thm 9 + Algorithm 1）；其中 Thm 5 的判据是
+$$\exists Z\ (\operatorname{im}Z\triangleleft\text{某 Grassmannian 点}),\quad CZ=0,\ LZ=0,\ \operatorname{rank}[Z,AZR_Z]=d,\ \operatorname{rank}[( \lambda I-A)V\ |\ Z]=\operatorname{rank}[V\ |\ Z]\ \forall\lambda.$$
+**这就是本项目的 $\exists(\mathcal U,\mathcal H)$**（换了一套坐标）。
+
+$$\boxed{\ \text{“刻画 }q_{\min}\text{、逐阶充要、构造”已被 P1+P2 完成；\textbf{复杂度}没人做}\ }$$
+
+逐项对照与"项目还剩什么"见 [../literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](../literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
+复现：[c206](../proof/layer_program/c206_paper_example.py)（P1 例子全过）、[c207](../proof/layer_program/c207_q0_eta.py)、[c209](../proof/layer_program/c209_paper2_example.py)（P2 例子 $q_0=3,n_0=8$）。
+
 ---
 
 ## 6. 开放问题清单

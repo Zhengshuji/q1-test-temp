@@ -6,7 +6,13 @@
 
 ## 1. 结论一句话
 
-$$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }(\rho+c)\ \text{分解中的算术侧已解决}\ }$$
+$$\boxed{\ q1\ \textbf{仍开放};\qquad \text{但 }q_{\min}\ \text{的\textbf{刻画}已被 Fernando 2026 两篇完成（P1+P2）};\qquad \text{项目唯一站得住的靶子 = \textbf{复杂度}}\ }$$
+
+> **2026-10-30 文献裁决**（详见 [docs/07 §5.2](docs/07_literature_review.md)、[literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)）：
+> [P1] arXiv:2609.33615 与 [P2] arXiv:2609.37992 已给出**逐阶完整刻画**（阶谱 $\Sigma_{FO}$、每阶充要、$\nu_{\min}=\min\Sigma_{FO}$、构造），
+> 其中 Thm 5 的 $\exists Z$ 判据**就是**本项目的 $\exists(\mathcal U,\mathcal H)$（换坐标）。
+> 两篇**都没有复杂度结论**（全文 `complexity`/`polynomial time`/`NP` 命中 0；$\exists\Theta$ 仍是半代数可行性，只在例子里精确求值）。
+> ⟹ 本项目的"层程序/格判据/$\rho_{ci}$/$\tau$ 消除"应**降级为重新发现**并改为引用；**唯一新问题** = $(S)$-over-charts 的判定复杂度。
 
 ---
 
