@@ -138,6 +138,17 @@ $$\boxed{\ q1\ \text{仍开放}\ }$$
 
 $$q1\ \text{等价于}\ \text{"这类 }\exists\text{-代数条件能否化成有限（多项式）检验"}$$
 
+### 5.1 2026-10-30 复核：又一篇 Fernando 2026，但仍无复杂度结论
+
+**arXiv:2609.33615**（submitted 27 Sep 2026）：*A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*。
+要点（逐字核对）：$q_0=\sum_j\eta_j$、**"minimum condition-(A) augmentations 的完整族"**、$\nu_{\min}=q_0$ 的**充要谱条件**；
+条件 (A)/(S) 与本项目的 $(5a)/(5b)$ 逐项相同，**摘要里没有任何复杂度类声明**。
+
+⟹ ① $q1$ 仍开放 ✓（第三次确认，2026-10-28 → 2026-10-30）；
+⟹ ② 但它**直接对着本项目的开放量词** $\exists(\mathcal U,\mathcal H)$（"完整族"），**必须读**：
+它对族上的 $(S)$ 给的是**判定算法**还是**存在性刻画**？若是前者，则层判定可判、$q1$ 可能为假。
+检索记录：[../literature/SEARCH_LOG.md](../literature/SEARCH_LOG.md) §5。
+
 ---
 
 ## 6. 开放问题清单

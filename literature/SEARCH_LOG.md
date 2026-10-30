@@ -66,3 +66,27 @@ $$\text{而我真正要检索的是"\ }\exists K:\ A+BKC\ \text{Hurwitz}\text{"�
 | **Toker–Özbay**（BMI feasibility / simultaneous stabilization NP-hard）| 与 SOF1 同族，可能含更贴合的 gadget |
 | **Fu–Luo**（fixed-order output feedback 的矩阵不等式）| 同上 |
 | **Blondel–Tsitsiklis** 综述（complexity of control）| 提供"哪些判定问题已定、哪些开放"的全表 |
+
+## 5. 本次检索记录（2026-10-30，接手者；目标 = $q1$）
+
+| 查询式 | 命中 | 判定 |
+|---|---|---|
+| `minimum order functional observer NP-hard complexity` | **arXiv:2609.33615**（Fernando，2026-09-27 提交）、Larroque 等（HAL）、IEEE 2021（分布参数）| 见下 |
+| `functional observer minimal order computational complexity` | 同上 + 工程类实现（Springer 2011 一类）| 无复杂度类结论 |
+| `minimum rows matrix augmentation functional observability complexity` | 同上，无新判定结果 | 无 |
+
+**关键命中：arXiv:2609.33615**（T. Fernando, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, submitted 27 Sep 2026）。
+摘要要点（**逐字核对过**）：给出 $q_0=\sum_j\eta_j$（= 本项目的 functional observability indices / $\eta_j$ 构造）、
+**"minimum condition-(A) augmentations 的**完整族**"**、以及 $\nu_{\min}=q_0$ 的**充要谱条件**；
+条件 (A)/(S) 与本项目的 $(5a)/(5b)$ 逐项相同。
+
+$$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\mathcal H)\text{ 的"完整族"}\ }$$
+
+**判定**：摘要里**没有**任何复杂度类声明（no NP-hard / no polynomial-time algorithm 的说法）；
+所以 $q1$ **仍开放** ✓。但它**必须读**——需确认两件事：
+
+1. 它对"完整族上的 (S)"给的是**判定算法**还是**存在性刻画**（若是前者，层判定就可判，$q1$ 可能为假）；
+2. 它的"完整族"参数化是否与项目的 $(\mathcal U,\mathcal H,\tau)$ 同构（若是，可直接借用或对照）。
+
+**结论（2026-10-30）**：截至今日，**没有**查到最小阶功能观测器的复杂度类结果；$q1$ 开放 ✓。
+新增待读：**arXiv:2609.33615**（优先级最高，直接对着 $\exists(\mathcal U,\mathcal H)$）。
