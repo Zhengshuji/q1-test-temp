@@ -130,6 +130,11 @@ $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\la
   是次数 $t>0$ 的**首一**多项式 ⟹ 有复根 ⟹ 该处奇异 ⟹ 失败；
 - $q>t$：无维数障碍。$\square$
 
+**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremD.lean](../../tools/lean/MyProof/TheoremD.lean)，
+`lake env lean MyProof/TheoremD.lean` 退出码 0（2026-10-30 实测）。Lean 陈述：
+`theoremD_dim_lt`（$\dim W<\dim V$ ⟹ 任何 $V\to W$ 的线性映射都不单射）与
+`theoremD_dim_eq`（$\dim V=\dim W$、$\iota$ 单射、$K$ 代数闭 ⟹ $\exists\,lam$ 使 $lam\cdot\iota-A$ 不单射）。
+
 **推论（顶层）**：顶层上 $\mathcal V\cap Z=0$ ⟹ $t=\dim\mathcal V=n-r_1$ ⟹ **$q\le n-r_1$ 时 $(S)$ 必失败**。
 
 ### 商铅笔的实例化（Q2 的第一步，2026-10-30）
