@@ -184,6 +184,22 @@ $n=5,6$、块对角族 14 个实例、$d>p$ 的非终端阶：$(A)$-点 **38** �
 
 **R16 已撤回**（"$q=n-r_1$ 可行"的反例是行/列作用 bug；按列作用复检无反例）——见 [R16](../refuted/README.md)。
 
+## 薄层谱坏的**定理**（$A\mathcal V\subseteq\mathcal V+Z$ 情形，2026-10-30）
+
+**定理**：设 $Z\subseteq\mathcal V$、$A Z\subseteq Z$、且 $A\mathcal V\subseteq\mathcal V+Z$。若 $\dim\mathcal V>\dim Z$，则 $(S)$ 失败。
+
+*证明*：考虑 $T_\lambda:\mathcal V/Z\to(\ker C)/Z$，$T_\lambda(v\bmod Z)=(\lambda I-A)v\bmod Z$。
+由 $A\mathcal V\subseteq\mathcal V+Z$，$T_\lambda=\lambda I-\bar\Phi$，其中 $\bar\Phi$ 是 $\mathcal V/Z$ 上的**自同态**；
+$(\lambda I-A)v\in Z$ 且 $v\notin Z$ $\iff T_\lambda$ 奇异 $\iff\lambda$ 是 $\bar\Phi$ 的特征值。
+$\bar\Phi$ 在 $\mathbb C$ 上必有特征值 $\lambda_0$ ⟹ $T_{\lambda_0}$ 奇异 ⟹
+$\dim\{v\in\mathcal V:(\lambda_0I-A)v\in Z\}>d$ ⟹ $\operatorname{rank}P(\lambda_0)<h$ ⟹ $(S)$ 失败 ✓。
+
+**边界**：$\dim\mathcal V=\dim Z$（即 $Z=\mathcal V$）时 $T_\lambda$ 定义在零空间上，定理不适用——事实上此时 $(S)$ **成立**
+（$P(\lambda)$ 的列空间恒为 $\mathcal V$）。这正是 R16 想说的"例外"，但它不在非终端阶、也不满足 $Z\subsetneq\mathcal V$。
+
+**实例**（$n=6$、$p=1$、$q=2$、$V=\ker[C;CA]$、$Z=\ker[C;L_0]$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V$）：
+精确 gcd 次数 $=1$ ⟹ $(S)$ 失败 ✓ 与定理一致。
+
 **注意**：$d>p$ 的阶（薄层）不在本观察的覆盖内（那里 $(A)$ 是薄条件，随机采样测不到）；
 R14/R15 的中间阶（$d>p$）全坏，与该猜想不矛盾但**未被它解释**。
 
