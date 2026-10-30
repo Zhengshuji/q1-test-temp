@@ -122,6 +122,11 @@ T_\lambda:\ \mathcal V/S\to\ker C/Z,\quad T_\lambda(v+S)=(\lambda I-A)v+Z .$$
 下降到 $\mathcal V/S$。而 $P$ 的列是 $(\lambda I-A)\mathcal V$ 与 $Z$，故
 $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\lambda$ ✓。
 
+**等级**：**部分 [Lean]** —— [tools/lean/MyProof/QuotientPencil.lean](../../tools/lean/MyProof/QuotientPencil.lean)
+机器验证了第一步：`range_coprod_eq`（$[T\mid Z]$ 的像 $=\operatorname{range}T\sqcup Z$），退出码 0（2026-10-30）。
+**第二步**（$\operatorname{finrank}(\operatorname{range}T\sqcup Z)=\operatorname{finrank}Z+\operatorname{finrank}(\operatorname{range}(q_Z\circ T))$）
+仍是纸面：需要商空间维数公式 + $\ker P\cong\ker(q_Z\circ T)$ 的线性等价，本轮未完成（记在 HANDOVER 的待办里）。
+
 **定理 D（维数障碍）**：若 $t>0$ 且 $(S)$ 成立，则 $q>t$。等价地 $q\le t$ ⟹ $(S)$ 失败。
 
 *证明*：$T_\lambda$ 的值域在 $\ker C/Z$（$\dim=q$）里。
