@@ -32,7 +32,14 @@
 
 **A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
 *证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证]。
-**不紧**：[proof/refuted/](../proof/refuted/README.md) R4 给出下界 3、真值 4 的实例。
+**不紧**：[proof/refuted/](../proof/refuted/README.md) R4 给出下界 3、真值 4 的实例（本例 $q_0=4$，**A.4 能补上**）。
+
+**A.4（$q_0$ 下界，比 A.3 紧）** 记 $q_0:=\min\{\dim\mathcal V:\ \operatorname{row}L_0\subseteq\mathcal V,\ (5a)\}$（即条件 $(A)$ 下的最小维数）。则
+$$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\quad(\text{后一个不等式见 A.3}).$$
+**$q_0$ 多项式可算**：对生成行 $g=(C_1,\dots,C_p,L_1,\dots,L_r)$ 按 $g_iA^q$（$q$ 递增、同幂次按 $i$）做**全局秩保留**，$\eta_j$ = 第 $j$ 个 $L$-生成行被保留的次数，$q_0=\sum_j\eta_j$。
+*等级*：**[引用]**（arXiv:2609.33615, §II–III：$q_0=\sum_j\eta_j$ 是 $(A)$ 下的最小维数；本项目复核了它的算法与例子）+ **[精确验证 20/20]**（所有见证 $q_{\text{wit}}\ge q_0$；其中 **6/20 个实例 $q_0$ 比 A.3 更紧**）。
+*位置*：[tools/ledger/c208_q0_lower_bound.py](../tools/ledger/c208_q0_lower_bound.py)、[proof/layer_program/c207_q0_eta.py](../proof/layer_program/c207_q0_eta.py)（外部例子）。
+**注意**：$q_0$ 只用到 $(5a)$，所以它是**无条件**下界；$q_{\min}-q_0$ 才是 $(5b)$ 要付的代价 —— 这与项目的层分解 $\rho+c$ 互补。
 
 ---
 
