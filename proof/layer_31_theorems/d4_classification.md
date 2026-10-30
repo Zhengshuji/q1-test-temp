@@ -102,6 +102,12 @@ $$\text{格子被覆盖}\iff\exists\lambda:\ \operatorname{rank}\big[\lambda I-T
 - $\dim\Phi=1$（一条射影直线 ✓）：$\phi(t)=p+tq$ ✓ ⟹ 铅笔的子式对 $t$ 是**一次**的 ✓ ⟹ 「所有子式有公共根」是**一次方程组的相容性** ✓ ⟹ **两次取值即可判定** ✓（RCP §65/§67 用过的办法 ✓）；
 - $\dim\Phi\ge2$：子式对参数是**高次**多项式 ✗ ⟹ 需要消元/incidence ✓（RCP §73 的 incidence variety ✓），本轮不做 ✓。
 
+> **2026-10-30 补（两个结构性观察，见 [../layer_program/SPECTRAL_STEP_DESIGN.md](../layer_program/SPECTRAL_STEP_DESIGN.md)）**：
+> ① **"被覆盖"是闭条件**（incidence variety 的 proper 像）⟹"不被覆盖"是开条件 ⟹ 找到一个不被覆盖的点就**可证**层可行；
+> 而"全部被覆盖"的证明需要消元（否则只是证据）。
+> ② $d=4$、$\dim B=1$ 时 $\{\mu\ge1\}=B^{\perp}\cong\mathbb P^2$ ⟹ **$\dim\Phi=2$ 不是例外，而是唯一相关的情形**
+> （$\mu=0$ 由 C.4 恒被覆盖）。逐点扫描工具：[../layer_program/c202_d4_spectral_scan.py](../layer_program/c202_d4_spectral_scan.py)。
+
 ---
 
 ## 6. 定理（$d=4$ 的充要判据）[已证，谱步见 §5 的边界]
