@@ -332,6 +332,11 @@ R14/R15 的中间阶（$d>p$）全坏，与该猜想不矛盾但**未被它解�
 *证明*：设 $T_\lambda x=0$。若 $\lambda\ne0$，则 $\lambda\iota(x)=\bar A(x)\in\operatorname{im}\iota\cap\operatorname{im}\bar A=0$ ⟹ $\iota(x)=0$ ⟹ $x=0$；
 若 $\lambda=0$，则 $T_0=-\bar A$ 单射 ✓。$\square$
 
+**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremE.lean](../../tools/lean/MyProof/TheoremE.lean)，
+`lake env lean MyProof/TheoremE.lean` 退出码 0（2026-10-30 实测）。
+Lean 陈述：`theoremE (ι : V →ₗ[K] W) (A : V →ₗ[K] W) (hA : Function.Injective A)
+(hdisj : Disjoint (LinearMap.range A) (LinearMap.range ι)) : ∀ lam, Function.Injective (lam • ι - A)`。
+
 **与 Theorem C 的关系**：Theorem C 说 $A\mathcal V\subseteq\mathcal V+Z$（即 $\operatorname{im}\bar A\subseteq\operatorname{im}\iota$）且 $t>0$ 时必失败
 ——正是定理 E 条件的否定。于是
 $$\operatorname{im}\bar A\subseteq\operatorname{im}\iota\ (t>0)\ \Rightarrow\ \text{必败};\qquad
