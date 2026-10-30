@@ -65,7 +65,12 @@ U(\lambda)P_\Theta(\lambda)V(\lambda)=\begin{pmatrix}I_h&0\\0&0\end{pmatrix},\qu
 *证明*：
 $(\Leftarrow)$：$U,V$ 的行列式是非零常数 ⟹ 可逆 ⟹ $\operatorname{rank}P=\operatorname{rank}\operatorname{diag}(I_h,0)=h$ 对所有 $\lambda$ ✓。
 $(\Rightarrow)$：$\operatorname{rank}P(\lambda)=h$ 对所有 $\lambda\in\mathbb C$ ⟹ $P$ 在 $\mathbb R[\lambda]$ 上的 Smith 形式是 $\operatorname{diag}(1,\dots,1,0,\dots,0)$（$h$ 个 $1$）⟹ 存在幺模 $U,V$ 把它变成该常数矩阵 ✓。
-次数界：Smith 形式的变换矩阵次数由 $P$ 的次数与 $h$ 控制，$D\le 3h+2$ 可取（多项式）。$\square$
+次数界：**未证（这是 ∃R 证明的唯一剩余缺口）**。标准 Smith 算法逐列/逐行做初等变换，
+已知可给出 $\deg U,\deg V\le O(h^2)$ 一类的多项式界，但那需要引用"算法正确性 + 次数估计"的标准结果，
+本项目尚未独立证明。[QA11](../../archive/expert_correspondence/QA11_2026-10-30.md) 里专家也把这列为待补项。
+
+**为什么不用 Bézout 证书**：$\gcd(f_1,\dots,f_s)=1$ 的 Bézout 系数 $a_i$（$\deg a_i<\deg f_i$）次数有经典界，
+但极大子式的个数 $s=\binom{m}{h}$ 可能指数大 ⟹ 证书**不是多项式大小**。Smith 证书只有 $n^2+m^2$ 个多项式 ✓。
 
 **定理（Phase I）**：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$。
 
