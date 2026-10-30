@@ -149,6 +149,13 @@ $$q1\ \text{等价于}\ \text{"这类 }\exists\text{-代数条件能否化成有
 它对族上的 $(S)$ 给的是**判定算法**还是**存在性刻画**？若是前者，则层判定可判、$q1$ 可能为假。
 检索记录：[../literature/SEARCH_LOG.md](../literature/SEARCH_LOG.md) §5。
 
+**已读后的结论（2026-10-30，逐项对照见 [../literature/notes/FERNANDO_2026_2609_33615.md](../literature/notes/FERNANDO_2026_2609_33615.md)）**：
+它的"完整族"是
+$$\mathcal L=\binom{L}{X_J(\Theta)M_C+KC},\quad J\subseteq\{1..s\},\ |J|=k,\ \Theta\in\Omega^\star_{A,J},\ K\in\mathbb R^{k\times p},$$
+即**同一种 chart + 连续参数 $\Theta$** 的参数化；$(S)$ 在族上的判定被留成"$\exists(J,\Theta)$"，**不是算法**；
+全文 `complexity`/`algorithm`/`polynomial time`/`NP` 命中 **0**。它的例子（$n=8$、$r=2$、$q_0=4$、$\nu_{\min}=4$）
+把 $(S)$ 化成参数的一个显式不等式 $b\ne0$ —— 与项目在 $d=4$ 上"可行 $\varphi$ 至多 2 个"是同一现象（**难度在族的维数**）。
+
 ---
 
 ## 6. 开放问题清单
