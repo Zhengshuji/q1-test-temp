@@ -157,6 +157,19 @@ $Z\subseteq\ker\mathcal O_C$ ⟹ $d\le\dim\ker\mathcal O_C=n-n_0$ ⟹ $q=n-p-d\g
 所以**非终端阶（$q<n_0-p$）必须 $Z\not\subseteq\ker\mathcal O_C$**——$Z$ 必须含"可观测方向"。
 这解释了为什么我们的构造都落在终端阶，也给出下一步搜索的正确方向：$Z$ 要有可观测分量。
 
+**进一步**（$Z\subseteq\mathcal V$ 时 $(A)\iff A$-不变，见上文引理）：$Z\subseteq\mathcal V$ 且 $A$-不变
+⟹ $A^kZ\subseteq Z\subseteq\ker C$ ⟹ $Z\subseteq\ker\mathcal O_C$。所以
+$$\boxed{\ \text{非终端阶}\ \Longrightarrow\ Z\not\subseteq\mathcal V\ }$$
+即 $(A)$ 在非终端阶上**不可能**退化为"不变性"，必须是真正的秩条件。
+
+**非终端薄层的搜索**（[c233](../layer_program/c233_nontrivial_search.py)，$n=6,7$、$p=2$、随机实例、全网格/采样）：
+检查 **5504** 个 $(A)$-点，其中 $(A)\wedge(S)$ 成立 **1053** 个——但**全部**满足 $d\le p$（厚层）；
+**非终端且薄（$q<n_0-p$ 且 $d>p$）的可行点：0 个** ✓ 无反例。
+
+再用 Theorem D 收紧：非终端薄层需 $\dim(\mathcal V\cap Z)>p+d-r_1$（由 $q>t$ 推出），
+而 $Z\not\subseteq\mathcal V$ 又要求 $\dim(\mathcal V\cap Z)\le d-1$ ⟹ 需要 $d-1\ge p+d-r_1+1$ ⟹ $r_1\ge p+2$。
+所以 $p=1$ 时（$r_1\le2$）**非终端薄层不可能可行**——这解释了 $p=1$ 的搜索为何全在终端阶或厚层。
+
 > **这修正了本文件之前的表述**："顶层失败 $\iff q=n-r_1$" 不完整——失败对所有 $q\le n-r_1$ 都成立；
 > $q>n-r_1$ 才是"可能成立"的区域。我们之前 84 个顶层通过点应全在 $q>n-r_1$，与定理相容。
 
