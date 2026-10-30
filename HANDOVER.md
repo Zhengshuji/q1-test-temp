@@ -67,7 +67,7 @@ $d=\dim X$。层号 $q=\rho+c$，其中 $\rho=\dim\pi(\mathcal V)$、$c=\dim(\ma
 | 问题 | 说明 |
 |---|---|
 | **$q1$** | 判定 $(\rho,c)$ 可达性的复杂度；若多项式 ⟹ $q1$ 假；若 $\exists\mathbb R$-hard ⟹ $q1$ 强 hard |
-| **$d=4$ 的谱步** | $\dim\Phi\ge2$ 时需要 incidence/消元，**未做** |
+| **$d=4$ 的谱步** | 2026-10-30 已推进：$\dim B=1$ 时可行 $\varphi$ **至多 2 个**（转移映射），批量 12 例全部落定；仅"二次域候选"未实现 ✗ | `proof/layer_program/SPECTRAL_STEP_DESIGN.md` |
 | **EDCI**（定维数条件不变子空间存在性）| 只表述清楚，**未解**；见 `proof/layer_31_theorems/edci.md` |
 | 层级别判定 | 无定理（只有格子级 + 若干区域）|
 

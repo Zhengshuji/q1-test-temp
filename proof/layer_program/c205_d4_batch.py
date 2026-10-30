@@ -100,7 +100,16 @@ def analyse(Q, A):
     yv = [sum(M3[i, j] * xv[j] for j in range(3)) for i in range(3)]
     quads = [sp.expand(yv[i] * xv[j] - yv[j] * xv[i]) for (i, j) in [(0, 1), (0, 2), (1, 2)]]
     if all(q == 0 for q in quads):
-        return dict(kind='degenerate-line', why='Φ_1|ker c ∝ id')
+        # 退化：整条 ker c 都可行 ⟹ 线判定（§5：dim Φ=1 时子式对 t 至多一次 ⟹ 两次取值）
+        pts = []
+        for tval in (Fr(0), Fr(1)):
+            phi = [xs[0][k] + tval * xs[1][k] for k in range(3)]      # B^⊥ 坐标
+            phiX = [sum(phi[j] * Bperp[j][k] for j in range(3)) for k in range(d)]
+            D = C202.cell_data(Q, A, phiX)
+            ok = bool(D and D.get('reason') == 'ok')
+            pts.append((str(tval), ok,
+                        C202.covered(D['T'], D['w']) if ok else None))
+        return dict(kind='degenerate-line', pts=pts)
     g = sp.Poly(quads[0], a_, b_)
     for q in quads[1:]:
         g = sp.gcd(g, sp.Poly(q, a_, b_))
@@ -147,6 +156,8 @@ def main():
             continue
         stats[r['kind']] += 1
         line = f'  #{t}: {r["kind"]}'
+        if r['kind'] == 'degenerate-line':
+            line += f'、两点取值 {r["pts"]}'
         if r['kind'] == 'rational':
             line += f'、{len(r["cands"])} 个候选'
             for phi in r['cands']:

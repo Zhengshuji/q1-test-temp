@@ -143,7 +143,13 @@ $\mathcal V$ 本身就是条件 3 的见证 ✓；$(5b)$ 给 4 ✓。$\square$
 
 ## 8. 诚实的边界
 
-1. **谱步在 $\dim\Phi\ge2$ 时未做成判定** ✗ —— 需要 incidence/消元 ✓（§5 已注明 ✓）。
+1. ~~**谱步在 $\dim\Phi\ge2$ 时未做成判定**~~ —— **2026-10-30 更正**：$d=4$、$\dim B=1$ 时可行的 $\varphi$ 由**转移映射**定：
+   $$\Phi(\varphi)(u)=\varphi(\pi(uA)),\qquad (N)\iff c(\varphi)=0\ \text{且}\ \Phi_1(\varphi)\parallel\varphi,$$
+   $\ker c\subseteq B^{\perp}\cong\mathbb P^1$、$\Phi_1|_{\ker c}$ 是 2 维 ⟹ **可行 $\varphi$ 至多 2 个**（退化时整条 $\mathbb P^1$，用两次取值）✓。
+   见 [../layer_program/SPECTRAL_STEP_DESIGN.md](../layer_program/SPECTRAL_STEP_DESIGN.md) §3.1；
+   实现 [c204](../layer_program/c204_d4_finite_phi.py)、批量 [c205](../layer_program/c205_d4_batch.py)
+   （12 个随机实例：11 个层不可行、1 个可行、无中间情形）。
+   **仍缺** ✗：候选在**二次域**（判别式非有理平方）时的 `covered` 判定未实现。
 2. **本文件的"判定"是结构性的** ✓：它把层问题化成"$\mathbb P^3$ 上一个射影子空间上的有限个多项式条件" ✓，
    而不是一个多项式时间算法 ✗。
 3. **未做 Lean 形式化** ✗ —— 本轮无 Lean（按用户 2026-10-29 指示"A 确认无误则暂不使用 Lean" ✓）。
