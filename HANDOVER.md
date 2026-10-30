@@ -270,6 +270,12 @@ $$\text{可行阶}\ =\ \{n_0-p\}\ \cup\ \{q:\ d\le p,\ q\ne n-r_1\}.$$
 
 **待证的核心命题**：薄层（$Z\subsetneq\mathcal V$、$Z$ 非 $A$-不变或 $r<d$）的 $(A)$-点是否必然谱坏？**未证** ✗。
 
+**已有部分定理（2026-10-30，[proof/h_bound](proof/h_bound/README.md)）**：
+若 $Z\subseteq\mathcal V$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V+Z$ 且 $\dim\mathcal V>\dim Z$，则 $(S)$ 必失败
+（$T_\lambda=\lambda I-\bar\Phi$ 在 $\mathcal V/Z$ 上，$\bar\Phi$ 必有特征值）。
+**开放**：$A\mathcal V\not\subseteq\mathcal V+Z$ 的情形——判据化为"$\Psi(v)=Av\bmod Z$ 没有与 $\iota(v)$ 成比例的方向"，
+既没找到例子、也没证明不可能。
+
 ### 11.7 关键脚本（回归已跑）
 
 ```bash
