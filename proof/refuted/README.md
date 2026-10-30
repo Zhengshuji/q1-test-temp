@@ -133,9 +133,31 @@ $n=5$、$p=1$、$C=e_1$、$L_0=e_5$、$A$：$e_1\mapsto e_2$、$e_2\mapsto e_4$�
 同族（$h=d=1$、$Z=\mathcal V$）200 个 $(A)\wedge(S)$ 点，**全部是终端阶**（$q=n_0-p$，此时不构成反例）；
 非终端阶 **0 个** ⟹ **没有反例**。
 
-**结论**：阶谱猜想**恢复为"猜想"**（不是已推翻）；证据（P2/R15/随机 53/53/幂零族 4/4/薄层 675 点）仍然有效。
-**教训**：这正是 CLAUDE §7.2 的"行堆叠 vs 列拼接"——本会话第 4 次踩到方向问题。
+**结论**：该次"推翻"不成立；教训是 CLAUDE §7.2 的"行堆叠 vs 列拼接"（本会话第 4 次方向问题）。
+**仍成立**：顶层定律、互补障碍。
 
-**仍成立**：顶层定律（$\operatorname{rank}(CAZ)=d$ 时失败 $\iff q=n-r_1$）、互补障碍。
+## R17 · 阶谱猜想（**错误**：薄层也能可行 —— 方向正确、全部检查通过）
+
+**陈述（被推翻）**：可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$，即**薄层（$d>p$）除终端阶外不可行**。
+
+**反例**（[../layer_program/c235_order_refute_v2.py](../layer_program/c235_order_refute_v2.py)，构造性、无随机）：
+$n=8$、$p=2$、$r=1$、$C=[e_1;e_2]$，
+$$A:\ e_1\mapsto e_3,\ e_2\mapsto e_4,\ e_3\mapsto e_7,\ e_4\mapsto e_8,\ e_5\mapsto e_5,\ e_6\mapsto e_6,\ e_7\mapsto e_1,\ e_8\mapsto e_2 .$$
+则 $CA=[e_7;e_8]$、$r_1=4$、$\mathcal V=\ker[C;CA]=\operatorname{span}(e_3,e_4,e_5,e_6)$、$n_0=6$、$n_0-p=4$。
+取 $L_0=e_3$（$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal O_C$ ⟹ **功能可观测** ✓）：
+
+| 阶 | $d$ | $Z$ | $s$ | $t$ | $q<n_0-p$ | $d>p$ | $Z\not\subseteq\mathcal V$ | $(A)$ | $(S)$ |
+|---|---|---|---|---|---|---|---|---|---|
+| $q=2$ | 4 | $\operatorname{span}(e_4,e_5,e_6,e_8)$ | 3 | 1 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| $q=3$ | 3 | $\operatorname{span}(e_4,e_5,e_6-e_7,e_8-e_7)$ | 2 | 2 | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+⟹ 薄层（$d>p$）的**非终端阶**也能可行 ⟹ 阶谱猜想的"薄层不可行"部分**错误** ✗。
+
+**与 Theorem D 相容**：两点的 $q>t$（$2>1$、$3>2$）✓ —— Theorem D 是必要条件，不是充分条件。
+**与顶层定律相容**：这些点不在顶层（$r=\operatorname{rank}(CAZ)=1<d$）。
+
+**结构教训**：之前所有"薄层全坏"的证据都来自 $Z\subseteq\mathcal V$（那里 $(A)\iff$ 不变性 ⟹ $Z\subseteq\ker\mathcal O_C$
+⟹ 终端阶，见 [../h_bound/README.md](../h_bound/README.md) 的引理）。这里的 $Z\not\subseteq\mathcal V$，
+$(A)$ 是真正的秩条件，$(S)$ 得以成立。
 
 
