@@ -11,6 +11,7 @@
 | **L2** | **$\tau$ 量词的消除**（T11）| [theorem.md §17–§19, §27](proof/rho1_layer/theorem.md) | **完成**（判据层面）| 定理 27.2 证明 $m\ge3$（归纳 + 单调性，界 $2d(m-1)$）；[精确验证 195/195]。$\tau$ 量词 = 系数比较（多项式）✓。**剩**：$\exists(\mathcal U,\mathcal H)$ 的 Grassmannian 量词 |
 | **L3** | **算术侧收尾**：$P\in\mathbf P$ 的 Lean 补全（$\sigma$）+ Emre–Hautus 参数化备选 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md) | 收尾 | 文献未覆盖（Emre–Hautus 只做 supremal）|
 | **L4** | **硬度候选**：Löfberg gadget 迁移（Betweenness）| [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md) | 备用 | 风险高、收益大，等 L1/L2 有结论再动 |
+| **L5** | **Phase III 硬度骨架**（专家 QA9 §6 的两段式）| [workspace/q1_true/attempts/02_hardness_skeleton.md](workspace/q1_true/attempts/02_hardness_skeleton.md) | **设计稿** | Stage 1：2 个子式给双线性消元多项式；Stage 2：$\lambda[V\mid0]+[B\mid Z]$ 恒可实现，但 $(C,L_0)$ 钉死 $V,Z$ 是缺口（随机普查：$Z\not\subseteq V$ 595/596）|
 
 ### 参考（不主攻，但文献依据已备）
 
