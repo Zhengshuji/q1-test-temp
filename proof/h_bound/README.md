@@ -200,6 +200,14 @@ $\dim\{v\in\mathcal V:(\lambda_0I-A)v\in Z\}>d$ ⟹ $\operatorname{rank}P(\lambd
 **实例**（$n=6$、$p=1$、$q=2$、$V=\ker[C;CA]$、$Z=\ker[C;L_0]$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V$）：
 精确 gcd 次数 $=1$ ⟹ $(S)$ 失败 ✓ 与定理一致。
 
+### 开放：$A\mathcal V\not\subseteq\mathcal V+Z$ 的情形
+
+此时 $T_\lambda=\lambda\iota-\Psi$ 不是自同态（$\Psi(v)=Av\bmod Z$ 可能落在 $\iota(\mathcal V/Z)$ 之外），
+上述特征值论证失效。**判据变成**：
+$$(S)\ \text{成立}\iff \forall v\in\mathcal V\setminus Z,\ \forall\lambda:\ Av-\lambda v\notin Z\iff \forall v\notin Z:\ Av\bmod Z\not\propto v\bmod Z .$$
+即"$\Psi$ 没有与 $\iota$ 成比例的方向"。构造这样的例子需要 $\mathcal V\ne\ker C$（否则 $A\mathcal V\subseteq\ker C$ 会把结构锁死）；
+**未找到例子、也未证明不存在** ⟹ 阶谱猜想的完整证明仍缺这一块。
+
 **注意**：$d>p$ 的阶（薄层）不在本观察的覆盖内（那里 $(A)$ 是薄条件，随机采样测不到）；
 R14/R15 的中间阶（$d>p$）全坏，与该猜想不矛盾但**未被它解释**。
 
