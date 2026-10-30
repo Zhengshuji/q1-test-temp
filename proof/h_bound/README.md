@@ -19,8 +19,7 @@ $h=\operatorname{rank}[V\mid Z]$，铅笔 $P(\lambda)=[(\lambda I-A)V\mid Z]$，
 *证明*：
 1. $P(\lambda)$ 的列全在 $\ker C$ 里（$C(\lambda I-A)V=\lambda CV-CAV=0$、$CZ=0$）。
 2. $\ker C=\mathcal V\oplus Z$ 且 $N_c=h=\dim\ker C$ ⟹ 取 $\ker C$ 的基，$P$ 是**方阵** $\tilde P(\lambda)$（$h\times h$），唯一极大子式是 $\det\tilde P(\lambda)$。
-3. $\det\tilde P$ 的 $\lambda$-次数 $=n-r_1=\dim V\ge1$，首项系数 $=\det[V\mid Z]
-e0$ ⟹ **非常数** ⟹ 有复根 ⟹ 秩降 ⟹ $(S)$ 失败。∎
+3. $\det\tilde P$ 的 $\lambda$-次数 $=n-r_1=\dim V\ge1$，首项系数 $=\det[V\mid Z]\ne0$ ⟹ **非常数** ⟹ 有复根 ⟹ 秩降 ⟹ $(S)$ 失败。∎
 
 ## 宽矩阵数据（[c218_wide_case.py](../layer_program/c218_wide_case.py)，随机 $n=5,6$、$p=1,2$、所有 $q$）
 
@@ -38,8 +37,7 @@ e0$ ⟹ **非常数** ⟹ 有复根 ⟹ 秩降 ⟹ $(S)$ 失败。∎
 
 - **P2 例子 $q=4$**：$n=8,p=2,q=4$，$n-r_1=4$ ⟹ $q=n-r_1$，且 $N_c=6=h=n-p$ ⟹ **互补障碍** ⟹ $(S)$ 必失败；
   配合 [c216_rdivisor.py](../layer_program/c216_rdivisor.py)（$r<d$ 除子上 $(A)$ 0/240），得 $q=4$ 的 all-bad 是确定的 ✓。
-- **P2 例子 $q=5$**：$q
-e n-r_1$ ⟹ 不可能是互补情形 ⟹ 无障碍（且确实可行）✓。
+- **P2 例子 $q=5$**：$q\ne n-r_1$ ⟹ 不可能是互补情形 ⟹ 无障碍（且确实可行）✓。
 
 ## 状态
 
@@ -91,21 +89,18 @@ $(3I-A)\mathcal V=\operatorname{span}(e_2,e_3)$，加 $Z$ 仍是 $\operatorname{
 
 **定理**：在**顶层**（$\operatorname{rank}(CAZ)=d$）上，
 $$\mathcal V\cap Z=0,\qquad h=\operatorname{rank}[\mathcal V\mid Z]=N_c=(n-r_1)+d .$$
-*证明*：若 $0
-e z\in\mathcal V\cap Z$，则 $CAz=0$ ⟹ $\operatorname{ord}(CAZ)<d$，矛盾 ⟹ $\mathcal V\cap Z=0$ ⟹ $h=\dim\mathcal V+d=N_c$ ✓。
+*证明*：若 $0\ne z\in\mathcal V\cap Z$，则 $CAz=0$ ⟹ $\operatorname{ord}(CAZ)<d$，矛盾 ⟹ $\mathcal V\cap Z=0$ ⟹ $h=\dim\mathcal V+d=N_c$ ✓。
 
 **推论**：顶层上"互补" $\iff h=n-p\iff N_c=n-p\iff q=n-r_1$。于是
 - 若 $q=n-r_1$：顶层**整个**落在互补位置 ⟹ 由互补障碍定理，$(S)$ 在顶层**处处失败**；
-- 若 $q
-e n-r_1$：顶层不是互补 ⟹ 由互补障碍定理不能结论；若 $A$ 在 $\mathcal V$ 里没有特征向量，则 $(S)$ 在顶层**成立**。
+- 若 $q\ne n-r_1$：顶层不是互补 ⟹ 由互补障碍定理不能结论；若 $A$ 在 $\mathcal V$ 里没有特征向量，则 $(S)$ 在顶层**成立**。
 
 **数据**（随机 $n=5,6$、$p=1,2$、全部 $q$、只取顶层点）：
 
 | $q$ 与 $n-r_1$ | 点 | $(A)$ | $(S)$ |
 |---|---|---|---|
 | $q=n-r_1$ | 104 | 全成立 | **0**（全失败）✓ 与定理一致 |
-| $q
-e n-r_1$ | 84 | 全成立 | **84**（全成立）|
+| $q\ne n-r_1$ | 84 | 全成立 | **84**（全成立）|
 
 ⟹ **"顶层上 $(S)$ 失败 $\iff q=n-r_1$"**（在"$A$ 在 $\mathcal V$ 内无特征向量"的随机样本里 188/188 成立）。
 注意这与 R14/R15 不矛盾：那些失败点**不在顶层**（$r=\operatorname{rank}(CAZ)<d$）。
@@ -184,14 +179,12 @@ $q\le t$ 的 40 个 $(A)$-点：$(S)$ 成立 **0** 个；$q>t$ 的 36 个：$(S)
 
 ## 公根的两种来源（[c222_root_origin.py](../layer_program/c222_root_origin.py)）
 
-$\lambda_0$ 是公根 $\iff\exists x
-e0$：$(\lambda_0I-A)\mathcal V x_{\mathcal V}+Zx_Z=0$。按 $x_Z$ 分两类：
+$\lambda_0$ 是公根 $\iff\exists x\ne0$：$(\lambda_0I-A)\mathcal V x_{\mathcal V}+Zx_Z=0$。按 $x_Z$ 分两类：
 
 | 类型 | 条件 | 依赖 | 例子 |
 |---|---|---|---|
 | **结构型** | $x_Z=0$ ⟹ $\lambda_0$ 是 $A\|_{\mathcal V}$ 的特征值（$v\in\mathcal V$ 是特征向量）| **与 $Z$ 无关** | 对角例子：根 $=3$ = $e_4$ 的特征值 |
-| **耦合型** | $x_Z
-e0$ ⟹ 由 $\mathcal V$ 与 $Z$ 的耦合产生 | 依赖 $Z$（因而依赖 $\Theta$）| P2 例子 $q=4$：4 个根全是耦合型（$-1.93\pm0.36i$、$-1.52\pm0.72i$，非 $A$ 的特征值）|
+| **耦合型** | $x_Z\ne0$ ⟹ 由 $\mathcal V$ 与 $Z$ 的耦合产生 | 依赖 $Z$（因而依赖 $\Theta$）| P2 例子 $q=4$：4 个根全是耦合型（$-1.93\pm0.36i$、$-1.52\pm0.72i$，非 $A$ 的特征值）|
 
 **结构型的推论**：若 $A$ 在 $\mathcal V$ 里有特征向量，则对**任意** $Z$ 都有 $\operatorname{rank}P(\lambda_0)\le N_c-1$；
 当 $N_c=h$（方阵）时这直接给出 $(S)$ 失败 —— 与互补障碍相容。
@@ -204,35 +197,34 @@ e0$ ⟹ 由 $\mathcal V$ 与 $Z$ 的耦合产生 | 依赖 $Z$（因而依赖 $\T
 | 情形 | 判定 | 依据 |
 |---|---|---|
 | $q=n_0-p$（终端阶）| **可行** | P2 Thm 7；[精确验证 40/40] 独立复核 |
-| $d\le p$、$q
-e n-r_1$、且 $A$ 在 $\mathcal V$ 内无特征向量 | **可行**（见证 = 任一顶层 $\Theta$）| 顶层定律：$(A)$ 自动 + $(S)$ 成立（数据 84/84）|
-| $q=n-r_1$（$
-e$ 终端阶）| 顶层**全坏**；可行性只能来自**薄层**（$r<d$）| 互补障碍 + 顶层定律 |
+| $d\le p$、$q\ne n-r_1$、且 $A$ 在 $\mathcal V$ 内无特征向量 | **可行**（见证 = 任一顶层 $\Theta$）| 顶层定律：$(A)$ 自动 + $(S)$ 成立（数据 84/84）|
+| $q=n-r_1$（$\ne$ 终端阶）| 顶层**全坏**；可行性只能来自**薄层**（$r<d$）| 互补障碍 + 顶层定律 |
 | $d>p$ | 没有顶层；全部是薄层 | $\operatorname{rank}(CAZ)\le p<d$ |
 
 **意义**：`DEC-$\Theta$` 里"$\exists\Theta$"真正需要搜索的只剩**薄层**（$r<d$）——顶层的情形被两个纯整数条件
-（$q=n_0-p$ 或 $q
-e n-r_1$）直接决定。这与专家 Phase II 里"族维数决定难度"的判断一致。
+（$q=n_0-p$ 或 $q\ne n-r_1$）直接决定。这与专家 Phase II 里"族维数决定难度"的判断一致。
 
-## 阶谱"猜想"（**2026-10-30 已被 R16 推翻**，降级为经验观察）
+## 阶谱"猜想"（**2026-10-30 已被 R17 推翻**，见 [R17](../refuted/README.md)）
 
 **猜想**（功能可观测前提下）：
-$$\text{可行阶}\ =\ \{n_0-p\}\ \cup\ \{q:\ d\le p\ \text{且}\ q
-e n-r_1\}.$$
+$$\text{可行阶}\ =\ \{n_0-p\}\ \cup\ \{q:\ d\le p\ \text{且}\ q\ne n-r_1\}.$$
 （$d=n-p-q$；"$d\le p$"即 $q\ge n-2p$，此时顶层非空。）
+
+> **已被 R17 推翻**（[R17](../refuted/README.md)、[c235](../layer_program/c235_order_refute_v2.py)）：
+> $n=8$、$p=2$、$r_1=4$ 的构造性实例在 $q=2$（$d=4$）与 $q=3$（$d=3$）上都有 $(A)\wedge(S)$ 的点，
+> 满足 $q<n_0-p=4$、$d>p$、$Z\not\subseteq\mathcal V$、功能可观测。
+> 下面列出的证据只说明"多数情形如此"，**不再是断言**。
 
 **证据**：
 
 | 检验 | 结果 |
 |---|---|
-| P2 例子（$n=8,p=2,r_1=4,n_0=7$）：预测可行 $=\{5\}$ | 与 $
-u_{\min}=5$ 一致 ✓ |
+| P2 例子（$n=8,p=2,r_1=4,n_0=7$）：预测可行 $=\{5\}$ | 与 $\nu_{\min}=5$ 一致 ✓ |
 | R15 例子（$n=5,p=1,r_1=2,n_0=2$）：预测可行 $=\{1\}$ | 与"只有 $q=1$ 可行"一致 ✓ |
 | 随机实例逐阶比对（[c225](../layer_program/c225_order_conjecture.py)）| **一致 53、不一致 0**；薄层（$d>p$）69 个跳过 |
 
 **新族（幂零不可观测块，全阶穷举）**：$n=5$、$p=1$、$C=e_1$、$A=\operatorname{diag}\!\big(\binom{0\ 1}{0\ 0},J_3\big)$、$L_0=e_2$。
-$r_1=2$、$n_0=2$ ⟹ $n_0-p=1$、$n-r_1=3$；$d=4-q$。猜想预测可行阶 $=\{1\}\cup\{q: d\le1,\ q
-e3\}=\{1,4\}$。
+$r_1=2$、$n_0=2$ ⟹ $n_0-p=1$、$n-r_1=3$；$d=4-q$。猜想预测可行阶 $=\{1\}\cup\{q: d\le1,\ q\ne3\}=\{1,4\}$。
 
 | 阶 | $d$ | $(A)$ | $(S)$ | 猜想 | 一致？ |
 |---|---|---|---|---|---|
