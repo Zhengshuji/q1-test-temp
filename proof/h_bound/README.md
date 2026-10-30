@@ -310,7 +310,7 @@ R14/R15 的中间阶（$d>p$）全坏，与该猜想不矛盾但**未被它解�
 - **必要**：$q>t$（Theorem D）；
 - **可行集很薄**：在 R17 实例上随机取 $Z$（每阶 80 个），**一个可行点都没有**（[c236](../layer_program/c236_spectrum_scan.py)）；
   之前找到的两个点是**特定构造**：$q=2$ 时 $Z=\operatorname{span}(e_4,e_5,e_6,e_8)$、
-  $q=3$ 时 $Z=\operatorname{span}(e_4,e_5,e_6-e_7,e_8-e_7)$。
+  $q=3$ 时 $Z=\operatorname{span}(e_4-e_7-e_8,\ e_5,\ e_6)$（3 个生成元，$d=3$；[c243](../layer_program/c243_r17_verify.py) 独立核对）。
 - **共同机制**：$Z$ **避开 $\mathcal V$ 的"特征方向"** $e_3,e_7$——于是
   $T_\lambda(e_3)=(\lambda e_3-e_7)\bmod Z\ne0$ 对一切 $\lambda$ 成立 ⟹ $T_\lambda$ 恒单射。
   若 $Z$ 含 $e_3$（或 $e_7$），则 $\lambda=0$（或 $\lambda\to\infty$）处 $T_\lambda$ 塌缩 ⟹ $(S)$ 失败。

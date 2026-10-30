@@ -75,9 +75,17 @@ This is **false**. Explicit counterexample (constructive, no randomness):
 | order | d | Z | s | t | q < n₀−p | d > p | Z ⊄ V | (A) | (S) |
 |---|---|---|---|---|---|---|---|---|---|
 | q = 2 | 4 | span(e₄,e₅,e₆,e₈) | 3 | 1 | yes | yes | yes | yes | **yes** |
-| q = 3 | 3 | span(e₄,e₅,e₆−e₇,e₈−e₇) | 2 | 2 | yes | yes | yes | yes | **yes** |
+| q = 3 | 3 | span(e₄−e₇−e₈, e₅, e₆) | 2 | 2 | yes | yes | yes | yes | **yes** |
 
 Both points satisfy `q > t` (as Theorem D requires), so Theorem D is necessary but not sufficient.
+
+*Erratum (2026-10-31).* The first version of this report listed the second row as
+`span(e₄,e₅,e₆−e₇,e₈−e₇)`, which is **four** generators and therefore inconsistent with `d = 3`; that was a
+transcription error in the report, not in the computation. The correct subspace, reproduced by an independent
+script from the stored data, is the three-dimensional `span(e₄−e₇−e₈, e₅, e₆)`. For that `Z`: `CAZ` has columns
+`(−1,−1)` and `(0,0)` and `(0,0)` in the `(e₇,e₈)`-coordinates, `ker(CAZ)` is 2-dimensional,
+`rank[Z, AZR_Z] = 3 = d`, and the pencil gcd is a nonzero constant. The independent verification script prints
+all of these quantities and asserts them.
 
 **Why every earlier search missed this.** All previous "thin layers are always bad" evidence came from
 `Z ⊆ V`. In that regime (A) is *equivalent* to A-invariance, hence `Z ⊆ ker O_C`, hence `q = n₀ − p`
