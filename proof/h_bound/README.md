@@ -323,4 +323,27 @@ R14/R15 的中间阶（$d>p$）全坏，与该猜想不矛盾但**未被它解�
 
 **注意**：扫描用随机/网格采样，**薄集会被漏掉**（R17 的 $q=3$ 点就是例子）；所以"未找到"不等于"不可行"。
 
+## Theorem E（充分条件：横截 ⟹ $(S)$ 成立）
+
+记 $\iota:\mathcal V/S\hookrightarrow\ker C/Z$、$\bar A:\mathcal V/S\to\ker C/Z$、$T_\lambda=\lambda\iota-\bar A$。
+
+**定理 E**（在 $(A)$ 下）：若 $\bar A$ 单射且 $\operatorname{im}\bar A\cap\operatorname{im}\iota=0$，则 $(S)$ 成立。
+
+*证明*：设 $T_\lambda x=0$。若 $\lambda\ne0$，则 $\lambda\iota(x)=\bar A(x)\in\operatorname{im}\iota\cap\operatorname{im}\bar A=0$ ⟹ $\iota(x)=0$ ⟹ $x=0$；
+若 $\lambda=0$，则 $T_0=-\bar A$ 单射 ✓。$\square$
+
+**与 Theorem C 的关系**：Theorem C 说 $A\mathcal V\subseteq\mathcal V+Z$（即 $\operatorname{im}\bar A\subseteq\operatorname{im}\iota$）且 $t>0$ 时必失败
+——正是定理 E 条件的否定。于是
+$$\operatorname{im}\bar A\subseteq\operatorname{im}\iota\ (t>0)\ \Rightarrow\ \text{必败};\qquad
+\operatorname{im}\bar A\cap\operatorname{im}\iota=0\ \Rightarrow\ \text{必成};\qquad
+\text{部分相交}\ \Rightarrow\ \text{未知（耦合型公根的来源）}.$$
+
+**实例核对**（[c240](../layer_program/c240_theorem_E_check.py)，在 $\ker C/Z$ 的基下算 $\operatorname{im}\iota$ 与 $\operatorname{im}\bar A$）：
+
+| 实例 | $t$ | $q$ | $\dim\operatorname{im}\iota$ | $\dim\operatorname{im}\bar A$ | $\bar A\subseteq\iota$？ | 横截？ | $(S)$ |
+|---|---|---|---|---|---|---|---|
+| c231（专家抽象例子）| 1 | 2 | 1 | 1 | 否 | **是** | 成立 ✓ |
+| R17（$q=2$ 构造点）| 1 | 2 | 1 | 1 | 否 | **是** | 成立 ✓ |
+| R15 族 $q=1$（$Z=\mathcal V$）| 0 | 1 | 0 | 0 | 平凡 | 平凡 | 成立 ✓ |
+
 
