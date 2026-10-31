@@ -86,15 +86,18 @@ def run(A, C, L0, q, S, label):
         if all(x == 0 for x in u_old):
             continue
         u_new = [sum(Ti[i][j] * u_old[j] for j in range(wm)) for i in range(wm)]
+        # **关键**：P 也要用新基（此前漏了这一步）
+        cols_new = [[[sum(Ti[i][j] * cols[k][0][j] for j in range(wm)) for i in range(wm)],
+                     [sum(Ti[i][j] * cols[k][1][j] for j in range(wm)) for i in range(wm)]]
+                    for k in range(t)]
         old = poly_det(u_old, cols, wm, t)
-        new = poly_det(u_new, cols, wm, t)
+        new = poly_det(u_new, cols_new, wm, t)
         expect = [dTi * x for x in old]
         n_tested += 1
         if SG.ptrim(new) == SG.ptrim(expect):
             ok_scale += 1
-        # 截断：只用前 m 行
-        cols_t = [[[cols[j][0][i] if i < m else Fr(0) for i in range(wm)],
-                   [cols[j][1][i] if i < m else Fr(0) for i in range(wm)]] for j in range(t)]
+        cols_t = [[[cols_new[j][0][i] if i < m else Fr(0) for i in range(wm)],
+                   [cols_new[j][1][i] if i < m else Fr(0) for i in range(wm)]] for j in range(t)]
         trunc = poly_det([u_new[i] if i < m else Fr(0) for i in range(wm)], cols_t, wm, t)
         if SG.ptrim(trunc) == SG.ptrim(expect):
             ok_trunc += 1
