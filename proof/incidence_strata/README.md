@@ -134,3 +134,43 @@ $$\text{可行}\iff\exists U:\ q_{U,0}\ne0\ \text{且}\ q_{U,j}=0\ (j=1,\dots,Dr
 
 **Lean 文件**：`A2.lean`（障碍 A）、`A2dim.lean`（维数核心）、`A2root.lean`（根存在），退出码均 0；
 回归 `tools/lean/check_lean.sh` 覆盖 9 个文件。
+
+## 10. A2.3：多项式基定理（QA17 §6.1 要求的）
+
+**引理 10.1（常数秩 ⟹ 多项式基）**：设 $\dim I_\lambda=d$ 对所有 $\lambda\in\mathbb C$ 成立。
+则存在多项式矩阵 $B(\lambda)$（$m-r$ 列、$\deg$ 有限），使
+$$\operatorname{im}B(\lambda)=I_\lambda,\qquad \operatorname{rank}B(\lambda)=d\ \ \forall\lambda .$$
+
+*证明要点*：$\{I_\lambda\}$ 是 $\mathbb A^1$ 上的秩 $d$ 代数子丛；其整体截面模 $M=\Gamma(\mathbb A^1,I)$
+是有限生成投射 $\mathbb C[\lambda]$-模。由 Quillen–Suslin（或 $\mathbb C[\lambda]$ 是 PID 的直接论证）$M$ 自由，
+取一组基即得 $B(\lambda)$；由"丛"的定义，$B(\lambda)$ 在每个 $\lambda$ 张成 $I_\lambda$，故秩恒为 $d$。$\square$
+
+**引理 10.2（次数界）**：$\deg B\le$ 完成 $\mathbb C[\lambda]$-模基所需的最大子式次数，可由 $P(\lambda)$ 的
+系数矩阵的极小多项式给出上界（具体常数待定）。
+
+### 10.1 关键限制：常数秩是**必要**的
+
+**反例（R17 本身）**：$I_\lambda=\operatorname{im}P(\lambda)\cap H/S$ 在 R17 上**不是常数维**：
+- $\lambda\ne0$：$P(\lambda)e_3=e_7-\lambda e_3$、$P(\lambda)e_4=e_8-\lambda e_4$，交集要求 $-\lambda a=0$
+  ⟹ $a=0$ ⟹ $\dim I_\lambda=1$；
+- $\lambda=0$：两向量都在 $H/S$ 内 ⟹ $\dim I_0=2$。
+
+所以**不存在**恒满秩的多项式基覆盖全部 $\lambda$。上一版（§8）的化归
+"$q_U=\det[U\mid B(\lambda)]$ 非零常数"**只在常数秩情形成立**——必须作为假设，不能默认。
+
+### 10.2 跳变情形的正确形态
+
+设一般 $\lambda$ 的维数为 $d$，例外值 $\lambda_1,\dots,\lambda_s$（有限，维数 $>d$）。则
+$$\text{可行}\iff \exists U:\ \underbrace{q_U(\lambda)\ \text{非零常数}}_{\text{一般 }\lambda\text{ 的条件}}\ \wedge\ \underbrace{U\cap I_{\lambda_j}=0\ (j=1,\dots,s)}_{\text{例外值：更强的条件}} .$$
+后半是有限个 Schubert 条件，可显式写出；前半是一族多项式方程。
+**R17 正属于此情形**（$s=1$，$\lambda_1=0$，$d=1$），这与命题 4 的"特殊 $\lambda$ 给超平面"分析**一致**。
+
+### 10.3 首项系数的正确陈述（QA17 §6.2）
+
+$B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$ 时 $q_U$ 的 $\lambda^{Dr}$ 系数为 $\det[U\mid B_D]$。
+仅当 $B_D$ 满列秩（$\operatorname{rank}=m-r$）时，$\det[U\mid B_D]=0$ 才定义 Schubert 除子。
+**一般情形不成立**；上一版的"最高项给 Schubert 除子"已撤回。
+
+**状态**：10.1、10.2、10.3 均为 [已证-纸面] 或 [已陈述-待证]（10.1 的模论部分用了 Quillen–Suslin，
+未形式化；10.2 是逻辑拆解）。
+
