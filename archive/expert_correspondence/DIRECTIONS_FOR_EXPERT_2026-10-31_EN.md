@@ -66,18 +66,13 @@ map `Ā_Z` changes with `Z` through the quotient `W/Z`.
 
 ---
 
-## 3. Three directions
+## 3. Two directions
 
-### Direction A — write the paper now
+> (A third option — writing the project up as a separate paper — is **not** on the table. The project's goal is to
+> settle `q1`, and the existing documentation already serves as the record; a paper that only restates the upper
+> bound would not advance that goal.)
 
-Package: `DEC(q) ∈ ∃R` + the structure theorems (complement obstruction, top-stratum law, `q > t`,
-transversality) + R17 (the order-spectrum conjecture is false) + the incidence-stratum description as a
-conjectural framework.
-
-- Cost: 1–2 days. Risk: low. Payoff: locks in the result.
-- Downside: `q1` stays open.
-
-### Direction B — prove the incidence-stratum theorem, then try a polynomial algorithm
+### Direction A — prove the incidence-stratum theorem, then try a polynomial algorithm
 
 Your formula: for fixed `S ⊆ V ∩ H` (`s = dim S`, `r = d − s`, `b = dim((V ∩ H)/S)`, `k = dim T_S`,
 `m = dim(H/S)`), the fiber of `Z` over `S` has dimension `(r−k)(m−r)`, nonempty iff `r ≤ m − b`.
@@ -89,7 +84,7 @@ Your formula: for fixed `S ⊆ V ∩ H` (`s = dim S`, `r = d − s`, `b = dim((V
 - Cost: weeks. Risk: medium-high (the base family is a genuine subspace-selection problem).
 - Payoff: the only route that can produce a `q1` answer in the affirmative (i.e. `q1` false).
 
-### Direction C — attempt the hardness reduction
+### Direction B — attempt the hardness reduction
 
 Fix `A` (constructed) and let `Z` vary; try to make `(S)` equivalent to "a polynomial system has a real
 solution".
@@ -102,15 +97,13 @@ solution".
 
 ## 4. My recommendation
 
-**B first, then A, then C.** Reasons:
+**A first, then B.** Reasons:
 
-1. The incidence theorem is the shared foundation of B and C; proving it is progress either way.
-2. If B's base families turn out enumerable, we get a genuine `q1` answer (polynomial) — the best outcome
-   available.
-3. If B's base families turn out to be wild, that is *evidence* for C (the wildness would be the hardness
-   source), and we would then attempt C with a concrete target.
-4. A can be written at any time once B's first half is settled, and writing it before B wastes the chance to
-   include a stronger theorem.
+1. The incidence theorem is the shared foundation: proving it is progress either way.
+2. If the base families turn out enumerable, we get a genuine `q1` answer (polynomial) — the best outcome
+   available, and the project's actual goal.
+3. If the base families turn out to be wild, that is *evidence* for the hardness direction (the wildness would
+   be the hardness source), and we would then attempt B with a concrete target.
 
 Concretely, the next step I would take is to create `proof/incidence_strata/` with: the statement, the proof of
 the fiber formula, and the two R17 checks as verification. That is a bounded piece of work.
@@ -119,13 +112,14 @@ the fiber formula, and the two R17 checks as verification. That is a bounded pie
 
 ## 5. What I would like your view on
 
-**Q1.** Do you agree with the ordering B → A → C, or would you write the paper first to lock in the upper bound?
+**Q1.** Do you agree with tackling the incidence theorem first (Direction A), or do you see a reason to attempt the
+hardness first?
 
-**Q2.** For Direction C: is there a known technique to encode a polynomial system into "a pencil has full column
-rank for every λ" when the parameter enters only through the subspace `Z` (equivalently, through `W/Z`)?
-The obstacle I see is that `Ā_Z` is not an independent parameter but is determined by `A` and `Z`.
+**Q2.** For Direction B (hardness): is there a known technique to encode a polynomial system into "a pencil has
+full column rank for every λ" when the parameter enters only through the subspace `Z` (equivalently, through
+`W/Z`)? The obstacle I see is that `Ā_Z` is not an independent parameter but is determined by `A` and `Z`.
 
-**Q3.** For Direction B: is there a natural tractable subclass — for instance `p = O(1)`, or `r = 1` — where the
+**Q3.** For Direction A: is there a natural tractable subclass — for instance `p = O(1)`, or `r = 1` — where the
 base family `B_{s,k}` can be enumerated in polynomial time? The R17 family suggests `k = 0` is the easy case
 (the additional direction is free), while `k = 1` pins it. Perhaps the right theorem is a stratification of
 `B_{s,k}` by `k`, with the `k = 0` part tractable.
