@@ -79,3 +79,26 @@ $$\boxed{\ \ker\phi=\operatorname{span}(e_5,e_6)=S\ }$$
 $S$ 是 $\ker\phi$ 的 $2$ 维子空间（$\ker\phi$ 本身 $2$ 维，所以 $S=\ker\phi$ 唯一）。
 这解释了为什么 R17 的 $S$ 没有选择余地——**基族在该实例上是单点**。
 
+## 9. 第二实例的核算（$n=6$、$p=1$）
+
+$C=e_1$、$Ae_6=e_1$、$Ae_3=e_3$、$Ae_4=e_4$、$Ae_5=e_5$、$Ae_2=e_2$、$L_0=e_2$。
+$\mathcal V=\ker[e_1;e_6]=\operatorname{span}(e_2,e_3,e_4,e_5)$（$\dim4$）、$H=\ker[e_1;e_2]=\operatorname{span}(e_3,e_4,e_5,e_6)$（$\dim4$）、
+$G=\operatorname{span}(e_3,e_4,e_5)$（$\dim3$）。
+
+$Ae_3=e_3,Ae_4=e_4,Ae_5=e_5\in H$ ⟹ $D=G$（$\dim3$）；而 $H/G$ 只有 $1$ 维，且
+$$\phi(e_3)=\phi(e_4)=\phi(e_5)=0\ \Longrightarrow\ \boxed{\ker\phi=D=G\ (\phi\equiv0)}$$
+
+于是在第二实例上：**任何** $S\subseteq G$ 都有 $K=S$（$k=0$），与 R17 情形相同。
+
+## 10. 两个实例的对照
+
+| 实例 | $b=\dim G$ | $\dim(H/G)$ | $\dim D$ | $\ker\phi$ | $\mathcal B_{s,k}$ |
+|---|---|---|---|---|---|
+| R17 | 3 | 2 | 3 | $\operatorname{span}(e_5,e_6)$（$\dim2$）| 单点（$S=\ker\phi$ 唯一）|
+| 第二实例 | 3 | 1 | 3 | $D=G$（$\dim3$）| $G$ 的 Grassmannian $\operatorname{Gr}(2,3)$ |
+
+**观察**：两例都 $k=0$；差别在于 $\ker\phi$ 的大小（2 vs 3），即 $S$ 的可选性（1 个点 vs $\operatorname{Gr}(2,3)$ 的 $\mathbb P^2$）。
+
+**⟹ A3 的第一个结构问题**：$\dim\ker\phi$（$"A$ 把 $G$ 送进 $H$ 的部分"）决定了基族的大小；
+$\operatorname{rank}\phi=\dim(H/G)-\dim(\ker\phi/(D\cap G))$ 是关键的整数不变量。
+
