@@ -119,6 +119,6 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 
 | ID | 任务 |
 |---|---|
-| **E-1** | Smith/Hermite 标准形与 adapted basis（Wilkening–Yu、Forney、Wei Zhou）|
-| **E-2** | 斜 pencil 的 Kronecker 标准形 |
+| **E-1** | Smith/Hermite 与 adapted basis | ✅ **分支4 完成**：文献笔记 + adapted basis 验证 + 适用条件 $q=t$ + 恒等式（$r\le3$，8/8）；总结见 [BRANCH4_SUMMARY](A3_basefamily/BRANCH4_SUMMARY.md) |
+| **E-2** | 斜 pencil 的 Kronecker 标准形 | ⬜ 未开始 |
 
