@@ -24,7 +24,10 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 以及**决策版的优化问题** $q_{\min}\le k$（固定阶判定与优化是两个问题，需单独的归约）。
 - 若固定阶判定 $\in\mathbf P$（且图卡可避开枚举）⟹ $q_{\min}$ 多项式 ⟹ **$q1$ = 假**；
 - 若固定阶判定 $\exists\mathbb R$-complete ⟹ **$q1$ 强 hard**（且自动 NP-hard）。
-- 已知上界（本轮）：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$（[proof/spectral_locus/README.md](../proof/spectral_locus/README.md) 引理 3）。
+- 已知上界（本轮）：$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$（[proof/spectral_locus/README.md](../proof/spectral_locus/README.md) 引理 3）；
+  **2026-10-31 加强**：chart-free 的 $\mathrm{DEC}(q)\in\exists\mathbb R$（[proof/dec_q_existsR/](../proof/dec_q_existsR/README.md)）——
+  变量/方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 分支、无图卡析取；核心引理与"左逆⟹单射"已 Lean 验证。
+  **这仍是上界**：下界（$\exists\mathbb R$-hard 或 NP-hard）与多项式算法都未知。
 
 **入口建议**：从 $\rho=\rho_{ci}$ 层开始（$\rho_{ci}=P(T,B,U_0)$ 已可算）。若该层可行性等价于"某多项式在仿射空间上不恒零"，则层判定是线性的 ⟹ $q1$ 假。
 
