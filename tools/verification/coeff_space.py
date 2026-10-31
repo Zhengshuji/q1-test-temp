@@ -198,3 +198,53 @@ def geometry_24(a):
             break
     return dict(dimX=dimX, dimF=(dimX if feas else None), rankQ=rk, components=comp,
                 note=('F 开于 X' if feas else 'F=∅（a_0 在 X 上恒零）'))
+
+
+# ---------- 根式成员（QA23 优先级 5）：精确判定 a_0 in sqrt(I) ----------
+def radical_membership_r1(a, m):
+    """r=1：I = I_K 是线性的，故 a_0 in sqrt(I) <=> a_0 in I = span{a_j}_{j>=1} <=> a_0|_K = 0。"""
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    if not forms:
+        return dict(in_radical=pzero(a[0]), how='I=0；a_0 in sqrt(I) <=> a_0=0')
+    rk_forms = AI.rank(forms)
+    rk_all = AI.rank(forms + [a[0]])
+    return dict(in_radical=(rk_all == rk_forms), how='线性代数：a_0 in span{a_j}')
+
+
+def radical_membership_24(a):
+    """(r,m)=(2,4)：I = (Q) + I_K。a_0 in sqrt(I) 的精确判据（按 Q|_K 的秩分类）。
+
+    - rank(Q|_K)=0：Q|_K=0 => X=P(K) => a_0 in sqrt(I) <=> a_0|_K=0
+    - rank=1：Q|_K=L^2 => X={L=0} => a_0 in sqrt(I) <=> a_0|_K in span{L}
+    - rank>=2：Q|_K 不可约（rank=2 时分裂为两个不同超平面）=> a_0 in sqrt(I) <=> a_0|_K=0
+    """
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(6)] for k in range(6)]
+    if not K:
+        return dict(in_radical=True, how='K=0 ⟹ X=∅ ⟹ 空真')
+    dK = len(K)
+    M = [[Fr(0)] * dK for _ in range(dK)]
+    for i in range(dK):
+        M[i][i] = 2 * pluckerQ(K[i])
+        for j in range(i + 1, dK):
+            s_ = [K[i][k] + K[j][k] for k in range(6)]
+            M[i][j] = M[j][i] = pluckerQ(s_) - pluckerQ(K[i]) - pluckerQ(K[j])
+    rk = AI.rank(M)
+    # a_0 在 K 坐标下的限制向量
+    a0K = [sum(a[0][i] * K[j][i] for i in range(6)) for j in range(dK)]
+    if rk == 0:
+        return dict(in_radical=all(x == 0 for x in a0K), rankQK=0, how='Q|_K=0：a_0|_K=0?')
+    if rk == 1:
+        v = next((M[i] for i in range(dK) if any(x != 0 for x in M[i])), None)
+        if v is None:
+            return dict(in_radical=True, rankQK=1, how='退化')
+        rk_span = AI.rank([list(v)] + ([a0K] if any(x != 0 for x in a0K) else []))
+        return dict(in_radical=(rk_span == 1), rankQK=1, how='Q|_K=L^2：a_0|_K in span{L}?')
+    return dict(in_radical=all(x == 0 for x in a0K), rankQK=rk, how='rank>=2：a_0|_K=0?')
+
+
+def pluckerQ(p):
+    p12, p13, p14, p23, p24, p34 = p
+    return p12 * p34 - p13 * p24 + p14 * p23

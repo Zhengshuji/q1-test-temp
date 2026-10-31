@@ -1064,3 +1064,22 @@ $$\det[W\mid B'(\lambda)]=\det[W\mid B(\lambda)]\cdot\det U(\lambda)=\text{const
 - $d_{\mathrm{image}}$（需要显式投影，QA23 §4）；
 - $n\ge5$ 的"共同各向同性张成"问题（QA23 §3，提法：$\operatorname{span}\{u\wedge v:\omega_0(u,v)=\omega_1(u,v)=0\}=A^\perp$？）。
 
+### 29.2b $(2,4)$ 上的**结构性检测器**（`c288`）
+
+在 $(r,m)=(2,4)$ 上，$I=(Q)+I_K$，$a_0\in\sqrt I$ 可以按 $Q|_K$ 的秩**完全分类**：
+
+| $\operatorname{rank}(Q|_K)$ | $X$ | $a_0\in\sqrt I$ 的条件 |
+|---|---|---|
+| 0 | $\mathbb P(K)$ | $a_0|_K=0$ |
+| **1** | 超平面 $\{L=0\}$ | $a_0|_K\in\operatorname{span}\{L\}$ |
+| 2 | 两个不同超平面 | $a_0|_K=0$ |
+| $\ge3$ | 不可约二次超曲面 | $a_0|_K=0$ |
+
+$$\boxed{\ \text{故：若 }a_0|_K\ne0\ \text{且}\ a_0|_X=0,\ \text{则必}\ \operatorname{rank}(Q|_K)=1\ }$$
+
+即"$a_0$ 在 $K$ 上不恒零、但在 $X$ 上恒零"这种**负例**，在 $(2,4)$ 上只可能来自**秩 1 的退化二次型**。
+
+**机器核对**（40 个随机 $(2,4)$ 族）：根式判据与暴力搜索**0 不一致** ✓
+**诚实说明**：40 例里 $\operatorname{rank}(Q|_K)\in\{2,3\}$，**没有出现秩 1 的实例**——
+秩 1 分支是**纸面证明**的，未被实例覆盖。
+
