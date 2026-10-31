@@ -558,3 +558,54 @@ $$\boxed{\ \text{G3 的判据在 } D<m-r \text{ 时是线性代数（可判）�
 
 **现状**：这是 A2 剩下的唯一开放点，而且它已从"除子情形一般 $r$"缩小到"**退化线性截面**"这一薄集。
 
+---
+
+## 17. QA21 带来的三条新结果（2026-10-31 晚）
+
+### 17.1 定理（专家的新几何结果）：$\mathbb P^1$ 上非平凡曲线**没有**共同补空间
+
+设 $V$ 是 $m$ 维复向量空间，$f:\mathbb P^1\to\operatorname{Gr}(r,V)$ 是**非常值**态射。则不存在固定的
+$(m-r)$ 维子空间 $W$ 使 $V=f(t)\oplus W$ 对**所有** $t\in\mathbb P^1$。
+
+*证明*（专家给，QA21 §4.3）：令 $\mathcal E\subset V\otimes\mathcal O_{\mathbb P^1}$ 是 tautological 秩 $r$ 丛的拉回，
+$\rho:V\to V/W$。则 $\rho|_{\mathcal E}$ 的行列式给岀截面
+$$s_W\in H^0\big(\mathbb P^1,\det(\mathcal E)^*\big),$$
+且 $s_W(t)\ne0\iff V=f(t)\oplus W$。因 $f$ 非常值，$\deg\det(\mathcal E)^*>0$；正次数线丛上的非零截面必有零点。$\square$
+
+**对本项目的意义**：我们真正的族是 $\mathbb A^1$ 上的（缺少 $\lambda=\infty$）。
+所以在 $\mathbb A^1$ 上共同补空间**可以存在**——当且仅当行列式截面的所有零点都落在**被略去的** $\lambda=\infty$ 处，
+即"行列式多项式是非零常数"。**这正是命题 3 的判据**，现在有了函子式的几何解释。
+
+**限定**：要求 $f$ 是到**固定** Grassmannian 的态射；若原铅笔的秩跳变，须先处理一般族与例外值（A2 已做）。
+
+### 17.2 $k=s=r$ 时代数可容许性**自动**
+
+$k=s=r$ ⟹ $U=T_S$ ⟹ $Z=S\oplus T_S=S+A(S)$。而 $S\subseteq D$ ⟹ $A(S)\subseteq H$ ⟹ $A(S)\subseteq Z$ 自动 ✓
+$$\boxed{\ k=s=r\ \Longrightarrow\ \text{代数条件自动满足，只剩谱条件}\ }$$
+（比"开稠密"更强。）
+
+### 17.3 G4（新缺口）：实点论证**不充分**
+
+我原写的"实 Grassmannian 在复化中 Zariski 稠密 ⟹ 真子集不能含全部实点"**只对 Grassmannian 本身成立**，
+**不**对任意实线性截面 $X$ 成立：实线性截面可以**有复点而无实点**。
+
+$$\operatorname{Gr}(r,m)(\mathbb R)\ \text{Zariski 稠密}\ \not\Longrightarrow\ X(\mathbb R)\ \text{在}\ X(\mathbb C)\ \text{中稠密}$$
+
+- $r=1$：$\operatorname{Gr}(1,m)=\mathbb P^{m-1}$，非空线性截面本身就是射影线性空间 ⟹ 简单 ✓
+- $r\ge2$：需**单独**建立实点存在性（实代数几何）
+
+**状态**：**新缺口 G4，未解决**。
+
+### 17.4 有限族**总有**共同补空间（QA21 §5）
+
+$J_1,\dots,J_N$ 有限时，每个 $\Omega_i=\{W:W\cap J_i=0\}$ 是非空 Zariski 开集，Grassmannian 不可约 ⟹
+$\bigcap_i\Omega_i\ne\varnothing$ ⟹ **共同补空间总存在**。
+
+$$\boxed{\ \text{硬度只能来自\textbf{无限参数族}——这正是有理曲线结构重要的原因}\ }$$
+
+### 17.5 PBH 的替代路线（QA21 §4.5）
+
+Noferini–Van Dooren（LAA 658, 2023）Lemma 5.2：$m\times n$ 铅笔的右逆次数界 $\le m-1$。
+对 $P(\lambda)^{\mathsf T}$ 应用后转置，得 $R(\lambda)^{\mathsf T}P(\lambda)=I_t$ 且 $\deg\le t-1$ ✓
+——**直接**给出左逆证书，无需从 PBH 可观测性重建。**待核对其"有限特征值/左极小指标"约定**。
+
