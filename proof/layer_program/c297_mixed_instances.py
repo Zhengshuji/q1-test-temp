@@ -51,10 +51,12 @@ def geometry(A, C, L0):
     H = AI.nullspace([row[:] for row in (C + L0)])
     Vt = [list(x) for x in V]
     Ht = [list(x) for x in H]
-    G = AI.nullspace(Vt + Ht)
-    Gt = [list(x) for x in G]
+    # 零化子构造（旧版把"基"当"零化子"，两处都错）
+    Vperp = AI.nullspace(Vt)
     Hperp = AI.nullspace(Ht)
-    D = AI.nullspace(Gt + AI.mul(Hperp, A))
+    G = AI.nullspace(Vperp + Hperp)
+    Gperp = AI.nullspace([list(x) for x in G])
+    D = AI.nullspace(Gperp + AI.mul(Hperp, A))
     return dict(n=n, w=len(W), h=len(H), b=len(G), v=len(V), dimD=len(D), D=D, G=G)
 
 

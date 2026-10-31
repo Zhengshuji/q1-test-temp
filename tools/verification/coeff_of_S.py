@@ -179,6 +179,9 @@ def setup(A, C, L0, q, S):
     W = AI.nullspace([row[:] for row in C])
     H = AI.nullspace([row[:] for row in (C + L0)])
     s = len(S)
+    # 健壮性：S 的向量必须线性无关（否则 h - s 不是商空间的维数）
+    if s > 0:
+        assert AI.rank([list(x) for x in S]) == s, 'S 的向量线性相关'
     # W 的基，前 s 个是 S 的基
     WB = [list(x) for x in S]
     for w in W:
@@ -201,13 +204,17 @@ def setup(A, C, L0, q, S):
     VS = prune(VS)
     HS = prune(HS)
     assert len(VS) == len(V) - s, f'V/S 维数 {len(VS)} != {len(V)-s}'
-    assert len(HS) == len(H) - s, f'H/S 维数 {len(HS)} != {len(H)-s}'
+    assert len(HS) == len(H) - s, f'H/S 维数 {len(HS)} != {len(H)-s}（h={len(H)}, s={s}）'
     # D 的断言
     Ht = [list(x) for x in H]
-    G = AI.nullspace([list(x) for x in V] + Ht)
+    # 交空间用**零化子**：G = V ∩ H = (V^⊥ + H^⊥)^⊥
+    Vperp = AI.nullspace([list(x) for x in V])
+    Hperp0 = AI.nullspace(Ht)
+    G = AI.nullspace(Vperp + Hperp0)
     Gt = [list(x) for x in G]
     Hperp = AI.nullspace(Ht)
-    D = AI.nullspace(Gt + AI.mul(Hperp, A))
+    Gperp = AI.nullspace(Gt)          # G 的零化子（不是 G 本身！）
+    D = AI.nullspace(Gperp + AI.mul(Hperp, A))
     for x in S:
         assert AI.rank(D + [list(x)]) == len(D), 'S 不在 D 里'
     return dict(n=n, V=V, W=W, H=H, WB=WB, s=s, w=w, VS=VS, HS=HS,
