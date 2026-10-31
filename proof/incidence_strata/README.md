@@ -645,3 +645,53 @@ $$\boxed{\ \text{在 }(2,4)\text{ 上，G3 \textbf{不}是障碍：三类的 }\o
 - **仍未解**：$(r,m)$ 更大、Plücker 关系多于一个二次型的情形（如 $(2,5)$ 有三个二次型），
   此时"$X$ 的张成"不再由单个矩阵的秩决定，需要 Gröbner/根式成员判定。
 
+---
+
+## 20. 除子几何：有理曲线与行列式截面（正式命题，QA21 里程碑 3）
+
+### 20.1 设定
+
+$V$ 是 $m$ 维复向量空间，$f:\mathbb P^1\to\operatorname{Gr}(r,V)$ 是态射；
+$\mathcal E\subset V\otimes\mathcal O_{\mathbb P^1}$ 是 tautological 秩 $r$ 丛的拉回，
+$\mathcal L:=\det(\mathcal E)^*$ 是次数 $\ge0$ 的线丛。
+
+对 $W\in\operatorname{Gr}(m-r,V)$，令 $\rho:V\to V/W$。则 $\rho|_{\mathcal E}$ 的行列式给岀
+$$s_W\in H^0(\mathbb P^1,\mathcal L),\qquad s_W(t)\ne0\iff V=f(t)\oplus W .$$
+
+### 20.2 命题 1（$\mathbb P^1$）：非常值曲线**没有**共同补空间
+
+**命题**：若 $f$ 非常值，则不存在 $W$ 使 $V=f(t)\oplus W$ 对**所有** $t\in\mathbb P^1$。
+
+*证明*：非常值 $f$ 的 Plücker 次数 $>0$ ⟹ $\deg\mathcal L>0$。正次数线丛上的**非零**截面必有零点
+（否则 $\mathcal O\to\mathcal L$ 的截面给出次数 $\ge0$ 与 $\deg\mathcal L>0$ 矛盾）；零截面自然处处为零。
+故每个 $W$ 都在某点失败。$\square$
+
+### 20.3 命题 2（$\mathbb A^1$）：仿射上的判据
+
+**命题**：设族是 $\mathbb A^1$ 上的（$\lambda\mapsto I_\lambda$），取次数 $\le D$ 的多项式基 $B(\lambda)$（常数秩情形，
+引理 10.1'）。则
+$$\boxed{\ \exists W:\ W\cap I_\lambda=0\ \ \forall\lambda\in\mathbb C\iff \det[W\mid B(\lambda)]\ \text{是非零常数}\ }$$
+
+*证明*：$s_W(\lambda)=\det[W\mid B(\lambda)]$ 是 $\lambda$ 的多项式。$s_W$ 无根 $\iff$ 在 $\mathbb C$ 上无零点
+$\iff$ 是非常数（非常数多项式在 $\mathbb C$ 上有根）$\iff$ 是非零常数。$\square$
+
+**几何解释**：$\mathbb P^1$ 上必有零点（命题 1），但**所有零点都可以落在被略去的** $\lambda=\infty$——
+等价于 $s_W$ 是常数。这就是"$\mathbb A^1$ 与 $\mathbb P^1$ 的差别"。
+
+### 20.4 与 A2 命题 3 的对接（$r=1$）
+
+$r=1$ 时 $W=\ker\ell$（超平面），$I_\lambda=\operatorname{span}(v(\lambda))$，
+$$\det[W\mid v(\lambda)]=\ell(v(\lambda))=\sum_{j=0}^{D}\lambda^j\ell(v_j).$$
+"非零常数" $\iff \ell(v_j)=0\ (j\ge1)$ 且 $\ell(v_0)\ne0$ $\iff v_0\notin\operatorname{span}\{v_1,\dots,v_D\}$
+——**正是 §11.2b 的判据** ✓，现在有了线丛解释。
+
+### 20.5 秩跳变与例外值
+
+若 $\operatorname{rank}P(\lambda)$ 跳变，命题 2 的"$B(\lambda)$ 处处满秩"不成立（引理 10.1' 需双常数）。
+此时按 §10.2 分离：一般部分用命题 2、例外值 $\{\lambda_j\}$ 逐个加条件 $W\cap I_{\lambda_j}=0$。
+
+### 20.6 与 G3 的关系
+
+命题 2 给出"存在 $W$ 使 $\det$ 为非零常数"的判据，但要把 $W$ 的存在性化成**线性代数**，
+需要 $\operatorname{span}(X)=L$（G3）。$(2,4)$ 上已解（§19）；一般 $(r,m)$ 未解。
+
