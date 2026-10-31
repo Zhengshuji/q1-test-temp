@@ -115,6 +115,26 @@ $$\boxed{\ \text{可行}\iff f_0\big|_L\ne0\ \big(\text{即 } \exists u\in L:\ f
 **R17 的核对**：$m=3$、$d_{\max}=0=m-3$（$\lambda\ne0$ 时交集是点，$\lambda=0$ 时是一条线即 $d=1$；$d_{\max}=1$ 由 $\lambda=0$ 这一个特殊值给出）。
 $\lambda=0$ 的超平面贡献（线 $w_1=0$）+ 一般 $\lambda$ 的点族（线 $w_2=0$）：并维数 $1\le m-2=1$ ✓ 与"可行"一致。
 
+### 4.4 推广到一般 $r$（仍 $k=0$）：命题 5
+
+对一般的 $r$（$U$ 是 $r$ 维），$\Sigma_\lambda=\{U:U\cap\operatorname{im}P(\lambda)\ne0\}\subseteq\operatorname{Gr}(r,m)$ 的余维为
+$$c_\lambda=m-r-r_\lambda+1\qquad(r_\lambda=\operatorname{rank}P(\lambda)).$$
+于是
+
+| 情形 | 结论 |
+|---|---|
+| $\max_\lambda r_\lambda\le m-r-1$（所有 $c_\lambda\ge2$）| **可行**：$\dim(\text{bad})\le\dim\Sigma_\lambda+1\le r(m-r)-1<r(m-r)$ |
+| 某 $\lambda$ 有 $r_\lambda\ge m-r+1$（$c_\lambda\le0$）| **不可行**：$\Sigma_\lambda=$ 整个 Grassmannian |
+| $\max_\lambda r_\lambda=m-r$（某 $c_\lambda=1$）| **除子情形**：$\Sigma_\lambda$ 是除子，单参数族**可能覆盖**——$r=1$ 时由命题 3 处理，一般 $r$ 下**未解** |
+
+**$r=1$ 的对照**：$m-r=m-1$，所以 $c_\lambda=1$ 就是"交集是超平面"（命题 3）✓；
+$c_\lambda\le0$ 就是"$\operatorname{im}P\supseteq H/S$"（命题 4 第 4 类）✓。
+
+**除子情形的化归**：固定 $U$ 时 $U\in\Sigma_\lambda\iff q_U(\lambda)=0$，其中 $q_U$ 是 $\lambda$ 的多项式、
+系数是 $U$ 的 Plücker 坐标的多项式。于是
+$$\text{可行}\iff\exists U:\ q_U\ \text{是非零常数}\quad(\text{同命题 3 的形状，用行列式代替线性形式}).$$
+**状态**：这一层的判定**未解**。
+
 **R17 的手算核对（2026-10-31）**：$S=\operatorname{span}(e_5,e_6)$、$\mathcal V/S=\operatorname{span}(e_3,e_4)$、
 $W/S$ 的基 $e_3,e_4,e_7,e_8$、$H/S$ 的基 $e_4,e_7,e_8$，且
 $$P(\lambda)e_3=e_7-\lambda e_3,\qquad P(\lambda)e_4=e_8-\lambda e_4 .$$
