@@ -1,0 +1,71 @@
+# A2：固定 $S$ 的纤维上的谱可行性
+
+**目标**：给定可容许的 $S\subseteq G=\mathcal V\cap H$，判定纤维
+$$\mathcal F_S=\{U:\ \dim U=r,\ T_S\subseteq U\subseteq H/S,\ U\cap B_S=0\}$$
+中是否存在谱可行的 $U$（即 $Z=S\oplus U$ 满足 $(S)$）。
+
+**状态**：**两分支已证（纸面 + 部分 Lean）**，中间分支**开放**（见 §4）。
+
+## 1. 记号
+
+$W=\ker C$、$\mathcal V=\ker[C;CA]$、$H=\ker[C;L_0]$、$G=\mathcal V\cap H$、$S\subseteq G$（$s=\dim S$）、
+$r=d-s$、$t=v-s$、$m=\dim(H/S)$、$b=\dim(G/S)$、$T_S=(A(S)+S)/S$（$k=\dim T_S$）、$B_S=G/S$。
+
+记 $\pi:W\to W/S$，铅笔
+$$P(\lambda):\mathcal V/S\longrightarrow W/S,\qquad P(\lambda)(v+S)=\pi(Av-\lambda v).$$
+（$T_S\subseteq S$ 的像为零，故可下降到 $\mathcal V/S$；当 $k=0$ 即 $A(S)\subseteq S$ 时这显然成立。）
+
+对 $U\subseteq H/S$，$Z=S\oplus U$；谱条件 $(S)$ 等价于
+$$\forall\lambda:\ \ker\big(P(\lambda)\big)\cap\{v+S:\ \pi(Av-\lambda v)\in U\big\}=\{0\},$$
+即 $P(\lambda)$ 在商掉 $U$ 后仍单射。
+
+## 2. 分支①：核向量 ⟹ 不可行（已证）
+
+**命题 1**：若存在 $\lambda_0$ 与 $v\in\mathcal V\setminus S$ 使 $P(\lambda_0)(v+S)=0$（即 $Av-\lambda_0v\in S$），
+则**任何** $U$ 都不可行。
+
+*证明*：$P(\lambda_0)(v+S)=0$ 意味着 $Av-\lambda_0v\in S\subseteq Z$ 对任何 $Z\supseteq S$ 成立，
+故 $T_{\lambda_0}(v+S)=0$ 而 $v+S\ne0$ ⟹ $T_{\lambda_0}$ 非单射 ⟹ $(S)$ 失败。$\square$
+
+**等级**：**[Lean]**（`Submodule.mapQ` 的核 ⟹ 非单射，见 [tools/lean/MyProof/A2.lean](../../tools/lean/MyProof/A2.lean)）；
+**实例验证**：构造 $Ae_3=e_5,\ Ae_4=e_6$（使 $A(\mathcal V/S)\subseteq S$），纤维上 120/120 个代数可行 $U$ **全部**失败。
+
+## 3. 分支②：大余维 ⟹ 可行（已证）
+
+**命题 2**：若 $m\ge r+t+1$，则纤维中存在谱可行的 $U$（事实上一般 $U$ 可行）。
+
+*证明*：对固定 $\lambda$，坏条件是 $U\cap\operatorname{im}P(\lambda)\ne0$，即
+$U\in\Sigma_1(\operatorname{im}P(\lambda))\subseteq\operatorname{Gr}(r,H/S)$。该 Schubert 簇的余维为
+$m-r-\operatorname{rank}P(\lambda)+1\ge m-r-t+1\ge2$。
+
+$\lambda$ 是单参数，故 $\bigcup_\lambda\Sigma_\lambda$ 的维数至多
+$$\dim\Sigma_\lambda+1\ \le\ r(m-r)-(m-r-t+1)+1\ <\ r(m-r).$$
+所以坏集是真子集，纤维（开集）中存在好点。$\square$
+
+**等级**：[已证-纸面]。
+**注意**：证明用的是"$m-r-t+1\ge2$"，即 $m\ge r+t+1$；若只用 $\ge1$（即 $m\ge r+t$），
+并集可能仍是超曲面，需要更细的论证。
+
+## 4. 分支③：残留情形（**开放**）
+
+剩 $m\le r+t$ 且无核向量。此时每个 $\Sigma_\lambda$ 余维 $\le1$，单参数族的并**可能覆盖**整个 Grassmannian
+（例如 $\mathbb P^2$ 中过一点的直线族覆盖全平面）。判定"是否覆盖"是**Schubert 簇的扫掠/覆盖问题**，
+目前**没有**多项式判据，也没有一般定理。
+
+**已知实例**：
+- R17（$m=3$、$r=1$、$t=2$，即 $m=r+t$）：坏集是**两条线**（真子集）⟹ 可行；
+- 核情形：整个纤维坏 ⟹ 不可行（命题 1）。
+
+## 5. 验证记录
+
+| 实例 | 参数 | 结果 |
+|---|---|---|
+| R17 纤维（$S=\operatorname{span}(e_5,e_6)$）| $r=1,k=0,m=3,t=2$ | 196 个代数可行 $U$：**147 满足 $(S)$（75%）**，49 失败；坏集 = $\{w_1=0\}\cup\{w_2=0\}$ |
+| 核构造（$Ae_3=e_5,Ae_4=e_6$）| 同上 | 120/120 **全部失败**（命题 1 预测）|
+
+## 6. 结论
+
+$$\text{A2}\ =\ \underbrace{\text{命题 1（核 ⟹ 不可行）}}_{\text{已证 + Lean}}\ +\ \underbrace{\text{命题 2（}m\ge r+t+1\ \Longrightarrow\ \text{可行）}}_{\text{已证-纸面}}\ +\ \underbrace{\text{残留（}m\le r+t\text{）}}_{\text{开放}}$$
+
+**对 $q1$ 的意义**：命题 1、2 把"纤维上是否有谱可行点"在**两端**判定了；中间的分支正是"代数可行 ≠ 谱可行"
+的唯一来源，也是 R17 反例所在的层次。
