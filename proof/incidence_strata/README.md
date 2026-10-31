@@ -866,3 +866,34 @@ $$\operatorname{span}(L_0\cap\operatorname{Gr}(2,5))=\operatorname{Gr}(2,4)\ 	ex
 （campaign `c279` 的 18 个配置里 $D$ 都远小于 $m-r$）。在没有实例驱动的情况下投入 Gröbner 工程，
 收益不确定；把它**明确标为开放**并记录方法，比强行给出一个未验证的结论更符合项目纪律。
 
+---
+
+## 25. 系数空间刻画（QA22 的"定理 B"，中心表述）
+
+**设定**：固定可容许 $S$，$B(\lambda)=\sum_{j=0}^{d}\lambda^jB_j$ 是 $I_\lambda$ 的多项式基（常数秩情形），
+$$q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_{j=0}^{d}\langle a_j,\,p_U\rangle\lambda^j,$$
+其中 $p_U$ 是 $U$ 的 Plücker 点，$a_j$ 是**对偶 Plücker 空间中的固定向量**（由 $B_j$ 决定）。
+
+**定理 B（系数空间刻画）**：令 $K=\bigcap_{j\ge1}\ker a_j\subseteq\mathbb P(\wedge^r(H/S))$，则
+$$\boxed{\ \text{谱可行}\iff \operatorname{Gr}\cap\mathbb P(K)\ \not\subseteq\ \mathbb P(\ker a_0)\ }$$
+即：**仿射共同补空间轨迹 $=\operatorname{Gr}\cap\mathbb P(K)\setminus\mathbb P(\ker a_0)$**。
+
+*证明*：$U\in\operatorname{Gr}\cap\mathbb P(K)$ ⟺ 所有 $\lambda^{\ge1}$ 系数为零 ⟺ $q_U\equiv\langle a_0,p_U\rangle$ 为常数；
+再要求非零 ⟺ $\langle a_0,p_U\rangle\ne0$ ⟺ $p_U\notin\mathbb P(\ker a_0)$。而 $q_U$ 非零常数 ⟺ $U$ 与所有 $I_\lambda$ 不交 ✓（命题 2）。$\square$
+
+**意义（QA22）**：**$\forall\lambda$ 的量词被完全消去**，只剩"线性截面 ∩ Grassmannian" + 一个非零条件。
+这与 §11.2 的判据等价，但**表述更中心**：$a_j$ 是**系数对偶向量**，$K$ 是它们的公共核。
+
+**实版本**：还需 $\operatorname{Gr}(\mathbb R)\cap\mathbb P(K)\setminus\mathbb P(\ker a_0)\ne\varnothing$（G4，§21）。
+
+### 25.1 三个维数必须分开（QA22 §4.2）
+
+| 记号 | 含义 | 现状 |
+|---|---|---|
+| $d_{\mathrm{alg}}=(r-k)(m-r)$ | 代数纤维维数 | ✓ 已算（`c277`）|
+| $d_{\mathrm{spec}}=\dim\pi_S^{-1}(S)$（加谱条件后）| 谱可行纤维维数 | **未知**（谱条件是额外方程）|
+| $d_{\mathrm{image}}=\dim\overline{\pi_S(X^{\mathrm{spec}})}$ | 投影像的维数 | **未知**（支配性问题）|
+
+$$\boxed{\ d_{\mathrm{alg}}\ \text{不决定}\ d_{\mathrm{spec}}\ \text{或}\ d_{\mathrm{image}}\ }$$
+上一版把三者混用，已更正。
+
