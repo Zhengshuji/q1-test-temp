@@ -1,0 +1,9 @@
+import Mathlib
+#check @Submodule.comap_subtype_self
+#check @Submodule.comap_inf
+#check @Submodule.comap_subtype_eq
+#check @Submodule.mem_comap
+#check @Submodule.map_subtype
+#check @Submodule.finrank_quotient_eq_of_le
+#check @Submodule.finrank_quotient_le
+#check @Submodule.finrank_submodule

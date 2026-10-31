@@ -428,3 +428,38 @@ $$\boxed{\ U\cap I_\lambda=0\iff \pi_T(U)\cap\pi_T(I_\lambda)=0\ }$$
 | 命题 3（全超平面判据）| **无实例**（A2 遗留）|
 | 递归引理 | **无实例**（A3 §20.5）|
 
+## 22. Lean 覆盖的最终状态（2026-10-31）
+
+| 陈述 | Lean | 文件 |
+|---|---|---|
+| 事实 4（$T_S\subseteq U\Rightarrow\dim T_S\le\dim U$，即 $k\le r$）| **✓** | `A3.lean`（`finrank_le_of_le`）|
+| 事实 3 的一半（$\dim A(S)\le\dim S$，即 $k\le s$）| **✓** | `A3.lean`（`finrank_map_le_finrank`）|
+| $(k,\ell)$ 恒等式 $\dim(T_S\cap B_S)=k-\ell$ | **✗ 未完成** | 见下 |
+| 事实 5（$\mathcal B_{s,k}$ 局部闭）| ✗ 纸面 | — |
+
+### 22.1 未完成项与路线（供后续接手）
+
+要证的 Lean 形式：
+```lean
+theorem finrank_quotient_sup_add (P Q : Submodule K W) :
+    Module.finrank K (↥(P ⊔ Q) ⧸ (Q.comap (P ⊔ Q).subtype))
+      + Module.finrank K ↥(P ⊓ Q) = Module.finrank K ↥P
+```
+
+**已探明**：
+- 语句形状**可通过 elaboration** ✓
+- `Submodule.finrank_quotient_add_finrank`（`finrank (M ⧸ N) + finrank N = finrank M`）存在 ✓
+- `Submodule.finrank_sup_add_finrank_inf_eq`（`finrank (s⊔t) + finrank (s⊓t) = finrank s + finrank t`）存在 ✓
+- `Submodule.comap_inf`、`Submodule.mem_comap` 存在 ✓
+
+**卡点**：`Q.comap (P ⊔ Q).subtype = Q` 是**类型错误**（两边在不同环境里）。
+
+**推荐路线**：用秩-零化度代替商同构——复合 $P\hookrightarrow W\twoheadrightarrow W/Q$ 的核是 $P\cap Q$、像 $\cong(P+Q)/Q$，
+再用 `LinearMap.finrank_range_add_finrank_ker`。需要在 Lean 里建立 $P/(P\cap Q)\cong(P+Q)/Q$（第二同构定理），
+或直接用 `LinearMap.quotKerEquivRange`。
+
+### 22.2 Lean 总清单（10 个文件，全部 EXIT=0）
+
+`TheoremC/D/E`、`QuotientPencil`、`CoreLemma`、`ExistsRLemmas`、`A2`、`A2dim`、`A2root`、`A3`。
+回归：`wsl -e bash tools/lean/check_lean.sh`。
+
