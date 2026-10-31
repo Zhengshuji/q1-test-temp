@@ -695,3 +695,38 @@ $$\det[W\mid v(\lambda)]=\ell(v(\lambda))=\sum_{j=0}^{D}\lambda^j\ell(v_j).$$
 命题 2 给出"存在 $W$ 使 $\det$ 为非零常数"的判据，但要把 $W$ 的存在性化成**线性代数**，
 需要 $\operatorname{span}(X)=L$（G3）。$(2,4)$ 上已解（§19）；一般 $(r,m)$ 未解。
 
+---
+
+## 21. G4：实点（QA21 §2.2，**已确认是真缺口**）
+
+### 21.1 我原来的论证为什么不够
+
+我写过"实 Grassmannian 在复化中 Zariski 稠密 ⟹ 真代数子集不能含全部实点"。这条**只对 Grassmannian 本身**成立；
+对任意**实线性截面** $X=L\cap\operatorname{Gr}$ **不**成立：
+
+$$\operatorname{Gr}(r,m)(\mathbb R)\ \text{Zariski 稠密 in}\ \operatorname{Gr}(r,m)(\mathbb C)\ \not\Longrightarrow\ X(\mathbb R)\ \text{稠密 in}\ X(\mathbb C)$$
+
+### 21.2 反例（`c280`，$\operatorname{Gr}(2,4)$）
+
+Plücker 型 $Q=p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}$ 的对称矩阵签名 $(3,3)$。取
+$$L=\operatorname{span}\{p_{12}+p_{34},\ p_{13}-p_{24},\ p_{14}+p_{23}\}$$
+则 $Q|_L=\tfrac14(x^2+y^2+z^2)$（**正定**，Gram 矩阵 $=\tfrac14 I_3$，顺序主子式 $\tfrac14,\tfrac1{16},\tfrac1{64}>0$ ✓）。
+
+$$\boxed{\ X(\mathbb R)=L\cap Q(\mathbb R)=\varnothing\quad\text{而}\quad X(\mathbb C)\ne\varnothing\ (\text{如 }(i,1,0))\ }$$
+
+⟹ **G4 确认成立**：A2 的"实点"结论**不能**由 Zariski 稠密推出。
+
+### 21.3 修正后的陈述
+
+| 情形 | 结论 |
+|---|---|
+| $r=1$ | $\operatorname{Gr}(1,m)=\mathbb P^{m-1}$；非空实线性截面本身就是实射影线性空间 ⟹ 实点**稠密** ✓（**完整**）|
+| $r\ge2$，$X(\mathbb R)\ne\varnothing$ | 需**单独**证明（实代数几何）|
+| $r\ge2$，可能 $X(\mathbb R)=\varnothing$ | **有反例**（本节）⟹ 必须把"$X(\mathbb R)\ne\varnothing$"作为**显式假设** |
+
+**对 A2 命题 2/4 的影响**：它们陈述的"可行"若指**实** $U$，必须**显式加上**
+$$X(\mathbb R)\not\subseteq\{q_0=0\}\quad(\text{实点版本})$$
+作为假设；复版本（$X(\mathbb C)\not\subseteq\{q_0=0\}$）不受影响。
+
+**状态**：[已证-纸面] + 反例（`c280`）。
+
