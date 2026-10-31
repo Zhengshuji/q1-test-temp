@@ -11,7 +11,7 @@ import sys
 
 ROOT = '.'
 TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
-ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md', 'HANDOVER.md', 'HANDOVER2.md']  # HANDOVER 于 2026-10-31 归档到 archive/handovers/
+ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md', 'HANDOVER.md', 'HANDOVER2.md']  # 后两个是交接期可选（CLAUDE §8.1）
 ATTEMPT_SECTIONS = ['## 目标', '## 设想与理由', '## 做法', '## 进展', '## 最终结论',
                     '## 放弃原因', '## 残留价值', '## 相关文件']  # CLAUDE §5.3 的 8 个小节（按前缀匹配）
 
@@ -32,7 +32,10 @@ def main():
             if not f.endswith('.md') and f not in ('.gitignore',):
                 add('布局', f'根目录出现非 md 文件: {f}')
     root_md = sorted(f for f in os.listdir(ROOT) if f.endswith('.md'))
-    if root_md != ROOT_MD:
+    # 必读四件套必须在；HANDOVER/HANDOVER2 是交接期的**可选**文件（CLAUDE §8.1 三次握手）
+    _required = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']
+    _extra = [f for f in root_md if f not in ROOT_MD]
+    if _extra or any(r not in root_md for r in _required):
         add('布局', f'根目录 md 不是约定的 {len(ROOT_MD)} 个: {root_md}')
 
     # 2) proof/<claim>/README.md
