@@ -102,3 +102,37 @@ $$\phi(e_3)=\phi(e_4)=\phi(e_5)=0\ \Longrightarrow\ \boxed{\ker\phi=D=G\ (\phi\e
 **⟹ A3 的第一个结构问题**：$\dim\ker\phi$（$"A$ 把 $G$ 送进 $H$ 的部分"）决定了基族的大小；
 $\operatorname{rank}\phi=\dim(H/G)-\dim(\ker\phi/(D\cap G))$ 是关键的整数不变量。
 
+## 11. 第三个实例：$k=1$（"唯一延拓"情形）
+
+**构造**：把 R17 的 $e_5\mapsto e_5$ 改成 $e_5\mapsto e_7$（其余不变）。
+
+> **索引约定坑**：本项目脚本里 $A[i][k]=(Ae_k)$ 的 $e_i$ 分量。所以"$e_5\mapsto e_7$"要写 `A[6][4]=1`，
+> 不是 `A[4][6]`——我第一次写反，算出 $k=0$ 并差点得出"构造失败"的结论。
+
+**数据**：$\mathcal V=\ker[e_1;e_2;e_7;e_8]=\operatorname{span}(e_3,e_4,e_5,e_6)$、$H=\operatorname{span}(e_4,\dots,e_8)$、
+$G=\operatorname{span}(e_4,e_5,e_6)$、$D=G$；
+$$\phi(e_4)=e_8+G,\quad \phi(e_5)=e_7+G,\quad \phi(e_6)=0\ \Longrightarrow\ \ker\phi=\operatorname{span}(e_6),\ \operatorname{rank}\phi=2=\dim(H/G) .$$
+
+$S=\operatorname{span}(e_5,e_6)$：$K=S\cap\ker\phi=\operatorname{span}(e_6)$（$\dim1$），
+$$\dim(A(S)+S)=3=s+1\ \Longrightarrow\ k=1\ (=\ s-\dim K\text{，事实 2 取等}) .$$
+
+**这是 $r=1$、$k=1$ 的"唯一延拓"情形**（QA17 §4）：$T_S=\operatorname{span}(e_7\bmod S)\ne0$ 且 $\dim U=1$
+⟹ $U=T_S$ **唯一**——没有纤维可搜。
+
+**实测**（$Z=S\oplus\operatorname{span}(e_7)=\operatorname{span}(e_5,e_6,e_7)$，$q=3$）：
+
+| 条件 | 结果 |
+|---|---|
+| $(A)$：$\operatorname{rank}[Z,AZR]=3/3$ | **True** ✓ |
+| $(S)$：极大子式 gcd 次数 $=1$ | **False** ✗ |
+
+⟹ 该实例在 $q=3$ 上**不可行**；用途是验证"$k=1$ 时 $U$ 唯一、直接检验"这条判据 ✓
+
+## 12. 三个实例的分层覆盖
+
+| 实例 | $k$ | $\ker\phi$ | $\mathcal B_{s,k}$ | 谱可行性 |
+|---|---|---|---|---|
+| R17 | 0 | $\operatorname{span}(e_5,e_6)=S$ | 单点 | ✓（75% 的 $U$）|
+| 第二实例 | 0 | $G$ | $\operatorname{Gr}(2,3)$ | ✗（0/24）|
+| 第三实例 | **1** | $\operatorname{span}(e_6)$ | $S$ 含 $K$，$U=T_S$ 唯一 | ✗（唯一 $U$ 失败）|
+
