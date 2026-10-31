@@ -1592,3 +1592,25 @@ $$\boxed{\ \text{逐系数恒等：}\mathbf{8/8}\ }$$
 - 非方阵（$q\ne t$）：判据退回"全部子式的 gcd" ✓（§27）；
 - 可分解性（§38）：独立，仍需单独处理。
 
+### 41.7 $r=3$：验证通过 + 符号是**逐坐标**的
+
+`workspace/A3_basefamily/scripts/verify_det_identity_r3.py`（需要 $p\ge3$，因为 $r=w-v\le p$）：
+
+| 实例 | $n$ | $p$ | $s$ | $w-s$ | $r$ | $t$ | $q$ | 符号 | 逐系数恒等 |
+|---|---|---|---|---|---|---|---|---|---|
+| trial14 | 8 | 3 | 1 | 4 | 3 | 1 | 1 | 全 $+1$ | **8/8** |
+| trial20 | 9 | 3 | 1 | 5 | 3 | 2 | 2 | 一个 $-1$，其余 $+1$ | **8/8** |
+
+**修正 §41.1 的表述**：恒等式应写成
+$$\det[U\mid P(\lambda)]=\sum_j\lambda^j\Big(\sum_{|I|=r}s_I\,a_j[I]\,p_U[I]\Big),\qquad s_I=\pm1,$$
+$s_I$ 是**逐坐标**的符号（由坐标子空间 $U=\operatorname{span}(e_I)$ 定出），不是整体常数。
+
+**为什么判据不受影响**：$s=(s_I)$ 可逆对角 ⟹
+$$a_0\in\operatorname{span}\{a_j\}\iff s\cdot a_0\in\operatorname{span}\{s\cdot a_j\}.$$
+所以 "$a_0\notin\operatorname{span}\{a_j\}$" 与符号约定无关 ✓（但**写恒等式时**必须带上 $s_I$）。
+
+### 41.8 结构观察：$r\le p$
+
+$$r=w-v,\quad w=n-p,\quad v=\dim\ker[C;CA]\ge n-2p\ \Longrightarrow\ r\le p .$$
+故 $r=3$ 必须有 $p\ge3$——这与 A2 §22 的 $r\le p-1$ 同源。
+

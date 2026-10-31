@@ -50,7 +50,8 @@ $$\text{真条件}\iff D(K)\not\subseteq\ker a_0,\qquad D(K)=\operatorname{span}
 | **截断（只用前 $m$ 行）是错的** | 同上，**0/6** ✗ |
 | `feasible_by_minors` 与逐 $U$ 的 `spectral_gcd` 一致 | c282 的 80 个点 0 不一致 |
 | **行列式恒等式** $\det[U\mid P(\lambda)]=\pm\sum_j\lambda^j\langle a_j,u\rangle$（方阵、$r=1$）| `verify_det_identity.py`：第二实例 $q=2$、$q=3$ 各 **8/8** ✓ |
-| **同一恒等式，$r=2$**（R17 $q=2,s=2$，无符号修正）| `verify_det_identity_r2.py`：**8/8** ✓ |
+| **同一恒等式，$r=2$**（R17 $q=2,s=2$）| `verify_det_identity_r2.py`：**8/8** ✓ |
+| **同一恒等式，$r=3$**（$p=3$ 的两个实例）| `verify_det_identity_r3.py`：**8/8 ×2** ✓；符号是**逐坐标** $s_I=\pm1$ |
 
 ---
 
