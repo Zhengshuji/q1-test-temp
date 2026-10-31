@@ -897,3 +897,42 @@ $$\boxed{\ \text{谱可行}\iff \operatorname{Gr}\cap\mathbb P(K)\ \not\subseteq
 $$\boxed{\ d_{\mathrm{alg}}\ \text{不决定}\ d_{\mathrm{spec}}\ \text{或}\ d_{\mathrm{image}}\ }$$
 上一版把三者混用，已更正。
 
+---
+
+## 26. 系数空间模块与扫描（QA22 §4.3，2026-10-31）
+
+**模块**：[tools/verification/coeff_space.py](../../tools/verification/coeff_space.py)
+（多项式矩阵行列式、系数形式 $a_j$、线性数据、$r=1$ 与 $(2,4)$ 判据）。
+**扫描**：`proof/layer_program/c285_coeff_scan.py`。
+
+### 26.1 三个实例（两个正例 + **一个真负例**）
+
+| 实例 | $m$ | $r$ | $\dim$ Plücker | $\deg q_U$ | $\operatorname{rank}\{a_j\}_{j\ge1}$ | $\dim K$ | 判据 | 直接枚举 |
+|---|---|---|---|---|---|---|---|---|
+| A：`c282` 实例 | 4 | 1 | 4 | 3 | 3 | 1 | **可行** | 可行（4/624 条线）✓ |
+| B：二次曲线 | 4 | 2 | 6 | 2 | 2 | 4 | **可行** | 可行（73 个 $W$）✓ |
+| C：**负例** | 3 | 1 | 3 | 4 | 2 | 1 | **不可行** | 不可行 ✓ |
+
+$$\boxed{\ \text{三例的系数判据与直接枚举}\ \textbf{全部一致}\ }$$
+
+### 26.2 负例 C 的作用
+
+$v(\lambda)=(1+\lambda^2,\ 1+\lambda,\ -(1+\lambda^2))$，$I_\lambda=v(\lambda)^\perp$。则
+$$a_0=a_1+a_2,\qquad K=\ker a_1\cap\ker a_2=\operatorname{span}(1,0,1),\qquad a_0|_K=0 .$$
+所以判据给**不可行**——而直接检查：$u=(1,0,1)$ 满足 $\langle u,v(\lambda)\rangle\equiv0$（对所有 $\lambda$ 都坏）；
+其余 $u$ 的多项式非常数（有根）⟹ 也是坏。**没有**可行的 $u$ ✓
+
+这正是 §11.2 强调的"$\operatorname{Gr}\cap L$ 可能整体落在 $\{q_0=0\}$ 里"的具体实例——
+**判据必须带 $\not\subseteq\{q_0=0\}$ 这一条，否则会误判为可行**。
+
+### 26.3 三个维数（QA22 §4.2）
+
+| 量 | 本扫描的值 |
+|---|---|
+| $d_{\mathrm{alg}}=(r-k)(m-r)$ | A：$(1-0)(4-1)=3$；B：$(2-0)(4-2)=4$；C：$(1-0)(3-1)=2$ |
+| $d_{\mathrm{spec}}$（谱可行纤维维数）| **未算**（需要把 $K$ 与 $\{a_0\ne0\}$ 一起算维数）|
+| $d_{\mathrm{image}}$（投影像维数）| **未算** |
+
+**诚实说明**：本扫描只判"存在性"，**没有**算 $d_{\mathrm{spec}}$ 与 $d_{\mathrm{image}}$——
+这两项是 QA22 明确要求的，仍待实现。
+

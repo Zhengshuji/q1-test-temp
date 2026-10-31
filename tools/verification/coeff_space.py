@@ -1,0 +1,141 @@
+r"""系数空间模块（QA22 §4.3 的"中心计算模块"）。
+
+把"固定 $S$ 的谱可行性"化成**系数线性系统**：
+
+    q_U(lam) = det[U | B(lam)] = sum_j lam^j * <a_j, p_U>,
+
+其中 $B(\lambda)$ 是 $I_\lambda$ 的多项式基（$m\times(m-r)$，元素为多项式），$p_U$ 是 $U$ 的 Plücker 坐标。
+（A2 §25 定理 B）
+
+    谱可行  <=>  Gr ∩ P(K) ⊄ P(ker a_0),   K = ∩_{j>=1} ker a_j .
+
+精确有理算术。多项式用系数列表表示（低次在前）。
+"""
+import itertools
+import os
+import sys
+from fractions import Fraction as Fr
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(_HERE), 'exact_linalg'))
+
+import audit_independent as AI
+
+
+# ---------- 多项式工具 ----------
+def ptrim(p):
+    p = list(p)
+    while len(p) > 1 and p[-1] == 0:
+        p.pop()
+    return p
+
+
+def pzero(p):
+    return all(x == 0 for x in p)
+
+
+def padd(p, q):
+    n = max(len(p), len(q))
+    return ptrim([(p[i] if i < len(p) else Fr(0)) + (q[i] if i < len(q) else Fr(0)) for i in range(n)])
+
+
+def psub(p, q):
+    n = max(len(p), len(q))
+    return ptrim([(p[i] if i < len(p) else Fr(0)) - (q[i] if i < len(q) else Fr(0)) for i in range(n)])
+
+
+def pmul(p, q):
+    out = [Fr(0)] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        if a:
+            for j, b in enumerate(q):
+                out[i + j] += a * b
+    return ptrim(out)
+
+
+def pneg(p):
+    return [(-x) for x in p]
+
+
+def poly_det(mat):
+    """多项式矩阵行列式（余子式展开，n 小）。"""
+    n = len(mat)
+    if n == 0:
+        return [Fr(1)]
+    if n == 1:
+        return ptrim(mat[0][0])
+    total = [Fr(0)]
+    for j in range(n):
+        minor = [[mat[i][k] for k in range(n) if k != j] for i in range(1, n)]
+        term = pmul(mat[0][j], poly_det(minor))
+        total = padd(total, term if j % 2 == 0 else pneg(term))
+    return ptrim(total)
+
+
+def coeff_forms(Bpolys, m, r):
+    """Bpolys[k]: m×(m−r) 的 Fr 矩阵（λ^k 的系数）。返回 (a, idxs)。"""
+    q = m - r
+    D = len(Bpolys) - 1
+    idxs = list(itertools.combinations(range(m), r))
+    amax = q * D
+    a = [[Fr(0)] * len(idxs) for _ in range(amax + 1)]
+    for idx, I in enumerate(idxs):
+        J = [i for i in range(m) if i not in I]
+        mat = []
+        for i in J:
+            row = []
+            for j in range(q):
+                coef = [Fr(0)] * (D + 1)
+                for k in range(D + 1):
+                    coef[k] = Bpolys[k][i][j]
+                row.append(ptrim(coef))
+            mat.append(row)
+        d = poly_det(mat)
+        for j, c in enumerate(d):
+            if j <= amax:
+                a[j][idx] += c
+    return a, idxs
+
+
+# ---------- 线性数据与判据 ----------
+def linear_data(a):
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    rk = AI.rank(forms) if forms else 0
+    return dict(d=d, rank_ge1=rk, dimK=len(a[0]) - rk,
+                rank_a0=0 if pzero(a[0]) else 1, dimPlucker=len(a[0]))
+
+
+def feasible_r1(a, m):
+    """r=1：Gr = P^{m−1}，可行 ⟺ a_0|_K ≠ 0（纯线性代数）。"""
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(m)] for k in range(m)]
+    if not K:
+        return dict(feasible=False, dimK=0, vals=[])
+    vals = [sum(a[0][i] * u[i] for i in range(m)) for u in K]
+    return dict(feasible=any(v != 0 for v in vals), dimK=len(K), vals=vals)
+
+
+def feasible_24(a, max_coef=2):
+    """(r,m)=(2,4)：6 维 Plücker 空间，Gr = Q（单个二次型）的零点。"""
+    def Q(x):
+        p12, p13, p14, p23, p24, p34 = x
+        return p12 * p34 - p13 * p24 + p14 * p23
+
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(6)] for k in range(6)]
+    if not K:
+        return dict(feasible=False, dimK=0)
+    dimK = len(K)
+    rng = range(-max_coef, max_coef + 1)
+    found = None
+    for coefs in itertools.product(rng, repeat=dimK):
+        if all(c == 0 for c in coefs):
+            continue
+        u = [sum(Fr(coefs[i]) * K[i][j] for i in range(dimK)) for j in range(6)]
+        if Q(u) == 0 and sum(a[0][j] * u[j] for j in range(6)) != 0:
+            found = coefs
+            break
+    return dict(feasible=found is not None, dimK=dimK, witness=found)
