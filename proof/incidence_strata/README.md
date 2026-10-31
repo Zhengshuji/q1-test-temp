@@ -543,3 +543,18 @@ $$\text{可行}\iff q_0\notin\operatorname{span}\{c_1,\dots,c_D\}.$$
 **对 G3 的推断**：除子情形的判据在"截面非退化"时就是 $q_0\notin\operatorname{span}\{c_j\}$（可判）；
 退化情形需要单独处理，且它对应**薄**的参数集——这可能正是 $q1$ 难度的来源，但目前**没有**定论。
 
+## 16. G3 的第二步：判据的适用域
+
+**观察**：$X=\operatorname{Gr}\cap L$，$L$ 由 $c_1,\dots,c_E$ 切出（$E\le Dr$）。若 $\operatorname{span}(X)=L$，则
+$$\text{可行}\iff q_0\notin\operatorname{span}\{c_1,\dots,c_E\}\quad(\text{线性代数})✓$$
+若 $\operatorname{span}(X)\subsetneq L$，则 $q_0$ 可能在 $\operatorname{span}(X)$ 上为零而不在 $L$ 上 ⟹ 判据需代数方法。
+
+**何时非退化**：
+- **维数计数**：$E<\dim\operatorname{Gr}=r(m-r)$ 时 $X$ 正维，一般情形下 $\operatorname{span}(X)=L$（线性截面的经典性质）；
+- **R17 型**（$D=1$、$m-r=2$）：$E=r=1<2$ ✓ 非退化 ⟹ 线性判据 ✓ 与 R17 的超平面分析一致；
+- **退化只发生在 $E\ge\dim\operatorname{Gr}$**，即 $D\ge m-r$——这是**薄参数区**。
+
+$$\boxed{\ \text{G3 的判据在 } D<m-r \text{ 时是线性代数（可判）；退化情形 } D\ge m-r \text{ 未解}\ }$$
+
+**现状**：这是 A2 剩下的唯一开放点，而且它已从"除子情形一般 $r$"缩小到"**退化线性截面**"这一薄集。
+
