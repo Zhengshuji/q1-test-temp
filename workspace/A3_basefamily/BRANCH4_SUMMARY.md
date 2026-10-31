@@ -14,6 +14,7 @@
 | 3 | **适用条件钉死** | [A2 §39–§40](../../proof/incidence_strata/README.md) | ✅ |
 | 4 | **行列式恒等式**（$r=1,2,3$）| [A2 §41](../../proof/incidence_strata/README.md) + 三个 `verify_det_identity*.py` | ✅ |
 | 5 | 给分支 1 的交接清单 | [CHECKLIST_A1.md](CHECKLIST_A1.md) | ✅ |
+| 6 | **判据验证**（方阵 $r=1$，含 True 点）| `scripts/verify_criterion_square_r1.py`（trial60：24 个可容许、4 可行、**0 不一致**）| ✅ |
 
 ---
 

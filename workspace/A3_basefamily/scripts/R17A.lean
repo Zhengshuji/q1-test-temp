@@ -67,4 +67,3 @@ theorem R17_Z_rank : Z.submatrix (fun i : Fin 3 => ![3, 4, 5] i) (fun j => j) =
 theorem R17_det_witness :
     (!![0, 0, -1; 1, 0, 0; 0, 1, 0] : Matrix (Fin 3) (Fin 3) ℚ).det = -1 := by
   simp [Matrix.det_fin_three]
-  norm_num

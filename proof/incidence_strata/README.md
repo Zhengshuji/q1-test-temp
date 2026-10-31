@@ -1614,3 +1614,21 @@ $$a_0\in\operatorname{span}\{a_j\}\iff s\cdot a_0\in\operatorname{span}\{s\cdot 
 $$r=w-v,\quad w=n-p,\quad v=\dim\ker[C;CA]\ge n-2p\ \Longrightarrow\ r\le p .$$
 故 $r=3$ 必须有 $p\ge3$——这与 A2 §22 的 $r\le p-1$ 同源。
 
+### 41.9 判据（不只是恒等式）的验证：方阵、$r=1$
+
+`workspace/A3_basefamily/scripts/verify_criterion_square_r1.py` 同时检查**直接侧**与**判据侧**
+（含可容许性 $T_S\subseteq U$、$U\notin G/S$）：
+
+| 实例 | 可容许 $u$ | 直接可行 | 判据可行 | 不一致 |
+|---|---|---|---|---|
+| 第二实例 $q=2,s=2$ | 120 | 0 | 0 | **0**（但**无 True 点 ⟹ 空检验**）|
+| 第二实例 $q=3,s=1$ | 600 | 0 | 0 | **0**（同上，空检验）|
+| **trial60**（$n=6,p=2,s=2$，$q=1$）| 24 | **4** | **4** | **0** ✓ |
+
+**trial60 是关键**：它是唯一含 **True 点**的方阵 $r=1$ 实例（CLAUDE §10.2 的"地基检查"要求至少一个 True 点）。
+
+$$\boxed{\ \text{方阵、}r=1\text{：}a_j\text{ 判据}=\text{直接判据（含可容许性）——含 True 点，0 不一致}\ }$$
+
+**注意**：$r=1$ 时 $D(K)=K$ 自动成立（QA25 §1.2），所以这里判据是**充要**的；
+$r\ge2$ 时它只是**充分**的（G3 障碍真实存在）。
+
