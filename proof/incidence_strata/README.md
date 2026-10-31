@@ -1573,3 +1573,22 @@ $\det[U\mid P]$ 的列序与 `coeff_forms` 遍历 Plücker 坐标的次序共同
 - $q\ne t$（非方阵）：必须用全部 $(r+t)$-子式的 gcd（§27）；
 - 可分解性（§38）：独立于坐标，仍需单独处理。
 
+### 41.5 $r\ge2$：R17（$q=2$、$s=2$，$r=2$、$t=2$、$w-s=4$）的验证
+
+`workspace/A3_basefamily/scripts/verify_det_identity_r2.py`：
+
+1. 用**坐标子空间** $U=\operatorname{span}(e_{i_1},e_{i_2})$ 定出每个 Plücker 坐标的符号：
+   6 个坐标里 4 个给 $+1$、2 个**恒为零**（无关紧要）⟹ 全部 $+1$ ✓
+2. 随机 $U$（$2\times4$ 矩阵、列满秩）：逐系数比较 $\det[U\mid P(\lambda)]$ 与 $\sum_j\lambda^j\langle a_j,p_U\rangle$
+
+$$\boxed{\ \text{逐系数恒等：}\mathbf{8/8}\ }$$
+
+**⟹ A-1 的核心恒等式在 $r=1$（两个实例）与 $r=2$（R17）上都成立**，且**无需任何符号修正**
+（`coeff_forms` 的补集/次序约定与 Laplace 展开一致）。
+
+### 41.6 剩下的
+
+- $r\ge3$：未验证（结构上同一展开，但需要更大的实例；$G(3,\cdot)$ 目前没有可用实例）；
+- 非方阵（$q\ne t$）：判据退回"全部子式的 gcd" ✓（§27）；
+- 可分解性（§38）：独立，仍需单独处理。
+
