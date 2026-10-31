@@ -390,3 +390,20 @@ $$\boxed{\ r=2\ \text{的问题}=\underbrace{k=2}_{\text{已解}}+\underbrace{k=
 
 所以 $r=2$ **只剩 $k=0$ 的除子情形**——与 A2 的开放部分**完全相同**，没有新的困难。
 
+### 20.5 递归引理（$k<r$ 时化归到更小的 $r$）
+
+**引理**：设 $T_S\subseteq U\subseteq H/S$，$\pi_T:H/S\to\widetilde H:=(H/S)/T_S$。则
+$$\boxed{\ U\cap I_\lambda=0\iff \pi_T(U)\cap\pi_T(I_\lambda)=0\ }$$
+
+*证明*：
+($\Leftarrow$) 若 $0\ne x\in U\cap I_\lambda$，则 $\pi_T(x)\in\pi_T(U)\cap\pi_T(I_\lambda)$ 且 $\pi_T(x)\ne0$（因 $x\notin T_S$：$x\in U$ 且 $U\cap I_\lambda=0$ ⟹ $x\notin I_\lambda$... 需另证 $x\notin T_S$：$T_S\subseteq U$ 且 $T_S\subseteq I_\lambda$?? 不成立）。
+重新论证：($\Leftarrow$) 设 $y\in\pi_T(U)\cap\pi_T(I_\lambda)$，$y\ne0$。则 $y=\pi_T(u)=\pi_T(i)$，$u\in U$，$i\in I_\lambda$。故 $u-i\in T_S\subseteq U$ ⟹ $i=u-(u-i)\in U$ ⟹ $i\in U\cap I_\lambda$ 且 $i\ne0$（若 $i=0$ 则 $u\in T_S\subseteq U$ 且 $y=\pi_T(u)=0$，矛盾）。✓
+($\Rightarrow$) 设 $0\ne i\in U\cap I_\lambda$。若 $i\in T_S$：由 $T_S\subseteq U$ 无矛盾，需另处理——但 $T_S\cap I_\lambda$ 已由**剪枝 2**（$\ell=k$）排除，故 $i\notin T_S$ ⟹ $\pi_T(i)\ne0$ ⟹ $\pi_T(i)\in\pi_T(U)\cap\pi_T(I_\lambda)$ 非零 ✓。$\square$
+
+**推论**（递归）：在剪枝 2 之后，问题变为在 $\widetilde H$（$\dim m-k$）中找 $\dim(r-k)$ 的子空间避开族 $\{\pi_T(I_\lambda)\}$。
+
+**新族的结构**：$\dim\pi_T(I_\lambda)=\dim I_\lambda-\dim(I_\lambda\cap T_S)$——**不是**原来的 $r_\lambda$。
+
+**警告**：新族 $\{\pi_T(I_\lambda)\}$ **未必**仍是"铅笔的像与固定子空间的交"，所以递归**不一定**回到同一个问题类型。
+这一点决定了"对 $r$ 归纳"能否成立——**目前未定**。
+
