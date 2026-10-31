@@ -139,3 +139,62 @@ def feasible_24(a, max_coef=2):
             found = coefs
             break
     return dict(feasible=found is not None, dimK=dimK, witness=found)
+
+
+# ---------- 几何：dim X、dim F、分量（QA23 Prop 1） ----------
+def geometry_r1(a, m):
+    """r=1：X = P(K)（射影空间），F = X \\ P(ker a_0 ∩ K)。"""
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(m)] for k in range(m)]
+    if not K:
+        return dict(dimX=None, dimF=None, components=0, note='K=0 ⟹ X=∅')
+    dimK = len(K)
+    dimX = dimK - 1
+    a0K = [sum(a[0][i] * u[i] for i in range(m)) for u in K]
+    nonzero = any(v != 0 for v in a0K)
+    return dict(dimX=dimX, dimF=(dimX if nonzero else None), components=1,
+                note=('F 是 X 的开子集，维数 = dim X' if nonzero else 'a_0 在 K 上恒零 ⟹ F=∅'))
+
+
+def geometry_24(a):
+    """(r,m)=(2,4)：X = Q ∩ P(K)（二次超曲面），按 Q|_K 的秩分类。"""
+    def Q(x):
+        p12, p13, p14, p23, p24, p34 = x
+        return p12 * p34 - p13 * p24 + p14 * p23
+
+    d = len(a) - 1
+    forms = [a[j] for j in range(1, d + 1) if not pzero(a[j])]
+    K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(6)] for k in range(6)]
+    if not K:
+        return dict(dimX=None, dimF=None, rankQ=0, components=0, note='K=0 ⟹ X=∅')
+    dimK = len(K)
+    # Q|_K 的对称矩阵
+    dK = len(K)
+    M = [[Fr(0)] * dK for _ in range(dK)]
+    for i in range(dK):
+        M[i][i] = 2 * Q(K[i])
+        for j in range(i + 1, dK):
+            s = [K[i][k] + K[j][k] for k in range(6)]
+            M[i][j] = M[j][i] = Q(s) - Q(K[i]) - Q(K[j])
+    rk = AI.rank(M)
+    if rk == 0:
+        dimX, comp = dimK - 1, 1
+    elif rk == 1:
+        dimX, comp = dimK - 2, 1          # 超平面（重数 2）
+    elif rk == 2:
+        dimX, comp = dimK - 2, 2          # 两个不同超平面
+    else:
+        dimX, comp = dimK - 2, 1          # 不可约二次超曲面
+    # F 是否非空：找 u∈K, Q(u)=0, <a0,u>≠0
+    import itertools as _it
+    feas = False
+    for coefs in _it.product((-2, -1, 0, 1, 2), repeat=min(dK, 5)):
+        if all(c == 0 for c in coefs):
+            continue
+        u = [sum(Fr(coefs[i]) * K[i][j] for i in range(len(coefs))) for j in range(6)]
+        if Q(u) == 0 and sum(a[0][j] * u[j] for j in range(6)) != 0:
+            feas = True
+            break
+    return dict(dimX=dimX, dimF=(dimX if feas else None), rankQ=rk, components=comp,
+                note=('F 开于 X' if feas else 'F=∅（a_0 在 X 上恒零）'))

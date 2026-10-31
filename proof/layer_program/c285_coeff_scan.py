@@ -34,6 +34,8 @@ def report(name, Bpolys, m, r, direct, feasible_fn):
     print(f"  rank{{a_j}}_{{j>=1}} = {info['rank_ge1']}，dim K = {info['dimK']}，a_0 ≠ 0? {info['rank_a0'] == 1}")
     print(f"  系数判据：可行 = {res['feasible']}" + (f"（dimK={res.get('dimK')}）" if 'dimK' in res else ''))
     print(f"  直接枚举：可行 = {direct}")
+    geo = (CS.geometry_r1(a, m) if r == 1 else CS.geometry_24(a))
+    print(f"  dim X = {geo['dimX']}，dim F = {geo['dimF']}，分量数 = {geo.get('components')}（{geo['note']}）")
     ok = (res['feasible'] == direct)
     print(f"  ⟹ {'一致 ✓' if ok else '*** 不一致 ***'}")
     return ok

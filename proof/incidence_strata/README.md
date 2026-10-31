@@ -1010,3 +1010,57 @@ $$\boxed{\ n=4\ \text{时余维 2 截面的 G3 完全由 }\S19\text{ 的 }\opera
 
 **状态**：$n\ge5$ 的斜形式铅笔 **未做**（需要更大的计算工具或代数几何定理）。这是 QA22 Q7 的**主要未落实部分**。
 
+---
+
+## 29. 三个新命题（QA23）
+
+### 29.1 命题 1：去掉区分超平面后的维数
+
+设 $X=\operatorname{Gr}\cap\mathbb P(K)$，$F=X\setminus\mathbb P(\ker a_0)$。$F$ 是 $X$ 的**开子集**，故
+$$\dim F=\max\{\dim X_i:\ X_i\not\subseteq\mathbb P(\ker a_0)\},$$
+其中 $X_i$ 是 $X$ 的不可约分量；**若无这样的分量，则 $F=\varnothing$**（约定 $\dim\varnothing=-\infty$）。
+
+*证明*：$F$ 是 $X$ 中"$a_0\ne0$"的开集；$X=\bigcup X_i$，故 $F=\bigcup_i (X_i\setminus\{a_0=0\})$；
+每个 $X_i\setminus\{a_0=0\}$ 在 $X_i$ 中开、非空（当 $X_i\not\subseteq\{a_0=0\}$）、与 $X_i$ 同维 ✓ $\square$
+
+**注意**：**不能**用"期望维数" $\dim\operatorname{Gr}+\dim\mathbb P(K)-\dim\mathbb P(\Lambda^{m-r}V)$ 代替真维数——
+线性截面可能非横截。
+
+### 29.2 命题 2：负例的结构刻画
+
+令 $D(K)=\operatorname{span}\{p\in K:\ p\ \text{可分解}\}$（可分解点张成的线性空间）。则
+$$\boxed{\ X\subseteq\mathbb P(\ker a_0)\iff a_0|_{D(K)}=0\iff a_0\in D(K)^\perp\ }$$
+
+*证明*：$X=\{\text{可分解 }p\in K\}/\!\sim$，故 $a_0|_X=0\iff a_0$ 在每个可分解点上为零
+$\iff a_0$ 在它们的张成 $D(K)$ 上为零 ✓ $\square$
+
+**关键区别**：$a_0|_K=0\Rightarrow a_0|_{D(K)}=0$，但**反之不然**——只有当可分解点**张满** $K$ 时两者等价。
+这正是负例 C 的情形：$a_0|_K\ne0$ 但 $a_0|_{D(K)}=0$。
+
+**算法**（专家给）：$a_0\in\sqrt I$，$I=I_{\operatorname{Gr}}+I_K$——**根式成员**，不是普通理想成员。
+
+### 29.3 命题 3：多项式基的**框架不变性**
+
+设 $B'(\lambda)=B(\lambda)U(\lambda)$ 是 $I_\lambda$ 的另一组多项式基，$U$ unimodular（$\det U\in\mathbb C^\times$）。则
+$$\det[W\mid B'(\lambda)]=\det[W\mid B(\lambda)]\cdot\det U(\lambda)=\text{const}\cdot\det[W\mid B(\lambda)].$$
+故**"$\det[W\mid B(\lambda)]$ 是非零常数"这一判据与基的选取无关** ✓
+
+*注*：若不作 unimodular 限制，$\det U$ 可含非常数因子，会**引入/消去**有限根，判据就不不变了。
+**我们的模块用"由极大子式给出的基"，其框架变换是 unimodular 的**（同一子丛的两组基相差一个幺模矩阵）。
+
+### 29.4 机器数据（`c285`，扩展后）
+
+| 实例 | $\dim X$ | $\dim F$ | 分量数 |
+|---|---|---|---|
+| A（`c282`）| 0 | 0 | 1 |
+| B（二次曲线）| 2 | 2 | 1 |
+| C（负例）| 0 | **None（$F=\varnothing$）** | 1 |
+
+与判据一致 ✓（C 的 $\dim X=0$ 非空但整体落在 $\ker a_0$ 里 ⟹ $F=\varnothing$）。
+
+### 29.5 仍未做
+
+- $\dim X$ 的**一般**计算（需要 Plücker 理想的分量分解，QC23 §2）；
+- $d_{\mathrm{image}}$（需要显式投影，QA23 §4）；
+- $n\ge5$ 的"共同各向同性张成"问题（QA23 §3，提法：$\operatorname{span}\{u\wedge v:\omega_0(u,v)=\omega_1(u,v)=0\}=A^\perp$？）。
+
