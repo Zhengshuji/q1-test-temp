@@ -3,6 +3,17 @@
 **状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
 **修订依据**：[QA15](../../archive/expert_correspondence/QA15_2026-10-31.md)（专家对本文档上一版的审阅）。
 
+## 0. 与 [proof/5b_upper_bound](../5b_upper_bound/README.md) 的关系
+
+$(5b)$ 是**秩等式**，拆成两个方向：
+
+| 方向 | 内容 | 位置 |
+|---|---|---|
+| **上界** $\le$ | $\operatorname{rank}(\lambda H-F)\le\operatorname{rank}H$（由 $(5a)$ **免费**得到，无谱信息）| [proof/5b_upper_bound](../5b_upper_bound/README.md)（含 Lean）|
+| **下界** $=$ | $\operatorname{rank}(\lambda H-F)=h\ \forall\lambda$（**真正的谱条件**）| **本目录**（$\exists\mathbb R$ 编码）|
+
+所以两个目录**互补、不重复**：5b 给出"不会超"，本目录给出"不会掉"的判定复杂度。
+
 ## 1. 命题
 
 给定有理矩阵 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$（**行满秩**）、$L_0\in\mathbb Q^{r\times n}$
