@@ -355,3 +355,38 @@ R17 的固定平面 $P=\operatorname{span}(e_5,e_6)$ 是 $\mu=1$ 的特征空间
 **第一个例子是 $\ell<k$ 的实例**（$k=2,\ell=1$）⟹ 由两级剪枝**立即不可行**（$T_S\cap B_S\ne0$），
 不需要任何谱计算。这正是 $(k,\ell)$ 分层比单一 $k$ 更强的地方。
 
+## 20. $r=2$ 的三个层与 A2 的对接
+
+$r=2$ 时 $k\in\{0,1,2\}$（由 $k\le r$）且 $\ell\le k$。三层的纤维结构：
+
+| $k$ | 纤维 | 维数 | 状态 |
+|---|---|---|---|
+| **2** | $U=T_S$ **唯一** | 点 | **已判定**（单次铅笔检验）|
+| **1** | $U=T_S\oplus L$，$L$ 是 $(H/S)/T_S$ 中的**直线** | $\dim\mathbb P(\cdot)$ | A2 的 $r'=1$ 分类可套用 |
+| **0** | $U\subseteq H/S$ 的 2 维子空间 | $\operatorname{Gr}(2,\cdot)$ | A2 命题 5 的三分 |
+
+### 20.1 $k=2$：已解决
+
+由 QA19 的定理：$U=T_S$ 唯一，$Z=S\oplus T_S$，直接算 $(A)$ 与 $(S)$。无几何。
+
+**（且 $k=2$ 要求 $\ell=2$，否则被剪枝 2 淘汰。）**
+
+### 20.2 $k=1$：化归到 A2 的 $r=1$
+
+商掉 $T_S$：$\widetilde H=(H/S)/T_S$（维数 $m-1$）、$\widetilde U=U/T_S$（维数 $1$）。
+则 $U\cap I_\lambda=0\iff\widetilde U\cap\widetilde I_\lambda=0$，其中 $\widetilde I_\lambda$ 是 $I_\lambda$ 在 $\widetilde H$ 中的像。
+**这正是 A2 的 $r=1$ 情形**（命题 4 的四分类）✓——所以 $k=1$ 层被 A2 **完全覆盖**。
+
+### 20.3 $k=0$：A2 命题 5 的三分
+
+$U$ 是 2 维，$\Sigma_\lambda=\{U:U\cap I_\lambda\ne0\}$ 余维 $m-2-r_\lambda+1$：
+- 所有 $r_\lambda\le m-3$ ⟹ 可行；
+- 某 $r_\lambda\ge m-1$ ⟹ 不可行；
+- $r_\lambda=m-2$ ⟹ **除子情形（开放）**。
+
+### 20.4 结论
+
+$$\boxed{\ r=2\ \text{的问题}=\underbrace{k=2}_{\text{已解}}+\underbrace{k=1}_{\text{A2 }r=1\text{ 覆盖}}+\underbrace{k=0}_{\text{除子情形（开放）}}\ }$$
+
+所以 $r=2$ **只剩 $k=0$ 的除子情形**——与 A2 的开放部分**完全相同**，没有新的困难。
+
