@@ -338,3 +338,29 @@ $$\boxed{\ r=1,\ m=3:\quad \text{可行}\iff J_\lambda\ \text{为常值}\iff I_\
 （例如 $C$ 是"处处非退化"的曲线且 $m-1=2$ 即 $m=3$；$m\ge4$ 时存在避开曲线的超平面，多数情形可行）。
 **该情形未完全解决**。
 
+## 13. R17 的显式左逆证书（QA19 §2.2，已完成）
+
+两个例子的 $X(\lambda)T_\lambda=I_t$ 均**精确成立**（系数逐项检验，[c268](../layer_program/c268_left_inverse_cert.py)）。
+
+### 例 1（$t=2$）
+
+$S=\operatorname{span}(e_5,e_6)$、$U=\operatorname{span}(e_4+e_7)$；$W/S$ 基 $(e_3,e_4,e_7,e_8)$、$Z/S=\operatorname{span}(e_4+e_7)$，
+$W/Z$ 基 $(e_3,e_4,e_8)$：
+
+$$T_\lambda=\begin{pmatrix}-\lambda&0\\-1&-\lambda\\0&1\end{pmatrix},\qquad
+X(\lambda)=\begin{pmatrix}0&-1&-\lambda\\0&0&1\end{pmatrix},\qquad \deg X=1=t-1\ \checkmark$$
+
+### 例 2（$t=1$）
+
+$S=\operatorname{span}(e_4,e_5,e_6)$、$Z/S=\operatorname{span}(e_8)$；$W/S$ 基 $(e_3,e_7,e_8)$、$W/Z$ 基 $(e_3,e_7)$：
+
+$$T_\lambda=\begin{pmatrix}-\lambda\\1\end{pmatrix},\qquad X=(0\ \ 1),\qquad \deg X=0\le t-1\ \checkmark$$
+
+（**常数左逆**即可，正如专家预测。）
+
+### 为什么这比 gcd 检验强
+
+- gcd 检验是"某项为 1"的**间接**判据；左逆证书是**直接的恒等式** $X(\lambda)T_\lambda=I_t$；
+- 证书只含 $tq\cdot t$ 个系数变量（例 1：$2\cdot3\cdot2=12$ 个），可直接代入验证；
+- 次数是**构造出来的**（$\deg X=1$），不是事后估的。
+

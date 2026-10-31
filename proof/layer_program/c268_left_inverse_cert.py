@@ -32,7 +32,8 @@ def check(name, T0, T1, X0, X1, t, target):
     C0 = mm(X0, T0)
     C1 = add(mm(X0, T1), mm(X1, T0))
     C2 = mm(X1, T1)
-    ok = (C0 == target) and (C1 == Z2 if t == 2 else [[Fr(0)]]) and (C2 == Z2 if t == 2 else [[Fr(0)]])
+    Zt = Z2 if t == 2 else [[Fr(0)]]
+    ok = (C0 == target) and (C1 == Zt) and (C2 == Zt)
     print(f'{name}: X*T 常数项 = {C0}, lam 项 = {C1}, lam^2 项 = {C2}')
     print(f'  => 证书成立: {ok}；deg X = {1 if any(any(v) for v in X1) else 0} (t-1 = {t-1})')
     return ok
