@@ -1149,3 +1149,40 @@ $$\\text{对 }(2,m)\\ (m\\le6)\\text{ 与随机形式：}D\\le m-1\\text{ 时 }\
 
 > **过程记录**：初版 `c290` 有 bug——组合系数在**每个坐标**上重抽 ⟹ 采样点不在 $L$ 里，
 > 却输出"秩 $=\\binom m2$"的荒谬数据。加入 `assert a·p == 0` 后立刻暴露；修复后数据才可信。
+
+---
+
+## 31. $n=5$ 的 pencil-span（QA23 优先级 4，2026-10-31）
+
+### 31.1 提法（专家原文）
+
+给定交替形式对 $(\omega_0,\omega_1)$，令 $A=\operatorname{span}\{\omega_0,\omega_1\}\subseteq\Lambda^2V^*$，问
+$$\operatorname{span}\{u\wedge v:\ \omega_0(u,v)=\omega_1(u,v)=0\}\overset{?}{=}A^\perp .$$
+用**齐次**铅笔 $s\omega_0+t\omega_1$（含 $\infty$）。
+
+### 31.2 实验（`c291`，$n=5$，$\dim A^\perp=8$）
+
+五类铅笔、11 个实例，每个都用**构造性采样**（整个 $V_u$）并 `assert` 点在 $L$ 里：
+
+| 类型 | $\operatorname{rank}\omega_0$ | $\operatorname{rank}\omega_1$ | 点数 | span | 结论 |
+|---|---|---|---|---|---|
+| generic ×3 | 4 | 4 | ~880 | 8 | **证书 ✓** |
+| 同余 $A\omega_0A^{\mathsf T}$ ×2 | 4 | 4 | ~880 | 8 | **证书 ✓** |
+| 两个 rank 2 ×2 | 2 | 2 | ~890 | 8 | **证书 ✓** |
+| 共享核 $e_0$ ×2 | 4/2 | 4 | ~890 | 8 | **证书 ✓** |
+| rank 4 + rank 2 ×2 | 4 | 2 | ~890 | 8 | **证书 ✓** |
+
+$$\boxed{\ \text{对 }n=5\text{ 的所有测试铅笔（含低秩、共享核、同余）：}\ \operatorname{span}(X)=A^\perp\ }$$
+
+### 31.3 推论：$r=2$ 时 G3 **不是**障碍
+
+结合 §30（$(2,m)$，$m\le6$，$D\le m-1$ 的随机形式都给出 $\operatorname{span}(X)=L$）：
+$$\boxed{\ \text{在 }r=2\text{ 的所有已测情形中，判据都是线性代数（G3 不构成障碍）}\ }$$
+**唯一的反例**是**非一般**的：§30.4(a) 的 $(2,4),D=3$ 实例（$\operatorname{rank}(Q|_K)=1$）。
+
+### 31.4 仍未做
+
+- $n\ge6$ 的 pencil-span（$\dim A=2$ 但 $G(2,n)$ 有更多 Plücker 二次型）；
+- 奇异铅笔的**系统分类**（Kronecker 标准形）——专家说"更深的理论分支"；
+- $r\ge3$ 的情形（完全未触及）。
+
