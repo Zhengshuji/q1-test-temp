@@ -197,12 +197,32 @@ $q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_j\lambda^jq_{U,j}$，且每个 $q_{U,j
 $$\exists\,p\in\operatorname{Gr}(r,m):\ q_{j}(p)=0\ (j\ge1),\ q_0(p)\ne0,$$
 即**线性空间与 Grassmannian 的交**，且避开超平面 $\{q_0=0\}$。
 
-### 11.2 维数计数**不足**（撤回上一版的充分条件）
+### 11.2 维数计数为什么**不可能**给出充分条件（第一项，已解决）
 
-$\dim(\mathcal L\cap\operatorname{Gr})\ge r(m-r)-E$ 只保证**非空**；交可能完全落在 $\{q_0=0\}$ 内。
-需要的是
-$$\mathcal L\cap\operatorname{Gr}\ \not\subseteq\ \{q_0=0\},$$
-这需要比较两个交的维数——**该不等式未证**。
+**精确定理**：在常数秩除子情形下，$q_U(\lambda)=\det[U\mid B(\lambda)]$，$U\in L:=\{q_j=0\ (j\ge1)\}$，且
+$$U\in L\ \text{时}\ q_U\equiv q_0(U).$$
+于是
+
+$$\boxed{\ \text{可行}\iff\exists U\in\operatorname{Gr}\cap L:\ q_0(U)\ne0\iff \operatorname{Gr}\cap L\not\subseteq\{q_0=0\}\ }$$
+
+（两种情况：$q_0(U)\ne0$ ⟹ $q_U$ 非零常数 ⟹ 可行；$q_0(U)=0$ ⟹ $q_U\equiv0$ ⟹ 对所有 $\lambda$ 坏。）
+
+**关键观察**：$\operatorname{Gr}\cap L\subseteq\{q_0=0\}$ **是真实可能的情形**，不是"测度为零的例外"——
+它恰好等价于"所有'常体积互补'的 $U$ 都对某个 $\lambda$ 坏"，而这正是不可行。
+所以
+
+$$\boxed{\ \text{维数比较 } \dim(\operatorname{Gr}\cap L)>\dim(\operatorname{Gr}\cap L\cap\{q_0=0\})\ \text{一般**不成立**}\ }$$
+
+**⟹ 上一版的"$E<r(m-r)$ ⟹ 可行"是错的，且不可能修补**：$E<r(m-r)$ 只保证 $\operatorname{Gr}\cap L\ne\varnothing$，
+而这些点可能**全部**落在 $\{q_0=0\}$ 里。
+
+**正确的充分条件（几条）**：
+1. **无方程情形**：若 $q_j\equiv0$（$j\ge1$，即 $I_\lambda=I_0$ 常数），则 $L$ 是整个 Plücker 空间，
+   取一般 $U$（$\dim r$）即可避开固定的 $(m-r)$ 维 $I_0$ ⟹ **可行** ✓
+2. **显式构造**：任何给出 $U\in\operatorname{Gr}\cap L$ 且 $q_0(U)\ne0$ 的构造都直接给出可行性（R17 的 $u$ 即如此）。
+
+**结论**：第一项（维数计数）的答案是**否定的**——不是"证明不够"，而是**原理上不可能**；
+正确的产物是 §11.2 开头的**精确判据**，它已经不是"充分条件"而是等价刻画。
 
 ### 11.3 共同补空间对偶（**更正两处**）
 
