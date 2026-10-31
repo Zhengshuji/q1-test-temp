@@ -44,6 +44,14 @@ def criterion(A, C, L0, q, S, geo):
         full = CS_._solve_in_basis(st['WB'], g)[st['s']:]
         Gc.append([full[i] for i in rows])
     rkG = AI.rank(Gc) if Gc else 0
+    # T_S = (A(S)+S)/S 在 row 坐标里
+    TS = []
+    for sv in S:
+        av = [sum(A[i][k] * sv[k] for k in range(len(sv))) for i in range(len(sv))]
+        full = CS_._solve_in_basis(st['WB'], av)[st['s']:]
+        TS.append([full[i] for i in rows])
+    TSc = [x for x in TS]
+    rkT = AI.rank(TSc) if TSc else 0
     forms = [a[j] for j in range(1, len(a)) if any(x != 0 for x in a[j])]
     K = AI.nullspace(forms) if forms else [[Fr(1) if i == k else Fr(0) for i in range(m)]
                                             for k in range(m)]
@@ -56,6 +64,17 @@ def criterion(A, C, L0, q, S, geo):
     a0_nonzero = any(x != 0 for x in a0K)
     if not (K_not_in_G and a0_nonzero):
         return False, None, info
+    # 约束 T_S ⊆ U（r=1 时 k=1 ⟹ U 被强制为 T_S）
+    if rkT > 1:
+        return False, None, info          # A2 剪枝 k > r
+    if rkT == 1:
+        gen = next(x for x in TSc if any(x))
+        val = sum(a[0][i] * gen[i] for i in range(m))
+        if val == 0:
+            return False, None, info      # a_0 在 T_S 上为零
+        if Gc and AI.rank(Gc + [gen]) == rkG:
+            return False, None, info      # T_S ⊆ G/S
+        return True, gen, info
     # 构造见证 u：在 K 里枚举组合
     for coefs in __import__('itertools').product((-2, -1, 0, 1, 2), repeat=len(K)):
         if all(c == 0 for c in coefs):
