@@ -70,7 +70,7 @@ $d_{\max}=\max_\lambda\dim_{\mathbb P}\mathbb P(I_\lambda)$，$\dim\mathbb P(H/S
 | 情形 | 结论 | 说明 |
 |---|---|---|
 | $d_{\max}\le m-3$ | **可行** | 坏集闭包维数 $\le m-2<m-1$ |
-| $d_{\max}=m-2$，一般 $\lambda$ 给超平面 | **命题 3 判据** | **上半连续（QA17 §4.1）**：一般维数已达最大值 ⟹ 例外处不能下降 ⟹ 每个 $\lambda$ 都是超平面 |
+| $d_{\max}=m-2$，一般 $\lambda$ 给超平面，**且 $\operatorname{rank}P$ 常数** | **命题 3 判据** | 上半连续：一般维数已达最大 ⟹ 例外处不能下降 ⟹ 每个 $\lambda$ 都是超平面。**需 $\operatorname{rank}P$ 常数**——否则例外处可降到 0（QA20 反例：$P(\lambda)=[f+\lambda e_1\mid f+\lambda e_2]$，$\lambda\ne0$ 给 $\operatorname{span}(e_1-e_2)$、$\lambda=0$ 给 $0$）|
 | $d_{\max}=m-2$，最大维仅在有限个 $\lambda$ | **可行** | 一般部分 $\le m-2$ + 有限个 $\le m-2$ ⟹ 并 $\le m-2$ |
 | $d_{\max}=m-1$ | **不可行** | 某 $\lambda$ 有 $I_\lambda=H/S$ ⟹ 每条线都坏 |
 
@@ -148,8 +148,14 @@ $$\text{可行}\iff\exists U:\ q_{U,0}\ne0\ \text{且}\ q_{U,j}=0\ (j=1,\dots,Dr
 $$\operatorname{rank}P(\lambda)=\rho\ \ \forall\lambda,\qquad \dim I_\lambda=d\ \ \forall\lambda .$$
 则存在多项式矩阵 $B(\lambda)$，使 $\operatorname{im}B(\lambda)=I_\lambda$ 且 $\operatorname{rank}B(\lambda)=d$ 对一切 $\lambda$ 成立。
 
-*证明*：$\operatorname{im}P(\lambda)$ 是秩 $\rho$ 代数子丛；与固定子空间 $H/S$ 的常维交是秩 $d$ 子丛；
-其在 $\mathbb A^1$ 上的整体截面模是有限生成投射 $\mathbb C[\lambda]$-模，$\mathbb C[\lambda]$ 是 PID 故自由，取基即得。$\square$
+*证明（QA20 §2 给出的干净论证）*：令 $E_\lambda=\operatorname{im}P(\lambda)$。由 $\operatorname{rank}P$ 常数，
+$\{E_\lambda\}$ 是平凡丛 $W\times\mathbb A^1$ 的秩 $\rho$ 代数子丛 $E$。考虑丛映射
+$$\phi:E\longrightarrow (W/H)\times\mathbb A^1 .$$
+其纤维核 $\ker\phi_\lambda=E_\lambda\cap H=I_\lambda$。由 $\dim I_\lambda\equiv d$ 常数，$\phi$ **秩恒定**，故 $\ker\phi$ 是代数子丛。
+于是 $\{I_\lambda\}$ 是子丛；其整体截面模 $\Gamma(\mathbb A^1,I)$ 是有限生成投射 $\mathbb C[\lambda]$-模，
+$\mathbb C[\lambda]$ 是 PID 故**自由**；取一组基，它在每个纤维上仍是基 ✓ $\square$
+
+**关键细节**：核是子丛是因为 $\phi$ **秩恒定**（不是"交维数恒定"直接给出）——这一点必须写在论文里。
 
 ### 10.2 **两个**常数性假设都是必要的（反例）
 
@@ -224,15 +230,25 @@ $$\boxed{\ \text{维数比较 } \dim(\operatorname{Gr}\cap L)>\dim(\operatorname
 **结论**：第一项（维数计数）的答案是**否定的**——不是"证明不够"，而是**原理上不可能**；
 正确的产物是 §11.2 开头的**精确判据**，它已经不是"充分条件"而是等价刻画。
 
-### 11.2b 一个尖锐的小情形：$m=2$、$r=1$（第二项的部分结果）
+### 11.2b $r=1$ 的**多项式提升判据**（QA20，取代上版两个"常值"判据）
 
-$J_\lambda\subseteq K^*$ 与 $W\subseteq K^*$ 都是一维（直线）。$W\cap J_\lambda=0\iff W\ne J_\lambda$。于是
-$$\text{可行}\iff\{J_\lambda\}_{\lambda\in\mathbb C}\ \text{不是全部直线}\iff J_\lambda\ \text{为常值}. $$
-*证明*：$\lambda\mapsto J_\lambda$ 是有理映射 $\mathbb C\to\mathbb P^1$（$\cong$ 有理函数）；非有理函数即常值，
-而有理函数若能取遍 $\mathbb P^1$ 则必非常值 ⟹ 若 $J_\lambda$ 非常值，它取遍所有直线 ⟹ 不存在避开所有的 $W$。$\square$
+设 $J_\lambda=[v(\lambda)]\subseteq K^*$，其中 $v(\lambda)=\sum_{j=0}^{D}\lambda^jv_j$ 是**处处非零的多项式提升**
+（$\mathbb P^{m-1}$ 的 tautological 线丛在 $\mathbb A^1$ 上平凡）。超平面 $\ell$ 避开**实际像** $\iff$
+$$\ell(v(\lambda))\ne0\ \ \forall\lambda\in\mathbb C\iff \ell(v_0)+\cdots+\lambda^D\ell(v_D)\ \text{无根}\iff \ell(v_j)=0\ (j\ge1),\ \ell(v_0)\ne0 .$$
+这样的 $\ell$ 存在 $\iff v_0\notin\operatorname{span}\{v_1,\dots,v_D\}$。于是
 
-**意义**：这是"单参数族**可以覆盖**"的**具体实例**（专家 QA18 §8 的论断在此得到确证）。
-也说明 A2 的除子情形对 $m=2,r=1$ 有**完整答案**：可行 $\iff I_\lambda$ 常数。
+$$\boxed{\ \text{可行}\iff v_0\notin\operatorname{span}\{v_1,\dots,v_D\}\ }$$
+
+**撤回（QA20 §1.1）**：上一版写"$m=2,3$ 时可行 $\iff J_\lambda$ 常值"——**这是错的**。
+反例：$m=2$、$J_\lambda=\operatorname{span}(e_1+\lambda e_2)$ 非常值，但 $W=\operatorname{span}(e_2)$ 避开一切有限 $\lambda$ 的 $J_\lambda$ ⟹ 可行。
+**错误根源**：把**射影闭包**上的交点当成了**实际像**上的点（$[e_2]$ 属于闭包但从不被取到）。
+
+**检验新判据**：
+- $v=e_1+\lambda e_2$：$v_0=e_1\notin\operatorname{span}(e_2)$ ⟹ 可行 ✓（与反例一致）
+- $v=\lambda^2(e_1+e_2)+\lambda e_1+e_2$：$v_0=e_2\in\operatorname{span}\{e_1,e_1+e_2\}$ ⟹ **不可行**（每个超平面都相交）
+- $m=3$、$v(\lambda)=(1,\lambda,\lambda^2)$：$v_0=(1,0,0)\notin\operatorname{span}\{(0,1,0),(0,0,1)\}$ ⟹ 可行 ✓（$x=0$ 只与闭包交于 $[0:0:1]$，不被取到）
+
+**注意**：判据依赖 $v$ 的**系数向量**，不是曲线的次数——所以没有"次数 $\ge m-1$ 就必相交"这种阈值。
 
 ### 11.3 共同补空间对偶（**更正两处**）
 
