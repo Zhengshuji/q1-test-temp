@@ -72,6 +72,17 @@ $$\boxed{\ \text{bad}\ =\ \bigcup_{\lambda\in\mathbb C}\ \mathbb P\big(\operator
 
 **验证状态**：R17 上坏集 = 两条线 ✓（[c267](../layer_program/c267_fiber_generic.py)）；一般判据**尚未**机器核对。
 
+**R17 的手算核对（2026-10-31）**：$S=\operatorname{span}(e_5,e_6)$、$\mathcal V/S=\operatorname{span}(e_3,e_4)$、
+$W/S$ 的基 $e_3,e_4,e_7,e_8$、$H/S$ 的基 $e_4,e_7,e_8$，且
+$$P(\lambda)e_3=e_7-\lambda e_3,\qquad P(\lambda)e_4=e_8-\lambda e_4 .$$
+$\operatorname{im}P(\lambda)\cap H/S$ 要求 $e_3$-系数为零（即 $-\lambda\alpha=0$）：
+- $\lambda\ne0$：$\alpha=0$，交集 $=\operatorname{span}(e_8-\lambda e_4)$ ⟹ 投影点 $(w_1,w_2,w_3)=(-\lambda,0,1)$ ⟹ **线 $w_2=0$**；
+- $\lambda=0$：交集 $=\operatorname{span}(e_7,e_8)$ ⟹ **线 $w_1=0$**。
+
+$$\Longrightarrow\ \text{bad}\ =\ \{w_1=0\}\cup\{w_2=0\},$$
+
+与 [c267](../layer_program/c267_fiber_generic.py) 的实验（196 点中 49 个失败，恰为这两条线上的点）**完全一致** ✓
+
 ## 5. 验证记录
 
 | 实例 | 参数 | 结果 |
