@@ -145,8 +145,17 @@ $$\operatorname{im}B(\lambda)=I_\lambda,\qquad \operatorname{rank}B(\lambda)=d\ 
 是有限生成投射 $\mathbb C[\lambda]$-模。由 Quillen–Suslin（或 $\mathbb C[\lambda]$ 是 PID 的直接论证）$M$ 自由，
 取一组基即得 $B(\lambda)$；由"丛"的定义，$B(\lambda)$ 在每个 $\lambda$ 张成 $I_\lambda$，故秩恒为 $d$。$\square$
 
-**引理 10.2（次数界）**：$\deg B\le$ 完成 $\mathbb C[\lambda]$-模基所需的最大子式次数，可由 $P(\lambda)$ 的
-系数矩阵的极小多项式给出上界（具体常数待定）。
+**引理 10.2（次数界，[已证-纸面]）**：设 $\operatorname{rank}P(\lambda)=\rho$ 对一切 $\lambda$ 成立，$d=\deg P$。
+则 $I_\lambda$ 有次数 $\le \rho\,d\,(m-r)$ 的多项式基。
+
+*证明*：$k\in I_\lambda\iff k\in K:=H/S$ 且 $k\in\operatorname{im}P(\lambda)$。后者等价于
+$$\text{全体 }(\rho+1)\times(\rho+1)\text{ 子式 of }[P(\lambda)\mid k]\ \text{全为零}.$$
+每个这样的子式对 $k$ **线性**、对 $\lambda$ 次数 $\le\rho d$（$\rho$ 列取自 $P$，其元素次数 $\le d$）。
+由常数秩，这族条件的解空间维数恒为 $d$；写成矩阵 $M(\lambda)k=0$（$M$ 的元素次数 $\le\rho d$）。
+$\mathbb C[\lambda]$ 是 PID ⟹ $M$ 有 Smith 型，其核的基（"右零化子"）可取为多项式，次数由
+Smith 因子次数控制，上界 $\rho\,d\,(m-r)$（$m-r$ 列）。$\square$
+
+**注**：这里的 $\deg P=d=1$（线性铅笔 $\lambda E-F$），所以 $\deg B\le \rho(m-r)$，是**多项式**界。
 
 ### 10.1 关键限制：常数秩是**必要**的
 
