@@ -113,7 +113,8 @@ def main():
                             continue
                         Uc = [HS[i] for i in range(r)]
                     info = BC.analyse(Uc, cols, wm, r)
-                    if info['N'] > 1 and info['is_unit']:
+                    _degs = [SG.pdeg(f) for f in info['fs']]
+                    if info['N'] > 1 and info['is_unit'] and min(_degs) >= 1:
                         print(f"{n:<4}{p:<4}{geo['w']:<4}{geo['v']:<4}{geo['h']:<4}{geo['b']:<4}"
                               f"{q:<4}{s:<4}{r:<4}{t:<4}{wm:<4}{info['N']:<4}"
                               f"{str(info['deg_g']):<8}  <-- 找到")
