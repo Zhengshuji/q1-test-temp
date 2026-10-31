@@ -302,3 +302,27 @@ $$\exists u:\ \underbrace{(A)(u)}_{\text{二次}}\ \wedge\ \underbrace{(S)(u)}_{
 **下一步**：把 $(A)$ 的二次形式显式写出（$A(u)$ 与 $u$ 共线 ⟹ Plücker 型二次方程），
 再检验它与 $(S)$ 的联合可行集在 c282 上为空（已观察到 0/80，扩到 624 点复核）。
 
+### 2026-11-01（分支 5 / A-5）：$D_{\mathrm{adm}}(K_S)\ne K_S$ —— G3 障碍**真实存在**
+
+**脚本**：[`scripts/c300_g3_check.py`](scripts/c300_g3_check.py)（选 $h-v\ge2$、$r=2$ 的随机实例，
+枚举可容许 $U\in\operatorname{Gr}(2,E)$、过滤 $p_U\in K_S$、算 $\dim D_{\mathrm{adm}}$ 与 $\dim K_S$）。
+
+**结果**（19 个 (实例,$S$)）：
+
+| 现象 | 例 |
+|---|---|
+| $\dim D_{\mathrm{adm}}=0$ 而 $\dim K_S=2\ldots5$ | trial46/123/144/192/223 |
+| $\dim D_{\mathrm{adm}}=\dim K_S$ | trial77（6=6）、trial212（3=3）|
+
+$$\boxed{\ \text{否：}D_{\mathrm{adm}}(K_S)\subsetneq K_S\ \text{确实会发生}\ }$$
+
+⟹ **线性判据（$a_0\notin\operatorname{span}\{a_j\}$）在 $\mathrm{DEC}(q)$ 的结构下没有一般依据**，
+与 QA25 的判断一致。
+
+**但**：在这些样本里**没有出现假阳性**——因为 $a_0\in\operatorname{span}\{a_j\}$ 恰好也成立，
+所以两种判据给出相同结论。要得到真正的假阳性需要 $D_{\mathrm{adm}}<K_S$ **且** $a_0\notin\operatorname{span}\{a_j\}$；
+未在随机样本里找到（下一步：**定向构造**）。
+
+**结论的等级**：`[精确验证 19/19]`——**不是证明**；但它足以否证"$D(K_S)=K_S$ 恒成立"这一猜想
+（一个反例即可，而这里有多个）。
+
