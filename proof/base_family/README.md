@@ -342,3 +342,16 @@ $$T_S\cap B_S=0\iff \phi|_S\ \text{单射}\iff \operatorname{rank}(\phi|_S)=s .$
 
 R17 的固定平面 $P=\operatorname{span}(e_5,e_6)$ 是 $\mu=1$ 的特征空间特例。
 
+### 19.1 恒等式 $\dim(T_S\cap B_S)=k-\ell$ 的回归验证（2026-10-31）
+
+构造实例（$A$：$e_3\mapsto e_7$、$e_4\mapsto e_6$、$e_5\mapsto e_7$、$e_6\mapsto e_6$；$G=\operatorname{span}(e_4,e_5,e_6)$）：
+
+| $S$ | $k$ | $\ell$ | $\dim(T_S\cap B_S)$（直接算）| $k-\ell$ |
+|---|---|---|---|---|
+| $\operatorname{span}(e_4,e_5)$ | 2 | 1 | **1** | **1** ✓ |
+| $\operatorname{span}(e_4,e_6)$ | 0 | 0 | 0 | 0 ✓ |
+| $\operatorname{span}(e_5,e_6)$ | 1 | 1 | 0 | 0 ✓ |
+
+**第一个例子是 $\ell<k$ 的实例**（$k=2,\ell=1$）⟹ 由两级剪枝**立即不可行**（$T_S\cap B_S\ne0$），
+不需要任何谱计算。这正是 $(k,\ell)$ 分层比单一 $k$ 更强的地方。
+
