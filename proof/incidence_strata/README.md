@@ -1083,3 +1083,22 @@ $$\boxed{\ \text{故：若 }a_0|_K\ne0\ \text{且}\ a_0|_X=0,\ \text{则必}\ \o
 **诚实说明**：40 例里 $\operatorname{rank}(Q|_K)\in\{2,3\}$，**没有出现秩 1 的实例**——
 秩 1 分支是**纸面证明**的，未被实例覆盖。
 
+### 29.2c $(2,4)$ 上 rank 1 **不可能**——判据坍缩为线性代数（2026-10-31）
+
+**命题**：设 $Q$ 是 $\operatorname{Gr}(2,4)\subset\mathbb P^5$ 的 Plücker 型（**非退化**），$K\subseteq\mathbb C^6$ 是 $\dim4$ 的子空间。则
+$$\operatorname{rank}(Q|_K)\ \ge\ 4-2\ =\ 2 .$$
+
+*证明*：对称双线性型的限制 $Q|_K$ 的**根**是 $K\cap K^\perp$。由非退化性 $\dim K^\perp=6-4=2$，故
+$\dim(K\cap K^\perp)\le2$，于是 $\operatorname{rank}(Q|_K)=4-\dim(K\cap K^\perp)\ge2$ ✓ $\square$
+
+**推论（判据坍缩）**：由 §29.2b 的分类，rank $\ge2$ 时 $a_0\in\sqrt I\iff a_0|_K=0$。而 $a_0|_K=0\iff a_0\in K^\perp=\operatorname{span}\{a_1,a_2\}$。于是
+$$\boxed{\ \text{在 }(2,4)\text{ 上：可行}\iff a_0\notin\operatorname{span}\{a_1,a_2\}\ }$$
+**即：$\mathbb P(K)\cap\operatorname{Gr}$ 上的"区分超平面"条件是自动的**——不需要检查 $a_0$ 是否在截面中消失，
+判据退化为**纯线性代数**。
+
+**机器核对**：
+- `c289`：3000 个随机 $(2,4)$ 实例，$\operatorname{rank}(Q|_K)$ 分布 $\{4:2967,\ 3:32,\ 2:1\}$——**无 rank 1、无 rank 0** ✓ 与命题一致；
+- `c288`：40 例上根式判据与暴力搜索 **0 不一致** ✓
+
+**注意**：这个坍缩是 $(2,4)$ **特有**的（$\dim K=4$、$K^\perp$ 只有 2 维）。对更大的 $(r,m)$，$K$ 的余维更大，$Q|_K$ 可能退化到 rank 1 甚至 0，负例就**真实存在**（§29.2b 的表就非空）。
+
