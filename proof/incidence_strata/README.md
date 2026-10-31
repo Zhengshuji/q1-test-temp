@@ -975,3 +975,36 @@ $$\mathcal F=\{W:\operatorname{div}(s_W)=d[\infty]\}=\operatorname{Gr}\cap\mathb
 - $\mathcal F$ 的**维数**与**不可约性**（定理 A 建议的下一步）：目前只有"局部闭"与"是 $\operatorname{Gr}\cap\mathbb P(K)$ 的开子集"；
 - $\mathcal F$ 的**分支**：$\operatorname{Gr}\cap\mathbb P(K)$ 可能可约（局部闭集不必不可约）。
 
+---
+
+## 28. 斜形式铅笔（QA22 Q7，Case II）——实验与结论
+
+### 28.1 表述
+
+$L\subseteq\Lambda^2V$、$A=L^\perp=\operatorname{span}\{\omega_0,\omega_1\}\subseteq\Lambda^2V^*$。则
+$$\mathbb P(L)\cap\operatorname{Gr}(2,V)=\{\text{同时对各 }\omega\in A\text{ 各向同性的 2-平面}\}.$$
+**不变量**：$\rho_{\mathrm{gen}}=\max_t\operatorname{rank}(Q_0+tQ_1)$、公共根 $K_A=\ker Q_0\cap\ker Q_1$、
+奇异参数 $\{t:\operatorname{rank}(Q_0+tQ_1)<\rho_{\mathrm{gen}}\}$（对 $n=4$ 就是 $\operatorname{pf}(Q_0+tQ_1)$ 的零点）。
+
+### 28.2 实验（`c286`，$n=4$、$\dim A=2$、30 个随机整数铅笔）
+
+| 观察 | 数据 |
+|---|---|
+| $\operatorname{rank}(Q\|_L)$ | 全为 **2 或 4**（$\dim L=3$ 时）|
+| **G3 退化（rank $=1$）** | **0 / 30** |
+| $\operatorname{pf}$ 次数分布 | 0：1 个；1：6 个；2：23 个 |
+| 公共根 $\dim K_A$ | 多为 0（个别 1）|
+
+### 28.3 结论（诚实版）
+
+$$\boxed{\ n=4\ \text{时余维 2 截面的 G3 完全由 }\S19\text{ 的 }\operatorname{rank}(Q\|_L)\text{ 判定；斜形式不变量没有提供新信息}\ }$$
+
+**为什么 $n=4$ 不够**：$G(2,4)\subset\mathbb P^5$ 只有一个 Plücker 二次型，所以"斜形式系统"与
+"$\mathbb P(L)$ 的单个二次型限制"是同一件事（$\S19$ 已解）。
+
+**$n\ge5$ 才是真正的新情形**（$G(2,n)$ 有 $\binom{n}{4}$ 个 Plücker 二次型），但那里
+1. 各向同性 2-平面的显式参数化困难；
+2. $\operatorname{span}(X)$ 不再由单个矩阵的秩决定。
+
+**状态**：$n\ge5$ 的斜形式铅笔 **未做**（需要更大的计算工具或代数几何定理）。这是 QA22 Q7 的**主要未落实部分**。
+
