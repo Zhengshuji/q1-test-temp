@@ -235,3 +235,22 @@ $$\rho\,r\,(m-r)^2\ <\ r(m-r)\iff \rho(m-r)<1,$$
 **结论**：§11 的化归（线性空间 ∩ Grassmannian）是**正确且更锋利**的表述，但它把困难集中到
 "线性空间是否含可分解张量"——一个经典但一般很难的问题。**线性铅笔是否诱导额外结构，仍是开放点。**
 
+### 11.3 R17 上的显式核算：次数 $D=1$，两条坏线的来源
+
+R17 的 $I_\lambda$（$\dim\mathcal V/S=2$、$H/S$ 基 $e_4,e_7,e_8$）：
+$$I_\lambda=\operatorname{span}(e_8-\lambda e_4)\ (\lambda\ne0),\qquad I_0=\operatorname{span}(e_7,e_8).$$
+一般部分有**次数 1** 的多项式基 $B(\lambda)=e_8-\lambda e_4$ ✓（与引理 10.2 的界 $\rho(m-r)=1\cdot2=2$ 相容）。
+
+**一般 $\lambda\ne0$**：$U=\mathbb Cu$ 要与 $I_\lambda$ 不交，$\iff u\not\propto(-\lambda,0,1)$ 对一切 $\lambda\ne0$
+$$\iff w_2\ne0 .$$
+（点 $(-\lambda,0,1)$ 随 $\lambda$ 描出**线 $w_2=0$** ✓）
+
+**例外 $\lambda=0$**：$U\cap I_0=0\iff u\notin\operatorname{span}(e_7,e_8)\iff w_1\ne0$ ✓
+
+$$\text{bad}=(w_2=0)\cup(w_1=0)$$
+
+与 [c267](../layer_program/c267_fiber_generic.py) 的实验（196 点里 49 个失败，恰在这两条线上）**完全一致**，也与命题 4 的"特殊 $\lambda$ 给超平面"分析一致 ✓
+
+**要点**：一般部分给的是**点族**（不是超平面族），所以不能直接用命题 3 的"$q_U$ 非零常数"判据——
+必须先分离一般部分与例外值（§10.2 的形态），这一点在 R17 上得到明确印证。
+
