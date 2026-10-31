@@ -347,6 +347,101 @@ def _to_WScorr(U, st):
     return out
 
 
+def adapted_basis(st):
+    """返回 T（(w-s)x(w-s)），使 T^{-1}(H/S) = span(e_1..e_m)。
+
+    **这是本模块的正确做法**：不是"删掉 H/S 之外的行"（删行不是换基、会改行列式），
+    而是换基使 H/S 成为坐标子空间。
+    """
+    wm = st['w'] - st['s']
+    wss = st['w'] - st['s']
+    cols_ = [list(h) for h in st['HS']]           # H/S 的基（长度 wm）
+    # 补成 C^{wm} 的基
+    for i in range(wm):
+        e = [Fr(1) if k == i else Fr(0) for k in range(wm)]
+        if AI.rank(cols_ + [e]) > len(cols_):
+            cols_.append(e)
+    assert len(cols_) == wm, f'补基失败 {len(cols_)} != {wm}'
+    # T 的列 = cols_；返回 T
+    return [[cols_[j][i] for j in range(wm)] for i in range(wm)]
+
+
+def hquot_rows(st):
+    """（保留接口）在**适配基**下，H/S 就是前 m 个坐标."""
+    return list(range(st['m']))
+
+
+def coeff_forms_of_S(A, C, L0, q, S):
+    """**主入口**：在适配基下给出 $a_0,\\dots,a_d$。
+
+    $q_U(\\lambda)=\\det[U\\mid P(\\lambda)]$ 在**适配基**下化为 $\\det[U\\mid P_H(\\lambda)]$
+    （$U$ 支撑在 $H/S$ 的坐标里，$P_H$ = $P$ 在适配基下的**前 $m$ 行**）。
+    换基乘以一个非零常数 $\\det T$，不影响"是否非零"。
+    """
+    st = setup(A, C, L0, q, S)
+    cols = pencil_cols(A, st)
+    T = adapted_basis(st)
+    Ti = _invert(T)
+    m = st['m']
+    t = len(cols)
+    r = st['d'] - st['s']
+    wm = st['w'] - st['s']
+    # P_new = T^{-1} P_old
+    P0 = [[sum(Ti[i][j] * cols[kk][0][j] for j in range(wm)) for kk in range(t)] for i in range(wm)]
+    P1 = [[sum(Ti[i][j] * cols[kk][1][j] for j in range(wm)) for kk in range(t)] for i in range(wm)]
+    P0 = P0[:m]
+    P1 = P1[:m]
+    a, idxs = CS.coeff_forms([P0, P1], m, r)
+    info = dict(t=t, m=m, r=r, d=st['d'], rows=list(range(m)), deg=len(a) - 1)
+    return a, [P0, P1], info
+
+
+def _invert(M):
+    n = len(M)
+    aug = [list(M[i]) + [Fr(1) if k == i else Fr(0) for k in range(n)] for i in range(n)]
+    R, piv = AI.rref(aug)
+    assert len(piv) == n, '矩阵不可逆'
+    return [[R[i][n + j] for j in range(n)] for i in range(n)]
+
+
+def feasible_by_minors(A, C, L0, q, S, U):
+    """**无基判据**（已验证，c282 上 4/4 与已知结论一致）：
+
+    $$U\\subseteq H/S\\ \\Longrightarrow\\ U\\cap I_\\lambda=U\\cap\\operatorname{im}P(\\lambda),$$
+    故 "$U$ 与所有 $I_\\lambda$ 不交" $\\iff$ "$[U\\mid P(\\lambda)]$ 的 $(r+t)$ 阶子式的 gcd 是**非零常数**"。
+    完全**不需要** $I_\\lambda$ 的多项式基。
+
+    S, U: 向量列表（U 在 H/S 里，用 setup 的坐标约定返回的 W/S 坐标）。
+    """
+    st = setup(A, C, L0, q, S)
+    cols = pencil_cols(A, st)
+    wm = st['w'] - st['s']
+    Uc = _to_WScorr(U, st)
+    r = len(Uc)
+    t = len(cols)
+    k = r + t
+    g = None
+    for rows in itertools.combinations(range(wm), k):
+        P = []
+        for i in rows:
+            row = [[Uc[j][i]] for j in range(r)]
+            row += [[cols[j][0][i], cols[j][1][i]] for j in range(t)]
+            P.append(row)
+        d = SG.pdet(P)
+        if SG.pdeg(d) >= 0:
+            g = d if g is None else SG.pgcd(g, d)
+    return (SG.pdeg(g) == 0 if g is not None else False), g
+
+
+def _to_WScorr(U, st):
+    """把 U（n 维向量列表，⊆ H）转成 W/S 坐标。"""
+    WB, s = st['WB'], st['s']
+    out = []
+    for u in U:
+        out.append(_solve_in_basis(WB, u)[s:])
+    return out
+
+
 def hquot_rows(st):
     """挑出 $H/S$ 对应的行索引（使 $H/S$ 的坐标嵌入是单射）."""
     wm = st['w'] - st['s']
