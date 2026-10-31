@@ -19,7 +19,7 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 
 | 编号 | 任务 | 为什么 | 现状 | 下一步 | 产物 |
 |---|---|---|---|---|---|
-| **A3-1** | $a_j(S)$ 对 $S$ 的显式依赖 | 判据是"$a_0\notin\operatorname{span}\{a_j\}$"，但 $a_j$ 依赖 $S$；不写出来就无法搜 $S$ | **降级为增强目标**（QA24）：不阻塞 A3-3/4；单行 Bézout 补全已实现（`poly_frame.py`）| 写出 $T_S,B_S,I_\lambda$ 关于 $S\in\operatorname{Gr}(s,D)$ 的公式，再算 $a_j(S)$ | `workspace/A3_basefamily/` |
+| **A3-1** | $a_j(S)$ 对 $S$ 的显式依赖 | — | ✅ **完成**：$a_j$ 由 $P$ 的 $H/S$ 行直接给出（A2 §33），80 个 $U$ 上 0 不一致 | 写出 $T_S,B_S,I_\lambda$ 关于 $S\in\operatorname{Gr}(s,D)$ 的公式，再算 $a_j(S)$ | `workspace/A3_basefamily/` |
 | **A3-2** | $\pi_S$ 的支配性 | 若 $\pi_S$ 支配，则"一般 $S$ 可行"⟹ 只需检验一个 $S$ | **首例**：第二实例 $q\le4$ 全不可行、$q_{\min}=5$（A2 §32）| 首选**显式有理截面**；否则 Jacobian 判据（专家 QA22 §3.3）| 同上 |
 | **A3-3** | $\exists S$ 的判定复杂度 | 这是 $q1$ 的实质 | **现在可做**（QA24 Q4）：用 Bézout 证书编码 minors-gcd | 先做小例子：$s=1$、$d$ 小，看是否是线性/半代数约束 | 同上 |
 | **A3-4a** | 基无关的有限编码（minors + Bézout） | 给复杂度分析一个明确靶子 | **优先** |
