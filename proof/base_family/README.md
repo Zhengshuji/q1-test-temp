@@ -638,3 +638,11 @@ theorem dim_TS_inter_BS_sub (T B : Submodule K W) :
 **仍未 Lean 化的语义一步**：第二项 $(T_S+B_S)/B_S$ 与 $\phi(S)=(A(S)+G)/G$ 的**同构**
 （需要"商之商"的 `LinearEquiv`，Mathlib 无现成名字）。它与 §24.2 记录的是同一个卡点。
 
+### 24.4 商之商：**仍未完成**（2026-10-31 深夜）
+
+尝试构造 $\\Phi:((M/S)/(G/S))\\to M/G$（用两次 \texttt{liftQ}）。已解决 \texttt{mk_eq_zero} 需显式传子模；
+**新卡点**：\texttt{Submodule.liftQ_apply} 与 \texttt{liftQ_apply_mk} **都不存在**（\texttt{simp} 无进展）。
+草稿在 \texttt{trash/lean_scratch/Q3_quotquot_wip.lean}。
+
+**下次**：先 \texttt{#check} 全部 \texttt{Submodule.liftQ*} 引理名，或用 \texttt{Quotient.lift} 直接构造。
+
