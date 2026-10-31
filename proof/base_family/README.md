@@ -279,3 +279,66 @@ $$A(S)=\operatorname{span}(e_8,e_7),\qquad A(S)\cap S=0\ \Longrightarrow\ k=2=s\
 **但**：$\mathcal B_{s,k}$ 是代数簇，随机/网格采样会**严重低估**可行集（CLAUDE §7 第 12 条：稀有/薄集不许采样）。
 这 147 个点只是纤维的一个网格，**不能**推断"一般层不可行"。正确做法是**符号求解** $(A)$ 在纤维上的解集。
 
+---
+
+## 17. 更正（QA19）：$k=r$ 时 $U=T_S$ 唯一——§16 的网格采错了对象
+
+**专家的定理**（QA19 §2）：若 $k=s=r$，则 $T_S\subseteq U$ 且 $\dim U=\dim T_S=r$ ⟹ $\boxed{U=T_S\text{ 唯一}}$。
+
+**我的 §16 实验错在哪**：我让 $U$ 跑遍 $\operatorname{Gr}(2,H/S)$ 的 147 个网格点，但**没有强制 $T_S\subseteq U$**——
+所以那 147 个点里绝大多数根本**不是容许的 $U$**。$(A)$ 拒绝 144 个，正是这个原因（不是"$(A)$ 强"，而是"$U$ 选错了"）。
+
+**正确的核算**（$S=\operatorname{span}(e_4,e_5)$、第三实例）：
+
+| 量 | 值 |
+|---|---|
+| $A(S)$ | $\operatorname{span}(e_8,e_7)$ |
+| $k=\dim T_S$ | **2** |
+| $T_S$ | $\operatorname{span}(e_8,e_7)$ |
+| $Z=S\oplus T_S$ | $\operatorname{span}(e_4,e_5,e_7,e_8)$（$\dim4$）|
+| $(A)$：$\operatorname{rank}[Z,AZR]=4/4$ | **True** ✓ |
+| $(S)$：gcd 次数 $=2$ | **False** ✗ |
+
+$$\boxed{\ \text{该 }S\text{ 代数可行（唯一 }U\text{ 就行）、但谱不可行}\ }$$
+
+**结论**：§16 的 "3/147" **作废**；正确说法是"该 $S$ 代数可行、谱不可行"。
+
+---
+
+## 18. $(k,\ell)$ 分层（QA19 §4，取代单一 $k$）
+
+**定义**：$\ell(S)=\operatorname{rank}(\phi|_S)$。**恒等式**：
+$$\boxed{\ \dim(T_S\cap B_S)=k-\ell\ }$$
+*证明*：$\pi:H/S\to H/G$ 的核是 $B_S$；$\pi|_{T_S}$ 的像是 $\phi(S)$（$\dim\ell$）⟹ 核 $=T_S\cap B_S$ 维数 $k-\ell$。$\square$
+
+**两级剪枝**：
+$$\boxed{\ k\le r\quad\text{且}\quad \ell=k\ }$$
+- $k>r$：$U$ 装不下 $T_S$ ⟹ 不可行；
+- $\ell<k$：$T_S\cap B_S\ne0$ ⟹ 任何 $U\supseteq T_S$ 都与 $B_S$ 相交 ⟹ 不可行；
+- $\ell=k$：普适障碍消失（但**不保证** $r$ 维延拓存在）。
+
+**分层**：$\mathcal B_{s,k,\ell}=\{S:\ k(S)=k,\ \operatorname{rank}(\phi|_S)=\ell\}$，且 $\ell\le k\le r$。
+
+### 18.1 $k=s=r$ 的精确判据（QA19 §2）
+
+$$T_S\cap B_S=0\iff \phi|_S\ \text{单射}\iff \operatorname{rank}(\phi|_S)=s .$$
+若 $\rho_\phi:=\operatorname{rank}\phi<s$：该层**为空**；若 $\rho_\phi\ge s$：代数可行集在 $\operatorname{Gr}(s,D)$ 中**非空开稠密**。
+
+**第三实例的审计**：$\rho_\phi=2\ge s=2$ ⟹ 按定理，该层应非空开稠密 ✓——与"唯一 $U=T_S$ 代数可行"**一致**，
+与 §16 的 3/147 **矛盾**（后者是采样错误）✓
+
+### 18.2 三个不同的集合（QA19 §4 Q3）
+
+| 集合 | 性质 |
+|---|---|
+| 固定秩层 $\mathcal B_{s,k}$ | 局部闭 |
+| $+$ 普适障碍消失（$\ell=k$）| 在上一层中**开**（等价于 $\operatorname{rank}(\phi|_S)=k$）|
+| 存在谱可行延拓 $U$ | 前两者的**投影**，只是**可构造**集，不必局部闭 |
+
+## 19. 固定平面障碍的推广（QA19 §3）
+
+定义 $E_\mu=\ker(A-\mu I)\cap G$。若 $S\cap E_\mu\ne0$，则 $A(S)\cap S\ne0$（取 $0\ne x\in S\cap E_\mu$，$Ax=\mu x\in S$）。
+维数强制：$s+\dim E_\mu>\dim G$ ⟹ 必有交。更一般地，任取 $A$-不变子空间 $P\subseteq G$，同样的维数论证适用。
+
+R17 的固定平面 $P=\operatorname{span}(e_5,e_6)$ 是 $\mu=1$ 的特征空间特例。
+
