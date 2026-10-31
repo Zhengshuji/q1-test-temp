@@ -578,3 +578,21 @@ $$k-\ell=\dim(A(S)\cap G)-\dim(A(S)\cap S)=\dim(T_S\cap B_S).$$
 **诚实评估**：本 campaign **未**发现反例，但也**未**在 $r\ge2$ 上找到谱正例。
 $r\ge2$ 的谱可行性仍**没有**正面实例——这是一个真实的空白（见 §12 的警告）。
 
+### 24.1 语义恒等式**已完成 Lean**（2026-10-31 晚）
+
+`A3sem.lean` 现在包含：
+
+| 引理 | 内容 |
+|---|---|
+| `inf_sup_of_le` | **模律**：$S\le G\Rightarrow(P\sqcup S)\sqcap G=(P\sqcap G)\sqcup S$ |
+| `finrank_map_mkQ` | $\dim\text{map}(\text{mkQ}\,q)\,p=\dim p-\dim(p\cap q)$ |
+| `finrank_TS_and_phi` | $k$ 与 $\ell$ 的同一公式 |
+| **`dim_TS_inter_BS_add`** | $\dim(T_S\cap B_S)+\dim\phi(S)=\dim T_S$ |
+
+**回归**：14 文件全部 OK ✓
+
+**注意**：`dim_TS_inter_BS_add` 的第三项写成了
+`map (mkQ (map (mkQ S) G)) (map (mkQ S) (map A S))`——即"先商 $S$、再商 $G/S$"的像。
+它在语义上等于 $\phi(S)=(A(S)+G)/G$（由模律保证），但**这个等式本身没有单独 Lean 化**；
+Lean 化的是**加性恒等式**（$\dim(T_S\cap B_S)+\dim(\text{像})=\dim T_S$）。
+

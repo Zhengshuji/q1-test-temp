@@ -50,3 +50,34 @@ theorem finrank_TS_and_phi (A : W →ₗ[K] W) (S G : Submodule K W) (hSG : S �
       ∧ Module.finrank K ↥(Submodule.map (Submodule.mkQ G) (Submodule.map A S))
         = Module.finrank K ↥(Submodule.map A S) - Module.finrank K ↥(Submodule.map A S ⊓ G) :=
   ⟨finrank_map_mkQ _ _, finrank_map_mkQ _ _⟩
+
+
+/-- 模律（$S\le G$ 时）：$(P\sqcup S)\sqcap G=(P\sqcap G)\sqcup S$. -/
+lemma inf_sup_of_le (P S G : Submodule K W) (h : S ≤ G) :
+    (P ⊔ S) ⊓ G = (P ⊓ G) ⊔ S := by
+  apply le_antisymm
+  · intro x hx
+    rw [Submodule.mem_inf] at hx
+    obtain ⟨hxPS, hxG⟩ := hx
+    obtain ⟨a, haP, b, hbS, rfl⟩ := Submodule.mem_sup.mp hxPS
+    have haG : a ∈ G := by
+      have h1 : a = (a + b) - b := by abel
+      rw [h1]
+      exact G.sub_mem hxG (h hbS)
+    exact Submodule.mem_sup.mpr ⟨a, ⟨haP, haG⟩, b, hbS, rfl⟩
+  · intro x hx
+    obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hx
+    rw [Submodule.mem_inf]
+    exact ⟨Submodule.mem_sup.mpr ⟨a, ha.1, b, hb, rfl⟩, add_mem ha.2 (h hb)⟩
+
+/-- **A3 语义恒等式**（加性形式）：
+$$\dim(T_S\cap B_S)+\dim\phi(S)=\dim T_S,$$
+其中 $T_S=(A(S)+S)/S$（作为 $W/S$ 的子模）、$B_S=G/S$、$\phi(S)=(A(S)+G)/G$.
+由 $T_S$ 与 $B_S$ 上应用 `finrank_inter_add_finrank_map_mkQ` 得到。 -/
+theorem dim_TS_inter_BS_add (A : W →ₗ[K] W) (S G : Submodule K W) (hSG : S ≤ G) :
+    Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (Submodule.map A S)
+        ⊓ Submodule.map (Submodule.mkQ S) G)
+      + Module.finrank K ↥(Submodule.map (Submodule.mkQ (Submodule.map (Submodule.mkQ S) G))
+          (Submodule.map (Submodule.mkQ S) (Submodule.map A S)))
+      = Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (Submodule.map A S)) :=
+  finrank_inter_add_finrank_map_mkQ _ _
