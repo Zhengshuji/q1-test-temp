@@ -183,3 +183,32 @@ $B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$ 时 $q_U$ 的 $\lambda^{Dr}$ 系数为 $
 **状态**：10.1、10.2、10.3 均为 [已证-纸面] 或 [已陈述-待证]（10.1 的模论部分用了 Quillen–Suslin，
 未形式化；10.2 是逻辑拆解）。
 
+## 11. A2.4：除子情形的系数方程（专家要求的"理解系数方程"）
+
+**设定**：常数秩情形（引理 10.1、10.2），$B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$，$D\le\rho(m-r)$，$\deg P=1$。
+$$q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_{j=0}^{Dr}\lambda^j\,q_{U,j},$$
+其中 $q_{U,j}$ 是 $U$ 的 $r$ 个列与 $B_0,\dots,B_D$ 的若干列组成的行列式之和。
+
+**可行判据**：
+$$\boxed{\ \exists U\in\operatorname{Gr}(r,H/S):\ q_{U,0}\ne0,\quad q_{U,j}=0\ (1\le j\le Dr).\ }$$
+
+**结构观察**：
+
+1. **对 $U$ 多线性**：每个 $q_{U,j}$ 是 $U$ 的 $r$ 个列的多线性函数；在 Plücker 坐标 $p_I(U)$ 下，
+   $q_{U,j}$ 是 $p_I$ 的**齐次线性函数**（因为 $\det[U\mid\cdot]$ 是 Plücker 坐标的线性组合）。
+   所以整个系统是 **Plücker 坐标上的线性方程组**（$Dr$ 个方程）**加一个非零条件**！
+
+2. **这是关键简化**：$\{U:q_{U,j}=0\ (j\ge1)\}$ 是 Grassmannian 的**线性截面**（它由 Plücker 坐标的线性方程给出，
+   定义了一个线性子空间 $\mathcal L\subseteq\mathbb C^{\binom{m}{r}}$），而可行性是
+   $$\exists\,p\in\mathcal L\setminus\{q_{U,0}=0\}\ \text{使得}\ p\ \text{是 Plücker 向量（可分解）}.$$
+   注意：Plücker 向量的可分解性是二次 Plücker 关系；所以这是"线性空间 ∩ Grassmannian ∩ 开集"的问题。
+
+3. **因此**：除子情形的可行性 = 一个**线性空间是否与 Grassmannian 相交于 $q_{U,0}\ne0$ 处**。
+   对 $r=1$：Grassmannian $=\mathbb P^{m-1}$，线性空间 = 射影子空间 ⟹ 就是命题 3 的线性代数 ✓
+   对 $r\ge2$：需要"线性空间 ∩ Grassmannian"的非空性——这是**经典的、且有算法的**问题
+   （线性空间与 Grassmannian 的交是"线性子空间里的可分解张量"问题）。
+
+**状态**：[已证-纸面]（第 1、2 点是行列式/Plücker 的线性代数；第 3 点是化归）。
+**下一步**：对 $r\ge2$，这个"线性空间 ∩ Grassmannian"问题是否有特殊结构（由线性铅笔诱导）——
+专家说这才是"要么揭示可解结构、要么暴露复杂度来源"的地方。
+
