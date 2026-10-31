@@ -254,3 +254,23 @@ $$\text{bad}=(w_2=0)\cup(w_1=0)$$
 **要点**：一般部分给的是**点族**（不是超平面族），所以不能直接用命题 3 的"$q_U$ 非零常数"判据——
 必须先分离一般部分与例外值（§10.2 的形态），这一点在 R17 上得到明确印证。
 
+### 11.4 对偶形式：共同补空间问题
+
+令 $W:=U^\perp\subseteq K^*$（$\dim m-r$）、$J_\lambda:=I_\lambda^\perp\subseteq K^*$（$\dim r$）。则
+$$U\cap I_\lambda=0\iff U^\perp+I_\lambda^\perp=K^*\iff W+J_\lambda=K^* .$$
+于是除子情形等价于：
+
+$$\boxed{\ \text{是否存在 }(m-r)\text{ 维的 }W,\ \text{使 }W+J_\lambda=K^*\ \text{对一切 }\lambda\ ?\ }$$
+
+即**一族 $r$ 维子空间 $\{J_\lambda\}_{\lambda\in\mathbb C}$ 是否有共同补空间**（"common complement" 问题）。
+$\{J_\lambda\}$ 是一条**有理曲线**（线性铅笔的对偶像），不是任意族。
+
+**已知的两端**：
+- 若 $\dim\operatorname{span}_\lambda J_\lambda\le m-r$：可取 $W\supseteq(\operatorname{span}J_\lambda)^\perp$ ⟹ 可行 ✓
+- 若某个 $J_\lambda$ 已经是 $K^*$（$c_\lambda\le0$）：不可行 ✓
+
+**中间（除子情形）**：需要"共同补空间存在性"的判据。这与经典文献（如"Forney 的 common complements"、
+"子空间族的横截性"）相邻，但是否有可判定判据**未定**。
+
+**状态**：[已证-纸面]（等价变换）；**判据未定**。
+
