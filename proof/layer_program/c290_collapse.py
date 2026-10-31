@@ -51,35 +51,35 @@ def random_skew(m, rng):
 
 
 def sample_points(forms, m, rng, nsamp=400):
-    """采样 X 的点（Plücker 向量）。"""
+    """采样 X 的点（Plücker 向量）。
+
+    **构造性改进**：对每个 u，不只取一个 v，而是取**整个** $V_u=\\bigcap_i\\ker\\omega_i(u,\\cdot)$
+    的基（维数 $\\ge m-D$），把所有 $u\\wedge v_j$ 都加入。这样每个 u 贡献 $m-D$ 个方向，
+    而不是 1 个 ⟹ 低维情形也能张满。
+    """
     pts = []
     for _ in range(nsamp):
         u = [Fr(rng.randint(-3, 3)) for _ in range(m)]
         if all(x == 0 for x in u):
             continue
-        # 方程：对每个 form，sum_j form[i][j] u[j] v[i] 的反对称配对 -> 线性方程 in v
         eqs = []
         for F in forms:
-            row = [sum(F[i][j] * u[j] for j in range(m)) for i in range(m)]  # (F u)_i
-            # ω(u,v) = sum_i row_i v_i
+            row = [sum(F[i][j] * u[j] for j in range(m)) for i in range(m)]
             eqs.append(row)
         ker = AI.nullspace(eqs) if eqs else [[Fr(1) if i == k else Fr(0) for k in range(m)] for k in range(m)]
-        if len(ker) < 1:
-            continue
-        # 组合系数**每点抽取一次**（旧版在每个 i 上重抽 ⟹ v 不在 ker 里，已修）
-        coefs = [Fr(rng.randint(-2, 2)) for _ in range(len(ker))]
-        v = [sum(coefs[t] * ker[t][i] for t in range(len(ker))) for i in range(m)]
-        if all(x == 0 for x in v):
-            continue
-        p = plucker(u, v, m)
-        if all(x == 0 for x in p):
-            continue
-        # CLAUDE.md 7.21：先 assert 基本不变量（点必须在 L 里！）
-        for F in forms:
-            a = [F[i][j] for (i, j) in pairs(m)]
-            assert sum(a[k] * p[k] for k in range(len(p))) == 0, (
-                f"采样点不在 L 中：a·p = {sum(a[k]*p[k] for k in range(len(p)))}")
-        pts.append(p)
+        for base in ker:                      # 整个 V_u 的**每个**基向量
+            v = list(base)
+            if all(x == 0 for x in v):
+                continue
+            p = plucker(u, v, m)
+            if all(x == 0 for x in p):
+                continue
+            # CLAUDE.md 7.21：先 assert 基本不变量（点必须在 L 里！）
+            for F in forms:
+                a = [F[i][j] for (i, j) in pairs(m)]
+                val = sum(a[k] * p[k] for k in range(len(p)))
+                assert val == 0, f"采样点不在 L 中：a·p = {val}"
+            pts.append(p)
     return pts
 
 
@@ -88,7 +88,7 @@ def main():
     print("坍缩问题：span(X) 的下界 vs dim L = C(m,2) − D\n")
     print(f"{'m':<4}{'D':<4}{'dim L':<8}{'样本点':<7}{'span 下界':<10}结论")
     for m in (4, 5, 6):
-        for D in (1, 2, 3):
+        for D in range(1, m):
             forms = [random_skew(m, rng) for _ in range(D)]
             pts = sample_points(forms, m, rng, nsamp=300)
             if not pts:
