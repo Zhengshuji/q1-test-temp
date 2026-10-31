@@ -2,6 +2,14 @@
 
 > 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md)**。
 
+
+> **2026-11-01 更新（A3 阶段）**：见 [workspace/A3_basefamily/README.md](workspace/A3_basefamily/README.md)。
+> - **A3 主线**：`q1 = A2（固定 S）+ A3（∃S）`；A2 已基本收尾，A3 是唯一实质空白。
+> - **唯一可信的 A3 结论**：第二实例在 $q\le4$ 上无可行 $S$ ⟹ $q_{\min}=5$（用**直接枚举 + spectral_gcd** 得到）。
+> - **已撤回**：系数判据 $a_0\notin\operatorname{span}\{a_j\}$（缺可分解性，即 G3）；"可行 $S$ 集是 Zariski 开"（只能主张 constructible）。
+> - **中心问题**：在 $\mathrm{DEC}(q)$ 的 $K_S$ 上是否总有 $D(K_S)=K_S$（= G3 是否自动成立）。
+> - **工作路径约定**（2026-11-01）：`workspace/` 是工作路径（WIP 脚本、任务笔记），`proof/` 等是归档（只在验证后写入）。
+
 ---
 
 ## 1. 结论一句话
