@@ -1249,3 +1249,43 @@ $$oxed{\ 	ext{第二实例在 } q=4 	ext{ 上对	extbf{所有} } S\subseteq D 	
 $S$ **确实**要搜：至少第二实例在 $q\le4$ 上没有"随便哪个 $S$ 都行"这回事。
 但同时 $q=4$ 的**完整**覆盖给出了一个真正的 $q_{\min}$——这是项目第一次算出具体实例的最小阶。
 
+---
+
+## 33. $a_j(S)$ 的显式算法——**不需要多项式标架**（A3-1 完成，2026-10-31）
+
+### 33.1 关键观察
+
+$U\subseteq H/S$（A2 的可容许约束）⟹ 在 $[U\mid P(\lambda)]$ 的极大子式里，**只有取 $H/S$ 的那些行才可能非零**
+（其余行的 $U$ 列为零）。所以
+
+$$q_U(\lambda)=\det\big[U\mid P_H(\lambda)\big]=\sum_{j}\lambda^j\langle a_j,p_U\rangle,$$
+
+其中 $P_H$ 是 $P(\lambda)$ 限制到 $H/S$ 的 $m$ 行（$m=\dim H/S$，列数 $t=m-r$）。
+
+$$\boxed{\ \text{谱可行}\iff a_0\notin\operatorname{span}\{a_1,\dots,a_d\}\ }$$
+
+**这完全绕开了 QA24 的多项式基障碍**：不需要 $I_\lambda$ 的标架，因为判据直接用 $P_H$。
+
+### 33.2 实现与验证
+
+`tools/verification/coeff_of_S.py` 的 `coeff_forms_of_S`：算出 $a_j$（用 `coeff_space.coeff_forms` 于 $[P_0,P_1]$）。
+
+**c282 实例**（$m=4$、$r=1$、$t=3$）：$\deg q_U=3$，扫 $H/S$ 的 80 个格点 $U$：
+
+| 判据 | 结果 |
+|---|---|
+| 直接判据（gcd of minors，`feasible_by_minors`）| 可行 **2** 个 |
+| 系数判据（$a_0\notin\operatorname{span}\{a_j\}$）| 与之**0 不一致** ✓ |
+
+### 33.3 与 QA24 的关系
+
+- QA24 的 Smith/Hermite 框架：**对固定 $S$ 构造 $I_\lambda$ 的标架**——仍是对的，但**判据不需要它**；
+- QA24 的 Bézout 证书（A3-4a）：仍然有用（它把 gcd 条件变成有限方程），但**系数形式更直接**；
+- QA24 强调的"固定 $S$ 有框架 $\not\Rightarrow$ 对 $S$ 统一框架"——**现在不再阻塞**，因为 $a_j$ 可以直接由 $P_H$ 给出，
+  而 $P_H$ 对 $S$ 的依赖是**显式的**（$S$ 只进入 $W/S$ 与 $H/S$ 的坐标选择）。
+
+### 33.4 仍未解决
+
+- $a_j(S)$ 作为 $S$ 的函数的**显式代数形式**（$S$ 变时坐标基也变，需要写成 Plücker 坐标的多项式）；
+- 秩跳变（$I_\lambda$ 维数随 $\lambda$ 变）时 $t$ 可能变——本节的 $P_H$ 恒有 $t$ 列，但 $\operatorname{rank}P_H(\lambda)$ 可能降。
+

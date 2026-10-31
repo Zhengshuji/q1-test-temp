@@ -340,11 +340,36 @@ def _to_WScorr(U, st):
     return out
 
 
-def coeff_forms_of_S(A, C, L0, q, S):
-    """**未完成**：把判据写成线性系数空间 $a_j$。
+def hquot_rows(st):
+    """挑出 $H/S$ 对应的行索引（使 $H/S$ 的坐标嵌入是单射）."""
+    wm = st['w'] - st['s']
+    m = st['m']
+    rows = []
+    for i in range(wm):
+        if AI.rank([[h[k] for k in rows + [i]] for h in st['HS']]) > len(rows):
+            rows.append(i)
+        if len(rows) == m:
+            break
+    return rows
 
-    卡点：$a_j$ 必须是 $\\Lambda^r$ 上的**线性**形式，而 $\\det[U\\mid P(\\lambda)]$ 对 $U$ 的 Plücker
-    坐标**不是线性**的；要回到线性必须商掉 $I_\\lambda$ 的生成元，即需要**多项式基**
-    （清分母不够，见模块头）。
+
+def coeff_forms_of_S(A, C, L0, q, S):
+    """**主入口（已完成，2026-10-31）**：直接给出 $a_0,\\dots,a_d$。
+
+    **关键**：$U\\subseteq H/S$ ⟹ 只有 $P$ 的 $H/S$ 行存活 ⟹
+    $$q_U(\\lambda)=\\det[U\\mid P_H(\\lambda)]=\\sum_j\\langle a_j,p_U\\rangle\\lambda^j,$$
+    **不需要 $I_\\lambda$ 的多项式标架**（QA24 的多项式基障碍被绕开）。
+
+    判据（$\\S25$ 定理 B）：可行 $\\iff a_0\\notin\\operatorname{span}\\{a_1,\\dots,a_d\\}$。
     """
-    raise NotImplementedError('需要多项式核基（幺模列消元）；见模块头的卡点说明')
+    st = setup(A, C, L0, q, S)
+    cols = pencil_cols(A, st)
+    rows = hquot_rows(st)
+    m = st['m']
+    t = len(cols)
+    r = st['d'] - st['s']
+    P0 = [[cols[j][0][i] for j in range(t)] for i in rows]
+    P1 = [[cols[j][1][i] for j in range(t)] for i in rows]
+    a, idxs = CS.coeff_forms([P0, P1], m, r)
+    info = dict(t=t, m=m, r=r, d=st['d'], rows=rows, deg=len(a) - 1)
+    return a, [P0, P1], info
