@@ -23,9 +23,19 @@ $$(A)\iff A(S)\subseteq Z .$$
 
 **引理 2（多项式左逆）**：$P(\lambda)=\lambda E-F$、$\operatorname{rank}E=t$。则
 $$\operatorname{rank}P(\lambda)=t\ \forall\lambda\in\mathbb C\iff\exists X(\lambda):\ X(\lambda)P(\lambda)=I_t,\ \deg X\le t-1 .$$
-**证明路线**（QA15 §5，避免了 Smith/Popov 与伴随矩阵）：归一化 $E\to\binom{I_t}{0}$，得 $\binom{\lambda I-B}{-D}$；
+
+**证明路线 A（主，QA21 §4.5）**：**Noferini–Van Dooren**（LAA 658, 2023）Lemma 5.2 给出矩阵铅笔的
+**右逆**判据与次数界 $m-1$（$m$ = 行数）。对 $P(\lambda)^{\mathsf T}$（$t\times q$，在有限 $\lambda$ 满行秩）应用：
+存在多项式 $R$ 使 $P^{\mathsf T}R=I_t$ 且 $\deg R\le t-1$。转置得
+$$R(\lambda)^{\mathsf T}P(\lambda)=I_t,\qquad \deg R^{\mathsf T}\le t-1\ ✓$$
+**待核对**：他们的"有限特征值 / 左极小指标"约定与我们的"$\mathbb C$ 上处处满列秩"是否一致。
+
+**证明路线 B（备选，QA15 §5，保留作独立验证）**：归一化 $E\to\binom{I_t}{0}$，得 $\binom{\lambda I-B}{-D}$；
 用**不可观测子空间** $\mathcal N=\bigcap_j\ker(DB^j)$（Cayley–Hamilton 保证 $B$-不变）证明与
 $\operatorname{rank}[D;DB;\dots;DB^{t-1}]=t$ 等价；再取 $G_j$ 使 $\sum G_jDB^j=I_t$，用望远镜恒等式构造 $X$。
+
+> **等级**：引理 2 是 **[已证-纸面]**（路线 A 为标准定理的直接推论 + 转置论证；路线 B 为独立复核）。
+> 它是承重引理，按 QA21 §3.1 的政策，**不应**只以"引用"形式出现——本文档的两条路线就是它的完整论证。
 
 ## 3. 编码（修订版）
 

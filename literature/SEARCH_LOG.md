@@ -118,3 +118,15 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 
 **可再查的方向**：`linear relation pencil common complement`、`Kronecker canonical form feedback`、
 `subspace family transversal dimension count rational normal curve`。
+## 2026-10-31 · QA21 提供的文献（专家给出，未逐篇核验）
+
+| 主题 | 文献 | 用途 |
+|---|---|---|
+| 线性截面 / G3 | Harris《Algebraic Geometry: A First Course》；Eisenbud《Commutative Algebra》；Cox–Little–O'Shea《Ideals, Varieties, and Algorithms》；Aprodu–Spiridon, *Linear Sections of Grassmannians and Resonance of Vector Bundles* (2025) | $(\sqrt I)_1$ 判定 span(X) |
+| Schubert 覆盖 | Abdelkerim–Coskun, *Parameter spaces of Schubert varieties in hyperplane sections of Grassmannians*, JPAA 216 (2012) 800–810 | 除子情形 |
+| 共同补空间 | Clark–Shekhtman, LMA 49 (1995) 1–13；PAMS 125 (1997) 251–254（有限族最小 $k(n-k)+1$）| 对照：我们的问题是**无限族** |
+| ∃R 硬度 | Kim–de Mesmay–Miltzow, *Representing Matroids over the Reals is ∃R-complete*, DMTCS 26:2 (2024)（含秩 3）| 潜在 gadget 源 |
+| 铅笔次数界 | Forney, SIAM J. Control 13 (1975) 493–520；Noferini–Van Dooren, LAA 658 (2023) 86–115, Lemma 5.2 | 替代 PBH 的左逆次数界 |
+
+**用法**：Noferini–Van Dooren Lemma 5.2 已写入 [proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md) 的路线 A；
+其余为待读。**注意**：专家提醒 matroid 可实现性**不直接**给出 DEC(q) 的硬度（须保持铅笔结构）。
