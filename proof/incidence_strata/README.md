@@ -56,20 +56,21 @@ $$\dim\Sigma_\lambda+1\ \le\ r(m-r)-(m-r-t+1)+1\ <\ r(m-r).$$
 - R17（$m=3$、$r=1$、$t=2$，即 $m=r+t$）：坏集是**两条线**（真子集）⟹ 可行；
 - 核情形：整个纤维坏 ⟹ 不可行（命题 1）。
 
-### 4.1 $r=1$ 的化归（纸面）
+### 4.1 $r=1$ 的化归（纸面，**2026-10-31 更正**）
 
-$U=\operatorname{span}(u)$。对固定 $\lambda$，坏条件 $u\cap\operatorname{im}P(\lambda)\ne0$ 由**一个线性形式**给出：
-取 $\operatorname{im}P(\lambda)$ 的 $t$ 个基向量，$\mathbb P(\operatorname{im}P(\lambda))$ 是零化它们的线性形式 $f_\lambda$ 的零点集
-（$f_\lambda$ 由 $P(\lambda)$ 的极大子式给出，对 $\lambda$ 是多项式，次数 $\le t$）。于是
+$U=\operatorname{span}(u)$。对固定的 $\lambda$，坏条件是 $U\cap\operatorname{im}P(\lambda)\ne0$，即**直线 $u$ 落在子空间 $\operatorname{im}P(\lambda)$ 内**：
+$$\text{bad}(u,\lambda)\iff u\in\mathbb P\big(\operatorname{im}P(\lambda)\cap H/S\big).$$
+所以
+$$\boxed{\ \text{bad}\ =\ \bigcup_{\lambda\in\mathbb C}\ \mathbb P\big(\operatorname{im}P(\lambda)\cap H/S\big)\ \subseteq\ \mathbb P(H/S)\ }$$
+每个 $\mathbb P(\cdot)$ 是维数 $\le t-1$ 的射影子空间（因为 $\dim\operatorname{im}P(\lambda)\le t$）；$\lambda$ 是单参数族。
 
-$$\text{bad}(u)\iff \exists\lambda:\ f_\lambda(u)=0\iff p_u(\lambda):=f_\lambda(u)\ \text{有根}.$$
+> **更正**：上一版把坏条件写成"单个线性形式 $f_\lambda(u)=0$"，这**只在 $\operatorname{rank}P(\lambda)=m-1$（超平面）时成立**；
+> 一般情形坏集是**射影子空间**（$t<m-1$ 时维数更低），不是超曲面。
 
-$$\boxed{\ \text{可行}\iff p_u(\lambda)\ \text{是非零常数（在 } \lambda \text{ 上）}\ }$$
+**与命题 2 的关系**：命题 2 说每个 $\Sigma_\lambda$ 余维 $\ge2$ 时并集不大；$r=1$ 且 $t=m-1$ 时 $\operatorname{im}P(\lambda)$ 是超平面，
+坏集才退化为"超平面族"——这正是 R17 的情形（$m=3,t=2$，每个 $\mathbb P$ 是直线，两条线）。
 
-即：可行集 = $\{u:\ p_u\ \text{的各 }\lambda^j\ (j\ge1)\ \text{系数为零，且常数项}\ne0\}$。
-这些系数是 $u$ 的多项式（次数 $\le t\cdot t$），所以这是**多项式条件**，不是线性的。
-
-**验证状态**：R17 上与该判据一致（坏线 $w_1=0$、$w_2=0$ 正是 $p_u$ 退化/有根的两条线）；**尚未做系统的机器核对**。
+**验证状态**：R17 上坏集 = 两条线 ✓（[c267](../layer_program/c267_fiber_generic.py)）；一般判据**尚未**机器核对。
 
 ## 5. 验证记录
 
