@@ -623,3 +623,18 @@ theorem dim_TS_inter_BS_semantic (A : W →ₗ[K] W) (S G : Submodule K W) (h : 
 **现状**：已有 `dim_TS_inter_BS_add`（加性形式，Lean ✓）；**减法形式与语义识别未 Lean 化**。
 **下次尝试**：搜 `Submodule.quot*` 系列，或直接构造 `LinearEquiv`（用 `Quotient.lift` 两次）。
 
+### 24.3 减法形式已完成（2026-10-31 深夜）
+
+`A3sem.lean` 新增：
+
+```lean
+theorem dim_TS_inter_BS_sub (T B : Submodule K W) :
+    finrank (T ⊓ B) = finrank T - finrank (Submodule.map (Submodule.mkQ B) T)
+```
+
+即 **$\dim(T\cap B)=\dim T-\dim\bigl((T+B)/B\bigr)$**——把加性形式中的"像"移到右边。
+**回归 14 文件全绿** ✓
+
+**仍未 Lean 化的语义一步**：第二项 $(T_S+B_S)/B_S$ 与 $\phi(S)=(A(S)+G)/G$ 的**同构**
+（需要"商之商"的 `LinearEquiv`，Mathlib 无现成名字）。它与 §24.2 记录的是同一个卡点。
+
