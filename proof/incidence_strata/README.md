@@ -1484,3 +1484,20 @@ $$q_U(\lambda)=\omega(p_U\wedge b(\lambda))=\sum_j\lambda^j\,\omega(p_U\wedge b_
 $$\boxed{\ \text{在 }\mathrm{DEC}(q)\text{ 构造给出的 }K_S\text{ 上，是否总有 }D(K_S)=K_S\ ?\ }$$
 若不成立，是否至少有 $a_0(S)\notin D_{\mathrm{adm}}(K_S)^\perp$？——这**就是 G3**，现在与 A3 合并。
 
+---
+
+## 39. **更正**：单行列式判据的适用条件（分支 4 发现，2026-11-01）
+
+$[U\mid P(\lambda)]$ 是 $(w-s)\times(r+t)$ 矩阵。**只有当 $r+t=w-s$（方阵）时**，
+"一个行列式"才等价于"全部极大子式"。此前（§33–§38）用的 $r+t=m=\dim(H/S)$ **不是**这个条件。
+
+$$\boxed{\ \text{正确判据}=\gcd\ \text{of all }(r+t)\text{-minors（§27 的 `feasible_by_minors`）}；\ 单行列式只在 }r+t=w-s\text{ 时够.}\ }$$
+
+**c282 的检验**：$r+t=1+3=4$、$w-s=5$ ⟹ 非方阵（5 个极大子式）；单行列式判据在那 80 个点上
+"碰巧"与直接判据一致（其余子式冗余），但**一般情形不保证**。
+
+**这是 §33–§38 那串错误的又一个来源**，与可分解性（QA25）**独立**。
+
+**adapted basis**：`coeff_of_S.adapted_basis` 已验证（c282 上 $T^{-1}(H/S)=\operatorname{span}(e_1..e_m)$ ✓，
+脚本 `workspace/A3_basefamily/scripts/verify_adapted_basis.py`）。
+
