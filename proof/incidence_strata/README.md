@@ -936,3 +936,42 @@ $$a_0=a_1+a_2,\qquad K=\ker a_1\cap\ker a_2=\operatorname{span}(1,0,1),\qquad a_
 **诚实说明**：本扫描只判"存在性"，**没有**算 $d_{\mathrm{spec}}$ 与 $d_{\mathrm{image}}$——
 这两项是 QA22 明确要求的，仍待实现。
 
+---
+
+## 27. 定理 A：仿射有理曲线补空间定理（完整表述 + 机器核对）
+
+### 27.1 陈述
+
+设 $f:\mathbb P^1\to\operatorname{Gr}(r,V)$ **非常值**、Plücker 次数 $d>0$；$\mathcal E$ 是 tautological 丛的拉回，
+$\mathcal L=\det(\mathcal E)^*$（次数 $d$）。对 $W\in\operatorname{Gr}(m-r,V)$ 记
+$$s_W(\lambda)=\det[W\mid B(\lambda)]$$
+（仿射坐标下的多项式，$\deg\le d$；$B$ 是 $f$ 的多项式基）。
+
+**定理 A1（$\mathbb P^1$）**：每个 $W$ 都在 $\mathbb P^1$ 的某点失败：
+$$\forall W\ \exists t\in\mathbb P^1:\ s_W(t)=0 .$$
+*证明*：$s_W$ 是 $\mathcal L$ 的截面，$\deg\mathcal L=d>0$；非零截面必为零点，零截面处处为零。$\square$
+
+**定理 A2（$\mathbb A^1$）**：$W$ 在 $\mathbb A^1$ 上可行（补所有 $f(\lambda)$，$\lambda\in\mathbb C$）$\iff$
+$$\boxed{\ s_W\ \text{是非零常数}\iff \operatorname{div}(s_W)=d[\infty]\ }$$
+*证明*：$s_W$ 无有限根 $\iff$ 非常数（非常数多项式在 $\mathbb C$ 上有根）$\iff$ 非零常数；而由 A1，零点必须全在 $\infty$，
+即 $\operatorname{div}(s_W)=d[\infty]$ ✓ $\square$
+
+**定理 A3（$\mathcal F$ 的结构，常数秩情形）**：
+$$\mathcal F=\{W:\operatorname{div}(s_W)=d[\infty]\}=\operatorname{Gr}\cap\mathbb P(K)\setminus\mathbb P(\ker a_0),\qquad K=\bigcap_{j\ge1}\ker a_j,$$
+其中 $s_W(\lambda)=\sum_j\langle a_j,p_W\rangle\lambda^j$。**$\mathcal F$ 是局部闭的**（开于闭的线性截面 $\operatorname{Gr}\cap\mathbb P(K)$ 中）。
+
+### 27.2 机器核对（`c287`，两条曲线）
+
+| 曲线 | $d$ | $\mathbb A^1$ 可行的 $W$ | $\mathbb P^1$ 上"无失败"的 $W$ | 仿射可行但不在 $\infty$ 失败 |
+|---|---|---|---|---|
+| 二次 $\operatorname{span}\{(1,0,0,\lambda),(0,1,\lambda,0)\}$ | 2 | **368** / 6240 | **0** ✓ | **0** ✓ |
+| 三次 $\operatorname{span}\{(1,0,0,\lambda^2),(0,1,\lambda,0)\}$ | 3 | **240** / 6240 | **0** ✓ | **0** ✓ |
+
+两个方向上都没有反例：**仿射可行 $\iff$ 非零常数**，且**所有** $W$ 都在 $\mathbb P^1$ 的某点失败
+（仿射可行的那些，失败点全在 $\lambda=\infty$）。
+
+### 27.3 未解决
+
+- $\mathcal F$ 的**维数**与**不可约性**（定理 A 建议的下一步）：目前只有"局部闭"与"是 $\operatorname{Gr}\cap\mathbb P(K)$ 的开子集"；
+- $\mathcal F$ 的**分支**：$\operatorname{Gr}\cap\mathbb P(K)$ 可能可约（局部闭集不必不可约）。
+
