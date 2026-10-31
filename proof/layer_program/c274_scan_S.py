@@ -38,9 +38,8 @@ def intersect_basis(cols1, cols2):
         row = [allc[j][i] for j in range(n1)]
         row += [-allc[n1 + k][i] for k in range(len(cols2))]
         M.append(row)
-    Mt = [[M[i][j] for i in range(N)] for j in range(len(M[0]))]
     out = []
-    for v in AI.nullspace(Mt):
+    for v in AI.nullspace(M):
         w = [sum(v[j] * cols1[j][i] for j in range(n1)) for i in range(N)]
         if any(x != 0 for x in w):
             out.append(w)
