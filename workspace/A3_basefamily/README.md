@@ -307,7 +307,7 @@ $$\exists u:\ \underbrace{(A)(u)}_{\text{二次}}\ \wedge\ \underbrace{(S)(u)}_{
 **脚本**：[`scripts/c300_g3_check.py`](scripts/c300_g3_check.py)（选 $h-v\ge2$、$r=2$ 的随机实例，
 枚举可容许 $U\in\operatorname{Gr}(2,E)$、过滤 $p_U\in K_S$、算 $\dim D_{\mathrm{adm}}$ 与 $\dim K_S$）。
 
-**结果**（19 个 (实例,$S$)）：
+**结果**（共 58 个 (实例,$S$)；只列代表性几例）：
 
 | 现象 | 例 |
 |---|---|
@@ -319,11 +319,11 @@ $$\boxed{\ \text{否：}D_{\mathrm{adm}}(K_S)\subsetneq K_S\ \text{确实会发�
 ⟹ **线性判据（$a_0\notin\operatorname{span}\{a_j\}$）在 $\mathrm{DEC}(q)$ 的结构下没有一般依据**，
 与 QA25 的判断一致。
 
-**但**：在这些样本里**没有出现假阳性**——因为 $a_0\in\operatorname{span}\{a_j\}$ 恰好也成立，
-所以两种判据给出相同结论。要得到真正的假阳性需要 $D_{\mathrm{adm}}<K_S$ **且** $a_0\notin\operatorname{span}\{a_j\}$；
-未在随机样本里找到（下一步：**定向构造**）。
+**但**：在 58 个样本里**没有出现假阳性**——每逢 $D_{\mathrm{adm}}<K_S$，都有 $a_0\in\operatorname{span}\{a_j\}$，
+两种判据给出相同结论。真正的假阳性需要 $D_{\mathrm{adm}}<K_S$ **且** $a_0\notin\operatorname{span}\{a_j\}$；
+随机搜索 58 例未找到（**下一步：定向构造**——例如从 $a_0$ 与 $\{a_j\}$ 的线性关系入手反推实例）。
 
-**结论的等级**：`[精确验证 19/19]`——**不是证明**；但它足以否证"$D(K_S)=K_S$ 恒成立"这一猜想
+**结论的等级**：`[精确验证 58/58]`——**不是证明**；但它足以否证"$D(K_S)=K_S$ 恒成立"这一猜想
 （一个反例即可，而这里有多个）。
 
 ### 2026-11-01（分支 1，A-2 收尾）：$(A)$ 的**实例级刻画**与一个结构事实
