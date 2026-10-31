@@ -609,3 +609,39 @@ Noferini–Van Dooren（LAA 658, 2023）Lemma 5.2：$m\times n$ 铅笔的右逆�
 对 $P(\lambda)^{\mathsf T}$ 应用后转置，得 $R(\lambda)^{\mathsf T}P(\lambda)=I_t$ 且 $\deg\le t-1$ ✓
 ——**直接**给出左逆证书，无需从 PBH 可观测性重建。**待核对其"有限特征值/左极小指标"约定**。
 
+---
+
+## 19. G3 在 $(r,m)=(2,4)$ 上的**完全解决**（2026-10-31，QA21 里程碑 2）
+
+**设定**：$\operatorname{Gr}(2,4)\subset\mathbb P^5$，Plücker 关系是**单个**二次型
+$$Q=p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}.$$
+$L$ 由 $E$ 条线性条件切出，$X=L\cap Q$。把 $Q|_L$ 极化得对称矩阵 $M$（$\dim L\times\dim L$，精确有理算术）。
+
+### 19.1 分类（纸面 + `c278` 核对）
+
+| $\operatorname{rank}M$ | $X$ | $\operatorname{span}(X)$ | 判据 |
+|---|---|---|---|
+| $0$ | $X=L$（$L$ 整条落在 Grassmannian 里）| $L$ | $q_0|_L\ne0$（线性代数）✓ |
+| $1$ | $Q|_L=\ell^2$ ⟹ $X=\{\ell=0\}$（$L$ 中的超平面）| $\ker\ell\subsetneq L$ | $q_0|_{\ker\ell}\not\equiv0\iff q_0\notin\operatorname{span}\{\ell\}$（线性代数）✓ |
+| $\ge2$ | 真二次超曲面 | $L$ | $q_0\notin\operatorname{span}\{c_j\}$ ✓ |
+
+$$\boxed{\ \text{在 }(2,4)\text{ 上，G3 \textbf{不}是障碍：三类的 }\operatorname{span}(X)\text{ 都可精确算出（线性代数）}\ }$$
+
+### 19.2 退化何时发生（`c278`，40 例/每个 $E$）
+
+| $E$（线性条件数）| 射影 $\dim L$ | 随机样本中 $\operatorname{rank}M=1$ 的个数 |
+|---|---|---|
+| 1 | 4 | 0 |
+| 2 | 3 | 0 |
+| 3 | 2 | 0 |
+| 4 | 1 | **1/40** |
+| 5 | 0 | （$L$ 是点，$X=L$ 或 $\varnothing$，无退化）|
+
+**结论**：退化**只**在 $E\ge\dim\operatorname{Gr}=4$ 时出现——与 §16 的推断一致 ✓，且此时**可精确判定**（秩 1 的对称矩阵）。
+
+### 19.3 这改变了 A2 的结论
+
+- 上一版把 G3 列为"薄集、**未解**"；现在：**$(2,4)$ 上 G3 已解**（判据仍是线性代数，只是要先把 $Q|_L$ 的秩算出来）；
+- **仍未解**：$(r,m)$ 更大、Plücker 关系多于一个二次型的情形（如 $(2,5)$ 有三个二次型），
+  此时"$X$ 的张成"不再由单个矩阵的秩决定，需要 Gröbner/根式成员判定。
+
