@@ -72,6 +72,26 @@ $$\boxed{\ \text{bad}\ =\ \bigcup_{\lambda\in\mathbb C}\ \mathbb P\big(\operator
 
 **验证状态**：R17 上坏集 = 两条线 ✓（[c267](../layer_program/c267_fiber_generic.py)）；一般判据**尚未**机器核对。
 
+### 4.2 超平面情形的**完整判据**（命题 3，已证-纸面）
+
+若对**每个** $\lambda$，$\operatorname{im}P(\lambda)\cap H/S$ 都是 $H/S$ 的**超平面**，记它为零化形式
+$f_\lambda(u)=0$（$f_\lambda$ 对 $u$ 线性、对 $\lambda$ 是次数 $\le t$ 的多项式：$f_\lambda=\sum_{j=0}^{t}\lambda^j f_j$）。则
+
+$$p_u(\lambda):=f_\lambda(u)=\sum_j \lambda^j f_j(u)$$
+
+是 $u$ 的"$\lambda$-多项式"，且
+- $u\in L:=\bigcap_{j\ge1}\ker f_j$ ⟹ $p_u\equiv f_0(u)$ 是**常数** ⟹ 坏 $\iff f_0(u)=0$；
+- $u\notin L$ ⟹ $p_u$ 非平凡 ⟹ 在 $\mathbb C$ 上**必有根** ⟹ 必坏。
+
+于是
+
+$$\boxed{\ \text{可行}\iff f_0\big|_L\ne0\ \big(\text{即 } \exists u\in L:\ f_0(u)\ne0\big)\ }$$
+
+即：**可行集 = $L\setminus\ker f_0$，是线性子空间减一个超平面**；判定只需**线性代数**（$f_j$ 的核与 $f_0$ 的限制）。
+
+**等级**：[已证-纸面]。**注意**：这只覆盖"每个 $\lambda$ 的交集都是超平面"的情形；R17 不是（$\lambda\ne0$ 时交集是点），
+所以 R17 的两条线要单独分析（见 §4.1 的手算）。
+
 **R17 的手算核对（2026-10-31）**：$S=\operatorname{span}(e_5,e_6)$、$\mathcal V/S=\operatorname{span}(e_3,e_4)$、
 $W/S$ 的基 $e_3,e_4,e_7,e_8$、$H/S$ 的基 $e_4,e_7,e_8$，且
 $$P(\lambda)e_3=e_7-\lambda e_3,\qquad P(\lambda)e_4=e_8-\lambda e_4 .$$
