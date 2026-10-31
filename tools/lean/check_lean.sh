@@ -9,7 +9,7 @@ mkdir -p "$DEST"
 cp "$SRC"/MyProof/*.lean "$DEST"/ 2>/dev/null
 cd ~/WorkSpace/lean4/MyProof || exit 1
 fail=0
-for f in A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert; do
+for f in A3sem A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert; do
   if /home/zsj/.elan/bin/lake env lean "MyProof/$f.lean" >/dev/null 2>&1; then
     echo "$f OK"
   else

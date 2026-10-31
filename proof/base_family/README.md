@@ -532,3 +532,21 @@ $c_\lambda=m-r-r_\lambda+1$；除子情形 $c_\lambda=1\iff r_\lambda=m-r$。
 增大 $r$ **不自动**增大余维——除子条件对每个 $r$ 都可能持续存在。
 正确的比较对象是 $\dim\operatorname{Gr}(r,m)=r(m-r)$、族的次数、其 Plücker 像的张成维数三者的**相互作用**。
 
+## 24. B1：语义层的 Lean（QA21 §1.3，2026-10-31）
+
+**新文件 `A3sem.lean`**（已进回归，14 文件全绿）：
+
+| 引理 | 内容 |
+|---|---|
+| `finrank_inter_add_finrank_map_mkQ` | $\dim(T\cap B)+\dim(\text{map}(\text{mkQ}\,B)\,T)=\dim T$ |
+| **`finrank_map_mkQ`** | $\dim\big(\text{map}(\text{mkQ}\,q)\,p\big)=\dim p-\dim(p\cap q)$ |
+| **`finrank_TS_and_phi`** | 取 $p=A(S)$：$k=\dim A(S)-\dim(A(S)\cap S)$、$\ell=\dim A(S)-\dim(A(S)\cap G)$，**同一公式** |
+
+**语义对应**（纸面 + 上述引理）：
+$$T_S=(A(S)+S)/S=\text{map}(\text{mkQ}\,S)\,A(S),\qquad \phi(S)=(A(S)+G)/G=\text{map}(\text{mkQ}\,G)\,A(S)✓$$
+
+**仍待 Lean 的最后一步**：$T_S\cap B_S$ 的显式识别（$B_S=\text{map}(\text{mkQ}\,S)\,G$）+
+模律 $(A+S)\cap G=A+(S\cap G)$（当 $S\le G$）。这两步到位后即可由上面的公式直接推出
+$$k-\ell=\dim(A(S)\cap G)-\dim(A(S)\cap S)=\dim(T_S\cap B_S).$$
+**现状**：公式层已 Lean，最后的模律识别仍纸面。
+
