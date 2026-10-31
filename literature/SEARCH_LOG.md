@@ -95,3 +95,26 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 - 查询：exists R hardness matrix pencil rank drop / existential theory of reals complete matrix pencil / rational matrix pencil singular rank NP-hard
 - 命中：均为一般矩阵铅笔文献（Kronecker 形、Ay=λBy 的根），**没有** ∃R-硬度结果
 - 结论：抽象矩形铅笔的 rank-drop 是多项式可判的（见 [workspace/q1_true/attempts/03_hardness_pencil.md](../workspace/q1_true/attempts/03_hardness_pencil.md)）；硬度必须来自实现约束
+## 2026-10-31 · A2.4 除子情形 → 共同补空间
+
+**动机**：A2.4 把除子情形等价为"一族 $r$ 维子空间 $\{J_\lambda\}$（线性铅笔的对偶像，是一条有理曲线）
+是否有共同补空间 $W$（$\dim m-r$）使 $W+J_\lambda=K^*$ 对一切 $\lambda$"。
+
+**查询式**：
+- `common complement of a family of subspaces exists criterion`
+- `family of subspaces common complement finite dimensional algebraic criterion`
+- `rational curve Grassmannian avoids a subspace dimension count`
+
+**命中**：
+- [Common Complements of Linear Subspaces and the Sparseness of MRD Codes](https://pure.tue.nl/ws/portalfiles/portal/240233203/21m1428947.pdf) —— 有限域上的共同补空间，MRD 码语境；**不是**我们的有理曲线族。
+- [Subspaces with a common complement in a Banach space](https://ar5iv.labs.arxiv.org/html/0805.4707) —— 无限维 Banach 空间，**不适用**。
+- [Well-separating common complements ... Hilbert space are generic](https://ar5iv.labs.arxiv.org/html/1906.08514) —— Hilbert 空间、泛型性；与"是否存在"不同。
+- [Subspace Arrangements (Björner)](http://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Bjornner/Bjornersubspacearrangements.pdf) —— 子空间排列理论；相关但未给出本问题的判据。
+- [Minimal Bases of Rational Vector Spaces (Forney 纪念文集)](https://www.math.uzh.ch/fileadmin/user/rosen/publikation/forneyfest_16.pdf) —— 有理向量空间的极小基；与我们"多项式基 + 次数界"相邻。
+
+**结论**：**没有**找到直接适用"有理曲线族的共同补空间存在性"判据。文献集中在
+(a) 有限域/MRD 码、(b) 无限维 Banach/Hilbert 空间、(c) 子空间排列的拓扑。
+本问题的"线性铅笔诱导的有理曲线族"似乎不在这些框架内 —— 既不能说它可判，也不能说它难。
+
+**可再查的方向**：`linear relation pencil common complement`、`Kronecker canonical form feedback`、
+`subspace family transversal dimension count rational normal curve`。
