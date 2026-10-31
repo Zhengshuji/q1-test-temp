@@ -441,3 +441,23 @@ $$\boxed{\ \text{命题 3 的判据（$\exists u$，对偶形式）}\ =\ \text{�
 
 **结论**：判据的验证 =（i）抽象双向验证 ✓；(ii) 代数核 Lean ✓；(iii) 观察者问题的实例 ✗（需针对性的矩形铅笔构造）。
 
+### 11.2b‴ 矩形铅笔实例与判据的**必要修正**（$B_S$ 约束）
+
+**实例**（$n=6$、$p=2$、$r=1$、矩形铅笔，2026-10-31 构造）：
+$C=[e_1;e_2]$、$A$ 的行 $(e_3,e_4,0,e_6,\text{(row5)}=e_5,0)$（具体矩阵见 [c272](../layer_program/c272_rect_pencil.py)）、$L_0=e_3$。
+
+$$\mathcal V=\operatorname{span}(e_5,e_6),\quad H=\operatorname{span}(e_4,e_5,e_6),\quad S=\operatorname{span}(e_5),\quad K=H/S=\operatorname{span}(e_4,e_6)$$
+$$P(\lambda)e_6=e_4-\lambda e_6\ \Longrightarrow\ I_\lambda=\operatorname{span}(e_4-\lambda e_6)\ (\dim\equiv1=m-1)\ \checkmark$$
+
+**结果**：42 个 $(A)$-可行的 $U$，**全部失败**（$(S)$ 成立 0 个）⟹ **不可行**。
+
+**但判据（不带 $B_S$ 约束）会给出"可行"**：$f_\lambda=(\lambda,1)$，取 $u=(0,1)$ 即 $e_6$ 有 $f_\lambda(e_6)=1\ne0$ 对一切 $\lambda$ ✓
+——**然而 $e_6\in B_S=G/S=\mathcal V/S$**，而纤维要求 $U\cap B_S=0$ ⟹ $u=e_6$ **不可用**。
+
+$$\boxed{\ \text{正确判据必须加上 } u\notin B_S:\quad \text{可行}\iff\exists u\in K\setminus B_S,\ f_\lambda(u)\ne0\ \forall\lambda\ }$$
+
+**这解释了此前随机搜索为何找不到实例**：全超平面区需要矩形铅笔（$p\ge2$、$r_1=2p$），而这类实例里 $B_S$ 恰好"堵住"了唯一可行的方向。
+
+**对 G4 的意义**：判据的正确形式是**带 $B_S$ 约束的版本**；专家给的版本（共同补空间问题）缺这一条。
+该实例同时说明**两件事**：(i) 矩形铅笔区可以实现；(ii) $B_S$ 约束可以翻转结论。
+
