@@ -1332,3 +1332,42 @@ $$\exists S\ 	ext{可行}\iff 	ext{基族里存在 }S	ext{ 使某个行列式非
 这是**有限**的代数条件（行列式是关于 $S$ 的多项式），因此 $\mathrm{DEC}(q)$ 的 $\exists S$ 部分有一个
 **显式的 $\exists\mathbb R$ 编码**——不需要 Bézout 证书，也不需要多项式标架。
 
+---
+
+## 35. A3-4：$q1$ 的显式编码——$\exists Z$ 使行列式非零（2026-10-31）
+
+### 35.1 去基化（关键）
+
+§33 的 $a_j$ 用了 $H/S$ 的坐标基（随 $S$ 变）。**去基化**的做法是回到**固定的 $W$**：
+
+由 $U\subseteq H$（A2 的可容许约束）有 $U\cap I_\lambda=U\cap\\operatorname{im}P(\lambda)$，而 $Z:=U+S$ 满足
+$$Z\subseteq H,\quad S\subseteq Z,\quad \dim Z=d=s+r,\quad Z\cap G=S .$$
+于是**固定 $S$ 可行** $\iff\exists Z$ 满足上述约束且
+$$q_Z(\lambda):=\det[\,Z\mid P(\lambda)\,]\ \text{是非零常数}.$$
+
+这里 $P(\lambda)$ 的列是 $(A-\lambda I)v$，$v$ 跑 $\mathcal V$ 的基——**全程在固定的 $W$ 里，不出现 $S$ 的坐标选择** ✓
+
+$q_Z$ 对 $Z$ 的 Plücker 坐标 $p_Z\in\Lambda^dW$ 是**线性**的：
+$$q_Z(\lambda)=\sum_{j=0}^{\deg}\lambda^j\langle a_j,p_Z\rangle,\qquad a_j\in\Lambda^dW^*.$$
+
+### 35.2 编码（A3-4a，显式）
+
+变量：$p_Z$（$\binom{w}{d}$ 个 Plücker 坐标）、$S$ 的 Plücker 坐标（若 $S$ 也作为变量）。
+
+约束：
+1. **Plücker 关系**（$Z$ 与 $S$ 各一组，二次）；
+2. **结构约束**：$S\subseteq Z\subseteq H$、$\dim$ 固定、$Z\cap G=S$（线性/秩条件）；
+3. **判据**：$\langle a_0,p_Z\rangle\ne0$ 且 $\langle a_j,p_Z\rangle=0\ (j\ge1)$。
+
+$$\boxed{\ \mathrm{DEC}(q)\ \text{可行}\iff\exists S\,\exists Z:\ \text{(1)(2)(3)}\ }$$
+
+**规模**：变量 $\binom{w}{d}+\binom{b}{s}$ 个；方程数与 $\deg\le t$ 同阶；全部是**多项式**。
+这是 $\exists\mathbb R$ 的直接编码（与 §25 的定理 B 一致，只差去基化）。
+
+### 35.3 诚实说明
+
+- **实现状态**：§33 的 `coeff_forms_of_S` 用 $H/S$ 坐标（对固定 $S$ 正确、已验证）；**去基化的 $a_j$ 尚未实现**
+  （需要把 $(d+t)$-子式的和按 $d$-子集重组，比固定补集的 `coeff_forms` 多一层）；
+- 这是**编码**，不是复杂度下界；
+- $Z\cap G=S$ 是秩条件，写进系统时是"某个子式非零"，与 (3) 的"非零"同型。
+
