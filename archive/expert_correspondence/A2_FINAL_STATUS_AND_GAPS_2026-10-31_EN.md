@@ -1,5 +1,21 @@
 # A2 — what is machine-checked, what is paper-only, and what is still open
 
+> **ERRATA (added 2026-10-31, after QA20).**
+> **(1) B.5 is withdrawn.** The two "feasible ⟺ `J_λ` constant" claims are **false**: they conflated the
+> projective closure with the actual image. Counterexamples: `m = 2`, `J_λ = span(e₁+λe₂)` is nonconstant yet
+> `W = span(e₂)` avoids every finite `J_λ`; `m = 3`, `J_λ = [1:λ:λ²]` has the line `x = 0` meeting only the
+> closure at the unattained point `[0:0:1]`.
+> **Replacement (the reviewer's criterion).** With a polynomial lift `v(λ) = Σ λ^j v_j` that is nowhere zero,
+> feasibility ⟺ `v₀ ∉ span{v₁,…,v_D}`. This is exact and depends on the coefficient vectors, not the degree.
+> **(2) B.2 row 2 needs `rank P` constant.** Upper semicontinuity fails without it; counterexample
+> `P(λ) = [f+λe₁ | f+λe₂]`, `H = span(e₁,e₂)`: generic `I_λ = span(e₁−e₂)`, but `I_0 = 0`.
+> **(3) Lemma 10.1′ is confirmed** with the reviewer's bundle proof (`φ : E → (W/H)×A¹`, constant rank ⟹ kernel
+> subbundle ⟹ free section module over `C[λ]`).
+> **(4) G.3** is better phrased as: feasible ⟺ `q₀ ∉ I(X)₁` where `X = Gr(r,m) ∩ L`.
+> **(5) G.6**: Zariski density does **not** pass to the constrained section `X`; real and complex feasibility must
+> be treated separately.
+> **(6) G.7**: the inequality is right but needs `T_S ∩ B_S = 0` as well.
+
 **Audience:** the reviewer. This note records the current state of A2: the Lean coverage (with the exact
 statements), the paper proofs that are **not** machine-checked (so they can be audited), and every remaining gap
 with a concrete question.
