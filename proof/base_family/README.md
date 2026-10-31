@@ -133,7 +133,7 @@ $$\dim(A(S)+S)=3=s+1\ \Longrightarrow\ k=1\ (=\ s-\dim K\text{，事实 2 取等
 | 实例 | $k$ | $\ker\phi$ | $\mathcal B_{s,k}$ | 谱可行性 |
 |---|---|---|---|---|
 | R17 | 0 | $\operatorname{span}(e_5,e_6)=S$ | 单点 | ✓（75% 的 $U$）|
-| 第二实例 | 0 | $G$ | $\operatorname{Gr}(2,3)$ | ✗（0/24）|
+| 第二实例 | 0 | $G$ | $\operatorname{Gr}(2,3)$ | ✗（0/24 = **24 个 $U$**，不是 $S$；$S$-扫描见 A2 §32）|
 | 第三实例 | **1** | $\operatorname{span}(e_6)$ | $S$ 含 $K$，$U=T_S$ 唯一 | ✗（唯一 $U$ 失败）|
 
 ## 13. 结构分析：$D$、$\phi$ 与 $k$ 的精确关系
