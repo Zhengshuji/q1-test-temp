@@ -1,0 +1,81 @@
+# A3：基族 $\mathcal B_{s,k}$ 与 $S$ 的选择
+
+**动机**：A2 解决了"固定 $S$ 时纤维里是否有谱可行 $U$"。剩下的问题是**$S$ 本身怎么选**——
+即基族 $\mathcal B_{s,k}=\{S:\ \dim S=s,\ \dim T_S=k,\ S\ \text{可容许}\}$ 的结构。
+**依据**：[QA18 §9](../../archive/expert_correspondence/QA18_2026-10-31.md) 的入口建议。
+
+## 1. 入口（专家给）
+
+$$D:=G\cap A^{-1}(H)=\{x\in G:\ Ax\in H\},\qquad \phi:D\to H/G,\quad \phi(x)=Ax+G .$$
+
+**事实 1**：可容许 $S$（满足 $A(S)\subseteq Z\subseteq H$）必满足 $S\subseteq D$。
+*证明*：$A(S)\subseteq Z\subseteq H$ ⟹ $S\subseteq A^{-1}(H)$；又 $S\subseteq G$ ⟹ $S\subseteq D$。$\square$
+
+## 2. 分层变量 $K$
+
+**定义**：$K:=S\cap\ker\phi$（即 $S$ 中"$A$ 把像送进 $G$"的部分）。
+
+**事实 2**：$\dim K\ge s-k$，其中 $k=\dim T_S$。
+*证明*：$\phi|_S:S\to H/G$ 的核是 $K$，故 $\dim\phi(S)=s-\dim K$。
+而 $T_S=(A(S)+S)/S$，且 $T_S$ 在 $H/G$ 中的像正是 $\phi(S)$ ⟹ $k=\dim T_S\ge\dim\phi(S)=s-\dim K$。$\square$
+
+**推论**：$K$ 是 $S$ 中维数 $\ge s-k$、且落在 $D\cap\ker\phi$ 的子空间。
+特别地 $k\ge s-\dim(D\cap\ker\phi)$ 时该层**为空**。
+
+## 3. 分层参数化
+
+给定 $K\subseteq D\cap\ker\phi$（$\dim K=\kappa$），$S$ 的结构为
+$$S=K\oplus S',\qquad S'\subseteq D,\quad S'\cap\ker\phi=0,\quad \phi(S')\subseteq H/G\ \text{为 }(s-\kappa)\text{ 维}.$$
+即 $S'$ 是 $D/\ker\phi\cong\operatorname{im}\phi$ 中的 $(s-\kappa)$ 维子空间（要求 $S'\cap\ker\phi=0$）。
+
+⟹ **$\mathcal B_{s,k}$ 被 $\{K\}$（$D\cap\ker\phi$ 的 Grassmannian 的并）参数化**，每个 $K$ 上的纤维是
+$\operatorname{Gr}(s-\kappa,\ \operatorname{im}\phi)\cap\{\text{避开 } D\cap\ker\phi/K\}$。
+
+**这是与 A2 完全同型的"Schubert 型"问题**，只是换到了 $D$ 上。
+
+## 4. 与 A2 的关系
+
+| | A2（固定 $S$）| A3（变 $S$）|
+|---|---|---|
+| 底层空间 | $H/S$ | $D$（或 $D/\ker\phi$）|
+| 选择对象 | $U\subseteq H/S$，$\dim r$ | $S'\subseteq D/\ker\phi$，$\dim s-\kappa$ |
+| 约束 | $U\supseteq T_S$、$U\cap B_S=0$ | $S'\cap\ker\phi=0$、$\phi(S')$ 自由 |
+| 谱条件 | 由 $U$ 决定 | 由 $S$ **和** $U$ 共同决定 |
+
+## 5. 待解决的问题（A3 的核心）
+
+1. **$D$ 的结构**：$D=G\cap A^{-1}(H)$ 的维数与方程是什么？（$G=\mathcal V\cap H$，$\mathcal V=\ker[C;CA]$）
+2. **$\phi$ 的秩**：$\operatorname{rank}\phi=\dim\operatorname{im}\phi\le\dim(H/G)$。
+3. **$\mathcal B_{s,k}$ 是否是代数簇、维数多少**：按 §3 的参数化，它是若干 Grassmannian 纤维的并。
+4. **$\mathcal B_{s,k}$ 上是否存在谱可行 $S$**：这才是最终问题（A2 给的是每个 $S$ 的条件，需要在其上再优化）。
+
+## 6. 状态
+
+- **事实 1、2**：[已证-纸面]（本节）
+- **§3 参数化**：[已证-纸面]（结构分解）
+- **§5 的问题**：**全部开放**
+
+## 7. 下一步
+
+1. 算 $D$ 与 $\phi$ 的显式形式（$G=\mathcal V\cap H$ 已知，$A^{-1}(H)$ 可算）；
+2. 在 R17 与第二实例上算 $D$、$\phi$、$\mathcal B_{s,k}$ 的维数，与 A2 的结论对照；
+3. 看 $\mathcal B_{s,k}$ 是否**本身就是**一个 Grassmannian（若是，A3 就归约到 A2）。
+
+## 8. R17 上的核算（2026-10-31）
+
+$G=\operatorname{span}(e_4,e_5,e_6)$（$\dim3$）、$H=\operatorname{span}(e_4,\dots,e_8)$（$\dim5$）、$H/G$（$\dim2$）由 $e_7,e_8$ 生成。
+
+$A$ 作用：$Ae_4=e_8$、$Ae_5=e_5$、$Ae_6=e_6$、$Ae_3=e_7$、$Ae_7=e_1$、$Ae_8=e_2$。
+
+$$D=G\cap A^{-1}(H)=G\ (\dim3)\quad\text{（三个基向量的像都没有 }e_3\text{ 分量）}$$
+
+$$\phi(e_4)=e_8+G\ne0,\qquad \phi(e_5)=\phi(e_6)=0 .$$
+
+$$\boxed{\ \ker\phi=\operatorname{span}(e_5,e_6)=S\ }$$
+
+于是在 R17 上：$K=S\cap\ker\phi=S$（$\dim K=s=2$），对应的 $k=0$ ✓——与 R17 的 $T_S=0$（$A(S)=S$）**一致**。
+
+**意义**：A3 的入口对象 $(D,\phi)$ 在 R17 上把"$S$ 是 $\ker\phi$ 的子空间"这件事**显式化**了：
+$S$ 是 $\ker\phi$ 的 $2$ 维子空间（$\ker\phi$ 本身 $2$ 维，所以 $S=\ker\phi$ 唯一）。
+这解释了为什么 R17 的 $S$ 没有选择余地——**基族在该实例上是单点**。
+
