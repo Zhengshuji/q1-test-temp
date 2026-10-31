@@ -135,7 +135,7 @@ $$\text{可行}\iff\exists U:\ q_{U,0}\ne0\ \text{且}\ q_{U,j}=0\ (j=1,\dots,Dr
 **Lean 文件**：`A2.lean`（障碍 A）、`A2dim.lean`（维数核心）、`A2root.lean`（根存在），退出码均 0；
 回归 `tools/lean/check_lean.sh` 覆盖 9 个文件。
 
-## 10. A2.3：多项式基定理（QA17 §6.1 要求的）
+## 10. A2.3：多项式基定理（QA17 要求；**引理 10.1 有反例、10.2(b) 未证，见 §12**）
 
 **引理 10.1（常数秩 ⟹ 多项式基）**：设 $\dim I_\lambda=d$ 对所有 $\lambda\in\mathbb C$ 成立。
 则存在多项式矩阵 $B(\lambda)$（$m-r$ 列、$\deg$ 有限），使
@@ -187,7 +187,7 @@ $B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$ 时 $q_U$ 的 $\lambda^{Dr}$ 系数为 $
 **状态**：10.1、10.2、10.3 均为 [已证-纸面] 或 [已陈述-待证]（10.1 的模论部分用了 Quillen–Suslin，
 未形式化；10.2 是逻辑拆解）。
 
-## 11. A2.4：除子情形的系数方程（专家要求的"理解系数方程"）
+## 11. A2.4：除子情形的系数方程（**§11.2 的充分条件已撤回、§11.4 两处已更正，见 §12**）
 
 **设定**：常数秩情形（引理 10.1、10.2），$B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$，$D\le\rho(m-r)$，$\deg P=1$。
 $$q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_{j=0}^{Dr}\lambda^j\,q_{U,j},$$
@@ -277,4 +277,68 @@ $\{J_\lambda\}$ 是一条**有理曲线**（线性铅笔的对偶像），不是
 "子空间族的横截性"）相邻，但是否有可判定判据**未定**。
 
 **状态**：[已证-纸面]（等价变换）；**判据未定**。
+
+---
+
+## 12. 更正汇总（QA18，2026-10-31 下午）
+
+专家的审阅发现了五处错误，本文档以下各节**以此为准**。
+
+### 12.1 引理 10.1 **是错的**（反例）
+
+**反例**（QA18 §2）：$\mathcal W=\operatorname{span}(e_1,e_2,f)$、$H=\operatorname{span}(e_1,e_2)$、$P(\lambda)=[e_1+\lambda f\mid\lambda e_2]$。
+- $\lambda\ne0$：$\operatorname{im}P=\operatorname{span}(e_1+\lambda f,e_2)$ ⟹ $I_\lambda=\operatorname{span}(e_2)$；
+- $\lambda=0$：$\operatorname{im}P(0)=\operatorname{span}(e_1)$ ⟹ $I_0=\operatorname{span}(e_1)$。
+
+**$\dim I_\lambda\equiv1$ 但子空间在 $0$ 处跳变** ⟹ 不存在多项式基（$e_1,f$ 坐标必须恒零，但 $b(0)\in\operatorname{span}(e_2)\ne I_0$）。
+
+**修正后的引理 10.1'**：需**两个**假设——$\operatorname{rank}P(\lambda)=\rho$ 常数 **且** $\dim I_\lambda=d$ 常数。
+此时 $\operatorname{im}P$ 是秩 $\rho$ 代数子丛，与固定 $H/S$ 的常维交是秩 $d$ 子丛 ⟹ 截面模有限生成投射 ⟹ 自由（PID）⟹ 多项式基。$\square$
+
+### 12.2 引理 10.2 的**次数界未证明**
+
+- **10.2(a) 存在性**：可修（12.1' 的假设下）✓
+- **10.2(b) 次数界 $\le\rho d(m-r)$**：**未证明**。Smith 标准形的幺模变换次数不由原矩阵次数控制。
+  反例（QA18 §3）：$M(\lambda)=\begin{pmatrix}1&0&\lambda^D\\0&\lambda^D&1\end{pmatrix}$ 常数秩 2，核基次数 $2D$ 而非 $D$。
+
+**结论**：在复杂度估计里**不得**使用该界；需要极小基/Forney 指标理论单独证明。
+
+### 12.3 §10.2 的"一般/例外"判据**不完整**
+
+两个问题：
+1. **一般基不必特化到例外纤维**（12.1 的反例：$B(\lambda)=e_2$ 但 $I_0=\operatorname{span}(e_1)$）；
+2. **一般条件不是"$q_U$ 为常数"**，而是 $q_U(\lambda)\ne0$ 对 $\lambda\in\Omega=\mathbb C\setminus E$。
+   例如 $q_U(\lambda)=\lambda$ 在 $\Omega$ 上非零但不是常数。
+
+**正确形式**：
+$$\text{可行}\iff\exists U:\ q_U\ne0\ \text{于}\ \Omega\ \text{上},\ \text{且}\ U\cap I_{\lambda_j}=0\ (j=1,\dots,s).$$
+只有当初值基**满秩延拓到整条仿射线**时，才能退化为"$q_U$ 是非零常数"。
+
+### 12.4 §11.2 的维数充分条件**不成立**
+
+$E<r(m-r)$ 只保证 $\mathcal L\cap\operatorname{Gr}\ne\varnothing$，**不保证**交不在超平面 $\{c_0=0\}$ 内。
+需要证明 $\mathcal L\cap\operatorname{Gr}\not\subseteq\{c_0=0\}$（比较两个交的维数）——**该不等式未证**。
+**§11.2 的充分条件已撤回。**
+
+### 12.5 §11.4 对偶形式的**两处错误**
+
+1. **充分条件错**：应为 $\boxed{\dim E\le r}$（$E=\operatorname{span}_\lambda J_\lambda$），不是 $\dim E\le m-r$。
+   证明：若 $\dim E\le r$，把 $E$ 扩成 $r$ 维 $E'$，取 $W$ 为 $E'$ 的 $(m-r)$ 维补 ⟹ $W\cap J_\lambda=0$ ✓
+2. **不可能端点反了**：$J_\lambda=K^*$ 时 $W+J_\lambda=K^*$ **自动成立**；真正不可能的是 $J_\lambda=0$
+   （即 $I_\lambda=H/S$）——此时 $W+0=W\ne K^*$ ✓
+
+### 12.6 §11.3 的 R17 坏集**需精确化**
+
+$I_\lambda=\operatorname{span}(e_8-\lambda e_4)$ 要求 $u\propto(-\lambda,0,1)$，即 $w_2=0$ **且 $w_3\ne0$**。
+所以 $\mathbb P(H/S)$ 上的精确坏集是
+$$\{w_2=0,\ w_3\ne0\}\ \cup\ \{w_1=0\},$$
+**不是**两条完整的线。$U=\mathbb Ce_4$（$w=(1,0,0)$）谱上可行，但它**不在纤维里**
+（$U\cap B_S\ne0$，$B_S=\operatorname{span}(e_4)$）——所以 196 点实验（只采纤维内点，$(w_2,w_3)\ne(0,0)$）不受影响，
+75% 的数字不变 ✓。但"两条完整线"的说法**已更正**。
+
+### 12.7 优先级（QA18 §9）
+
+1. **先更正 A2.3/A2.4 的陈述**（本节）；
+2. **转 A3**（基族 $\mathcal B_{s,k}$ 与 $S$ 的选择）；
+3. 除子情形作为**并行**开放问题，不作为 A3 的前提。
 
