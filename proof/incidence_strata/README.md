@@ -461,3 +461,19 @@ $$\boxed{\ \text{正确判据必须加上 } u\notin B_S:\quad \text{可行}\iff\
 **对 G4 的意义**：判据的正确形式是**带 $B_S$ 约束的版本**；专家给的版本（共同补空间问题）缺这一条。
 该实例同时说明**两件事**：(i) 矩形铅笔区可以实现；(ii) $B_S$ 约束可以翻转结论。
 
+### 11.2b⁗ 可行性要求 $K/B_S$ 有"余地"（$\dim(H/G)\ge2$）
+
+在上述矩形铅笔实例里，$S=\operatorname{span}(e_5+c e_6)$ 的所有变体都给
+$$I_\lambda=\operatorname{span}(e_4-\lambda e_6'),\qquad B_S=\mathcal V/S=\operatorname{span}(e_6'),$$
+即 $I_\lambda$ **扫过 $K$ 中除 $B_S$ 外的所有直线**——而"好方向"恰是 $B_S$ ⟹ 无 $u$ 可用 ⟹ 不可行。
+
+**一般观察**：$U$ 必须满足 $U\cap B_S=0$，故真正起作用的是商空间 $K/B_S\cong H/G$。于是
+
+$$\boxed{\ \text{在 }\dim(H/G)=1\text{ 时，}I_\lambda\text{ 只要动起来就扫满，必不可行；}\\ \text{要可行必须有 }\dim(H/G)\ge2\ }$$
+
+而 $\dim(H/G)\le p$（专家 QA17 的 $k\le p$ 同源）⟹ **$p\ge2$ 且 $b\le h-2$ 才能有可行的全超平面实例**。
+
+**这解释了为什么随机搜索（$p\le2$、且多取 $b=h-1$）几乎必然失败**——绝大多数候选的 $\dim(H/G)=1$。
+
+**下一步的构造目标**：$\dim(H/G)=2$（即 $h-b=2$）、$r=1$、$m=3$ 的矩形铅笔实例。
+
