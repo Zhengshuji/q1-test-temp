@@ -81,3 +81,21 @@ R17 回归才暴露。已修正。
 
 **下一步**：$r\ge2$ 的 $U$ 枚举（$\operatorname{Gr}(r,H/S)$ 的格点太贵）需要构造性方法，而不是枚举。
 
+### 2026-10-31（第二轮）：A3-1 的尝试与卡点
+
+**做了什么**：写 [tools/verification/coeff_of_S.py](../../tools/verification/coeff_of_S.py)——用
+$\mathbb C(\lambda)$ 上的有理函数消元算 $I_\lambda$，清分母得 $B(\lambda)$，再用 `coeff_forms` 得 $a_j$。
+
+**结果：失败（已记录卡点）**。
+- 有理函数消元本身正确（$I_\lambda$ 的 $\mathbb C(\lambda)$-基算对了，验算过 $Pa=Hb$）；
+- 但清分母得到的 $B(\lambda)$ **不是多项式基**：c282 实例上它在 $\lambda=0$ 处秩从 3 掉到 1；
+- 判据"$\det[U|B(\lambda)]$ 非零常数"只在**多项式基 + unimodular 框架**下成立（A2 §29.3），
+  用这个基会给出**错误**判据（实测：$a_0=0$、$a_3..a_6$ 出现错位系数）。
+
+**正确的下一步**：对 pencil 做**幺模列消元**（多项式带余 + gcd），化成 $[H\mid0]$，取后几列作多项式核基。
+这是标准但更重的算法。
+
+**顺带修的 bug**：`lcm` 计算把 $\gcd(\mathrm{lcm}\cdot d, d)$ 当成 $\gcd(\mathrm{lcm}, d)$，导致 lcm 恒为 1（已修）。
+
+**没受影响**：A3-2 的扫描（`c293`）用的是 `spectral_gcd` 直接判据，**不依赖** $a_j$，结论仍有效。
+
