@@ -607,3 +607,19 @@ $$\boxed{\ \text{抽象的 }r\ge2\text{ 可行（有例子）；}\mathrm{DEC}(q)
 它在语义上等于 $\phi(S)=(A(S)+G)/G$（由模律保证），但**这个等式本身没有单独 Lean 化**；
 Lean 化的是**加性恒等式**（$\dim(T_S\cap B_S)+\dim(\text{像})=\dim T_S$）。
 
+### 24.2 QA22 要求的"语义减法形式"：**未完成**（2026-10-31）
+
+要证：
+```lean
+theorem dim_TS_inter_BS_semantic (A : W →ₗ[K] W) (S G : Submodule K W) (h : S ≤ G) :
+    finrank (T_S ⊓ B_S) = finrank T_S - finrank (map (mkQ G) (map A S))
+```
+其中 `T_S := map (mkQ S) (map A S)`、`B_S := map (mkQ S) G`。
+
+**卡点**：需要"**商之商**"的等价 $(M/S)/(G/S)\cong M/G$。已探明 `Submodule.mapQ_comp` 存在（复合律 ✓），
+但把 $(M/S)/(G/S)$ 与 $M/G$ **识别为同一类型**的 `LinearEquiv` 在 Mathlib 里未找到现成名字
+（`quotQuotEquivQuotOfLe`、`quotientQuotientEquiv`、`quotQuotEquiv` 都**不存在**）。
+
+**现状**：已有 `dim_TS_inter_BS_add`（加性形式，Lean ✓）；**减法形式与语义识别未 Lean 化**。
+**下次尝试**：搜 `Submodule.quot*` 系列，或直接构造 `LinearEquiv`（用 `Quotient.lift` 两次）。
+
