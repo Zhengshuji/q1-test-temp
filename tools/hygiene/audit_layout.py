@@ -71,11 +71,12 @@ def main():
     # 6) workspace: README present, only the two directions as subdirs (plus allowed notes)
     if not os.path.exists('workspace/README.md'):
         add('workspace', '缺 README.md')
+    # 每个任务/方向目录都必须有 README.md（登记在 workspace/README.md 的索引里）
     for name in sorted(os.listdir('workspace')):
         p = os.path.join('workspace', name)
-        if os.path.isdir(p) and name not in ('q1_true', 'q1_false', 'inventory') \
-                and not name.startswith('review'):
-            add('workspace', f'未登记的方向目录: {name}')
+        if os.path.isdir(p) and name != 'inventory':
+            if not os.path.exists(os.path.join(p, 'README.md')):
+                add('workspace', f'任务目录缺 README.md: {name}')
 
     # 7) tools: scripts must live in a category dir
     for f in sorted(__import__('glob').glob('tools/*.py')):

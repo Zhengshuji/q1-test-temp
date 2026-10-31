@@ -1,0 +1,57 @@
+# A3_basefamily/ —— $\exists S$（基族选择）任务
+
+> **主线的哪一半**：A3。$q1$ 现在**唯一**的实质空白。
+> 目标：判定是否存在可容许 $S$ 使固定-$S$ 问题可行；若可行，$S$ 怎么找。
+
+## 1. 为什么这是关键
+
+$$q1\ =\ \mathbf{A2}\ +\ \mathbf{A3}$$
+
+而 A2（固定 $S$）在 $r=2$ 上已坍缩为线性代数（见 [A2_fixedS/](../A2_fixedS/README.md)）。所以：
+
+$$\boxed{\ q1\ \text{的复杂度}\ =\ \exists S\ \text{的复杂度}\ }$$
+
+**如果 $\exists S$ 是多项式 ⟹ $q1$ 是多项式；如果它是 $\exists\mathbb R$-hard ⟹ $q1$ 是 hard。**
+两条路的胜负**全在这里**。
+
+## 2. 问题的精确形状
+
+- 基空间：$D=G\cap A^{-1}(H)\subseteq\mathcal V$，$S\in\operatorname{Gr}(s,D)$；
+- 派生量：$T_S=(A(S)+S)/S$、$B_S=G/S$、$I_\lambda=\operatorname{im}P(\lambda)\cap(H/S)$；
+- 判据（$r=2$ 时的坍缩形式）：存在 $U$ ⟺ $a_0(S)\notin\operatorname{span}\{a_1(S),a_2(S)\}$。
+
+所以 $\exists S$ 是：**是否存在 $S$ 使一组（由 $S$ 决定的）齐次线性条件成立**。
+这是一个 $\exists$ + 代数条件的混合问题 ⟹ 形式上在 $\exists\mathbb R$ 里；**难度未知**。
+
+## 3. 工作分解
+
+| 编号 | 任务 | 具体产出 | 状态 |
+|---|---|---|---|
+| **A3-1** | 写出 $a_j(S)$ 对 $S$ 的显式依赖 | 给定 $S$ 的基，用 $A,C,L_0$ 表达 $T_S,B_S,P(\lambda)$，再算系数向量 | 空白 |
+| **A3-2** | $\pi_S:\mathcal X_{s,k,\ell}\to\mathcal B_{s,k,\ell}$ 的支配性 | 显式有理截面（首选）或 Jacobian 判据 | 空白 |
+| **A3-3** | $\exists S$ 的判定复杂度 | 小情形（$s=1$、$d$ 小）先看是否线性 | 空白 |
+| **A3-4** | 把 $q1$ 重述为"$\exists S$ + 线性条件" | 与 [PCC](../../proof/PCC/README.md) 的 Q-A 对齐 | 空白 |
+
+## 4. 已知的相关结果
+
+| 结果 | 出处 |
+|---|---|
+| 联合入射空间 $\mathcal X_{s,k,\ell}$ 的定义、纤维维数 $(r-k)(m-r)$、非空条件 $r\le h-b$（$\ell=k$）| [proof/global_incidence/](../../proof/global_incidence/README.md) |
+| $(k,\ell)$ 分层与剪枝 $k\le r$、$\ell=k$ | [proof/base_family/](../../proof/base_family/README.md) |
+| 三个维数 $d_{\mathrm{alg}}$、$d_{\mathrm{spec}}$、$d_{\mathrm{image}}$ 必须分开 | [A2 §25.1](../../proof/incidence_strata/README.md) |
+| $\pi_S$ 的**支配性**从未被研究 | —— |
+
+## 5. 起点建议
+
+1. 先取**最小情形**：$n$ 小、$p=1$、$r=1$，把 $a_j(S)$ 手算出来；
+2. 看 $\{a_0,a_1,a_2\}$ 作为 $S$ 的函数是什么（$S$ 在 Grassmannian 上变 ⟹ 系数有理函数）；
+3. 问：$a_0(S)\notin\operatorname{span}\{a_1(S),a_2(S)\}$ 是否等价于某个**线性**条件？
+   若是 ⟹ $\exists S$ 是线性规划/线性代数 ⟹ $q1$ 多项式（重大突破）；
+   若否 ⟹ 得到 $\exists\mathbb R$ 形状的问题，接 A3-3。
+
+## 6. 陷阱（来自项目历史）
+
+- "开集非空" ≠ "处处成立"（CLAUDE §7.4）；
+- 薄集不许采样（§7.12）——$\exists S$ 的可行集很可能余维 $\ge1$；
+- 秩判据写清"行堆叠"还是"列拼接"（§7.2）；
+- 每个结论必须能点到文件（§7.9）。

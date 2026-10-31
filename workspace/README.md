@@ -1,22 +1,54 @@
-# workspace/ — 临时文件
+# workspace/ —— 工作区索引
 
-> 推进过程中产生的**草稿、试算、中间数据、一次性输出**放这里。
-> 结论必须沉淀到 `docs/`、`proof/`、`*/attempts/`、`tools/`；本目录随时可清空。
+> **用途**：放**正在做的工作**（草稿、实验脚本、试算、任务笔记）。结论沉到 `proof/`、`docs/`、`tools/`、`literature/`。
+> **规则**：每个任务/方向一个目录，**每个目录必须有 README.md**（`tools/hygiene/audit_layout.py` 会检查）。
+> **纪律**：不删除；过时内容移到 `trash/`（登记）或 `archive/`（按内容归档）。
 
-## 约定
+---
 
-- 文件名：`YYYYMMDD_主题.扩展名`（例：`20261027_layer2_diag.py`）。
-- 不放**唯一副本**：任何要长期保留的东西，先复制出去再清理。
-- 不放仓库（> 5 MB）与二进制大文件。
-- 每次大清理（归档/重构）后，本目录应只剩当天的文件。
+## 主线是什么（先读这一节）
 
-## 当前内容
+$$q1\ =\ \underbrace{\text{固定 }S\text{ 的可判定性}}_{\mathbf{A2}}\ +\ \underbrace{\exists S\ \text{（基族选择）}}_{\mathbf{A3}}$$
 
-（空）
+目标：判定 $\mathrm{DEC}(q)$ 的复杂度（求最小 $q$ 使 $\exists R$ 满足 (5a)(5b)）。
 
-## 现有内容
+**当前判断（2026-10-31）**：
+- **A2**：$r=2$ 的判据已化为系数空间判据，并在所有已测情形中**坍缩为线性代数**（G3 不是障碍）；
+- **A3**：$\exists S$ / $\pi_S$ 支配性 **几乎未碰**——这是 $q1$ 现在唯一的实质空白。
 
-| 路径 | 内容 |
-|---|---|
-| `q1_true/`、`q1_false/` | 两个工作方向（`attempts/` 每路线一篇，`tests/` 复现脚本）|
-| `inventory/` | 全项目清单 `inventory.tsv`（885 文件）+ `AUDIT_2026-10-27.md`（逐文件夹审计）+ 生成器 |
+```
+q1
+├── A2 固定 S            ← 已有判据（系数空间 + G3 坍缩）
+│   ├── 系数空间判据 ✓
+│   └── G3 坍缩（r=2）✓
+└── A3 存在 S            ← 空白（当前重点）
+    ├── a_j(S) 的依赖 ✗
+    ├── π_S 支配性     ✗
+    └── 复杂度         ✗
+```
+
+---
+
+## 目录一览
+
+| 目录 | 类型 | 在做什么 | 状态 | 与主线的关系 |
+|---|---|---|---|---|
+| [`q1_true/`](q1_true/README.md) | 方向 | 证 $q1$ NP-hard（$\exists\mathbb R$-hard）| 停滞（无候选归约）| 主线的"真"分支 |
+| [`q1_false/`](q1_false/README.md) | 方向 | 证 $q1$ 多项式 | 停滞 | 主线的"假"分支 |
+| [`A2_fixedS/`](A2_fixedS/README.md) | 任务 | 固定 $S$ 的判据（系数空间、G3 坍缩、退化）| **接近完成**（$r=2$）| 主线的一半 |
+| [`A3_basefamily/`](A3_basefamily/README.md) | 任务 | $\exists S$：$a_j(S)$ 依赖、$\pi_S$ 支配性、复杂度 | **空白** | 主线的另一半，**当前重点** |
+| [`lean/`](lean/README.md) | 支撑 | Lean 草稿与 API 探针 | 持续 | 形式化 A2/A3 的结构引理 |
+| [`inventory/`](inventory/) | 基础设施 | 全项目文件清单（`inventory.tsv`）| 已建 | 查找文件 |
+
+> 已归档：`review_2026-10-30/`、`review_A2_synthesis/` → [`archive/reviews_2026-10/`](../archive/reviews_2026-10/)。
+
+---
+
+## 工作流（本项目约定）
+
+1. **开工**：在对应任务目录写/更新 README 的"当前进展"；
+2. **做实验**：脚本放 `proof/layer_program/cNNN_*.py`（编号递增），**脚本头写清检验哪个命题**；
+3. **出结论**：沉到 `proof/<claim>/README.md`，标验证等级（Lean / 已证 / 精确验证 / 数值 / 猜想）；
+4. **收尾**：`python tools/hygiene/audit_layout.py` 必须 0 issue；提交。
+
+> 详细规范见仓库根 [`CLAUDE.md`](../CLAUDE.md)；任务台账见 [`TASKS.md`](TASKS.md)。

@@ -249,7 +249,7 @@ $$\boxed{\ q1\ \textbf{仍开放；本项目的贡献是把它精确化成上面
 > ⟹ `0/28` 平凡成立；打印的 `r0` 也是假值）。**反例结论仍然成立**，但证明应换成一行：
 > `rank(A)=2 ⟹ dim π(C^n A)=1 ≤ ρ−1 ⟹ λ=0 处 rank[-LA;CA;C] ≤ 4 < 6 = rank[L;CA;C] ⟹ (5b) 全败`。
 > 详见 [archive/handovers/HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md) §3；
-> 复核脚本 [workspace/review_2026-10-30/verify_handover2_checks.py](workspace/review_2026-10-30/verify_handover2_checks.py)。
+> 复核脚本 [archive/reviews_2026-10/review_2026-10-30/verify_handover2_checks.py](archive/reviews_2026-10/review_2026-10-30/verify_handover2_checks.py)。
 
 ### 12.2 撤回的 ✗（**不要引用**）
 

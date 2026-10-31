@@ -35,3 +35,4 @@
 - lean_scratch/c257_chartfree_wip.py：chart-free ExistsR 编码的**未完成**实现（专家 QA14 方案）。K/J 的左逆构造与 RQ_W 的秩检查未通过（应为 t=2，得 1），需下一轮调试。
 - lean_scratch/GeomIdentity_wip.lean：望远镜恒等式（左逆次数界的核心）的 Lean 草稿；语法已修（∑ i ∈ range t），但 geom_sum_mul 的 Mathlib 名字未对上（Commute.geom_sum_mul 不是字段）。待下一轮查名。
 - lean_scratch/ProbeGeom.lean：几何和 API 探测。结论：geom_sum_mul (x) (n) : (Σ i∈range n, x^i)*(x−1)=x^n−1 存在（单元素版）；**不存在** Commute.geom_sum_mul / Finset.geom_sum_mul / geom_sum_mul_left，故双元素（x=λI, y=B）版需手写归纳。
+| 2026-10-31 | `fix_hbound.py` | `workspace/` | 一次性补丁脚本（给 proof/h_bound/README.md 加反斜杠转义），已执行完毕、无复用价值 |
