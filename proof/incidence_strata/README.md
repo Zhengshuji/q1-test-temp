@@ -179,7 +179,7 @@ $q_U$ 对 $U$ 的列是**多线性**的（$r$ 次），对 $\lambda$ 是次数 $
 | 命题 3：全超平面（$r=1$）| ✓ | — | — |
 | 命题 4：$r=1,k=0$ 完整分类 | ✓ | — | R17（75%）+ 第二实例（0/24）✓ |
 | 命题 5：一般 $r$ 的两极端 | ✓ | — | — |
-| 除子情形 $r\ge2$ | **未解** | — | — |
+| 除子情形 $r\ge2$ | 化归为 Grassmannian 多项式可行性（§4.6）| — | — |
 
 ### 4.6 除子情形（$r\ge2$）为什么会难
 
@@ -195,3 +195,12 @@ $$\boxed{\ \text{除子情形（}r\ge2\text{）}\ =\ \text{Grassmannian 上的�
 
 这正是专家说的"固定 $A$ 的 $Z$ 族"——**硬度可能就藏在这一层**。它与 ETR 的联系尚未建立。
 
+## 8. Lean 文件清单
+
+| 文件 | 内容 | 退出码 |
+|---|---|---|
+| [tools/lean/MyProof/A2.lean](../../tools/lean/MyProof/A2.lean) | 命题 1：`mapQ` 有核向量则非单射 | 0 ✓ |
+| [tools/lean/MyProof/A2dim.lean](../../tools/lean/MyProof/A2dim.lean) | 命题 2 的维数核心：$\dim U+\dim I>\dim W\Rightarrow U\cap I\ne0$ | 0 ✓ |
+| [tools/lean/MyProof/A2root.lean](../../tools/lean/MyProof/A2root.lean) | 命题 3 的代数核心：代数闭域上次数 $\ge1$ 的多项式有根 | 0 ✓ |
+
+回归：`wsl -e bash tools/lean/check_lean.sh`（9 个文件全部 OK）。
