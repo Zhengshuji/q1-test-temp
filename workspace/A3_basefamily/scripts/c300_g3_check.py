@@ -169,7 +169,12 @@ def main():
                 pts.append(pU)
             dimD_adm = AI.rank(pts) if pts else 0
             found += 1
+            # 线性判据 vs 真判据
+            lin = (AI.rank(Kmat + [a[0]]) > (AI.rank(Kmat) if Kmat else 0))
+            true_ok = any(sum(a[0][k] * pU[k] for k in range(len(pU))) != 0 for pU in pts)
             flag = "**D < K**（G3 障碍！）" if dimD_adm < dimK else ("D = K" if dimK else "K=0")
+            if lin != true_ok:
+                flag += f"  <<< 假阳性：线性判据={lin}，真判据={true_ok}"
             print(f"trial{trial}: n={n} p={p} w={geo['w']} h={geo['h']} v={geo['v']} "
                   f"q={q} dimK={dimK} dimD_adm={dimD_adm} -> {flag}")
             if found >= 8:
