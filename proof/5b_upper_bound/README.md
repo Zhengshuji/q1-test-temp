@@ -21,6 +21,17 @@ $$\underbrace{\operatorname{rank}(\lambda H-F)\le h}_{\text{上界：免费，�
 
 **上界是 $(5a)$ 的推论**（$F=\Lambda H$ 或行包含），对一切 $\lambda$ 自动成立；它不提供任何硬度。**所有困难都在下界**：下界等价于 $\gcd$ 判据 / “$\operatorname{im}H$ 不含 $\Lambda$ 的特征向量” / PBH 可控性。
 
+## 与其它命题的关系、对 $q1$ 的意义
+
+| 命题/目录 | 关系 | 对 $q1$ 的意义 |
+|---|---|---|
+| [proof/dec_q_existsR](../dec_q_existsR/README.md)（下界 $=$，谱条件）| **同一秩等式的另一半**；它把下界编码成左逆证书 | 与本目录合起来才完整：本目录"不会超"，它"不会掉"，且它的判定复杂度 $\in\exists\mathbb R$ 是 $q1$ 的上界 |
+| [proof/pencil_equivalence](../pencil_equivalence/README.md)（B.1）| 提供 $(5b)\iff\gcd$ 判据 | 下界的形式化基础 |
+| [proof/h_bound](../h_bound/README.md)（C/D/E）| 下界的**结构**（何时必败）| 说明下界不能只靠整数条件 |
+| [proof/p_is_polynomial](../p_is_polynomial/README.md) | 层/格的多项式部分 | 若层判定多项式 ⟹ $q1$ 假 |
+
+**一句话**：本目录是 $(5b)$ 的**免费一半**——它证明"上界自动成立"，因此 $q1$ 的全部难度在**下界**（见 [dec_q_existsR](../dec_q_existsR/README.md)）。
+
 ## 文件地图
 
 | 文件 | 内容 |
