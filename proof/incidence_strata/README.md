@@ -809,7 +809,34 @@ $p=2$ 时命题 2 **只**能覆盖 $r\le1$。所以 campaign（`c279`）中"$r\g
 
 ---
 
-## 23. $(2,5)$ 的 G3：一次结构性观察（2026-10-31）
+## 23. 与 Clark–Shekhtman 的对接：补空间覆盖问题的标准形式（2026-10-31）
+
+**文献**：W. E. Clark, B. Shekhtman, *Covering by complements of subspaces, II*, Proc. AMS **125** (1997) 251–254.
+
+**他们的结果**：代数闭域上，$k$ 维子空间族 $E_1,\dots,E_t$ 的**补空间覆盖**全部 $(n-k)$-子空间所需的最小 $t$ 是
+$$\gamma(k,n)=k(n-k)+1 .$$
+
+**他们的机制**（与本项目**同构**）：
+1. $E_i=\langle\epsilon_i\rangle\in\mathbb P(\wedge^kV)$，$\phi_i:\wedge^{n-k}V\to\wedge^nV$，$\phi_i(\xi)=\epsilon_i\wedge\xi$；
+2. $K(E)=\bigcap_i\ker\phi_i$ 是**线性子空间**；
+3. **Lemma 1**：覆盖 $\iff$ $D(n-k,n)\cap K(E)=\varnothing$（$D$ = 可分解向量）——即**线性空间与 Grassmannian 不相交**；
+4. **Lemma 3**：$t\le k(n-k)$ 时 $\dim K\ge\binom nk-k(n-k)$，射影维数计数强制 $K\cap G\ne\varnothing$。
+
+**对本项目的两条直接影响**：
+
+**(a) 我们的条件正是"避开可分解锥"**：$U\cap I_\lambda=0\iff\epsilon_U\wedge\epsilon_{I_\lambda}\ne0$，
+所以"可行"$=$ 存在**可分解** $\alpha$ 使 $\alpha\notin\ker\phi_\lambda$ 对一切 $\lambda$。
+
+**(b) 有限与单参数的分界被量化**：
+$$\boxed{\ \dim\Big(\bigcup_{i\le t}B(F_i)\Big)\le\nu-1\ (\text{有限族，}\nu=k(n-k))\qquad\text{而}\qquad \dim\Big(\bigcup_{\lambda}B(I_\lambda)\Big)\le\nu\ }$$
+前者**严格小于** $\dim G$ ⟹ 有限族**总有**共同补空间；后者**恰好等于** $\dim G$ ⟹ **临界**，覆盖**可能**发生。
+
+**⟹ 除子情形的困难是结构性的**（不是我们方法的缺陷）：单参数族恰好使坏集的维数顶到临界值。
+Clark–Shekhtman 的 Lemma 3 与 Lemma 1 是我们可引用的两件工具，但他们**不处理**单参数族。
+
+**局限**：他们解的是有限族；我们的问题是单参数族，**仍是开放的**。
+
+## 24. $(2,5)$ 的 G3：一次结构性观察（2026-10-31）
 
 $(2,5)$ 有 **5 个** Plücker 二次型（对应 $\{1,\dots,5\}$ 的 4-子集），比 $(2,4)$ 的 1 个多，
 所以 §19 的"$\operatorname{rank}(Q|_L)$"方法**不能**直接推广。

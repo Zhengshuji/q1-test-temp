@@ -28,7 +28,10 @@ $$\operatorname{rank}P(\lambda)=t\ \forall\lambda\in\mathbb C\iff\exists X(\lamb
 **右逆**判据与次数界 $m-1$（$m$ = 行数）。对 $P(\lambda)^{\mathsf T}$（$t\times q$，在有限 $\lambda$ 满行秩）应用：
 存在多项式 $R$ 使 $P^{\mathsf T}R=I_t$ 且 $\deg R\le t-1$。转置得
 $$R(\lambda)^{\mathsf T}P(\lambda)=I_t,\qquad \deg R^{\mathsf T}\le t-1\ ✓$$
-**待核对**：他们的"有限特征值 / 左极小指标"约定与我们的"$\mathbb C$ 上处处满列秩"是否一致。
+**已核对**（2026-10-31，读原文）：Lemma 5.2 的条件是"**无有限特征值、无左极小指标**"，对 $L=P^{\mathsf T}$
+（$t$ 行、$q$ 列）逐条对应：无有限特征值 $=$ $P$ 在**有限 $\lambda$** 上秩恒为 $t$（即 $\mathbb C$ 上处处满列秩 ✓）；
+无左极小指标 $=$ $\operatorname{rank}P=t$ over $\mathbb C(\lambda)$（满列秩自动成立 ✓）。次数界 $\le m-1=t-1$ ✓。
+**路线 A 不再是"未经核对的引用"。**
 
 **证明路线 B（备选，QA15 §5，保留作独立验证）**：归一化 $E\to\binom{I_t}{0}$，得 $\binom{\lambda I-B}{-D}$；
 用**不可观测子空间** $\mathcal N=\bigcap_j\ker(DB^j)$（Cayley–Hamilton 保证 $B$-不变）证明与

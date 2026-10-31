@@ -1,81 +1,78 @@
-# 文献阅读笔记（2026-10-31，QA21 的 5 条）
+# 文献阅读笔记（2026-10-31 晚，**已读原文 3 篇**）
 
-> 只记**与本项目的关系**，不做综述。每条：出处 / 读了什么 / 对我们的用处 / 局限。
+> 每条：出处 / 读到什么 / 对本项目的影响 / 局限。**已读原文**的标注 ✓。
 
-## 1. Kim–de Mesmay–Miltzow：Matroid ℝ-Representability 是 ∃ℝ-完全的
+## 1. Noferini–Van Dooren ✓（PDF 已读，Lemma 5.2 原文核对）
 
-**出处**：DMTCS **26:2** (2024) #10，[arXiv:2301.03221](https://arxiv.org/abs/2301.03221)（已读全文摘要 + §1–2）。
+**出处**：LAA 658 (2023) 86–115，`literature/pdf/On computing root polynomials and minimal bases of matrix pencils.pdf`。
 
-**结果**：给定一个（用独立集列表描述的）matroid，判定它是否可被 $\mathbb R$ 上的向量组表示，是 **∃ℝ-完全**的——**秩 3 就已如此**。
-两条证明：(i) 直接用 von Staudt 构造编码 $x+y=z$、$xy=z$（配 Distinct-ETR 与"辅助点有自由度"的论证）；
-(ii) 从 order type 可实现性（Mnëv）归约，用 Theorem 2（rank-$k$ order type → 模拟它的 rank-$k$ matroid，线性时间）。
+**Lemma 5.2（原文）**：
+> Let $L(\lambda)\in\mathbb C[\lambda]^{m\times n}$ be a matrix pencil. Then $L(\lambda)$ is right invertible over $\mathbb C[\lambda]$ **if and only if it has no finite eigenvalues and no left minimal indices**. Moreover, in that case, there exists a right inverse having **degree $\le m-1$**.
 
-**对我们的用处**：
-- 这是"**秩条件下的 ∃ℝ-硬度**"的最接近模板：matroid 表示 = 一组向量的线性独立/相关模式必须匹配；
-- 我们的 $\mathrm{DEC}(q)$ 也可看作"找一个子空间 $Z$ 满足若干秩条件"，所以**潜在的 gadget 源**就在这里；
-- 关键差别（专家也强调过）：matroid 表示允许**任意多**的向量与约束；我们的族只有**一个固定铅笔** + 一个 $(A,C,L_0)$，表达力弱得多。
+**对本项目的影响（重要）**：把它应用到 $L=P^{\mathsf T}$（$t$ 行、$q$ 列，$m=t$）：
+- **"no finite eigenvalues"** $=$ $P^{\mathsf T}(\lambda)$ 在**每个有限 $\lambda$** 的秩都等于常态秩 $t$ $=$ **$P(\lambda)$ 在 $\mathbb C$ 上处处满列秩** ✓ 正是我们的假设；
+- **"no left minimal indices"** $=$ $P^{\mathsf T}$ 的左零空间平凡 $=$ $\operatorname{rank}P=t$ over $\mathbb C(\lambda)$ ✓（满列秩自动成立）；
+- 结论：存在右逆 $R$ 使 $P^{\mathsf T}R=I_t$，$\deg R\le t-1$；**转置**得 $X=R^{\mathsf T}$，$XP=I_t$，$\deg X\le t-1$ ✓
 
-**局限**：他们的归约需要"设计一个 matroid 的独立集表"；把一个 matroid 实例变成我们的 $(A,C,L_0,q)$ 是**没有**的，而且是主要障碍。
+$$\boxed{\ \text{引理 2 的路线 A 的假设与结论**逐条对上**——不再是"未经核对的引用"}\ }$$
 
-## 2. Aprodu–Spiridon：Grassmannian 的线性截面与向量丛的共振
+**局限**：原文未给"no finite eigenvalues"在矩形铅笔下的精确定义；我按"秩在有限 $\lambda$ 上不下降"理解（与我们的"处处满列秩"一致）。
 
-**出处**：IMRN **2025** #21，rnaf328，[arXiv:2510.09195](https://arxiv.org/abs/2510.09195)（已读摘要）。
+## 2. Clark–Shekhtman II ✓（PDF 已读）
 
-**结果**：研究 $\operatorname{Gr}_2(\mathbb C^n)$ 的**横截（transversal）线性截面**上"受限的通用秩 2 商丛"的共振簇；
-给出共振簇分层到 Quot 概形的自然态射族，作为对主问题"每个共振簇都来自向量丛吗"的**障碍**；
-特别对 $\operatorname{Gr}_2(\mathbb C^6)$ 分类了 14 条互不相交直线组成的共振簇（Mukai 的丛）。
+**出处**：Proc. AMS **125** (1997) 251–254，`literature/pdf/covering by complements of subspaces II.pdf`。
 
-**对我们的用处**：
-- 他们用"**transversal linear section**"这个词，正是我们的"**非退化**截面"（$\operatorname{span}(X)=L$）；
-- ⟹ **G3 的两种情形（非退化/退化）在代数几何里是有名字的**：transversal vs 非 transversal；
-- 他们的技术（把截面上的问题化到 $\operatorname{Gr}_2$ 的组合数据）也许能用来判 $\operatorname{span}(X)\subsetneq L$。
+**主定理**：$\gamma(k,n,K)=k(n-k)+1$（$K$ 代数闭），其中 $\gamma$ 是使 $k$ 维子空间族 $E_1,\dots,E_t$ 的**补空间覆盖**全部 $(n-k)$-子空间的最小 $t$。
 
-**局限**：他们的重点在共振簇与向量丛的对应，不在"判定 span"；而且只处理 $\operatorname{Gr}_2$。
+**关键结构（与我们的完全同构）**：
+- $G(k,n)\hookrightarrow\mathbb P(\wedge^k V)$，$E_i=\langle\epsilon_i\rangle$；
+- $\phi_i:\wedge^{n-k}V\to\wedge^n V$，$\phi_i(\xi)=\epsilon_i\wedge\xi$，$K(E)=\bigcap_i\ker\phi_i$；
+- **Lemma 1**：覆盖 $\iff$ $D(n-k,n)\cap K(E)=\varnothing$（$D$ = 可分解 $(n-k)$-向量）；
+- **Lemma 2**：$\dim K(E)=\binom{n}{k}-t$；
+- **Lemma 3（下界）**：若 $t\le k(n-k)$，则 $\dim K\ge\binom nk-k(n-k)$，射影维数计数给出 $K'\cap G\ne\varnothing$ ⟹ 矛盾；
+- **Lemma 4（上界）**：$\nu=k(n-k)$，$B(F)=\{E:E\cap F\ne0\}$ 的 $\dim=\nu-1$，用 $B(F)^{\nu+1}$ 的并 + $\mathrm{PGL}_n$ 轨道维数计数证明覆盖存在。
 
-## 3. Clark–Shekhtman：用子空间补集覆盖
+**对本项目的影响（重要，两条）**：
 
-**出处**：LMA **49** (1995) 1–13；PAMS **125** (1997) 251–254。
-**状态**：原文未取到（Taylor & Francis 403；AMS 站点需 JS）。**只按专家 QA21 §4.3 的转述记录**。
+1. **"补空间"问题有标准外代数表述**：我们的"$U\cap I_\lambda=0$"就是"$\epsilon_U\wedge\epsilon_{I_\lambda}\ne0$"，
+   我们找的可行 $U$ $=$ 落在 $\bigcap_\lambda\ker\phi_\lambda$ 的**补集**里的可分解向量。
+   Clark–Shekhtman 处理的是"**有限**族的覆盖"，我们要的是"**单参数族**下的避让"。
+2. **有限 vs 单参数的分界被量化了**：
+   - 有限族：坏集 $=\bigcup_{i\le t}B(F_i)$，维数 $\le\nu-1$（每个 $B(F)$ 是除子）⟹ **不可能覆盖** $G$；
+   - **单参数族**：$B(I_\lambda)$ 随 $\lambda$ 变化，并的维数 $\le(\nu-1)+1=\nu=$ **恰好等于** $\dim G$
+     ⟹ **正好落在临界**，覆盖**可能**发生。
 
-**转述的结果**：代数闭域上，**有限**个补空间构成"覆盖"所需的最小个数是 $k(n-k)+1$。
+$$\boxed{\ \text{除子情形的困难是**结构的**：单参数族恰好把并的维数顶到临界值}\ }$$
 
-**对我们的用处**：
-- 这是**有限族**的覆盖问题；我们的问题是**无限参数族**（$\lambda\in\mathbb A^1$）；
-- 关键区分（专家给的）：有限族**总是**有共同补空间（不可约 Grassmannian 上非空开集之交非空）；
-  所以**硬度只能来自无限族**——Clark–Shekhtman 的有限结果不能直接帮我们，但它确认了"有限 vs 无限"是本质的分界。
+**局限**：他们只解有限族；单参数族**未涉及**。但他们的"线性空间 $\cap$ 可分解锥"判据（Lemma 1）与
+维数计数（Lemma 3）是我们**可以直接引用**的两件工具。
 
-**局限**：转述层面，未读原文；数量级 $k(n-k)+1$ 与我们的判据无直接关系。
+## 3. Abdelkerim–Coskun ✓（PDF 已读引言 + Example 1.1）
 
-## 4. Noferini–Van Dooren：铅笔的根多项式与极小基
+**出处**：JPAA **216** (2012) 800–810，`literature/pdf/Parameter spaces of ... .pdf`。
 
-**出处**：LAA **658** (2023) 86–115；预印本 [uclouvain](https://perso.uclouvain.be/paul.vandooren/publications/NoferiniV22.pdf)（只读了摘要页面片段，**Lemma 5.2 的精确陈述未核**）。
+**读到什么**：
+- 超平面 $H\subset\mathbb P(\wedge^2V)$ 对应**反对称矩阵** $Q_H$（$H:\sum a_{ij}e_i\wedge e_j=0$）；
+- **$\dim\ker Q_H$ 是决定 $\mathrm{PGL}(n)$ 在 $\mathbb P^*(\wedge^2V)$ 上轨道的**不变量**；
+- 轨道 $=S_r\setminus S_{r-1}$，$S_r$ = 使 $G(2,n)\cap H$ 的奇点轨迹含 $\Sigma_{2r,2r}$ 的超平面；
+- **$\operatorname{Gr}(2,4)$ 的特例**：$G(2,4)\subset\mathbb P^5$ 是光滑二次超曲面；**超平面截面要么光滑、要么恰好是一个余维 1 的 Schubert 簇 $\Sigma_1(V_2\subset V_4)$**。
 
-**与本项目的关系**：已把"**多项式左逆 + 次数界**"的证明路线 A 写成"对 $P(\lambda)^{\mathsf T}$ 应用 Lemma 5.2 再转置"
-（[dec_q_existsR](../../proof/dec_q_existsR/README.md)）。
+**对本项目的影响**：
+- 我们的 G3（$(r,m)=(2,4)$）本质是"**多个超平面条件的交**"，而这里是**单个**超平面的完整分类；
+- 他们的"$\dim\ker Q_H$"不变量提示：**线性条件的"类型"可完全由线性代数数据刻画**——
+  这与我们 §19 的"$\operatorname{rank}(Q|_L)$ 判定"同源；
+- 他们的 Example 1.1 确认了 $(2,4)$ 上"非光滑 ⟹ 恰是一个 Schubert 簇"——与我们"退化 ⟹ $\operatorname{span}(X)$ 是超平面"的结论**一致方向**。
 
-**待办（重要）**：**必须**核对 Lemma 5.2 的精确假设（有限特征值？左极小指标？方阵还是矩形？），
-否则路线 A 是"未经核对的引用"。**本笔记明确记为未核对**。
-
-## 5. Abdelkerim–Coskun：Grassmannian 超平面截面中的 Schubert 簇参数空间
-
-**出处**：JPAA **216** (2012) 800–810。
-**状态**：原文未取到（ScienceDirect/zbmath 403）。
-
-**从标题与专家描述推断**：研究"**含于 Grassmannian 的超平面截面中的 Schubert 簇**"的参数空间。
-**对我们的用处**：我们的坏集正是"$\operatorname{Gr}$ 的线性截面里的 Schubert 簇族"——
-如果他们的参数空间维数结论可移植，可能对 $\mathcal X_{s,k,\ell}$ 的投影支配性有帮助。**未读，不能引用。**
+**局限**：只处理 $k=2$ 且**单个**超平面；我们的 $L$ 是高余维交，**不能直接套用**。
 
 ---
 
-## 总结：5 条里真正读到的只有 2 条
+## 总结
 
-| 文献 | 状态 | 可用性 |
+| 文献 | 已读 | 对项目的直接影响 |
 |---|---|---|
-| Kim–de Mesmay–Miltzow | **已读摘要 + §1–2** | 硬度模板（但需 gadget）|
-| Aprodu–Spiridon | **已读摘要** | G3 的术语（transversal）与思路 |
-| Clark–Shekhtman | 未读（专家转述）| 有限族结论，方向性参照 |
-| Noferini–Van Dooren | 未读原文（只读摘要片段）| **Lemma 5.2 假设未核** |
-| Abdelkerim–Coskun | 未读 | 潜在工具，不能引用 |
-
-**结论**：文献**没有**给出 G3 的判据，也**没有**给出我们问题的硬度归约；
-最有价值的是 (a) G3 = non-transversal 的术语与 Aprodu–Spiridon 的技术框架，(b) matroid 硬度作为 gadget 模板。
+| Noferini–Van Dooren | ✓ 原文 | **引理 2 路线 A 的假设核对完毕**（与我们的假设逐条对应）|
+| Clark–Shekhtman II | ✓ 原文 | **外代数表述** + **有限/单参数的分界被量化**（坏集维数 $\nu-1$ vs $\nu$）|
+| Abdelkerim–Coskun | ✓ 引言 | $\mathbb P^*(\wedge^2V)$ 的轨道由 $\dim\ker Q_H$ 决定；$(2,4)$ 单超平面截面完全分类 |
+| Kim–de Mesmay–Miltzow | 摘要 + §1–2 | matroid 硬度模板（秩 3 即 ∃ℝ-完全）|
+| Aprodu–Spiridon | 摘要 | "transversal linear section" 术语与框架 |
