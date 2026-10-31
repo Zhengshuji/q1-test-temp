@@ -1,6 +1,6 @@
 # 项目现状（一页纸）
 
-> 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](HANDOVER.md)**。
+> 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md)**。
 
 ---
 
@@ -128,7 +128,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 ## 7.4 交接
 
-**根目录 [HANDOVER.md](HANDOVER.md)**（2026-10-30，最新）—— 接手先读这一份 ✓。
+**根目录 [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md)**（2026-10-30，最新）—— 接手先读这一份 ✓。
 更早的：[archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md)、
 [archive/handovers/STATUS_2026-10-26.md](archive/handovers/STATUS_2026-10-26.md)。
 
@@ -285,7 +285,7 @@ python tools/hygiene/audit_retractions.py   # 0 处（RC=0）
 | **互补障碍（定理）** | $\ker C=\mathcal V\oplus Z$ ⟹ 谱条件必失败；只在 $q=n-r_1$ 可能发生 | [proof/h_bound/](proof/h_bound/README.md) |
 | **顶层定律（已修正）** | $\operatorname{rank}(CAZ)=d$ ⟹ $\mathcal V\cap Z=0$、$h=N_c$；由 **Theorem D**（$t=\dim\mathcal V=n-r_1$）⟹ **$q\le n-r_1$ 时必失败**，$q>n-r_1$ 才可能成立（原表述"失败 $\iff q=n-r_1$"不完整）| 同上、[Theorem D](proof/h_bound/README.md) |
 | **Theorem D（维数障碍，专家 QA10）** | 商铅笔恒等式 $\operatorname{rank}P=d+\operatorname{rank}(\lambda\iota-\bar A)$；$(S)$ 成立 ⟹ **$q>t=\dim\mathcal V-\dim(\mathcal V\cap Z)$**；实例：$q\le t$ 的 40 点全失败、$q>t$ 的 36 点全成立；**Theorem D 两分支已 Lean 验证** | [proof/h_bound](proof/h_bound/README.md)、[c229](proof/layer_program/c229_quotient_pencil.py)、[c230](proof/layer_program/c230_dimension_obstruction.py)、[QA10](archive/expert_correspondence/QA10_2026-10-30.md)、[tools/lean/MyProof/TheoremD.lean](tools/lean/MyProof/TheoremD.lean) |
-| **Lean 验证（2026-10-30）** | Theorem D 两分支、Theorem E、Theorem C 端同态核心、商铅笔恒等式第一步 全部 `lake env lean` **退出码 0**；回归脚本 [tools/lean/check_lean.sh](tools/lean/check_lean.sh)（四文件全 OK）；仍纸面：商铅笔恒等式第二步 | [tools/lean/](tools/lean/)、[HANDOVER §11.6b](HANDOVER.md) |
+| **Lean 验证（2026-10-30）** | Theorem D 两分支、Theorem E、Theorem C 端同态核心、商铅笔恒等式第一步 全部 `lake env lean` **退出码 0**；回归脚本 [tools/lean/check_lean.sh](tools/lean/check_lean.sh)（四文件全 OK）；仍纸面：商铅笔恒等式第二步 | [tools/lean/](tools/lean/)、[HANDOVER §11.6b](archive/handovers/HANDOVER_2026-10-31_final.md) |
 | **阶谱猜想**（**已被 R17 推翻**）| 原断言：可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$。**R17 构造性反例**：$n=8,p=2,r_1=4$ 的实例在 $q=2$（$d=4$）与 $q=3$（$d=3$）上都有 $(A)\wedge(S)$ 点，且 $q<n_0-p=4$、$d>p$、$Z\not\subseteq\mathcal V$、功能可观测（[R17](proof/refuted/README.md)、[c235](proof/layer_program/c235_order_refute_v2.py)）。R16 的旧"反例"是方向 bug、已撤回 | [R17](proof/refuted/README.md)、[c235](proof/layer_program/c235_order_refute_v2.py) |
 | **公根两型** | 结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值；P2 $q=4$ 的 4 个根全是耦合型）| 同上、[c222](proof/layer_program/c222_root_origin.py) |
 | **已推翻（登记）** | R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |

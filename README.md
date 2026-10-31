@@ -98,7 +98,7 @@ $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ �
 
 ## 交接
 
-- [HANDOVER.md](HANDOVER.md) —— **接手先读这一份**（2026-10-30 最新：一句话现状 / 三张表 / 阅读顺序 / 八个坑）。
+- [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md) —— **接手先读这一份**（2026-10-30 最新：一句话现状 / 三张表 / 阅读顺序 / 八个坑）。
 - [archive/handovers/HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md) —— 第二任接手者的**独立复核与疑问**（10 个问题 + §82 证书的更正），建议与上一份一起读。
 - [archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md) —— 更早的一页速览（30 秒速览 / 已证 / 已否定 / 剩余两条路 / 复现命令）。
 
