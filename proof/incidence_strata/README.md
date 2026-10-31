@@ -145,8 +145,12 @@ $$\operatorname{im}B(\lambda)=I_\lambda,\qquad \operatorname{rank}B(\lambda)=d\ 
 是有限生成投射 $\mathbb C[\lambda]$-模。由 Quillen–Suslin（或 $\mathbb C[\lambda]$ 是 PID 的直接论证）$M$ 自由，
 取一组基即得 $B(\lambda)$；由"丛"的定义，$B(\lambda)$ 在每个 $\lambda$ 张成 $I_\lambda$，故秩恒为 $d$。$\square$
 
-**引理 10.2（次数界，[已证-纸面]）**：设 $\operatorname{rank}P(\lambda)=\rho$ 对一切 $\lambda$ 成立，$d=\deg P$。
-则 $I_\lambda$ 有次数 $\le \rho\,d\,(m-r)$ 的多项式基。
+**引理 10.2（次数界，[已证-纸面]，2026-10-31 修正假设）**：设
+(a) $\operatorname{rank}P(\lambda)=\rho$ 对一切 $\lambda$ 成立；**(b) $\dim I_\lambda=\dim K-\operatorname{rank}M(\lambda)$ 常数**
+（等价于 $M(\lambda)$ 的秩常数）；$d=\deg P$。则 $I_\lambda$ 有次数 $\le (m-r)\,\rho\,d$ 的多项式基。
+
+> **修正说明**：(a) **不能**推出 (b)——R17 是反例：$\operatorname{rank}P\equiv2$，但 $\dim I_\lambda$ 在 $\lambda=0$ 处从 1 跳到 2。
+> 所以多项式基的存在需要**两个**常数性假设；上一版只写了 (a)，已补上 (b)。
 
 *证明*：$k\in I_\lambda\iff k\in K:=H/S$ 且 $k\in\operatorname{im}P(\lambda)$。后者等价于
 $$\text{全体 }(\rho+1)\times(\rho+1)\text{ 子式 of }[P(\lambda)\mid k]\ \text{全为零}.$$
