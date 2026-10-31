@@ -646,3 +646,17 @@ theorem dim_TS_inter_BS_sub (T B : Submodule K W) :
 
 **下次**：先 \texttt{#check} 全部 \texttt{Submodule.liftQ*} 引理名，或用 \texttt{Quotient.lift} 直接构造。
 
+### 24.5 商之商的维数：**已完成**（2026-10-31）
+
+A3sem.lean 新增：
+\\lean
+theorem finrank_quotQuot (S G : Submodule K W) (h : S ≤ G) :
+    finrank ((W ⧸ S) ⧸ Submodule.map (Submodule.mkQ S) G) = finrank (W ⧸ G)
+\**证明**：不用 \texttt{LinearEquiv}（API 障碍），改用**两次秩-零化度** + \inrank_map_mkQ\ + \omega\ ✓
+**回归 15 文件全绿** ✓
+
+**语义链条现在闭合**：
+\$\dim(T_S\cap B_S)=\dim T_S-\dim((T_S+B_S)/B_S)\$（dim_TS_inter_BS_sub），
+而 \/B_S=(A(S)+S+G)/S\big/(G/S)\cong(A(S)+S+G)/G=(A(S)+G)/G=\phi(S)\$（inrank_quotQuot 于 \=A(S)+S+G\$）。
+最后一步的**显式类型识别**（把 \(S)+S+G\$ 写成 Lean 里的项）仍纸面，但**维数桥梁已 Lean**。
+
