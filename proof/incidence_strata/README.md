@@ -380,3 +380,28 @@ $$T_\lambda=\begin{pmatrix}-\lambda\\1\end{pmatrix},\qquad X=(0\ \ 1),\qquad \de
 - 证书只含 $tq\cdot t$ 个系数变量（例 1：$2\cdot3\cdot2=12$ 个），可直接代入验证；
 - 次数是**构造出来的**（$\deg X=1$），不是事后估的。
 
+### 11.2b′ 从 $P(\lambda)$、$I_\lambda$ 直接推出提升判据（QA20 §11 要求）
+
+**关键观察**：$r=1$ 的除子情形下 $I_\lambda$ 是 $H/S$ 的**超平面**，故
+$$J_\lambda=I_\lambda^\perp=(\ker f_\lambda)^\perp=\operatorname{span}(f_\lambda),$$
+即**提升 $v(\lambda)$ 就是定义形式 $f_\lambda$ 本身**——专家的"多项式提升"与命题 3 的 $f_\lambda$ 是**同一个对象**。
+
+**推导链**（$r=1$、常数秩）：
+
+1. $I_\lambda=\operatorname{im}P(\lambda)\cap(H/S)$ 为超平面（$\dim I_\lambda\equiv m-1$）；
+2. 由引理 10.1' 的同一论证，$\{I_\lambda\}$ 是超平面子丛 ⟹ 其 annihilator 线丛平凡 ⟹ 存在**多项式** $f_\lambda=\sum_j\lambda^j f_j$，
+   $f_\lambda\ne0$ 对一切 $\lambda$，且 $I_\lambda=\ker f_\lambda$；
+3. **可行** $\iff\exists u\in H/S:\ f_\lambda(u)\ne0\ \forall\lambda$
+   $\iff\exists u:\ \sum_j\lambda^j f_j(u)$ **无根**
+   $\iff\exists u:\ f_j(u)=0\ (j\ge1),\ f_0(u)\ne0$
+   $\iff f_0\notin\operatorname{span}\{f_1,\dots,f_D\}$（对偶/Farkas：在 $\bigcap_{j\ge1}\ker f_j$ 上为零的泛函恰是 $\operatorname{span}\{f_j\}$）；
+4. 而 $f_j$ 就是提升 $v$ 的系数，故第 3 步等价于专家的 $v_0\notin\operatorname{span}\{v_1,\dots,v_D\}$ ✓
+
+$$\boxed{\ \text{命题 3 的判据（$\exists u$，对偶形式）}\ =\ \text{专家的提升判据（$\exists\ell$，原形式）}\ }$$
+
+**这解决了 G.4**：判据对**所有 $m$** 成立（不只 $m=2,3$），且不需要次数阈值。
+
+**例外秩**：若 $\operatorname{rank}P$ 在有限个 $\lambda_j$ 处跳变，则 $f_\lambda$ 可能在 $\lambda_j$ 处退化；
+此时须按 §10.4 分段：一般部分用提升判据，例外值单独加 $U\cap I_{\lambda_j}=0$ 的 Schubert 条件。
+**该分段形式未完全机械化**（诚实标注）。
+
