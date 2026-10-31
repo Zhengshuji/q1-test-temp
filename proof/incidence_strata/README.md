@@ -711,6 +711,21 @@ $$\det[W\mid v(\lambda)]=\ell(v(\lambda))=\sum_{j=0}^{D}\lambda^j\ell(v_j).$$
 "非零常数" $\iff \ell(v_j)=0\ (j\ge1)$ 且 $\ell(v_0)\ne0$ $\iff v_0\notin\operatorname{span}\{v_1,\dots,v_D\}$
 ——**正是 §11.2b 的判据** ✓，现在有了线丛解释。
 
+### 20.4b 实例化（`c284`，2026-10-31）
+
+**曲线**：$\operatorname{Gr}(2,4)$ 中的 $f(\lambda)=\operatorname{span}\{(1,0,0,\lambda),(0,1,\lambda,0)\}$，
+Plücker 坐标 $(1,\lambda,0,0,-\lambda,-\lambda^2)$，**次数 $2>0$** ⟹ 非常值 ✓
+
+**结果**（2000 个 $W\in\operatorname{Gr}(2,4)$ 的小整数样本）：
+
+| 检查 | 数量 |
+|---|---|
+| $s_W(\lambda)=\det[W\mid B(\lambda)]$ 是**非零常数**（$\mathbb A^1$ 上可行）| **73** |
+| 这些 $W$ 中**仍与 $f(\infty)$ 互补**的 | **0** ✓ |
+
+⟹ **每个 $W$ 都在 $\mathbb P^1$ 的某点失败**（73 个的失败点全在 $\lambda=\infty$）——与命题 1 **一致** ✓
+同时验证了命题 2 的判据：$\mathbb A^1$ 上可行 $\iff s_W$ 非零常数 ✓
+
 ### 20.5 秩跳变与例外值
 
 若 $\operatorname{rank}P(\lambda)$ 跳变，命题 2 的"$B(\lambda)$ 处处满秩"不成立（引理 10.1' 需双常数）。
