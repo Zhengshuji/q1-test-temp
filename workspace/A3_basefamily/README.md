@@ -99,3 +99,13 @@ $\mathbb C(\lambda)$ 上的有理函数消元算 $I_\lambda$，清分母得 $B(\
 
 **没受影响**：A3-2 的扫描（`c293`）用的是 `spectral_gcd` 直接判据，**不依赖** $a_j$，结论仍有效。
 
+### 2026-10-31（第三轮）：瓶颈已写成给专家的报告
+
+**卡点文档**：[QA24_BOTTLENECK_2026-10-31_EN.md](../../archive/expert_correspondence/QA24_BOTTLENECK_2026-10-31_EN.md)
+
+**要点**：
+- 有理函数消元算对了 $I_\lambda$ 的 $\mathbb C(\lambda)$-基，但清分母**不是多项式基**（c282 上 $\lambda=0$ 处秩 3→1）；
+- 判据需要**幺模**框架（A2 §29.3），否则行列式带进伪因子；
+- **无基判据已可用**：$U\cap I_\lambda=U\cap\\operatorname{im}P$（$U\subseteq H/S$），只要 gcd of minors；
+- 给专家的 5 个问题：标准算法、单行情形、判据的框架条件、线性形式是否必要、跳变点处理。
+
