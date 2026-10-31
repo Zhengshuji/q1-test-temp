@@ -649,7 +649,8 @@ $L$ 由 $E$ 条线性条件切出，$X=L\cap Q$。把 $Q|_L$ 极化得对称矩�
 |---|---|---|---|
 | $0$ | $X=L$（$L$ 整条落在 Grassmannian 里）| $L$ | $q_0|_L\ne0$（线性代数）✓ |
 | $1$ | $Q|_L=\ell^2$ ⟹ $X=\{\ell=0\}$（$L$ 中的超平面）| $\ker\ell\subsetneq L$ | $q_0|_{\ker\ell}\not\equiv0\iff q_0\notin\operatorname{span}\{\ell\}$（线性代数）✓ |
-| $\ge2$ | 真二次超曲面 | $L$ | $q_0\notin\operatorname{span}\{c_j\}$ ✓ |
+| $2$ | 两个**不同**超平面的并（$Q|_L$ 分解为两个不同线性因子）| $L$ | $q_0\notin\operatorname{span}\{c_j\}$ ✓ |
+| $\ge3$ | **不可约**二次超曲面 | $L$ | $q_0\notin\operatorname{span}\{c_j\}$ ✓ |
 
 $$\boxed{\ \text{在 }(2,4)\text{ 上，G3 \textbf{不}是障碍：三类的 }\operatorname{span}(X)\text{ 都可精确算出（线性代数）}\ }$$
 
@@ -725,6 +726,10 @@ Plücker 坐标 $(1,\lambda,0,0,-\lambda,-\lambda^2)$，**次数 $2>0$** ⟹ 非
 
 ⟹ **每个 $W$ 都在 $\mathbb P^1$ 的某点失败**（73 个的失败点全在 $\lambda=\infty$）——与命题 1 **一致** ✓
 同时验证了命题 2 的判据：$\mathbb A^1$ 上可行 $\iff s_W$ 非零常数 ✓
+
+> **重要（QA22 §2）**：这条曲线在 $\operatorname{Gr}(2,4)$ 中，补空间 $W$ 是 2 维，故 **$r=2$**——
+> 所以这是一个 **$r\ge2$ 的谱正例**（抽象意义下）。它**不**由 $\mathrm{DEC}(q)$ 的铅笔导出，
+> 所以不能直接搬到原问题；但它**推翻**了"$r\ge2$ 恒不可行"的猜想。
 
 ### 20.5 秩跳变与例外值
 

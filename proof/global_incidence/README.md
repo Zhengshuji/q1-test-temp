@@ -52,9 +52,17 @@ $$\boxed{\ (r-k)\,(m-r)\ }$$
 $B'=B_S/(B_S\cap T_S)$（$\dim B'=b-s-(k-\ell)$）。纤维 $\cong$ $\operatorname{Gr}(r-k,\,m-k)$ 中避开 $B'$ 的**开子集**，故维数
 $$(r-k)\big((m-k)-(r-k)\big)=(r-k)(m-r)\ ✓$$
 
-**非空条件**：$r-k\le\dim N-\dim B'$，即
-$$r\le h-b+\ell-k .$$
-配合剪枝 $\ell=k$ 得 $\boxed{r\le h-b}$——正是 A2 里"$U$ 要避开 $B_S$"的维数前提。
+**非空条件（按 QA22 §1.1 的正确顺序）**：
+
+**第一步：$\ell=k$ 是必要条件**（与维数无关）。因 $T_S\subseteq U$ 且 $U\cap B_S=0$ ⟹
+$$T_S\cap B_S=0\ \Longrightarrow\ \ell=k\quad(\text{由 A3 恒等式 }\dim(T_S\cap B_S)=k-\ell).$$
+所以 **$\ell<k$ 时纤维为空，无论余量多大**。
+
+**第二步：在 $\ell=k$ 的可容许层上**，非空性才是"余量够不够"：
+$$r-k\le\dim N-\dim\overline{B}_S\iff r\le h-b+\ell-k\iff\boxed{r\le h-b}\ (\ell=k\text{ 时}).$$
+
+> **排序很重要**（专家更正）：先证 $\ell=k$，再谈维数余量；否则会给人"维数不等式可以补偿
+> $T_S\cap B_S\ne0$"的错觉。上一版把两步写混了，已更正。
 
 > **机器核对（`c277`）**：三个实例上图表维数 $=(r-k)(m-r)$ ✓；并记下一个**易错点**——
 > 图表维数**不是** $\dim(N/B')$，后者只是非空性所需的余量。
