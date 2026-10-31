@@ -66,12 +66,19 @@ def sample_points(forms, m, rng, nsamp=400):
         ker = AI.nullspace(eqs) if eqs else [[Fr(1) if i == k else Fr(0) for k in range(m)] for k in range(m)]
         if len(ker) < 1:
             continue
-        v = [sum(Fr(rng.randint(-2, 2)) * ker[t][i] for t in range(len(ker))) for i in range(m)]
+        # 组合系数**每点抽取一次**（旧版在每个 i 上重抽 ⟹ v 不在 ker 里，已修）
+        coefs = [Fr(rng.randint(-2, 2)) for _ in range(len(ker))]
+        v = [sum(coefs[t] * ker[t][i] for t in range(len(ker))) for i in range(m)]
         if all(x == 0 for x in v):
             continue
         p = plucker(u, v, m)
         if all(x == 0 for x in p):
             continue
+        # CLAUDE.md 7.21：先 assert 基本不变量（点必须在 L 里！）
+        for F in forms:
+            a = [F[i][j] for (i, j) in pairs(m)]
+            assert sum(a[k] * p[k] for k in range(len(p))) == 0, (
+                f"采样点不在 L 中：a·p = {sum(a[k]*p[k] for k in range(len(p)))}")
         pts.append(p)
     return pts
 
@@ -89,11 +96,52 @@ def main():
                 continue
             dimL = len(pairs(m)) - D
             rk = AI.rank(pts)
-            verdict = "span=L ✓（非退化）" if rk >= dimL else f"下界 {rk} < {dimL}（可能退化 or 采样不足）"
+            if rk >= dimL:
+                verdict = "**证书：span=L**（达到 ≥ dim L ⟹ 确定）"
+            else:
+                verdict = f"下界 {rk} < {dimL}（退化，或采样不足）"
             print(f"{m:<4}{D:<4}{dimL:<8}{len(pts):<7}{rk:<10}{verdict}")
-    print("\n已知的确定性结论：r=1 恒坍缩；m=4 恒坍缩（A2 §29.2c）。")
+    forms, K = find_degenerate_24()
+    if forms is not None:
+        print("\n**退化实例（2,4）,D=3**：找到 rank(Q|_K)=1（Q|_K = L^2）")
+        print("  ⟹ X = Q ∩ P(K) = P^1 ⟹ span(X) 维数 = 2 < dim L = 3 ⟹ **退化**")
+        print("  三形式：", [[str(forms[t][i][j]) for (i,j) in pairs(4)] for t in range(3)])
+    else:
+        print("\n未找到 (2,4),D=3 的 rank-1 实例（可能不存在）")
+    print("\n已知的确定性结论：r=1 恒坍缩；m=4、D=2 恒坍缩（A2 §29.2c）。")
     print("本表是 (2,m) 的**下界**数据；若某行达到满维，则该情形确定非退化。")
 
+
+
+
+# ---------- 退化实例：找 rank(Q|_K)=1（Q|_K = L^2）的 (2,4),D=3 情形 ----------
+def find_degenerate_24(trials=20000, seed=20261031):
+    """dim K = 3 时 rank(Q|_K) 可以到 1 ⟹ X = P^1 ⟹ span 只有 2 维 ⟹ **退化**。"""
+    rng = random.Random(seed)
+    m = 4
+    for _ in range(trials):
+        forms = [random_skew(m, rng) for _ in range(3)]
+        A = [[forms[t][i][j] for t in range(3)] for (i, j) in pairs(m)]
+        # K = {p : A^T p = 0}，p 是 6 维
+        eqs = [[A[k][t] for k in range(6)] for t in range(3)]
+        K = AI.nullspace(eqs)
+        if len(K) != 3:
+            continue
+        d = len(K)
+        M = [[Fr(0)] * d for _ in range(d)]
+        for i in range(d):
+            M[i][i] = 2 * pluckerQ(K[i])
+            for j in range(i + 1, d):
+                ss = [K[i][k] + K[j][k] for k in range(6)]
+                M[i][j] = M[j][i] = pluckerQ(ss) - pluckerQ(K[i]) - pluckerQ(K[j])
+        if AI.rank(M) == 1:
+            return forms, K
+    return None, None
+
+
+def pluckerQ(p):
+    p12, p13, p14, p23, p24, p34 = p
+    return p12 * p34 - p13 * p24 + p14 * p23
 
 if __name__ == '__main__':
     main()
