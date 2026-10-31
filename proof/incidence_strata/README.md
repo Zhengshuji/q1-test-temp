@@ -212,3 +212,26 @@ $$\boxed{\ \exists U\in\operatorname{Gr}(r,H/S):\ q_{U,0}\ne0,\quad q_{U,j}=0\ (
 **下一步**：对 $r\ge2$，这个"线性空间 ∩ Grassmannian"问题是否有特殊结构（由线性铅笔诱导）——
 专家说这才是"要么揭示可解结构、要么暴露复杂度来源"的地方。
 
+### 11.1 为什么方程是 Plücker 线性的（证明补全）
+
+$\det[U\mid B(\lambda)]$ 对 $U$ 的 $r$ 列多线性，且在换基 $U\mapsto Ug$ 下乘 $\det g$；
+Plücker 坐标 $p_I$ 恰是"对 $U$ 的列多线性、换基乘 $\det g$"的函数的**基**。故
+$$q_{U,j}=\sum_{|I|=r}c_{j,I}\,p_I(U),\qquad c_{j,I}\in\mathbb C .$$
+所以 §11 的"线性方程组"论断**成立**：$\mathcal L=\{p:\ \sum_I c_{j,I}p_I=0\ (j\ge1)\}$ 是 Plücker 空间的**线性子空间**。
+
+### 11.2 一个维数充分条件
+
+设方程数 $E$（$\le Dr$）。Plücker 空间 $\mathbb P(\wedge^r\mathbb C^m)$ 的维数 $N=\binom{m}{r}-1$，
+Grassmannian 的维数 $G=r(m-r)$。则
+$$\dim(\mathcal L\cap\operatorname{Gr})\ \ge\ N-E+G-N\ =\ G-E .$$
+所以
+
+$$\boxed{\ E<G\ \Longrightarrow\ \mathcal L\cap\operatorname{Gr}\ne\varnothing\ }$$
+
+**但**：$E\le Dr$、$D\le\rho(m-r)$、$G=r(m-r)$，所以 $E<G$ 要求
+$$\rho\,r\,(m-r)^2\ <\ r(m-r)\iff \rho(m-r)<1,$$
+在 $\rho\ge1$、$m-r\ge1$ 时**一般不成立**。⟹ 维数计数**不能**解决除子情形；这正是专家说的"维数不再有结论"。
+
+**结论**：§11 的化归（线性空间 ∩ Grassmannian）是**正确且更锋利**的表述，但它把困难集中到
+"线性空间是否含可分解张量"——一个经典但一般很难的问题。**线性铅笔是否诱导额外结构，仍是开放点。**
+
