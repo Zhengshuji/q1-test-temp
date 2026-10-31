@@ -5,7 +5,7 @@
 > 每条：陈述 → 证明 → 等级 → 证明位置。
 
 > **关于"证明"栏的硬度**：本文件每条都写了证明要点，并给出**展开版**的位置。
-> 截至 2026-10-30，**全部 15 条**（表内 14 条 + 正文 D.4）**都有展开版**（见下表的"完整证明"列），故一律按 [已证] 计。
+> 截至 2026-10-30，**全部 18 条**（表内 17 条 + 正文 D.4）**都有展开版**（见下表的"完整证明"列），故一律按 [已证] 计。
 
 | 条目 | 完整证明 |
 |---|---|
@@ -18,6 +18,8 @@
 | C.1 | [proof/s_j_family/theorem.md](../proof/s_j_family/theorem.md) |
 | D.1 D.2 D.3 | [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) + [algorithm.md](../proof/p_is_polynomial/algorithm.md) |
 | E.1 E.2 | [proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md) |
+| F.1 F.2 | [proof/rank_barrier/README.md](../proof/rank_barrier/README.md) |
+| G.1（复杂度上界）| [proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md) |
 
 ---
 
@@ -207,3 +209,13 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 > **边界**：以上都是**格子级**（给定 $(\mathcal U,\mathcal H)$）✓。**层级别**（$\exists(\mathcal U,\mathcal H)$）**没有** iff 判据 ✗ ——
 > 曾写过的定理 8、13 因"$T$ 随格子变"而被撤回 ✗（见 RESTRICTED_COMPLETION_MODEL §21）；
 > "条件不变子空间对交封闭 / 有最小元"也已被专家反例推翻 ✗（同文件 §30）。
+
+## G. 复杂度上界
+
+**G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。
+*证明要点*：$Z$-表述（无图卡析取）$+$ 核心引理 $\ker(CAZ)=Z\cap\mathcal V$（故 $(A)\iff A(S)\subseteq Z$）
+$+$ 多项式左逆证书 $X(\lambda)P(\lambda)=I_t$（$\deg X\le t-1$）。
+**等级**：[已证-纸面] $+$ 两实例精确验证 $+$ 部分 Lean（核心引理、左逆$\Rightarrow$单射）。
+**完整证明**：[proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md)。
+**注**：这是 $q1$ 的**上界**，不是答案；下界（$\exists\mathbb R$-hard）与多项式算法**均未知**。
+
