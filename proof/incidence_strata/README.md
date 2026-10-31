@@ -135,148 +135,92 @@ $$\text{可行}\iff\exists U:\ q_{U,0}\ne0\ \text{且}\ q_{U,j}=0\ (j=1,\dots,Dr
 **Lean 文件**：`A2.lean`（障碍 A）、`A2dim.lean`（维数核心）、`A2root.lean`（根存在），退出码均 0；
 回归 `tools/lean/check_lean.sh` 覆盖 9 个文件。
 
-## 10. A2.3：多项式基定理（QA17 要求；**引理 10.1 有反例、10.2(b) 未证，见 §12**）
+## 10. A2.3：多项式基（**更正版**）
 
-**引理 10.1（常数秩 ⟹ 多项式基）**：设 $\dim I_\lambda=d$ 对所有 $\lambda\in\mathbb C$ 成立。
-则存在多项式矩阵 $B(\lambda)$（$m-r$ 列、$\deg$ 有限），使
-$$\operatorname{im}B(\lambda)=I_\lambda,\qquad \operatorname{rank}B(\lambda)=d\ \ \forall\lambda .$$
+### 10.1 定理（正确形式）
 
-*证明要点*：$\{I_\lambda\}$ 是 $\mathbb A^1$ 上的秩 $d$ 代数子丛；其整体截面模 $M=\Gamma(\mathbb A^1,I)$
-是有限生成投射 $\mathbb C[\lambda]$-模。由 Quillen–Suslin（或 $\mathbb C[\lambda]$ 是 PID 的直接论证）$M$ 自由，
-取一组基即得 $B(\lambda)$；由"丛"的定义，$B(\lambda)$ 在每个 $\lambda$ 张成 $I_\lambda$，故秩恒为 $d$。$\square$
+**引理 10.1'**：设
+$$\operatorname{rank}P(\lambda)=\rho\ \ \forall\lambda,\qquad \dim I_\lambda=d\ \ \forall\lambda .$$
+则存在多项式矩阵 $B(\lambda)$，使 $\operatorname{im}B(\lambda)=I_\lambda$ 且 $\operatorname{rank}B(\lambda)=d$ 对一切 $\lambda$ 成立。
 
-**引理 10.2（次数界，[已证-纸面]，2026-10-31 修正假设）**：设
-(a) $\operatorname{rank}P(\lambda)=\rho$ 对一切 $\lambda$ 成立；**(b) $\dim I_\lambda=\dim K-\operatorname{rank}M(\lambda)$ 常数**
-（等价于 $M(\lambda)$ 的秩常数）；$d=\deg P$。则 $I_\lambda$ 有次数 $\le (m-r)\,\rho\,d$ 的多项式基。
+*证明*：$\operatorname{im}P(\lambda)$ 是秩 $\rho$ 代数子丛；与固定子空间 $H/S$ 的常维交是秩 $d$ 子丛；
+其在 $\mathbb A^1$ 上的整体截面模是有限生成投射 $\mathbb C[\lambda]$-模，$\mathbb C[\lambda]$ 是 PID 故自由，取基即得。$\square$
 
-> **修正说明**：(a) **不能**推出 (b)——R17 是反例：$\operatorname{rank}P\equiv2$，但 $\dim I_\lambda$ 在 $\lambda=0$ 处从 1 跳到 2。
-> 所以多项式基的存在需要**两个**常数性假设；上一版只写了 (a)，已补上 (b)。
+### 10.2 **两个**常数性假设都是必要的（反例）
 
-*证明*：$k\in I_\lambda\iff k\in K:=H/S$ 且 $k\in\operatorname{im}P(\lambda)$。后者等价于
-$$\text{全体 }(\rho+1)\times(\rho+1)\text{ 子式 of }[P(\lambda)\mid k]\ \text{全为零}.$$
-每个这样的子式对 $k$ **线性**、对 $\lambda$ 次数 $\le\rho d$（$\rho$ 列取自 $P$，其元素次数 $\le d$）。
-由常数秩，这族条件的解空间维数恒为 $d$；写成矩阵 $M(\lambda)k=0$（$M$ 的元素次数 $\le\rho d$）。
-$\mathbb C[\lambda]$ 是 PID ⟹ $M$ 有 Smith 型，其核的基（"右零化子"）可取为多项式，次数由
-Smith 因子次数控制，上界 $\rho\,d\,(m-r)$（$m-r$ 列）。$\square$
+**反例**（QA18 §2）：$\mathcal W=\operatorname{span}(e_1,e_2,f)$、$H=\operatorname{span}(e_1,e_2)$、$P(\lambda)=[e_1+\lambda f\mid\lambda e_2]$。
+- $\lambda\ne0$：$\operatorname{im}P=\operatorname{span}(e_1+\lambda f,e_2)$ ⟹ $I_\lambda=\operatorname{span}(e_2)$；
+- $\lambda=0$：$\operatorname{im}P(0)=\operatorname{span}(e_1)$ ⟹ $I_0=\operatorname{span}(e_1)$。
 
-**注**：这里的 $\deg P=d=1$（线性铅笔 $\lambda E-F$），所以 $\deg B\le \rho(m-r)$，是**多项式**界。
+$\dim I_\lambda\equiv1$ **但子空间在 $0$ 处跳变** ⟹ 无多项式基（$e_1,f$ 坐标须恒零，而 $b(0)$ 须在 $I_0=\operatorname{span}(e_1)$ 里）。
 
-### 10.1 关键限制：常数秩是**必要**的
+**注**：此例中 $\operatorname{rank}P$ 也从 2 跳到 1 ⟹ 正是"$\operatorname{rank}P$ 常数"这个额外假设排除的情形。
+R17 则是另一类跳变：$\operatorname{rank}P\equiv2$ 但 $\dim I_\lambda$ 跳（1→2）⟹ 需要"$\dim I_\lambda$ 常数"这个假设。
 
-**反例（R17 本身）**：$I_\lambda=\operatorname{im}P(\lambda)\cap H/S$ 在 R17 上**不是常数维**：
-- $\lambda\ne0$：$P(\lambda)e_3=e_7-\lambda e_3$、$P(\lambda)e_4=e_8-\lambda e_4$，交集要求 $-\lambda a=0$
-  ⟹ $a=0$ ⟹ $\dim I_\lambda=1$；
-- $\lambda=0$：两向量都在 $H/S$ 内 ⟹ $\dim I_0=2$。
+**⟹ 两个假设互相独立，缺一不可。**
 
-所以**不存在**恒满秩的多项式基覆盖全部 $\lambda$。上一版（§8）的化归
-"$q_U=\det[U\mid B(\lambda)]$ 非零常数"**只在常数秩情形成立**——必须作为假设，不能默认。
+### 10.3 次数界：**未证明**
 
-### 10.2 跳变情形的正确形态
+Smith 标准形只给"存在"，**不控制次數**：幺模变换的次数不受原矩阵次数约束。
+反例（QA18 §3）：$M(\lambda)=\begin{pmatrix}1&0&\lambda^D\\0&\lambda^D&1\end{pmatrix}$ 常数秩 2，核基次数 $2D$ 而非 $D$。
 
-设一般 $\lambda$ 的维数为 $d$，例外值 $\lambda_1,\dots,\lambda_s$（有限，维数 $>d$）。则
-$$\text{可行}\iff \exists U:\ \underbrace{q_U(\lambda)\ \text{非零常数}}_{\text{一般 }\lambda\text{ 的条件}}\ \wedge\ \underbrace{U\cap I_{\lambda_j}=0\ (j=1,\dots,s)}_{\text{例外值：更强的条件}} .$$
-后半是有限个 Schubert 条件，可显式写出；前半是一族多项式方程。
-**R17 正属于此情形**（$s=1$，$\lambda_1=0$，$d=1$），这与命题 4 的"特殊 $\lambda$ 给超平面"分析**一致**。
+**⟹ 复杂度估计里不得使用任何次数界**；如需，必须用极小基/Forney 指标单独证明。
+R17 的实际次数是 1（$B=e_8-\lambda e_4$），只能说明"可能很小"，不能定界。
 
-### 10.3 首项系数的正确陈述（QA17 §6.2）
+### 10.4 一般/例外的正确判据（QA18 §4）
 
-$B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$ 时 $q_U$ 的 $\lambda^{Dr}$ 系数为 $\det[U\mid B_D]$。
-仅当 $B_D$ 满列秩（$\operatorname{rank}=m-r$）时，$\det[U\mid B_D]=0$ 才定义 Schubert 除子。
-**一般情形不成立**；上一版的"最高项给 Schubert 除子"已撤回。
+设一般 $\lambda$ 上的 $I_\lambda$ 有 $d=m-r$ 维（除子情形的常数秩区），$\Omega=\mathbb C\setminus E$（$E$ 有限）。
 
-**状态**：10.1、10.2、10.3 均为 [已证-纸面] 或 [已陈述-待证]（10.1 的模论部分用了 Quillen–Suslin，
-未形式化；10.2 是逻辑拆解）。
+$$\boxed{\ \text{可行}\iff\exists U:\ q_U(\lambda)\ne0\ \forall\lambda\in\Omega,\ \text{且}\ U\cap I_{\lambda_j}=0\ (\lambda_j\in E)\ }$$
 
-## 11. A2.4：除子情形的系数方程（**§11.2 的充分条件已撤回、§11.4 两处已更正，见 §12**）
+两个要点：
+1. **一般基不必特化到例外纤维**（§10.2 的反例：$B(\lambda)=e_2$ 但 $I_0=\operatorname{span}(e_1)$）；
+2. **一般条件不是"$q_U$ 为常数"**，而是"在 $\Omega$ 上非零"（$q_U(\lambda)=\lambda$ 即反例）。
 
-**设定**：常数秩情形（引理 10.1、10.2），$B(\lambda)=\sum_{j=0}^{D}\lambda^jB_j$，$D\le\rho(m-r)$，$\deg P=1$。
-$$q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_{j=0}^{Dr}\lambda^j\,q_{U,j},$$
-其中 $q_{U,j}$ 是 $U$ 的 $r$ 个列与 $B_0,\dots,B_D$ 的若干列组成的行列式之和。
+只有当基**满秩延拓到整条仿射线**时，才退化为"$q_U$ 是非零常数"。
 
-**可行判据**：
-$$\boxed{\ \exists U\in\operatorname{Gr}(r,H/S):\ q_{U,0}\ne0,\quad q_{U,j}=0\ (1\le j\le Dr).\ }$$
+---
 
-**结构观察**：
+## 11. A2.4：除子情形（**更正版**）
 
-1. **对 $U$ 多线性**：每个 $q_{U,j}$ 是 $U$ 的 $r$ 个列的多线性函数；在 Plücker 坐标 $p_I(U)$ 下，
-   $q_{U,j}$ 是 $p_I$ 的**齐次线性函数**（因为 $\det[U\mid\cdot]$ 是 Plücker 坐标的线性组合）。
-   所以整个系统是 **Plücker 坐标上的线性方程组**（$Dr$ 个方程）**加一个非零条件**！
+### 11.1 Plücker 线性性（**成立**）
 
-2. **这是关键简化**：$\{U:q_{U,j}=0\ (j\ge1)\}$ 是 Grassmannian 的**线性截面**（它由 Plücker 坐标的线性方程给出，
-   定义了一个线性子空间 $\mathcal L\subseteq\mathbb C^{\binom{m}{r}}$），而可行性是
-   $$\exists\,p\in\mathcal L\setminus\{q_{U,0}=0\}\ \text{使得}\ p\ \text{是 Plücker 向量（可分解）}.$$
-   注意：Plücker 向量的可分解性是二次 Plücker 关系；所以这是"线性空间 ∩ Grassmannian ∩ 开集"的问题。
+$q_U(\lambda)=\det[U\mid B(\lambda)]=\sum_j\lambda^jq_{U,j}$，且每个 $q_{U,j}$ 是 $U$ 的 Plücker 坐标的**线性泛函**
+（$\det[U\mid\cdot]$ 多线性、换基乘 $\det g$，而 Plücker 坐标正是这类函数的基）。
 
-3. **因此**：除子情形的可行性 = 一个**线性空间是否与 Grassmannian 相交于 $q_{U,0}\ne0$ 处**。
-   对 $r=1$：Grassmannian $=\mathbb P^{m-1}$，线性空间 = 射影子空间 ⟹ 就是命题 3 的线性代数 ✓
-   对 $r\ge2$：需要"线性空间 ∩ Grassmannian"的非空性——这是**经典的、且有算法的**问题
-   （线性空间与 Grassmannian 的交是"线性子空间里的可分解张量"问题）。
+⟹ 常数秩区的可行条件是
+$$\exists\,p\in\operatorname{Gr}(r,m):\ q_{j}(p)=0\ (j\ge1),\ q_0(p)\ne0,$$
+即**线性空间与 Grassmannian 的交**，且避开超平面 $\{q_0=0\}$。
 
-**状态**：[已证-纸面]（第 1、2 点是行列式/Plücker 的线性代数；第 3 点是化归）。
-**下一步**：对 $r\ge2$，这个"线性空间 ∩ Grassmannian"问题是否有特殊结构（由线性铅笔诱导）——
-专家说这才是"要么揭示可解结构、要么暴露复杂度来源"的地方。
+### 11.2 维数计数**不足**（撤回上一版的充分条件）
 
-### 11.1 为什么方程是 Plücker 线性的（证明补全）
+$\dim(\mathcal L\cap\operatorname{Gr})\ge r(m-r)-E$ 只保证**非空**；交可能完全落在 $\{q_0=0\}$ 内。
+需要的是
+$$\mathcal L\cap\operatorname{Gr}\ \not\subseteq\ \{q_0=0\},$$
+这需要比较两个交的维数——**该不等式未证**。
 
-$\det[U\mid B(\lambda)]$ 对 $U$ 的 $r$ 列多线性，且在换基 $U\mapsto Ug$ 下乘 $\det g$；
-Plücker 坐标 $p_I$ 恰是"对 $U$ 的列多线性、换基乘 $\det g$"的函数的**基**。故
-$$q_{U,j}=\sum_{|I|=r}c_{j,I}\,p_I(U),\qquad c_{j,I}\in\mathbb C .$$
-所以 §11 的"线性方程组"论断**成立**：$\mathcal L=\{p:\ \sum_I c_{j,I}p_I=0\ (j\ge1)\}$ 是 Plücker 空间的**线性子空间**。
+### 11.3 共同补空间对偶（**更正两处**）
 
-### 11.2 一个维数充分条件
+$W=U^\perp$、$J_\lambda=I_\lambda^\perp$，则 $U\cap I_\lambda=0\iff W+J_\lambda=(H/S)^*$（✓ 等价正确）。
 
-设方程数 $E$（$\le Dr$）。Plücker 空间 $\mathbb P(\wedge^r\mathbb C^m)$ 的维数 $N=\binom{m}{r}-1$，
-Grassmannian 的维数 $G=r(m-r)$。则
-$$\dim(\mathcal L\cap\operatorname{Gr})\ \ge\ N-E+G-N\ =\ G-E .$$
-所以
+- **充分条件**：若 $\dim E\le r$（$E=\operatorname{span}_\lambda J_\lambda$），把 $E$ 扩成 $r$ 维 $E'$，
+  取 $W$ 为 $E'$ 的 $(m-r)$ 维补 ⟹ $W\cap J_\lambda=0$ ⟹ $W+J_\lambda=K^*$ ✓
+  （**上一版写的 $\dim E\le m-r$ 是错的**）
+- **不可能端点**：$J_\lambda=K^*$ 时条件**自动成立**；真正不可能的是 $J_\lambda=0$（即 $I_\lambda=H/S$）✓
+  （**上一版写反了**）
 
-$$\boxed{\ E<G\ \Longrightarrow\ \mathcal L\cap\operatorname{Gr}\ne\varnothing\ }$$
+### 11.4 R17 的精确坏集（**更正**）
 
-**但**：$E\le Dr$、$D\le\rho(m-r)$、$G=r(m-r)$，所以 $E<G$ 要求
-$$\rho\,r\,(m-r)^2\ <\ r(m-r)\iff \rho(m-r)<1,$$
-在 $\rho\ge1$、$m-r\ge1$ 时**一般不成立**。⟹ 维数计数**不能**解决除子情形；这正是专家说的"维数不再有结论"。
+$I_\lambda=\operatorname{span}(e_8-\lambda e_4)$（$\lambda\ne0$）、$I_0=\operatorname{span}(e_7,e_8)$。
+$u\propto(-\lambda,0,1)$ 要求 $w_2=0$ **且 $w_3\ne0$**，故 $\mathbb P(H/S)$ 上的精确坏集是
+$$\{w_2=0,\ w_3\ne0\}\ \cup\ \{w_1=0\}.$$
+**不是**两条完整的线。$U=\mathbb Ce_4$（$w=(1,0,0)$）谱上可行，但**不在纤维里**（$U\cap B_S\ne0$，$B_S=\operatorname{span}(e_4)$）；
+196 点实验只采纤维内点（$(w_2,w_3)\ne(0,0)$），故 75% 不变 ✓
 
-**结论**：§11 的化归（线性空间 ∩ Grassmannian）是**正确且更锋利**的表述，但它把困难集中到
-"线性空间是否含可分解张量"——一个经典但一般很难的问题。**线性铅笔是否诱导额外结构，仍是开放点。**
+### 11.5 结论
 
-### 11.3 R17 上的显式核算：次数 $D=1$，两条坏线的来源
-
-R17 的 $I_\lambda$（$\dim\mathcal V/S=2$、$H/S$ 基 $e_4,e_7,e_8$）：
-$$I_\lambda=\operatorname{span}(e_8-\lambda e_4)\ (\lambda\ne0),\qquad I_0=\operatorname{span}(e_7,e_8).$$
-一般部分有**次数 1** 的多项式基 $B(\lambda)=e_8-\lambda e_4$ ✓（与引理 10.2 的界 $\rho(m-r)=1\cdot2=2$ 相容）。
-
-**一般 $\lambda\ne0$**：$U=\mathbb Cu$ 要与 $I_\lambda$ 不交，$\iff u\not\propto(-\lambda,0,1)$ 对一切 $\lambda\ne0$
-$$\iff w_2\ne0 .$$
-（点 $(-\lambda,0,1)$ 随 $\lambda$ 描出**线 $w_2=0$** ✓）
-
-**例外 $\lambda=0$**：$U\cap I_0=0\iff u\notin\operatorname{span}(e_7,e_8)\iff w_1\ne0$ ✓
-
-$$\text{bad}=(w_2=0)\cup(w_1=0)$$
-
-与 [c267](../layer_program/c267_fiber_generic.py) 的实验（196 点里 49 个失败，恰在这两条线上）**完全一致**，也与命题 4 的"特殊 $\lambda$ 给超平面"分析一致 ✓
-
-**要点**：一般部分给的是**点族**（不是超平面族），所以不能直接用命题 3 的"$q_U$ 非零常数"判据——
-必须先分离一般部分与例外值（§10.2 的形态），这一点在 R17 上得到明确印证。
-
-### 11.4 对偶形式：共同补空间问题
-
-令 $W:=U^\perp\subseteq K^*$（$\dim m-r$）、$J_\lambda:=I_\lambda^\perp\subseteq K^*$（$\dim r$）。则
-$$U\cap I_\lambda=0\iff U^\perp+I_\lambda^\perp=K^*\iff W+J_\lambda=K^* .$$
-于是除子情形等价于：
-
-$$\boxed{\ \text{是否存在 }(m-r)\text{ 维的 }W,\ \text{使 }W+J_\lambda=K^*\ \text{对一切 }\lambda\ ?\ }$$
-
-即**一族 $r$ 维子空间 $\{J_\lambda\}_{\lambda\in\mathbb C}$ 是否有共同补空间**（"common complement" 问题）。
-$\{J_\lambda\}$ 是一条**有理曲线**（线性铅笔的对偶像），不是任意族。
-
-**已知的两端**：
-- 若 $\dim\operatorname{span}_\lambda J_\lambda\le m-r$：可取 $W\supseteq(\operatorname{span}J_\lambda)^\perp$ ⟹ 可行 ✓
-- 若某个 $J_\lambda$ 已经是 $K^*$（$c_\lambda\le0$）：不可行 ✓
-
-**中间（除子情形）**：需要"共同补空间存在性"的判据。这与经典文献（如"Forney 的 common complements"、
-"子空间族的横截性"）相邻，但是否有可判定判据**未定**。
-
-**状态**：[已证-纸面]（等价变换）；**判据未定**。
+除子情形**仍然是开放的**：Plücker 线性化是正确的，但
+(a) 维数计数不足；(b) 共同补空间的判据只有两个特例；(c) 一般基/例外纤维的衔接未解。
 
 ---
 
