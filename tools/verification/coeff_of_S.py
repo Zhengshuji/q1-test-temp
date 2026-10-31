@@ -26,6 +26,7 @@ $$a_0\notin\operatorname{span}\{a_1,\dots,a_d\}$$
 
 用法见 `proof/layer_program/c294_dominance.py`。
 """
+import itertools
 import os
 import sys
 from fractions import Fraction as Fr
@@ -301,32 +302,49 @@ def clear_denoms(vec):
     return polys
 
 
-def coeff_forms_of_S(A, C, L0, q, S):
-    """主入口：返回 (a_j, Bcoeffs, info)。"""
+def feasible_by_minors(A, C, L0, q, S, U):
+    """**无基判据**（已验证，c282 上 4/4 与已知结论一致）：
+
+    $$U\\subseteq H/S\\ \\Longrightarrow\\ U\\cap I_\\lambda=U\\cap\\operatorname{im}P(\\lambda),$$
+    故 "$U$ 与所有 $I_\\lambda$ 不交" $\\iff$ "$[U\\mid P(\\lambda)]$ 的 $(r+t)$ 阶子式的 gcd 是**非零常数**"。
+    完全**不需要** $I_\\lambda$ 的多项式基。
+
+    S, U: 向量列表（U 在 H/S 里，用 setup 的坐标约定返回的 W/S 坐标）。
+    """
     st = setup(A, C, L0, q, S)
     cols = pencil_cols(A, st)
-    basis = intersection_basis(cols, st['HS'])
-    dimI = len(basis)
-    # 把交的基**改用 H/S 坐标**（否则 m 与向量长度不符）
-    if dimI:
-        basis = [[*_solve_rf_in_basis(st['HS'], v)] for v in basis]
-        assert all(len(v) == st['m'] for v in basis), '交基的坐标长度 != m'
-        _chk = []
-        for v in basis:
-            if rf_rank([list(y) for y in _chk] + [v]) > len(_chk) if _chk else True:
-                _chk.append(v)
-        basis = _chk
-        dimI = len(basis)
-    m = st['m']
-    r = m - dimI
-    info = dict(t=st['t'], m=m, d=st['d'], dimI=dimI, r=r)
-    # 多项式向量 -> 系数矩阵列表
-    polys = [clear_denoms(v) for v in basis]      # 每个是长度 m 的多项式列表
-    deg = max((pdeg(p) for v in polys for p in v), default=0)
-    Bc = []
-    for k in range(deg + 1):
-        Bc.append([[ (polys[j][i][k] if k < len(polys[j][i]) else Fr(0))
-                    for j in range(dimI)] for i in range(m)])
-    a, idxs = CS.coeff_forms(Bc, m, r)
-    info['deg'] = deg
-    return a, Bc, info
+    wm = st['w'] - st['s']
+    Uc = _to_WScorr(U, st)
+    r = len(Uc)
+    t = len(cols)
+    k = r + t
+    g = None
+    for rows in itertools.combinations(range(wm), k):
+        P = []
+        for i in rows:
+            row = [[Uc[j][i]] for j in range(r)]
+            row += [[cols[j][0][i], cols[j][1][i]] for j in range(t)]
+            P.append(row)
+        d = SG.pdet(P)
+        if SG.pdeg(d) >= 0:
+            g = d if g is None else SG.pgcd(g, d)
+    return (SG.pdeg(g) == 0 if g is not None else False), g
+
+
+def _to_WScorr(U, st):
+    """把 U（n 维向量列表，⊆ H）转成 W/S 坐标。"""
+    WB, s = st['WB'], st['s']
+    out = []
+    for u in U:
+        out.append(_solve_in_basis(WB, u)[s:])
+    return out
+
+
+def coeff_forms_of_S(A, C, L0, q, S):
+    """**未完成**：把判据写成线性系数空间 $a_j$。
+
+    卡点：$a_j$ 必须是 $\\Lambda^r$ 上的**线性**形式，而 $\\det[U\\mid P(\\lambda)]$ 对 $U$ 的 Plücker
+    坐标**不是线性**的；要回到线性必须商掉 $I_\\lambda$ 的生成元，即需要**多项式基**
+    （清分母不够，见模块头）。
+    """
+    raise NotImplementedError('需要多项式核基（幺模列消元）；见模块头的卡点说明')
