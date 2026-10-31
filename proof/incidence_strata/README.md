@@ -92,6 +92,25 @@ $$\boxed{\ \text{可行}\iff f_0\big|_L\ne0\ \big(\text{即 } \exists u\in L:\ f
 **等级**：[已证-纸面]。**注意**：这只覆盖"每个 $\lambda$ 的交集都是超平面"的情形；R17 不是（$\lambda\ne0$ 时交集是点），
 所以 R17 的两条线要单独分析（见 §4.1 的手算）。
 
+### 4.3 A2（$r=1$、$k=0$）的**完整分类**（命题 4，已证-纸面）
+
+记 $d_{\max}:=\max_{\lambda}\dim_{\mathbb P}\mathbb P\big(\operatorname{im}P(\lambda)\cap H/S\big)$（射影维数）。
+
+**关键维数事实**：$\{(\lambda,u):u\subseteq\operatorname{im}P(\lambda)\}$ 是代数簇，维数 $\le 1+d_{\max}$；
+投影到 $u$ 后 $\dim(\text{bad})\le d_{\max}+1$。而 $\dim\mathbb P(H/S)=m-1$。于是：
+
+| 情形 | 结论 | 理由 |
+|---|---|---|
+| $d_{\max}\le m-3$ | **可行** | $\dim(\text{bad})\le m-2<m-1$，覆盖不了 |
+| $d_{\max}=m-2$ 且一般 $\lambda$ 是超平面 | **命题 3 的判据**：可行 $\iff f_0|_L\ne0$ | 线性代数 |
+| $d_{\max}=m-2$ 但一般 $\lambda$ 处更小 | **可行** | 一般部分维数 $\le m-2$，特殊 $\lambda$ 有限个超平面，并维数仍 $\le m-2$ |
+| $d_{\max}=m-1$（即 $\operatorname{im}P(\lambda)\supseteq H/S$）| **不可行** | 每个 $u$ 都坏 |
+
+⟹ **A2（$r=1$、$k=0$）完全可判定**：只需算 $d_{\max}$ 与（超平面情形下的）$f_j$，全是**多项式/线性代数**。
+
+**R17 的核对**：$m=3$、$d_{\max}=0=m-3$（$\lambda\ne0$ 时交集是点，$\lambda=0$ 时是一条线即 $d=1$；$d_{\max}=1$ 由 $\lambda=0$ 这一个特殊值给出）。
+$\lambda=0$ 的超平面贡献（线 $w_1=0$）+ 一般 $\lambda$ 的点族（线 $w_2=0$）：并维数 $1\le m-2=1$ ✓ 与"可行"一致。
+
 **R17 的手算核对（2026-10-31）**：$S=\operatorname{span}(e_5,e_6)$、$\mathcal V/S=\operatorname{span}(e_3,e_4)$、
 $W/S$ 的基 $e_3,e_4,e_7,e_8$、$H/S$ 的基 $e_4,e_7,e_8$，且
 $$P(\lambda)e_3=e_7-\lambda e_3,\qquad P(\lambda)e_4=e_8-\lambda e_4 .$$
