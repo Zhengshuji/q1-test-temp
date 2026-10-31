@@ -136,3 +136,46 @@ $$\dim(A(S)+S)=3=s+1\ \Longrightarrow\ k=1\ (=\ s-\dim K\text{，事实 2 取等
 | 第二实例 | 0 | $G$ | $\operatorname{Gr}(2,3)$ | ✗（0/24）|
 | 第三实例 | **1** | $\operatorname{span}(e_6)$ | $S$ 含 $K$，$U=T_S$ 唯一 | ✗（唯一 $U$ 失败）|
 
+## 13. 结构分析：$D$、$\phi$ 与 $k$ 的精确关系
+
+### 13.1 定义链
+
+$$\psi:G\longrightarrow W/H,\quad \psi(x)=Ax\bmod H,\qquad D=\ker\psi\ \subseteq\ G .$$
+$$\phi:D\longrightarrow H/G,\quad \phi(x)=Ax\bmod G .$$
+
+**事实 3**：$\dim D=b-\operatorname{rank}\psi$，其中 $b=\dim G$、$\operatorname{rank}\psi\le\dim(W/H)=w-h$。
+**事实 4**：$\operatorname{rank}\phi\le\min(\dim D,\ h-b)$。
+**链**：$\ker\phi\subseteq D\subseteq G$。
+
+### 13.2 $k$ 的精确公式
+
+对 $S\subseteq D$（$\dim s$）：
+$$k=\dim T_S=\dim A(S)-\dim\big(A(S)\cap S\big).$$
+**证明**：$T_S=(A(S)+S)/S\cong A(S)/(A(S)\cap S)$。$\square$
+
+**推论 1**：$k\le\dim A(S)\le s$。
+**推论 2**（与事实 2 的关系）：$\dim\phi(S)=s-\dim(S\cap\ker\phi)$，且 $\phi(S)\subseteq T_S$ 的像 ⟹
+$$k\ \ge\ s-\dim K,\qquad K=S\cap\ker\phi .$$
+**等号条件**：$k=s-\dim K$ 当且仅当 $A(S)\cap S\subseteq \ker\phi\cap S=K$（即 $A(S)$ 与 $S$ 的"额外相交"全落在 $\ker\phi$ 里）。
+
+### 13.3 $\mathcal B_{s,k}$ 的形状
+
+$$\mathcal B_{s,k}=\{S\in\operatorname{Gr}(s,D):\ \dim(A(S)+S)=s+k\}.$$
+这是一个**闭条件**（$\dim(A(S)+S)$ 关于 $S$ 上半连续，$\le s+k$ 是闭的；$\ge s+k$ 是开的——所以
+$\mathcal B_{s,k}$ 一般**不是**闭的，而是"闭 ∩ 开"的**局部闭**集）。
+
+**维数估计**：$\dim\operatorname{Gr}(s,D)=s(b-s)$；条件 $\dim(A(S)+S)=s+k$ 是"行列式秩"条件，
+在每个 $S$ 处余维 $\ge$ ...（未算）。
+
+**结论**：$\mathcal B_{s,k}$ 是**局部闭代数集**（不是闭的），这与 A2 里"谱好集是 Zariski 开"的现象**同型**。
+
+### 13.4 三个实例的数值验证
+
+| 实例 | $b$ | $w-h$ | $\operatorname{rank}\psi$ | $\dim D$ | $h-b$ | $\operatorname{rank}\phi$ | $\dim\ker\phi$ |
+|---|---|---|---|---|---|---|---|
+| R17 | 3 | 1 | 0 | 3 | 2 | 1 | 2 |
+| 第二实例 | 3 | 1 | 0 | 3 | 1 | 0 | 3 |
+| 第三实例 | 3 | 1 | 0 | 3 | 2 | 2 | 1 |
+
+**一致性检查**：$\dim\ker\phi=\dim D-\operatorname{rank}\phi$ ✓（3−1=2、3−0=3、3−2=1）✓
+
