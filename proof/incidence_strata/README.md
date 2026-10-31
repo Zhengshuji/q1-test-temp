@@ -224,6 +224,16 @@ $$\boxed{\ \text{维数比较 } \dim(\operatorname{Gr}\cap L)>\dim(\operatorname
 **结论**：第一项（维数计数）的答案是**否定的**——不是"证明不够"，而是**原理上不可能**；
 正确的产物是 §11.2 开头的**精确判据**，它已经不是"充分条件"而是等价刻画。
 
+### 11.2b 一个尖锐的小情形：$m=2$、$r=1$（第二项的部分结果）
+
+$J_\lambda\subseteq K^*$ 与 $W\subseteq K^*$ 都是一维（直线）。$W\cap J_\lambda=0\iff W\ne J_\lambda$。于是
+$$\text{可行}\iff\{J_\lambda\}_{\lambda\in\mathbb C}\ \text{不是全部直线}\iff J_\lambda\ \text{为常值}. $$
+*证明*：$\lambda\mapsto J_\lambda$ 是有理映射 $\mathbb C\to\mathbb P^1$（$\cong$ 有理函数）；非有理函数即常值，
+而有理函数若能取遍 $\mathbb P^1$ 则必非常值 ⟹ 若 $J_\lambda$ 非常值，它取遍所有直线 ⟹ 不存在避开所有的 $W$。$\square$
+
+**意义**：这是"单参数族**可以覆盖**"的**具体实例**（专家 QA18 §8 的论断在此得到确证）。
+也说明 A2 的除子情形对 $m=2,r=1$ 有**完整答案**：可行 $\iff I_\lambda$ 常数。
+
 ### 11.3 共同补空间对偶（**更正两处**）
 
 $W=U^\perp$、$J_\lambda=I_\lambda^\perp$，则 $U\cap I_\lambda=0\iff W+J_\lambda=(H/S)^*$（✓ 等价正确）。
