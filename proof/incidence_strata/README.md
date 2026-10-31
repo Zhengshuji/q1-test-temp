@@ -1501,3 +1501,42 @@ $$\boxed{\ \text{正确判据}=\gcd\ \text{of all }(r+t)\text{-minors（§27 的
 **adapted basis**：`coeff_of_S.adapted_basis` 已验证（c282 上 $T^{-1}(H/S)=\operatorname{span}(e_1..e_m)$ ✓，
 脚本 `workspace/A3_basefamily/scripts/verify_adapted_basis.py`）。
 
+---
+
+## 40. 方阵情形的**验证结果**与结论（分支 4，2026-11-01）
+
+### 40.1 适用条件：$q=t$
+
+$[U\mid P(\lambda)]$ 是 $(w-s)\times(r+t)$。用 $t=v-s$、$r=w-q-s$ 得 $r+t=w-q$，故
+$$\boxed{\ r+t=w-s\ \iff\ q=t\ }$$
+（**不是** $q\le t$，也不是 $r+t=m$。）
+
+### 40.2 机器验证（`workspace/A3_basefamily/scripts/verify_square_case.py`）
+
+| 实例 | $q$ | $s$ | 方阵? | $T^{-1}(H/S)$ | 换基缩放恒等式 |
+|---|---|---|---|---|---|
+| 第二实例 | 2 | 2 | ✓（$q=t=2$）| ✓ | **6/6** |
+| 第二实例 | 3 | 1 | ✓（$q=t=3$）| ✓ | **6/6** |
+| 第二实例 | 2 | 1 | ✗（$q\ne t$）| — | 不适用 |
+| R17 | 2 | 1 | ✗（$q\ne t$）| — | 不适用 |
+
+**换基缩放** $\det[U_{\rm new}|P_{\rm new}]=\det(T^{-1})\det[U_{\rm old}|P_{\rm old}]$ 在两个方阵实例上**全部通过** ✓
+
+### 40.3 两个更正
+
+**(a) 截断是错的**：我曾想"只用 $P$ 的前 $m$ 行"（因为 $U$ 的支撑在前 $m$ 个坐标）。**这不对**——
+满 $wm\times wm$ 行列式沿 $U$ 的列展开是 $\sum_i u_i C_i$（$C_i$ 涉及 $P$ 的其余行），
+不是 $\det[U_{1..m}\mid P_{1..m}]$。机器检验：**0/6** ✗
+
+**(b) adapted basis 不是必需的**：方阵情形下，直接对**完整**的 $\det[U\mid P(\lambda)]$ 展开即可；
+换基只把行列式乘一个非零常数（40.2 已验证）。专家 QA25 §3 的 basis-free 公式正是这个意思。
+
+### 40.4 结论
+
+$$\boxed{\ \text{系 数判据}（a_0\notin\operatorname{span}\{a_j\}）\ \text{只在}\ q=t\ \text{时可直接用；判据}=\det[U\mid P(\lambda)]\ \text{为非零常数}.\ }$$
+
+- $q=t$：可用（无需 adapted basis、无需截断）；
+- $q\ne t$：$[U\mid P]$ 非方阵 ⟹ 必须用**全部** $(r+t)$-子式的 gcd（§27 的 `feasible_by_minors`）；
+- 可分解性（QA25）仍独立存在：即使 $q=t$，$a_0\notin\operatorname{span}\{a_j\}$ 仍只是**充分**条件
+  （需要 $D(K)=K$）。
+

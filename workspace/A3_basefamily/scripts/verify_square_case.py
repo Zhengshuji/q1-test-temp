@@ -69,6 +69,9 @@ def run(A, C, L0, q, S, label):
         print(f'  **非方阵**（r+t={r+t} != w-s={wm}，即 q={q} != t={t}）：单行列式判据**不适用**，跳过')
         return None
     print('  方阵 ✓（q = t）')
+    if r != 1:
+        print(f'  （本脚本只处理 r=1；r={r} 跳过）')
+        return None
     T = CS_.adapted_basis(st)
     Ti = CS_._invert(T)
     assert AI.rank(T) == wm

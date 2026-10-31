@@ -83,7 +83,7 @@ def main():
     print("A-5：D_adm(K_S) vs K_S（G3 是否自动成立）\n")
     found = 0
     stats = {"DK": 0, "eq": 0, "fp": 0}
-    for trial in range(300):
+    for trial in range(1200):
         n = rng.choice([7, 8, 9])
         p = rng.choice([2, 3])
         def unit(i):
@@ -176,8 +176,9 @@ def main():
             flag = "**D < K**（G3 障碍！）" if dimD_adm < dimK else ("D = K" if dimK else "K=0")
             if lin != true_ok:
                 flag += f"  <<< 假阳性：线性判据={lin}，真判据={true_ok}"
-            print(f"trial{trial}: n={n} p={p} w={geo['w']} h={geo['h']} v={geo['v']} "
-                  f"q={q} dimK={dimK} dimD_adm={dimD_adm} -> {flag}")
+            if lin != true_ok:
+                print(f"**假阳性** trial{trial}: n={n} p={p} w={geo['w']} h={geo['h']} v={geo['v']} "
+                      f"q={q} dimK={dimK} dimD_adm={dimD_adm} lin={lin} true={true_ok}")
             if dimD_adm < dimK:
                 stats['DK'] += 1
             elif dimK:
@@ -185,7 +186,7 @@ def main():
             if lin != true_ok:
                 stats['fp'] += 1
                 print(f"  >>> 假阳性：trial{trial} n={n} p={p} q={q} dimK={dimK} dimD={dimD_adm} lin={lin} true={true_ok}")
-            if found >= 40:
+            if found >= 120:
                 print(f"\n统计：D<K {stats['DK']} 个，D=K {stats['eq']} 个，假阳性 {stats['fp']} 个")
                 return
     print(f"\n共检查 {found} 个 (实例,S)")
