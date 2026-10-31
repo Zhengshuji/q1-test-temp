@@ -477,6 +477,13 @@ theorem finrank_quotient_sup_add (P Q : Submodule K W) :
 
 **卡点**：`Q.comap (P ⊔ Q).subtype = Q` 是**类型错误**（两边在不同环境里）。
 
+**2026-10-31 进展**：四个关键引理名已确认存在——Submodule.range_subtype、LinearMap.ker_comp、
+Submodule.ker_mkQ、Submodule.comap_subtype_self、Submodule.range_mkQ；且
+LinearMap.finrank_range_add_finrank_ker (Submodule.mkQ B ∘ₗ T.subtype) **编译通过** ✓。
+剩余：把 range 识别为 Submodule.map (Submodule.mkQ B) T（
+ange_comp 给的是 map g ⊤，需另证）、
+ker 识别为 T ⊓ B（用 comap_subtype_self）。**这是一步之遥，不是概念问题。**
+
 **推荐路线**：用秩-零化度代替商同构——复合 $P\hookrightarrow W\twoheadrightarrow W/Q$ 的核是 $P\cap Q$、像 $\cong(P+Q)/Q$，
 再用 `LinearMap.finrank_range_add_finrank_ker`。需要在 Lean 里建立 $P/(P\cap Q)\cong(P+Q)/Q$（第二同构定理），
 或直接用 `LinearMap.quotKerEquivRange`。
