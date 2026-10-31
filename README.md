@@ -74,6 +74,11 @@ workspace/   临时文件 + 两个工作方向
 
 $$\boxed{\ \text{两种结局都算 }q1\text{ 的答案：NP-hard；或 }\exists\mathbb R\text{-hard（"强 hard"但不是 NP-hard）}\ }$$
 
+**（a'）已取得的上界（2026-10-31）**：$\mathrm{DEC}(q)\in\exists\mathbb R$ —— chart-free 编码，
+变量与方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 的分支，见 [proof/dec_q_existsR/](proof/dec_q_existsR/README.md)。
+其中核心引理 $\ker(CAZ)=Z\cap\mathcal V$ 与"左逆 ⟹ 单射"已 **Lean 验证**（[tools/lean/MyProof/](tools/lean/MyProof/)）。
+**注意**：这是**上界**，不是 $q1$ 的答案；下界（硬度）或多项式算法仍未知。
+
 **（b）底域：$\mathbb C$ 还是 $\mathbb Q$？**
 $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ 写 ✓），而复杂度的输入/输出约定是 $\mathbb Q$。
 二者**不等价**（docs/00 §0.1.1 的 $x^2+1$ 反例）。论文里必须先声明：
