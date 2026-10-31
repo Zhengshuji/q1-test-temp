@@ -1444,3 +1444,43 @@ $$\boxed{\ \text{可行}\iff\exists u\in K\setminus (G/S):\ \langle a_0,u\rangle
 
 **教训**（记进 CLAUDE 纪律）：判据的**每一条约束**都必须进入检验；"存在性"判据尤其容易漏掉可容许性约束。
 
+---
+
+## 38. **重大更正**（QA25 回复，2026-11-01）：可分解性 = G3 才是真正的障碍
+
+### 38.1 撤回的断言
+
+§33 的 "$\text{可行}\iff a_0\notin\operatorname{span}\{a_j\}$" **一般不成立**（§37 的补丁也不够）。
+
+**原因**：$a_0\notin\operatorname{span}\{a_j\}\iff K\not\subseteq\ker a_0$，其中
+$K=\bigcap_{j\ge1}\ker a_j\subseteq\Lambda^r E$ 是**线性**子空间；而真正的 $U$ 要求 $p_U$ **可分解**。
+$$\underbrace{K\not\subseteq\ker a_0}_{\text{线性代数}}\ne\underbrace{D(K)\not\subseteq\ker a_0}_{\text{真可行性}},\qquad D(K)=\operatorname{span}\{x\in K:x\ \text{可分解}\}.$$
+线性判据成立 $\iff D(K)=K$——**这正是 G3**。
+
+### 38.2 为什么 c282 通过
+
+$r=1$ 时 $\Lambda^1E=E$ 的**每个**非零向量都可分解 ⟹ $D(K)=K$ **自动成立** ⟹ 无 G3 障碍。
+c282 恰好是 $r=1$ ⟹ 它通过是**结构性的**，不只是坐标问题。
+
+### 38.3 两个更正
+
+**(a) 类型错误**：$K\subseteq\Lambda^r(H/S)$ 与 $G/S\subseteq H/S$ 是**不同空间**，"$K\not\subseteq G/S$" 无意义。
+正确写法（$E=H/S$、$B=G/S$、$T=T_S$）：
+$$\mathcal F_S=\{U\in\operatorname{Gr}(r,E):\ T\subseteq U,\ U\cap B=0,\ p_U\in\mathbb P(K),\ a_0(p_U)\ne0\},\qquad \text{可行}\iff\mathcal F_S\ne\varnothing,$$
+等价地 $X_S\cap\mathbb P(K)\not\subseteq\mathbb P(\ker a_0)$（$X_S$ = 可容许 $U$ 的 Plücker 轨迹）。
+
+**(b) 无坐标写法**：取 $\eta\in\Lambda^tD$，$b(\lambda)=\Lambda^tP(\lambda)(\eta)=\sum_j\lambda^jb_j\in\Lambda^tE$，则
+$$q_U(\lambda)=\omega(p_U\wedge b(\lambda))=\sum_j\lambda^j\,\omega(p_U\wedge b_j).$$
+换基只把所有 $a_j$ **同乘**一个非零常数 ⟹ 判据与基无关 ✓（但**不消除**可分解性）。
+
+### 38.4 其它修订
+
+- **非平衡情形**：只有 $r+t>m$ 必然不可行；$r+t\le m$ 用 $\gcd$ of $(r+t)$-子式（§27 的 `feasible_by_minors` 已正确）；
+- **A3-3**：投影只保证**构造集**（constructible），不是自动 Zariski 开——需额外论证；
+- **A3-4**：Bézout 编码是主路线，**不依赖** $a_j$。
+
+### 38.5 现在的中心问题
+
+$$\boxed{\ \text{在 }\mathrm{DEC}(q)\text{ 构造给出的 }K_S\text{ 上，是否总有 }D(K_S)=K_S\ ?\ }$$
+若不成立，是否至少有 $a_0(S)\notin D_{\mathrm{adm}}(K_S)^\perp$？——这**就是 G3**，现在与 A3 合并。
+
