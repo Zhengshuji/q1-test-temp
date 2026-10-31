@@ -49,6 +49,7 @@ $$\text{真条件}\iff D(K)\not\subseteq\ker a_0,\qquad D(K)=\operatorname{span}
 | 换基缩放 $\det[U_{\rm new}|P_{\rm new}]=\det(T^{-1})\det[U_{\rm old}|P_{\rm old}]$ | `verify_square_case.py` 6/6 ✓（两个方阵实例）|
 | **截断（只用前 $m$ 行）是错的** | 同上，**0/6** ✗ |
 | `feasible_by_minors` 与逐 $U$ 的 `spectral_gcd` 一致 | c282 的 80 个点 0 不一致 |
+| **行列式恒等式** $\det[U\mid P(\lambda)]=\pm\sum_j\lambda^j\langle a_j,u\rangle$（方阵、$r=1$）| `verify_det_identity.py`：第二实例 $q=2$、$q=3$ 各 **8/8** ✓ |
 
 ---
 

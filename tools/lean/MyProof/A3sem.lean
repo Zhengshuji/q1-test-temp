@@ -119,3 +119,21 @@ theorem finrank_quotQuot (S G : Submodule K W) (h : S ≤ G) :
     omega
   have h5 : Module.finrank K ↥S ≤ Module.finrank K ↥G := Submodule.finrank_mono h
   omega
+
+
+/-- **$\ell$ 的语义形式**（D-5）：
+$$\dim\phi(S)=\dim\operatorname{map}(\mathrm{mkQ}\,G)(A(S))
+=\dim(A(S)+G)-\dim G .$$
+即 $\ell$ 等于商 $(A(S)+\mathrm{G})/\mathrm{G}$ 的维数——把纸面的"第二同构"落成**维数恒等式**。 -/
+theorem finrank_map_mkQ_add (A : W →ₗ[K] W) (S G : Submodule K W) :
+    Module.finrank K ↥(Submodule.map (Submodule.mkQ G) (Submodule.map A S))
+        + Module.finrank K ↥G
+      = Module.finrank K ↥(Submodule.map A S ⊔ G) := by
+  have h1 := finrank_map_mkQ (Submodule.map A S) G
+  have h3 := Submodule.finrank_sup_add_finrank_inf_eq (Submodule.map A S) G
+  have hle : Module.finrank K ↥(Submodule.map A S ⊓ G)
+      ≤ Module.finrank K ↥(Submodule.map A S) :=
+    Submodule.finrank_mono inf_le_left
+  have hle2 : Module.finrank K ↥(Submodule.map A S ⊓ G) ≤ Module.finrank K ↥G :=
+    Submodule.finrank_mono inf_le_right
+  omega
