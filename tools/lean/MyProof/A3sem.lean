@@ -81,3 +81,18 @@ theorem dim_TS_inter_BS_add (A : W →ₗ[K] W) (S G : Submodule K W) (hSG : S �
           (Submodule.map (Submodule.mkQ S) (Submodule.map A S)))
       = Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (Submodule.map A S)) :=
   finrank_inter_add_finrank_map_mkQ _ _
+
+
+/-- **语义恒等式的减法形式**：
+$$\dim(T_S\cap B_S)=\dim T_S-\dim\bigl((T_S+B_S)/B_S\bigr).$$
+即把加性形式中"像"的维数移到右边。由 `finrank_map_mkQ` 直接得到。
+
+**语义注记（纸面）**：第二项是 $T_S$ 在 $(H/S)/B_S$ 中的像，纸面上它同构于 $\phi(S)=(A(S)+G)/G$，
+其维数就是 $\ell$。把这个识别 Lean 化需要"商之商"的 LinearEquiv（未找到现成 API）。 -/
+theorem dim_TS_inter_BS_sub (T B : Submodule K W) :
+    Module.finrank K ↥(T ⊓ B)
+      = Module.finrank K ↥T - Module.finrank K ↥(Submodule.map (Submodule.mkQ B) T) := by
+  have h := finrank_map_mkQ T B
+  have hle : Module.finrank K ↥(T ⊓ B) ≤ Module.finrank K ↥T :=
+    Submodule.finrank_mono inf_le_left
+  omega
