@@ -181,3 +181,17 @@ $q_U$ 对 $U$ 的列是**多线性**的（$r$ 次），对 $\lambda$ 是次数 $
 | 命题 5：一般 $r$ 的两极端 | ✓ | — | — |
 | 除子情形 $r\ge2$ | **未解** | — | — |
 
+### 4.6 除子情形（$r\ge2$）为什么会难
+
+$q_U(\lambda)=\det[U\mid B_0+\lambda B_1]$ 对 $B$ 的列多线性，故 $\lambda^j$ 的系数是
+$$\sum_{\text{选 }j\text{ 列取自 }B_1}\det[U\mid\cdots],$$
+其中最高项 $\lambda^{m-r}$ 的系数是 $\det[U\mid B_1]=0$，即 $U\cap\operatorname{im}B_1\ne0$——
+一个 **Schubert 除子**（余维 1）。
+
+于是可行集被包含在这个除子里（对 $r\ge2$ 是正维集），而"所有系数 $\ge1$ 的项为零且常数项非零"
+是**Plücker 坐标上的多项式方程组**。
+
+$$\boxed{\ \text{除子情形（}r\ge2\text{）}\ =\ \text{Grassmannian 上的多项式可行性问题}\ }$$
+
+这正是专家说的"固定 $A$ 的 $Z$ 族"——**硬度可能就藏在这一层**。它与 ETR 的联系尚未建立。
+
