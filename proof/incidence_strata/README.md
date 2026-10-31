@@ -63,6 +63,32 @@ annihilator 线丛自由 ⟹ 可取多项式基。**这不自动成立，须作�
 
 **等级**：[已证-纸面]（给定该引理）；代数核心 **[Lean]**（`A2root.lean`：$\mathbb C$ 上次数 $\ge1$ 的多项式有根）。
 
+### 5.1 实例验证（`c282`，2026-10-31）
+
+**实例**：$n=8$、$p=2$、$q=4$、$C=[e_1;e_2]$、$L_0=e_3$，
+$A$：$e_3\mapsto e_1$、$e_4\mapsto e_2$、$e_5\mapsto e_5$、$e_6\mapsto e_4$、$e_7\mapsto e_6$、$e_8\mapsto e_7$。
+于是 $\mathcal V=\operatorname{span}(e_5,e_6,e_7,e_8)$（$v=4$）、$h=5$、$S=\operatorname{span}(e_5)$（$s=1$）⟹
+$$r=1,\ m=4,\ t=3=m-1\ ✓$$
+**假设成立**：$P(\lambda)e_6=e_4-\lambda e_6$、$P(\lambda)e_7=e_6-\lambda e_7$、$P(\lambda)e_8=e_7-\lambda e_8$，
+三列对一切 $\lambda$ 独立（上三角结构）⟹ $\operatorname{im}P(\lambda)\subseteq H/S$、$\dim=m-1$ ✓ **每个 $\lambda$ 都是超平面** ✓
+
+**算出的 $f_\lambda$**（在 $H/S$ 基 $(e_4,e_6,e_7,e_8)$ 下）：
+$$f_\lambda=-\lambda^3e_4^*-\lambda^2e_6^*-\lambda e_7^*-e_8^* ,$$
+$$L=\bigcap_{j\ge1}\ker f_j=\operatorname{span}(e_8),\qquad f_0(e_8)=-1\ne0\ \Longrightarrow\ \textbf{可行}.$$
+
+**独立核对（直接侧）**：对 $H/S$ 中 624 条整数直线 $u$，算 $q_u(\lambda)=\det[u\mid B(\lambda)]$，
+可行 $\iff q_u$ 是非零常数：
+| 结果 | 数量 |
+|---|---|
+| 可行 | **4**（恰为 $\operatorname{span}(e_8)$ 的 4 个整数倍数）|
+| 不可行 | 620 |
+| **与判据不一致** | **0** ✓ |
+
+⟹ 命题 3 的判据在**两个方向**上都被这个实例验证（既预测对了 4 条可行线，也预测对了 620 条不可行线）。
+
+**未覆盖**：整体"不可行"的情形（$f_0|_L=0$）需要 $f_0\in\operatorname{span}\{f_1,\dots,f_t\}$ 且 $f_\lambda$ 处处非零
+——本实例没有出现，**未构造**。
+
 ## 6. 命题 4：$r=1,k=0$ 的完整分类（QA17 §4）
 
 $d_{\max}=\max_\lambda\dim_{\mathbb P}\mathbb P(I_\lambda)$，$\dim\mathbb P(H/S)=m-1$，入射簇维数 $\le 1+d_{\max}$：
