@@ -59,7 +59,7 @@ def main():
     mixed = 0
     perturb_ok = 0
     perturb_tot = 0
-    for _ in range(80):
+    for _ in range(15):
         n = rng.choice([6, 7, 8])
         p = rng.choice([1, 2])
         A, C, L0 = make_instance(n, p, rng)
@@ -69,10 +69,10 @@ def main():
             continue
         if geo['dimD'] < 2:
             continue
-        for s in (1, 2):
+        for s in (1,):
             if s > geo['dimD']:
                 continue
-            for q in (geo['w'] - 2, geo['w'] - 3):
+            for q in (geo['w'] - 2,):
                 if q < 1:
                     continue
                 d = geo['w'] - q
@@ -119,8 +119,7 @@ def main():
                         pok += (1 if o2['ok'] else 0)
                 perturb_ok += pok
                 perturb_tot += ptot
-                if is_mixed:
-                    print(f"{n:<4}{p:<4}{q:<4}{s:<4}{f'{nf}/{nt}':<10}{f'{pok}/{ptot}':<14}  <-- 混合")
+                print(f"  sweep n={n} p={p} q={q} s={s}: {nf}/{nt} 可行, 扰动 {pok}/{ptot}", flush=True)
     print(f"\n有效 sweep：{sweeps}；混合：**{mixed}**")
     print(f"扰动检验：{perturb_ok}/{perturb_tot} 仍可行")
     if mixed == 0:

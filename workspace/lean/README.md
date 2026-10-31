@@ -38,3 +38,19 @@
 - 单文件：`wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && /home/zsj/.elan/bin/lake env lean MyProof/X.lean'`
 - 回归：`wsl -e bash tools/lean/check_lean.sh`（必须 LF 换行）
 - **Unicode 陷阱**：Lean 文件用 `write` 工具写，或先写 `workspace/` 再 `cp` 进 WSL
+
+## 5. 进展（分支 3，2026-11-01）
+
+**D-5 完成一半**（`A3sem.lean` 新增）：
+
+```lean
+theorem finrank_map_mkQ_add (A : W →ₗ[K] W) (S G : Submodule K W) :
+    finrank (map (mkQ G) (map A S)) + finrank G = finrank (map A S ⊔ G)
+```
+
+即 **$\ell$ 的语义形式**：$\dim\phi(S)=\dim(A(S)+G)-\dim G$。
+把纸面的"第二同构"落成**维数恒等式**，不需要构造 `LinearEquiv`。**回归 16 文件全绿** ✓
+
+**未完成**：完整的 $\dim(T_S\cap B_S)=k-\ell$（一次尝试因三处类型不匹配失败，已回滚；
+下一步按"两处 `finrank_map_mkQ_add` + 秩-零化度"重写）。
+
