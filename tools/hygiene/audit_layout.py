@@ -11,7 +11,7 @@ import sys
 
 ROOT = '.'
 TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
-ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']  # HANDOVER 于 2026-10-31 归档到 archive/handovers/
+ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md', 'HANDOVER.md', 'HANDOVER2.md']  # HANDOVER 于 2026-10-31 归档到 archive/handovers/
 ATTEMPT_SECTIONS = ['## 目标', '## 设想与理由', '## 做法', '## 进展', '## 最终结论',
                     '## 放弃原因', '## 残留价值', '## 相关文件']  # CLAUDE §5.3 的 8 个小节（按前缀匹配）
 
