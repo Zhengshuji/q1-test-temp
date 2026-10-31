@@ -457,12 +457,16 @@ $$\boxed{\ U\cap I_\lambda=0\iff \pi_T(U)\cap\pi_T(I_\lambda)=0\ }$$
 |---|---|---|
 | 事实 4（$T_S\subseteq U\Rightarrow\dim T_S\le\dim U$，即 $k\le r$）| **✓** | `A3.lean`（`finrank_le_of_le`）|
 | 事实 3 的一半（$\dim A(S)\le\dim S$，即 $k\le s$）| **✓** | `A3.lean`（`finrank_map_le_finrank`）|
-| $(k,\ell)$ 恒等式 $\dim(T_S\cap B_S)=k-\ell$ | **✗ 未完成** | 见下 |
+| $(k,\ell)$ 恒等式的维数核心 $\dim(T\cap B)+\dim(\text{像})=\dim T$ | **✓ 完成** | `A3id.lean`（2026-10-31）|
 | 事实 5（$\mathcal B_{s,k}$ 局部闭）| ✗ 纸面 | — |
 
-### 22.1 未完成项与路线（供后续接手）
+### 22.1 恒等式的 Lean 完成记录（2026-10-31 晚）
 
-要证的 Lean 形式：
+**已完成**：`A3id.lean` 四条引理全部通过（EXIT=0）——
+`range_mkQ_comp`、`ker_mkQ_comp`、`finrank_comap_subtype`、`finrank_inter_add_finrank_map_mkQ`。
+关键一步是把 `comap = T ⊓ B` 的**直接相等**（类型不同、不可写）换成**构造线性等价** `↥(comap …) ≃ₗ ↥(T ⊓ B)`。
+
+历史记录（当时的卡点）：
 ```lean
 theorem finrank_quotient_sup_add (P Q : Submodule K W) :
     Module.finrank K (↥(P ⊔ Q) ⧸ (Q.comap (P ⊔ Q).subtype))
