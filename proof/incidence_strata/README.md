@@ -1382,7 +1382,7 @@ $$t=m-r\iff v-s=(h-s)-(d-s)\iff \boxed{q=w-h+v-s}$$
 **只有一个 $q$ 满足**（对给定 $s$）。其它 $q$ 上 $P_H$ 的列数与 $m$ 不符，判据要退回"gcd of minors"
 （`feasible_by_minors`）。这是 §33 的**适用域**，之前没写清楚。
 
-### 36.2 随机搜索（`c297`）
+### 36.2 随机搜索（`workspace/A3_basefamily/scripts/c297`）
 
 $n\in\{6,7,8\}$、$p\in\{1,2\}$、随机稀疏整数 $A$，取平衡 $q$、$s=1$、扫 $\operatorname{Gr}(1,D)$ 的格点：
 
@@ -1414,7 +1414,7 @@ $$\boxed{\ \text{第一个混合实例：}n=7,\ p=2,\ w=5,\ h=4,\ b=2,\ \dim D=3
 
 ### 37.1 错在哪
 
-§33 写的是"谱可行 $\iff a_0\notin\operatorname{span}\{a_j\}$"。**端到端检验（`c298`）证明这不够**：
+§33 写的是"谱可行 $\iff a_0\notin\operatorname{span}\{a_j\}$"。**端到端检验（`workspace/A3_basefamily/scripts/c298`）证明这不够**：
 
 在第一个混合实例上，判据说 3 个 $S$ 可行，但把解出的 $u$ 造回 $U$ 后，**独立检验 $(A)$ 与 $(S)$ 全部失败**。
 
@@ -1431,7 +1431,7 @@ $$\boxed{\ \text{可行}\iff\exists u\in K\setminus (G/S):\ \langle a_0,u\rangle
 ### 37.3 为什么之前没发现
 
 - `c293`（A3-2 的扫描）用的是**直接枚举 $U$ + `spectral_gcd`**——它把 $U\cap G=S$ 作为枚举约束，所以**没出错**；
-- `c296`/`c297` 用系数判据只判"存在常数 $q_U$"，**漏了另一条约束**——端到端检验才发现。
+- `workspace/A3_basefamily/scripts/c296`/`workspace/A3_basefamily/scripts/c297` 用系数判据只判"存在常数 $q_U$"，**漏了另一条约束**——端到端检验才发现。
 
 ### 37.4 影响
 

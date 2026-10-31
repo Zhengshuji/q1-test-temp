@@ -18,7 +18,7 @@ import sys
 from fractions import Fraction as Fr
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(os.path.dirname(_HERE))
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(_HERE)))
 sys.path.insert(0, os.path.join(_ROOT, 'tools', 'exact_linalg'))
 sys.path.insert(0, os.path.join(_ROOT, 'tools', 'verification'))
 

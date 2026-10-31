@@ -52,3 +52,29 @@ q1
 4. **收尾**：`python tools/hygiene/audit_layout.py` 必须 0 issue；提交。
 
 > 详细规范见仓库根 [`CLAUDE.md`](../CLAUDE.md)；任务台账见 [`TASKS.md`](TASKS.md)。
+
+---
+
+## 工作路径 vs 归档（2026-11-01 明确）
+
+| 路径 | 角色 | 规则 |
+|---|---|---|
+| **`workspace/`** | **工作路径**——推进过程中不断产生新文件都在这里 | 随时可改；草稿、WIP、未验证脚本、任务笔记 |
+| `proof/`、`docs/`、`tools/`、`literature/` | **归档**——基本上是历史沉淀 | **只在结论被验证后归档**；归档后几乎不再改 |
+
+**推论**：
+- 新脚本、新实验、新笔记 → 先放 `workspace/<任务>/`；
+- 只有**经过验证**（Lean / 已证 / 精确证书）的结论才写进 `proof/`；
+- `proof/layer_program/cNNN_*.py` 保留的是**被归档文档引用**的脚本；活跃脚本在 `workspace/<任务>/scripts/`。
+
+## 目录（更新后）
+
+| 目录 | 类型 | 状态 |
+|---|---|---|
+| [`q1_true/`](q1_true/README.md) | 方向 | 停滞 |
+| [`q1_false/`](q1_false/README.md) | 方向 | 停滞 |
+| [`A2_fixedS/`](A2_fixedS/README.md) | 任务 | 主体已归档到 `proof/incidence_strata` |
+| [`A3_basefamily/`](A3_basefamily/README.md) | 任务 | **当前活跃**；脚本在 `scripts/`（c295–c299）|
+| [`lean/`](lean/README.md) | 支撑 | 持续 |
+| [`inventory/`](inventory/) | 基础设施 | 已建 |
+

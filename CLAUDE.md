@@ -39,7 +39,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 |---|---|---|
 | `docs/` | 定义、**已证**命题（纸面证明或 Lean）、**引用**定理、结构定理、术语 | 只放**严谨**的：Python 实例复核不算证明，一律放 `proof/<claim>/verify.py` |
 | `proof/<claim>/` | 按**要证的命题**组织：`README.md` + 证明 + 可选 `verify.py` | 每个 claim 必须有 README |
-| `workspace/` | **临时**文件（草稿、试算、中间数据）**+ 两个工作方向** | 见下两行 |
+| `workspace/` | **工作路径**：推进中不断产生的新文件（草稿、WIP 脚本、任务笔记）**+ 方向目录** | 见下两行（2026-11-01：`proof/` 等是归档，只在验证后写入）|
 | `workspace/q1_true/` | 方向：证 NP-hard。`attempts/` 每条路线一篇开发日志 | 路线死也要留日志 |
 | `workspace/q1_false/` | 方向：证多项式。`attempts/` + `tests/` | 同上 |
 | `tools/` | 按**类别**：`exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/ hygiene/`（`hygiene/` = `audit_layout.py` 布局审计 + `backup_before_edit.py` 覆盖前备份） | 脚本必须在类别目录里，不放 `tools/` 根 |
