@@ -124,22 +124,50 @@ document.
 
 ---
 
-## 3. Literature: what it does and does not give
+## 3. Literature: now read in the original (this changes one status and one picture)
 
-Read properly: Kim–de Mesmay–Miltzow (∃ℝ-completeness of matroid realizability, rank 3, via von Staudt +
-Distinct-ETR) and Aprodu–Spiridon (resonance of bundles on *transversal* linear sections of `Gr₂`). The other
-three I could only obtain through your summary or abstracts (Clark–Shekhtman, Abdelkerim–Coskun, and
-Noferini–Van Dooren's Lemma 5.2 statement).
+I have now obtained and read three of the five papers in full (PDFs supplied by the user); the matroid paper and
+Aprodu–Spiridon remain read at abstract level.
 
-- **No criterion for G3** exists in what I could read. Aprodu–Spiridon's "transversal" is the right word for the
-  non-degenerate case, and their framework (resonance varieties on linear sections) is where a general answer
-  would live.
-- **Matroid hardness** is the closest template for a reduction, but it needs arbitrary many vectors and
-  incidences; we have one fixed pencil. That mismatch is the whole difficulty.
-- Clark–Shekhtman's finite-covering result is a useful contrast: **finite families always have a common
-  complement**, so any hardness must exploit the one-parameter family.
+**3.1 Noferini–Van Dooren, Lemma 5.2 — the hypotheses match (status upgrade).**
+The lemma reads: a matrix pencil `L(λ) ∈ C[λ]^{m×n}` is **right invertible over C[λ] iff it has no finite
+eigenvalues and no left minimal indices**; and then a right inverse of **degree ≤ m − 1** exists.
+Applied to `L = P(λ)^T` (`t` rows, `q` columns, so `m = t`):
+"no finite eigenvalues" = `rank P(λ) = t` at every finite `λ` = our hypothesis; "no left minimal indices" =
+`rank P = t` over `C(λ)`, automatic. So the transposed route gives `X P = I_t` with `deg X ≤ t − 1`.
+**Route A is no longer an unchecked citation.**
 
----
+**3.2 Clark–Shekhtman II — the same object, in standard language, and a quantified finite/infinite boundary.**
+Their theorem: the least number of `k`-subspaces whose complements cover all `(n−k)`-subspaces is
+`γ = k(n−k) + 1`. Their machinery is exactly ours:
+- `E_i = ⟨ε_i⟩ ∈ P(∧^k V)`, `φ_i : ∧^{n−k}V → ∧^n V`, `φ_i(ξ) = ε_i ∧ ξ`, and `K(E) = ⋂_i ker φ_i` a **linear
+  subspace**;
+- **Lemma 1**: the complements cover ⟺ `D ∩ K(E) = ∅` (decomposable cone), i.e. *a linear space disjoint from the
+  Grassmannian* — the same "linear space ∩ Grassmannian" object I derived in A2 §11;
+- **Lemma 3**: if `t ≤ k(n−k)` then `dim K ≥ C(n,k) − k(n−k)`, and a projective dimension count forces
+  `K ∩ G ≠ ∅`.
+
+The consequence I find most useful: their `B(F) = {E : E ∩ F ≠ 0}` has dimension `ν − 1` with `ν = k(n−k)`. A
+**finite** family of bad sets has union dimension `≤ ν − 1 < dim G` — so a common complement always exists. A
+**one-parameter** family has union dimension `≤ ν` — **exactly** `dim G`. That is the critical case, and it is
+our divisor case.
+
+> **So the difficulty of the divisor case is structural, not an artefact of my method**: one-parameter families
+> sit precisely at the dimension threshold. Their paper solves only the finite case.
+
+**3.3 Abdelkerim–Coskun — the type of a linear condition is linear-algebraic.**
+For `G(2,n)`, a hyperplane `H ⊂ P(∧²V)` corresponds to a **skew-symmetric matrix** `Q_H`, and the
+`PGL(n)`-orbits on the dual Plücker space are determined by **`dim ker Q_H`**; the orbits are
+`S_r \ S_{r−1}`, where `S_r` means the singular locus of `G(2,n) ∩ H` contains a `Σ_{2r,2r}`. Their Example 1.1
+for `G(2,4)`: a hyperplane section is **either smooth or exactly a codimension-one Schubert variety**
+`Σ_1(V₂ ⊂ V₄)`.
+
+This corroborates my `(2,4)` computation (§19: degeneracy ⟺ the restricted Plücker form has rank 1) and suggests
+the right invariant for the general case: **the linear conditions should be encoded by their associated skew
+forms and their kernels**, not by generic hyperplanes.
+
+**3.4 What the literature still does not give**: no criterion for the one-parameter covering question, and no
+hardness reduction for a single pencil.
 
 ## 4. What remains for `q1`
 
@@ -168,6 +196,16 @@ Two candidate routes: (i) compute the fiber dimension over a generic `S` by line
 
 **Q4.** For hardness: given the single-pencil restriction, is the intermediate problem PCC (parameterized common
 complement) worth formalizing as a target in its own right, or is it too weak to be hard?
+
+**Q6.** Clark–Shekhtman's Lemma 1 turns our feasibility question into "does a linear subspace meet the
+decomposable cone", and their Lemma 3 gives a dimension count for the *non*-meeting direction. For a
+one-parameter family the dimension count is exactly critical. Is there a known refinement — e.g. a
+**Bézout/degree** count for `(K, D)` in the critical dimension — that would decide the one-parameter case?
+
+**Q7.** Abdelkerim–Coskun encode a hyperplane condition on `G(2,n)` by a skew matrix and classify orbits by
+`dim ker Q_H`. For several conditions (our `L`), is the right object the **common kernel of the associated
+2-forms**, i.e. should I be studying "2-planes isotropic for a pencil of alternating forms" rather than a
+generic linear section?
 
 **Q5.** Have I missed a way to use the matroid result? The gap I see is that matroid instances prescribe
 arbitrary incidence patterns among many vectors, while `DEC(q)` prescribes one subspace family; I do not see how
