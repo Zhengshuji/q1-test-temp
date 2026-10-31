@@ -1,0 +1,9 @@
+import Mathlib
+#check @Submodule.finrank_sup_add_finrank_inf_eq
+#check @Submodule.finrank_map_mkQ
+#check @Submodule.map_mkQ_eq_top
+#check @Submodule.comap_map_mkQ
+#check @Submodule.map_comap_eq
+#check @Submodule.finrank_quotient_eq_of_le
+#check @Submodule.finrank_mono
+#check @Submodule.map_inf_eq_map_inf_comap

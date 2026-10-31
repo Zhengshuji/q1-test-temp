@@ -78,3 +78,55 @@ $$\exists S\,\exists U:\ \underbrace{S\subseteq D,\ S\subseteq U\subseteq H,\ U\
 
 其中 $c_j$ 是 $\det[U\mid P(\lambda)]$ 的 $\lambda^j$ 系数，对 $U$ 的 Plücker 坐标**线性**、对 $S$ **多项式**。
 
+---
+
+## 6. B-3：可行 $S$ 集是**构造集**（纸面）
+
+### 6.1 陈述
+
+设 $\mathcal B=\mathcal B_{s,k}$ 基族，$\mathcal Y\subseteq\mathcal B\times\operatorname{Gr}(r,H/S)$ 由
+$$S\subseteq U\subseteq H,\quad S\subseteq D,\quad U\cap G=S,\quad c_j(S,U)=0\ (j\ge1),\quad c_0(S,U)\ne0$$
+定义。这些是**多项式方程与不等式**（$U\cap G=S$ 写成秩条件 $\operatorname{rank}[U\mid G]=b+s$ 等），
+故 $\mathcal Y$ 是**构造集**（constructible，有限个局部闭之并）。
+
+设 $\pi:\mathcal B\times\operatorname{Gr}\to\mathcal B$ 是投影。则
+
+$$\boxed{\ \text{可行 }S\text{ 集}\ =\ \pi(\mathcal Y)\ \text{是构造集}\ }$$
+
+*证明*：Chevalley 定理（构造集在态射下的像是构造集）。$\square$
+
+### 6.2 为什么这**不是** Zariski 开
+
+构造集 = 有限个"局部闭"之并，**不必**开。反例形状：$\{(x,y):xy=0\}$ 在 $\mathbb A^2$ 中投影到 $x$ 轴是开集，
+但 $\{(x,y):x=0,\ y\ne0\}\cup\{(x,y):x\ne0\}$ 投影是构造但非开。
+
+**所以 A2 §34 的"Zariski 开"必须降级**（QA25 已指出）。
+
+## 7. B-4：何时能加强为**开集**
+
+### 7.1 充分条件（纸面）
+
+若 $\pi|_{\mathcal Y}$ 是**等维的**（每条纤维维数相同）且 $\mathcal Y$ 在 $\mathcal B\times\operatorname{Gr}$ 中局部闭，
+则 $\pi(\mathcal Y)$ 开（标准的"开映射/平坦"论证）。
+
+**在本问题中的含义**：固定 $S$ 的可行 $U$ 集 $\mathcal F_S$（A2 的 §29 命题 1）维数恒定
+（$=(r-k)(m-r)$，A2 §3 已算）⟹ **在 $\mathcal F_S\ne\varnothing$ 的 $S$ 上维数确实恒定** ⟹
+若 $\pi$ 局部等维，则可行 $S$ 集**开**。
+
+### 7.2 仍缺的一步
+
+需要证明 $\pi|_{\mathcal Y}$ 局部等维（或 $\mathcal Y\to\mathcal B$ 平坦）。这等价于
+"可行 $U$ 的族在 $S$ 上**不跳变**"，即 A2 §3 的纤维维数公式在**整个** $\mathcal Y$ 上成立（不只是非空纤维上）。
+
+**状态**：`[猜想]`。这是 B 线剩下的唯一理论缺口。
+
+## 8. B-5：$\exists\mathbb R$ 归约的规模（粗估）
+
+- 变量：$S$ 的 Plücker 坐标 $\binom{b}{s}$ 个 + $U$ 的 $\binom{m}{r}$ 个；
+- 方程：Plücker 关系（二次）$\binom{b}{s}-$ 个 + 系数条件 $d$ 个线性 + 一个非零条件（Rabinowitsch 引入 1 个变量）；
+- 度数 $\le\max(2,\deg c_j)$，$\deg c_j\le t$。
+
+$$\text{规模}=\operatorname{poly}(\tbinom{b}{s},\tbinom{m}{r},d,t)\ \text{个变量与方程}$$
+
+这给出 $\mathrm{DEC}(q)\in\exists\mathbb R$ 的**显式**归约（与早期 `dec_q_existsR` 一致，但更紧）。
+
