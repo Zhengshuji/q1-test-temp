@@ -215,3 +215,38 @@ $$\operatorname{rank}\big[\,[A|_S]\mid[S]\,\big]<2s\quad(\text{某 }2s\times2s\t
 
 **下一步**：构造 $k=s$ 的实例（取 $S$ 使 $A(S)\cap S=0$），检验 A2 的判据在该层是否成立。
 
+## 15. 两条新结构事实与 $k=s$ 实例
+
+### 15.1 硬剪枝：$k\le r$
+
+$T_S\subseteq U$（一切容许 $U$ 都含 $T_S$）且 $\dim U=r$，故
+$$\boxed{\ k\le r\ }$$
+否则该类层**直接不可行**。这是比"$q>t$"更早、更便宜的剪枝。
+
+对照 A2：$r=1$ 时只有 $k\in\{0,1\}$ ✓（与 QA17 §4 的 $r=1$ 分析一致）。
+
+### 15.2 R17 的 $k\le1$ 障碍
+
+R17 的 $A$ **逐点固定**平面 $P=\operatorname{span}(e_5,e_6)$。而 $G=P\oplus\operatorname{span}(e_4)$（$\dim3$），$s=2$：
+$$\dim S+\dim P=4>\dim G=3\ \Longrightarrow\ S\cap P\ne0 .$$
+取 $0\ne x\in S\cap P$：$Ax=x\in S$ ⟹ $A(S)\cap S\ne0$ ⟹ $k<2$。
+
+$$\boxed{\ \text{R17 的基族只在 }k\le1\text{ 层——这解释了为何前三个实例测不到 }k=s\ }$$
+
+### 15.3 $k=s$ 的实例（第三实例 + 合适的 $S$）
+
+第三实例（$e_5\mapsto e_7$）：$A(G)=\operatorname{span}(e_8,e_7,e_6)$，与 $G=\operatorname{span}(e_4,e_5,e_6)$ 只有 $e_6$ 相交。
+取 $S=\operatorname{span}(e_4,e_5)$：
+$$A(S)=\operatorname{span}(e_8,e_7),\qquad A(S)\cap S=0\ \Longrightarrow\ k=2=s\ ✓$$
+（实测 $\dim(A(S)+S)=4$）
+
+**但**：该实例 $r=d-s=3-2=1$，而 $k=2>r=1$ ⟹ 由 15.1 **立即不可行**，不需要任何几何。
+
+### 15.4 结论
+
+- $k\le r$ 是硬剪枝；
+- $k=s$ 层只在 $r\ge s$ 时可能出现；
+- 要真正检验一般层，需要 $r\ge s$ 的实例（即 $q$ 较小、$d$ 较大），现有实例都不满足。
+
+**下一步**：构造 $r\ge s$ 且 $k=s$ 的实例，那才是 A2 判据在一般层的第一次检验。
+
