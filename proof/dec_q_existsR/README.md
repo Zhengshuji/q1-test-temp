@@ -3,30 +3,10 @@
 **状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
 **修订依据**：[QA15](../../archive/expert_correspondence/QA15_2026-10-31.md)（专家对本文档上一版的审阅）。
 
-## 0. 命题森林：它与其它命题的关系、对 $q1$ 的意义
+## 0. 位置
 
-| 命题 | 与本文的关系 | 对 $q1$ 的意义 |
-|---|---|---|
-| [proof/5b_upper_bound](../5b_upper_bound/README.md) 上界 $\le$ | 同一秩等式的**另一半**（由 $(5a)$ 免费）| 只说明"不会超"，**无谱信息** ⟹ 对 $q1$ 无直接贡献 |
-| **本目录** 下界 $=$（谱条件）| 把 $(S)$ 编码成多项式系统 | **给出 $q1$ 的上界**：$\mathrm{DEC}(q)\in\exists\mathbb R$ ⟹ $q1$ 不可能是"不可判定/超多项式上界"之外的更糟情形 |
-| [proof/spectral_locus](../spectral_locus/README.md) 引理 1–3 | 本文引理 2（左逆）的前身（Smith 证书版）| 同一上界的旧路线；被本文的 chart-free 版取代（Smith 次数界未证）|
-| [proof/h_bound](../h_bound/README.md) Theorem C/D/E | 描述 $(S)$ 的**结构**（何时必败/必成）| 解释为什么 $\mathrm{DEC}(q)$ 不能只用整数条件判定（R17 反例）|
-| [proof/refuted/README.md](../refuted/README.md) R17 | 阶谱猜想的**反例** | 说明 $q1$ 的判定必须处理连续参数 ⟹ 支持 $\exists\mathbb R$ 而非纯组合 |
-| [proof/l0_reduction](../l0_reduction/README.md) | $L_0$ 的 $\operatorname{row}C$ 行可去掉 | 使 P2 的"$L$ 独立于 $C$"假设可用 ⟹ 本文编码的前提成立 |
-| [proof/p_is_polynomial](../p_is_polynomial/README.md)（D.1–D.3、E.1–E.2）| 层/格的**多项式可判**部分 | 若某层判定多项式，则 $q1$ 假；本文只给上界，不给算法 |
-
-**一句话**：本目录是 $q1$ 的**复杂度上界**（$\in\exists\mathbb R$），不是答案；答案还需下界（$\exists\mathbb R$-hard）或多项式算法。
-
-## 0.1 与 [proof/5b_upper_bound](../5b_upper_bound/README.md) 的方向对照
-
-$(5b)$ 是**秩等式**，拆成两个方向：
-
-| 方向 | 内容 | 位置 |
-|---|---|---|
-| **上界** $\le$ | $\operatorname{rank}(\lambda H-F)\le\operatorname{rank}H$（由 $(5a)$ **免费**得到，无谱信息）| [proof/5b_upper_bound](../5b_upper_bound/README.md)（含 Lean）|
-| **下界** $=$ | $\operatorname{rank}(\lambda H-F)=h\ \forall\lambda$（**真正的谱条件**）| **本目录**（$\exists\mathbb R$ 编码）|
-
-所以两个目录**互补、不重复**：5b 给出"不会超"，本目录给出"不会掉"的判定复杂度。
+本目录证的是 $(5b)$ 的**下界方向**（$=\ h$，谱条件）的**判定复杂度上界** $\mathrm{DEC}(q)\in\exists\mathbb R$。
+上界方向（$\le$，由 $(5a)$ 免费）在 [../5b_upper_bound/](../5b_upper_bound/README.md)；命题间的整体关系见 [../README.md](../README.md)。
 
 ## 1. 命题
 

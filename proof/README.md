@@ -2,6 +2,26 @@
 
 > 每个命题一个目录：`README.md`（陈述/状态/复现）+ 证明 + 可选复核脚本（`verify.py`，或早期归档里叫 `scripts/verify_*.py`；**精确算术复核不等于证明**）。
 > 严谨内容在 [docs/](../docs/README.md)；本目录负责"证明本身 + 可复跑的复核"。
+> **每个子目录只对自己的命题负责**；命题之间的联系与对 $q1$ 的意义记在下面的"命题关系"一节。
+
+## 命题关系（快速了解谁支撑谁、谁解决 $q1$ 的哪一块）
+
+| 命题 | 一句话 | 关键联系 | 对 $q1$ 的意义 |
+|---|---|---|---|
+| [pencil_equivalence/](pencil_equivalence/README.md) | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ | 把原始秩条件翻成**铅笔**语言；[5b_upper_bound](5b_upper_bound/README.md) 与 [dec_q_existsR](dec_q_existsR/README.md) 都建立在它上面 | 提供唯一可分析的判据 |
+| [5b_upper_bound/](5b_upper_bound/README.md) | $\operatorname{rank}P(\lambda)\le\operatorname{rank}H$（由 $(5a)$ **免费**）| 铅笔恒等式 $P=(\lambda I-\Lambda)H$ | **无谱信息** ⟹ 对 $q1$ 无直接贡献 |
+| [dec_q_existsR/](dec_q_existsR/README.md) | 下界 $=\ h$ 的判定复杂度 $\in\exists\mathbb R$ | 用 [5b_upper_bound](5b_upper_bound/README.md) 的另一半 + 左逆证书 | **$q1$ 的上界**（不是答案）|
+| [spectral_locus/](spectral_locus/README.md) | 同一上界的 Smith 证书版（引理 1–3）| 被 [dec_q_existsR](dec_q_existsR/README.md) 的 chart-free 版取代 | 旧路线；Smith 次数界未证 |
+| [h_bound/](h_bound/README.md) | $(S)$ 的结构：互补障碍（Thm A）、顶层定律（B）、薄层部分定理（C）、$q>t$（D）、横截（E）| 解释 [dec_q_existsR](dec_q_existsR/README.md) 的必要条件 $q>t$ | 说明**不能只用整数条件**判定 $\mathrm{DEC}(q)$ |
+| [refuted/](refuted/README.md) | 被推翻的命题（含 **R17**）| R17 推翻阶谱猜想 | 判定必须处理**连续参数** ⟹ 支持 $\exists\mathbb R$ 而非纯组合 |
+| [p_is_polynomial/](p_is_polynomial/README.md) | $P(A,B,S)$ 多项式可算（递归定理 + $O(n^4)$）| 喂给 [lower_bound](lower_bound/README.md) | 若层判定可多项式化 ⟹ $q1$ 假 |
+| [lower_bound/](lower_bound/README.md) | $q_{\min}\ge\max(r+\varepsilon,\rho+\max(c_0,1))$ | 用 [p_is_polynomial](p_is_polynomial/README.md) 的 $P$ | 下界（不是复杂度下界）|
+| [l0_reduction/](l0_reduction/README.md) | $L_0$ 中 $\operatorname{row}C$ 的行可去掉 | 使 P2 的"$L$ 独立于 $C$"假设可用 | [dec_q_existsR](dec_q_existsR/README.md) 的编码前提 |
+
+**一句话总结**：$q1$ = 判定 $\mathrm{DEC}(q)$ 的复杂度；[dec_q_existsR](dec_q_existsR/README.md) 给出**上界**（$\in\exists\mathbb R$），
+[h_bound](h_bound/README.md)+[refuted](refuted/README.md) 说明它**不能化简为整数条件**，而下界（$\exists\mathbb R$-hard）或多项式算法**仍未知**。
+
+## 目录一览
 
 | 目录 | 命题 | 状态 | 复核 |
 |---|---|---|---|
