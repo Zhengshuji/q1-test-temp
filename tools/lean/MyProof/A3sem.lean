@@ -96,3 +96,26 @@ theorem dim_TS_inter_BS_sub (T B : Submodule K W) :
   have hle : Module.finrank K ↥(T ⊓ B) ≤ Module.finrank K ↥T :=
     Submodule.finrank_mono inf_le_left
   omega
+
+
+/-- **商之商的维数**：$\dim((M/S)/(G/S))=\dim(M/G)$（$S\le G$）。
+这是 A3 语义恒等式 $\dim(T_S\cap B_S)=k-\ell$ 的语义桥梁（不需构造 `LinearEquiv`）。 -/
+theorem finrank_quotQuot (S G : Submodule K W) (h : S ≤ G) :
+    Module.finrank K ((W ⧸ S) ⧸ Submodule.map (Submodule.mkQ S) G)
+      = Module.finrank K (W ⧸ G) := by
+  have h1 : Module.finrank K ((W ⧸ S) ⧸ Submodule.map (Submodule.mkQ S) G)
+      + Module.finrank K ↥(Submodule.map (Submodule.mkQ S) G) = Module.finrank K (W ⧸ S) :=
+    Submodule.finrank_quotient_add_finrank (Submodule.map (Submodule.mkQ S) G)
+  have h2 : Module.finrank K (W ⧸ S) + Module.finrank K ↥S = Module.finrank K W :=
+    Submodule.finrank_quotient_add_finrank S
+  have h3 : Module.finrank K (W ⧸ G) + Module.finrank K ↥G = Module.finrank K W :=
+    Submodule.finrank_quotient_add_finrank G
+  have h4 : Module.finrank K ↥(Submodule.map (Submodule.mkQ S) G)
+      = Module.finrank K ↥G - Module.finrank K ↥S := by
+    have hh := finrank_map_mkQ G S
+    have hSG : Module.finrank K ↥(G ⊓ S) = Module.finrank K ↥S := by
+      rw [inf_eq_right.mpr h]
+    rw [hSG] at hh
+    omega
+  have h5 : Module.finrank K ↥S ≤ Module.finrank K ↥G := Submodule.finrank_mono h
+  omega
