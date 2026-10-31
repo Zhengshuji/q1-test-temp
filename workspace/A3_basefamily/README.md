@@ -193,3 +193,22 @@ otin\operatorname{span}\{a_j\}.$$
 $$\dim\operatorname{span}\{p_U:\ U\ \text{可容许},\ p_U\in K_S\}\ \overset{?}{=}\ \dim K_S .$$
 不比较布尔值，直接比维数——这才能暴露 G3 障碍。
 
+### 2026-11-01（分支 1，A-1）：判据链的第一张对照表
+
+脚本：[scripts/a1_determinant_identity.py](scripts/a1_determinant_identity.py)（三个判据**全部精确**，不抽样）
+
+| $U$（c282）| det 判据（$q_U$ 常数）| $U\cap\operatorname{im}P=0$（gcd of minors）| `check_Z`（$Z=S\oplus U$ 的 $(A)(S)$）|
+|---|---|---|---|
+| $(-1,-1,-1,-1)$ | False | False | False |
+| $(0,0,0,-1)$（即 $e_8$ 方向）| **True** | **True** | **False** ✗ |
+
+**读法**：
+1. det 判据 $\iff$ "$U\cap\operatorname{im}P=0$" ✓（两者一致，说明 adapted-basis + 行列式这一步**实现对了**）；
+2. 但两者与 `check_Z` **不一致**：$e_8$ 方向被判可行，而 $Z=S\oplus U$ 的 $(A)(S)$ 失败 ✗。
+
+**这意味着**：要么 `check_Z` 对 $Z=S\oplus U$ 的用法有误，要么 "以 $U$ 为补的 $Z$" 与"满足 $(5b)$ 的 $Z$" 不是同一个东西。
+文档记载 c282 有 4 条可行直线（含 $e_8$ 的倍数），所以更可能是**我这里对 `check_Z` 的调用方式**有问题。
+
+**下一步（分支 1 的 A-2）**：先复核 `check_Z` 的语义（它要求 $Z$ 是 $n\times d$ 且 $CZ=0$ 吗？$R$ 是 $\ker(CAZ)$ 吗？），
+再用 c282 的**已知可行** $Z$ 做地基检查（必须出现 True）。
+
