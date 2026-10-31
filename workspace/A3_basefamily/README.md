@@ -212,3 +212,27 @@ $$\dim\operatorname{span}\{p_U:\ U\ \text{可容许},\ p_U\in K_S\}\ \overset{?}
 **下一步（分支 1 的 A-2）**：先复核 `check_Z` 的语义（它要求 $Z$ 是 $n\times d$ 且 $CZ=0$ 吗？$R$ 是 $\ker(CAZ)$ 吗？），
 再用 c282 的**已知可行** $Z$ 做地基检查（必须出现 True）。
 
+### 2026-11-01（分支 1，A-2）：**A2 判据 ≠ DEC(q) 可行**——$(A)$ 是独立约束
+
+**具体反例（c282，$n=8,p=2,q=4$）**：$S=\operatorname{span}(e_5)$，A2 判据选出的可行直线 $U=\operatorname{span}(e_8)$，
+于是 $Z=S\oplus U=\operatorname{span}(e_5,e_8)$。逐条核对：
+
+| 条件 | 计算 | 结果 |
+|---|---|---|
+| $CAZ=0$ | $CA=[e_3;e_4]$，$Z$ 的列 $e_5,e_8$ 在 $e_3,e_4$ 上无分量 | ✓ |
+| 于是 $R=\ker(CAZ)=I$ | $(A)$ 退化为 $AZ\subseteq Z$ | — |
+| $AZ$ | $Ae_5=e_5$ ✓，$Ae_8=e_7\notin Z$ | **✗** |
+| $\operatorname{rank}[Z\mid AZ]$ | $=3$，要求 $=d=2$ | **$(A)$ 失败** |
+| $(S)$（极大子式 gcd）| 次数 $=0$ | ✓ |
+
+$$\boxed{\ \text{A2 的"$U$ 避开所有 $I_\lambda$"}\ \ne\ \text{DEC}(q)\text{ 可行——}(A)\text{ 是独立约束}\ }$$
+
+**推论**：
+1. A2 文档里"admissibility $\Rightarrow$ $(A)$ 且 $(S)$"这一步**不成立**（至少对 c282 的 $U=e_8$）；
+2. 我在 A3 里反复追的"系数判据"只对应 $(S)$ 侧，**永远不会与 `check_Z`（$(A)+(S)$）一致** ✗；
+3. `check_Z` 的正确性因此得到确认（它抓到了 A2 判据的漏洞）✓。
+
+**下一步（A-2 的收尾）**：
+- 在 A2 里加一条"$(A)$ 条件"的显式判据（$AZ\subseteq Z+\ker(CAZ)$），并检查它能否化成对 $U$ 的线性条件；
+- 若不能，则 A2 的"固定 $S$"问题必须重新表述为一个**同时含 $(A)$ 与 $(S)$** 的问题。
+
