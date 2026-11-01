@@ -38,6 +38,17 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### ProjW.lean —— 工具：$E=W\oplus J$ 的投影与压缩
+
+> 源文件归档在 [proof/xw_decomposition/lean/MyProof/ProjW.lean](../../proof/xw_decomposition/lean/MyProof/ProjW.lean)。
+
+- `projW` / `projJ` — 沿 $J$ / 沿 $W$ 的投影。**对应**：B.2/B.5 的 $\pi_W$。**差异**：无。
+- `projW_add_projJ` — $x=\pi_Wx+\pi_Jx$。**对应**：分块分解。**差异**：无。
+- `dualAnnihilator_apply_eq_projW` — $\psi\in J^{\perp}\Rightarrow\psi x=\psi(\pi_Wx)$。**对应**：**B.5 的"$\psi$ 只看 $W$"**。**差异**：无。
+- `compression` — $T_W=\pi_W\circ A|_W$。**对应**：B.2/B.5 里的压缩。**差异**：无。
+- `compression_sub_mem` — $Aw-T_Ww\in J$。**对应**：分块的误差项落在 $J$。**差异**：无。
+- `dualAnnihilator_compression` — $\psi\in J^{\perp}\Rightarrow\psi(Aw)=\psi(T_Ww)$。**对应**：**B.2/B.5 的桥梁**。**差异**：无。
+
 ### DimArithmetic.lean —— H.2（维数算术）
 
 > 源文件归档在 [proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean](../../proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean)。

@@ -147,6 +147,11 @@
 > `Observable`（$\bigcap_n\ker(DT^n)=0$）、`pbh_iff`（**PBH**：可观测 $\iff$ 不存在 $\ker D$ 里的特征向量）、`pbh_exists_eigenvector`。
 > 证明用循环子空间 + 各向同性式论证（$D$ 在 $\operatorname{span}\{T^nx\}$ 上为零，其上取特征向量得矛盾）。
 > B.2 标 **[Lean 内核]**：**缺**分块形式 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$（需 $X\oplus W$ 分解）。
+>
+> **第十七轮（2026-11-01，$W\oplus J$ 工具 + H.2）**：
+> - [proof/h2_dim_arithmetic/](proof/h2_dim_arithmetic/README.md)：H.2 升为 [已证]+[Lean]（`DimArithmetic.r_add_t`/`square_iff`/`m_iff_h`，ℤ 陈述 + `no_truncation` 兜 ℕ 截断）。
+> - [proof/xw_decomposition/](proof/xw_decomposition/README.md)：新工具 `ProjW.lean`（投影 `projW`/`projJ`、压缩 `compression`、两条桥梁 `dualAnnihilator_apply_eq_projW`/`dualAnnihilator_compression`）——B.2 与 B.5 缺的是同一块，现已备齐。
+> - `check_lean.sh` **45/45 OK**；STATEMENT_MAP **126 声明 / 111 条 / 0 问题**。
 
 ---
 
