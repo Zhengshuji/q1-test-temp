@@ -118,11 +118,19 @@ def main():
                         v[i] += Fr(c) * geo['D'][j][i]
                 S.append(v)
             try:
-                a, P, info = CS_.coeff_forms_of_S(A, C, L0, q, S)
+                st0 = CS_.setup(A, C, L0, q, S)
+            except AssertionError:
+                continue
+            r0 = st0['d'] - st0['s']
+            m = st0['m']
+            if m != r0 + st0['t']:
+                # 域外：m 行截断对象只在 m=r+t 时良定义；q=t 的方阵域请用 c301
+                continue
+            try:
+                a, P, info = CS_.coeff_forms_balanced(A, C, L0, q, S)
             except Exception:
                 continue
-            m = info['m']
-            if m < r + info['t']:
+            if info['m'] < r + info['t']:
                 continue
             # K_S = ∩ ker{a_j}_{j>=1}
             forms = [a[j] for j in range(1, len(a)) if any(x != 0 for x in a[j])]

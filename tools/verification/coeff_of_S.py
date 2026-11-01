@@ -1,30 +1,40 @@
-r"""$a_j(S)$ 的显式算法（A3-1）——**状态：未完成（2026-10-31）**。
+r"""固定 $S$ 的系数形式：**三个入口，三个域**（2026-11-01 重写，止血 + 域断言）。
 
-**卡点（重要）**：本模块能正确算出 $I_\lambda$ 作为 $\mathbb C(\lambda)$-子空间的基，
-但那**不是多项式基**——清分母后得到的 $B(\lambda)$ 在 $\lambda=0$ 处秩下降
-（例：c282 实例上得到 $\mathrm{diag}$ 型的 $B$，$\det$ 有 $\lambda^6$ 因子）。
-判据"$\det[U|B(\lambda)]$ 是非零常数"只在**多项式基且框架变换 unimodular**（A2 §29.3 命题 3）时成立，
-所以直接用这个基会给出**错误**的判据。
+**状态：工具（不是判据）**。本模块只负责把"某一行选择下的 $(r+t)$-子式"展开成系数形式
+$a_0,\dots,a_D$（对 Plücker 坐标 $p_U$ 线性）。它**不**判定 $\mathrm{DEC}(q)$；
+$\mathrm{DEC}(q)$ 的唯一判据是 `base_sweep.check_Z`（$(A)+(S)$ 都查）。
 
-**正确的下一步**：用**幺模列消元**（多项式带余除法 + gcd）把 pencil 化成 $[H\mid 0]$，
-取 $U$ 的后几列作多项式核基——这是实现多项式基的标准算法，但比"清分母"重得多。
+## 三个入口（域不重叠）
 
-原始文档：
+| 入口 | 对象 | 域（assert） | 用途 |
+|---|---|---|---|
+| `coeff_forms_full` | **真铅笔行列式** $\det[U\mid P(\lambda)]$，$(w_m\times w_m)$ | $q=t$（即 $r+t=w_m$）| $q=t$ 域的精确系数判据（C1）|
+| `coeff_forms_balanced`（旧名 `coeff_forms_of_S`）| $m$ 行**截断**对象 $\det[U\mid P_H(\lambda)]$，$(m\times m)$ | $m=r+t$ | 只在 $m=w_m$（$H=W$ 退化）时与真铅笔一致 |
+| `feasible_by_minors` | 全部 $(r+t)$-子式的 gcd | $r+t\le w_m$ | **任意 $q$** 的 $(S)$ 判据 |
 
-**目标**：直接从 $(A,C,L_0,q,S)$ 算出系数形式 $a_0,\dots,a_d$，使固定-$S$ 的可行性判据变成
-$$a_0\notin\operatorname{span}\{a_1,\dots,a_d\}$$
-（A2 §25 的定理 B；$r=1$ 与 $(2,4)$ 已机器核对过）。
+$$r=d-s=w-q-s,\qquad t=v-s,\qquad m=h-s,\qquad w_m=w-s,\qquad r+t=w-q+v-2s .$$
+$$\text{方阵}\iff r+t=w_m\iff q=t;\qquad m=r+t\iff h=w-q+v-s\ (\text{不是 }q=t).$$
 
-**做法**（精确有理算术）：
-1. 在 $W/S$ 坐标下建铅笔 $P(\lambda)=(A-\lambda I)|_{V/S}$；
-2. 在 $\mathbb C(\lambda)$ 上用**有理函数消元**算 $\operatorname{im}P(\lambda)$ 与 $H/S$ 的**交**；
-3. 清分母得多项式基 $B(\lambda)$；
-4. 用 `coeff_space.coeff_forms` 得 $a_j$。
+**历史坑（2026-11-01，HANDOVER2 §3.1 / 专家 §3）**：本文件曾有两个同名 `coeff_forms_of_S`，
+活版本用 $m$ 行，却在 `coeff_space.coeff_forms([P0,P1], m, r)` 里要求列数 $t=m-r$；
+$m<r+t$ 时**静默**只读前 $m-r$ 列、$m>r+t$ 时 IndexError。四个调用者（c296/c297/c299/c300）
+把它当"精确判据"用 $\Longrightarrow$ 支 5 的 58 例结论只对截断对象成立。
+现在：域断言齐全，重复定义删除，$h$ 的两个含义分开（$h=\dim H$ 与 $h_\Theta=\dim(V+Z)=r+t+s$）。
 
-**限制**（写进返回值）：若 $I_\lambda$ 的维数随 $\lambda$ 跳变，只对**通用部分**建 $B(\lambda)$，
-并返回例外 $\lambda$ 列表。
+## 记号
 
-用法见 `proof/layer_program/c294_dominance.py`。
+$W=\ker C$、$V=\ker[C;CA]$、$H=\ker[C;L_0]$、$Z=\ker[C;\mathcal L]$、$S=Z\cap V$；
+$E=H/S$、$W_m=W/S$、$U=Z/S$、$\overline V=V/S$；坐标一律用 $W_m$ 的基
+`st['WB']`（前 $s$ 个是 $S$ 的基，其余是 $W_m$ 的基）。
+
+## 用法
+
+```python
+import coeff_of_S as CS
+a, (P0, P1), info = CS.coeff_forms_full(A, C, L0, q, S)   # 仅 q=t
+forms = [a[j] for j in range(1, len(a)) if any(a[j])]
+K = AI.nullspace(forms)                                     # C2：a_0|_K != 0 ?
+```
 """
 import itertools
 import os
@@ -172,16 +182,20 @@ def _solve_in_basis(basis, x):
 
 
 def setup(A, C, L0, q, S):
-    """建 V, W, H 与 W/S 的基；断言 S ⊆ D。"""
+    """建 V, W, H 与 W/S 的基；断言 S ⊆ V、S 线性无关、维数公式。
+
+    返回 dict：n, s, w, v, h, m, d, wm, r, t, V, W, H, WB, VS, HS。
+    """
     n = len(A)
     CA = AI.mul(C, A)
     V = AI.nullspace([row[:] for row in (C + CA)])
     W = AI.nullspace([row[:] for row in C])
     H = AI.nullspace([row[:] for row in (C + L0)])
     s = len(S)
-    # 健壮性：S 的向量必须线性无关（否则 h - s 不是商空间的维数）
     if s > 0:
         assert AI.rank([list(x) for x in S]) == s, 'S 的向量线性相关'
+        assert AI.rank(V + [list(x) for x in S]) == len(V), 'S 不在 V 里（S=Z∩V 必须 ⊆V）'
+        assert AI.rank(H + [list(x) for x in S]) == len(H), 'S 不在 H 里（S=Z∩V ⊆ Z ⊆ H）'
     # W 的基，前 s 个是 S 的基
     WB = [list(x) for x in S]
     for w in W:
@@ -189,40 +203,47 @@ def setup(A, C, L0, q, S):
             WB.append(list(w))
     assert len(WB) == len(W), f'W 的基维数 {len(WB)} != {len(W)}'
     w = len(W)
-    # V ⊆ W, H ⊆ W 的坐标
+
     def coords_in_WS(x):
         return _solve_in_basis(WB, x)[s:]
+
     VS = [coords_in_WS(v) for v in V]
     HS = [coords_in_WS(h) for h in H]
-    # 去重保秩
+
     def prune(vecs):
         out = []
         for v in vecs:
             if AI.rank(out + [v]) > len(out):
                 out.append(v)
         return out
+
     VS = prune(VS)
     HS = prune(HS)
     assert len(VS) == len(V) - s, f'V/S 维数 {len(VS)} != {len(V)-s}'
     assert len(HS) == len(H) - s, f'H/S 维数 {len(HS)} != {len(H)-s}（h={len(H)}, s={s}）'
-    # D 的断言
+    # D = {x : Ax ∈ H}（(A) 的可行域；S 必须落在里面）
     Ht = [list(x) for x in H]
-    # 交空间用**零化子**：G = V ∩ H = (V^⊥ + H^⊥)^⊥
     Vperp = AI.nullspace([list(x) for x in V])
     Hperp0 = AI.nullspace(Ht)
     G = AI.nullspace(Vperp + Hperp0)
     Gt = [list(x) for x in G]
     Hperp = AI.nullspace(Ht)
-    Gperp = AI.nullspace(Gt)          # G 的零化子（不是 G 本身！）
+    Gperp = AI.nullspace(Gt)
     D = AI.nullspace(Gperp + AI.mul(Hperp, A))
     for x in S:
         assert AI.rank(D + [list(x)]) == len(D), 'S 不在 D 里'
-    return dict(n=n, V=V, W=W, H=H, WB=WB, s=s, w=w, VS=VS, HS=HS,
-                t=len(VS), m=len(HS), d=w - q)
+    d = w - q
+    assert d >= 0, f'd = w - q = {d} < 0'
+    assert d >= s, f'd = {d} < s = {s}（Z 必须包含 S）'
+    out = dict(n=n, s=s, w=w, v=len(V), h=len(H), m=len(H) - s, d=d,
+               wm=w - s, r=d - s, t=len(VS),
+               V=V, W=W, H=H, WB=WB, VS=VS, HS=HS, G=G, D=D)
+    assert out['r'] + out['t'] == w - q + len(V) - 2 * s, '恒等式 r+t=w-q+v-2s 被违反'
+    return out
 
 
 def pencil_cols(A, st):
-    """P(λ) 的列（W/S 坐标）：每列是 (常数向量, λ 系数向量)，都是有理数。"""
+    r"""$P(\lambda)=(A-\lambda I)|_{V/S}$ 的列（$W_m$ 坐标）：每列是 (常数, λ 系数)。"""
     WB, s = st['WB'], st['s']
     cols = []
     n = st['n']
@@ -230,17 +251,16 @@ def pencil_cols(A, st):
         # 还原成 n 维向量：x = Σ c_i WB[s+i]
         v = [sum(c[i] * WB[s + i][k] for i in range(len(c))) for k in range(n)]
         Av = [sum(A[i][k] * v[k] for k in range(n)) for i in range(n)]
+        assert AI.rank(WB + [Av]) == len(WB), 'A(V) ⊄ W（不该发生：V=ker[C;CA]）'
         cA = _solve_in_basis(WB, Av)[s:]
         cols.append((cA, [-x for x in c]))   # P(λ) = A − λ·I
     return cols
 
 
 def intersection_basis(cols, HS):
-    """在 C(λ) 上算 im P(λ) ∩ span(HS)。返回 (RF 向量列表, 维数)。"""
+    """在 C(λ) 上算 im P(λ) ∩ span(HS)。返回 RF 向量列表（长度 wm 的向量）。"""
     wm = len(HS[0]) if HS else 0
     t = len(cols)
-    mcol = len(HS)
-    # [P | -HS]，尺寸 wm × (t+m)
     rows = []
     for i in range(wm):
         row = []
@@ -253,7 +273,6 @@ def intersection_basis(cols, HS):
     basis = []
     for vec in ns:
         a = vec[:t]
-        # 结果 = P · a
         out = []
         for i in range(wm):
             acc = RF0
@@ -262,7 +281,6 @@ def intersection_basis(cols, HS):
             out.append(acc)
         if any(not rf_zero(x) for x in out):
             basis.append(out)
-    # 去重保秩
     out = []
     for v in basis:
         if rf_rank([list(x) for x in out] + [v]) > len(out) if out else True:
@@ -309,37 +327,8 @@ def clear_denoms(vec):
     return polys
 
 
-def feasible_by_minors(A, C, L0, q, S, U):
-    """**无基判据**（已验证，c282 上 4/4 与已知结论一致）：
-
-    $$U\\subseteq H/S\\ \\Longrightarrow\\ U\\cap I_\\lambda=U\\cap\\operatorname{im}P(\\lambda),$$
-    故 "$U$ 与所有 $I_\\lambda$ 不交" $\\iff$ "$[U\\mid P(\\lambda)]$ 的 $(r+t)$ 阶子式的 gcd 是**非零常数**"。
-    完全**不需要** $I_\\lambda$ 的多项式基。
-
-    S, U: 向量列表（U 在 H/S 里，用 setup 的坐标约定返回的 W/S 坐标）。
-    """
-    st = setup(A, C, L0, q, S)
-    cols = pencil_cols(A, st)
-    wm = st['w'] - st['s']
-    Uc = _to_WScorr(U, st)
-    r = len(Uc)
-    t = len(cols)
-    k = r + t
-    g = None
-    for rows in itertools.combinations(range(wm), k):
-        P = []
-        for i in rows:
-            row = [[Uc[j][i]] for j in range(r)]
-            row += [[cols[j][0][i], cols[j][1][i]] for j in range(t)]
-            P.append(row)
-        d = SG.pdet(P)
-        if SG.pdeg(d) >= 0:
-            g = d if g is None else SG.pgcd(g, d)
-    return (SG.pdeg(g) == 0 if g is not None else False), g
-
-
 def _to_WScorr(U, st):
-    """把 U（n 维向量列表，⊆ H）转成 W/S 坐标。"""
+    """把 U（n 维向量列表，⊆ H）转成 W/S 坐标（长度 wm）。"""
     WB, s = st['WB'], st['s']
     out = []
     for u in U:
@@ -348,102 +337,19 @@ def _to_WScorr(U, st):
 
 
 def adapted_basis(st):
-    """返回 T（(w-s)x(w-s)），使 T^{-1}(H/S) = span(e_1..e_m)。
-
-    **这是本模块的正确做法**：不是"删掉 H/S 之外的行"（删行不是换基、会改行列式），
-    而是换基使 H/S 成为坐标子空间。
-    """
+    """返回 T（wm×wm），使 T^{-1}(H/S) = span(e_1..e_m)（列 = 补基）。"""
     wm = st['w'] - st['s']
-    wss = st['w'] - st['s']
-    cols_ = [list(h) for h in st['HS']]           # H/S 的基（长度 wm）
-    # 补成 C^{wm} 的基
+    cols_ = [list(h) for h in st['HS']]
     for i in range(wm):
         e = [Fr(1) if k == i else Fr(0) for k in range(wm)]
         if AI.rank(cols_ + [e]) > len(cols_):
             cols_.append(e)
     assert len(cols_) == wm, f'补基失败 {len(cols_)} != {wm}'
-    # T 的列 = cols_；返回 T
     return [[cols_[j][i] for j in range(wm)] for i in range(wm)]
 
 
 def hquot_rows(st):
-    """（保留接口）在**适配基**下，H/S 就是前 m 个坐标."""
-    return list(range(st['m']))
-
-
-def coeff_forms_of_S(A, C, L0, q, S):
-    """**主入口**：在适配基下给出 $a_0,\\dots,a_d$。
-
-    $q_U(\\lambda)=\\det[U\\mid P(\\lambda)]$ 在**适配基**下化为 $\\det[U\\mid P_H(\\lambda)]$
-    （$U$ 支撑在 $H/S$ 的坐标里，$P_H$ = $P$ 在适配基下的**前 $m$ 行**）。
-    换基乘以一个非零常数 $\\det T$，不影响"是否非零"。
-    """
-    st = setup(A, C, L0, q, S)
-    cols = pencil_cols(A, st)
-    T = adapted_basis(st)
-    Ti = _invert(T)
-    m = st['m']
-    t = len(cols)
-    r = st['d'] - st['s']
-    wm = st['w'] - st['s']
-    # P_new = T^{-1} P_old
-    P0 = [[sum(Ti[i][j] * cols[kk][0][j] for j in range(wm)) for kk in range(t)] for i in range(wm)]
-    P1 = [[sum(Ti[i][j] * cols[kk][1][j] for j in range(wm)) for kk in range(t)] for i in range(wm)]
-    P0 = P0[:m]
-    P1 = P1[:m]
-    a, idxs = CS.coeff_forms([P0, P1], m, r)
-    info = dict(t=t, m=m, r=r, d=st['d'], rows=list(range(m)), deg=len(a) - 1)
-    return a, [P0, P1], info
-
-
-def _invert(M):
-    n = len(M)
-    aug = [list(M[i]) + [Fr(1) if k == i else Fr(0) for k in range(n)] for i in range(n)]
-    R, piv = AI.rref(aug)
-    assert len(piv) == n, '矩阵不可逆'
-    return [[R[i][n + j] for j in range(n)] for i in range(n)]
-
-
-def feasible_by_minors(A, C, L0, q, S, U):
-    """**无基判据**（已验证，c282 上 4/4 与已知结论一致）：
-
-    $$U\\subseteq H/S\\ \\Longrightarrow\\ U\\cap I_\\lambda=U\\cap\\operatorname{im}P(\\lambda),$$
-    故 "$U$ 与所有 $I_\\lambda$ 不交" $\\iff$ "$[U\\mid P(\\lambda)]$ 的 $(r+t)$ 阶子式的 gcd 是**非零常数**"。
-    完全**不需要** $I_\\lambda$ 的多项式基。
-
-    S, U: 向量列表（U 在 H/S 里，用 setup 的坐标约定返回的 W/S 坐标）。
-    """
-    st = setup(A, C, L0, q, S)
-    cols = pencil_cols(A, st)
-    wm = st['w'] - st['s']
-    Uc = _to_WScorr(U, st)
-    r = len(Uc)
-    t = len(cols)
-    k = r + t
-    g = None
-    for rows in itertools.combinations(range(wm), k):
-        P = []
-        for i in rows:
-            row = [[Uc[j][i]] for j in range(r)]
-            row += [[cols[j][0][i], cols[j][1][i]] for j in range(t)]
-            P.append(row)
-        d = SG.pdet(P)
-        if SG.pdeg(d) >= 0:
-            g = d if g is None else SG.pgcd(g, d)
-    return (SG.pdeg(g) == 0 if g is not None else False), g
-
-
-def _to_WScorr(U, st):
-    """把 U（n 维向量列表，⊆ H）转成 W/S 坐标。"""
-    WB, s = st['WB'], st['s']
-    out = []
-    for u in U:
-        out.append(_solve_in_basis(WB, u)[s:])
-    return out
-
-
-def hquot_rows(st):
-    """挑出 $H/S$ 对应的行索引（使 $H/S$ 的坐标嵌入是单射）."""
+    r"""挑出 $H/S$ 对应的行索引（使嵌入 $H/S\hookrightarrow W_m$ 为单射）。"""
     wm = st['w'] - st['s']
     m = st['m']
     rows = []
@@ -455,23 +361,116 @@ def hquot_rows(st):
     return rows
 
 
-def coeff_forms_of_S(A, C, L0, q, S):
-    """**主入口（已完成，2026-10-31）**：直接给出 $a_0,\\dots,a_d$。
+def _invert(M):
+    n = len(M)
+    aug = [list(M[i]) + [Fr(1) if k == i else Fr(0) for k in range(n)] for i in range(n)]
+    R, piv = AI.rref(aug)
+    assert len(piv) == n, '矩阵不可逆'
+    return [[R[i][n + j] for j in range(n)] for i in range(n)]
 
-    **关键**：$U\\subseteq H/S$ ⟹ 只有 $P$ 的 $H/S$ 行存活 ⟹
-    $$q_U(\\lambda)=\\det[U\\mid P_H(\\lambda)]=\\sum_j\\langle a_j,p_U\\rangle\\lambda^j,$$
-    **不需要 $I_\\lambda$ 的多项式标架**（QA24 的多项式基障碍被绕开）。
 
-    判据（$\\S25$ 定理 B）：可行 $\\iff a_0\\notin\\operatorname{span}\\{a_1,\\dots,a_d\\}$。
+def laplace_sign(I, r, m):
+    """$\\det[U\\mid B]=\\sum_I s_I\\det(U_I)\\det(B_{I^c})$ 的 $s_I$（0-based 行号）。"""
+    s = 1 if ((sum(i + 1 for i in I) + r * (r + 1) // 2) % 2 == 0) else -1
+    return s
+
+
+# ---------------- 入口 1：真铅笔行列式（仅 q=t）----------------
+def quotient_pencil(A, C, L0, q, S):
+    """返回 $(P_0,P_1,\\mathrm{info})$：$P(\\lambda)=P_0+\\lambda P_1$ 是 $w_m\\times t$ 的 $W_m$ 坐标矩阵。"""
+    st = setup(A, C, L0, q, S)
+    cols = pencil_cols(A, st)
+    wm, t = st['wm'], len(cols)
+    P0 = [[cols[j][0][i] for j in range(t)] for i in range(wm)]
+    P1 = [[cols[j][1][i] for j in range(t)] for i in range(wm)]
+    info = dict(wm=wm, t=t, r=st['r'], m=st['m'], s=st['s'], d=st['d'],
+                q=q, v=st['v'], h=st['h'], rows=list(range(wm)))
+    info['square'] = (st['r'] + t == wm)
+    return [P0, P1], info
+
+
+def coeff_forms_full(A, C, L0, q, S):
+    """**真铅笔行列式**的系数形式：$\\det[U\\mid P(\\lambda)]=\\sum_j\\lambda^j\\langle a_j,p_U\\rangle$。
+
+    域：$q=t$（即 $r+t=w_m$，方阵）。返回 $a$ 为 `len(a) x C(wm,r)`，列按 $r$-子集字典序
+    （与 `coeff_space.coeff_forms` 一致）。符号约定见 `laplace_sign`：
+    $\\det[U\\mid P]=\\sum_I s_I\\,p_U(I)\\,a_j[I]$。
+    """
+    st = setup(A, C, L0, q, S)
+    wm, t, r = st['wm'], st['t'], st['r']
+    assert q == t, f'coeff_forms_full 只在 q=t 域有效（q={q}, t={t}）'
+    assert r + t == wm, f'方阵条件 r+t=w_m 不成立（{r}+{t} != {wm}）'
+    cols = pencil_cols(A, st)
+    P0 = [[cols[j][0][i] for j in range(t)] for i in range(wm)]
+    P1 = [[cols[j][1][i] for j in range(t)] for i in range(wm)]
+    a, idxs = CS.coeff_forms([P0, P1], wm, r)
+    info = dict(wm=wm, t=t, r=r, m=st['m'], s=st['s'], d=st['d'], q=q,
+                v=st['v'], h=st['h'], rows=list(range(wm)),
+                idxs=idxs, square=True)
+    return a, [P0, P1], info
+
+
+# ---------------- 入口 2：m 行截断对象（仅 m=r+t）----------------
+def coeff_forms_balanced(A, C, L0, q, S):
+    """$m$ 行**截断**对象：$\\det[U\\mid P_H(\\lambda)]$（$m\\times m$）。
+
+    **这不是铅笔行列式**，除非 $m=w_m$（即 $H=W$，$L_0\\subseteq\\mathrm{row}\\,C$ 的退化情形）。
+    域断言 $m=r+t$；$q=t$ 且 $m\\neq r+t$ 时必须改用 `coeff_forms_full`。
     """
     st = setup(A, C, L0, q, S)
     cols = pencil_cols(A, st)
     rows = hquot_rows(st)
-    m = st['m']
-    t = len(cols)
-    r = st['d'] - st['s']
+    m, t, r = st['m'], len(cols), st['r']
+    assert t == m - r, (
+        f'coeff_forms_balanced 要求 m=r+t（m={m}, r={r}, t={t}）；'
+        f'q=t 时请用 coeff_forms_full')
     P0 = [[cols[j][0][i] for j in range(t)] for i in rows]
     P1 = [[cols[j][1][i] for j in range(t)] for i in rows]
     a, idxs = CS.coeff_forms([P0, P1], m, r)
-    info = dict(t=t, m=m, r=r, d=st['d'], rows=rows, deg=len(a) - 1)
+    info = dict(wm=st['wm'], t=t, r=r, m=m, s=st['s'], d=st['d'], q=q,
+                v=st['v'], h=st['h'], rows=rows, idxs=idxs, square=(r + t == st['wm']))
     return a, [P0, P1], info
+
+
+# 旧名（保留以兼容 c296/c297/c299/c300/check_handover2）；语义 = coeff_forms_balanced
+coeff_forms_of_S = coeff_forms_balanced
+
+
+def restrict_to_E(a, idxs, m):
+    """把全行 $a_j$ 限制到 $\\Lambda^r E$（只保留 $I\\subseteq[m]$ 的坐标）。
+
+    $U\\subseteq H/S=E$ ⟹ $p_U$ 支持在 $I\\subseteq[m]$ 上 ⟹ 只有这些坐标参与 $\\langle a_j,p_U\\rangle$。
+    """
+    keep = [k for k, I in enumerate(idxs) if max(I) < m]
+    return [[row[k] for k in keep] for row in a], [idxs[k] for k in keep]
+
+
+# ---------------- 入口 3：全部极大子式的 gcd（任意 q）----------------
+def feasible_by_minors(A, C, L0, q, S, U):
+    r"""**无基判据**（任意 $q$，验证等级：精确）：
+
+    $$U\\subseteq H/S\\ \\Longrightarrow\\ U\\cap I_\\lambda=U\\cap\\operatorname{im}P(\\lambda),$$
+    故 "$U$ 与所有 $I_\\lambda$ 不交" $\\iff$ "$[U\\mid P(\\lambda)]$ 的 $(r+t)$ 阶子式的 gcd 是非零常数"。
+    不需要 $I_\\lambda$ 的多项式基。
+
+    S, U: n 维向量列表（U ⊆ H，线性无关，$\dim U=s+r$）。
+    """
+    st = setup(A, C, L0, q, S)
+    cols = pencil_cols(A, st)
+    wm = st['wm']
+    Uc = _to_WScorr(U, st)
+    r, t = len(Uc), len(cols)
+    k = r + t
+    assert r == st['r'], f'U/S 的维数 {r} != r = {st["r"]}'
+    assert k <= wm, f'r+t={k} > w_m={wm}（恒不可行，不该调用本函数）'
+    g = None
+    for rows in itertools.combinations(range(wm), k):
+        P = []
+        for i in rows:
+            row = [[Uc[j][i]] for j in range(r)]
+            row += [[cols[j][0][i], cols[j][1][i]] for j in range(t)]
+            P.append(row)
+        d = SG.pdet(P)
+        if SG.pdeg(d) >= 0:
+            g = d if g is None else SG.pgcd(g, d)
+    return (SG.pdeg(g) == 0 if g is not None else False), g

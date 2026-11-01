@@ -219,3 +219,27 @@ $+$ 多项式左逆证书 $X(\lambda)P(\lambda)=I_t$（$\deg X\le t-1$）。
 **完整证明**：[proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md)。
 **注**：这是 $q1$ 的**上界**，不是答案；下界（$\exists\mathbb R$-hard）与多项式算法**均未知**。
 
+## H. 商等价、方阵条件、$d=0$ 边界（2026-11-01）
+
+**H.1（商等价定理 Theorem Q）** 设 $Z\subseteq H$、$S=Z\cap V$、$A(S)\subseteq Z$、$U=Z/S$、
+$P(\lambda)=(A-\lambda I)|_{V/S}$。则
+$$\operatorname{rank}\big[(\lambda I-A)V\mid Z\big]=\dim(V+Z)
+\iff \operatorname{rank}\big[U\mid P(\lambda)\big]=r+t .$$
+*证明*：$S\subseteq Z$ ⟹ $\operatorname{rank}M=s+\dim(\operatorname{col}M/S)$；模 $S$ 后列空间 $=[U\mid P(\lambda)]$（需 $(A)$ 才良定义）；
+$\dim(V+Z)=s+r+t$。
+**等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$]。
+**位置**：[proof/quotient_equivalence](../proof/quotient_equivalence/README.md)。
+
+**H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。
+而 $m=r+t\iff h=w$（$L_0\subseteq\operatorname{row}C$）——与 $q=t$ 无关。
+*证明*：$r+t=w-q+v-2s$、$t=v-s$、$w_m=w-s$。**等级**：[已证-纸面] $+$ 精确验证。
+**注**：这更正了旧文档的 $r+t=w-q$（笔误）与"$h-s=w_m\iff q=t$"（错）。
+
+**H.3（$d=0$ 边界）** $d=0$ 时 $(A)$ 自动；$(S)\iff V\cap\ker(\lambda I-A)=0\ \forall\lambda$
+$\iff A$ 在 $V$ 里没有特征向量。加行满秩条件：$q_{\min}=w$ 可行 $\iff$
+$\operatorname{rank}[C;L_0]=p+r_0$ 且 $V$ 无特征向量。
+*证明*：$Z=0\Rightarrow S=0$，$(S)$ 即 $(\lambda I-A)|_V$ 单射。
+**等级**：[已证-纸面] $+$ [精确验证 40/40]。
+**推论**：第二实例 $e_1..e_4\in V$ 是 $\lambda=1$ 的特征向量 ⟹ $q=w$ 也不可行 ⟹ $q_{\min}=\infty$
+（"$q=w$ 时 $(5b)$ 平凡"是错的）。
+

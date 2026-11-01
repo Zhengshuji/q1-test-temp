@@ -87,6 +87,17 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 | **A-4** | **$D(K_S)$ vs $K_S$ 的直接维数比较**（核心，回答 G3 是否自动成立）| A-1、A-3 | 维数表 | 精确 | A-1,A-3 |
 | **A-5** | 理论：在 $\mathrm{DEC}(q)$ 的 $K_S$ 上是否恒有 $D(K_S)=K_S$ | A-4 数据 | 命题或反例 | **Lean/纸面** | A-4 |
 
+> **2026-11-01 第二轮的状态更新**
+> - **A-4 / A-5 已答（在 $q=t,r=2$ 域）**：R17 $q=2$、$s=2$（12 个 $S$、60 个可容许 $U$）上
+>   $\dim K=1\text{–}2$ 而 $\dim D_{\rm adm}(K)=0$ ⟹ $D(K)\ne K$ **在 $q=t$ 域也发生**；
+>   但 $a_0|_K=0$ 全部 12 例 ⟹ **无假阳性**。三路一致（系数 / 直接 det / `check_Z`）。
+>   ⟹ 均匀条件 $D(K)=K$ 是**假的**；专家 §2.4 的逐 $a_0$ 条件 $a_0|_D\ne0\iff a_0|_K\ne0$ 在这 12 例上**未被违反**。
+>   脚本 [c301_g3_square.py](A3_basefamily/scripts/c301_g3_square.py)；验收：精确（不是 Lean）。
+> - **A-2 的补充**：商等价定理（铅笔秩 $=r+t$）已写成独立命题并证明，
+>   [proof/quotient_equivalence](../proof/quotient_equivalence/README.md)（[已证-纸面] + 精确验证）。
+> - **A-1 的域**：`coeff_of_S.py` 现在有 `coeff_forms_full`（仅 $q=t$）与 `coeff_forms_balanced`（仅 $m=r+t$），
+>   域断言齐全；旧的"活版本"只是在 $m=r+t$ 域内自洽，**不是**铅笔行列式。
+
 ### B. 不依赖判据的编码（路线 B，可并行）
 
 | ID | 任务 | 产出 | 验收 | 依赖 |

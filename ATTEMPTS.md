@@ -1,5 +1,27 @@
 # 尝试总表
 
+## 2026-11-01 五分支（A-1…A-5 / B-1…B-5 / D-4…D-5 / E-1）
+
+> 每条一行；细节在各文件。**验收标准（用户 2026-11-01）**：只有 Lean 算达标。
+
+| 分支 | 方向 | 文件 | 状态 | 一句话结论 |
+|---|---|---|---|---|
+| 支1 | A-1→A-3 判据链验证 | [workspace/支1.md](workspace/支1.md) | 完成 | **$(A)$ 是独立约束**（c282 的 4 条"可行"直线只是 $(S)$-可行）；R17 上 $(A)\wedge(S)=12/26$；1 条 Lean（`R17A`）|
+| 支2 | B-1→B-5 Bézout 编码 | [workspace/支2.md](workspace/支2.md) | 完成（纸面/精确）| $\gcd=1\iff\exists g_i:\sum g_i f_i=1$；首个非平凡证书（$N=4$）；可行 $S$ 集 = **构造集**（B-4 的 14/14 是 null result）|
+| 支3 | D-5/D-4 Lean | [workspace/支3.md](workspace/支3.md) | 部分 | `finrank_map_mkQ_add`（$\ell$ 的语义形式）Lean ✓；完整恒等式卡在类型簿记 |
+| 支4 | E-1 Smith/adapted basis | [workspace/支4.md](workspace/支4.md) | 完成 | 适用条件是 $q=t$（方阵）；$\det$ 恒等式 $r\le3$ 全过；$r=1$ 判据含 True 点 |
+| 支5 | A-5 $D(K_S)$ vs $K_S$ | [workspace/支5.md](workspace/支5.md) | **仅 $q\ne t$ 域**（2026-11-01 更正）| 58 例全在 $q\ne t$、且用 $m$ 行截断对象；只能支持"截断对象上 $D\subsetneq K$" |
+| — | 五分支合并 | [workspace/项目梳理_2026-11-01.md](workspace/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
+
+### 2026-11-01 第二轮（专家复核后）
+
+| # | 路线 | 文件 | 状态 | 一句话结论 |
+|---|---|---|---|---|
+| Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md) | **完成**（[已证-纸面]+精确）| 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量 |
+| G3' | **$q=t,r=2$ 重做 G3** | [c301](workspace/A3_basefamily/scripts/c301_g3_square.py) | **完成**（精确，null）| R17 $q=2$：$\dim K=1$–$2$、$\dim D_{\rm adm}=0$ ⟹ $D\subsetneq K$ **在 $q=t$ 也发生**；但 $a_0|_K=0$ ⟹ 无假阳性 |
+| G4 | $r=2$ 双向量问题（$\Lambda^2E$ 的线性截面） | — | **未开始** | 专家 §5.3 建议的第一个真正非线性靶子 |
+| H | 硬度归约（ETR / 二次可行性） | — | **未开始** | 专家 §10.2：先钉死对象，再谈硬度 |
+
 ## 当前研究方向（2026-10-28 定稿，取代此前的 T/F 并列结构）
 
 > 依据：[docs/07_literature_review.md](docs/07_literature_review.md) 的文献核查 + [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)。

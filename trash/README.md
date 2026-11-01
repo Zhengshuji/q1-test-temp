@@ -37,3 +37,5 @@
 - lean_scratch/GeomIdentity_wip.lean：望远镜恒等式（左逆次数界的核心）的 Lean 草稿；语法已修（∑ i ∈ range t），但 geom_sum_mul 的 Mathlib 名字未对上（Commute.geom_sum_mul 不是字段）。待下一轮查名。
 - lean_scratch/ProbeGeom.lean：几何和 API 探测。结论：geom_sum_mul (x) (n) : (Σ i∈range n, x^i)*(x−1)=x^n−1 存在（单元素版）；**不存在** Commute.geom_sum_mul / Finset.geom_sum_mul / geom_sum_mul_left，故双元素（x=λI, y=B）版需手写归纳。
 | 2026-10-31 | `fix_hbound.py` | `workspace/` | 一次性补丁脚本（给 proof/h_bound/README.md 加反斜杠转义），已执行完毕、无复用价值 |
+| 2026-11-01 | `tmp_*.py.bak` / `tmp_*.txt.bak` / `tmp_ver.bin.bak`（20 个）| 根目录 | 本会话的一次性调试脚本：普查 A2 的转义损坏、修复 `\b/\t/\n` 被吞的宏、调试 `c301` 的枚举。结论已固化到 `proof/quotient_equivalence/`、`c301` 与 CLAUDE §10.1，脚本无复用价值（改 `.bak` 后缀以保持 `trash/` 根目录干净）|
+| 2026-11-01 | `coeff_of_S.py.*.bak` 等 10 个自动备份 | 各自原位 | `backup_before_edit.py` 在"止血"重写前的留底（`tools/verification/coeff_of_S.py`、A2 README、支1/支4、`项目梳理`、`BRANCH4_SUMMARY`、`HANDOVER v2`、`ATTEMPTS`、`STATUS`、`c300`）；可留可删 |

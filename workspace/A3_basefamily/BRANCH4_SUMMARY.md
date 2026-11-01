@@ -52,8 +52,9 @@ $s_I$ 是**逐坐标**符号（由坐标子空间 $U=\operatorname{span}(e_I)$ �
 
 ### (4) 结构观察：$r\le p$
 
-$$r=w-v,\quad w=n-p,\quad v\ge n-2p\ \Longrightarrow\ r\le p .$$
+$$r=d-s=w-q-s\le w-v\le p,\qquad w=n-p,\ v\ge n-2p .$$
 故 $r=3$ 必须有 $p\ge3$；与 A2 §22 的 $r\le p-1$ 同源。
+（**2026-11-01 更正**：原文"$r=w-v$"不是恒等式，c282 上 $r=1$ 而 $w-v=2$。）
 
 ---
 

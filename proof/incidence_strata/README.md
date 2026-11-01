@@ -852,7 +852,7 @@ $(2,5)$ 有 **5 个** Plücker 二次型（对应 $\{1,\dots,5\}$ 的 4-子集�
 $$L_0=\{p_{15}=p_{25}=p_{35}=p_{45}=0\}$$
 （$e_5$ 不参与），则 $L_0\cap\operatorname{Gr}(2,5)=\operatorname{Gr}(2,4)\subset\mathbb P^5$，
 且 $L_0$ 恰是 $\mathbb P^9$ 中"只含前 4 维坐标"的 5 维射影空间 ⟹
-$$\operatorname{span}(L_0\cap\operatorname{Gr}(2,5))=\operatorname{Gr}(2,4)\ 	ext{的张成}=L_0\quad✓$$
+$$\operatorname{span}(L_0\cap\operatorname{Gr}(2,5))=\operatorname{Gr}(2,4)\ \text{的张成}=L_0\quad✓$$
 （$\operatorname{Gr}(2,4)$ 非退化）。
 
 所以**落在某个 $\operatorname{Gr}(2,4)$ 内的截面**可以用 §19 的 $(2,4)$ 理论**完全**分析（再把 $L_0$ 的 4 个条件加上）。
@@ -1207,20 +1207,20 @@ $$\boxed{\ \text{在 }r=2\text{ 的所有已测情形中，判据都是线性代
 ### 32.1 可容许的 $U$（重新推导，修正一处旧错误）
 
 给定 $S\subseteq D$，可容许的 $U$ 满足
-$$oxed{\ S\subseteq U\subseteq H,\quad \dim U=d,\quad A(S)\subseteq U,\quad U\cap G=S\ }$$
+$$\boxed{\ S\subseteq U\subseteq H,\quad \dim U=d,\quad A(S)\subseteq U,\quad U\cap G=S\ }$$
 **注意**：$U\subseteq H$（不是 $U\subseteq V$）。旧实现写成 $U\subseteq V$，把 R17 的可行 $U$ 全排除了，
 经 R17 回归才发现并修正——这是本项目第 5 次"约束写错、结论看起来对"。
 
 ### 32.2 判据
 
-对每个 $Z=U$（$n	imes d$）：$(A)$ 用 $\operatorname{rank}[Z,AZR]=d$（$R$ 张成 $\ker(CAZ)$）；
+对每个 $Z=U$（$n\times d$）：$(A)$ 用 $\operatorname{rank}[Z,AZR]=d$（$R$ 张成 $\ker(CAZ)$）；
 $(S)$ 用 `spectral_gcd_Z`（极大子式 gcd）。二者都由 `tools/verification/base_sweep.py` 实现，
 并带断言（$S\subseteq D$、维数链、$D$ 的像在 $H$ 里）。
 
 ### 32.3 回归：R17（已知可行）
 
 $S=\operatorname{span}(e_5,e_6)$、$q=3$（$d=3$、$r=1$、$m=3$）：
-$$	ext{候选 }U\ 	extbf{48}	ext{ 个，可行 }	extbf{34}	ext{ 个}\ (71\%)$$
+$$\text{候选 }U\ \textbf{48}\text{ 个，可行 }\textbf{34}\text{ 个}\ (71\%)$$
 与文档记载的"75% 的 $U$"一致 ✓ —— 机器验证了模块的正确性。
 
 ### 32.4 第二实例（$n=6$、$p=1$、$D=G$ 三维）的 $S$-扫描
@@ -1234,7 +1234,7 @@ $$	ext{候选 }U\ 	extbf{48}	ext{ 个，可行 }	extbf{34}	ext{ 个}\ (71\%)$$
 
 **$q=4$ 的覆盖是完整的**（$d=1$ ⟹ $s\in\{0,1\}$，两者都 $r\le1$）⟹
 
-$$oxed{\ 	ext{第二实例在 } q=4 	ext{ 上对	extbf{所有} } S\subseteq D 	ext{ 都不可行}\ }$$
+$$\boxed{\ \text{第二实例在 } q=4 \text{ 上对\textbf{所有} } S\subseteq D \text{ 都不可行}\ }$$
 
 而 $q=5$（$d=0$）时 $Z=0$，$(5a)(5b)$ 平凡成立 ⟹ **该实例的 $q_{\min}=5$**（在 $d=0$ 可接受的约定下）。
 
@@ -1293,17 +1293,19 @@ $$\boxed{\ \text{谱可行}\iff a_0\notin\operatorname{span}\{a_1,\dots,a_d\}\ }
 
 ---
 
-## 34. $\exists S$ 的形状：可行集是**开代数集**（A3-3，2026-10-31）
+## 34. $\exists S$ 的形状：可行集是**构造集**（A3-3，2026-10-31；2026-11-01 降级）
+
+> **2026-11-01 更正**：本节原写"Zariski 开"，只能主张**构造集**（constructible，Chevalley）——
+> 投影不必开。见 [支2](../../workspace/支2.md) §3 与 HANDOVER2 §3.2。另：本节"固定 $S$ 可行"
+> 一律应读作 **"$(S)$-可行"**（只查了谱条件；$(A)$ 是独立约束，见 [支1](../../workspace/支1.md) §2）。
 
 ### 34.1 结构结论
 
-由 §33，固定 $S$ 可行 $\iff a_0(S)
-otin\operatorname{span}\{a_1(S),\dots,a_d(S)\}$。这是
-$$\operatorname{rank}ig[a_0;a_1;\dots;a_dig]>\operatorname{rank}ig[a_1;\dots;a_dig]$$
+由 §33，固定 $S$ 的 **$(S)$-可行** $\iff a_0(S)\notin\operatorname{span}\{a_1(S),\dots,a_d(S)\}$。这是
+$$\operatorname{rank}\big[a_0;a_1;\dots;a_d\big]>\operatorname{rank}\big[a_1;\dots;a_d\big]$$
 ——一个**行列式非零**的条件。因此
 
-$$oxed{\ 	ext{可行 }S	ext{ 集}=igcup_{	ext{某些子式}}\{\det
-e0\}\ 	ext{是基族 }\mathcal B_{s,k}	ext{ 的	extbf{Zariski 开}子集}\ }$$
+$$\boxed{\ \text{$(S)$-可行 }S\text{ 集}=\bigcup_{\text{某些子式}}\{\det\ne0\}\ \text{是基族 }\mathcal B_{s,k}\text{ 的\textbf{构造集}（不必开）}\ }$$
 
 **推论**：
 - 可行集**要么空、要么稠密开**（在 $\mathcal B_{s,k}$ 的某个不可约分量上）；
@@ -1329,7 +1331,7 @@ e0\}\ 	ext{是基族 }\mathcal B_{s,k}	ext{ 的	extbf{Zariski 开}子集}\ }$$
 
 ### 34.4 对 A3-4 的意义
 
-$$\exists S\ 	ext{可行}\iff 	ext{基族里存在 }S	ext{ 使某个行列式非零}$$
+$$\exists S\ \text{可行}\iff \text{基族里存在 }S\text{ 使某个行列式非零}$$
 
 这是**有限**的代数条件（行列式是关于 $S$ 的多项式），因此 $\mathrm{DEC}(q)$ 的 $\exists S$ 部分有一个
 **显式的 $\exists\mathbb R$ 编码**——不需要 Bézout 证书，也不需要多项式标架。
@@ -1342,9 +1344,9 @@ $$\exists S\ 	ext{可行}\iff 	ext{基族里存在 }S	ext{ 使某个行列式非
 
 §33 的 $a_j$ 用了 $H/S$ 的坐标基（随 $S$ 变）。**去基化**的做法是回到**固定的 $W$**：
 
-由 $U\subseteq H$（A2 的可容许约束）有 $U\cap I_\lambda=U\cap\\operatorname{im}P(\lambda)$，而 $Z:=U+S$ 满足
+由 $U\subseteq H$（A2 的可容许约束）有 $U\cap I_\lambda=U\cap\operatorname{im}P(\lambda)$，而 $Z:=U+S$ 满足
 $$Z\subseteq H,\quad S\subseteq Z,\quad \dim Z=d=s+r,\quad Z\cap G=S .$$
-于是**固定 $S$ 可行** $\iff\exists Z$ 满足上述约束且
+于是**固定 $S$ 的 $(S)$-可行** $\iff\exists Z$ 满足上述约束且
 $$q_Z(\lambda):=\det[\,Z\mid P(\lambda)\,]\ \text{是非零常数}.$$
 
 这里 $P(\lambda)$ 的列是 $(A-\lambda I)v$，$v$ 跑 $\mathcal V$ 的基——**全程在固定的 $W$ 里，不出现 $S$ 的坐标选择** ✓
@@ -1509,9 +1511,10 @@ $$\boxed{\ \text{正确判据}=\gcd\ \text{of all }(r+t)\text{-minors（§27 的
 
 ### 40.1 适用条件：$q=t$
 
-$[U\mid P(\lambda)]$ 是 $(w-s)\times(r+t)$。用 $t=v-s$、$r=w-q-s$ 得 $r+t=w-q$，故
-$$\boxed{\ r+t=w-s\ \iff\ q=t\ }$$
-（**不是** $q\le t$，也不是 $r+t=m$。）
+$[U\mid P(\lambda)]$ 是 $(w-s)\times(r+t)$。用 $t=v-s$、$r=w-q-s$ 得
+$$\boxed{\ r+t=w-q+v-2s,\qquad r+t=w-s\iff q=t\ }$$
+（**不是** $q\le t$，也不是 $r+t=m$。**2026-11-01 更正**：原文写"$r+t=w-q$"是笔误——
+c282 上 $r=1,t=3$，$r+t=4$ 而 $w-q=2$；见 HANDOVER2 §3.1。）
 
 ### 40.2 机器验证（`workspace/A3_basefamily/scripts/verify_square_case.py`）
 
@@ -1596,7 +1599,7 @@ $$\boxed{\ \text{逐系数恒等：}\mathbf{8/8}\ }$$
 
 ### 41.7 $r=3$：验证通过 + 符号是**逐坐标**的
 
-`workspace/A3_basefamily/scripts/verify_det_identity_r3.py`（需要 $p\ge3$，因为 $r=w-v\le p$）：
+`workspace/A3_basefamily/scripts/verify_det_identity_r3.py`（需要 $p\ge3$，因为 $r\le w-v\le p$）：
 
 | 实例 | $n$ | $p$ | $s$ | $w-s$ | $r$ | $t$ | $q$ | 符号 | 逐系数恒等 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1613,8 +1616,12 @@ $$a_0\in\operatorname{span}\{a_j\}\iff s\cdot a_0\in\operatorname{span}\{s\cdot 
 
 ### 41.8 结构观察：$r\le p$
 
-$$r=w-v,\quad w=n-p,\quad v=\dim\ker[C;CA]\ge n-2p\ \Longrightarrow\ r\le p .$$
+$$r=d-s=w-q-s\ \le\ w-v\ \le\ p,$$
+第一个不等号用 $s=\dim(Z\cap V)\ge v+d-w=v-q$（因 $V,Z\subseteq W$），第二个用 $v=\dim\ker[C;CA]\ge n-2p=w-p$。
 故 $r=3$ 必须有 $p\ge3$——这与 A2 §22 的 $r\le p-1$ 同源。
+
+> **2026-11-01 更正**：原文写"$r=w-v$"，**不是恒等式**（c282：$r=1$ 而 $w-v=2$）；正确式是上式。
+> 见 HANDOVER2 §3.1/Q3。同一笔误出现在 §41.7 的括注里（已改）。
 
 ### 41.9 判据（不只是恒等式）的验证：方阵、$r=1$
 

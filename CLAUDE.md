@@ -90,6 +90,10 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 4. 新公式先自查：是不是恒等式？是不是只在 $n\le4$ / $\mathbb F_p$ 上成立？
 5. 小素数小规模实验**只能**筛掉假命题，不能确认公式。
 
+**对外部的三级映射**（专家 2026-11-01 §9.2 要求"说 verified 必须带级别"）：
+L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术验证（`[精确验证]`）、L3 = Lean（`[Lean]`）。
+写 "verified" 时一律写成 `L1` / `L1+L2` / `L3`，并说明覆盖范围（只验了特例就必须写出来）。
+
 ---
 
 ## 5. 文档规范
@@ -240,6 +244,8 @@ python proof/top_layer_observability/verify.py       # B.4
 | **用有限个（实）$\lambda$ 采样代替 $\forall\lambda$** | 2026-10-30：P2 例子的 $q=4$ 上用 7 个实 $\lambda$ 判出"(S) 通过 432/486"，精确极大子式 gcd 显示**全部失败**（公根是复根/非整数）⟹ 谱条件必须用 gcd（[tools/verification/spectral_gcd.py](tools/verification/spectral_gcd.py)）|
 | **把"唯一极大子式 = 行列式"的论证用在宽矩阵上** | 2026-10-30：证明"$h=n-p\Rightarrow(S)$ 失败"时没检查铅笔列数 $N_c=(n-r_1)+d$ 是否等于 $h$；宽矩阵（$N_c>h$）下极大子式是**子矩阵**、gcd 可非常数 ⟹ 结论假（反例 [R13](proof/refuted/README.md)）。**任何"det 论证"先写清矩阵是方阵还是宽/高** |
 | 用**一个**左零向量刻画"秩降" | 一个 $\varphi$ 只给 $\operatorname{rank}\le d-1$；要刻画 $\operatorname{rank}\le\rho-1$ 必须用**全部** $\times$ 子式（本项目在 $(2,1)$ 层踩到，已自我更正）|
+| **把 $m$ 行的"截断对象"当成铅笔行列式** | $m=h-s$ 是**参数空间** $H/S$ 的维数，$w_m=w-s$ 是**铅笔底空间** $W/S$ 的维数；只有 $m=w_m$（$H=W$，$L_0\subseteq\operatorname{row}C$）时两者相同。否则 $m$ 行对象只是某个子式，不是 $\det[U\mid P]$（2026-11-01：支 5 的 58 例全部踩中；见 [proof/quotient_equivalence](proof/quotient_equivalence/README.md)）|
+| **用会解释转义的方式写 `.md` 里的 LaTeX** | `\text`/`\big`/`\ne`/`\notin` 会被写成 TAB/退格/换行，公式静默变形（2026-11-01 在 A2 §34 查出 9 处、历史提交里已存在）。一律用 `write`/`edit` 工具写 md；改完用 `audit_layout` + 肉眼查一次公式 |
 
 ### 10.2 有效做法（已验证可用）
 
