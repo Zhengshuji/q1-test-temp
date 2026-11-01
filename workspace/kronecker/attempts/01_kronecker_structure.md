@@ -1,0 +1,71 @@
+# Kronecker 结构：观测器诱导铅笔能有哪些型
+
+> 方向：**结构**（Workstream B，专家 2026-11-02 指定的主方向）。既服务 "$q1$ = 假"（若有受限结构 ⟹ 判据）
+> 也服务 "$q1$ = 真"（若结构足够自由 ⟹ 可编码）。
+> 相关：[workspace/kronecker/README.md](../README.md)、[RESTRICTED_COMPLETION_MODEL.md](../../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)。
+
+## 目标
+
+回答：**观测器诱导的铅笔 $Q_{\mathcal V}(\lambda)$ 能实现哪些 Kronecker 型？**
+特别地，$(5b)$ 的型（无正则初等因子）是否在 $\mathfrak F_{\rho,c}$ 上可达；若有受限刻画，
+是否像 Dodig 的行/列补全那样是**有限条关于不变量（次数、最小指标）的不等式**。
+
+## 设想与理由
+
+- $(5b)$ 已是 Kronecker 型条件（无正则初等因子；左右奇异块都允许）；
+- Kronecker 型是**离散**不变量 ⟹ 型条件应是"不等式"而非"$\forall\exists$ 投影"；
+- 但自由度是**子空间**（不是独立行）且有 $(5a)$ 与维数型等式 ⟹ 可达集是 Grassmannian 上的 constructible 子集，
+  不能直接套 Dodig；
+- 因此第一步是**先看清实际能出现什么型**，再谈刻画。
+
+## 做法
+
+1. `tools/verification/kronecker_pencil.py`：精确计算铅笔的 Kronecker 数据
+   （normal rank；有限/无穷初等因子；左右最小指标——后者用"按次数截断的线性代数"，不碰多项式算术）；
+2. `tools/verification/observer_pencils.py`：从 $(A,C,L_0)$ 与子空间 $\mathcal V$ **构造真实的观测器铅笔**
+   （保证是观测器诱导的，而不是随便挑的铅笔），并做 $(5a)/(5b)$ 判定与交叉核对；
+3. `tools/verification/kron_struct_scan.py`：按专家的五步程序扫描并输出 TSV。
+
+## 进展
+
+**已完成（2026-11-02）**：
+
+- Kronecker 工具自检通过：$L_2$（右指标 2）、$L_1^{\mathsf T}$（左指标 1）、$J_2(0)$（有限初等因子）、
+  $L_1\oplus0$（右指标 $[1,0]$）、常值可逆铅笔（无有限初等因子）、$\lambda I_2$（有有限初等因子，对照）；
+- 观测器铅笔构造 + 交叉核对：$L=C$ 与 $L=[C;CA]$（已知可行）被判为 $(5b)$ 成立 ✓，
+  且采样路径与 Kronecker 路径一致；
+- 五步扫描（4 个实例、$n=6$）：**37 个**铅笔，$(5b)$ 成立 10 个；2 个候选因 $(5a)$ 失败被跳过（记录）。
+
+**观察（证据）**：
+
+| 项 | 记录 |
+|---|---|
+| 只有右奇异块的可行铅笔 | 本样本 **0** 个 |
+| 只有左奇异块的可行铅笔 | 本样本 **0** 个 |
+| 可行铅笔的左最小指标 $\varepsilon$ | **非空**（典型 $[1,0]$）⟹ 旧说法"只含右奇异块"**错** ✓ |
+| 固定 $\rho$ 下 | 可行/不可行**都有** ⟹ 型不由 $(\rho,c)$ 决定 |
+
+**未做**：$\mathcal V$ 族扩大（非 A-不变、只满足 $(5a)$ 的）；"目标形式 T"的不等式猜想；反例搜索。
+
+## 最终结论
+
+待定。当前只有"工具 + 一份小样本的类型地图"，**不构成**结构定理。
+
+## 放弃原因
+
+（暂不适用）
+
+## 残留价值
+
+- 一套可复用的精确工具（Kronecker 数据 + 观测器铅笔构造 + 交叉核对），后续任何"型"的问题都能直接算；
+- 一个明确的负面观察：**可行铅笔不是"只有右奇异块"**，纠正了项目早期（`attempts/09_pencil_completion.md` 开头）的
+  表述——那条已被专家 2026-10-30 更正过，本实验独立确认；
+- 五步扫描的 TSV 可直接作为"受限结构"猜想的原始数据。
+
+## 相关文件
+
+- [workspace/kronecker/README.md](../README.md)
+- [proof/layer_program/RESTRICTED_COMPLETION_MODEL.md](../../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md)（RCP 模型、目标形式 T）
+- [workspace/q1_false/attempts/09_pencil_completion.md](../../q1_false/attempts/09_pencil_completion.md)（F12 路线，提出未做）
+- [literature/notes/DODIG_2008_row_completion.md](../../../literature/notes/DODIG_2008_row_completion.md)
+- 工具：`tools/verification/kronecker_pencil.py`、`observer_pencils.py`、`kron_struct_scan.py`

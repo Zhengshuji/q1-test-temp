@@ -1,0 +1,52 @@
+# kronecker —— Workstream B：观测器诱导铅笔的 Kronecker 结构
+
+> 专家 2026-11-02 指定的**主结构方向**。目标定理的形式：
+> $$\boxed{\text{观测器诱导的最小层铅笔具有受限的 Kronecker 结构}}$$
+> 本目录放：问题陈述、实验记录、以及"什么算成功"的判定标准。
+
+## 1. 为什么是这个问题
+
+- $(5b)$ 已经是一个 **Kronecker 型条件**：$Q_{\mathcal V}(\lambda)$ 的 Kronecker 形**没有正则初等因子**
+  （左右奇异块都允许；这是专家 2026-10-30 更正后的正确表述，见
+  [proof/layer_program/RESTRICTED_COMPLETION_MODEL.md](../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md) §2）；
+- 但"**给定实例，$\exists\mathcal V$ 使型落在这个集合里**"没有现成判据：Dodig (LAA 2008) 的
+  行/列补全理论解决的是"**独立新增行/列**"，而我们的自由度是**子空间**（一行选定 ⟹ 全部行同时确定），
+  且还带 $(5a)$ 与维数型的**等式**约束 ⟹ 可达集是 Grassmannian 上的 constructible 集；
+- 所以问题是：**观测器诱导的铅笔能有哪些 Kronecker 型？**
+
+## 2. 工具（2026-11-02 建好）
+
+| 文件 | 作用 |
+|---|---|
+| [tools/verification/kronecker_pencil.py](../../tools/verification/kronecker_pencil.py) | 铅笔的 Kronecker 数据：normal rank、有限/无穷初等因子、左右最小指标（精确有理算术；标准块自检通过）|
+| [tools/verification/observer_pencils.py](../../tools/verification/observer_pencils.py) | 从 $(A,C,L_0)$ 与 $\mathcal V$ **构造真实的观测器铅笔** $Q_L(\lambda)=[\lambda L-LA;CA;C]$，含 $(5a)/(5b)$ 判定与交叉核对 |
+| [tools/verification/kron_struct_scan.py](../../tools/verification/kron_struct_scan.py) | 五步实验驱动（专家 §3 的程序），输出 TSV |
+
+数据：[data/scan_2026-11-02.tsv](data/scan_2026-11-02.tsv)（37 个铅笔）。
+
+## 3. 第一次实验的结论（证据，不是证明）
+
+- 4 个真实实例（$n=6$，seed 1002/1003/1015/1019），枚举"含 $\operatorname{row}L_0$ 且对 $x\mapsto xA$ 不变"的
+  子空间（它们自动满足 $(5a)$），共 **37 个**观测器铅笔；**2 个**候选因 $(5a)$ 失败被跳过（已记录）；
+- **$(5b)$ 成立的 10 个**（$\rho=0$ 的 8 个 + $\rho=1$ 的 2 个），它们的型都**没有有限初等因子** ✓；
+- **观察到的可行型**：$\varepsilon$（左最小指标）**非空**（如 $[1,0]$），$\eta$（右最小指标）多是 $0$；
+  ——即"可行 ⟹ 只有右奇异块"这个**旧说法是错的**（与专家 2026-10-30 的更正一致 ✓）；
+- **没有**观察到"只有右奇异块"或"只有左奇异块"的可行铅笔（本样本内）；
+- 固定 $\rho$ 下既有可行也有不可行（$\rho=1$：6 个里 2 个可行）⟹ 型**不由** $(\rho,c)$ 决定（与 S1 被反驳一致）。
+
+## 4. 边界（必须写清）
+
+1. 样本只有 4 个实例、$n=6$、且 $\mathcal V$ 限定在"A-不变闭包"这一族 ⟹ **不是**全类型普查；
+2. 结论是"记录到/没记录到"，**不是**"只能出现这些"；
+3. 交叉核对：方阵正则时用 det 次数、奇异时用采样秩（采样只能反驳）；未对全部 37 个做子式枚举级独立核对。
+
+## 5. 下一步
+
+- 把 $\mathcal V$ 的族扩大（非 A-不变的、只满足 $(5a)$ 的、$\rho$ 更大的）；
+- 用 [proof/layer_program/RESTRICTED_COMPLETION_MODEL.md](../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md) §5 的"目标形式 T"
+  把观察到的型写成**关于不变量的不等式猜想**，再找反例或证明。
+
+## 6. 文件
+
+- [attempts/01_kronecker_structure.md](attempts/01_kronecker_structure.md)（§5.3 格式的开发日志）
+- [data/](data/)（扫描输出）

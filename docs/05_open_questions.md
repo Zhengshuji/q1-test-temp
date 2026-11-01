@@ -51,6 +51,19 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 5. **硬度归约**：rank 保持条件**不是闭条件**（含非零条件），须按**半代数**处理；
    先研究 Liu（arXiv:2610.00390，SOF 的 $\exists\mathbb R$-completeness）的算术编码，再改造。
 
+### Workstream B（专家 2026-11-02 指定）：Kronecker 结构
+
+> 记录：[workspace/kronecker/README.md](../workspace/kronecker/README.md)。
+
+**问题**：观测器诱导的铅笔 $Q_{\mathcal V}(\lambda)=[\lambda L-LA;CA;C]$ 能实现哪些 **Kronecker 型**？
+若有受限刻画，是否像 Dodig 的行/列补全那样是**有限条关于不变量（次数、最小指标）的不等式**？
+
+**已知**：$(5b)\iff$ 无正则初等因子（左右奇异块都允许，2026-10-30 专家更正）；
+Dodig 的行/列补全只给**必要**条件（我们自由度是子空间，不是独立行）。
+
+**已有工具（2026-11-02）**：`kronecker_pencil.py`（精确 Kronecker 数据）、`observer_pencils.py`（构造真实观测器铅笔）、
+`kron_struct_scan.py`（五步扫描）。小样本（37 个铅笔）观察：可行铅笔的**左**最小指标非空、无"只含右奇异块"的可行铅笔。
+
 ## Q2 · $\sigma$ 存在性的 Lean 化
 
 [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) 的 $({\le})$ 用到 $\sigma$ 存在性（纸面已证）。
