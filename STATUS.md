@@ -109,6 +109,14 @@
 > docs/02 A.3 标 [已证] + **[Lean]**，并注明**未覆盖 $c_0$**（属 A.4/$P$ 的语言）。
 > `check_lean.sh` **37/37 OK**。
 >
+> **第十二轮（2026-11-01，结构清理 + C.1）**：
+> - **去重**：维数引理抽到 `tools/lean/MyProof/Prelude.lean`（唯一一份证明），其余文件 `import MyProof.Prelude` + 一行别名；
+>   `check_lean.sh` 先 `lake build MyProof.Prelude` 再逐文件编译。
+> - **C.1 Lean 化**：`C1Closure.lean` —— $A$-不变闭包（所有含 $J$ 的 $A$-不变子空间的交）、
+>   `c1_of_closure_top`（闭包 $=\top$ ⟹ $V=\top$）、`c1_finrank`（$q_{\min}=n$）。
+> - **工作流**：WSL 的 `~/WorkSpace/lean4/MyProof` 是真正的 lake 工程（Windows `tools/lean/` 只是留档）；
+>   现在可直接从 Windows 经 `\\wsl.localhost\...` 拷贝单文件并在 WSL 里 `lake env lean` 验证，不必跑全量回归。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

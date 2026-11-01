@@ -12,7 +12,7 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（39 个文件，`check_lean.sh` 全部退出码 0）
+## 机器验证的内容（40 个文件，`check_lean.sh` 全部退出码 0）
 
 > **共享引理**：[`Prelude.lean`](MyProof/Prelude.lean)——`finrank_inter_add_finrank_map_mkQ`、
 > `finrank_map_add_finrank_inf_ker`、`finrank_pos_of_ne_bot`。其余文件 `import MyProof.Prelude`，
@@ -57,6 +57,7 @@
 | **`finrank_sup_eq_add_quotient` / `pencil_rank_eq` / `pencil_rank_forall`**（`PencilEquivalence.lean`）| **B.1（商铅笔）**：$\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$；逐 $\lambda$ 与 $\forall\lambda$ 的等价 |
 | **`exists_eigenvector` / `finrank_lt_of_eigenvector_mod` / `c_pos_of_five_b`**（`Eigen.lean`）| **γ 桥 + A.2**：代数闭域上端同态有特征向量；$(\lambda I-A)v\in J$ ⟹ $(5b)$ 严格失败；**A.2 本身**（$c\ge1$）|
 | **`a3_rows` / `a3_epsilon` / `a3_rho` / `a3_lower_bound`**（`A3Bound.lean`）| **A.3 的维数部分**：$q\ge r$、$q\ge r+\varepsilon$、$c\ge1\Rightarrow q\ge\rho+1$ |
+| **`aClosure` / `c1_of_closure_top` / `c1_finrank`**（`C1Closure.lean`）| **C.1**：$A$-不变闭包 $=\top$ ⟹ $V=\top$（唯一可行解是全空间，$q_{\min}=n$）|
 
 
 > 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。

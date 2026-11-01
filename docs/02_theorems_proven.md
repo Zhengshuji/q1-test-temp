@@ -79,7 +79,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。
-*证明*：$(5a)$ 强制 $\mathcal V$ 是 $A$-不变且 $\supseteq\mathcal J$，故 $\supseteq\langle\mathcal J\rangle_A=\mathbb C^n$。**等级**：[已证]。
+*证明*：$(5a)$ 强制 $\mathcal V$ 是 $A$-不变且 $\supseteq\mathcal J$，故 $\supseteq\langle\mathcal J\rangle_A=\mathbb C^n$。**等级**：[已证] $+$ **[Lean]**（`C1Closure.c1_of_closure_top`：$A$-不变闭包 $=\top$ ⟹ $V=\top$；`c1_finrank` 给 $q_{\min}=n$；闭包用"所有含 $J$ 的 $A$-不变子空间的交"定义）。
 **用途**：严格推翻 $\dim V+1$（R1）与 $\max(r,\rho^*+1)$（R3）；**不**推翻 $F_3$（R4）。**完整证明** + 用途表：[proof/s_j_family/theorem.md](../proof/s_j_family/theorem.md)；复核 `tools/certificates/c190_invariant_family.py`（$8/8$）。
 
 ---

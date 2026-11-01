@@ -117,6 +117,7 @@
 | 3 | **B.3**（$\rho=0$ 层）| **已完成**：`Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、`five_a_of_le`（$(5a)\iff AV\le J$）、`five_b_auto`（$(5b)$ 自动）| — |
 | 4 | **K.2**（$m=4$ 各向同性）| **内核完成**：`Isotropy.exists_root_quadratic`、`exists_ne_zero_quadraticMap_eq_zero`、`K2_isotropic`；**缺**"Klein 二次型 $=0\iff$ 可分解"（$\Lambda^2$/Plücker 建模）| 中 |
 | 5 | **D.1**（$P$ 的下界）| 先形式化 $P$ 的定义（`PVal` 已有）| 中 |
+| 6 | **C.1**（闭包族）| **已完成**：`C1Closure.c1_of_closure_top`（$A$-不变闭包 $=\top$ ⟹ $V=\top$）+ `c1_finrank` | — |
 | — | A.2/B.2/B.4/B.5（特征值类）| (γ)：需要把 PBH 建起来 | 大 |
 
 **结论**：主线的三个**结构性**命题（H.1、F.1、H.3）现在都有**陈述级** Lean；

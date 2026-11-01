@@ -22,6 +22,7 @@ ROOT = '.'
 MAP = os.path.join('tools', 'lean', 'STATEMENT_MAP.md')
 DIRS = [os.path.join('tools', 'lean', 'MyProof'), os.path.join('tools', 'lean')]
 DECL_RE = re.compile(r'^(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
+DEF_RE = re.compile(r'^(?:noncomputable\s+)?def\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
 ENTRY_RE = re.compile(r'^-\s+`([A-Za-z_][A-Za-z0-9_.\']*)`')
 BACKTICK_RE = re.compile(r'`([A-Za-z_][A-Za-z0-9_.\']*)`')
 
@@ -37,10 +38,13 @@ def lean_files():
 def main():
     issues = []
     decls = {}
+    defs = set()
     for f in lean_files():
         s = io.open(f, encoding='utf-8', errors='replace').read()
         for name in DECL_RE.findall(s):
             decls.setdefault(name, []).append(os.path.relpath(f, ROOT).replace('\\', '/'))
+        for name in DEF_RE.findall(s):
+            defs.add(name)
     if not os.path.exists(MAP):
         print(f'[lean] 缺对照表: {MAP}')
         return 1
@@ -55,9 +59,9 @@ def main():
     for name, files in sorted(decls.items()):
         if name not in mentioned:
             issues.append(f'[lean] 声明未登记进 STATEMENT_MAP.md: {name}（{files[0]}）')
-    # 2) 过时的条目
+    # 2) 过时的条目（条目必须是真实存在的 theorem/lemma，或 def —— 定义不必登记，但登记了就要真实存在）
     for name, occ in sorted(entries.items()):
-        if name not in decls:
+        if name not in decls and name not in defs:
             issues.append(f'[lean] 对照表条目找不到同名声明: {name}（第 {occ[0][0]} 行）')
         for ln, line in occ:
             if '对应' not in line:

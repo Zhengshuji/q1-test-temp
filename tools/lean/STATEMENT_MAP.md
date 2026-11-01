@@ -38,6 +38,14 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### C1Closure.lean —— C.1（闭包族，唯一可行解是全空间）
+
+- `aClosure` — $A$-不变闭包：所有"含 $J$ 且 $A$-不变"的子空间的交。**对应**：C.1 里的 $\langle\mathcal J\rangle_A$。**差异**：用"交"定义，不用迭代/极限（数学上等价）。
+- `le_aClosure` — $J\le$ 闭包。**对应**：C.1 的定义性质。**差异**：无。
+- `aClosure_le` — 闭包 $\le$ 任何含 $J$ 的 $A$-不变子空间。**对应**：C.1 的"最小性"。**差异**：无。
+- `c1_of_closure_top` — $J\le V$、$AV\le V\sqcup J$、闭包 $=\top$ ⟹ $V=\top$。**对应**：**C.1 的陈述**（唯一可行解是 $\mathbb C^n$）。**差异**：无（$J\le V$ 由 $\operatorname{row}(L_0)=J$ 与 $L_0\subseteq\mathcal L$ 给出，作为假设）。
+- `c1_finrank` — 同上，结论写成 $\dim V=\dim E$。**对应**：C.1 的 $q_{\min}=n$。**差异**：无。
+
 ### A3Bound.lean —— A.3（下界，维数部分）
 
 - `a3_finrank_inter_add` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。**对应**：维数工具。**差异**：无。
