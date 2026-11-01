@@ -96,3 +96,4 @@
 | q1_true | [03_hardness_pencil.md](workspace/q1_true/attempts/03_hardness_pencil.md) | 2026-10-30 | 已放弃 | 抽象矩形铅笔 rank-drop 多项式可判，不能作为硬度中间问题；硬度须来自实现约束 |
 | q1_true | [04_realization.md](workspace/q1_true/attempts/04_realization.md) | 2026-10-31 | 已完成 | 实现定理：给定 (V,Z,Ā) 总能实现（V⊆ker C、codim≤p），实现不限制 ⟹ 硬度不来自实现 |
 | L2 | **最小秩层 $\rho=\rho_{ci}$ 的判定**（能否化为 PIT）| [attempts/10](workspace/q1_false/attempts/10_minimal_rank_layer.md) | **进行中**（专家指定的第一目标）| 目标定理：$\mathrm{DEC}_{\rho_{ci}}(q)\iff F\|_{\mathcal A_{\min}}\not\equiv0$；缺"$\mathcal A_{\min}$ 显式参数化"与"$F$ 的构造"两步 |
+| L3 | **方阵情形（$q=t$）的硬度编码**：系数映射的表达力 | [attempts/12](workspace/q1_true/attempts/12_square_case_encoding.md) | **进行中**（专家 §5 指定）| 设计约束：$D_U$ 对 $U$ 的列多重线性 ⟹ 可编码方程次数 $\le r$（$r=\dim U$）；编码 $z=xy$ 需 $r\ge2$（符号计算验证 4×4 例）|
