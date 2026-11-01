@@ -170,6 +170,24 @@ def pencil_kronecker(P0, P1, max_degree=None):
     assert len(eta) == n - r, f'右最小指标个数 {len(eta)} != n-r = {n - r}'
     assert len(eps) == m - r, f'左最小指标个数 {len(eps)} != m-r = {m - r}'
 
+    # ---- 全局恒等式（专家 2026-11-02 §3，补全文献）----------------------------
+    #   sum_i eta_i + sum_j eps_j + sum_k deg(gamma_k) = normal_rank
+    # 其中 sum_k deg(gamma_k) = (有限不变因子的次数和) + (反转铅笔不变因子的次数和)。
+    # 这条恒等式对**任何**铅笔都成立，是本模块实现的强自检。
+    # 注意（2026-11-02，专家复核后的更正）：
+    #   完整的恒等式是 sum(eta) + sum(eps) + sum_k deg(gamma_k) = r，其中 gamma_k 是**齐次**不变因子，
+    #   本模块**没有**直接计算 deg(gamma_k)；
+    #   "sum(fin deg) + sum(inf deg)" 只是代理量，**一般不等于** sum deg(gamma_k)（反例见
+    #   tools/verification/kron_identity_probe.py）。因此这里**不**对一般铅笔断言。
+    #   但在 (5b) 型（**没有有限初等因子**）时，deg(gamma_k) 全部由无穷部分贡献，于是有可核对的特例：
+    #       sum(eta) + sum(eps) + sum(inf deg) = r     （专家 2026-11-02 的式 (2)）
+    sum_fin = sum(d['degree'] for d in finite)
+    sum_inf = sum(d['degree'] for d in infinite)
+    lhs = sum(eta) + sum(eps) + sum_inf
+    if all(pdeg(d) == 0 for d in inv if not _pzero(d)):
+        assert lhs == r, (f'(5b) 型恒等式失败: sum(eta)={sum(eta)} + sum(eps)={sum(eps)}'
+                          f' + d_inf={sum_inf} = {lhs} != normal_rank {r}')
+
     # "无有限初等因子" ⟺ 全部非零不变因子是常数（即 (5b) 型的判据）
     no_finite = all(pdeg(d) == 0 for d in inv if not _pzero(d))
     return dict(
@@ -182,6 +200,7 @@ def pencil_kronecker(P0, P1, max_degree=None):
         right_stable=eta_ok,
         left_stable=eps_ok,
         no_finite_elementary_divisors=no_finite,
+        identity_lhs=lhs,
     )
 
 

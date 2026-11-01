@@ -1,0 +1,65 @@
+# 暂定的"目标形式 T"（Kronecker 结构）
+
+> 依据：专家 2026-11-02（Workstream B 复核）§6 的模板。**第 1–3 条是铅笔理论的一般事实**
+> （不要当成观测器理论的新结果）；**第 4 条才是本项目的猜想**。
+
+## 记号
+
+观测器铅笔
+$$Q_L(\lambda)=\begin{bmatrix}\lambda L-LA\\ CA\\ C\end{bmatrix},\qquad (q+2p)\times n .$$
+$h=\operatorname{rank}[L;CA;C]$；在 $(5b)$ 下 $h$ 就是 normal rank。
+$r=h$，$m=q+2p$，$\#\varepsilon=m-r$，$\#\eta=n-r$。
+
+## 第 1 条（一般事实）
+
+$(5b)$ 成立 ⟹ $Q_L$ **没有有限初等因子**。
+（常数秩 ⟺ 无有限初等因子；注意：**不**蕴含最小指标为 0。）
+
+## 第 2 条（一般事实）
+
+左右最小指标的**个数**由行/列数与 normal rank 决定：
+$$\#\{\varepsilon_j\}=q+2p-h,\qquad \#\{\eta_i\}=n-h .$$
+
+## 第 3 条（一般事实，已核对）
+
+全局恒等式（$\gamma_k$ 为齐次不变因子）
+$$\sum_i\eta_i+\sum_j\varepsilon_j+\sum_k\deg\gamma_k=r .$$
+在 $(5b)$ 下退化为
+$$\boxed{\ \sum_i\eta_i+\sum_j\varepsilon_j+d_\infty=h\ }$$
+（$d_\infty$ = 无穷初等因子的总次数）。
+
+**核对状态**：[精确验证]，全部可行样本 ✓
+
+| 样本 | $q$ | $(\rho,c)$ | $h$ | $\eta$ | $\varepsilon$ | $d_\infty$ | 和 |
+|---|---|---|---|---|---|---|---|
+| §55 | 4 | $(3,1)$ | 5 | $[0]$ | $[4]$ | 1 | $0+4+1=5$ ✓ |
+| seed 1001 | 6 | $(4,2)$ | 6 | $\varnothing$ | $[5,1]$ | 0 | $0+6+0=6$ ✓ |
+| seed 1010 | 4 | $(3,1)$ | 5 | $[0]$ | $[4]$ | 1 | $5$ ✓ |
+| seed 1010 | 5 | $(3,2)$ | 5 | $[0]$ | $[4,1]$ | 1 | $5$ ✓ |
+
+## 第 4 条（**猜想**，本项目的目标）
+
+> **猜想 T4**：观测器结构对三元组 $\bigl(\{\eta_i\},\{\varepsilon_j\},d_\infty\bigr)$ 施加了
+> **超出第 1–3 条**的额外限制。
+
+候选的具体形式（按可检验性排序）：
+
+- **T4-a（右指标消失）**：可行 ⟹ $\sum_i\eta_i=0$（即所有右最小指标为 0）。
+  这**不**由 $(5b)$ 推出（反例 $Q=[\lambda\ 1]$），但可能由 $Q_L$ 的分块结构推出。
+  现有 4 个可行样本**全部**满足（$\eta=\varnothing$ 或 $[0]$）——**样本不足以定论**。
+- **T4-b（无穷因子受限）**：$d_\infty$ 是否被 $(\rho,c,q,p)$ 界住？现有样本 $d_\infty\in\{0,1\}$。
+- **T4-c（左侧下界）**：$\sum_j\varepsilon_j\ge$ 某个由 $(\rho,c)$ 决定的量？现有样本 $4,5,6$。
+
+## 判定"成功"的标准
+
+任何一条 T4-x 若成立，必须给出：
+1. **纸面证明**（或 Lean），且明确用到了 $Q_L$ 的**分块结构 + (5a)**，而不是只用 $(5b)$；
+2. 一个**能打挂它的坏输入**的检验（反例脚本）；
+3. 与 [RESTRICTED_COMPLETION_MODEL](../../proof/layer_program/RESTRICTED_COMPLETION_MODEL.md) §5 的
+   "目标形式 T"（有限条不等式）对齐的表述。
+
+## 相关
+
+- 撤回记录：[proof/refuted R18](../../proof/refuted/README.md)
+- 工具：`tools/verification/kronecker_pencil.py`、`observer_pencils.py`、`kron_sweep.py`、`kron_identity_probe.py`
+- 纪要：[README.md](README.md)、[attempts/01](attempts/01_kronecker_structure.md)

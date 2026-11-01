@@ -63,7 +63,15 @@
 - **一条可证的观察**：$(5b)$ ⟹ 右最小指标**全为 $0$**（右零空间常值 ⟹ 可数常数基）⟹
   "受限结构"的非平凡部分**在左侧**（左最小指标 + 无穷初等因子）。这条不是猜想，是推论。
 
-**未做**："目标形式 T"的不等式猜想；左侧结构的统计（需要更多可行样本）；反例搜索。
+**撤回（2026-11-02，专家复核 §1）**：上一段那条"$(5b)$ ⟹ 右最小指标全为 0"是**错的**。
+反例 $Q(\lambda)=\begin{pmatrix}\lambda&1\end{pmatrix}$：秩恒 1，右最小指标 $=1$（零空间随 $\lambda$ 变）。
+已登记为 [proof/refuted R18](../../../proof/refuted/README.md)，证书脚本
+[kron_identity_probe.py](../../../tools/verification/kron_identity_probe.py)。
+
+**改正后的公式**（专家 §3）：$\sum\eta+\sum\varepsilon+\sum\deg\gamma_k=r$；$(5b)$ 型下为
+$\sum\eta+\sum\varepsilon+d_\infty=r$（已在全部可行样本上核对 ✓）。
+
+**未做**："目标形式 T"的不等式猜想；跨维度的可行样本；反例搜索。
 
 ## 最终结论
 

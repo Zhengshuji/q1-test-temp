@@ -160,4 +160,29 @@ $$A:\ e_1\mapsto e_3,\ e_2\mapsto e_4,\ e_3\mapsto e_7,\ e_4\mapsto e_8,\ e_5\ma
 ⟹ 终端阶，见 [../h_bound/README.md](../h_bound/README.md) 的引理）。这里的 $Z\not\subseteq\mathcal V$，
 $(A)$ 是真正的秩条件，$(S)$ 得以成立。
 
+---
 
+## R18 · "$(5b)$ ⟹ 铅笔的右最小指标全为 $0$"（**错误**）
+
+**陈述（已撤回）**：若铅笔 $Q(\lambda)$ 的秩恒等于其 normal rank（$(5b)$ 型），则它的**右**最小指标全为 $0$。
+2026-11-02 我把它作为"已证观察"写进了 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../../workspace/for_expert/REPORT_2026-11-02_WORKSTREAM_B_EN.md) §5，
+理由是"右零空间是常值子空间"。**该理由错误**：维数恒定不意味着子空间恒定。
+
+**反例（专家 2026-11-02 §1）**：$Q(\lambda)=\begin{pmatrix}\lambda&1\end{pmatrix}$（$1\times2$）。
+
+- $\operatorname{rank}Q(\lambda)=1$ 对一切 $\lambda\in\mathbb C$（常数秩 ✓）；
+- $Q(\lambda)\begin{pmatrix}1\\-\lambda\end{pmatrix}=0$ ⟹ 右零空间 $=\operatorname{span}\{(1,-\lambda)^{\mathsf T}\}$ **随 $\lambda$ 变**；
+- 故右最小指标是 $1$，**不是** $0$。
+
+**证书**：[tools/verification/kron_identity_probe.py](../../tools/verification/kron_identity_probe.py) 第 1 节
+（脚本断言 `eta == [1]`）。
+
+**崩点**："秩恒定 ⟹ 零空间恒定"——把**维数**恒定误当**子空间**恒定。
+
+**正确表述**（专家 §1）：常数秩 ⟺ 无**有限**初等因子（正则部分的条件）；
+它对**最小指标的次数**不给任何约束。
+
+**正确的全局恒等式**（专家 §3）：$\sum_i\eta_i+\sum_j\varepsilon_j+\sum_k\deg\gamma_k=r$
+（$\gamma_k$ 为齐次不变因子）。注意 $\sum\deg\gamma_k$ **不等于**
+"(有限不变因子次数和) + (反转铅笔次数和)"（反例见同一脚本第 2 节）；
+在 $(5b)$ 型下退化为 $\sum\eta+\sum\varepsilon+d_\infty=r$，这一特例在我们的可行样本上全部成立 ✓。

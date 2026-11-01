@@ -1,5 +1,26 @@
 # Workstream B — first results: Kronecker structure of observer-induced pencils
 
+> ## ⚠️ CORRECTION (added 2026-11-02, after your review)
+>
+> **Section 5 of this report is wrong and is hereby withdrawn.** Constant rank does **not** imply that
+> all right minimal indices vanish — your counterexample $Q(\lambda)=[\lambda\;1]$ is decisive:
+> rank is $1$ everywhere, yet the right nullspace $\operatorname{span}\{(1,-\lambda)^{\mathsf T}\}$
+> moves with $\lambda$, so the right minimal index is $1$.
+>
+> What survives:
+> * constant rank $\iff$ **no finite elementary divisors** (a statement about the regular part only);
+> * the global identity $\sum_i\eta_i+\sum_j\varepsilon_j+\sum_k\deg\gamma_k=r$
+>   ($\gamma_k$ homogeneous invariant factors), which in the $(5b)$ case becomes
+>   $\sum\eta+\sum\varepsilon+d_\infty=r$ — **checked on every feasible sample we have** ($0+4+1=5$,
+>   $0+6+0=6$, $0+4+1=5$);
+> * a warning for ourselves: $\sum\deg\gamma_k$ is **not** $\sum\deg(\text{finite})+\sum\deg(\text{reversed})$;
+>   we exhibited pencils where that proxy gives $7$ instead of $5$ (script `kron_identity_probe.py`).
+>
+> The refutation is registered as **R18** in `proof/refuted/README.md`, with the certificate script
+> `tools/verification/kron_identity_probe.py`. The rest of this report (toolbox, experiments, data)
+> stands unchanged; only §5 and the two consequences drawn from it are withdrawn.
+> The revised target form T is in `workspace/kronecker/TARGET_FORM_T.md`.
+
 **Date:** 2026-11-02
 **Follows:** our report of 2026-11-02 on Workstream A, and your review of the same day.
 **Scope:** we built the Kronecker toolbox you asked for, ran the five-step programme, and collected
@@ -76,7 +97,7 @@ So a feasible pencil can have a **large left minimal index** ($\varepsilon=[4]$)
 
 ---
 
-## 5. One observation that is a proof, not evidence
+## 5. ~~One observation that is a proof~~ **WITHDRAWN — see the correction block at the top**
 
 > **$(5b)$ implies that all right minimal indices vanish.**
 

@@ -84,3 +84,41 @@ $$\boxed{\text{观测器诱导的最小层铅笔具有受限的 Kronecker 结构
 **这是错的**：专家给的反例说明两者一般不等。这正是"谨慎"要防的东西——我用 4 个实例的一致
 （其实那些实例里 $U_0$ 已经把闭包撑满）当成了"两者相等"的证据。
 已记入 §4 的行动项，会连同修正一起提交。
+
+---
+
+# 附：Workstream B 的复核（同日，第二封回复）
+
+> 对我方 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../for_expert/REPORT_2026-11-02_WORKSTREAM_B_EN.md) 的回复。
+
+## B.1 核心更正：$§5$ 的"右最小指标全为 0"是**错的**
+
+反例：$Q(\lambda)=\begin{pmatrix}\lambda&1\end{pmatrix}$，秩恒 1，右零空间 $\operatorname{span}\{(1,-\lambda)^{\mathsf T}\}$ **随 $\lambda$ 变**
+⟹ 右最小指标 $=1$。**常数秩 ⟺ 无有限初等因子**，与最小指标次数无关。
+
+已登记 [proof/refuted R18](../../proof/refuted/README.md)，证书脚本 `tools/verification/kron_identity_probe.py`。
+
+## B.2 正确的工具：全局恒等式
+
+$$\sum_i\eta_i+\sum_j\varepsilon_j+\sum_k\deg\gamma_k=r,\qquad
+(5b)\ \text{下}:\ \sum\eta+\sum\varepsilon+d_\infty=h.$$
+**不能**用"$\sum\deg(\text{有限})+\sum\deg(\text{反转})$"当代理（我方已找到给出 7≠5 的铅笔）。
+
+## B.3 归一化：应以**原始** $Q_L$ 为主
+
+层坐标的铅笔只在**严格等价**时才能搬 Kronecker 不变量；若是压缩/商，不变量可能变。
+且"$\operatorname{rank}Q_1=\rho$"**不足以**推出无无穷初等因子——要
+$\operatorname{rank}Q_1=\operatorname{nrank}$。（我方 RESTRICTED_COMPLETION_MODEL §2 的说法需要补这条假设。）
+
+## B.4 建议的下一步（顺序）
+
+1. 修正理论基础（已做：R18 + 恒等式）；
+2. 写出 $Q_L$ 的**显式维数**与 $(5b)$ 下的 #左/#右指标（已做：[TARGET_FORM_T](../kronecker/TARGET_FORM_T.md) 第 2 条）；
+3. 弄清层坐标铅笔与原铅笔的**变换关系**（未做 ✗）；
+4. **定向**扩大可行样本（不同 $q,\rho,c$；$n=7,8$；优先"有非零右指标"的样本）；
+5. 提出**一条**观测器特有的限制（候选：$\sum_i\eta_i=0$ 是否被分块结构强制）。
+
+## B.5 专家认可的"好做法"
+
+degree-truncated nullspace 算最小指标、标准块自检、以及**对 $(5a)$ 失败候选的显式更正**——
+都被点名肯定。
