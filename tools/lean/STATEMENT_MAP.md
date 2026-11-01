@@ -81,7 +81,7 @@
 - `cyclic_exists_eigenvector` — 代数闭域上端同态有特征向量（自包含复制，同 `Eigen.exists_eigenvector`）。**对应**：上两条的引擎。**差异**：无。
 - `exists_functional_of_rank_drop`（**CyclicStructural.lean**）— $(5b)$ 秩降 ⟹ 存在 $0\ne\psi\in J^{\perp}$ 使 $\psi(\lambda\ell-\ell A)=0$ 对一切 $\ell\in V$。**对应**：B.5 的"$(5b)$ 失败 ⟹ 见证泛函"。**差异**：无。
 - `b5_structural`（同文件）— 该 $\psi$ ⟹ $\pi_W(j_0A)$ 不循环（$T_W$ 的）。**对应**：B.5 的结构步骤（$\psi(v_W)=0$、$\psi|_W$ 左特征）。**差异**：无（桥梁来自 `ProjW`）。
-- `b5_five_b_fails_imp_not_cyclic`（同文件）— **合并**：$(5b)$ 秩降 ⟹ $v_W$ 不循环。**对应**：**B.5 的一个方向**（$(5b)$ 失败 $\Rightarrow$ 不循环）。**差异**："循环"写成 `cyclicSpan = ⊤`（秩形式 $\operatorname{rank}[v_W;\dots]=d$ 由 $\alpha$ 桥翻译）。
+- `b5_five_b_fails_imp_not_cyclic`（同文件）— **合并**：$(5b)$ 秩降 ⟹ $v_W$ 不循环。**对应**：**B.5 的一个方向**（$(5b)$ 失败 $\Rightarrow$ 不循环；等价于"循环 $\Rightarrow(5b)$ 成立"）。**差异**：**反向**（不循环 $\Rightarrow(5b)$ 失败）未 Lean；"循环"写成 `cyclicSpan = ⊤`（秩形式由 $\alpha$ 桥翻译）。
 
 ### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
 
