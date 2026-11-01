@@ -127,6 +127,12 @@
 >   A3sem(A.1)、AlphaBridge(α 桥)、Isotropy(K.2)、C1Closure(C.1)。
 >
 > **第十四轮（2026-11-01，B.4）**：新建 [proof/b4_full_space/](proof/b4_full_space/README.md)（按新约定：01/02/03 + lean/）——
+>
+> **第十五轮（2026-11-01，B.5 内核）**：新建 [proof/cyclic_vector_criterion/](proof/cyclic_vector_criterion/README.md) 的四件套 + `lean/MyProof/CyclicVector.lean`——
+> `cyclicSpan`（循环子空间）、`isCyclic_iff`（$v$ 循环 $\iff$ 无含 $v$ 的真 $T$-不变子空间）、
+> `ker_invariant_of_left_eigen`/`ker_ne_top_of_left_eigen`（左特征向量的核是真不变子空间）、
+> `not_cyclic_of_left_eigen`（**$(5b)$ 失败 $\Rightarrow$ $v_W$ 不循环**）。
+> B.5 标 **[Lean 内核]**：**缺**"反之"（不循环 $\Rightarrow$ 存在左特征向量，需要在商空间 $W/U$ 上取特征向量再拉回）。
 > `B4FullSpace.b4_finrank_iff`（$\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）与
 > `b4_iff_no_eigenvector`（**陈述本身**：$V=E$ 时 $(5b)\iff A^{\mathsf T}$ 在 $K$ 里无特征向量）。
 > 全程只用对偶配对（`Submodule.dualAnnihilator_sup_eq`、`LinearMap.ker_dualMap_eq_dualAnnihilator_range`、

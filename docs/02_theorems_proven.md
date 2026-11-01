@@ -71,7 +71,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 
 **B.5（$c_0=1$、$\rho=d$：循环向量判据）** 设 $c_0=1$（$S=\operatorname{span}\{j_0\}\subseteq\mathcal J$），$W$ 为 $\mathcal J$ 的补、$\mathcal V=\operatorname{span}\{j_0\}\oplus W$（此时 $(5a)$ 自动）。记 $T_W$ 为 $A$ 沿 $\mathcal J$ 的压缩、$v_W=\pi_W(j_0A)$。则
 $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向量}\quad(\operatorname{rank}[v_W;v_WT_W;\dots;v_WT_W^{d-1}]=d).$$
-*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证]。
+*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证] $+$ **[Lean 内核]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` = "$(5b)$ 失败 $\Rightarrow$ $v_W$ 不循环"。**差异**："反之"需在商空间上取特征向量并拉回，未形式化）。
 位置：[proof/cyclic_vector_criterion/](../proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）。
 
 ---

@@ -38,6 +38,17 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### CyclicVector.lean —— B.5（循环向量判据）
+
+> 源文件归档在 [proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean](../../proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean)。
+
+- `cyclicSpan` — 循环子空间 $\operatorname{span}\{T^kv\}$。**对应**：B.5 的 $\operatorname{span}\{v_W,v_WT_W,\dots\}$。**差异**：无。
+- `mem_cyclicSpan_self` / `map_cyclicSpan_le` — $v$ 属于它；它 $T$-不变。**对应**：循环子空间的两个基本性质。**差异**：无。
+- `isCyclic_iff` — $v$ 循环 $\iff$ 不存在含 $v$ 的真 $T$-不变子空间。**对应**：B.5 证明里的**事实 1**。**差异**：无。
+- `ker_invariant_of_left_eigen` — $\psi\circ T=\lambda\psi$ ⟹ $\ker\psi$ 是 $T$-不变的。**对应**：**事实 2** 的前半。**差异**：无。
+- `ker_ne_top_of_left_eigen` — $\psi\ne0$ ⟹ $\ker\psi\ne\top$。**对应**：**事实 2** 的真性一半。**差异**：无。
+- `not_cyclic_of_left_eigen` — 存在这样的 $\psi$ 且 $\psi v=0$ ⟹ $v$ 不循环。**对应**：B.5 的 **"$(5b)$ 失败 ⟹ $v_W$ 不循环"** 方向。**差异**：**弱于整条 B.5**——"反之"（不循环 ⟹ 左特征向量存在）要商空间取特征向量，未形式化。
+
 ### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
 
 > 源文件归档在 [proof/b4_full_space/lean/MyProof/B4FullSpace.lean](../../proof/b4_full_space/lean/MyProof/B4FullSpace.lean)。
