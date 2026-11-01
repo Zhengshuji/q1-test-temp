@@ -87,7 +87,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 ## D. $P$ 的递归定理
 
 **D.1（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
-*证明*：$AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，故 $\dim\frac{AS+M}{M}\le\dim\frac{W+M}{M}\le\dim\frac{W}{S}$。**等级**：[已证] $+$ **[Lean 内核]**（`D1Core.d1_core`/`d1_dim`/`d1_lower_bound`：逐 $W$ 的下界；**差异**：$P$ 的 $\min$ 包装未做，见 [workspace/questions_for_expert_2026-11-01.md](../workspace/questions_for_expert_2026-11-01.md) §4）。
+*证明*：$AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，故 $\dim\frac{AS+M}{M}\le\dim\frac{W+M}{M}\le\dim\frac{W}{S}$。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 
 **D.2（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则
 $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$

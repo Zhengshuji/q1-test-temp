@@ -48,8 +48,8 @@
 - **陈述**：$P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
 - **纸面证明**：[proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md)（
   $AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，再取商维数）。
-- **Lean 到哪**：**部分**（`PVal`/`PRecursion*` 覆盖递归定义与若干步）；**缺**：把 $P$ 的"$\min$ 定义"与 $q_{\min}$ 的
-  "$\min$ 定义"接到一起（建模），以及这条不等式的维数记账。
+- **Lean 到哪**：**已完整**（`D1Core.P` 定义 + `d1_P_lower_bound` 陈述；逐 $W$ 版 `d1_lower_bound`）。
+  只剩"可行集非空"这一建模条件。
 - **要问的问题**：$P$ 的定义（对 $U$ 取 min 的那一层）在文献里与 $q_0$ 的关系**是否如我们所写**？
   （我们的 $P$ 是"$\rho_{ci}$ 侧"的，$q_0$ 是"$(A)$ 侧"的；P1/P2 里两者的关系是否有更精确的表述？）
 
