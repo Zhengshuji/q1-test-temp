@@ -117,3 +117,37 @@ $$G=\begin{pmatrix}I_\rho\\ \Theta\end{pmatrix}\quad(\Theta\in\mathbb C^{(d-\rho
 1. 写 `tools/verification/layer_min_affine.py`：对小 $n$（$\le6$）、$\rho=\rho_{ci}$ 的实例，
    在图卡内精确枚举/求解 $\Theta$ 的可行集，比较"线性方程解集"与"全部方程解集"；
 2. 若发现解集非仿射，记录**最小反例**（这也回答"为什么这一层不平凡"）。
+
+---
+
+## 7. 第一次计算实验（2026-11-02）：闭包算法与 P 的交叉核对
+
+**脚本**：[tools/verification/min_layer_closure.py](../../../tools/verification/min_layer_closure.py)（精确有理算术）。
+
+做的事情：
+1. 把实例搬到商空间 $X=\mathbb C^n/\mathcal J$（$\mathcal J=\operatorname{row}[C;CA]$），算出 $T$、$B=\pi(\mathcal J A)$、$U_0=\pi(\operatorname{row}L_0)$；
+2. 用**闭包迭代** $U\leftarrow U+TU+B$ 求"含 $U_0$ 的 $T$-不变模 $B$ 最小子空间" $U^*$；
+3. 断言 $U_0\subseteq U^*$ 且 $TU^*\subseteq U^*+B$；
+4. 与 [tools/p_algorithm/c195_P_q.py](../../../tools/p_algorithm/c195_P_q.py) 的递归 `P_alg` 交叉核对。
+
+**结果**（四个实例）：
+
+| 实例 | $n$ | $d$ | $\dim B$ | $\dim U_0$ | closure | `P_alg` | 一致 |
+|---|---|---|---|---|---|---|---|
+| R17-like | 5 | 3 | 0 | 1 | 1 | 1 | ✓ |
+| second | 6 | 4 | 0 | 1 | 1 | 1 | ✓ |
+| chain | 4 | 2 | 0 | 1 | 2 | 2 | ✓ |
+| B=0（n=4）| 4 | 2 | 0 | 0 | 0 | 0 | ✓ |
+
+**一个真实的发现（约定差异）**：第一次运行出现 `chain: closure=2, P_alg=1` 的"不一致"。
+手算确认 $P=2$（$U_0=\operatorname{span}\{(0,1)\}$，$T(0,1)=(1,0)$，故必须取全空间）。
+原因是 **`c195_P_q.P_alg` 用行约定**（$x\mapsto xA$），而新脚本的 $T$ 是列约定；转置后
+`P_alg(T^T)=2` ✓。**已在脚本里加注释并转置**。
+
+**谨慎声明**：
+1. 这四个实例只说明"闭包维数 = 递归 P"在这几个点上成立，**不是定理**；
+2. 闭包给的是"含 $S$ 与 $B$ 的最小 $T$-不变子空间"，它等于 $P$（$\min\dim$ 版本）**未证**；
+   注意 $\{U:S\subseteq U,TU\subseteq U+B\}$ 对交**不封闭**（$(U_1+B)\cap(U_2+B)\nsubseteq(U_1\cap U_2)+B$），
+   所以"最小元"的存在性本身需要单独论证；
+3. 本实验**没有**回答 §6 的问题（$\mathcal A_{\min}$ 是否仿射）；那需要按 §6.5 的比较实验。
+
