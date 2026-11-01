@@ -47,7 +47,10 @@
 - `isCyclic_iff` — $v$ 循环 $\iff$ 不存在含 $v$ 的真 $T$-不变子空间。**对应**：B.5 证明里的**事实 1**。**差异**：无。
 - `ker_invariant_of_left_eigen` — $\psi\circ T=\lambda\psi$ ⟹ $\ker\psi$ 是 $T$-不变的。**对应**：**事实 2** 的前半。**差异**：无。
 - `ker_ne_top_of_left_eigen` — $\psi\ne0$ ⟹ $\ker\psi\ne\top$。**对应**：**事实 2** 的真性一半。**差异**：无。
-- `not_cyclic_of_left_eigen` — 存在这样的 $\psi$ 且 $\psi v=0$ ⟹ $v$ 不循环。**对应**：B.5 的 **"$(5b)$ 失败 ⟹ $v_W$ 不循环"** 方向。**差异**：**弱于整条 B.5**——"反之"（不循环 ⟹ 左特征向量存在）要商空间取特征向量，未形式化。
+- `not_cyclic_of_left_eigen` — 存在这样的 $\psi$ 且 $\psi v=0$ ⟹ $v$ 不循环。**对应**：B.5 的 **"$(5b)$ 失败 ⟹ $v_W$ 不循环"** 方向。**差异**：无（单条内成立）。
+- `exists_left_eigen_of_not_cyclic` — $v$ 不循环 ⟹ 存在 $\psi\ne0$、$\psi v=0$、$\psi\circ T=\lambda\psi$。**对应**：**反之方向**（把 $T^{\mathsf T}$ 限制到 $U^{\perp}$ 取特征向量）。**差异**：无（需 $[IsAlgClosed K]$）。
+- `cyclic_iff_no_left_eigen` — $v$ 循环 $\iff$ 不存在以 $v$ 为根的非零左特征向量。**对应**：B.5 证明的**双向核心**。**差异**：**弱于整条 B.5**——"$(5b)\iff$ 左特征向量存在"的结构步骤（$\psi\in\mathcal J^{\perp}$、$\psi(j_0)=0$、$\psi|_W$ 左特征）仍纸面。
+- `cyclic_exists_eigenvector` — 代数闭域上端同态有特征向量（自包含复制，同 `Eigen.exists_eigenvector`）。**对应**：上两条的引擎。**差异**：无。
 
 ### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
 

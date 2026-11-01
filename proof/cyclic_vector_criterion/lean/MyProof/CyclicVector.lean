@@ -91,3 +91,57 @@ theorem not_cyclic_of_left_eigen (T : W →ₗ[K] W) (v : W) (lam : K) (ψ : Mod
     (isCyclic_iff T v).mp hcyc (LinearMap.ker ψ) (LinearMap.mem_ker.mpr hv)
       (ker_invariant_of_left_eigen T ψ lam h)
   exact ker_ne_top_of_left_eigen ψ hψ hU
+
+/-- 代数闭域上端同态有特征向量（自包含复制，同 `Eigen.exists_eigenvector`；避免子类型实例路径问题）。 -/
+theorem cyclic_exists_eigenvector {K V : Type*} [Field K] [IsAlgClosed K] [AddCommGroup V]
+    [Module K V] [FiniteDimensional K V] [Nontrivial V] (B : V →ₗ[K] V) :
+    ∃ (lam : K) (v : V), v ≠ 0 ∧ B v = lam • v := by
+  obtain ⟨mu, hmu⟩ := Module.End.exists_eigenvalue B
+  obtain ⟨v, hv⟩ := hmu.exists_hasEigenvector
+  exact ⟨mu, v, hv.2, Module.End.mem_eigenspace_iff.mp hv.1⟩
+
+/-- **B.5 的"反之"**：$v$ 不循环 ⟹ 存在左特征向量以 $v$ 为根。
+构造：$U=\operatorname{span}\{T^kv\}\ne\top$，则 $U^{\perp}\ne0$ 且被 $T^{\mathsf T}$ 保持；
+代数闭域上 $T^{\mathsf T}|_{U^{\perp}}$ 有特征向量。 -/
+theorem exists_left_eigen_of_not_cyclic (T : W →ₗ[K] W) (v : W) [IsAlgClosed K]
+    (h : cyclicSpan T v ≠ ⊤) :
+    ∃ (lam : K) (ψ : Module.Dual K W), ψ ≠ 0 ∧ ψ v = 0 ∧ ψ.comp T = lam • ψ := by
+  have hinv : Submodule.map T (cyclicSpan T v) ≤ cyclicSpan T v := map_cyclicSpan_le T v
+  have hAnn : Submodule.map T.dualMap (cyclicSpan T v).dualAnnihilator
+      ≤ (cyclicSpan T v).dualAnnihilator := by
+    rintro φ ⟨ψ, hψ, rfl⟩
+    refine (Submodule.mem_dualAnnihilator (T.dualMap ψ)).mpr ?_
+    intro x hx
+    exact (Submodule.mem_dualAnnihilator ψ).mp hψ (T x) (hinv ⟨x, hx, rfl⟩)
+  have hlt : cyclicSpan T v < ⊤ := lt_top_iff_ne_top.mpr h
+  have hflt : Module.finrank K ↥(cyclicSpan T v) < Module.finrank K W := by
+    simpa using Submodule.finrank_lt_finrank_of_lt hlt
+  have hdim := Subspace.finrank_add_finrank_dualAnnihilator_eq (cyclicSpan T v)
+  have hpos : 0 < Module.finrank K ↥((cyclicSpan T v).dualAnnihilator) := by omega
+  haveI : Nontrivial ↥((cyclicSpan T v).dualAnnihilator) :=
+    Module.nontrivial_of_finrank_pos hpos
+  let S : ↥((cyclicSpan T v).dualAnnihilator) →ₗ[K] ↥((cyclicSpan T v).dualAnnihilator) :=
+    { toFun := fun φ => ⟨T.dualMap φ.1, hAnn ⟨φ.1, φ.2, rfl⟩⟩
+      map_add' := by intro a b; ext; simp
+      map_smul' := by intro a b; ext; simp }
+  obtain ⟨lam, φ, hφ0, hφeig⟩ :=
+    cyclic_exists_eigenvector (K := K) (V := ↥((cyclicSpan T v).dualAnnihilator)) S
+  refine ⟨lam, φ.1, ?_, ?_, ?_⟩
+  · intro hzero
+    exact hφ0 (Subtype.ext hzero)
+  · exact (Submodule.mem_dualAnnihilator φ.1).mp φ.2 v (mem_cyclicSpan_self T v)
+  · ext x
+    have hval : (S φ).1 = lam • φ.1 := congrArg Subtype.val hφeig
+    have hS : (S φ).1 x = φ.1 (T x) := rfl
+    rw [LinearMap.comp_apply, ← hS, hval]
+
+/-- **B.5 的完整判据（左特征向量形式）**：$v$ 循环 $\iff$ 不存在以 $v$ 为根的非零左特征向量。 -/
+theorem cyclic_iff_no_left_eigen (T : W →ₗ[K] W) (v : W) [IsAlgClosed K] :
+    cyclicSpan T v = ⊤
+      ↔ ¬ ∃ (lam : K) (ψ : Module.Dual K W), ψ ≠ 0 ∧ ψ v = 0 ∧ ψ.comp T = lam • ψ := by
+  constructor
+  · rintro hcyc ⟨lam, ψ, hψ, hv, heig⟩
+    exact not_cyclic_of_left_eigen T v lam ψ hψ hv heig hcyc
+  · intro hno
+    by_contra hcyc
+    exact hno (exists_left_eigen_of_not_cyclic T v hcyc)
