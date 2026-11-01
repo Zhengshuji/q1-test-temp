@@ -116,8 +116,10 @@ $$r(\lambda_0):=\dim\pi\big(\mathbb C^n(\lambda_0I-A)\big)=\operatorname{rank}[\
 *证明*：$\lambda_0\mathcal L-\mathcal LA=\mathcal L(\lambda_0I-A)$，故其行空间含于 $\mathbb C^n(\lambda_0I-A)$，于是
 $\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{row}(\mathcal L)(\lambda_0I-A)+\mathcal J)\le j+r(\lambda_0)$；
 而 $(5b)$ 在该处要求左端 $=\operatorname{rank}[\mathcal L;CA;C]=j+\rho$。$\square$
-**等级**：[已证-纸面] $+$ [精确验证 1484+113] $+$ **[Lean]**（`RankBarrier.rank_barrier`：$\dim(VM+J)\le j+\dim\pi_J(\operatorname{range}M)$；
-"$(5b)$ 要求左端 $=j+\rho$"那一步仍纸面）。**位置**：[proof/rank_barrier/](../proof/rank_barrier/README.md)；
+**等级**：[已证-纸面] $+$ [精确验证 1484+113] $+$ **[Lean]**（`RankBarrier.rank_barrier_full`：$(5b)$ ⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$，
+即本条陈述；内核 `RankBarrier.rank_barrier`。差异：$r(\lambda)$ 在 Lean 里写成 $\dim\pi_J(\operatorname{range}(\lambda I-A))$，
+未与"$\operatorname{rank}[\lambda I-A;C;CA]-j$"显式等同——见 [STATEMENT_MAP](../tools/lean/STATEMENT_MAP.md)）。
+**位置**：[proof/rank_barrier/](../proof/rank_barrier/README.md)；
 
 **F.2（无解判据）** 若 $\min_{\lambda}r(\lambda)<\rho_{ci}$，则原问题**没有解**。
 *证明*：任何解满足 $\rho\ge\rho_{ci}$（E.1）与 $\rho\le\min_\lambda r(\lambda)$（F.1），矛盾。$\square$
@@ -227,7 +229,8 @@ $$\operatorname{rank}\big[(\lambda I-A)V\mid Z\big]=\dim(V+Z)
 \iff \operatorname{rank}\big[U\mid P(\lambda)\big]=r+t .$$
 *证明*：$S\subseteq Z$ ⟹ $\operatorname{rank}M=s+\dim(\operatorname{col}M/S)$；模 $S$ 后列空间 $=[U\mid P(\lambda)]$（需 $(A)$ 才良定义）；
 $\dim(V+Z)=s+r+t$。
-**等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$] $+$ **[Lean]**（`QuotientEquivalence.lean` 的 `qe_colspace` / `qe_finrank` / `qe_well_defined`，`check_lean.sh` 退出码 0）。
+**等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$] $+$ **[Lean]**（`QuotientEquivalence.qe_full` = 本条陈述；
+内核 `qe_colspace` / `qe_finrank` / `qe_well_defined`。差异：$r+t$ 写成 $\dim((V+Z)/S)$，二者的相等是纸面记账）。
 **位置**：[proof/quotient_equivalence](../proof/quotient_equivalence/README.md)。
 
 **H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。
@@ -239,9 +242,8 @@ $\dim(V+Z)=s+r+t$。
 $\iff A$ 在 $V$ 里没有特征向量。加行满秩条件：$q_{\min}=w$ 可行 $\iff$
 $\operatorname{rank}[C;L_0]=p+r_0$ 且 $V$ 无特征向量。
 *证明*：$Z=0\Rightarrow S=0$，$(S)$ 即 $(\lambda I-A)|_V$ 单射。
-**等级**：[已证-纸面] $+$ [精确验证 40/40] $+$ **[Lean]**（`D0Boundary.d0_rank_nullity` / `d0_rank_iff`：
-$\dim T(V)+\dim(V\cap\ker T)=\dim V$，且 $\dim T(V)=\dim V\iff V\cap\ker T=\bot$；
-"$\forall\lambda$ ⟺ 无特征向量"仍纸面）。
+**等级**：[已证-纸面] $+$ [精确验证 40/40] $+$ **[Lean]**（`D0Boundary.d0_forall` = 本条陈述的 $\forall\lambda$ 版；
+内核 `d0_rank_nullity` / `d0_rank_iff`。差异：未形式化"$A$ 在 $V$ 里没有特征向量"这一说法）。
 **推论**：第二实例 $e_1..e_4\in V$ 是 $\lambda=1$ 的特征向量 ⟹ $q=w$ 也不可行 ⟹ $q_{\min}=\infty$
 （"$q=w$ 时 $(5b)$ 平凡"是错的）。
 

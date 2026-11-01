@@ -62,3 +62,14 @@ theorem d0_rank_iff (T : E →ₗ[K] E) (V : Submodule K E) :
     rw [hbot] at h
     simp at h
     omega
+
+/-- **D0（陈述级）**：$(S)$ 在 $d=0$ 时是"$\forall\lambda$：$\dim T_\lambda(V)=\dim V$"，等价于
+"$\forall\lambda$：$V\cap\ker T_\lambda=\bot$"。取 $T_\lambda=\lambda I-A$ 即题面。 -/
+theorem d0_forall (A : E →ₗ[K] E) (V : Submodule K E) :
+    (∀ lam : K, Module.finrank K ↥(Submodule.map (lam • 1 - A) V) = Module.finrank K ↥V)
+      ↔ (∀ lam : K, V ⊓ LinearMap.ker (lam • 1 - A) = ⊥) := by
+  constructor
+  · intro h lam
+    exact (d0_rank_iff (lam • 1 - A) V).mp (h lam)
+  · intro h lam
+    exact (d0_rank_iff (lam • 1 - A) V).mpr (h lam)

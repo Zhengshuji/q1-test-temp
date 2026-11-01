@@ -59,6 +59,14 @@
 > - 其余全部写明"未 Lean 的具体原因"（α 矩阵行空间桥 / β 多项式 gcd / γ 特征值 / δ 代数几何 / ε ∃R / ζ 优化递归），
 >   不再只写"纸面"两个字。**L2 精确验证的地位**：只能证伪，不能替代证明（见该文件 §0）。
 >
+> **第四轮（2026-11-01，陈述级 Lean + 一致性闸门）**：
+> - 陈述级 Lean：`RankBarrier.rank_barrier_full`（F.1 本身）、`RankBarrier.five_a_iff`（$(5a)$ 的秩形式）、
+>   `QuotientEquivalence.qe_full`（H.1 本身）、`D0Boundary.d0_forall`（H.3 的 $\forall\lambda$ 版）。
+> - `check_lean.sh` 从 19 扩到 **31 个文件**（此前**不在闸门里**的 12 个 P 递归/$(3,1)$ 层文件全部纳入），**31/31 OK**。
+> - 新增 [tools/lean/STATEMENT_MAP.md](tools/lean/STATEMENT_MAP.md)（每个 Lean 声明 ↔ 命题 ↔ **差异**）
+>   + [audit_lean_statements.py](tools/hygiene/audit_lean_statements.py)（73 声明 / 54 条 / 0 问题）；
+>   CLAUDE §4 硬规则 6：`[Lean]` 必须带**声明名**，且只能证"内核"时写 `[Lean 内核]`。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

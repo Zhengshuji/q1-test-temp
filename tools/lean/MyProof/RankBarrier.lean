@@ -66,3 +66,55 @@ theorem rank_barrier (V J : Submodule K E) (M : E →ₗ[K] E) :
   have hT := rb_finrank_inter_add (LinearMap.range M) J
   have hS := Submodule.finrank_sup_add_finrank_inf_eq (LinearMap.range M) J
   omega
+
+/-! ## 陈述级版本（与论文写法逐项对应）
+
+论文里 $(5b)$ 写作"$\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]=\operatorname{rank}[\mathcal L;CA;C]$"。
+在子空间语言里，两边分别是 $\dim(VM+J)$ 与 $\dim(V+J)$（$V=\operatorname{row}\mathcal L$、$J=\operatorname{row}[C;CA]$、
+$M=\lambda I-A$）。下面两条就是这一写法下的 $(5a)$ 与 F.1。 -/
+
+/-- **$(5a)$ 的子空间形式**：$\dim(AV+V+J)=\dim(V+J)\iff AV\subseteq V+J$。
+（左边就是"堆叠矩阵 $[LA;L;CA;C]$ 的秩"，右边是 $[L;CA;C]$ 的秩。） -/
+theorem five_a_iff (A : E →ₗ[K] E) (V J : Submodule K E) :
+    Module.finrank K ↥(Submodule.map A V ⊔ (V ⊔ J)) = Module.finrank K ↥(V ⊔ J)
+      ↔ Submodule.map A V ≤ V ⊔ J := by
+  constructor
+  · intro h
+    have hsup : Submodule.map A V ⊔ (V ⊔ J) = V ⊔ J :=
+      (Submodule.eq_of_le_of_finrank_eq le_sup_right h.symm).symm
+    calc Submodule.map A V ≤ Submodule.map A V ⊔ (V ⊔ J) := le_sup_left
+      _ = V ⊔ J := hsup
+  · intro h
+    rw [sup_eq_right.mpr h]
+
+/-- **秩屏障（陈述级）**：若 $(5b)$ 在 $\lambda_0$ 处成立（即 $\dim(VM+J)=\dim(V+J)$），则
+$$\rho:=\dim\pi_J(V)\ \le\ \dim\pi_J(\operatorname{range}M)=r(\lambda_0).$$ -/
+theorem rank_barrier_full (A : E →ₗ[K] E) (V J : Submodule K E) (lam : K)
+    (h5b : Module.finrank K ↥(Submodule.map (lam • 1 - A) V ⊔ J)
+             = Module.finrank K ↥(V ⊔ J)) :
+    Module.finrank K ↥(Submodule.map (Submodule.mkQ J) V)
+      ≤ Module.finrank K ↥(Submodule.map (Submodule.mkQ J) (LinearMap.range (lam • 1 - A))) := by
+  set M : E →ₗ[K] E := lam • 1 - A with hM
+  -- 两个"商掉 J"的恒等式
+  have hVJ : Module.finrank K ↥(V ⊔ J)
+      = Module.finrank K ↥J + Module.finrank K ↥(Submodule.map (Submodule.mkQ J) V) := by
+    have h1 := rb_finrank_inter_add V J
+    have h2 := Submodule.finrank_sup_add_finrank_inf_eq V J
+    omega
+  have hMJ : Module.finrank K ↥(Submodule.map M V ⊔ J)
+      = Module.finrank K ↥J
+        + Module.finrank K ↥(Submodule.map (Submodule.mkQ J) (Submodule.map M V)) := by
+    have h1 := rb_finrank_inter_add (Submodule.map M V) J
+    have h2 := Submodule.finrank_sup_add_finrank_inf_eq (Submodule.map M V) J
+    omega
+  have hbar := rank_barrier V J M
+  -- π_J(MV) ≤ π_J(range M)
+  have hmono : Submodule.map (Submodule.mkQ J) (Submodule.map M V)
+      ≤ Submodule.map (Submodule.mkQ J) (LinearMap.range M) := by
+    apply Submodule.map_mono
+    rintro y ⟨x, _hx, rfl⟩
+    exact ⟨x, rfl⟩
+  have hfin : Module.finrank K ↥(Submodule.map (Submodule.mkQ J) (Submodule.map M V))
+      ≤ Module.finrank K ↥(Submodule.map (Submodule.mkQ J) (LinearMap.range M)) :=
+    Submodule.finrank_mono hmono
+  omega

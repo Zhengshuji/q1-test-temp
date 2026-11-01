@@ -12,7 +12,11 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（19 个文件，`check_lean.sh` 全部退出码 0）
+## 机器验证的内容（31 个文件，`check_lean.sh` 全部退出码 0）
+
+> **陈述一致性**：每个声明的"对应命题 + 差异"登记在 [STATEMENT_MAP.md](STATEMENT_MAP.md)，
+> 由 `python tools/hygiene/audit_lean_statements.py` 机械检查（73 个声明 / 54 条登记 / 0 问题）。
+> **写 `[Lean]` 必须带这里的声明名**（CLAUDE §4 硬规则 6）。
 
 | 定理 | 内容 |
 |---|---|

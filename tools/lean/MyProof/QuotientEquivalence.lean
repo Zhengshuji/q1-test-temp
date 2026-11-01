@@ -79,3 +79,20 @@ theorem qe_well_defined (T : W →ₗ[K] W) (V Z S : Submodule K W)
     abel
   rw [hEq]
   exact hT ⟨s, hs, rfl⟩
+
+/-- **Theorem Q（陈述级）**：$\dim(TV+Z)=\dim(V+Z)$（左边是 $\lambda I-A$ 时的铅笔秩条件）
+$\iff$ 商铅笔的秩条件 $\dim\big((TV+Z)/S\big)=\dim\big((V+Z)/S\big)$（$=r+t$）。
+假设 $S\le V$、$S\le Z$（即 $S=V\cap Z$ 的必要条件）。 -/
+theorem qe_full (T : W →ₗ[K] W) (V Z S : Submodule K W) (hSZ : S ≤ Z) (hSV : S ≤ V) :
+    Module.finrank K ↥(Submodule.map T V ⊔ Z) = Module.finrank K ↥(V ⊔ Z)
+      ↔ Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (Submodule.map T V ⊔ Z))
+        = Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (V ⊔ Z)) := by
+  have h1 := qe_finrank T V Z S hSZ
+  have h2 : Module.finrank K ↥(V ⊔ Z)
+      = Module.finrank K ↥S
+        + Module.finrank K ↥(Submodule.map (Submodule.mkQ S) (V ⊔ Z)) := by
+    have h := qe_finrank_inter_add (V ⊔ Z) S
+    have hS : (V ⊔ Z) ⊓ S = S := inf_eq_right.mpr (le_trans hSV le_sup_left)
+    rw [hS] at h
+    omega
+  omega

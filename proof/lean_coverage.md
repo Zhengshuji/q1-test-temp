@@ -69,11 +69,33 @@
 
 | 文件 | 引理 | 对应命题 |
 |---|---|---|
-| `QuotientEquivalence.lean` | `qe_colspace` / `qe_finrank` / `qe_well_defined` | H.1（商等价）|
-| `RankBarrier.lean` | `rb_finrank_inter_add` / `rank_barrier` | F.1（秩屏障的内核）|
-| `D0Boundary.lean` | `d0_rank_nullity` / `d0_rank_iff` | H.3（$d=0$ 边界的内核）|
+| `QuotientEquivalence.lean` | `qe_colspace` / `qe_finrank` / `qe_well_defined` / **`qe_full`** | H.1（商等价）；`qe_full` 就是**陈述本身** |
+| `RankBarrier.lean` | `rb_finrank_inter_add` / `rank_barrier` / **`five_a_iff`** / **`rank_barrier_full`** | F.1 + $(5a)$ 的秩形式；`rank_barrier_full` 是 F.1 的**陈述本身** |
+| `D0Boundary.lean` | `d0_rank_nullity` / `d0_rank_iff` / **`d0_forall`** | H.3（$d=0$ 边界）；`d0_forall` 是**陈述本身** |
 
-`check_lean.sh`：**19 个文件全部 OK**（退出码 0）。
+`check_lean.sh`：**31 个文件全部 OK**（退出码 0）——本轮把此前**不在回归里**的 12 个 P 递归/$(3,1)$ 层文件也纳入了闸门。
+
+### 2.1 陈述一致性（回答"Lean 与命题是否同一句话"）
+
+新增 [tools/lean/STATEMENT_MAP.md](../tools/lean/STATEMENT_MAP.md)：**逐个 Lean 声明**登记
+"对应哪条命题 / 差异在哪（弱在哪、强在哪）"，并由
+[audit_lean_statements.py](../tools/hygiene/audit_lean_statements.py) 机械检查：
+**每个声明都登记了**、**每个登记都真实存在**、**每条都写了"对应"和"差异"**。
+
+当前：**73 个声明 / 54 条登记 / 0 问题**。
+
+> 这就是用户 2026-11-01 要求的"避免因 Lean 描述不一致而误判"的机制：
+> 今后 `[Lean]` 必须带**声明名**（CLAUDE §4 硬规则 6），而声明名必须能在 STATEMENT_MAP 里查到它的"差异"。
+
+### 2.2 已知的"描述差异"（必须记住，别误读）
+
+| 差异 | 影响 |
+|---|---|
+| 论文用**矩阵/秩**语言，Lean 用**子空间/维数**语言 | 共同前提；"矩阵行空间 = 相应子空间"未形式化（§0） |
+| `rank_barrier_full` 的 $r(\lambda)$ 写成 $\dim\pi_J(\operatorname{range}M)$ | 与"$\operatorname{rank}[\lambda I-A;C;CA]-j$"的等同是纸面一步 |
+| `qe_full` 的 $r+t$ 写成 $\dim((V+Z)/S)$ | 两者的相等是纸面维数记账 |
+| `d0_forall` 未形式化"无特征向量"这个说法 | 该说法是 $\lambda$ 的定义层 |
+| 单实例见证（R17A / R17Cert / G4） | **不是定理**，不能当 `[Lean]` 论证全称命题 |
 
 ---
 

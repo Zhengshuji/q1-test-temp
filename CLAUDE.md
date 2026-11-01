@@ -89,6 +89,10 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 3. 被推翻的命题进 `proof/refuted/`，**保留**陈述 + 反例 + 证书路径（不要删）。
 4. 新公式先自查：是不是恒等式？是不是只在 $n\le4$ / $\mathbb F_p$ 上成立？
 5. 小素数小规模实验**只能**筛掉假命题，不能确认公式。
+6. **`[Lean]` 必须可追溯到声明名**：写 `[Lean]` 时必须给出 [`tools/lean/STATEMENT_MAP.md`](tools/lean/STATEMENT_MAP.md)
+   里登记的**声明名**（只写文件名不算）；新增 Lean 声明必须在该表登记"对应命题 + 差异"，
+   否则 `audit_lean_statements.py` 报错。**Lean 证的是"内核"时，只能写 `[Lean 内核]` 并写明差在哪**，
+   不许把弱于命题的东西标成整条命题的 `[Lean]`。
 
 **对外部的三级映射**（专家 2026-11-01 §9.2 要求"说 verified 必须带级别"）：
 L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术验证（`[精确验证]`）、L3 = Lean（`[Lean]`）。
@@ -204,6 +208,8 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 
 ```bash
 python tools/hygiene/audit_layout.py                 # 布局/一致性审计（0 issue 才算干净）
+python tools/hygiene/audit_retractions.py             # 已撤回结论不得被正面引用
+python tools/hygiene/audit_lean_statements.py         # Lean 声明 ↔ 命题对照表（STATEMENT_MAP）一致
 python tools/hygiene/backup_before_edit.py <path>     # 覆盖前备份到 trash/
 python tools/ledger/c189_ledger.py                   # 账本：所有实例的公式判定
 python tools/p_algorithm/c195_P_q.py                 # P 的值

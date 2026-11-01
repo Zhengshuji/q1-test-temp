@@ -1,0 +1,134 @@
+# Lean 声明 ↔ 命题 对照表（statement map）
+
+> **为什么有这个文件**：`[Lean]` 这个等级只说明"某个 Lean 定理被机器检查通过"，**不说明它和论文里的那句话是同一句话**。
+> 2026-11-01 用户的要求：**确保 Lean 与命题描述一致，避免因描述不一致而误判**。
+> 本文件逐条登记每个 Lean 声明对应哪条命题、以及**差在哪**；`tools/hygiene/audit_lean_statements.py` 会检查
+> "每个 Lean 声明都在本表里"且"本表登记的声明都真实存在"。
+>
+> 读法：**对应** = 它证的是哪句话；**差异** = Lean 的陈述比那句话**弱/强在哪**（写"无"表示逐项对应）。
+
+---
+
+## 0. 共同约定（很重要）
+
+论文用**矩阵/秩**语言（$\operatorname{rank}[L;CA;C]$、$\det$），Lean 用**子空间/维数**语言
+（`Submodule`、`Module.finrank`、`Submodule.map`、`Submodule.mkQ`）。两者之间的翻译：
+
+| 论文 | Lean |
+|---|---|
+| $\operatorname{row}\mathcal L$ | 子空间 $V\le E$（**作为参数给入**，不由矩阵构造）|
+| $\operatorname{row}[L;CA;C]$ | $V\sqcup J$ |
+| 秩 | `Module.finrank K ↥·` |
+| $(\lambda I-A)\mathcal V$ | `Submodule.map (lam • 1 - A) V` |
+| $\pi_J$ | `Submodule.mkQ J` |
+| $S=Z\cap V$ | 假设 `S ≤ Z`、`S ≤ V`（**交的等式本身不作为假设**，见各条"差异"）|
+
+> 因此："论文里的 $\operatorname{rank}[\cdots]$"在 Lean 里必须**先**换成 $V$、$J$ 两个子空间；
+> 这个替换是**定义性**的（行空间 = 行向量张成的子空间），但没有在 Lean 里作为定理出现——
+> 它是本项目所有 Lean 结果的**共同前提**。若以后要把矩阵真的接进来，需要补一条
+> "矩阵的行空间 = 相应子空间"的桥。
+
+---
+
+## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
+
+### A3sem.lean —— 支撑 A.1（$q=\rho+c$）与 D.2 的维数记账
+
+- `finrank_inter_add_finrank_map_mkQ` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$。**对应**：A.1 的全部内容（正合列 $0\to V\cap J\to V\to\pi V\to0$）。**差异**：无。
+- `finrank_map_mkQ` — $\dim(T/B)=\dim T-\dim(T\sqcap B)$。**对应**：A.1 的推论形式。**差异**：无。
+- `finrank_TS_and_phi` — $k=\dim T_S$、$\ell=\dim\phi(S)$ 的统一公式。**对应**：A3 语义层（TASKS 的 $k,\ell$ 定义）。**差异**：无。
+- `inf_sup_of_le` — 模律 $(P\sqcup S)\sqcap G=(P\sqcap G)\sqcup S$（$S\le G$）。**对应**：D.2 的格论步骤。**差异**：无。
+- `dim_TS_inter_BS_add` — $\dim(T_S\cap B_S)+\dim\phi(S)=\dim T_S$（加性形式）。**对应**：TASKS 的语义恒等式。**差异**：右边的 $\phi(S)$ 用商-商表示，未与 $(A(S)+G)/G$ 显式等同（那步是纸面）。
+- `dim_TS_inter_BS_sub` — 同一恒等式的减法形式。**对应**：同上。**差异**：同上。
+- `finrank_quotQuot` — $\dim((M/S)/(G/S))=\dim(M/G)$。**对应**：D.2/语义恒等式的桥梁。**差异**：无。
+- `finrank_map_mkQ_add` — $\dim(A(S)+G)-\dim G=\ell$。**对应**：A3 的 $\ell$ 语义形式（D-5）。**差异**：无。
+
+### QuotientEquivalence.lean —— H.1（商等价）
+
+- `qe_finrank_inter_add` — 同 A3sem 的第一条（自包含复制）。**对应**：A.1/H.1 的公共维数工具。**差异**：无。
+- `qe_colspace` — $(TV+Z)/S=TV/S+Z/S$。**对应**：H.1 证明的第 2 步。**差异**：无。
+- `qe_finrank` — $\dim(TV+Z)=\dim S+\dim((TV+Z)/S)$（$S\le Z$）。**对应**：H.1 证明的第 4 步（$h_\Theta=s+r+t$）。**差异**：只要 $S\le Z$，不要求 $S=V\cap Z$。
+- `qe_well_defined` — $T(S)\le Z$ ⟹ 换代表元只把 $T(v)$ 改动一个 $Z$ 的元素。**对应**：H.1 的 $(A)$ 假设那一步。**差异**：无。
+- `qe_full` — $\dim(TV+Z)=\dim(V+Z)\iff\dim((TV+Z)/S)=\dim((V+Z)/S)$。**对应**：**H.1 的陈述本身**（两边都用 dim 写）。**差异**：把"$r+t$"写成 $\dim((V+Z)/S)$；二者的相等（$=r+t$）是纸面的维数记账。
+
+### RankBarrier.lean —— F.1（秩屏障）
+
+- `rb_finrank_inter_add` — 同 A3sem（自包含复制）。**对应**：维数工具。**差异**：无。
+- `rank_barrier` — $\dim(VM+J)\le j+\dim\pi_J(\operatorname{range}M)$。**对应**：F.1 证明的**线性代数内核**。**差异**：**弱于 F.1**——没有 $(5b)$ 假设、没有 $\rho$。
+- `five_a_iff` — $\dim(AV+V+J)=\dim(V+J)\iff AV\le V+J$。**对应**：$(5a)$ 的子空间形式（$\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]$）。**差异**：无（矩阵→子空间的翻译见 §0）。
+- `rank_barrier_full` — $(5b)$ 成立（$\dim(VM+J)=\dim(V+J)$）⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$。**对应**：**F.1 的陈述本身**。**差异**：$r(\lambda)$ 写成 $\dim\pi_J(\operatorname{range}M)$，未与"$\operatorname{rank}[\lambda I-A;C;CA]-j$"显式等同（纸面一步）。
+
+### D0Boundary.lean —— H.3（$d=0$ 边界）
+
+- `d0_rank_nullity` — $\dim T(V)+\dim(V\cap\ker T)=\dim V$。**对应**：H.3 证明的秩-零化度。**差异**：无。
+- `d0_rank_iff` — $\dim T(V)=\dim V\iff V\cap\ker T=\bot$。**对应**：H.3 的"$(S)\iff V\cap\ker(\lambda I-A)=0$"**逐 λ**。**差异**：无。
+- `d0_forall` — 对**所有** $\lambda$ 的上式。**对应**：H.3 的 $\forall\lambda$ 版本。**差异**：未把"$\forall\lambda$ 无特征向量"这一说法形式化（那是 $\lambda$ 的定义层，属纸面）。
+
+### 其余 MyProof 文件（支撑性/见证）
+
+- `ker_caz_eq`（CoreLemma.lean）— $\ker(CAZ)=Z\cap\ker[C;CA]$。**对应**：dec_q_existsR 引理 1 的 $\ker$ 部分（G.1 的编码）。**差异**：无（该引理的另一半"左逆 ⟹ 单射"在 ExistsRLemmas）。
+- `injective_of_left_inverse`（ExistsRLemmas.lean）— 左逆 ⟹ 单射。**对应**：G.1 引理 2 的一半。**差异**：不含量词消去/次数界。
+- `finrank_range_eq_of_left_inverse`（ExistsRLemmas.lean）— 左逆 ⟹ $\operatorname{rank}P=\dim V$。**对应**：G.1 引理 2 的秩部分。**差异**：同上。
+- `mapQ_not_injective`（A2.lean）— 核障碍（$\ker C\ne0$ 时 $\mathrm{mkQ}$ 不单射）。**对应**：A2 命题 1（核障碍）。**差异**：是命题的一步。
+- `polyOf_of_vanishing`（A2prop3.lean）— 多项式在子空间上恒零的构造。**对应**：A2 命题 3。**差异**：是命题的一步。
+- `polyOf_natDegree_pos`（A2prop3.lean）— 同上（次数 $>0$）。**对应**：A2 命题 3。**差异**：是命题的一步。
+- `exists_eval_eq_zero`（A2root.lean）— $\mathbb C$ 上次数 $\ge1$ 的多项式有根。**对应**：A2 的代数核心。**差异**：无。
+- `finrank_le_of_le`（A3.lean）— 子空间包含的维数单调性。**对应**：A3 的 $k\le r$ 剪枝。**差异**：无。
+- `finrank_map_le_finrank`（A3.lean）— 像的维数 $\le$ 原像。**对应**：同上。**差异**：无。
+- `range_mkQ_comp` / `ker_mkQ_comp` / `finrank_comap_subtype` / `finrank_inter_add_finrank_map_mkQ`（A3id.lean）— 商映射的像/核与 comap 的维数恒等式。**对应**：A3 的语义层工具。**差异**：无。
+- `g4_real_zero` / `g4_complex_nonzero_witness` / `g4_counterexample`（G4.lean）— $\mathbb R$ 上无解但 $\mathbb C$ 上有解的显式例。**对应**：A2 §21 的 G4 反例（实/复差别）。**差异**：单实例见证。
+- `range_coprod_eq`（QuotientPencil.lean）— 余积的像。**对应**：商铅笔恒等式第一步。**差异**：是那一步的一半。
+- `R17_A_witness` / `R17_Z_rank` / `R17_det_witness`（R17A.lean）— R17 见证的 $(A)$ 与秩。**对应**：支1 的 R17 见证。**差异**：单实例见证，不是定理。
+- `cert_t2` / `cert_t1`（R17Cert.lean）— R17 的左逆证书（两个 $t$ 值）。**对应**：G.1 的实例验证。**差异**：单实例。
+- `theoremC_endomorphism`（TheoremC.lean）— 端同态的核心。**对应**：Theorem C。**差异**：核心一步。
+- `theoremD_dim_lt` / `theoremD_dim_eq`（TheoremD.lean）— 维数障碍两分支。**对应**：Theorem D（$q>t$）。**差异**：无。
+- `theoremE`（TheoremE.lean）— Theorem E。**对应**：Theorem E。**差异**：核心一步。
+
+---
+
+## 2. `tools/lean/`（P 递归与 $(3,1)$ 层，`check_lean.sh` 第 2 组）
+
+### PRecursion.lean —— D.2 的 $(\ge)$ 半
+
+- `finrank_map_mkQ_add` — 同 A3sem 的 $\ell$ 公式（此文件内的独立副本）。**对应**：D.2 的维数工具。**差异**：无。
+- `dim_lower_quotient` — $T\le U$、$T\le M$ ⟹ $\dim T+\dim\pi U\le\dim U$。**对应**：D.2 的 $(\ge)$ 半。**差异**：无。
+- `bot_admissible` — 递归基。**对应**：D.2 的基例。**差异**：无。
+- `admissible_image` — 可行性下降。**对应**：D.2 的 $(\ge)$ 方向。**差异**：无。
+- `exists_section` — 商的线性截面。**对应**：D.2 的 $(\le)$ 构造。**差异**：无。
+- `section_image` — 提升副本的维数/交。**对应**：D.2 的 $(\le)$ 构造。**差异**：无。
+
+### PRecursionLift / Sigma / SigmaRange / SigmaPoint / Step / Lin / Induced
+
+- `lift_admissible`（PRecursionLift.lean）— 构造步。**对应**：D.2 的 $(\le)$。**差异**：无。
+- `exists_lift_of_range_le`（PRecursionSigma.lean）— $\sigma$ 存在性的通用核心。**对应**：D.2 的 $\sigma$ 存在性（区间包含形式）。**差异**：**弱于**D.2——未解包 level-1 可行性得到那个区间包含。
+- `exists_mem_eq_mkQ_of_mem_sup` / `class_mem_range_of_mem_sup` / `range_le_of_forall_mem_sup`（PRecursionSigmaRange.lean）— 区间包含的实质。**对应**：$\sigma$ 存在性的最后一步。**差异**：无。
+- `exists_correction_pointwise`（PRecursionSigmaPoint.lean）— $\sigma$ 的逐点校正。**对应**：$\sigma$ 存在性（逐点版）。**差异**：**弱于**线性版（线性化未做）。
+- `step_le`（PRecursionStep.lean）— 一步递归的 $(\le)$ 半（无 $\sigma$）。**对应**：D.2 的 $(\le)$。**差异**：无 $\sigma$ 的自由度。
+- `exists_sigma`（PRecursionLin.lean）— $\sigma$ 存在性（线性版，完整）。**对应**：D.2 的 $(\le)$ 的最后缺口。**差异**：无。
+- `inducedQuotient_mkQ` / `inducedQuotient_map_T_le`（PRecursionInduced.lean）— level-1 映射良定义。**对应**：D.2 的 $\Phi'$。**差异**：无。
+
+### PVal.lean —— $P$ 的形式化
+
+- `Pval_exists` / `Pval_spec` / `Pval_min` / `Pval_le` — $P$ 的定义（`Nat.find`）与接口。**对应**：E.1 的 $P$（最小维数）。**差异**：**只在"可行集非空"的前提下**（`Nat.find` 的语义），空集情形是纸面。
+
+### Perturbation.lean —— $(3,1)$ 层 C.2/C.3 的 Lean 支撑
+
+- `perturb_eq_of_mem_ker` / `perturb_eigen_of_mem_ker` / `exists_eigenvector_forall_s` / `perturb2_eigen_of_mem_ker` — 秩一/秩二扰动在 $\ker\varphi$ 上不动。**对应**：C.2（$\mu=1$）与 C.3（$\mu=2$）的核心引理。**差异**：**只是引理**；判据本身（$T$ 有没有落在某子空间里的特征向量）仍是纸面。
+
+### QuadraticMu2.lean —— C.3 的二次式
+
+- `quad_det` — $\det[z,Dz]=a^2s+a(u-c)y-by^2$。**对应**：C.3 的显式二次式。**差异**：无。
+- `quad_exists_ne_zero` — 该二次式不恒为零。**对应**：C.3 的"非恒零"一步。**差异**：无。
+
+### Theorem12.lean —— C.4 的因式分解
+
+- `smul_sub_mul_transpose` / `det_smul_sub_mul_transpose` / `det_smul_sub_mul_transpose_eq_zero` — $\det(\lambda\bullet U-UT^{\mathsf T})=\det U\cdot\det(\lambda I-T^{\mathsf T})$。**对应**：定理 12（$\mu=0$ 通道恒不可行）的因式分解。**差异**：定理 12 的其余步骤纸面。
+
+---
+
+## 3. 使用规则（写进 CLAUDE 之前先按这个执行）
+
+1. 文档里写 `[Lean]` 时，**必须**同时给出本表里的声明名（不许只写文件名）；
+2. 若某个命题只有"内核"被 Lean（本表"差异"列不写"无"），文档里**不得**把它写成 `[Lean]` 全称，
+   只能写 `[Lean 内核]` 并注明差异；
+3. 新增 Lean 声明 → 必须在本表加一行，否则 `audit_lean_statements.py` 报错。
