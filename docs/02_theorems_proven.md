@@ -282,3 +282,26 @@ $\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b
 (iii) 这**只覆盖固定 $U$**——$\exists U$（Grassmannian 上的搜索）仍未知，那才是 $q1$ 本体。
 引文：Kaltofen–Krishnamoorthy–Saunders (1987) 的并行 Hermite/Smith 算法；Storjohann–Labahn (1997) 的多项式矩阵 Smith 形 Las Vegas 算法。
 
+## K. $r=2$ 的可分解性：三段"自动"（2026-11-01）
+
+$E=\mathbb C^m$、$N=\binom m2$、$K\subseteq\Lambda^2E$、$\ell=\dim K$；$p$ 可分解 $\iff\operatorname{rank}M(p)\le2$。
+
+**K.1** $m=3$：每个非零双向量都可分解（$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$）。[已证-纸面]
+
+**K.2** $m=4$ 且 $\ell\ge2$：$q|_K$ 是 $\ge2$ 元二次型，$\mathbb C$ 上必有非零零点 ⟹ 必有可分解元；
+$\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20]
+
+**K.3** $\ell\ge N-(2m-4)$：必有可分解元（由 $\mathbb P(K)$ 投影的维数计数）。[已证-纸面]
+
+**推论**：$m\le4$ 或 $\ell$ 大时"可分解性"**不构成障碍** ⟹ $r=2$ 的难度只能来自
+可容许性的开条件（$U_p\cap B=0$）与 $\exists S$；$m\ge5,\ell\le3$ 时才是真约束（判定算法见 K.4）。
+
+**K.4**（算法，$m\ge5$、$\ell\le3$）：$\ell=2$ 用 5 个一元二次式的 gcd；$\ell=3$ 用 $(x,y,z)^s\subseteq I$ 的理想成员判定
+（可靠 NO）加有理点（可靠 YES），都不是则"未决"。
+**等级**：[精确验证]（可靠性核对：65 True / 43 False / 0 未决，无"说谎"情形）。
+**位置**：[proof/bivector_r2](../proof/bivector_r2/README.md)。
+
+**实例观察**：构造的 $n=9,p=2,q=4,s=1$ 实例上 $\dim K=6$、加线性可容许后 $\dim K'=2$，
+可分解点在**二次扩张**里（gcd 次数 2、无有理根），有理格点枚举 720 个可容许 $U$ 一个也没命中
+⟹ "$\exists$ 可容许 $U$"的精确判定不能只靠有理搜索（CLAUDE §7.12 的又一实例）。
+
