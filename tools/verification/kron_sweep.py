@@ -28,6 +28,15 @@ from find_layer_instance import make_instance  # noqa: E402
 F = Fraction
 
 
+def _pow(A, k):
+    """A^k（k>=1）。"""
+    n = len(A)
+    R = [row[:] for row in A]
+    for _ in range(k - 1):
+        R = LQ.mul(R, A)
+    return R
+
+
 def rho_c(L, A, C):
     CA = LQ.mul(C, A)
     J = LQ.stack(C, CA)
@@ -46,6 +55,11 @@ def sweep(n_seeds=30, n=6, trials=4):
         except Exception:
             continue
         cands = []
+        # 可观性链：[C; CA; ...; CA^{k-1}]（对每个 k）—— 由构造已知 (5b) 自动成立的自然族
+        CAk = [row[:] for row in C]
+        for k in range(1, n + 1):
+            cands.append([row[:] for row in CAk])
+            CAk = CAk + LQ.mul(C, _pow(A, k))
         try:
             cands += list(OP.candidate_Ls(A, C, L0, n_extra=1, trials=trials, seed=seed))
         except AssertionError:
@@ -89,10 +103,11 @@ def dump(rows, path):
 
 def main():
     n_seeds = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-    allrows, feas = sweep(n_seeds)
-    out = os.path.join(_ROOT, 'workspace', 'kronecker', 'data', f'sweep_{n_seeds}seeds.tsv')
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+    allrows, feas = sweep(n_seeds, n=n)
+    out = os.path.join(_ROOT, 'workspace', 'kronecker', 'data', f'sweep_n{n}_{n_seeds}seeds.tsv')
     dump(allrows, out)
-    print(f'\n扫描 {n_seeds} 个实例：共 {len(allrows)} 个合法铅笔，其中可行 {len(feas)} 个。')
+    print(f'\n扫描 n={n} 的 {n_seeds} 个实例：共 {len(allrows)} 个合法铅笔，其中可行 {len(feas)} 个。')
     print('可行铅笔（(5b) 成立）的 (rho,c,q) 与型：')
     for r in feas:
         k = r['kron']

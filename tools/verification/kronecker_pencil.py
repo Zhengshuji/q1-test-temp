@@ -129,20 +129,29 @@ def _indices_from_dims(dims):
     return sorted(out, reverse=True)
 
 
-def minimal_indices(P0, P1, max_degree=None):
-    """右最小指标；若未稳定则返回 (indices, False)。"""
+def minimal_indices(P0, P1, r=None, max_degree=None):
+    r"""右最小指标的**自适应**计算：逐步加大次数 $d$，直到 $k_d=n-r$（全部指标已出现）。
+
+    $r$ = normal rank（不给就现算）。返回 `(indices, stable)`。
+    """
     m = len(P0)
     n = len(P0[0]) if m else 0
-    D = max_degree if max_degree is not None else max(2, m + n + 1)
-    dims = _kernel_dims(P0, P1, D)
-    # 稳定性：k_d = n_d - n_{d-1} 已稳定（不再增长）
-    if len(dims) >= 3:
-        k1 = dims[-1] - dims[-2]
-        k2 = dims[-2] - dims[-3]
-        stable = (k1 == k2)
-    else:
-        stable = True
-    return _indices_from_dims(dims), stable
+    if r is None:
+        r = normal_rank(P0, P1)
+    total = n - r
+    if total == 0:
+        return [], True
+    Dmax = max_degree if max_degree is not None else max(6, n + 2)
+    dims = []
+    prev = 0
+    for d in range(Dmax + 1):
+        nd = _kernel_dims(P0, P1, d)[-1]   # 只算到 d（小规模，够快）
+        dims.append(nd)
+        kd = nd - prev
+        prev = nd
+        if kd == total:                    # 全部指标已出现 ⟹ 稳定
+            return _indices_from_dims(dims), True
+    return _indices_from_dims(dims), False
 
 
 def transpose(M):
@@ -164,8 +173,8 @@ def pencil_kronecker(P0, P1, max_degree=None):
     inv_rev = smith_invariants_of_pencil(P1, P0)
     infinite = [dict(degree=pdeg(d), poly=[str(x) for x in d]) for d in inv_rev if not _pzero(d)]
 
-    eta, eta_ok = minimal_indices(P0, P1, max_degree)
-    eps, eps_ok = minimal_indices(transpose(P0), transpose(P1), max_degree)
+    eta, eta_ok = minimal_indices(P0, P1, r, max_degree)
+    eps, eps_ok = minimal_indices(transpose(P0), transpose(P1), r, max_degree)
 
     assert len(eta) == n - r, f'右最小指标个数 {len(eta)} != n-r = {n - r}'
     assert len(eps) == m - r, f'左最小指标个数 {len(eps)} != m-r = {m - r}'
