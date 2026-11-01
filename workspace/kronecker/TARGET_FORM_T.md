@@ -58,8 +58,12 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
   故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后对次数归纳。
   **精确验证 150/150**（$n=6,7,8$）。
   ⟹ 这一条**不是猜想**，是定理；它与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾（那条没有 $Q_L$ 的分块结构）。
-- **T4-b（无穷因子受限）**：$d_\infty$ 是否被 $(\rho,c,q,p)$ 界住？现有样本 $d_\infty\in\{0,1\}$。
-- **T4-c（左侧下界）**：$\sum_j\varepsilon_j\ge$ 某个由 $(\rho,c)$ 决定的量？现有样本 $4,5,6$。
+- **T4-b（无穷因子受限）**：**猜测 $d_\infty=h-\operatorname{rank}L$**（即无穷部分全是 1 次因子）。
+  一般铅笔只有 $d_\infty\ge h-\operatorname{rank}Q_1$；样本里**取等**（103/103）。
+  等价说法：$\ker L=N$（$N$ 为常值零空间）。**未证**。
+- **T4-c（左侧）**：注意由 B.6 有 $\sum\varepsilon=h-d_\infty$，所以 T4-c **等价于** T4-b
+  （一旦 $d_\infty=h-\operatorname{rank}L$ 成立，左侧和就被钉死为 $\operatorname{rank}L$）。
+  因此真正独立的猜想只有 **T4-b**。
 
 ## 判定"成功"的标准
 

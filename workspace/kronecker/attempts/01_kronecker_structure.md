@@ -84,7 +84,16 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
   见 README §4.7 的证明），sweep 得到 **101 个可行铅笔**，$(\rho,c)$ 覆盖 $(0,1)$ 到 $(5,2)$；
 - **可行且右指标非零者：0 个** ⟹ 猜想 T4-a 在 101 个样本上未被推翻，但仍**不是证明**。
 
-**未做**：T4-a 的证明（需用 $Q_L$ 分块结构 + $(5a)$）；$d_\infty$ 的界（T4-b）；左侧下界（T4-c）。
+**新增（第六轮）：T4-a 已升级为定理；T4-b 有了定量猜想**
+
+- **B.6**（[proof/kron_null_module](../../../proof/kron_null_module/README.md)）：$(5a)\Rightarrow$ 右最小指标全为 0
+  —— [已证-纸面] + [精确验证 150/150]；
+- [kron_dinfty_stats.py](../../../tools/verification/kron_dinfty_stats.py)：103 个可行铅笔上
+  恒等式 103/103 ✓、$d_\infty=0\iff\operatorname{rank}L=h$ 103/103 ✓、B.6 103/103 ✓；
+  且**全部满足 $d_\infty=h-\operatorname{rank}L$**（一般铅笔只有 $\ge$）⟹ **T4-b 猜想**：无穷部分全是 1 次因子；
+- 由 B.6，$\sum\varepsilon=h-d_\infty$ ⟹ T4-c 与 T4-b **等价**，独立的猜想只剩 T4-b。
+
+**未做**：T4-b 的证明（需要 $\ker L$ 上的链结构分析）。
 
 ## 最终结论
 

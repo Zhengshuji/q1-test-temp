@@ -146,6 +146,28 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),\qq
 证明要点：按 $\lambda$ 的幂展开，最高次系数 $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，
 由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量，再对次数归纳。
 
+
+### 4.8 可行样本的 $d_\infty$ 与左指标（T4-b / T4-c 的现状）
+
+脚本 [kron_dinfty_stats.py](../../tools/verification/kron_dinfty_stats.py)，**103 个**可行铅笔（$n=6,7,8$）：
+
+| 检验 | 结果 |
+|---|---|
+| 恒等式 $\sum\eta+\sum\varepsilon+d_\infty=h$ | **103/103 ✓** |
+| $d_\infty=0\iff\operatorname{rank}L=h$ | **103/103 ✓** |
+| B.6（$\sum\eta=0$）| **103/103 ✓** |
+
+$d_\infty$ 的分布：$(\rho,c)=(0,1)$ 有 72 个（其中 9 个 $d_\infty=1$），其余组全部 $d_\infty=0$；
+$(h,\operatorname{rank}L,d_\infty)$ 的组合只有 $\{(1,1,0),(2,2,0),(2,1,1),(6,6,0),(3,3,0),(4,4,0),(7,7,0)\}$
+—— 即**全部满足 $d_\infty=h-\operatorname{rank}L$**。
+
+**一般铅笔的界**：$d_\infty\ge h-\operatorname{rank}Q_1$（每个无穷初等因子至少贡献 1 次），
+$Q_1=[L;0;0]$ 故 $\operatorname{rank}Q_1=\operatorname{rank}L$。样本里**取等** ⟹ 观测器铅笔的
+**无穷部分全是 1 次因子**（在 $\infty$ 处没有 Jordan 块）。
+
+**这仍是猜想**（103/103 是证据）：证明需要对 $\ker L$ 上的链结构做分析
+（"$\ker L=N$ ⟺ 无 2 次以上的无穷因子"）。
+
 ## 5. 下一步
 
 - 把 $\mathcal V$ 的族扩大（非 A-不变的、只满足 $(5a)$ 的、$\rho$ 更大的）；
