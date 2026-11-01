@@ -37,6 +37,13 @@ $$\boxed{\ \sum_i\eta_i+\sum_j\varepsilon_j+d_\infty=h\ }$$
 | seed 1010 | 4 | $(3,1)$ | 5 | $[0]$ | $[4]$ | 1 | $5$ ✓ |
 | seed 1010 | 5 | $(3,2)$ | 5 | $[0]$ | $[4,1]$ | 1 | $5$ ✓ |
 
+## 第 3.5 条（归一化，已判定）
+
+**结构陈述必须以原始 $Q_L$ 为对象。** 层坐标/商铅笔与原铅笔的关系已核对为
+$$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
+即**行空间的商（压缩）**，不是严格/幺模等价；Kronecker 不变量**不能**搬（例：$\varepsilon=[4]$ 在商铅笔里变成 $\eta=[3]$）。
+证据：[kron_layer_relation.py](../../tools/verification/kron_layer_relation.py)、[README §4.6](README.md)。
+
 ## 第 4 条（**猜想**，本项目的目标）
 
 > **猜想 T4**：观测器结构对三元组 $\bigl(\{\eta_i\},\{\varepsilon_j\},d_\infty\bigr)$ 施加了

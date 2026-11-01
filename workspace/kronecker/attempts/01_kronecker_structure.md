@@ -71,7 +71,14 @@
 **改正后的公式**（专家 §3）：$\sum\eta+\sum\varepsilon+\sum\deg\gamma_k=r$；$(5b)$ 型下为
 $\sum\eta+\sum\varepsilon+d_\infty=r$（已在全部可行样本上核对 ✓）。
 
-**未做**："目标形式 T"的不等式猜想；跨维度的可行样本；反例搜索。
+**新增（同一日，第四轮）：归一化问题已有答案**
+
+[kron_layer_relation.py](../../../tools/verification/kron_layer_relation.py) 核对
+$\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ 全过），
+但 Kronecker 数据不同（例如可行样本里 $\varepsilon=[4]$ 变成商铅笔的 $\eta=[3]$）⟹
+**商化是压缩，不是等价**，不变量不能搬；结构陈述要在原始 $Q_L$ 上写。
+
+**未做**：跨维度可行样本；T4-a/b/c 的检验；反例搜索。
 
 ## 最终结论
 

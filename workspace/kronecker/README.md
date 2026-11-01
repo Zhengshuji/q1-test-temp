@@ -93,6 +93,31 @@ $(\{\eta_i\},\{\varepsilon_j\},d_\infty)$。
 **[TARGET_FORM_T.md](TARGET_FORM_T.md)**：按专家 §6 的模板写的暂定目标形式——
 第 1–3 条是铅笔理论的一般事实（含已核对的恒等式），**第 4 条才是猜想**（右指标是否为 0 / $d_\infty$ 是否有界 / 左侧下界）。
 
+
+### 4.6 归一化问题的答案（专家 §5）：商铅笔是**压缩**，不是等价
+
+脚本 [kron_layer_relation.py](../../tools/verification/kron_layer_relation.py) 同时构造
+**原始** $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 与 **商铅笔** $Q_{\rm quot}(\lambda)=\lambda\Pi-\Pi T$（docs/02 B.1 的对象），
+逐点核对秩恒等式并比较 Kronecker 数据。
+
+**秩恒等式成立**（17 个有理 $\lambda$，两个实例）：
+$$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),\qquad j=\dim\mathcal J .$$
+
+**但 Kronecker 数据不能被"平移 $j$"解释**：
+
+| 实例 | 铅笔 | shape | rank | $\eta$ | $\varepsilon$ | 有限因子次数 |
+|---|---|---|---|---|---|---|
+| seed 1002（$(5b)$ ✗）| 原始 | $6\times6$ | 4 | $[0,0]$ | $[1,0]$ | $[0,0,0,3]$ |
+| | 商 | $4\times5$ | 3 | $[1,0]$ | $[0]$ | $[0,0,2]$ |
+| seed 1010（$(5b)$ ✓）| 原始 | $6\times6$ | 5 | $[0]$ | $[4]$ | 全零 |
+| | 商 | $4\times4$ | 3 | $[3]$ | $[0]$ | 全零 |
+
+**观察**：商化把**左指标搬成右指标**并改变次数（$\varepsilon=[4]$ 变成 $\eta=[3]$）。
+
+**结论**：原始 → 商是**行空间的商/压缩**（把 $\mathcal J$ 部分删掉），**不是**严格等价、也不是幺模等价
+⟹ 由专家 §5 的三分法，**Kronecker 不变量不能从层坐标搬回原始铅笔**。
+所以结构陈述（TARGET_FORM_T 第 4 条）必须以**原始 $Q_L$** 为对象写。
+
 ## 5. 下一步
 
 - 把 $\mathcal V$ 的族扩大（非 A-不变的、只满足 $(5a)$ 的、$\rho$ 更大的）；
