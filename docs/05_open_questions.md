@@ -33,6 +33,24 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 ---
 
+### 专家复核 2026-11-01 的补充（针对 Q1）
+
+> 完整记录：[workspace/expert_review_2026-11-01/README.md](../workspace/expert_review_2026-11-01/README.md)。
+> 原文 §1/§9/§12/§13。
+
+1. **目标类**：首要目标是 **$\exists\mathbb R$-completeness**（不是 NP-hardness 本身；$\mathrm{NP}\subseteq\exists\mathbb R$）。
+   上界 $\mathrm{DEC}(q)\in\exists\mathbb R$ 已有，但**编码规模三项未证**（约束条数、系数比特长、多项式表示）——见 G.1 待补。
+2. **DEC 与 MIN 必须分开**：$\mathrm{MIN}(k)\iff\bigvee_{q\le k}\mathrm{DEC}(q)$；P2 的无间隙性质只对 $(A)$，
+   **不含** $(S)$ ⟹ **不能**假设 $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$，**不能二分**，$\mathrm{DEC}(q)\not\iff\mathrm{MIN}(q)$。
+3. **"$\rho_{ci}$ 可算"不推出"该层可多项式判定"**：需要
+   (i) 证明可行参数集是仿射空间或其**非空 Zariski 开子集**（后者在无限域上稠密）；
+   (ii) 显式构造被测试的多项式（$\gcd$ 条件用 resultant/subresultant）；
+   (iii) 注意 **PIT 本身不自动是多项式时间**（算术电路上的确定性 PIT 未知）。
+4. **中间层 $0<\rho<d$ 是真正的开放数学**：建议走 **Kronecker 标准形 / 最小指标 / 不变子空间** 的结构路线，
+   而不是继续行列式展开。
+5. **硬度归约**：rank 保持条件**不是闭条件**（含非零条件），须按**半代数**处理；
+   先研究 Liu（arXiv:2610.00390，SOF 的 $\exists\mathbb R$-completeness）的算术编码，再改造。
+
 ## Q2 · $\sigma$ 存在性的 Lean 化
 
 [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) 的 $({\le})$ 用到 $\sigma$ 存在性（纸面已证）。

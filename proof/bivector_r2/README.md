@@ -19,7 +19,10 @@ $$\boxed{\ \text{可分解性在 }r=2\text{ 的"大半"情形里是自动的 ⟹
 
 ## 1. 设定
 
-$E=\mathbb C^m$，$N=\binom m2$，$K\subseteq\Lambda^2E$ 线性，$\ell=\dim K$。
+$E=\mathbb C^m$，$N=\binom m2$，$K\subseteq\Lambda^2E$ **复线性**子空间，$\ell=\dim K$。
+
+> **实/复说明（专家 2026-11-01 §3.3）**：下面的"必有可分解元"全部是**复**意义（$E=\mathbb C^m$）。
+> 若最终要求**实**观测器，射影维数定理只保证复交点，需要额外的实点论证——这是**独立缺口**，不在本文覆盖内。
 $p\in\Lambda^2E$ 对应斜对称矩阵 $M(p)$；$p$ 可分解 $\iff\operatorname{rank}M(p)\le2$ $\iff$ 全部 $4\times4$ 主 Pfaffian 为零。
 $\mathrm{Gr}(2,m)\subset\mathbb P^{N-1}$ 的维数是 $2m-4$。
 

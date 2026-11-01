@@ -130,3 +130,12 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 
 **用法**：Noferini–Van Dooren Lemma 5.2 已写入 [proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md) 的路线 A；
 其余为待读。**注意**：专家提醒 matroid 可实现性**不直接**给出 DEC(q) 的硬度（须保持铅笔结构）。
+
+## 2026-11-01/02（专家提供，待我们自行检索核对）
+
+| 日期 | 查询 | 命中 | 备注 |
+|---|---|---|---|
+| 2026-11-01 | static output feedback stabilization complexity | Liu, arXiv:2610.00390（$\exists\mathbb R$-complete）| 专家引用；我们**尚未**独立读全文 |
+| 2026-11-01 | static output feedback NP-hard | Löfberg, arXiv:2609.16886 | 专家引用；已在 docs/07 §9 登记 |
+
+**待办**：读全文、写 `literature/notes/` 摘要、在 `docs/03` 登记引用点。

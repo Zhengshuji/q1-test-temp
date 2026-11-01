@@ -1,5 +1,23 @@
 # 项目现状（一页纸）
 
+> ## 最新：专家复核（2026-11-01）与下一周期计划
+
+> 专家对 [REPORT_2026-11-01_EN.md](workspace/for_expert/REPORT_2026-11-01_EN.md) 给了完整回复，记录在
+> [workspace/expert_review_2026-11-01/README.md](workspace/expert_review_2026-11-01/README.md)。要点：
+>
+> 1. **方向认可**；措辞改为"刻画由文献完成，剩余主要问题是**该刻画导出的固定阶可行性问题的复杂度**"。
+> 2. **目标类 = $\exists\mathbb R$-completeness**（不是 NP-hardness 本身）。G.1 需补**编码规模三项**。
+> 3. **停止无差别 Lean 化**：只形式化关键依赖（B.2、H.1/H.2、G.1 的代数引理）；
+>    J/K.1/K.3 的 Lean **暂缓**（专家 Q4.3）。
+> 4. **K.3 是复版本**（射影维数定理只给复交点）；实版本是独立缺口——已在 docs/02 与 bivector_r2 标注。
+> 5. **$c_0\ne q_0$**：恒等式未证（$\min(f+g)\ne\min f+\min g$）——A.2 已标注为项目内参数。
+> 6. **DEC vs MIN 分开**；不能假设阶单调、不能二分。
+> 7. 下一周期三条工作线：**A 最小秩层（$\rho=\rho_{ci}$）**、**B 中间层 Kronecker 结构**、**C 硬度归约**；
+>    优先级 A = B > C；Lean 只做维护。
+> 8. 新文献入库：**Liu arXiv:2610.00390**（SOF 的 $\exists\mathbb R$-completeness）、
+>    **Löfberg arXiv:2609.16886**（SOF NP-hard）。
+
+
 > 最后更新：2026-11-01。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**交接已归档，见 [HANDOVER_2026-11-01](archive/handovers/HANDOVER_2026-11-01.md)**。
 
 

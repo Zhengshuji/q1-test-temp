@@ -28,7 +28,7 @@
 **A.1** 对任何解 $\mathcal L$：$q=\rho+c$，$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$。
 *证明*：$0\to\mathcal V\cap\mathcal J\to\mathcal V\to\pi(\mathcal V)\to0$ 正合。**等级**：定义性 $+$ **[Lean]**（`A3sem.finrank_inter_add_finrank_map_mkQ`：$\dim(T\sqcap B)+\dim(T/B)=\dim T$）。
 
-**A.2** $c\ge\max(c_0,1)$。
+**A.2** $c\ge\max(c_0,1)$。（**$c_0$ 是项目内下界参数**，与文献 $q_0$ 的恒等式**未证**：$\min(f+g)\ne\min f+\min g$，需证同一配置同时达到两个最小值——专家 2026-11-01 §Q5.5。）
 *证明*：$c\ge c_0$ 因 $S\subseteq\mathcal V$；$c\ge1$ 因若 $c=0$，$A$ 在 $\mathcal V$ 上诱导 $\varphi$，其特征向量 $v$ 给 $(\lambda I-A)v\in\mathcal J$，于是 $\dim((\lambda I-A)\mathcal V+\mathcal J)\le q-1+j<q+j$，与 $(5b)$ 矛盾。
 **等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）$+$ **[Lean]**
 （`Eigen.c_pos_of_five_b`：$V\ne0$、$V\cap J=\bot$、$AV\le V\sqcup J$ 与"$(5b)$ 对所有 $\lambda$ 成立"矛盾——
@@ -305,7 +305,7 @@ $\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20] $+$ 
 `Isotropy.K2_isotropic`：限制到 $\ge2$ 维子空间仍成立。
 **差异**：未形式化"Klein 二次型 $=0\iff$ 双向量可分解"这一步（需要 $\Lambda^2$ 与 Plücker 的建模）——所以这里是**内核**，不是整条 K.2）。
 
-**K.3** $\ell\ge N-(2m-4)$：必有可分解元（由 $\mathbb P(K)$ 投影的维数计数）。[已证-纸面]
+**K.3** $\ell\ge N-(2m-4)$：必有可分解元（由 $\mathbb P(K)$ 投影的维数计数）。[已证-纸面] **（复版本：$E=\mathbb C^m$、$K$ 复线性；若最终要求**实**观测器，需另加实点论证——专家 2026-11-01 §3.3 指出射影维数定理只给复交点。）**
 
 **推论**：$m\le4$ 或 $\ell$ 大时"可分解性"**不构成障碍** ⟹ $r=2$ 的难度只能来自
 可容许性的开条件（$U_p\cap B=0$）与 $\exists S$；$m\ge5,\ell\le3$ 时才是真约束（判定算法见 K.4）。
