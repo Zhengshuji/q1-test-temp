@@ -102,6 +102,13 @@
 > 诱导端同态 $\varphi=e^{-1}\circ(\pi\circ A|_V)$ 已在该定理内构造（$e:V\simeq\pi(V\sqcup J)$）。
 > docs/02 A.2 等级升为 **[已证] + [Lean]**；`check_lean.sh` **36/36 OK**。
 >
+> **第十一轮（2026-11-01，A.3 维数部分）**：新增 `tools/lean/MyProof/A3Bound.lean`——
+> `a3_rows`（$q\ge r$）、`a3_epsilon`（$q\ge r+\varepsilon$，把"$L_0$ 非解"写成 $V_0\ne V$）、
+> `a3_rho`（$c\ge1\Rightarrow q\ge\rho+1$）、`a3_lower_bound`（合取）。
+> 配合 `Eigen.c_pos_of_five_b`（$(5b)\Rightarrow c\ge1$），**A.3 的维数部分闭环**；
+> docs/02 A.3 标 [已证] + **[Lean]**，并注明**未覆盖 $c_0$**（属 A.4/$P$ 的语言）。
+> `check_lean.sh` **37/37 OK**。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

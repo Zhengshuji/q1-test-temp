@@ -104,7 +104,7 @@
 | 序 | 目标 | 缺什么 | 量 |
 |---|---|---|---|
 | **0** | **α 桥**（矩阵/秩 ↔ 子空间/维数）| **已完成**：`alpha_colspace`（列空间）、`alpha_rank_dual`（行秩 = 列秩）、`alpha_row_mul`（$A^{\mathsf T}\ell=\ell\circ A$）、`alpha_five_a`（$(5a)$ 的秩形式）、`alpha_matrix_rank_row` / `alpha_matrix_rank_col`（**真矩阵的秩 = 行/列空间维数**）| — |
-| 1 | **A.3**（下界）| **A.2 已是陈述级 Lean**（`Eigen.c_pos_of_five_b`）；A.3 本身 = A.1 + A.2 的维数算术（$\max$ 与 $\ge$ 的组合），尚未单独写 | 小 |
+| 1 | **A.3**（下界）| **完成（维数部分）**：`A3Bound.a3_rows`（$q\ge r$）、`a3_epsilon`（$q\ge r+\varepsilon$）、`a3_rho`（$c\ge1\Rightarrow q\ge\rho+1$）+ `Eigen.c_pos_of_five_b`（$(5b)\Rightarrow c\ge1$）；**缺** $c_0$（属 A.4/$P$）| 小 |
 | 2 | **B.1**（商铅笔）| **已完成**：`PencilEquivalence.pencil_rank_forall`（$\forall\lambda$ 原句）、`pencil_rank_eq`、`finrank_sup_eq_add_quotient` | — |
 | 3 | **B.3**（$\rho=0$ 层）| **已完成**：`Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、`five_a_of_le`（$(5a)\iff AV\le J$）、`five_b_auto`（$(5b)$ 自动）| — |
 | 4 | **K.2**（$m=4$ 各向同性）| **内核完成**：`Isotropy.exists_root_quadratic`、`exists_ne_zero_quadraticMap_eq_zero`、`K2_isotropic`；**缺**"Klein 二次型 $=0\iff$ 可分解"（$\Lambda^2$/Plücker 建模）| 中 |

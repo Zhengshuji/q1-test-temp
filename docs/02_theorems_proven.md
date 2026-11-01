@@ -36,7 +36,10 @@
 $c\ge c_0$ 是 $S\subseteq\mathcal V$ 的定义性事实）。
 
 **A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
-*证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证]。
+*证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证] $+$ **[Lean]**（维数部分：
+`A3Bound.a3_rows` 给 $q\ge r$；`A3Bound.a3_epsilon` 给 $q\ge r+\varepsilon$（把"$L_0$ 非解"写成 $V_0\ne V$）；
+`A3Bound.a3_rho` 给 $c\ge1\Rightarrow q\ge\rho+1$；`Eigen.c_pos_of_five_b` 从 $(5b)$ 给 $c\ge1$。
+**未覆盖**：$\max(c_0,1)$ 里的 $c_0$——它需要 $S$ 的 $A$-侧最小维数（A.4/$P$ 的语言））。
 **不紧**：[proof/refuted/](../proof/refuted/README.md) R4 给出下界 3、真值 4 的实例（本例 $q_0=4$，**A.4 能补上**）。
 
 **A.4（$q_0$ 下界，比 A.3 紧）** 记 $q_0:=\min\{\dim\mathcal V:\ \operatorname{row}L_0\subseteq\mathcal V,\ (5a)\}$（即条件 $(A)$ 下的最小维数）。则

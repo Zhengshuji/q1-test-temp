@@ -12,7 +12,7 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（36 个文件，`check_lean.sh` 全部退出码 0）
+## 机器验证的内容（37 个文件，`check_lean.sh` 全部退出码 0）
 
 > **陈述一致性**：每个声明的"对应命题 + 差异"登记在 [STATEMENT_MAP.md](STATEMENT_MAP.md)，
 > 由 `python tools/hygiene/audit_lean_statements.py` 机械检查（73 个声明 / 54 条登记 / 0 问题）。
@@ -52,6 +52,7 @@
 | **`exists_root_quadratic` / `exists_ne_zero_quadraticMap_eq_zero` / `K2_isotropic`**（`Isotropy.lean`）| **K.2 的内核**：代数闭域上 $\ge2$ 元二次型有非零零点（含一元二次式必有根）|
 | **`finrank_sup_eq_add_quotient` / `pencil_rank_eq` / `pencil_rank_forall`**（`PencilEquivalence.lean`）| **B.1（商铅笔）**：$\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$；逐 $\lambda$ 与 $\forall\lambda$ 的等价 |
 | **`exists_eigenvector` / `finrank_lt_of_eigenvector_mod` / `c_pos_of_five_b`**（`Eigen.lean`）| **γ 桥 + A.2**：代数闭域上端同态有特征向量；$(\lambda I-A)v\in J$ ⟹ $(5b)$ 严格失败；**A.2 本身**（$c\ge1$）|
+| **`a3_rows` / `a3_epsilon` / `a3_rho` / `a3_lower_bound`**（`A3Bound.lean`）| **A.3 的维数部分**：$q\ge r$、$q\ge r+\varepsilon$、$c\ge1\Rightarrow q\ge\rho+1$ |
 
 
 > 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。

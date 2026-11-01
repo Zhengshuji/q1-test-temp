@@ -32,6 +32,14 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### A3Bound.lean —— A.3（下界，维数部分）
+
+- `a3_finrank_inter_add` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。**对应**：维数工具。**差异**：无。
+- `a3_rows` — $V_0\le V\Rightarrow\dim V_0\le\dim V$。**对应**：A.3 的 $q\ge r$。**差异**：无。
+- `a3_epsilon` — $V_0\le V$、$V_0\ne V$ ⟹ $\dim V_0+1\le\dim V$。**对应**：A.3 的 $q\ge r+\varepsilon$（$q=r$ 时行空间相同）。**差异**：把"$L_0$ 非解"换成空间严格包含 $V_0\ne V$（纸面里由它推出）。
+- `a3_rho` — $V\cap J\ne\bot$ ⟹ $\dim\pi_J(V)+1\le\dim V$。**对应**：A.3 的 $q\ge\rho+1$（$q=\rho+c$ 且 $c\ge1$）。**差异**：$c\ge1$ 作为**假设**（由 `Eigen.c_pos_of_five_b` 从 $(5b)$ 得到）；本文件不重复那个构造。
+- `a3_lower_bound` — `a3_rows ∧ a3_rho` 的合取。**对应**：A.3 的维数部分。**差异**：不含 $\max(c_0,1)$ 里的 $c_0$（需要 $S$ 的 $A$-侧最小维数，属 A.4/$P$ 的语言）。
+
 ### Eigen.lean —— γ 桥（特征值/特征向量，支撑 A.2）
 
 - `eig_finrank_inter_add` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。**对应**：维数工具。**差异**：无。
