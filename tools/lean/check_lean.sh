@@ -10,9 +10,14 @@
 set -u
 DEST=~/WorkSpace/lean4/MyProof/MyProof
 SRC="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$SRC/../.." && pwd)"
 mkdir -p "$DEST"
+# 源文件有两处：共享工具类在 tools/lean/MyProof/，按命题归档的在 proof/<claim>/lean/MyProof/
 cp "$SRC"/MyProof/*.lean "$DEST"/ 2>/dev/null
 cp "$SRC"/*.lean "$DEST"/ 2>/dev/null
+for d in "$ROOT"/proof/*/lean/MyProof; do
+  [ -d "$d" ] && cp "$d"/*.lean "$DEST"/ 2>/dev/null
+done
 cd ~/WorkSpace/lean4/MyProof || exit 1
 fail=0
 echo "== 第 0 步：Prelude（生成 .olean）=="

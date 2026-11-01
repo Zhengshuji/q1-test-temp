@@ -1,4 +1,8 @@
-# 商等价定理（Theorem Q）与 $d=0$ 边界
+# 商等价定理（Theorem Q）
+
+> **2026-11-01 起本目录按约定组织**：[01_描述与意义.md](01_描述与意义.md)（命题与意义）、
+> [02_证明.md](02_证明.md)（学术式证明）、[03_验证.md](03_验证.md)（Lean/精确验证）、
+> [lean/](lean/README.md)（Lean 归档）。$d=0$ 的姐妹命题已分到 [../d0_boundary/](../d0_boundary/README.md)。与 $d=0$ 边界
 
 > **状态**：**[已证-纸面]**（§2、§4）+ **[精确验证]**（§6：18 个 $Z$、27 个行列式恒等式、40 个 $D0$ 实例）
 > + **[Lean]**（§2 的三步内核，`tools/lean/MyProof/QuotientEquivalence.lean`，`check_lean.sh` 退出码 0）。

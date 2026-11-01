@@ -1,5 +1,12 @@
 # Lean 4 备份（P 的递归定理）
 
+> **2026-11-01 起的目录约定**：
+> - `tools/lean/MyProof/` —— **共享/工具类** Lean（`Prelude` 公共引理、早期定理）；
+> - `proof/<claim>/lean/MyProof/` —— **按命题归档**的 Lean（一命题一目录，见 `proof/5b_upper_bound/` 的样例）。
+>   已迁：`quotient_equivalence`（H.1）、`d0_boundary`（H.3）；其余陆续迁。
+> `check_lean.sh` 把**两处**都收进 WSL 工程再编译；WSL 的 `~/WorkSpace/lean4/MyProof` 才是真 lake 工程，
+> Windows 侧是留档 + git。
+
 ## 环境
 
 | 项 | 值 |

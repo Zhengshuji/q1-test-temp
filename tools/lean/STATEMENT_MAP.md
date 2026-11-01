@@ -104,6 +104,8 @@
 
 ### QuotientEquivalence.lean —— H.1（商等价）
 
+> 源文件已归档到 [proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean](../../proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean)。
+
 - `qe_finrank_inter_add` — 同 A3sem 的第一条（自包含复制）。**对应**：A.1/H.1 的公共维数工具。**差异**：无。
 - `qe_colspace` — $(TV+Z)/S=TV/S+Z/S$。**对应**：H.1 证明的第 2 步。**差异**：无。
 - `qe_finrank` — $\dim(TV+Z)=\dim S+\dim((TV+Z)/S)$（$S\le Z$）。**对应**：H.1 证明的第 4 步（$h_\Theta=s+r+t$）。**差异**：只要 $S\le Z$，不要求 $S=V\cap Z$。
@@ -118,6 +120,8 @@
 - `rank_barrier_full` — $(5b)$ 成立（$\dim(VM+J)=\dim(V+J)$）⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$。**对应**：**F.1 的陈述本身**。**差异**：$r(\lambda)$ 写成 $\dim\pi_J(\operatorname{range}M)$，未与"$\operatorname{rank}[\lambda I-A;C;CA]-j$"显式等同（纸面一步）。
 
 ### D0Boundary.lean —— H.3（$d=0$ 边界）
+
+> 源文件已归档到 [proof/d0_boundary/lean/MyProof/D0Boundary.lean](../../proof/d0_boundary/lean/MyProof/D0Boundary.lean)。
 
 - `d0_rank_nullity` — $\dim T(V)+\dim(V\cap\ker T)=\dim V$。**对应**：H.3 证明的秩-零化度。**差异**：无。
 - `d0_rank_iff` — $\dim T(V)=\dim V\iff V\cap\ker T=\bot$。**对应**：H.3 的"$(S)\iff V\cap\ker(\lambda I-A)=0$"**逐 λ**。**差异**：无。

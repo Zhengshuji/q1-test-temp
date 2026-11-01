@@ -117,6 +117,15 @@
 > - **工作流**：WSL 的 `~/WorkSpace/lean4/MyProof` 是真正的 lake 工程（Windows `tools/lean/` 只是留档）；
 >   现在可直接从 Windows 经 `\\wsl.localhost\...` 拷贝单文件并在 WSL 里 `lake env lean` 验证，不必跑全量回归。
 >
+> **第十三轮（2026-11-01，按约定重组 proof/）**：
+> - `proof/<claim>/` 统一为 **01_描述与意义 / 02_证明 / 03_验证 / lean/**（参照 `proof/5b_upper_bound/`）。
+>   本轮建成两个范例：[proof/quotient_equivalence/](proof/quotient_equivalence/README.md)（H.1）
+>   与 [proof/d0_boundary/](proof/d0_boundary/README.md)（H.3），并把两个 `.lean` 源文件迁进各自的 `lean/MyProof/`。
+> - `check_lean.sh` 现在同时收 `tools/lean/MyProof/` 与 `proof/*/lean/MyProof/`；
+>   `audit_lean_statements.py` 同样扫两处。
+> - **待迁**：RankBarrier(F.1)、PencilEquivalence(B.1)、Rho0Layer(B.3)、Eigen(A.2+γ)、A3Bound(A.3)、
+>   A3sem(A.1)、AlphaBridge(α 桥)、Isotropy(K.2)、C1Closure(C.1)。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

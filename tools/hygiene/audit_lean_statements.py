@@ -20,7 +20,8 @@ import sys
 
 ROOT = '.'
 MAP = os.path.join('tools', 'lean', 'STATEMENT_MAP.md')
-DIRS = [os.path.join('tools', 'lean', 'MyProof'), os.path.join('tools', 'lean')]
+DIRS = [os.path.join('tools', 'lean', 'MyProof'), os.path.join('tools', 'lean'),
+        os.path.join('proof')]
 DECL_RE = re.compile(r'^(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
 DEF_RE = re.compile(r'^(?:noncomputable\s+)?def\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
 ENTRY_RE = re.compile(r'^-\s+`([A-Za-z_][A-Za-z0-9_.\']*)`')
@@ -30,8 +31,9 @@ BACKTICK_RE = re.compile(r'`([A-Za-z_][A-Za-z0-9_.\']*)`')
 def lean_files():
     out = []
     for d in DIRS:
-        for f in sorted(glob.glob(os.path.join(d, '*.lean'))):
-            out.append(f)
+        for pat in ('*.lean', os.path.join('*', '*.lean'), os.path.join('*', 'lean', 'MyProof', '*.lean')):
+            for f in glob.glob(os.path.join(d, pat)):
+                out.append(f)
     return sorted(set(out))
 
 
