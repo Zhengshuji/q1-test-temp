@@ -39,6 +39,8 @@ q1
 | [`支1.md`](支1.md) | **分支 1 成果汇总**（判据链验证、1 条 Lean、3 个被推翻的猜测）|
 | [`A3_basefamily/`](A3_basefamily/README.md) | 任务 | $\exists S$：$a_j(S)$ 依赖、$\pi_S$ 支配性、复杂度 | **空白** | 主线的另一半，**当前重点** |
 | [`lean/`](lean/README.md) | 支撑 | Lean 草稿与 API 探针 | 持续 | 形式化 A2/A3 的结构引理 |
+| [`支2.md`](支2.md) | **成果总结** | 分支 2：不依赖系数判据的 A3 编码（B-1..B-5）| 纸面/精确完成 | $q1$ 的有限编码 |
+| [`B_bezout/`](B_bezout/README.md) | 任务 | 分支 2 的技术记录与脚本 | 进行中 | 同上 |
 | [`inventory/`](inventory/) | 基础设施 | 全项目文件清单（`inventory.tsv`）| 已建 | 查找文件 |
 
 > 已归档：`review_2026-10-30/`、`review_A2_synthesis/` → [`archive/reviews_2026-10/`](../archive/reviews_2026-10/)。
