@@ -36,6 +36,7 @@ q1
 | [`q1_true/`](q1_true/README.md) | 方向 | 证 $q1$ NP-hard（$\exists\mathbb R$-hard）| 停滞（无候选归约）| 主线的"真"分支 |
 | [`q1_false/`](q1_false/README.md) | 方向 | 证 $q1$ 多项式 | 停滞 | 主线的"假"分支 |
 | [`A2_fixedS/`](A2_fixedS/README.md) | 任务 | 固定 $S$ 的判据（系数空间、G3 坍缩、退化）| **接近完成**（$r=2$）| 主线的一半 |
+| [`支1.md`](支1.md) | **分支 1 成果汇总**（判据链验证、1 条 Lean、3 个被推翻的猜测）|
 | [`A3_basefamily/`](A3_basefamily/README.md) | 任务 | $\exists S$：$a_j(S)$ 依赖、$\pi_S$ 支配性、复杂度 | **空白** | 主线的另一半，**当前重点** |
 | [`lean/`](lean/README.md) | 支撑 | Lean 草稿与 API 探针 | 持续 | 形式化 A2/A3 的结构引理 |
 | [`inventory/`](inventory/) | 基础设施 | 全项目文件清单（`inventory.tsv`）| 已建 | 查找文件 |
