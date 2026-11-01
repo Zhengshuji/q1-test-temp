@@ -62,3 +62,58 @@
 - [workspace/expert_review_2026-11-01/README.md](../../expert_review_2026-11-01/README.md) §6
 - [proof/p_is_polynomial/](../../../proof/p_is_polynomial/)（$P$ 的递归与下界）
 - [literature/notes/LIU_2026_SOF_EXISTS_R.md](../../../literature/notes/LIU_2026_SOF_EXISTS_R.md)
+
+---
+
+## 6. 第一步的推导：$\mathcal A_{\min}$ 到底是什么（2026-11-02）
+
+### 6.1 设与记号
+
+商空间 $X=\mathbb C^n/\mathcal J$（$\dim X=d=n-j$），$T$ 是 $A$ 在 $X$ 上的作用，$B=\pi(\mathcal J A)\subseteq X$，
+$U_0=\pi(\operatorname{row}L_0)$。层的条件只经由 $U:=\pi(\mathcal V)\subseteq X$：
+
+$$\dim U=\rho,\qquad U\supseteq U_0,\qquad (5a)\iff TU\subseteq U+B .$$
+
+（$\mathcal V$ 的其余部分落在 $\mathcal J$ 里，由 $c$ 记账。）
+
+### 6.2 图卡参数化（Grassmann 坐标）
+
+取 $U=\operatorname{im}G$，$G\in\mathbb C^{d\times\rho}$ 满列秩；图卡 $I\subseteq\{1,\dots,d\}$（$|I|=\rho$）使 $G_I$ 可逆，
+归一化 $G_I=I_\rho$，则
+
+$$G=\begin{pmatrix}I_\rho\\ \Theta\end{pmatrix}\quad(\Theta\in\mathbb C^{(d-\rho)\times\rho}),$$
+
+即**一个图卡内 $U$ 由仿射参数 $\Theta$ 参数化**（这正是 P2 的"图卡 $Z_I(\Theta)$"）。
+
+### 6.3 两条约束在 $\Theta$ 下的形状
+
+1. **$U_0\subseteq U$**：$U_0=\operatorname{im}G_0$（$G_0$ 的列张成 $U_0$），条件
+   $\operatorname{rank}[G,\ G_0]=\rho$，即全部 $(\rho+1)$-子式为零。
+   由于 $G$ 的条目**仿射**于 $\Theta$，这些子式是 $\Theta$ 的**仿射**函数 ⟹ **线性方程组** ✓
+
+2. **$TU\subseteq U+B$**：等价于
+   $$\operatorname{rank}[G,\ B,\ TG]=\operatorname{rank}[G,\ B]\quad(\text{记 } b=\dim B),$$
+   即全部 $(\rho+b+1)$-子式为零。$TG$ 的条目也**仿射**于 $\Theta$，故这些子式是 $\Theta$ 的
+   **次数 $\le\rho+b+1$ 的多项式** ⟹ **非线性（行列式型）方程组**。
+
+### 6.4 结论（重要，且与专家的假设不同）
+
+> **$\mathcal A_{\min}$（单图卡内）是一个"线性方程组 + 行列式簇"的代数集，一般不是仿射空间。**
+
+所以专家 §6.1 的"可行集是仿射空间或非空 Zariski 开子集"这一条**不能直接假设**；
+若要用"非零条件在稠密集上"的论证，必须先把**行列式型条件解掉**（例如：
+在 $\rho=\rho_{ci}$ 的极小性下，$TU\subseteq U+B$ 是否自动成立？或是否可等价地写成 $\Theta$ 的**线性**条件？）。
+
+这是一个**可检验的问题**：在小实例上枚举该层的可行 $U$，看解集是否线性（例如：
+
+- 解集的仿射包维数是否等于解集维数？
+- 是否每个解都是某个线性系统的解？分别对"只保留线性方程"与"全部方程"求解并比较。
+
+若两者相同 ⟹ 行列式条件冗余 ⟹ $\mathcal A_{\min}$ 是仿射的 ⟹ 专家的第一目标可行。
+若不同 ⟹ 需要在行列式簇上做非零论证（更接近 $\exists\mathbb R$ 的一般情形）。
+
+### 6.5 下一步（具体）
+
+1. 写 `tools/verification/layer_min_affine.py`：对小 $n$（$\le6$）、$\rho=\rho_{ci}$ 的实例，
+   在图卡内精确枚举/求解 $\Theta$ 的可行集，比较"线性方程解集"与"全部方程解集"；
+2. 若发现解集非仿射，记录**最小反例**（这也回答"为什么这一层不平凡"）。
