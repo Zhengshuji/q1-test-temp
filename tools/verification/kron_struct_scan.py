@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(_ROOT, 'tools', 'verification'))
 
 import linalg_q as LQ                     # noqa: E402
 import observer_pencils as OP             # noqa: E402
+import modJ_candidates as MJ              # noqa: E402
 import kronecker_pencil as KP             # noqa: E402
 
 F = Fraction
@@ -54,7 +55,8 @@ def collect(seeds=(1002, 1003, 1015, 1019), n=6, trials=6):
         CA = LQ.mul(C, A)
         canon = [[row[:] for row in C], LQ.stack(C, CA)]
         canon.append([row[:] for row in C] + [row[:] for row in CA] + [row[:] for row in L0])
-        for L in canon + list(OP.candidate_Ls(A, C, L0, n_extra=1, trials=trials, seed=seed)):
+        modj = list(MJ.candidate_Ls_modJ(A, C, L0, trials=trials, seed=seed))
+        for L in canon + list(OP.candidate_Ls(A, C, L0, n_extra=1, trials=trials, seed=seed)) + modj:
             key = tuple(tuple(str(x) for x in r) for r in L)
             if key in seen:
                 continue
