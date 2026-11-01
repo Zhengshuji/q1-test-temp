@@ -8,6 +8,7 @@
 | [REPORT_2026-11-01_EN.md](REPORT_2026-11-01_EN.md) | 英文报告：项目现状、近几轮 Lean 工作、方向与目标类、具体纸面证明复核、Lean 建模选择、开放问题入口与归约建议、期望回答的四项（共 18 个问题，编号 Q3.1–Q5.6）|
 | [REPORT_2026-11-02_WORKSTREAM_A_EN.md](REPORT_2026-11-02_WORKSTREAM_A_EN.md) | 英文报告（续）：Workstream A 的三次实验——闭包算法与 P 交叉核对（含约定差异更正）、图卡比较（合成+真实实例的精确反例）、最小层可行 U **不唯一**；以及因此对"最小秩层归约"的修正与 4 个新问题（Q4.1–Q4.4）|
 | [REPORT_2026-11-02_WORKSTREAM_B_EN.md](REPORT_2026-11-02_WORKSTREAM_B_EN.md) | 英文报告（Workstream B）：Kronecker 工具箱、五步扫描（42 铅笔）、已知可行实例（ε=[4]）、撒网（12 实例 59 铅笔 4 个可行）、**已证观察：$(5b)\Rightarrow$ 右最小指标全为 0**、5 个问题（左指标/无穷因子/归一化/是否现在写猜想）|
+| **[REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md](REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md)** | **英文报告（Workstream B 汇总，取代上一篇）**：撤回 R18、修正后的恒等式、**新定理 B.6（$(5a)\Rightarrow$ 右指标全 0，已证 + 150/150）**、归一化=压缩、可观性链可行族、103 个可行铅笔的统计（$d_\infty=h-\operatorname{rank}L$，103/103）、T4-b 猜想与 5 个问题 |
 
 ## 阅读顺序（给专家）
 
