@@ -66,6 +66,7 @@
 
 - `d1_core` — $S\le W$、$AW\le W\sqcup B$ ⟹ $AS\sqcup(S\sqcup B)\le W\sqcup(S\sqcup B)$。**对应**：D.1 证明的包含关系。**差异**：无。
 - `d1_dim` — 其维数版本。**对应**：$\dim\frac{AS+S+B}{S+B}\le\dim\frac{W+S+B}{S+B}$。**差异**：$P$ 的 $\min$ 定义未接（见 [workspace/questions_for_expert_2026-11-01.md](../../workspace/questions_for_expert_2026-11-01.md) §4）。
+- `d1_lower_bound` — $\dim S+\dim(AS\sqcup S\sqcup B)\le\dim W+\dim(S\sqcup B)$（即 $\dim W\ge\dim S+\dim\frac{AS+S+B}{S+B}$）。**对应**：**D.1 的逐 $W$ 下界**（对每个可行 $W$ 成立）。**差异**：$P$（对可行 $W$ 取 $\min$）的包装未做——需非空性与 $\mathbb N$ 下确界的接口（见专家清单 §4）。
 
 ### PBH.lean —— B.2 的核心（PBH：可观测 ⟺ 无 ker D 里的特征向量）
 

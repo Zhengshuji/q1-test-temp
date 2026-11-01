@@ -33,3 +33,19 @@ theorem d1_dim (A : E →ₗ[K] E) (S B W : Submodule K E) (hS : S ≤ W)
     Module.finrank K ↥(Submodule.map A S ⊔ (S ⊔ B))
       ≤ Module.finrank K ↥(W ⊔ (S ⊔ B)) :=
   Submodule.finrank_mono (d1_core A S B W hS hA)
+
+/-- **D.1 的逐 $W$ 下界**：若 $S\le W$ 且 $AW\le W\sqcup B$，则
+$$\dim S+\dim(AS\sqcup S\sqcup B)\le\dim W+\dim(S\sqcup B),$$
+即 $\dim W\ge\dim S+\dim\frac{AS+S+B}{S+B}$。 -/
+theorem d1_lower_bound (A : E →ₗ[K] E) (S B W : Submodule K E) (hS : S ≤ W)
+    (hA : Submodule.map A W ≤ W ⊔ B) :
+    Module.finrank K ↥S + Module.finrank K ↥(Submodule.map A S ⊔ (S ⊔ B))
+      ≤ Module.finrank K ↥W + Module.finrank K ↥(S ⊔ B) := by
+  have h1 : Module.finrank K ↥(Submodule.map A S ⊔ (S ⊔ B))
+      ≤ Module.finrank K ↥(W ⊔ (S ⊔ B)) := d1_dim A S B W hS hA
+  have h2 : Module.finrank K ↥(W ⊔ (S ⊔ B)) + Module.finrank K ↥(W ⊓ (S ⊔ B))
+      = Module.finrank K ↥W + Module.finrank K ↥(S ⊔ B) :=
+    Submodule.finrank_sup_add_finrank_inf_eq W (S ⊔ B)
+  have h3 : Module.finrank K ↥S ≤ Module.finrank K ↥(W ⊓ (S ⊔ B)) :=
+    Submodule.finrank_mono (le_inf hS le_sup_left)
+  omega
