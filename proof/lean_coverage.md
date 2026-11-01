@@ -1,0 +1,91 @@
+# 证明清单与 Lean 覆盖（2026-11-01 复核）
+
+> 本文件的用途：**逐条列出项目"已接受"的命题**，标出现在靠什么支撑（Lean / 纸面 / 精确验证），
+> 以及"为什么还没 Lean"。用户 2026-11-01 的要求：**能 Lean 的一律 Lean，Lean 不了的要写明原因**。
+>
+> 配套：[tools/lean/](../tools/lean/README.md)（`check_lean.sh`，19 个文件）、[docs/02](../docs/02_theorems_proven.md)（命题登记表）。
+
+---
+
+## 0. 三级的含义（先说清"精确验证"是什么）
+
+| 级 | 名字 | 是什么 | 能做什么 / 不能做什么 |
+|---|---|---|---|
+| L3 | **[Lean]** | 机器检查：`lake env lean` 退出码 0，0 error | 只要陈述写对，就是**定理**（在 Lean 的逻辑里）|
+| L1 | **[已证-纸面]** | 完整的人工推导，可被别人逐行复核 | 是定理，但可能有人为疏漏；**不能**自动检查 |
+| L2 | **[精确验证 n/N]** | 在**有限个实例**上用**有理/整数精确算术**（`fractions.Fraction`，无浮点、无舍入）算出结论，并与另一条独立实现/判据对照 | **只能证伪**（一个反例就够），**不能确认**全称命题——除非把全部实例枚举完 |
+
+> $n/N$ 里 $N$ 是**被检实例数**、$n$ 是**通过的个数**。它和"抽样"的区别是：算术是精确的、
+> 每个实例都可复现；它和"证明"的区别是：实例有限。项目纪律（CLAUDE §4/§7.18）要求：
+> 任何 L2 结论**必须在同一处写明"还缺什么证明"**。
+
+---
+
+## 1. 清单（按 docs/02 的编号）
+
+"未 Lean 的原因"用六个码：
+
+- **(α)** 需要 $(5a)/(5b)$ 的**行空间语义**（`rank[L;CA;C]` 这类"堆叠矩阵的秩" ↔ 子空间条件）——
+  Mathlib 没有现成的"矩阵行空间"层，要先建桥；
+- **(β)** 需要**多项式环**上的 gcd / Smith 形 / 行列式因子；
+- **(γ)** 需要**特征值/代数闭域**上的 PBH、循环向量等判据；
+- **(δ)** 需要**代数几何**（Grassmannian、Plücker、constructible）；
+- **(ε)** 需要 $\exists\mathbb R$ 的语义（半代数编码）；
+- **(ζ)** 需要**优化/最小维数**的递归（部分已 Lean）。
+
+| # | 命题 | 现在等级 | Lean？ | 未 Lean 的原因 / 备注 |
+|---|---|---|---|---|
+| A.1 | $q=\rho+c$（$\rho=\dim\pi\mathcal V$、$c=\dim(\mathcal V\cap\mathcal J)$）| [已证] | **✓** | `A3sem.finrank_inter_add_finrank_map_mkQ`（$\dim(T\sqcap B)+\dim(T/B)=\dim T$）就是它的全部内容 |
+| A.2 | $c\ge\max(c_0,1)$ | [已证] | ✗ | (γ)：$c=0$ 时用 $A$ 在 $\mathcal V$ 上的特征向量 |
+| A.3 | $q_{\min}\ge\max(r+\varepsilon,\rho+\max(c_0,1))$ | [已证] | ✗ | (α)+(γ)：由 A.1/A.2 与 $\mathcal L$ 的行空间语义组合 |
+| A.4 | $q_0$ 下界 + 多项式可算 | [引用] + [精确验证 20/20] | ✗ | 文献结果（P1），本项目未重证——**不应标成本项目定理** |
+| B.1 | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$ | [已证] | ✗ | (α)+(β)：要对 $\mathcal J$ 取商并处理 $\lambda$ 的多项式 |
+| B.2 | $\rho=d$ 时 $(5b)\iff(D_W,T_W)$ 可观测 | [已证] | ✗ | (γ)：PBH/可观测性 |
+| B.3 | $\rho=0$ 层的刻画 | [已证] | ✗ | (α) |
+| B.4 | $\mathcal V=\mathbb C^n$ 时的可行性 | [已证] | ✗ | (γ) |
+| B.5 | 循环向量判据 | [已证] | ✗ | (γ)：循环向量 + 左特征向量 |
+| C.1 | $S=\mathcal J$ 闭包族 $\Rightarrow q_{\min}=n$ | [已证] | ✗ | (α)+(秩) ：$\langle\mathcal J\rangle_A=\mathbb C^n$ 的闭包论证 |
+| D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | ✗ | (ζ)：$P$ 的定义 + 商空间维数；结构上可 Lean，需先形式化 $P$ |
+| D.2 | 递归定理 $\mathcal P=\dim T+\mathcal P'$ | [已证] | **部分 ✓** | `PRecursionStep`（$\le$ 半）+ `A3sem`（商维数）；$\sigma$ 区间包含仍纸面 |
+| D.3 | $P\in\mathbf P$（$O(n^4)$）| [已证] | ✗ | 算法复杂度不是 Lean 的对象（需要可计算性/复杂度形式化）|
+| D.4 | —— | [Lean] | **✓** | 见 tools/lean |
+| E.1 | $\rho_{ci}=P(T,B,U_0)$ | [已证] | ✗ | (α)+(ζ) |
+| E.2 | $\rho_{ci}\in O(n^4)$ | 由 D.3 | ✗ | 同上（复杂度）|
+| F.1 | **秩屏障** $\rho\le r(\lambda_0)$ | [已证-纸面] + [精确验证 1484+113] | **✓（内核）** | `RankBarrier.rank_barrier`：$\dim(VM+J)\le j+\dim\pi_J(\text{range}M)$；"$(5b)$ 要求左端 $=j+\rho$"那一步是 (α)，仍纸面 |
+| F.2 | $\min_\lambda r<\rho_{ci}\Rightarrow$ 无解 | [已证-纸面] | ✗ | 由 E.1（纸面）+ F.1 的算术；E.1 未 Lean |
+| G.1 | $\mathrm{DEC}(q)\in\exists\mathbb R$ | [已证-纸面] + 精确 + 部分 Lean | **部分 ✓** | (ε)：编码的**规模/次数**不是 Lean 的对象；`CoreLemma`、`ExistsRLemmas` 已覆盖关键引理 |
+| H.1 | 商等价定理 | [已证-纸面] + [精确验证] | **✓** | `QuotientEquivalence.qe_colspace / qe_finrank / qe_well_defined` |
+| H.2 | 方阵 $\iff q=t$；$r+t=w-q+v-2s$ | [已证-纸面] + 精确 | ✗ | **纯整数算术**（$r,t,w,q,v,s$ 是维数）；Lean 化价值低，但可写成 `omega` 练习——暂不做 |
+| H.3 | $d=0$ 边界 | [已证-纸面] + [精确验证 40/40] | **✓（核心）** | `D0Boundary.d0_rank_nullity / d0_rank_iff`；"$\forall\lambda$ ⟺ 无特征向量"是 (γ)，仍纸面 |
+| I | 判据矩阵 | 汇总表 | ✗ | 不是单一命题（表的每一行各自有等级）|
+| J | 行列式因子判据 | [已证-纸面] + [精确验证] | ✗ | (β)：$\mathbb Q[\lambda]$ 上的 gcd/Smith |
+| K.1–K.3 | $m=3$ / $m=4,\ell\ge2$ / 维数计数 | [已证-纸面] | ✗ | (δ)/(二次型)：K.2 需要"代数闭域上 $\ge2$ 元二次型有非零零点" |
+| K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd/理想成员）不是 Lean 的对象 |
+| C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖了关键引理；判据本体仍是 (α) |
+
+---
+
+## 2. 本轮（2026-11-01）新增的 Lean
+
+| 文件 | 引理 | 对应命题 |
+|---|---|---|
+| `QuotientEquivalence.lean` | `qe_colspace` / `qe_finrank` / `qe_well_defined` | H.1（商等价）|
+| `RankBarrier.lean` | `rb_finrank_inter_add` / `rank_barrier` | F.1（秩屏障的内核）|
+| `D0Boundary.lean` | `d0_rank_nullity` / `d0_rank_iff` | H.3（$d=0$ 边界的内核）|
+
+`check_lean.sh`：**19 个文件全部 OK**（退出码 0）。
+
+---
+
+## 3. 下一步"能 Lean 但还没做"的排序
+
+| 序 | 目标 | 缺什么 | 量 |
+|---|---|---|---|
+| 1 | **A.1** 的完整陈述（$q=\rho+c$ 用 $\mathcal L$ 的秩写）| 先建"矩阵行空间 ↔ 子空间"的桥（(α)）| 中 |
+| 2 | **B.1**（商铅笔）| (α)+多项式 $\lambda$| 大 |
+| 3 | **K.2**（$m=4$ 各向同性）| Mathlib 的二次型各向同性 | 中 |
+| 4 | **D.1**（$P$ 的下界）| 先形式化 $P$ 的定义 | 中 |
+| — | A.2/B.2/B.4/B.5（特征值类）| (γ)：需要把 PBH 建起来 | 大 |
+
+**结论**：主线的三个**结构性**命题（H.1、F.1、H.3）现在都有 Lean；
+剩下没 Lean 的，要么依赖 (α) 的"矩阵行空间桥"，要么依赖 (β)/(γ)/(δ) 的现成理论缺口。

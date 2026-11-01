@@ -52,6 +52,13 @@
 > **A4（2026-11-01，只写 blueprint）**：[11_bivector_hardness.md](workspace/q1_true/attempts/11_bivector_hardness.md)。
 > 结论：硬度必须满足 (i) $m\ge5$、(ii) $\ell$ 随 $n$ 增长；$m\le4$ 与 $\ell$ 大的区域恒真、**没有**硬度空间。归约未启动。
 >
+> **第三轮（2026-11-01，证明复核 + Lean 扩展）**：清单见 [proof/lean_coverage.md](proof/lean_coverage.md)。
+> - 新增 Lean：`RankBarrier.lean`（秩屏障内核 `rank_barrier`）、`D0Boundary.lean`（$d=0$ 内核 `d0_rank_nullity`/`d0_rank_iff`）；
+>   `check_lean.sh` **19/19 OK**（退出码 0）。A.1 也确认为已有 Lean（`A3sem`）。
+> - **主线的三个结构性命题现在都有 Lean**：H.1 商等价、F.1 秩屏障、H.3 $d=0$ 边界。
+> - 其余全部写明"未 Lean 的具体原因"（α 矩阵行空间桥 / β 多项式 gcd / γ 特征值 / δ 代数几何 / ε ∃R / ζ 优化递归），
+>   不再只写"纸面"两个字。**L2 精确验证的地位**：只能证伪，不能替代证明（见该文件 §0）。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

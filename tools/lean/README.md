@@ -12,7 +12,7 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（17 个文件，`check_lean.sh` 全部退出码 0）
+## 机器验证的内容（19 个文件，`check_lean.sh` 全部退出码 0）
 
 | 定理 | 内容 |
 |---|---|
@@ -40,6 +40,8 @@
 | **`exists_sigma`**（`PRecursionLin.lean`）| **$\sigma$ 存在性（线性版，完整）**：level-1 可行 $\Rightarrow$ $\exists$ **线性** $\sigma:U'\to M$ 使 $\pi(\Phi(su+\sigma u))\in U'$ |
 | **`exists_correction_pointwise`**（`PRecursionSigmaPoint.lean`）| **$\sigma$ 的逐点校正**：level-1 可行性 $\pi(\Phi(su))\in U'+C'$ + $C'\subseteq\pi\Phi(M)$ ⟹ $\exists m\in M:\ \pi(\Phi(su))-\pi(\Phi m)\in U'$（线性化未做）|
 | **`qe_colspace` / `qe_finrank` / `qe_well_defined`**（`QuotientEquivalence.lean`）| **Theorem Q 的代数核心**（2026-11-01）：$(TV+Z)/S=TV/S+Z/S$；$\dim(TV+Z)=\dim S+\dim((TV+Z)/S)$；$T(S)\le Z$ ⟹ 商铅笔良定义 |
+| **`rank_barrier`**（`RankBarrier.lean`）| **秩屏障的内核**：$\dim(VM+J)\le j+\dim\pi_J(\operatorname{range}M)$（`finrank` 形式）|
+| **`d0_rank_nullity` / `d0_rank_iff`**（`D0Boundary.lean`）| **$d=0$ 边界的内核**：$\dim T(V)+\dim(V\cap\ker T)=\dim V$，且 $\dim T(V)=\dim V\iff V\cap\ker T=\bot$ |
 
 
 > 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。
