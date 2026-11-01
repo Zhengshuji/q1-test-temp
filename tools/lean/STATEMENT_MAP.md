@@ -48,6 +48,8 @@
 - `compression` — $T_W=\pi_W\circ A|_W$。**对应**：B.2/B.5 里的压缩。**差异**：无。
 - `compression_sub_mem` — $Aw-T_Ww\in J$。**对应**：分块的误差项落在 $J$。**差异**：无。
 - `dualAnnihilator_compression` — $\psi\in J^{\perp}\Rightarrow\psi(Aw)=\psi(T_Ww)$。**对应**：**B.2/B.5 的桥梁**。**差异**：无。
+- `projW_of_mem_W` — $x\in W\Rightarrow\pi_Wx=x$。**对应**：投影在 $W$ 上不动。**差异**：无。
+- `projW_of_mem_J` — $x\in J\Rightarrow\pi_Wx=0$。**对应**：投影在 $J$ 上为零（B.5 里 $\psi(j_0)=0$ 的代数版）。**差异**：无。
 
 ### DimArithmetic.lean —— H.2（维数算术）
 

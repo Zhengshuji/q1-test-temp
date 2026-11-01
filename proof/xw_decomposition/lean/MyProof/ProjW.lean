@@ -67,3 +67,22 @@ theorem dualAnnihilator_compression (A : E →ₗ[K] E) (W J : Submodule K E) (h
     (Submodule.mem_dualAnnihilator ψ).mp hψ _ hmem
   rw [map_sub, sub_eq_zero] at h0
   exact h0
+
+/-- x ∈ W 时投影不动。 -/
+theorem projW_of_mem_W (W J : Submodule K E) (h : IsCompl W J) {x : E} (hx : x ∈ W) :
+    (projW W J h x : E) = x := by
+  have h1 : (Submodule.prodEquivOfIsCompl (p := W) (q := J) h).symm x = (⟨x, hx⟩, 0) :=
+    Submodule.prodEquivOfIsCompl_symm_apply_left (p := W) (q := J) h ⟨x, hx⟩
+  have h2 : (projW W J h x : E)
+      = (((Submodule.prodEquivOfIsCompl (p := W) (q := J) h).symm x).1 : E) := rfl
+  rw [h2, h1]
+
+/-- x ∈ J 时投影为零。 -/
+theorem projW_of_mem_J (W J : Submodule K E) (h : IsCompl W J) {x : E} (hx : x ∈ J) :
+    (projW W J h x : E) = 0 := by
+  have h1 : (Submodule.prodEquivOfIsCompl (p := W) (q := J) h).symm x = (0, ⟨x, hx⟩) :=
+    Submodule.prodEquivOfIsCompl_symm_apply_right (p := W) (q := J) h ⟨x, hx⟩
+  have h2 : (projW W J h x : E)
+      = (((Submodule.prodEquivOfIsCompl (p := W) (q := J) h).symm x).1 : E) := rfl
+  rw [h2, h1]
+  rfl
