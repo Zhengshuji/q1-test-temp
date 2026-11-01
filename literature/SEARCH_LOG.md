@@ -138,4 +138,6 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 | 2026-11-01 | static output feedback stabilization complexity | Liu, arXiv:2610.00390（$\exists\mathbb R$-complete）| 专家引用；我们**尚未**独立读全文 |
 | 2026-11-01 | static output feedback NP-hard | Löfberg, arXiv:2609.16886 | 专家引用；已在 docs/07 §9 登记 |
 
-**待办**：读全文、写 `literature/notes/` 摘要、在 `docs/03` 登记引用点。
+**2026-11-02 更新**：两篇均已读（HTML 版），笔记见 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md)、
+[notes/LOFBERG_2026_SOF_NP_HARD.md](notes/LOFBERG_2026_SOF_NP_HARD.md)；docs/07 §9 已补定理级摘要。
+**待办**：Barkai–Shames（Subset Sum）与 Ahmadi et al.（3-SAT）两篇尚未找到/读。

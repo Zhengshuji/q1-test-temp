@@ -226,6 +226,19 @@ Sensor Placement"：证明**最优传感器选择**（达到功能可观测性/�
 | 要求 Hurwitz 稳定（根在左半平面）| 要求**谱秩保持**（极大子式无公根）|
 | 多项式**不等式**（半代数）| 秩 + 铅笔条件（**也含非零条件**，见专家 §8.1）|
 
+**已读（2026-11-01/02，见 [literature/notes/](../literature/notes/)) 的要点**：
+
+- **Liu Thm 1**：SOF 是 $\exists\mathbb R$-complete（含双输入最小整数系统）；**Thm 2**：有效增益维数
+  $\kappa=mp-\dim\mathcal N_{\rm pole}$ 固定时，判定与有理综合都是多项式时间（$\mathcal N_{\rm pole}$ = 不改变特征多项式的增益方向）；
+  **Thm 3**：单输入最小系统上强 NP-hard，且可行实例有 $\{-1,1\}$ 增益与统一扰动裕度。
+  其 §4.1 的技术是 $\det\begin{pmatrix}s^q+a&b\\-1&s^q-a\end{pmatrix}=s^{2q}+b-a^2$，把方程残差 $h_j-\ell_j^2$ **编进系数**。
+- **Löfberg Thm 1.1**：SIMO 的 SOF **NP-hard**（Betweenness，$D=6(m+n)$）；技术是通用三次式的 Routh 行列式
+  $\Delta=Nuv-1$，把"$x_b$ 在 $x_a,x_c$ 之间"化成一个多项式不等式；再频率分离聚合成单个仿射多项式。
+
+**对我们最有用的一条观察**：方阵情形（$q=t$）下 $(5b)\iff\det[U\mid P(\lambda)]\in\mathbb C^\times$，
+即"**全部非首项系数为零 +常数项非零**"——这正是 Liu 的"残差进系数"形状（等式组 + 一个非零条件）。
+**尚未验证**这个桥能否走通（见 [workspace/q1_true/attempts/](../workspace/q1_true/attempts/)）。
+
 **专家建议的归约路线（2026-11-01 §2.4）**：
 Stage A 抽出示例的算术编码 → Stage B 用观测器变量复现 → Stage C 证明双向等价。
 优先 **Route A**（直接用观测器子空间变量编码 ETR 算术），把 SOF 论文当灵感而非模板。
