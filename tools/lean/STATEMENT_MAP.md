@@ -32,6 +32,12 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### Isotropy.lean —— K.2（代数闭域上的各向同性）
+
+- `exists_root_quadratic` — $a\ne0$ 时 $\exists t,\ at^2+bt+c=0$（代数闭域）。**对应**：K.2 证明里"二次式必有根"那一步。**差异**：无（需 $2\ne0$，$\mathbb C$ 满足）。
+- `exists_ne_zero_quadraticMap_eq_zero` — $\dim V\ge2$ 的二次型有非零零点。**对应**：**K.2 的数学内核**（"$q|_K$ 各向同性"）。**差异**：**弱于整条 K.2**——没有把"Klein 二次型 $=0\iff$ 双向量可分解"形式化（需要 $\Lambda^2$ 与 Plücker 建模）。
+- `K2_isotropic` — 限制到 $\ge2$ 维子空间仍有非零零点。**对应**：K.2 的"$K\subseteq\Lambda^2\mathbb C^4$、$\dim K\ge2$ ⟹ 存在 $0\ne p\in K$ 可分解"的**各向同性一半**。**差异**：同上（可分解性的刻画未形式化）。
+
 ### Rho0Layer.lean —— B.3（$\rho=0$ 层）
 
 - `rho_zero_iff` — $\pi_J(V)=\bot\iff V\le J$。**对应**：B.3 的"$\rho=0\iff\mathcal V\subseteq\mathcal J$"。**差异**：无（$\rho$ 写成 $\dim\pi_J(V)$）。

@@ -293,7 +293,11 @@ $E=\mathbb C^m$、$N=\binom m2$、$K\subseteq\Lambda^2E$、$\ell=\dim K$；$p$ �
 **K.1** $m=3$：每个非零双向量都可分解（$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$）。[已证-纸面]
 
 **K.2** $m=4$ 且 $\ell\ge2$：$q|_K$ 是 $\ge2$ 元二次型，$\mathbb C$ 上必有非零零点 ⟹ 必有可分解元；
-$\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20]
+$\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20] $+$ **[Lean 内核]**
+（`Isotropy.exists_root_quadratic`：$a\ne0$ 时 $at^2+bt+c$ 在代数闭域有根；
+`Isotropy.exists_ne_zero_quadraticMap_eq_zero`：$\dim\ge2$ 的二次型有非零零点；
+`Isotropy.K2_isotropic`：限制到 $\ge2$ 维子空间仍成立。
+**差异**：未形式化"Klein 二次型 $=0\iff$ 双向量可分解"这一步（需要 $\Lambda^2$ 与 Plücker 的建模）——所以这里是**内核**，不是整条 K.2）。
 
 **K.3** $\ell\ge N-(2m-4)$：必有可分解元（由 $\mathbb P(K)$ 投影的维数计数）。[已证-纸面]
 

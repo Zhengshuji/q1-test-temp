@@ -80,6 +80,11 @@
 >   `five_a_of_le`（$V\le J$ 时 $(5a)\iff AV\le J$）、`five_b_auto`（$AV\le J$ ⟹ $(5b)$ 对每个 $\lambda$ 自动）。
 > - `check_lean.sh` **33/33 OK**；STATEMENT_MAP **82 声明 / 63 条 / 0 问题**。
 >
+> **第七轮（2026-11-01，K.2 内核）**：新增 `tools/lean/MyProof/Isotropy.lean`（3 条）——
+> `exists_root_quadratic`（$a\ne0$ 时 $at^2+bt+c$ 在代数闭域有根）、
+> `exists_ne_zero_quadraticMap_eq_zero`（**$\dim\ge2$ 的二次型有非零零点**）、`K2_isotropic`（限制到 $\ge2$ 维子空间）。
+> `check_lean.sh` **34/34 OK**；K.2 在 docs/02 标 **[Lean 内核]**——未形式化"Klein 二次型 $=0\iff$ 可分解"（需 $\Lambda^2$/Plücker 建模）。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）
