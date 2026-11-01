@@ -68,6 +68,11 @@
 - `pbh_exists_eigenvector` — 代数闭域上端同态有特征向量（自包含复制）。**对应**：PBH 证明的引擎。**差异**：无。
 - `pbh_iff` — 可观测 $\iff$ 不存在 $\ker D$ 里的特征向量。**对应**：**B.2 的第三步（PBH）**。**差异**：**弱于整条 B.2**——$Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$ 的分块形式（需 $X\oplus W$ 分解）未形式化。
 
+- `pencil_pointwise`（**B2Block.lean**）— $\pi_W((\lambda I-A)x)=\lambda\pi_Wx-\pi_W(Ax)$。**对应**：铅笔的逐点线性性。**差异**：无。
+- `block_on_J`（同文件）— $h\in\mathcal J$ 时 $\pi_W((\lambda I-A)h)=-\pi_W(Ah)$。**对应**：引理 1.1 的 **$-D_W^{\mathsf T}$ 块**。**差异**：坐标无关写法（无矩阵）。
+- `block_on_W`（同文件）— $w\in W$ 时 $\pi_W((\lambda I-A)w)=\lambda w-\pi_W(Aw)$。**对应**：引理 1.1 的 **$\lambda I_d-T_W$ 块**。**差异**：同上。
+- `block_on_W_compression`（同文件）— 同上去掉 $\pi_W(Aw)$ 写成 $T_Ww$。**对应**：引理 1.1 的 $W$-块（$T_W$ 形式）。**差异**：同上。
+
 ### CyclicVector.lean —— B.5（循环向量判据）
 
 > 源文件归档在 [proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean](../../proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean)。
