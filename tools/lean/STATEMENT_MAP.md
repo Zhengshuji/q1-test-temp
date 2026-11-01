@@ -69,20 +69,20 @@
 - `ker_caz_eq`（CoreLemma.lean）— $\ker(CAZ)=Z\cap\ker[C;CA]$。**对应**：dec_q_existsR 引理 1 的 $\ker$ 部分（G.1 的编码）。**差异**：无（该引理的另一半"左逆 ⟹ 单射"在 ExistsRLemmas）。
 - `injective_of_left_inverse`（ExistsRLemmas.lean）— 左逆 ⟹ 单射。**对应**：G.1 引理 2 的一半。**差异**：不含量词消去/次数界。
 - `finrank_range_eq_of_left_inverse`（ExistsRLemmas.lean）— 左逆 ⟹ $\operatorname{rank}P=\dim V$。**对应**：G.1 引理 2 的秩部分。**差异**：同上。
-- `mapQ_not_injective`（A2.lean）— 核障碍（$\ker C\ne0$ 时 $\mathrm{mkQ}$ 不单射）。**对应**：A2 命题 1（核障碍）。**差异**：是命题的一步。
-- `polyOf_of_vanishing`（A2prop3.lean）— 多项式在子空间上恒零的构造。**对应**：A2 命题 3。**差异**：是命题的一步。
-- `polyOf_natDegree_pos`（A2prop3.lean）— 同上（次数 $>0$）。**对应**：A2 命题 3。**差异**：是命题的一步。
+- `mapQ_not_injective`（A2.lean）— 若 $v\notin S$ 而 $Tv\in Z$，则 $S$ 上的商映射复合后不单射。**对应**：A2 命题 1（核障碍）的代数核心。**差异**：是命题的一步（不是"$\ker C\ne0$ ⟹ 不单射"的整句）。
+- `polyOf_of_vanishing`（A2prop3.lean）— 非零次系数全为零 ⟹ 多项式退化为常数项。**对应**：A2 命题 3 的构造步。**差异**：是命题的一步。
+- `polyOf_natDegree_pos`（A2prop3.lean）— 存在非零的 $\lambda^j$（$j\ge1$）系数 ⟹ 次数 $\ge1$。**对应**：A2 命题 3 的"非恒零 ⟹ 有根"那一半。**差异**：是命题的一步。
 - `exists_eval_eq_zero`（A2root.lean）— $\mathbb C$ 上次数 $\ge1$ 的多项式有根。**对应**：A2 的代数核心。**差异**：无。
 - `finrank_le_of_le`（A3.lean）— 子空间包含的维数单调性。**对应**：A3 的 $k\le r$ 剪枝。**差异**：无。
 - `finrank_map_le_finrank`（A3.lean）— 像的维数 $\le$ 原像。**对应**：同上。**差异**：无。
 - `range_mkQ_comp` / `ker_mkQ_comp` / `finrank_comap_subtype` / `finrank_inter_add_finrank_map_mkQ`（A3id.lean）— 商映射的像/核与 comap 的维数恒等式。**对应**：A3 的语义层工具。**差异**：无。
 - `g4_real_zero` / `g4_complex_nonzero_witness` / `g4_counterexample`（G4.lean）— $\mathbb R$ 上无解但 $\mathbb C$ 上有解的显式例。**对应**：A2 §21 的 G4 反例（实/复差别）。**差异**：单实例见证。
-- `range_coprod_eq`（QuotientPencil.lean）— 余积的像。**对应**：商铅笔恒等式第一步。**差异**：是那一步的一半。
+- `range_coprod_eq`（QuotientPencil.lean）— $\operatorname{range}[T\mid Z]=\operatorname{range}T\sqcup Z$（列拼接的列空间 = 两个列空间之和）。**对应**：商铅笔恒等式第一步，也是"堆叠矩阵的列空间 = 子空间之和"这条**桥**的列版本。**差异**：只做列，不做行。
 - `R17_A_witness` / `R17_Z_rank` / `R17_det_witness`（R17A.lean）— R17 见证的 $(A)$ 与秩。**对应**：支1 的 R17 见证。**差异**：单实例见证，不是定理。
 - `cert_t2` / `cert_t1`（R17Cert.lean）— R17 的左逆证书（两个 $t$ 值）。**对应**：G.1 的实例验证。**差异**：单实例。
-- `theoremC_endomorphism`（TheoremC.lean）— 端同态的核心。**对应**：Theorem C。**差异**：核心一步。
+- `theoremC_endomorphism`（TheoremC.lean）— 代数闭域上每个自同态有特征值（$\exists\lambda$ 使 $\lambda I-B$ 不单射）。**对应**：Theorem C 的核心。**差异**：不含 Theorem C 的几何表述。
 - `theoremD_dim_lt` / `theoremD_dim_eq`（TheoremD.lean）— 维数障碍两分支。**对应**：Theorem D（$q>t$）。**差异**：无。
-- `theoremE`（TheoremE.lean）— Theorem E。**对应**：Theorem E。**差异**：核心一步。
+- `theoremE`（TheoremE.lean）— $\operatorname{range}A$ 与 $\operatorname{range}\iota$ 不交、$A$ 单射 ⟹ $\forall\lambda$，$\lambda\iota-A$ 单射。**对应**：Theorem E。**差异**：这已是 Theorem E 的完整代数陈述。
 
 ---
 
