@@ -38,6 +38,8 @@
 - `alpha_rank_dual` — $\dim\operatorname{range}M^{\mathsf T}=\dim\operatorname{range}M$。**对应**：α 桥的**核心**（行秩 = 列秩），使"堆叠矩阵的秩"可以等价地读成"行空间维数"。**差异**：无（直接是 Mathlib 的 `LinearMap.finrank_range_dualMap_eq_finrank_range`）。
 - `alpha_row_mul` — $A^{\mathsf T}\ell=\ell\circ A$。**对应**：行向量乘 $A$ 的定义（$LA$ 的行 = $L$ 的行复合 $A$）。**差异**：无。
 - `alpha_five_a` — $\dim(AV{+}V{+}J)=\dim(V{+}J)\iff AV\le V{+}J$。**对应**：$(5a)$ 的秩形式。**差异**：与 `RankBarrier.five_a_iff` **同陈述**（自包含复制，因为逐文件编译无 `.olean`）。
+- `alpha_matrix_rank_row` — 真正矩阵的 $\operatorname{rank}A=\dim(\text{行空间})$。**对应**：论文 $\operatorname{rank}[\cdots]$ 的**行空间**读法（Mathlib 的 `Matrix.rank_eq_finrank_span_row`）。**差异**：无。
+- `alpha_matrix_rank_col` — $\operatorname{rank}A=\dim(\text{列空间})$（转置的行空间）。**对应**：论文 $\operatorname{rank}[\cdots]$ 的**列空间**读法。**差异**：无。
 
 ### A3sem.lean —— 支撑 A.1（$q=\rho+c$）与 D.2 的维数记账
 

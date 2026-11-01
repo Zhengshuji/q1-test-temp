@@ -64,3 +64,22 @@ theorem alpha_five_a (A : E →ₗ[K] E) (V J : Submodule K E) :
       _ = V ⊔ J := hsup
   · intro h
     rw [sup_eq_right.mpr h]
+
+/-! ## 真正把"矩阵当数据"接上
+
+上面四条是"一旦 $V,J$ 被认成行空间"的语言桥。下面两条把**真正的矩阵**接进来：
+$\operatorname{rank}A$（Mathlib 的 `Matrix.rank`）= 行空间维数 = 列空间维数。
+这就是论文里 $\operatorname{rank}[\cdots]$ 可以直接搬进 Lean 的依据。 -/
+
+variable {m n : Type*} [Fintype m] [Fintype n]
+
+/-- **矩阵的秩 = 行空间维数**。 -/
+theorem alpha_matrix_rank_row (A : Matrix m n K) :
+    A.rank = Module.finrank K ↥(Submodule.span K (Set.range A.row)) :=
+  Matrix.rank_eq_finrank_span_row A
+
+/-- **矩阵的秩 = 列空间维数**（转置的行空间）。 -/
+theorem alpha_matrix_rank_col (A : Matrix m n K) :
+    A.rank = Module.finrank K ↥(Submodule.span K (Set.range A.col)) := by
+  rw [← Matrix.rank_transpose A, Matrix.rank_eq_finrank_span_row (Matrix.transpose A)]
+  rfl

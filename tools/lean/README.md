@@ -47,6 +47,7 @@
 | **`rank_barrier`**（`RankBarrier.lean`）| **秩屏障的内核**：$\dim(VM+J)\le j+\dim\pi_J(\operatorname{range}M)$（`finrank` 形式）|
 | **`d0_rank_nullity` / `d0_rank_iff`**（`D0Boundary.lean`）| **$d=0$ 边界的内核**：$\dim T(V)+\dim(V\cap\ker T)=\dim V$，且 $\dim T(V)=\dim V\iff V\cap\ker T=\bot$ |
 | **`alpha_colspace` / `alpha_rank_dual` / `alpha_row_mul` / `alpha_five_a`**（`AlphaBridge.lean`）| **α 桥**：$[T\mid Z]$ 的列空间 $=\operatorname{range}T\sqcup Z$；行秩 = 列秩；$A^{\mathsf T}\ell=\ell\circ A$；$(5a)$ 的秩形式 |
+| **`alpha_matrix_rank_row` / `alpha_matrix_rank_col`**（同上）| **真矩阵接上**：$\operatorname{rank}A=\dim(\text{行空间})=\dim(\text{列空间})$ |
 
 
 > 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。
