@@ -67,6 +67,12 @@
 >   + [audit_lean_statements.py](tools/hygiene/audit_lean_statements.py)（73 声明 / 54 条 / 0 问题）；
 >   CLAUDE §4 硬规则 6：`[Lean]` 必须带**声明名**，且只能证"内核"时写 `[Lean 内核]`。
 >
+> **第五轮（2026-11-01，α 桥）**：新增 `tools/lean/MyProof/AlphaBridge.lean`（4 条）——
+> `alpha_colspace`（$[T\mid Z]$ 的列空间 $=\operatorname{range}T\sqcup Z$）、
+> `alpha_rank_dual`（**行秩 = 列秩**）、`alpha_row_mul`（$A^{\mathsf T}\ell=\ell\circ A$）、
+> `alpha_five_a`（$(5a)$ 的秩形式）。`check_lean.sh` **32/32 OK**；STATEMENT_MAP **77 声明 / 58 条 / 0 问题**。
+> **还缺**：把"矩阵当数据"（`Matrix m n K` → 行空间）建模——这步不影响已证定理，只影响"论文的 rank 记号"能否逐字搬进 Lean。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）

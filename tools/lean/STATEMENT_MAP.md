@@ -32,6 +32,13 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### AlphaBridge.lean —— α 桥（矩阵/秩语言 ↔ 子空间/维数语言）
+
+- `alpha_colspace` — $[T\mid Z]$ 的列空间 $=\operatorname{range}T\sqcup Z$。**对应**：论文里 $\operatorname{rank}[L;CA;C]$ 的**列**空间读法（也是商铅笔第一步）。**差异**：只做列；行版本靠 `alpha_rank_dual` 转过去。
+- `alpha_rank_dual` — $\dim\operatorname{range}M^{\mathsf T}=\dim\operatorname{range}M$。**对应**：α 桥的**核心**（行秩 = 列秩），使"堆叠矩阵的秩"可以等价地读成"行空间维数"。**差异**：无（直接是 Mathlib 的 `LinearMap.finrank_range_dualMap_eq_finrank_range`）。
+- `alpha_row_mul` — $A^{\mathsf T}\ell=\ell\circ A$。**对应**：行向量乘 $A$ 的定义（$LA$ 的行 = $L$ 的行复合 $A$）。**差异**：无。
+- `alpha_five_a` — $\dim(AV{+}V{+}J)=\dim(V{+}J)\iff AV\le V{+}J$。**对应**：$(5a)$ 的秩形式。**差异**：与 `RankBarrier.five_a_iff` **同陈述**（自包含复制，因为逐文件编译无 `.olean`）。
+
 ### A3sem.lean —— 支撑 A.1（$q=\rho+c$）与 D.2 的维数记账
 
 - `finrank_inter_add_finrank_map_mkQ` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$。**对应**：A.1 的全部内容（正合列 $0\to V\cap J\to V\to\pi V\to0$）。**差异**：无。
