@@ -104,3 +104,88 @@ theorem b5_five_b_fails_imp_not_cyclic (A : E →ₗ[K] E) (W J V : Submodule K 
     cyclicSpan (compression A W J h) (projW W J h (A j0)) ≠ ⊤ := by
   obtain ⟨ψ, hψ0, hψJ, hV⟩ := exists_functional_of_rank_drop A V J lam hlt
   exact b5_structural A W J V h j0 hj0J hWV hj0V ψ hψJ hψ0 lam hV
+/-- **B.5 的反向**：$v_W$ 不循环 $\Rightarrow$ $(5b)$ 在某 $\lambda$ 处失败（秩降）。 -/
+theorem b5_converse (A : E →ₗ[K] E) (W J V : Submodule K E) (h : IsCompl W J)
+    (j0 : E) (hj0J : j0 ∈ J) (hVeq : V = W ⊔ Submodule.span K {j0})
+    (h5a : Submodule.map A V ≤ V ⊔ J) [IsAlgClosed K]
+    (hnot : cyclicSpan (compression A W J h) (projW W J h (A j0)) ≠ ⊤) :
+    ∃ lam : K, Module.finrank K ↥(Submodule.map (lam • (1 : E →ₗ[K] E) - A) V ⊔ J)
+      < Module.finrank K ↥(V ⊔ J) := by
+  obtain ⟨lam, ψ, hψ0, hvW, heig⟩ :=
+    exists_left_eigen_of_not_cyclic (compression A W J h) (projW W J h (A j0)) hnot
+  let ψt : Module.Dual K E := ψ.comp (projW W J h)
+  have hcoe : ∀ x : W, ψt (x : E) = ψ x := by
+    intro x
+    have hsub : (projW W J h) (x : E) = x := Subtype.ext (projW_of_mem_W W J h x.2)
+    simp [ψt, hsub]
+  have hW : ∀ w : W, ψt (lam • (w : E) - A (w : E)) = 0 := by
+    intro w
+    have h2 : ψt (A (w : E)) = lam • ψ w := by
+      have he := congrArg (fun f : Module.Dual K W => f w) heig
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply] at he
+      calc ψt (A (w : E)) = ψ (compression A W J h w) := rfl
+        _ = lam • ψ w := he
+    rw [map_sub, map_smul, hcoe w, h2, sub_self]
+  have hj0 : ψt (lam • j0 - A j0) = 0 := by
+    have h1 : ψt j0 = 0 := by
+      have hsub : (projW W J h) j0 = 0 := by
+        have := projW_of_mem_J W J h hj0J
+        exact Subtype.ext this
+      simp [ψt, hsub]
+    have h2 : ψt (A j0) = 0 := by
+      simp [ψt, hvW]
+    rw [map_sub, map_smul, h1, h2, smul_zero, sub_zero]
+  have hvan : ∀ ℓ ∈ V, ψt (lam • ℓ - A ℓ) = 0 := by
+    intro ℓ hℓ
+    have hℓ' : ℓ ∈ W ⊔ Submodule.span K {j0} := by rw [← hVeq]; exact hℓ
+    obtain ⟨w, hw, y, hy, rfl⟩ := Submodule.mem_sup.mp hℓ'
+    obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hy
+    have hsplit : ψt (lam • ((w : E) + c • j0) - A ((w : E) + c • j0))
+        = ψt (lam • (w : E) - A (w : E)) + c • ψt (lam • j0 - A j0) := by
+      simp only [map_sub, map_add, map_smul, smul_add]
+      module
+    rw [hsplit, hW ⟨w, hw⟩, hj0, smul_zero, add_zero]
+  have hψt0 : ψt ≠ 0 := by
+    intro hzero
+    apply hψ0
+    ext x
+    have : ψt (x : E) = 0 := by rw [hzero]; simp
+    rwa [hcoe x] at this
+  set U : Submodule K E := Submodule.map (lam • (1 : E →ₗ[K] E) - A) V ⊔ J with hU
+  have hUV : U ≤ V ⊔ J := by
+    intro x hx
+    obtain ⟨u, hu, j, hj, rfl⟩ := Submodule.mem_sup.mp hx
+    have hu' : u ∈ V ⊔ J := by
+      obtain ⟨ℓ, hℓ, rfl⟩ := Submodule.mem_map.mp hu
+      have h1 : (lam • (1 : E →ₗ[K] E) - A) ℓ = lam • ℓ - A ℓ := by simp
+      rw [h1]
+      exact (V ⊔ J).sub_mem ((V ⊔ J).smul_mem lam (Submodule.mem_sup_left hℓ))
+        (h5a (Submodule.mem_map.mpr ⟨ℓ, hℓ, rfl⟩))
+    exact (V ⊔ J).add_mem hu' (Submodule.mem_sup_right hj)
+  have hker : U ≤ LinearMap.ker ψt := by
+    intro x hx
+    obtain ⟨u, hu, j, hj, rfl⟩ := Submodule.mem_sup.mp hx
+    refine LinearMap.mem_ker.mpr ?_
+    rw [map_add]
+    have hu0 : ψt u = 0 := by
+      obtain ⟨ℓ, hℓ, rfl⟩ := Submodule.mem_map.mp hu
+      exact hvan ℓ hℓ
+    have hj' : ψt j = 0 := by
+      have hsub : (projW W J h) j = 0 := Subtype.ext (projW_of_mem_J W J h hj)
+      simp [ψt, hsub]
+    rw [hu0, hj', add_zero]
+  have hne : U ≠ V ⊔ J := by
+    intro heq
+    have hwV : ∃ w : W, ψ w ≠ 0 := by
+      by_contra hcon
+      push_neg at hcon
+      exact hψ0 (by ext x; exact hcon x)
+    obtain ⟨w, hw⟩ := hwV
+    have hwmem : (w : E) ∈ V ⊔ J := by
+      rw [hVeq]
+      exact Submodule.mem_sup_left (Submodule.mem_sup_left w.2)
+    rw [heq] at hker
+    have h0 : ψt (w : E) = 0 := LinearMap.mem_ker.mp (hker hwmem)
+    rw [hcoe w] at h0
+    exact hw h0
+  exact ⟨lam, Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne hUV hne)⟩
