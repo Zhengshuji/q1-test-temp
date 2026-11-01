@@ -32,6 +32,13 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### PencilEquivalence.lean —— B.1（商铅笔等价）
+
+- `pe_finrank_inter_add` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。**对应**：维数工具。**差异**：无。
+- `finrank_sup_eq_add_quotient` — $\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$。**对应**：B.1 的**全部内容**（把"堆叠矩阵的秩"与"商铅笔的秩"用同一个 $J$ 拆开）。**差异**：无。
+- `pencil_rank_eq` — 逐 $\lambda$：$\dim(W_\lambda\sqcup J)=\dim(V\sqcup J)\iff\dim\pi(W_\lambda)=\dim\pi(V)$。**对应**：**B.1 的逐 $\lambda$ 版本**（$(5b)$ $\iff$ $\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$）。**差异**：$\operatorname{rank}$ 用 $\dim$ 行空间写（依据 `AlphaBridge.alpha_matrix_rank_row`）。
+- `pencil_rank_forall` — 上面的 $\forall\lambda$ 版本。**对应**：**B.1 的原句**（"$\forall\lambda$"）。**差异**：同上。
+
 ### Isotropy.lean —— K.2（代数闭域上的各向同性）
 
 - `exists_root_quadratic` — $a\ne0$ 时 $\exists t,\ at^2+bt+c=0$（代数闭域）。**对应**：K.2 证明里"二次式必有根"那一步。**差异**：无（需 $2\ne0$，$\mathbb C$ 满足）。

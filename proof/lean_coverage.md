@@ -105,7 +105,7 @@
 |---|---|---|---|
 | **0** | **α 桥**（矩阵/秩 ↔ 子空间/维数）| **已完成**：`alpha_colspace`（列空间）、`alpha_rank_dual`（行秩 = 列秩）、`alpha_row_mul`（$A^{\mathsf T}\ell=\ell\circ A$）、`alpha_five_a`（$(5a)$ 的秩形式）、`alpha_matrix_rank_row` / `alpha_matrix_rank_col`（**真矩阵的秩 = 行/列空间维数**）| — |
 | 1 | **A.3**（下界）| 还需 A.2（特征向量论证，属 γ）| 中 |
-| 2 | **B.1**（商铅笔）| 多项式 $\lambda$（β）——α 桥已就绪 | 大 |
+| 2 | **B.1**（商铅笔）| **已完成**：`PencilEquivalence.pencil_rank_forall`（$\forall\lambda$ 原句）、`pencil_rank_eq`、`finrank_sup_eq_add_quotient` | — |
 | 3 | **B.3**（$\rho=0$ 层）| **已完成**：`Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、`five_a_of_le`（$(5a)\iff AV\le J$）、`five_b_auto`（$(5b)$ 自动）| — |
 | 4 | **K.2**（$m=4$ 各向同性）| **内核完成**：`Isotropy.exists_root_quadratic`、`exists_ne_zero_quadraticMap_eq_zero`、`K2_isotropic`；**缺**"Klein 二次型 $=0\iff$ 可分解"（$\Lambda^2$/Plücker 建模）| 中 |
 | 5 | **D.1**（$P$ 的下界）| 先形式化 $P$ 的定义（`PVal` 已有）| 中 |
