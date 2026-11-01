@@ -76,6 +76,15 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 
 ---
 
+**B.6（右最小指标为零）** 设 $L$ 满足 $(5a)$。则观测器铅笔 $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的**右最小指标全为 $0$**
+（右零模有常值基）。只用 $(5a)$，不需要 $(5b)$。
+*证明*：[proof/kron_null_module/theorem.md](../proof/kron_null_module/theorem.md)——按 $\lambda$ 的幂展开，最高次系数
+$v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后归纳。
+**等级**：[已证-纸面] $+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
+位置：[proof/kron_null_module/](../proof/kron_null_module/README.md)。
+**注意**：这是一般铅笔理论中"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见 [proof/refuted R18](../proof/refuted/README.md)）的**对照**——
+这里用的是 $Q_L$ 的**分块结构 + $(5a)$**，不是 $(5b)$。
+
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。

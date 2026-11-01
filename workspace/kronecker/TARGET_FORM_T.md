@@ -51,11 +51,13 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
 
 候选的具体形式（按可检验性排序）：
 
-- **T4-a（右指标消失）**：可行 ⟹ $\sum_i\eta_i=0$（即所有右最小指标为 0）。
-  这**不**由 $(5b)$ 推出（反例 $Q=[\lambda\ 1]$），但可能由 $Q_L$ 的分块结构推出。
-  现有 **101 个**可行样本（$n=6,7,8$，$\rho$ 覆盖 $0..5$）**全部**满足（$\eta$ 的每一项都是 $0$）。
-  **仍是猜想**：$(5b)$ 本身不蕴含它（反例 $[\lambda\ 1]$）；要证明它必须用到 $Q_L$ 的**分块结构**与 $(5a)$。
-  检验方式：构造一个右指标非零的可行铅笔即可推翻。
+- **T4-a（右指标消失）**：**已证** ✓——而且不需要 $(5b)$：只用 $(5a)$ 即可。
+  见 [proof/kron_null_module](../../proof/kron_null_module/README.md)（B.6）。证明要点：
+  按 $\lambda$ 的幂展开，最高次系数 $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，
+  由 $(5a')$（$\operatorname{row}(LA)\subseteq\operatorname{row}(L;CA;C)$）得 $LAv_d=0$，
+  故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后对次数归纳。
+  **精确验证 150/150**（$n=6,7,8$）。
+  ⟹ 这一条**不是猜想**，是定理；它与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾（那条没有 $Q_L$ 的分块结构）。
 - **T4-b（无穷因子受限）**：$d_\infty$ 是否被 $(\rho,c,q,p)$ 界住？现有样本 $d_\infty\in\{0,1\}$。
 - **T4-c（左侧下界）**：$\sum_j\varepsilon_j\ge$ 某个由 $(\rho,c)$ 决定的量？现有样本 $4,5,6$。
 
