@@ -42,7 +42,7 @@
 | B.1 | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$ | [已证] | ✗ | (α)+(β)：要对 $\mathcal J$ 取商并处理 $\lambda$ 的多项式 |
 | B.2 | $\rho=d$ 时 $(5b)\iff(D_W,T_W)$ 可观测 | [已证] | ✗ | (γ)：PBH/可观测性 |
 | B.3 | $\rho=0$ 层的刻画 | [已证] | ✗ | (α) |
-| B.4 | $\mathcal V=\mathbb C^n$ 时的可行性 | [已证] | ✗ | (γ) |
+| B.4 | $V=\mathbb C^n$ 的谱判据 | [已证-纸面] | **✓** | `B4FullSpace.b4_iff_no_eigenvector`（陈述）+ `b4_finrank_iff`（对偶维数判据）；存档 `proof/b4_full_space/` |
 | B.5 | 循环向量判据 | [已证] | ✗ | (γ)：循环向量 + 左特征向量 |
 | C.1 | $S=\mathcal J$ 闭包族 $\Rightarrow q_{\min}=n$ | [已证] | ✗ | (α)+(秩) ：$\langle\mathcal J\rangle_A=\mathbb C^n$ 的闭包论证 |
 | D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | ✗ | (ζ)：$P$ 的定义 + 商空间维数；结构上可 Lean，需先形式化 $P$ |
@@ -56,12 +56,12 @@
 | G.1 | $\mathrm{DEC}(q)\in\exists\mathbb R$ | [已证-纸面] + 精确 + 部分 Lean | **部分 ✓** | (ε)：编码的**规模/次数**不是 Lean 的对象；`CoreLemma`、`ExistsRLemmas` 已覆盖关键引理 |
 | H.1 | 商等价定理 | [已证-纸面] + [精确验证] | **✓** | `QuotientEquivalence.qe_colspace / qe_finrank / qe_well_defined` |
 | H.2 | 方阵 $\iff q=t$；$r+t=w-q+v-2s$ | [已证-纸面] + 精确 | ✗ | **纯整数算术**（$r,t,w,q,v,s$ 是维数）；Lean 化价值低，但可写成 `omega` 练习——暂不做 |
-| H.3 | $d=0$ 边界 | [已证-纸面] + [精确验证 40/40] | **✓（核心）** | `D0Boundary.d0_rank_nullity / d0_rank_iff`；"$\forall\lambda$ ⟺ 无特征向量"是 (γ)，仍纸面 |
+| H.3 | $d=0$ 边界 | [已证-纸面] + [精确验证 40/40] | **✓** | `proof/d0_boundary/lean/MyProof/D0Boundary.lean`：`d0_rank_iff`（逐 $\lambda$）+ `d0_forall`（$\forall\lambda$）|
 | I | 判据矩阵 | 汇总表 | ✗ | 不是单一命题（表的每一行各自有等级）|
 | J | 行列式因子判据 | [已证-纸面] + [精确验证] | ✗ | (β)：$\mathbb Q[\lambda]$ 上的 gcd/Smith |
-| K.1–K.3 | $m=3$ / $m=4,\ell\ge2$ / 维数计数 | [已证-纸面] | ✗ | (δ)/(二次型)：K.2 需要"代数闭域上 $\ge2$ 元二次型有非零零点" |
+| K.1–K.3 | $m=3$ / $m=4,\ell\ge2$ / 维数计数 | [已证-纸面] | **K.2 内核 ✓** | `Isotropy.K2_isotropic`（代数闭域上 $\ge2$ 元二次型有非零零点）；K.1/K.3 仍需外代数与射影几何 |
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd/理想成员）不是 Lean 的对象 |
-| C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖了关键引理；判据本体仍是 (α) |
+| C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |
 
 ---
 

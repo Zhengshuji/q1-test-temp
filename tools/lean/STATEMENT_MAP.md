@@ -38,6 +38,13 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
+
+> 源文件归档在 [proof/b4_full_space/lean/MyProof/B4FullSpace.lean](../../proof/b4_full_space/lean/MyProof/B4FullSpace.lean)。
+
+- `b4_finrank_iff` — $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$。**对应**：B.4 的第二、三步（对偶化 + 算 $^{\perp}$）。**差异**：无。
+- `b4_iff_no_eigenvector` — 同上 $\iff$ 不存在 $0\ne\varphi\in J^{\perp}$ 使 $M^{\mathsf T}\varphi=0$。**对应**：**B.4 的陈述**（"$A^{\mathsf T}$ 在 $K$ 里无特征向量"，写成 $\varphi\circ(\lambda I-A)=0$）。**差异**：未把"特征向量"这一说法本身形式化；$A^{\mathsf T}\varphi=\lambda\varphi$ 与 $\varphi\circ(\lambda I-A)=0$ 是同一对象（`dualMap_apply` 为 `rfl`）。
+
 ### C1Closure.lean —— C.1（闭包族，唯一可行解是全空间）
 
 - `aClosure` — $A$-不变闭包：所有"含 $J$ 且 $A$-不变"的子空间的交。**对应**：C.1 里的 $\langle\mathcal J\rangle_A$。**差异**：用"交"定义，不用迭代/极限（数学上等价）。

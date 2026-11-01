@@ -126,6 +126,12 @@
 > - **待迁**：RankBarrier(F.1)、PencilEquivalence(B.1)、Rho0Layer(B.3)、Eigen(A.2+γ)、A3Bound(A.3)、
 >   A3sem(A.1)、AlphaBridge(α 桥)、Isotropy(K.2)、C1Closure(C.1)。
 >
+> **第十四轮（2026-11-01，B.4）**：新建 [proof/b4_full_space/](proof/b4_full_space/README.md)（按新约定：01/02/03 + lean/）——
+> `B4FullSpace.b4_finrank_iff`（$\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）与
+> `b4_iff_no_eigenvector`（**陈述本身**：$V=E$ 时 $(5b)\iff A^{\mathsf T}$ 在 $K$ 里无特征向量）。
+> 全程只用对偶配对（`Submodule.dualAnnihilator_sup_eq`、`LinearMap.ker_dualMap_eq_dualAnnihilator_range`、
+> `Subspace.finrank_add_finrank_dualAnnihilator_eq`）。`check_lean.sh` **41/41 OK**。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）
