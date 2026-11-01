@@ -44,7 +44,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 | `workspace/q1_false/` | 方向：证多项式。`attempts/` + `tests/` | 同上 |
 | `tools/` | 按**类别**：`exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/ hygiene/`（`hygiene/` = `audit_layout.py` 布局审计 + `backup_before_edit.py` 覆盖前备份） | 脚本必须在类别目录里，不放 `tools/` 根 |
 | `literature/` | **仅参考文献**：`pdf/ txt/ papers_2026/ notes/` | 不放本项目的结论 |
-| `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的 |
+| `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的；**归档后只读**——`archive/handovers/` 里的交接文档不再修改（用户 2026-11-01 明确），现状变化写 `STATUS.md` / `workspace/` |
 | `trash/` | **回收站**：不用的文件先移到这里，不删除 | 只有 `README.md` + 登记过的文件 |
 
 **根目录只允许 4 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`。别的进上面某个目录。
