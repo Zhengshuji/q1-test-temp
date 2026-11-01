@@ -56,7 +56,8 @@ def observer_pencil(A, C, L):
     """铅笔的 Kronecker 数据 + 元信息（含 (5a)/(5b) 判定）。"""
     P0, P1, h = pencil_from_L(A, C, L)
     k = KP.pencil_kronecker(P0, P1)
-    assert k['normal_rank'] == h, f'Kronecker 的 normal rank {k["normal_rank"]} != h = {h}'
+    assert k['normal_rank'] == h, (f'Kronecker 的 normal rank {k["normal_rank"]} != h = rank[L;CA;C] = {h}'
+                                 '（这通常意味着 (5a) 失败：铅笔的一般秩超过了 [L;CA;C] 的秩）')
     return dict(
         kron=k,
         h=h,
