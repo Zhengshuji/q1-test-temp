@@ -30,7 +30,10 @@
 
 **A.2** $c\ge\max(c_0,1)$。
 *证明*：$c\ge c_0$ 因 $S\subseteq\mathcal V$；$c\ge1$ 因若 $c=0$，$A$ 在 $\mathcal V$ 上诱导 $\varphi$，其特征向量 $v$ 给 $(\lambda I-A)v\in\mathcal J$，于是 $\dim((\lambda I-A)\mathcal V+\mathcal J)\le q-1+j<q+j$，与 $(5b)$ 矛盾。
-**等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）。
+**等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）$+$ **[Lean 内核]**
+（`Eigen.exists_eigenvector`：代数闭域上端同态有特征向量；`Eigen.finrank_lt_of_eigenvector_mod`：
+$V\cap J=0$、$AV\le V+J$ 且 $(\lambda I-A)v\in J$（$0\ne v\in V$）⟹ $(5b)$ 在 $\lambda$ 处严格失败。
+**差异**：未构造"$A$ 在 $V$ 上的诱导端同态"（需要 $(V\sqcup J)/J\simeq V$ 的线性等价），故这两块尚未串成 A.2 的陈述）。
 
 **A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
 *证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证]。
