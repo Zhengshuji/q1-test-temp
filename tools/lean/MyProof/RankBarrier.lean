@@ -1,4 +1,5 @@
 import Mathlib
+import MyProof.Prelude
 
 /-!
 # 秩屏障（rank barrier）—— Lean 化（2026-11-01）
@@ -25,29 +26,7 @@ variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensiona
 /-- 局部引理：$\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制，避免 `.olean` 依赖）。 -/
 lemma rb_finrank_inter_add (T B : Submodule K E) :
     Module.finrank K ↥(T ⊓ B) + Module.finrank K ↥(Submodule.map (Submodule.mkQ B) T)
-      = Module.finrank K ↥T := by
-  have h := LinearMap.finrank_range_add_finrank_ker (Submodule.mkQ B ∘ₗ T.subtype)
-  have hr : LinearMap.range (Submodule.mkQ B ∘ₗ T.subtype) = Submodule.map (Submodule.mkQ B) T := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact ⟨(y : E), y.2, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨⟨y, hy⟩, rfl⟩
-  have hk : LinearMap.ker (Submodule.mkQ B ∘ₗ T.subtype) = Submodule.comap T.subtype B := by
-    rw [LinearMap.ker_comp, Submodule.ker_mkQ]
-  have hf : Module.finrank K ↥(Submodule.comap (Submodule.subtype T) B)
-      = Module.finrank K ↥(T ⊓ B) := by
-    have e : ↥(Submodule.comap (Submodule.subtype T) B) ≃ₗ[K] ↥(T ⊓ B) :=
-      { toFun := fun x => ⟨(x.1 : E), ⟨x.1.2, x.2⟩⟩
-        invFun := fun y => ⟨⟨(y : E), y.2.1⟩, y.2.2⟩
-        map_add' := by intro x y; ext; rfl
-        map_smul' := by intro a x; ext; rfl
-        left_inv := by intro x; ext; rfl
-        right_inv := by intro y; ext; rfl }
-    exact LinearEquiv.finrank_eq e
-  rw [hr, hk, hf] at h
-  omega
+      = Module.finrank K ↥T := finrank_inter_add_finrank_map_mkQ T B
 
 /-- **秩屏障**：$\dim(VM+J)\le j+\dim\pi_J(\operatorname{range}M)$。
 

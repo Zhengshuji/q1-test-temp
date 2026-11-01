@@ -1,4 +1,5 @@
 import Mathlib
+import MyProof.Prelude
 
 /-!
 # 命题 D0（$d=0$ 边界）—— Lean 化（2026-11-01）
@@ -25,29 +26,7 @@ variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensiona
 /-- 限制的秩-零化度：$\dim T(V)+\dim(V\cap\ker T)=\dim V$。 -/
 theorem d0_rank_nullity (T : E →ₗ[K] E) (V : Submodule K E) :
     Module.finrank K ↥(Submodule.map T V) + Module.finrank K ↥(V ⊓ LinearMap.ker T)
-      = Module.finrank K ↥V := by
-  have h := LinearMap.finrank_range_add_finrank_ker (T.comp V.subtype)
-  have hr : LinearMap.range (T.comp V.subtype) = Submodule.map T V := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact ⟨(y : E), y.2, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨⟨y, hy⟩, rfl⟩
-  have hk : LinearMap.ker (T.comp V.subtype) = Submodule.comap V.subtype (LinearMap.ker T) := by
-    rw [LinearMap.ker_comp]
-  have hf : Module.finrank K ↥(Submodule.comap V.subtype (LinearMap.ker T))
-      = Module.finrank K ↥(V ⊓ LinearMap.ker T) := by
-    have e : ↥(Submodule.comap V.subtype (LinearMap.ker T)) ≃ₗ[K] ↥(V ⊓ LinearMap.ker T) :=
-      { toFun := fun x => ⟨(x.1 : E), ⟨x.1.2, x.2⟩⟩
-        invFun := fun y => ⟨⟨(y : E), y.2.1⟩, y.2.2⟩
-        map_add' := by intro a b; ext; rfl
-        map_smul' := by intro a x; ext; rfl
-        left_inv := by intro x; ext; rfl
-        right_inv := by intro y; ext; rfl }
-    exact LinearEquiv.finrank_eq e
-  rw [hr, hk, hf] at h
-  omega
+      = Module.finrank K ↥V := finrank_map_add_finrank_inf_ker T V
 
 /-- **D0 核心**：$\dim T(V)=\dim V\iff V\cap\ker T=\bot$。取 $T=\lambda I-A$ 即 $d=0$ 时的 $(S)$ 判据。 -/
 theorem d0_rank_iff (T : E →ₗ[K] E) (V : Submodule K E) :

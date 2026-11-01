@@ -1,4 +1,5 @@
 import Mathlib
+import MyProof.Prelude
 
 /-!
 # γ 桥：特征值 / 特征向量（为 A.2 与 B.2/B.4 铺路，2026-11-01）
@@ -24,62 +25,12 @@ variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensiona
 /-- 局部引理：$\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。 -/
 lemma eig_finrank_inter_add (T B : Submodule K E) :
     Module.finrank K ↥(T ⊓ B) + Module.finrank K ↥(Submodule.map (Submodule.mkQ B) T)
-      = Module.finrank K ↥T := by
-  have h := LinearMap.finrank_range_add_finrank_ker (Submodule.mkQ B ∘ₗ T.subtype)
-  have hr : LinearMap.range (Submodule.mkQ B ∘ₗ T.subtype) = Submodule.map (Submodule.mkQ B) T := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact ⟨(y : E), y.2, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨⟨y, hy⟩, rfl⟩
-  have hk : LinearMap.ker (Submodule.mkQ B ∘ₗ T.subtype) = Submodule.comap T.subtype B := by
-    rw [LinearMap.ker_comp, Submodule.ker_mkQ]
-  have hf : Module.finrank K ↥(Submodule.comap T.subtype B) = Module.finrank K ↥(T ⊓ B) := by
-    have e : ↥(Submodule.comap (Submodule.subtype T) B) ≃ₗ[K] ↥(T ⊓ B) :=
-      { toFun := fun x => ⟨(x.1 : E), ⟨x.1.2, x.2⟩⟩
-        invFun := fun y => ⟨⟨(y : E), y.2.1⟩, y.2.2⟩
-        map_add' := by intro x y; ext; rfl
-        map_smul' := by intro a x; ext; rfl
-        left_inv := by intro x; ext; rfl
-        right_inv := by intro y; ext; rfl }
-    exact LinearEquiv.finrank_eq e
-  rw [hr, hk, hf] at h
-  omega
+      = Module.finrank K ↥T := finrank_inter_add_finrank_map_mkQ T B
 
 /-- 限制的秩-零化度：$\dim(TV)+\dim(V\cap\ker T)=\dim V$（自包含复制）。 -/
 lemma eig_rank_nullity (T : E →ₗ[K] E) (V : Submodule K E) :
     Module.finrank K ↥(Submodule.map T V) + Module.finrank K ↥(V ⊓ LinearMap.ker T)
-      = Module.finrank K ↥V := by
-  have h := LinearMap.finrank_range_add_finrank_ker (T.comp V.subtype)
-  have hr : LinearMap.range (T.comp V.subtype) = Submodule.map T V := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact ⟨(y : E), y.2, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨⟨y, hy⟩, rfl⟩
-  have hk : LinearMap.ker (T.comp V.subtype) = Submodule.comap V.subtype (LinearMap.ker T) := by
-    rw [LinearMap.ker_comp]
-  have hf : Module.finrank K ↥(Submodule.comap V.subtype (LinearMap.ker T))
-      = Module.finrank K ↥(V ⊓ LinearMap.ker T) := by
-    have e : ↥(Submodule.comap V.subtype (LinearMap.ker T)) ≃ₗ[K] ↥(V ⊓ LinearMap.ker T) :=
-      { toFun := fun x => ⟨(x.1 : E), ⟨x.1.2, x.2⟩⟩
-        invFun := fun y => ⟨⟨(y : E), y.2.1⟩, y.2.2⟩
-        map_add' := by intro a b; ext; rfl
-        map_smul' := by intro a x; ext; rfl
-        left_inv := by intro x; ext; rfl
-        right_inv := by intro y; ext; rfl }
-    exact LinearEquiv.finrank_eq e
-  rw [hr, hk, hf] at h
-  omega
-
-/-- 子模块非零 ⟹ 维数 $>0$。 -/
-lemma finrank_pos_of_ne_bot {p : Submodule K E} (h : p ≠ ⊥) :
-    0 < Module.finrank K ↥p := by
-  rcases Nat.eq_zero_or_pos (Module.finrank K ↥p) with h0 | h0
-  · exact absurd (Submodule.finrank_eq_zero.mp h0) h
-  · exact h0
+      = Module.finrank K ↥V := finrank_map_add_finrank_inf_ker T V
 
 /-- **γ1**：代数闭域上端同态有特征向量。 -/
 theorem exists_eigenvector [IsAlgClosed K] [Nontrivial E] (B : E →ₗ[K] E) :

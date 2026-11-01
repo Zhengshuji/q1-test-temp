@@ -32,6 +32,12 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### Prelude.lean —— 共享维数引理（2026-11-01 起唯一一份证明）
+
+- `finrank_inter_add_finrank_map_mkQ` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$。**对应**：A.1 的全部内容；也是 A.3/F.1/H.1 等所有维数记账的基础。**差异**：无。
+- `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
+- `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
+
 ### A3Bound.lean —— A.3（下界，维数部分）
 
 - `a3_finrank_inter_add` — $\dim(T\sqcap B)+\dim(T/B)=\dim T$（自包含复制）。**对应**：维数工具。**差异**：无。

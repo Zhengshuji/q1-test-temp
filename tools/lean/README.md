@@ -12,7 +12,11 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（37 个文件，`check_lean.sh` 全部退出码 0）
+## 机器验证的内容（39 个文件，`check_lean.sh` 全部退出码 0）
+
+> **共享引理**：[`Prelude.lean`](MyProof/Prelude.lean)——`finrank_inter_add_finrank_map_mkQ`、
+> `finrank_map_add_finrank_inf_ker`、`finrank_pos_of_ne_bot`。其余文件 `import MyProof.Prelude`，
+> 本地只留一行别名（证明只有一份）。`check_lean.sh` 先用 `lake build MyProof.Prelude` 生成 `.olean`。
 
 > **陈述一致性**：每个声明的"对应命题 + 差异"登记在 [STATEMENT_MAP.md](STATEMENT_MAP.md)，
 > 由 `python tools/hygiene/audit_lean_statements.py` 机械检查（73 个声明 / 54 条登记 / 0 问题）。
