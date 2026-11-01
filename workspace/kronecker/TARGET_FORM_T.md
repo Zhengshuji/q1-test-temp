@@ -60,10 +60,16 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
   ⟹ 这一条**不是猜想**，是定理；它与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾（那条没有 $Q_L$ 的分块结构）。
 - **T4-b（无穷因子受限）**：**猜测 $d_\infty=h-\operatorname{rank}L$**（即无穷部分全是 1 次因子）。
   一般铅笔只有 $d_\infty\ge h-\operatorname{rank}Q_1$；样本里**取等**（103/103）。
-  等价说法：$\ker L=N$（$N$ 为常值零空间）。**未证**。
-- **T4-c（左侧）**：注意由 B.6 有 $\sum\varepsilon=h-d_\infty$，所以 T4-c **等价于** T4-b
-  （一旦 $d_\infty=h-\operatorname{rank}L$ 成立，左侧和就被钉死为 $\operatorname{rank}L$）。
-  因此真正独立的猜想只有 **T4-b**。
+
+  **更正（专家 2026-11-02 §2）**：不能写成"等价于 $\ker L=N$"。
+  由 B.6，$\dim N=n-h$，故 $\ker L=N\iff\operatorname{rank}L=h\iff d_\infty=0$ —— 那只是**特例**。
+  正确的是
+  $$\dim(\ker L/N)=h-\operatorname{rank}L,\qquad
+   d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N).$$
+  **未证**。
+- **T4-c（左侧，专家推荐的**主形式**）**：$$\boxed{\ \sum_j\varepsilon_j=\operatorname{rank}L\ }$$
+  由 B.6（$\sum\eta=0$）与恒等式 $\sum\eta+\sum\varepsilon+d_\infty=h$ 知它与 T4-b **等价**，
+  但形式上更干净，也**更好算**（不必单独算无穷因子）。
 
 ## 判定"成功"的标准
 

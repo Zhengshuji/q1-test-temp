@@ -186,3 +186,22 @@ $(A)$ 是真正的秩条件，$(S)$ 得以成立。
 （$\gamma_k$ 为齐次不变因子）。注意 $\sum\deg\gamma_k$ **不等于**
 "(有限不变因子次数和) + (反转铅笔次数和)"（反例见同一脚本第 2 节）；
 在 $(5b)$ 型下退化为 $\sum\eta+\sum\varepsilon+d_\infty=r$，这一特例在我们的可行样本上全部成立 ✓。
+
+---
+
+## R19 · "$d_\infty=h-\operatorname{rank}L\iff\ker L=N$"（**错误**的等价）
+
+**陈述（已更正）**：在 T4-b 的表述里我写了"$d_\infty=h-\operatorname{rank}L$，等价地 $\ker L=N$"。
+**错**（专家 2026-11-02 §2 指出）。
+
+**为什么不成立**：由 B.6，$\dim N=n-h$，且 $N\subseteq\ker L$，故
+$$\ker L=N\iff\dim\ker L=n-h\iff\operatorname{rank}L=h\iff d_\infty=0 .$$
+即"$\ker L=N$"只是 $d_\infty=0$ 的**特例**，不是一般等价。
+
+**正确表述**：$\dim(\ker L/N)=(n-\operatorname{rank}L)-(n-h)=h-\operatorname{rank}L$，于是
+$$d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N).$$
+
+**崩点**：把"$d_\infty$ 等于维数差"误读成"两个空间相等"。
+
+**位置**：更正已在 [workspace/kronecker/TARGET_FORM_T.md](../../workspace/kronecker/TARGET_FORM_T.md)
+与 [workspace/kronecker/README.md](../../workspace/kronecker/README.md) §4.8 落地。

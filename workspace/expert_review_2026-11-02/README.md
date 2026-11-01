@@ -122,3 +122,60 @@ $\operatorname{rank}Q_1=\operatorname{nrank}$。（我方 RESTRICTED_COMPLETION_
 
 degree-truncated nullspace 算最小指标、标准块自检、以及**对 $(5a)$ 失败候选的显式更正**——
 都被点名肯定。
+
+---
+
+# 附二：Workstream B 汇总报告的复核（同日，第三封）
+
+> 对 [REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md](../for_expert/REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md) 的回复。
+
+## C.1 B.6 被接受 ✓
+
+证明正确。专家建议（已采纳）：把 $(5a)$ 写成**矩阵分解** $LA=XL+Y_1CA+Y_2C$，
+并明确在 $\mathbb C$ 上陈述（铅笔参数是复的）。
+
+## C.2 **§5 的等价关系是错的**（必须改）
+
+我写了"$d_\infty=h-\operatorname{rank}L\iff\ker L=N$"。**错**：
+$\dim N=n-h$ 且 $N\subseteq\ker L$，故 $\ker L=N\iff\operatorname{rank}L=h\iff d_\infty=0$
+——那是**特例**，不是一般等价。
+
+正确的是
+$$\dim(\ker L/N)=(n-\operatorname{rank}L)-(n-h)=h-\operatorname{rank}L,$$
+所以 **T4-b（$d_\infty=h-\operatorname{rank}L$）$\iff d_\infty=\dim(\ker L/N)$**。
+
+已更正（见 TARGET_FORM_T 与 kronecker/README §4.8）。
+
+## C.3 更干净的形式（采纳）
+
+$$\boxed{\ \sum_j\varepsilon_j=\operatorname{rank}L\ }$$
+（由 T3 等价于 T4-b）。专家建议以此为主猜想。
+
+## C.4 新的攻击方向（采纳为下一步）
+
+分析**反转铅笔** $\widehat Q(\mu)=Q_1+\mu Q_0$。长度的 2 的无穷链存在 $\iff$
+$$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
+专家给出候选定理 **T4-b'**：上述条件 $\Rightarrow LAw_0=0$。
+**并提醒**：必须先商掉常值零模与奇异块，否则"无长度 2 链"不自动等于"所有无穷因子 1 次"。
+
+## C.5 链族引理被认可 ✓
+
+可观性链 $L_k=[C;\dots;CA^{k-1}]$ 恒满足 $(5b)$，专家逐行核对同意；
+建议把它**写进正文**（而不是留在实验里）。已放到
+[proof/observability_chain](../../proof/observability_chain/README.md)（本轮补写）。
+
+## C.6 优先级（专家给的表）
+
+1. 修正 §5 的等价（**已做**）；2. 把链族引理写干净（**已做**）；3. 用链方程检验无穷链（**已做，见下**）；
+4. 在精确数据上检验 T4-b'；5. 在 $n=9,10$ 找 T4-b 的反例；6. B.6 的 Lean 化等纸面稳定后再说。
+
+## C.7 我方对 T4-b' 的实测（重要）
+
+按**逐字**实现 T4-b'（"$w\in\ker L,\ Cw=CAw=0,\ LAw\in\operatorname{im}L\Rightarrow LAw=0$"）在
+59 个满足 $(5a)$ 的铅笔上检验：**45 个不成立**（$LA(K_\infty)\cap\operatorname{im}L$ 非平凡）。
+
+原因（专家 §7.2 已预警）：当 $L$ **行满秩**时 $\operatorname{im}L=\mathbb C^q$，
+"$LAw\in\operatorname{im}L$"几乎自动成立 ⟹ 这些链属于**奇异部分**（右最小指标），
+不是无穷初等因子。**所以 T4-b' 逐字版不是正确的判据**；正确判据要用**反转铅笔的 Smith 形**
+（看是否有不变因子被 $\mu^2$ 整除）——那正是 $d_\infty$ 的直接计算，已在 103/103 上验证 $d_\infty=h-\operatorname{rank}L$ ✓。
+

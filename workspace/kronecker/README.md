@@ -165,8 +165,14 @@ $(h,\operatorname{rank}L,d_\infty)$ 的组合只有 $\{(1,1,0),(2,2,0),(2,1,1),(
 $Q_1=[L;0;0]$ 故 $\operatorname{rank}Q_1=\operatorname{rank}L$。样本里**取等** ⟹ 观测器铅笔的
 **无穷部分全是 1 次因子**（在 $\infty$ 处没有 Jordan 块）。
 
-**这仍是猜想**（103/103 是证据）：证明需要对 $\ker L$ 上的链结构做分析
-（"$\ker L=N$ ⟺ 无 2 次以上的无穷因子"）。
+**更正（专家 2026-11-02 §2）**：不能把 T4-b 写成"等价于 $\ker L=N$"。
+由 B.6 有 $\dim N=n-h$，故 $\ker L=N\iff\operatorname{rank}L=h\iff d_\infty=0$——那是**特例**。
+正确的是 $\dim(\ker L/N)=h-\operatorname{rank}L$，于是
+$d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N)$。
+
+**这仍是猜想**（103/103 是证据）。**更好的待证形式**（专家 §7.2）是反转铅笔 $\widehat Q(\mu)=Q_1+\mu Q_0$ 的链方程；
+注意逐字的"$LAw\in\operatorname{im}L\Rightarrow LAw=0$"判据**不对**（行满秩 $L$ 时几乎自动成立，
+那些链属于奇异部分）——见 [kron_t4b_prime.py](../../tools/verification/kron_t4b_prime.py) 的实测（59 个里 45 个"不成立"）。
 
 ## 5. 下一步
 
