@@ -12,7 +12,7 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
-## 机器验证的内容（9 条，编译退出码 0，0 error）
+## 机器验证的内容（17 个文件，`check_lean.sh` 全部退出码 0）
 
 | 定理 | 内容 |
 |---|---|
@@ -39,6 +39,7 @@
 | **`step_le`**（`PRecursionStep.lean`）| **一步递归的 $({\le})$ 半（无 $\sigma$）**：level-1 可行 ⟹ 存在 level-0 可行 $U$，$T\le U$，$\dim U=\dim T+\dim U'$ |
 | **`exists_sigma`**（`PRecursionLin.lean`）| **$\sigma$ 存在性（线性版，完整）**：level-1 可行 $\Rightarrow$ $\exists$ **线性** $\sigma:U'\to M$ 使 $\pi(\Phi(su+\sigma u))\in U'$ |
 | **`exists_correction_pointwise`**（`PRecursionSigmaPoint.lean`）| **$\sigma$ 的逐点校正**：level-1 可行性 $\pi(\Phi(su))\in U'+C'$ + $C'\subseteq\pi\Phi(M)$ ⟹ $\exists m\in M:\ \pi(\Phi(su))-\pi(\Phi m)\in U'$（线性化未做）|
+| **`qe_colspace` / `qe_finrank` / `qe_well_defined`**（`QuotientEquivalence.lean`）| **Theorem Q 的代数核心**（2026-11-01）：$(TV+Z)/S=TV/S+Z/S$；$\dim(TV+Z)=\dim S+\dim((TV+Z)/S)$；$T(S)\le Z$ ⟹ 商铅笔良定义 |
 
 
 > 2026-10-28：新增 `PRecursionSigmaRange.lean`（3 条）+ `PRecursionInduced.lean`（3 条，level-1 映射良定义）+ `PRecursionSigmaPoint.lean`（1 条，$\sigma$ 的逐点校正），均 `lake env lean` 退出码 0。

@@ -1,6 +1,7 @@
 # 商等价定理（Theorem Q）与 $d=0$ 边界
 
-> **状态**：**[已证-纸面]**（§2、§4）+ **[精确验证]**（§6：18 个 $Z$、27 个行列式恒等式、40 个 $D0$ 实例）。
+> **状态**：**[已证-纸面]**（§2、§4）+ **[精确验证]**（§6：18 个 $Z$、27 个行列式恒等式、40 个 $D0$ 实例）
+> + **[Lean]**（§2 的三步内核，`tools/lean/MyProof/QuotientEquivalence.lean`，`check_lean.sh` 退出码 0）。
 > **脚本**：[`tools/verification/verify_quotient_equivalence.py`](../../tools/verification/verify_quotient_equivalence.py)（与本文逐条对应）。
 > **起因**：专家 2026-11-01 复核的 **第 3 条（最重要）**——报告 v1 把铅笔要保的秩写成 $h-s$；
 > 正确值是 $r+t$。这条决定了"用哪个矩阵、哪些子式"，不是文档措辞问题。

@@ -21,6 +21,7 @@
 | G3' | **$q=t,r=2$ 重做 G3** | [c301](workspace/A3_basefamily/scripts/c301_g3_square.py) | **完成**（精确，null）| R17 $q=2$：$\dim K=1$–$2$、$\dim D_{\rm adm}=0$ ⟹ $D\subsetneq K$ **在 $q=t$ 也发生**；但 $a_0|_K=0$ ⟹ 无假阳性 |
 | A1 | **Smith 形/行列式因子**（固定 $U$ 的谱判据）| [poly_smith.py](tools/verification/poly_smith.py)、[verify_smith.py](tools/verification/verify_smith.py) | **完成** | 与枚举子式路径 84+86 例 0 不一致；$8\times8$ 0.06 s；判据矩阵进 docs/02 §I/§J |
 | A2 | **$r=2$ 双向量问题**（可分解性）| [proof/bivector_r2](proof/bivector_r2/README.md)、[bivector.py](tools/verification/bivector.py) | **完成**（命题 + 算法）| $m=3$/$m=4,\ell\ge2$/$\ell\ge N-(2m-4)$ 恒有；$m\ge5,\ell\le3$ 有算法（可能"未决"）；可靠性核对 0 说谎 |
+| A4 | **双向量硬度**（blueprint）| [11_bivector_hardness.md](workspace/q1_true/attempts/11_bivector_hardness.md) | **未启动**（只列必要条件）| 硬度必须 $m\ge5$ 且 $\ell$ 随 $n$ 增长；$m\le4$ 与 $\ell$ 大的区域恒真、无硬度空间 |
 | G4 | $r=2$ 双向量问题（$\Lambda^2E$ 的线性截面） | — | **未开始** | 专家 §5.3 建议的第一个真正非线性靶子 |
 | H | 硬度归约（ETR / 二次可行性） | — | **未开始** | 专家 §10.2：先钉死对象，再谈硬度 |
 

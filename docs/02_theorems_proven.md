@@ -227,7 +227,7 @@ $$\operatorname{rank}\big[(\lambda I-A)V\mid Z\big]=\dim(V+Z)
 \iff \operatorname{rank}\big[U\mid P(\lambda)\big]=r+t .$$
 *证明*：$S\subseteq Z$ ⟹ $\operatorname{rank}M=s+\dim(\operatorname{col}M/S)$；模 $S$ 后列空间 $=[U\mid P(\lambda)]$（需 $(A)$ 才良定义）；
 $\dim(V+Z)=s+r+t$。
-**等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$]。
+**等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$] $+$ **[Lean]**（`QuotientEquivalence.lean` 的 `qe_colspace` / `qe_finrank` / `qe_well_defined`，`check_lean.sh` 退出码 0）。
 **位置**：[proof/quotient_equivalence](../proof/quotient_equivalence/README.md)。
 
 **H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。
