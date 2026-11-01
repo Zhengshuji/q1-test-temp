@@ -11,7 +11,7 @@ import sys
 
 ROOT = '.'
 TOP_DIRS = {'docs', 'proof', 'tools', 'literature', 'workspace', 'archive', 'trash', '.git'}
-ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md', 'HANDOVER.md', 'HANDOVER2.md']  # 后两个是交接期可选（CLAUDE §8.1）
+ROOT_MD = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']  # 交接协议已停用（2026-11-01 归档后），根目录只留四件套
 ATTEMPT_SECTIONS = ['## 目标', '## 设想与理由', '## 做法', '## 进展', '## 最终结论',
                     '## 放弃原因', '## 残留价值', '## 相关文件']  # CLAUDE §5.3 的 8 个小节（按前缀匹配）
 
@@ -32,7 +32,7 @@ def main():
             if not f.endswith('.md') and f not in ('.gitignore',):
                 add('布局', f'根目录出现非 md 文件: {f}')
     root_md = sorted(f for f in os.listdir(ROOT) if f.endswith('.md'))
-    # 必读四件套必须在；HANDOVER/HANDOVER2 是交接期的**可选**文件（CLAUDE §8.1 三次握手）
+    # 必读四件套必须在；交接文档已归档（archive/handovers/），根目录不再放 HANDOVER*
     _required = ['ATTEMPTS.md', 'CLAUDE.md', 'README.md', 'STATUS.md']
     _extra = [f for f in root_md if f not in ROOT_MD]
     if _extra or any(r not in root_md for r in _required):

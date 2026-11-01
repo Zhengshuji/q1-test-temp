@@ -21,6 +21,7 @@
 | 2026-10-27 | `p1.txt` `p2.txt` `p3.txt` `p3_p2.txt` `p3_raw.txt` | `archive/data/` | 同一批论文的**早期文本抽取版**，与 `literature/txt/` 重复（尺寸不同）；保留在 trash 可随时取回 |
 | 2026-10-27 | `verify.py.20261027_191545.bak` | `proof/cyclic_vector_criterion/verify.py` | 自动备份（`backup_before_edit.py`）：重写脚本前留底，可删 |
 | 2026-10-27 | `项目报告_最小阶功能观测器_2026-10-24.docx` | 根目录 | **已被删除，未进回收站**——当时按指令 "D4 docx 直接删了" 执行 `Remove-Item`，无法恢复。内容基于已推翻的 $\dim V+1$，若需要可从 `archive/paper_drafts/FINAL.md` 与 `archive/session_history/` 重建。|
+| 2026-11-01 | `CLAUDE.md`、`README.md`、`STATUS.md`、`audit_layout.py` 的 `.bak` | 各自原位 | 交接归档 + CLAUDE 删除交接协议前的自动备份（`backup_before_edit.py`）；可留可删 |
 
 ## 约定
 

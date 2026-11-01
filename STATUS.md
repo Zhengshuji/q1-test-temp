@@ -1,6 +1,6 @@
 # 项目现状（一页纸）
 
-> 最后更新：2026-10-30。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**接手先读 [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md)**。
+> 最后更新：2026-11-01。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**交接已归档，见 [HANDOVER_2026-11-01](archive/handovers/HANDOVER_2026-11-01.md)**。
 
 
 > **2026-11-01 更新（A3 阶段）**：见 [workspace/A3_basefamily/README.md](workspace/A3_basefamily/README.md)。
@@ -134,14 +134,17 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 
 ---
 
-## 7.4 交接
+## 7.4 交接（已归档）
 
-**根目录 [HANDOVER.md](archive/handovers/HANDOVER_2026-10-31_final.md)**（2026-10-30，最新）—— 接手先读这一份 ✓。
-更早的：[archive/handovers/HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md)、
-[archive/handovers/STATUS_2026-10-26.md](archive/handovers/STATUS_2026-10-26.md)。
+2026-11-01 的三步交接已完成（第 3 步确认见 `HANDOVER2` §10），两份文档已归档：
 
-**接手者的独立复核**：[archive/handovers/HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md)
-—— 第二任接手者写的"我读懂了什么 / 我独立算了什么 / 10 个疑问 / 下一步建议"，**建议与 HANDOVER.md 一起读**。
+- [archive/handovers/HANDOVER_2026-11-01.md](archive/handovers/HANDOVER_2026-11-01.md) —— **最新交接**（五分支、三条更正、开放问题、下一步）。
+- [archive/handovers/HANDOVER2_2026-11-01.md](archive/handovers/HANDOVER2_2026-11-01.md) —— 接手方的复核与三项异议。
+
+更早的：[HANDOVER_2026-10-31_final.md](archive/handovers/HANDOVER_2026-10-31_final.md)、
+[HANDOVER2_2026-10-30.md](archive/handovers/HANDOVER2_2026-10-30.md)、
+[HANDOVER_2026-10-29.md](archive/handovers/HANDOVER_2026-10-29.md)、
+[STATUS_2026-10-26.md](archive/handovers/STATUS_2026-10-26.md)。
 
 ## 7.5 技术报告
 

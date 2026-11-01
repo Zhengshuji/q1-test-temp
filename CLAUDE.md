@@ -12,7 +12,7 @@
 
 | # | 目标 | 靠什么机制保证 |
 |---|---|---|
-| 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/attempts/NN_*.md` 每条路线一篇开发日志；`archive/handovers/` 保存每次交接 |
+| 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/attempts/NN_*.md` 每条路线一篇开发日志 |
 | 2 | **建立在坚实基础上** | `docs/` 只放**纸面证明或 Lean** 的命题（§4 验证分级）；`proof/<claim>/` 一命题一目录，附 `verify.py`；`[精确验证]` 与 `[已证]` 严格区分 |
 | 3 | **不重复已完成的研究** | `ATTEMPTS.md` 总表（约 30 条路线 + 状态）；`archive/framework_map/`（旧框架结论现状）；§10.3 已死路线；`workspace/inventory/inventory.tsv`（885 文件总清单）|
 | 4 | **不重复过去的错误** | §7 纪律 **20 条** + §10 教训速查（**15 条禁区** / 7 条有效做法）；被推翻的命题进 `proof/refuted/` 而不是删掉 |
@@ -47,7 +47,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 | `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的 |
 | `trash/` | **回收站**：不用的文件先移到这里，不删除 | 只有 `README.md` + 登记过的文件 |
 
-**根目录只允许 5 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`、`HANDOVER.md`（后者是 2026-10-30 经用户明确要求放在根目录的交接说明；`tools/hygiene/audit_layout.py` 的 `ROOT_MD` 已登记）。别的进上面某个目录。
+**根目录只允许 4 个 md**：`README.md`、`STATUS.md`、`ATTEMPTS.md`、`CLAUDE.md`。别的进上面某个目录。
 
 新方向 → 在 `workspace/` 下新建目录；**不要**建"新/旧"或日期目录。
 
@@ -155,7 +155,7 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 15. **齐次系统"相容"≠"有解"**（右端为 $0$ 时零解恒在，判定会空洞；第 16 处）。
 16. **旧框架只作参考**：引用前查 [`archive/framework_map/`](archive/framework_map/README.md)，
     标 ❌ 的禁止引用；研究工作一律在**新框架** $(\rho,c,(5a),(5b))$ 下开展。
-17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS → archive/handovers/STATUS_* →
+17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS →
     archive/expert_correspondence/expert_qa_*/REPLY → workspace/*/attempts/`。
     **不许凭摘要或记忆动手**（本项目已因此重复劳动两次）。
 18. **实验永远不能替代证明**。任何 `[精确验证]`/`[数值]` 结论都必须**在同一处写明缺什么证明**；
@@ -186,21 +186,6 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 ## 8. 会话协议
 
 **开始**：读 `CLAUDE.md` → `README.md` → `STATUS.md` → `ATTEMPTS.md`；不要凭记忆开工。
-
-### 8.1 交接协议（**三次握手**，2026-11-01 定）
-
-交接不是"写完 HANDOVER 就结束"，而是**三步**：
-
-| 步 | 谁 | 做什么 | 产物 |
-|---|---|---|---|
-| **1** | 现任 | 写交接文档：现状、未决问题、下一步、文件指针 | 根目录 `HANDOVER.md` |
-| **2** | 接手方 | 读完档案后**确认理解**：复述关键结论、列出疑问/异议、声明将要做什么 | 根目录 `HANDOVER2.md` |
-| **3** | 现任 | 检查 `HANDOVER2.md`：若无疑义则确认；若有分歧先解决 | 确认后**两份一起归档** |
-
-**规则**：
-- 第 3 步完成前，两份都在根目录（`audit_layout.py` 的 `ROOT_MD` 已白名单）；
-- 归档位置：`archive/handovers/`，文件名保留日期（如 `HANDOVER_2026-11-01.md`）；
-- **不完成握手不算交接**：接手方不得在只写了 `HANDOVER.md` 时就开工。
 
 **结束**（每次有结论的会话）：
 1. 有证明的 → `proof/<claim>/` + `docs/02` 登记；
