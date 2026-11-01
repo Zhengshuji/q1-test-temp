@@ -6,6 +6,7 @@
 > **2026-11-01 更新（A3 阶段）**：见 [workspace/A3_basefamily/README.md](workspace/A3_basefamily/README.md)。
 > - **A3 主线**：`q1 = A2（固定 S）+ A3（∃S）`；A2 已基本收尾，A3 是唯一实质空白。
 > - **唯一可信的 A3 结论**：第二实例在 $q\le4$ 上无可行 $S$ ⟹ $q_{\min}=5$（用**直接枚举 + spectral_gcd** 得到）。
+> - **2026-11-01 撤回（专家 Q1 确认）**：上一条的 $q_{\min}=5$ **不成立**——该实例对任意 $\mathcal L$ 在 $\lambda=1$ 处 $(5b)$ 失败，$q_{\min}=\infty$。证书 [check_qmin5.py](workspace/review_2026-11-01/check_qmin5.py)；证明与维度更正见 [v2 §4](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)。
 > - **已撤回**：系数判据 $a_0\notin\operatorname{span}\{a_j\}$（缺可分解性，即 G3）；"可行 $S$ 集是 Zariski 开"（只能主张 constructible）。
 > - **中心问题**：在 $\mathrm{DEC}(q)$ 的 $K_S$ 上是否总有 $D(K_S)=K_S$（= G3 是否自动成立）。
 > - **工作路径约定**（2026-11-01）：`workspace/` 是工作路径（WIP 脚本、任务笔记），`proof/` 等是归档（只在验证后写入）。

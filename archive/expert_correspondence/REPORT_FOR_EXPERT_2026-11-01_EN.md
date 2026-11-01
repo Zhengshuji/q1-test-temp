@@ -6,6 +6,10 @@
 and to ask for advice on the one question that remains. This document is self-contained: no links, all notation defined.
 It supersedes the status report of 2026-10-30 where the two disagree.
 
+> **Superseded (2026-11-01, v2).** The quotient-dimension statement in §1 (the role of \(h-s\) versus \(r+t\)) and the
+> C2/C3 definitions are corrected in `REPORT_FOR_EXPERT_2026-11-01_v2_EN.md` in this directory. The \(q_{\min}=5\)
+> retraction of §4 is confirmed by the reviewer (Q1). This v1 is preserved as the reviewed draft.
+
 ---
 
 ## 0. Summary

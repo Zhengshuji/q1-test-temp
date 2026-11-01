@@ -108,7 +108,8 @@ $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ �
 
 ## 专家问答
 
-- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md) —— **最新**（英文、自包含）：四项更正（**§4 撤回第二实例的 $q_{\min}=5$**）、判据矩阵、$\exists U$ 复杂度问题与 7 个问题。内部 STATUS 待专家确认后同步。
+- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md) —— **最新修订规格**（英文、自包含）：接受专家复核；改正商维数（秩是 $r+t$，不是 $h-s$）、证明商等价定理、重写 C0/C1/C2（删 C3）、**永久撤回**第二实例的 $q_{\min}=5$。
+- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md) —— 被复核的 v1（保留作记录；§1 的维数句与 C2/C3 定义以 v2 为准）。
 - [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md) —— 上一份：项目现状 + 文献裁决（P1/P2 已完成刻画）+ 唯一靶子 DEC-$\Theta$ + 研究计划 + 5 个问题。
 - [archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md) —— 提问 + 专家回复 + 更正记录（含 R4"多项式"说法的重要更正）。
 
