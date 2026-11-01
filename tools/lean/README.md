@@ -19,6 +19,16 @@
 本目录是 Windows 侧备份，与 WSL 工程 `MyProof/PRecursion.lean` **逐字节一致**（8271 字节）。
 按项目纪律 #7：Lean 文件用 `write` 工具写。
 
+
+## 常见坑（2026-11-01 记录）
+
+| 症状 | 原因 | 修法 |
+|---|---|---|
+| `Module.End.exists_eigenvalue` 报 `Module.End ?m ?m` 类型不匹配 | 在**子类型**（如 `↥(U.dualAnnihilator)`）上用，实例路径（`Submodule.addCommMonoid` vs `AddCommGroup.toAddCommMonoid`）不同 | 写一个**泛型**辅助引理 `(B : V →ₗ[K] V)`（V 任意），在 `V := 子类型` 处实例化；并给 `(K := ...) (V := ...)` |
+| `rw [← LinearMap.mem_ker]` 在 `φ ∈ ker f` 上失败 | 目标里 `ker` 带 coercion，重写模式不匹配 | 用 `LinearMap.mem_ker.mpr : f φ = 0 → φ ∈ ker f` 显式构造 |
+| `Submodule.mem_dualAnnihilator.mpr` 报 unknown constant | 对带参数的定理不能直接点 `mpr` | 写成 `(Submodule.mem_dualAnnihilator φ).mpr ...` |
+| `Submodule.finrank_lt_finrank_of_lt` 给出 `finrank ⊤` 而非 `finrank E` | 该引理的右端是 `⊤` | `simpa using ...` |
+
 ## 机器验证的内容（40 个文件，`check_lean.sh` 全部退出码 0）
 
 > **共享引理**：[`Prelude.lean`](MyProof/Prelude.lean)——`finrank_inter_add_finrank_map_mkQ`、
