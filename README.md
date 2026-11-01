@@ -108,7 +108,8 @@ $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ �
 
 ## 专家问答
 
-- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md) —— **最新**（英文、自包含、无链接）：项目现状 + 文献裁决（P1/P2 已完成刻画）+ 唯一靶子 DEC-$\Theta$ + 研究计划 + 5 个问题。
+- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_EN.md) —— **最新**（英文、自包含）：四项更正（**§4 撤回第二实例的 $q_{\min}=5$**）、判据矩阵、$\exists U$ 复杂度问题与 7 个问题。内部 STATUS 待专家确认后同步。
+- [archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-10-30_EN.md) —— 上一份：项目现状 + 文献裁决（P1/P2 已完成刻画）+ 唯一靶子 DEC-$\Theta$ + 研究计划 + 5 个问题。
 - [archive/expert_correspondence/QA_2026-10-29.md](archive/expert_correspondence/QA_2026-10-29.md) —— 提问 + 专家回复 + 更正记录（含 R4"多项式"说法的重要更正）。
 
 ## 技术报告
