@@ -241,7 +241,7 @@ $\dim(V+Z)=s+r+t$。
 
 **H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。
 而 $m=r+t\iff h=w$（$L_0\subseteq\operatorname{row}C$）——与 $q=t$ 无关。
-*证明*：$r+t=w-q+v-2s$、$t=v-s$、$w_m=w-s$。**等级**：[已证-纸面] $+$ 精确验证。
+*证明*：$r+t=w-q+v-2s$、$t=v-s$、$w_m=w-s$。**等级**：[已证-纸面] $+$ 精确验证 $+$ **[Lean]**（`DimArithmetic.r_add_t`、`square_iff`、`m_iff_h`；$\mathbb N$ 无截断前提 `no_truncation`）。归档：[proof/h2_dim_arithmetic/](../proof/h2_dim_arithmetic/README.md)。
 **注**：这更正了旧文档的 $r+t=w-q$（笔误）与"$h-s=w_m\iff q=t$"（错）。
 
 **H.3（$d=0$ 边界）** $d=0$ 时 $(A)$ 自动；$(S)\iff V\cap\ker(\lambda I-A)=0\ \forall\lambda$

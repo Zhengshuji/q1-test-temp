@@ -38,6 +38,15 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### DimArithmetic.lean —— H.2（维数算术）
+
+> 源文件归档在 [proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean](../../proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean)。
+
+- `no_truncation` — $\mathbb N$ 上 $(w-q-s)+(v-s)+2s=w-q+v$（$s+q\le w$、$s\le v$）。**对应**：H.2 的 $\mathbb N$ 读法前提。**差异**：无。
+- `r_add_t` — $r+t=w-q+v-2s$。**对应**：H.2 第 1 式。**差异**：用 $\mathbb Z$ 陈述（无截断）；$\mathbb N$ 版本由 `no_truncation` 支撑。
+- `square_iff` — $(r+t=w_m)\iff q=t$。**对应**：H.2 第 2 式（**方阵条件**）。**差异**：同 $\mathbb Z$ 写法。
+- `m_iff_h` — $q=t$ 下 $m=r+t\iff h=w$。**对应**：H.2 第 3 式。**差异**：同 $\mathbb Z$ 写法；$q=t$ 作为假设。
+
 ### PBH.lean —— B.2 的核心（PBH：可观测 ⟺ 无 ker D 里的特征向量）
 
 > 源文件归档在 [proof/top_layer_observability/lean/MyProof/PBH.lean](../../proof/top_layer_observability/lean/MyProof/PBH.lean)。
