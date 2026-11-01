@@ -43,6 +43,8 @@ q1
 | [`B_bezout/`](B_bezout/README.md) | 任务 | 分支 2 的技术记录与脚本 | 进行中 | 同上 |
 | [`inventory/`](inventory/) | 基础设施 | 全项目文件清单（`inventory.tsv`）| 已建 | 查找文件 |
 
+**分支成果汇总**：[`BRANCH4.md`](BRANCH4.md)（支 4 / E-1：文献 + adapted basis + A-1 前置，已全部验证）
+
 > 已归档：`review_2026-10-30/`、`review_A2_synthesis/` → [`archive/reviews_2026-10/`](../archive/reviews_2026-10/)。
 
 ---
