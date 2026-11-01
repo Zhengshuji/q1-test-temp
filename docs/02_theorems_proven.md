@@ -243,3 +243,42 @@ $\operatorname{rank}[C;L_0]=p+r_0$ 且 $V$ 无特征向量。
 **推论**：第二实例 $e_1..e_4\in V$ 是 $\lambda=1$ 的特征向量 ⟹ $q=w$ 也不可行 ⟹ $q_{\min}=\infty$
 （"$q=w$ 时 $(5b)$ 平凡"是错的）。
 
+## I. 判据矩阵（判据 × 域 × 强度 × 证据）
+
+> 这是交接文档 §3 的**固化版**。**不知道域就会用错判据**——上一阶段正是这样错的。
+
+| # | 判据 | 适用域 | 对 $(S)$ 的强度 | 依据 | 等级 |
+|---|---|---|---|---|---|
+| I.1 | 全部 $(r+t)$-子式的 gcd 是非零常数 | 任意 $q$（$r+t\le w_m$；$r+t>w_m$ 恒不可行）| **充要** | B.1 + H.1 | [已证-纸面] |
+| I.2 | 单个 $\det[U\mid P(\lambda)]$ 是非零常数 | **仅 $q=t$**（$r+t=w_m$，方阵）| **充要** | H.2 + Laplace 恒等式 | [已证-纸面] + [精确验证] |
+| I.3 | 系数判据 C1：$p_U\in K$、$a_0(p_U)\ne0$，且 $p_U$ 可分解、$U$ 可容许 | $q=t$ | **充要** | §3.2 的 C1 | [已证-纸面]（$r\le3$）+ [精确验证] |
+| I.4 | 线性松弛 C2：$a_0|_K\ne0$ | 任意 $q$ | **只必要**（C1 ⟹ C2）；$q\ne t$ 时对 $(S)$ 不必需 | §3.2 的 C2 | [已证-纸面] |
+| I.5 | 行列式因子 $\Delta_{r+t}$ 是常数（Smith 形）| 任意 $q$ | 与 I.1 同一个量 | §J | [已证-纸面] + [精确验证] |
+
+**三条容易踩的（每条都有实例）**
+
+1. $q\ne t$ 时"单个 $\det$"**不存在**（非方阵）⟹ 用它否定可行性不合法（支 5 的 58 例，2026-11-01 撤回）。
+2. $m=r+t$ **不是**方阵条件：方阵 $\iff r+t=w_m\iff q=t$；$m=r+t\iff h=w$（$L_0\subseteq\operatorname{row}C$ 的退化情形）。
+   用 $m$ 行对象当 $\det[U\mid P]$ 只在 $H=W$ 时正确（H.2 与 CLAUDE §10.1）。
+3. 均匀条件 $D_{\rm adm}(K)=K$ **不成立**：$q=t,r=2$ 上已有 $\dim K\ne0$ 而 $\dim D_{\rm adm}=0$ 的实例
+   （12 个 $S$、60 个可容许 $U$），所以 I.4 不能替代 I.3。
+
+## J. 固定 $U$ 的谱判据 = 行列式因子（Smith 形）
+
+**命题**：$Q(\lambda)$ 为 $a\times b$ 多项式矩阵，$a\ge b$，$\operatorname{rank}_{\mathbb Q(\lambda)}Q=b$。则
+$$\operatorname{rank}Q(\lambda)=b\quad\forall\lambda\in\mathbb C
+\iff\Delta_b(\lambda):=\gcd\{\text{全部 } b\times b \text{ 极大子式}\}\in\mathbb Q^\times,$$
+且 $\Delta_b=d_1d_2\cdots d_b$（Smith 不变因子之积）。
+
+*证明*：$\operatorname{rank}Q(\lambda_0)<b$ $\iff$ 全部 $b\times b$ 子式在 $\lambda_0$ 为零 $\iff$ $\Delta_b(\lambda_0)=0$；
+$\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b$ 与不变因子的关系是 Smith 标准形的标准性质。$\square$
+
+**等级**：[已证-纸面]；实现与"枚举极大子式"路径在 84 个随机矩阵 + 86 个真实铅笔（R17 $q=3,2$、c282 $q=4$、第二实例 $q=2$，含 $q\ne t$ 的矩形情形）上 **0 不一致**，等级 [精确验证]。
+**位置**：[tools/verification/poly_smith.py](../tools/verification/poly_smith.py)、[verify_smith.py](../tools/verification/verify_smith.py)。
+
+**复杂度（只对精确算术模型成立）**：Smith 形可在 $\mathrm{poly}(a,b,\deg)$ 内算出，故**固定 $U$ 时谱判据是多项式时间**。三点限定：
+(i) 需要系数可有效表示（本项目用 $\mathbb Q$，输入即有理数）；
+(ii) 界里含系数增长项；
+(iii) 这**只覆盖固定 $U$**——$\exists U$（Grassmannian 上的搜索）仍未知，那才是 $q1$ 本体。
+引文：Kaltofen–Krishnamoorthy–Saunders (1987) 的并行 Hermite/Smith 算法；Storjohann–Labahn (1997) 的多项式矩阵 Smith 形 Las Vegas 算法。
+

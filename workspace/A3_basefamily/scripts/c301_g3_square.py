@@ -37,6 +37,7 @@ import audit_independent as AI
 import coeff_of_S as CS
 import spectral_gcd as SG
 import base_sweep as BS
+import poly_smith as PS
 
 
 def unit(n, i):
@@ -170,6 +171,7 @@ def main():
 
     total_adm = total_true = total_fp = 0
     n_cross = [0, 0]
+    n_legacy = [0, 0]
     summary = []
     for S in S_list:
         st = CS.setup(A, C, L0, q, S)
@@ -221,14 +223,23 @@ def main():
             inK = all(sum(forms[j][k] * pU[k] for k in range(3)) == 0 for j in range(len(forms)))
             if inK:
                 pts.append(pU)
-            # 直接路径：把 U 嵌入 W_m（前 m 个坐标），det[U|P_n(λ)]
+            # 直接路径：把 U 嵌入 W_m（前 m 个坐标），det[U|P_n(λ)] 是否为非零常数
             Ufull = [[U[j][k] if k < m else Fr(0) for k in range(wm)] for j in range(r)]
+            Qpoly = PS.make_pencil(Ufull, Pn0, Pn1)
+            direct = PS.full_col_rank_constant(Qpoly)[0]
+            # 交叉检查：旧的"枚举子式 + gcd"路径（2026-11-01 起只作核对）
             polys = []
             for i in range(wm):
                 row = [[Ufull[j][i]] for j in range(r)]
                 row += [[Pn0[i][j], Pn1[i][j]] for j in range(t)]
                 polys.append(row)
-            direct = pdet_is_const(polys)
+            direct_legacy = pdet_is_const(polys)
+            n_legacy[0] += 1
+            if direct != direct_legacy:
+                print(f'  !! Smith 与枚举子式不一致：S={S} U={U} {direct} vs {direct_legacy}')
+                total_fp += 1
+            else:
+                n_legacy[1] += 1
             c1 = inK and sum(aE[0][k] * pU[k] for k in range(3)) != 0
             if c1 != direct:
                 print(f'  !! C1 与 direct 不一致：S={S} U={U} C1={c1} direct={direct}')
@@ -267,6 +278,7 @@ def main():
     print(f'\n汇总：S {len(S_list)} 个；可容许 U 共 {total_adm} 个；直接 det 通过 {total_true} 个；'
           f'C1/direct 不一致 {total_fp} 个')
     print(f'check_Z 交叉核对：{n_cross[0]} 个 (S,U)，一致 {n_cross[1]} 个')
+    print(f'Smith vs 枚举子式：{n_legacy[0]} 个 U，一致 {n_legacy[1]} 个')
     print('(dimK, C2, dimD_adm, C1)：', summary)
     assert total_fp == 0, 'C1 与 direct 不一致——实现有问题'
     print('\n读法：直接 det 通过数 = 0 ⟹ 该域（R17 q=2）无可行 U（null result，'

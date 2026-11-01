@@ -144,5 +144,25 @@ python tools/verification/verify_quotient_equivalence.py
 
 - 专家复核（2026-11-01）§3 提出维数问题、§8 提出 $d=0$ 边界；本文是它们的完整版本。
 - 行列式因子/Smith 形用于"固定 $U$ 的谱判据多项式可判"：Kaltofen–Krishnamoorthy–Saunders（并行 Hermite/Smith）、
-  Storjohann–Labahn（多项式矩阵 Smith 形的 Las Vegas 算法）。本项目尚未引入这两条实现路线
-  （现在用"枚举极大子式 + gcd"，规模小的时候够用）。
+  Storjohann–Labahn（多项式矩阵 Smith 形的 Las Vegas 算法）。
+
+---
+
+## 9. 复杂度含义（2026-11-01 补）
+
+| 层 | 判定 | 复杂度 | 实现 |
+|---|---|---|---|
+| **固定 $U$** | $\Delta_{r+t}$ 是否非零常数（Smith 形/行列式因子）| **多项式**（精确算术模型，$\mathrm{poly}(w_m,r+t,\deg)$）| [poly_smith.py](../../tools/verification/poly_smith.py)，交叉验证 [verify_smith.py](../../tools/verification/verify_smith.py)（84 随机 + 86 铅笔，0 不一致）|
+| **$\exists U$** | Grassmannian 上的存在性 | **未知**（只有 $\in\exists\mathbb R$ 上界）| — |
+
+$$\boxed{\ \text{所以 }q1\ \text{的全部难度落在 }\exists U\ \text{（以及 }\exists Z\supseteq U\text{）上，不在谱判据里}\ }$$
+
+两点限定：(i) "多项式"是对**精确算术**说的，输入须是可有效表示的系数（本项目用 $\mathbb Q$）；
+(ii) 界里含系数增长项，实现里用 `ScaleError` 在 $14\times12$ / 次数 $>10$ 时退回枚举路径并**打印**。
+
+## 10. 复现
+
+```bash
+python tools/verification/verify_quotient_equivalence.py   # Theorem Q / 系数恒等式 / D0
+python tools/verification/verify_smith.py                 # Smith vs 枚举子式 vs 逐点秩
+```
