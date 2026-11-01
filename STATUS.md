@@ -142,6 +142,11 @@
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）
 > 应视为**未通过**，不要再引用它的"一致"；6805 次跳过是"$S\not\subseteq V\cap H$"被 `setup` 的维数断言挡掉（旧代码同样的断言）。
+>
+> **第十六轮（2026-11-01，B.2 的 PBH 核心）**：新建 [proof/top_layer_observability/lean/MyProof/PBH.lean](proof/top_layer_observability/lean/MyProof/PBH.lean)——
+> `Observable`（$\bigcap_n\ker(DT^n)=0$）、`pbh_iff`（**PBH**：可观测 $\iff$ 不存在 $\ker D$ 里的特征向量）、`pbh_exists_eigenvector`。
+> 证明用循环子空间 + 各向同性式论证（$D$ 在 $\operatorname{span}\{T^nx\}$ 上为零，其上取特征向量得矛盾）。
+> B.2 标 **[Lean 内核]**：**缺**分块形式 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$（需 $X\oplus W$ 分解）。
 
 ---
 

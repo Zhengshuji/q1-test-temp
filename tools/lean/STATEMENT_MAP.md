@@ -38,6 +38,14 @@
 - `finrank_map_add_finrank_inf_ker` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（限制的秩-零化度）。**对应**：H.3（$d=0$）与 A.2 证明里的一步。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具（"非平凡 ⇒ 至少 1 维"）。**差异**：无。
 
+### PBH.lean —— B.2 的核心（PBH：可观测 ⟺ 无 ker D 里的特征向量）
+
+> 源文件归档在 [proof/top_layer_observability/lean/MyProof/PBH.lean](../../proof/top_layer_observability/lean/MyProof/PBH.lean)。
+
+- `Observable` — $(D,T)$ 可观测：$\bigcap_n\ker(DT^n)=0$。**对应**：B.2 里的"$(D_W,T_W)$ 可观测"。**差异**：无。
+- `pbh_exists_eigenvector` — 代数闭域上端同态有特征向量（自包含复制）。**对应**：PBH 证明的引擎。**差异**：无。
+- `pbh_iff` — 可观测 $\iff$ 不存在 $\ker D$ 里的特征向量。**对应**：**B.2 的第三步（PBH）**。**差异**：**弱于整条 B.2**——$Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$ 的分块形式（需 $X\oplus W$ 分解）未形式化。
+
 ### CyclicVector.lean —— B.5（循环向量判据）
 
 > 源文件归档在 [proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean](../../proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean)。
