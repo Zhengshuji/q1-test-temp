@@ -56,7 +56,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
 
 **B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。
-*证明*：$\rho=0\iff$ 商像为零；若 $S,SA\subseteq\mathcal J$ 取 $\mathcal V=S$ 即得 $(5a)$，而 $\lambda\mathcal L-\mathcal LA$ 的行全在 $\mathcal J$ 里，故 $(5b)$ 的秩恒为 $\dim\mathcal J$；反之 $(5a)$ 给 $SA\subseteq\mathcal V A\subseteq\mathcal J$。**等级**：[已证]。
+*证明*：$\rho=0\iff$ 商像为零；若 $S,SA\subseteq\mathcal J$ 取 $\mathcal V=S$ 即得 $(5a)$，而 $\lambda\mathcal L-\mathcal LA$ 的行全在 $\mathcal J$ 里，故 $(5b)$ 的秩恒为 $\dim\mathcal J$；反之 $(5a)$ 给 $SA\subseteq\mathcal V A\subseteq\mathcal J$。**等级**：[已证] $+$ **[Lean]**（`Rho0Layer.rho_zero_iff`：$\pi_J V=\bot\iff V\le J$；`Rho0Layer.five_a_of_le`：$V\le J$ 时 $(5a)\iff AV\le J$；`Rho0Layer.five_b_auto`：$V\le J$ 且 $AV\le J$ ⟹ 每个 $\lambda$ 的 $(5b)$ 自动）。
 位置：[proof/rho0_layer/](../proof/rho0_layer/README.md)。
 
 **B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。

@@ -32,6 +32,12 @@
 
 ## 1. `tools/lean/MyProof/`（`check_lean.sh` 的 19 个文件）
 
+### Rho0Layer.lean —— B.3（$\rho=0$ 层）
+
+- `rho_zero_iff` — $\pi_J(V)=\bot\iff V\le J$。**对应**：B.3 的"$\rho=0\iff\mathcal V\subseteq\mathcal J$"。**差异**：无（$\rho$ 写成 $\dim\pi_J(V)$）。
+- `five_a_of_le` — $V\le J$ 时，$(5a)\iff AV\le J$。**对应**：B.3 的"$(5a)\iff S\subseteq J$ 且 $SA\subseteq J$"（$V\le J$ 时 $S=V$，$S\subseteq J$ 自动）。**差异**：把 $S=V\cap J$ 显式化为 $V$；这是 $V\le J$ 的直接推论。
+- `five_b_auto` — $V\le J$ 且 $AV\le J$ ⟹ 每个 $\lambda$ 有 $\dim((\lambda I-A)V+J)=\dim J$。**对应**：B.3 的"$(5b)$ 自动"。**差异**：无（"自动"的准确条件是 $(5a)$，即 $AV\le J$，这里作为假设写清）。
+
 ### AlphaBridge.lean —— α 桥（矩阵/秩语言 ↔ 子空间/维数语言）
 
 - `alpha_colspace` — $[T\mid Z]$ 的列空间 $=\operatorname{range}T\sqcup Z$。**对应**：论文里 $\operatorname{rank}[L;CA;C]$ 的**列**空间读法（也是商铅笔第一步）。**差异**：只做列；行版本靠 `alpha_rank_dual` 转过去。

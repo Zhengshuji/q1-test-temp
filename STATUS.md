@@ -73,6 +73,13 @@
 > `alpha_five_a`（$(5a)$ 的秩形式）。`check_lean.sh` **32/32 OK**；STATEMENT_MAP **77 声明 / 58 条 / 0 问题**。
 > **还缺**：把"矩阵当数据"（`Matrix m n K` → 行空间）建模——这步不影响已证定理，只影响"论文的 rank 记号"能否逐字搬进 Lean。
 >
+> **第六轮（2026-11-01，α 桥补完 + B.3）**：
+> - α 桥补完：`AlphaBridge.alpha_matrix_rank_row` / `alpha_matrix_rank_col`（**真矩阵**的秩 = 行/列空间维数），
+>   加上此前的 `alpha_colspace` / `alpha_rank_dual` / `alpha_row_mul` / `alpha_five_a`。
+> - **B.3（$\rho=0$ 层）Lean 化**：`Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、
+>   `five_a_of_le`（$V\le J$ 时 $(5a)\iff AV\le J$）、`five_b_auto`（$AV\le J$ ⟹ $(5b)$ 对每个 $\lambda$ 自动）。
+> - `check_lean.sh` **33/33 OK**；STATEMENT_MAP **82 声明 / 63 条 / 0 问题**。
+>
 > **新暴露的问题**：`c299`（"修正后系数判据"的端到端）**一直**在报"4 次检验 / **3 次失败** / 6805 次跳过"——
 > 我用**旧模块**复跑，三个数字完全相同 ⟹ 不是本轮改动引起的，是**一直存在**的失败，只是它不在 §9 的
 > 一键检查清单里，所以没人看见。结论：A2 §37 的系数判据（"$K\not\subseteq G/S$ 且 $a_0|_K\ne0$"）
