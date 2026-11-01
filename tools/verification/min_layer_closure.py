@@ -2,8 +2,11 @@
 
 目的（Workstream A 第一步的可计算部分）：
 1. 把问题搬到商空间 X = C^n / J（J = row[C;CA]），完全用有理数精确计算；
-2. 用**闭包迭代** U <- U + T(U) + B 求"包含 U_0 且 T U ⊆ U + B 的最小 U"（记 U*），
-   其维数就是 P = rho_ci（与 tools/p_algorithm/c195_P_q.py 独立）；
+2. 用**闭包迭代** U <- U + T(U) + B 求"包含 U_0 与 B 的最小 T-不变子空间"（记 U*）；
+   **注意（专家 2026-11-02 §1.3）**：U* 的维数**一般不等于** P = rho_ci——
+   P 的定义是 min{ dim U : U_0 ⊆ U, T U ⊆ U + B }，而闭包给的是"最小不变"而非"最小维"。
+   反例：T=0, U_0=0, B≠0 ⟹ 闭包 = B（维数 >0），但 U=0 已可行（维数 0）。
+   本文件把两者**分开命名**并做交叉核对；P 的权威实现是 tools/p_algorithm 的 P_alg（D.2/D.3）；
 3. 断言所有不变量（维数、商结构、T U* ⊆ U* + B）；
 4. **不**声称 U* 唯一：本脚本只打印事实，唯一性/仿射性由人判断。
 
@@ -188,7 +191,7 @@ def check_instance(name, A, C, L0):
     T, Bb, U0b, info = quotient_data(A, C, L0)
     print(f'  n={info["n"]}, j={info["j"]}, d={info["d"]}, dim B={info["dimB"]}, dim U_0={info["dimU0"]}')
     U = closure(T, Bb, U0b)
-    print(f'  P = rho_ci = dim U* = {len(U)}')
+    print(f'  闭包 U* 的维数 = {len(U)}（**不是** P 的定义；见文件头）')
     # 检查 U_0 ⊆ U*
     for u in U0b:
         assert solve_in_span(U, u) is not None, 'U_0 不在 U* 里'
@@ -230,6 +233,21 @@ def main():
     C3 = [unit(4, 0)]
     L03 = [unit(4, 3)]
     out['chain'] = check_instance('chain (n=4, p=1)', A3, C3, L03)
+
+    # 专家反例回归测试（2026-11-02 §1.3）：T=0, U_0=0, B=span{e1} ⟹ 闭包维数 1，但 P=0
+    T0 = [[Fraction(0), Fraction(0)], [Fraction(0), Fraction(0)]]
+    B0 = [[Fraction(1), Fraction(0)]]
+    print('=== 专家反例：T=0, U_0=0, B=span{e1} ===')
+    Ucl = closure(T0, B0, [], verbose=False)
+    print(f'  闭包维数 = {len(Ucl)}（应为 1）')
+    try:
+        import os as _os, sys as _sys
+        _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'p_algorithm'))
+        from c195_P_q import P_alg as _P
+        pv = _P(T0, B0, [])
+        print(f'  P_alg = {pv}（应为 0）⟹ 闭包 != P 的反例成立: {len(Ucl) != pv}')
+    except Exception as e:
+        print(f'  P_alg 不可用: {e}')
 
     # 实例 4：B != 0（A 不保持 J）
     # n=4, C=e0；A e0 = e1（在 J 内），A e1 = e2（在 J 外 ⟹ B != 0）
