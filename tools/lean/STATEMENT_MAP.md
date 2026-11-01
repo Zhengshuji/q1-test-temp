@@ -60,6 +60,13 @@
 - `square_iff` — $(r+t=w_m)\iff q=t$。**对应**：H.2 第 2 式（**方阵条件**）。**差异**：同 $\mathbb Z$ 写法。
 - `m_iff_h` — $q=t$ 下 $m=r+t\iff h=w$。**对应**：H.2 第 3 式。**差异**：同 $\mathbb Z$ 写法；$q=t$ 作为假设。
 
+### D1Core.lean —— D.1（$P$ 下界）的证明核心
+
+> 源文件归档在 [proof/p_is_polynomial/lean/MyProof/D1Core.lean](../../proof/p_is_polynomial/lean/MyProof/D1Core.lean)。
+
+- `d1_core` — $S\le W$、$AW\le W\sqcup B$ ⟹ $AS\sqcup(S\sqcup B)\le W\sqcup(S\sqcup B)$。**对应**：D.1 证明的包含关系。**差异**：无。
+- `d1_dim` — 其维数版本。**对应**：$\dim\frac{AS+S+B}{S+B}\le\dim\frac{W+S+B}{S+B}$。**差异**：$P$ 的 $\min$ 定义未接（见 [workspace/questions_for_expert_2026-11-01.md](../../workspace/questions_for_expert_2026-11-01.md) §4）。
+
 ### PBH.lean —— B.2 的核心（PBH：可观测 ⟺ 无 ker D 里的特征向量）
 
 > 源文件归档在 [proof/top_layer_observability/lean/MyProof/PBH.lean](../../proof/top_layer_observability/lean/MyProof/PBH.lean)。
