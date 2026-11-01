@@ -183,5 +183,87 @@ def main():
     analyse(*quotient_data(A3, [unit(4, 0)], [unit(4, 3)])[:3], name='chain')
 
 
+
+
+
+# ---------------------------------------------------------------- 秩分层（专家 2026-11-02 §1.2）
+
+
+def rank_GB(G, B, d, rho):
+    """k(Θ) = rank[G, B]。"""
+    Bl = len(B)
+    cols = [[G[r][j] for r in range(d)] for j in range(rho)]
+    for b in B:
+        cols.append([b[r] for r in range(d)])
+    Mat = [[cols[j][r] for j in range(len(cols))] for r in range(d)]
+    # 去掉全零列后取秩
+    nz = [c for c in cols if any(x != 0 for x in c)]
+    if not nz:
+        return 0
+    M2 = [[nz[j][r] for j in range(len(nz))] for r in range(d)]
+    return rank(M2)
+
+
+def expert_counterexample():
+    """专家 §1.2 的反例：d=2, B=span{e1}, T e1 = e2, U_t = span{e1 + t e2}。
+
+    预期：t != 0 时 U_t + B = R^2 ⟹ T U_t ⊆ U_t + B 自动成立；
+          t = 0 时 U_0 = B，T B = span{e2} 不在 B 里 ⟹ 失败。
+    于是可行集 = {t != 0} —— **开集**，不是闭的。
+    """
+    print('=== 专家反例（§1.2）：可行集是开的 ===')
+    d, rho = 2, 1
+    # 列约定：T·e1 = e2 写作 T = [[0,0],[1,0]]
+    T = [[Fraction(0), Fraction(0)], [Fraction(1), Fraction(0)]]
+    B = [[Fraction(1), Fraction(0)]]                             # B = span{e1}
+    chart = (0,)
+    got = []
+    for t in [Fraction(0), Fraction(1), Fraction(-2), Fraction(3, 2)]:
+        th = {(1, 0): t}
+        G = chart_G(d, rho, chart, th)
+        ok = det_condition_ok(T, B, G, rho)
+        k = rank_GB(G, B, d, rho)
+        got.append((t, k, ok))
+        print(f'  t={t}: rank[G,B]={k}, T U ⊆ U+B: {ok}')
+    # 由数据断言预期模式（t=0 失败、t!=0 成功），而不是硬编码结论
+    d0 = [g for g in got if g[0] == 0][0]
+    dn = [g for g in got if g[0] != 0]
+    assert d0[2] is False, 't=0 应当失败（TB 不在 B 里）'
+    assert all(g[2] for g in dn), 't!=0 应当成功（U+B = 全空间）'
+    print('  数据断言成立：t=0 失败、t≠0 成功 ⟹ 可行集 = {t≠0} 在仿射直线里是**开集**（补一个点）。')
+    print('  ⟹ A_min 是**可构造集**（constructible），不是单个闭簇；必须按 rank[G,B] 分层描述。')
+
+
+def stratify(T, B, U0, chart, samples=(-1, 0, 1, Fraction(1, 2))):
+    """在给定图卡内按 k=rank[G,B] 分层，统计每层的可行/不可行。"""
+    d = len(T)
+    rho = len(chart)
+    rows, rhs, vars_ = linear_conditions(d, rho, chart, U0)
+    sol = solve_affine(rows, rhs, vars_)
+    if sol is None:
+        print(f'  图卡 {chart}: 线性条件不相容')
+        return
+    import itertools
+    part, null = sol
+    by_k = {}
+    for cs in itertools.product(samples, repeat=len(null)):
+        th = dict(part)
+        for c, vec in zip(cs, null):
+            for k_, v_ in vec.items():
+                th[k_] = th.get(k_, Fraction(0)) + c * v_
+        G = chart_G(d, rho, chart, th)
+        k = rank_GB(G, B, d, rho)
+        ok = det_condition_ok(T, B, G, rho)
+        by_k.setdefault(k, [0, 0])
+        by_k[k][0] += 1
+        if ok:
+            by_k[k][1] += 1
+    print(f'  图卡 {chart}: 按 k=rank[G,B] 分层（每层：样本数 / 满足 det 的数）')
+    for k in sorted(by_k):
+        n, okn = by_k[k]
+        print(f'    k={k}: {n} / {okn}')
+
+
 if __name__ == '__main__':
     main()
+    expert_counterexample()

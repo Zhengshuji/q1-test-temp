@@ -74,7 +74,7 @@ $$\boxed{\text{观测器诱导的最小层铅笔具有受限的 Kronecker 结构
 
 - [ ] **任务 1**：修 `tools/verification/min_layer_closure.py` —— 把"闭包维数"与 $P$（递归定义）
       分开命名，加入专家的反例 $T=0,U_0=0,B\ne0$ 作为回归测试，并在 `attempts/10` 里更正 §7 的措辞
-- [ ] **任务 2**：在 `layer_min_affine.py` 里按 $\operatorname{rank}[G(\Theta)\ B]$ 分层重跑
+- [x] **任务 2**：专家的开集反例已复现（`layer_min_affine.expert_counterexample`，带断言）+ 可构造集描述（attempts/10 §12）
 - [ ] **任务 3**：方阵情形 gadget（$z=xy,u=x+y,v=1-x^2$）的可实现性试算
 - [ ] Workstream B：按专家五步实验程序设计
 

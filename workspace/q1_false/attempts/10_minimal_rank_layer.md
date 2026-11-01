@@ -290,3 +290,40 @@ $\Theta$ 的小整数组合（$\{-1,0,1\}^{\dim\rm null}$），检查 $TU\subset
 | 最小层判定可化为 PIT？ | **仍开放**：需在正维行列式簇上做非零论证 |
 
 **下一步建议**（见 §9.4）：换参数化（$T$-不变子空间格里的可容许块），或转 Workstream B（Kronecker）。
+
+---
+
+## 12. 第五次实验（2026-11-02）：秩分层——$\mathcal A_{\min}$ 是**可构造集**，未必闭
+
+专家（2026-11-02 §1.2）指出：$TU\subseteq U+B$ 写成
+$\operatorname{rank}[TG\ G\ B]=\operatorname{rank}[G\ B]$，**右边随 $\Theta$ 变**，
+所以不是一个闭行列式条件；可行集可能是**开的**。他给了反例，已在本轮**复现**。
+
+### 12.1 复现（脚本 [layer_min_affine.py](../../../tools/verification/layer_min_affine.py) 的 `expert_counterexample`）
+
+$d=2$、$B=\operatorname{span}\{e_1\}$、$T:e_1\mapsto e_2$、$U_t=\operatorname{span}\{e_1+t e_2\}$（图卡 $(0)$，$\Theta=t$）：
+
+| $t$ | $\operatorname{rank}[G,B]$ | $TU\subseteq U+B$ |
+|---|---|---|
+| $0$ | 1 | **False** |
+| $1$ | 2 | True |
+| $-2$ | 2 | True |
+| $3/2$ | 2 | True |
+
+（脚本里是**断言**这两个模式，不是硬编码结论——第二次我一开始把 $T$ 的方向写反了，断言立刻抓住。）
+
+**结论**：可行集 $=\{t\ne0\}$ 在仿射直线里是**开集**（补一点）。
+
+### 12.2 正确的描述
+
+$$\mathcal A_{\min}=\bigcup_{k}\underbrace{\{\Theta:\operatorname{rank}[G(\Theta),B]=k\}}_{\text{局部闭}}\cap\underbrace{\{\operatorname{rank}[TG,G,B]=k\}}_{\text{闭}} .$$
+
+即**有限个局部闭块的并**（constructible set），不是单个闭簇——除非有额外假设使 $\operatorname{rank}[G,B]$ 恒定。
+
+**对"非零条件"论证的影响**：专家 §4（Q4.3）的泛型可行性定理要求 $X$ **不可约**；
+对可构造集必须先取**不可约分支/秩层**，再逐块论证。这正是专家 §4 的"Obstacle 2"。
+
+### 12.3 还缺什么
+
+- 在**真实实例**上统计：可行集落在哪个秩层？是否只有一层承载可行点（若是，问题退化回闭情形）；
+- 若可行点分布在多个秩层，则"泛型可行性"要逐层陈述。
