@@ -137,3 +137,86 @@ theorem finrank_lt_of_eigenvector_mod (A : E →ₗ[K] E) (V J : Submodule K E)
       exact hne (by simpa using hmem)
     have hpos : 0 < Module.finrank K ↥(Submodule.map M V ⊓ J) := finrank_pos_of_ne_bot hnebot
     omega
+
+/-! ## A.2（陈述级）：$c\ge1$
+
+反证：$c=0$（$V\cap J=\bot$）时，$A$ 在 $V$ 上诱导端同态 $\varphi$；代数闭域上 $\varphi$ 有特征向量，
+把它代进 `finrank_lt_of_eigenvector_mod` 即得 $(5b)$ 在某个 $\lambda$ 处失败——与假设矛盾。
+
+诱导映射的构造：$(V\sqcup J)/J\simeq V$（$V\cap J=\bot$），$\varphi=e^{-1}\circ(\pi\circ A|_V)$。 -/
+
+/-- **A.2（陈述级）**：若 $V\ne0$、$V\cap J=\bot$、$AV\le V\sqcup J$，则 $(5b)$ **不可能**对所有 $\lambda$ 成立。
+这正是"$c=\dim(V\cap J)\ge1$"。 -/
+theorem c_pos_of_five_b (A : E →ₗ[K] E) (V J : Submodule K E) [IsAlgClosed K]
+    (hV : V ≠ ⊥) (hdisj : V ⊓ J = ⊥) (hA : Submodule.map A V ≤ V ⊔ J)
+    (h5b : ∀ lam : K,
+      Module.finrank K ↥(Submodule.map (lam • (1 : E →ₗ[K] E) - A) V ⊔ J)
+        = Module.finrank K ↥(V ⊔ J)) : False := by
+  have hposV : 0 < Module.finrank K ↥V := finrank_pos_of_ne_bot hV
+  haveI : Nontrivial ↥V := Module.nontrivial_of_finrank_pos hposV
+  -- 目标：T = π(V ⊔ J) ⊆ E ⧸ J
+  let T : Submodule K (E ⧸ J) := Submodule.map (Submodule.mkQ J) (V ⊔ J)
+  -- f : v ↦ [v]
+  let f : ↥V →ₗ[K] ↥T :=
+    ((Submodule.mkQ J).comp V.subtype).codRestrict T (fun v =>
+      Submodule.mem_map.mpr ⟨(v : E),
+        Submodule.mem_sup.mpr ⟨(v : E), v.2, 0, Submodule.zero_mem J, by simp⟩, rfl⟩)
+  have hf_inj : Function.Injective f := by
+    intro a b hab
+    have h1 : Submodule.mkQ J (a : E) = Submodule.mkQ J (b : E) := by
+      have := congrArg Subtype.val hab
+      simpa [f] using this
+    have h2 : (a : E) - (b : E) ∈ J := by
+      have h3 : Submodule.mkQ J ((a : E) - (b : E)) = 0 := by
+        rw [map_sub, h1, sub_self]
+      have hker : ((a : E) - (b : E)) ∈ LinearMap.ker (Submodule.mkQ J) := h3
+      rwa [Submodule.ker_mkQ] at hker
+    have h4 : (a : E) - (b : E) ∈ V := V.sub_mem a.2 b.2
+    have h5 : (a : E) - (b : E) ∈ V ⊓ J := ⟨h4, h2⟩
+    rw [hdisj] at h5
+    have h6 : (a : E) - (b : E) = 0 := by simpa using h5
+    exact Subtype.ext (sub_eq_zero.mp h6)
+  have hf_surj : Function.Surjective f := by
+    intro y
+    obtain ⟨x, hx, hxy⟩ := Submodule.mem_map.mp y.2
+    obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hx
+    refine ⟨⟨a, ha⟩, ?_⟩
+    ext
+    have hb0 : Submodule.mkQ J b = 0 := by
+      have hker : b ∈ LinearMap.ker (Submodule.mkQ J) := by rwa [Submodule.ker_mkQ]
+      exact hker
+    show ((f ⟨a, ha⟩ : ↥T) : E ⧸ J) = ((y : ↥T) : E ⧸ J)
+    have hfa : ((f ⟨a, ha⟩ : ↥T) : E ⧸ J) = Submodule.mkQ J a := rfl
+    rw [hfa, ← hxy, map_add, hb0, add_zero]
+  let e : ↥V ≃ₗ[K] ↥T := LinearEquiv.ofBijective f ⟨hf_inj, hf_surj⟩
+  -- ρ : v ↦ [A v]
+  let ρ : ↥V →ₗ[K] ↥T :=
+    ((Submodule.mkQ J).comp (A.comp V.subtype)).codRestrict T (fun v =>
+      Submodule.mem_map.mpr ⟨A (v : E), hA ⟨(v : E), v.2, rfl⟩, rfl⟩)
+  let φ : ↥V →ₗ[K] ↥V := e.symm.toLinearMap.comp ρ
+  obtain ⟨lam, v, hv0, hφv⟩ := exists_eigenvector φ
+  -- 由 φ v = λ v 推出 (λI−A)v ∈ J
+  have h3 : ρ v = lam • e v := by
+    have h1 : e (φ v) = ρ v := by
+      simp [φ]
+    have h2 : e (φ v) = lam • e v := by
+      rw [hφv]
+      exact map_smul e lam v
+    rw [← h1, h2]
+  have h4 : Submodule.mkQ J (A (v : E)) = lam • Submodule.mkQ J ((v : E)) := by
+    have h := congrArg (fun w : ↥T => (w : E ⧸ J)) h3
+    have hsmul : ((lam • e v : ↥T) : E ⧸ J) = lam • ((e v : ↥T) : E ⧸ J) := rfl
+    have hev : ((e v : ↥T) : E ⧸ J) = Submodule.mkQ J ((v : E)) := rfl
+    rw [hsmul, hev] at h
+    simpa [ρ] using h
+  have h5 : Submodule.mkQ J ((lam • (1 : E →ₗ[K] E) - A) (v : E)) = 0 := by
+    have hval : (lam • (1 : E →ₗ[K] E) - A) (v : E) = lam • (v : E) - A (v : E) := by
+      simp
+    rw [hval, map_sub, map_smul, h4, sub_self]
+  have h6 : (lam • (1 : E →ₗ[K] E) - A) (v : E) ∈ J := by
+    have hker : (lam • (1 : E →ₗ[K] E) - A) (v : E) ∈ LinearMap.ker (Submodule.mkQ J) := h5
+    rwa [Submodule.ker_mkQ] at hker
+  have hlt := finrank_lt_of_eigenvector_mod A V J hdisj hA lam (v : E) v.2
+    (fun h => hv0 (Subtype.ext h)) h6
+  have heq := h5b lam
+  omega

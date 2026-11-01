@@ -38,7 +38,8 @@
 - `eig_rank_nullity` — $\dim(TV)+\dim(V\cap\ker T)=\dim V$（自包含复制）。**对应**：A.2 证明里的秩-零化度。**差异**：无。
 - `finrank_pos_of_ne_bot` — 子模块 $\ne\bot$ ⟹ 维数 $>0$。**对应**：维数工具。**差异**：无。
 - `exists_eigenvector` — 代数闭域上端同态有特征向量。**对应**：A.2 证明的"代数闭域上有特征向量"一步（也服务 B.2/B.4）。**差异**：无（依赖 Mathlib 的 `Module.End.exists_eigenvalue`）。
-- `finrank_lt_of_eigenvector_mod` — $V\cap J=0$、$AV\le V+J$、$0\ne v\in V$、$(\lambda I-A)v\in J$ ⟹ $(5b)$ 在 $\lambda$ 处**严格失败**。**对应**：**A.2 的数学内核**（两种情形：核非平凡 / 像与 $J$ 交非平凡，各掉 1 维）。**差异**：**弱于整条 A.2**——没有构造"$A$ 在 $V$ 上的诱导端同态"（需要 $(V\sqcup J)/J\simeq V$ 的线性等价），因此还没有把"特征向量存在"接上这个引理。
+- `finrank_lt_of_eigenvector_mod` — $V\cap J=0$、$AV\le V+J$、$0\ne v\in V$、$(\lambda I-A)v\in J$ ⟹ $(5b)$ 在 $\lambda$ 处**严格失败**。**对应**：**A.2 的数学内核**（两种情形：核非平凡 / 像与 $J$ 交非平凡，各掉 1 维）。**差异**：无（作为内核独立成条）。
+- `c_pos_of_five_b` — $V\ne0$、$V\cap J=\bot$、$AV\le V\sqcup J$，且 $(5b)$ 对所有 $\lambda$ 成立 ⟹ `False`。**对应**：**A.2 的陈述**（$c\ge1$ 那半；$c\ge c_0$ 是 $S\subseteq V$ 的定义性事实）。**差异**：无（诱导端同态 $\varphi=e^{-1}\circ(\pi\circ A|_V)$ 已在本条内构造）。
 
 ### PencilEquivalence.lean —— B.1（商铅笔等价）
 
