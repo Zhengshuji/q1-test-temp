@@ -20,15 +20,17 @@ for d in "$ROOT"/proof/*/lean/MyProof; do
 done
 cd ~/WorkSpace/lean4/MyProof || exit 1
 fail=0
-echo "== 第 0 步：Prelude（生成 .olean）=="
-if /home/zsj/.elan/bin/lake build MyProof.Prelude >/dev/null 2>&1; then
-  echo "Prelude OK"
-else
-  echo "Prelude FAIL"
-  fail=1
-fi
+echo "== 第 0 步：核心模块（生成 .olean，供其它文件 import）=="
+for m in Prelude ProjW CyclicVector; do
+  if /home/zsj/.elan/bin/lake build "MyProof.$m" >/dev/null 2>&1; then
+    echo "$m OK"
+  else
+    echo "$m FAIL"
+    fail=1
+  fi
+done
 echo "== 组 1：MyProof/ =="
-for f in Prelude R17A G4 A3sem A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert QuotientEquivalence RankBarrier D0Boundary AlphaBridge Rho0Layer Isotropy PencilEquivalence Eigen A3Bound C1Closure B4FullSpace CyclicVector PBH DimArithmetic ProjW; do
+for f in Prelude R17A G4 A3sem A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert QuotientEquivalence RankBarrier D0Boundary AlphaBridge Rho0Layer Isotropy PencilEquivalence Eigen A3Bound C1Closure B4FullSpace CyclicVector PBH DimArithmetic ProjW CyclicStructural; do
   if /home/zsj/.elan/bin/lake env lean "MyProof/$f.lean" >/dev/null 2>&1; then
     echo "$f OK"
   else

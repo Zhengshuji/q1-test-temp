@@ -79,6 +79,9 @@
 - `exists_left_eigen_of_not_cyclic` — $v$ 不循环 ⟹ 存在 $\psi\ne0$、$\psi v=0$、$\psi\circ T=\lambda\psi$。**对应**：**反之方向**（把 $T^{\mathsf T}$ 限制到 $U^{\perp}$ 取特征向量）。**差异**：无（需 $[IsAlgClosed K]$）。
 - `cyclic_iff_no_left_eigen` — $v$ 循环 $\iff$ 不存在以 $v$ 为根的非零左特征向量。**对应**：B.5 证明的**双向核心**。**差异**：**弱于整条 B.5**——"$(5b)\iff$ 左特征向量存在"的结构步骤（$\psi\in\mathcal J^{\perp}$、$\psi(j_0)=0$、$\psi|_W$ 左特征）仍纸面。
 - `cyclic_exists_eigenvector` — 代数闭域上端同态有特征向量（自包含复制，同 `Eigen.exists_eigenvector`）。**对应**：上两条的引擎。**差异**：无。
+- `exists_functional_of_rank_drop`（**CyclicStructural.lean**）— $(5b)$ 秩降 ⟹ 存在 $0\ne\psi\in J^{\perp}$ 使 $\psi(\lambda\ell-\ell A)=0$ 对一切 $\ell\in V$。**对应**：B.5 的"$(5b)$ 失败 ⟹ 见证泛函"。**差异**：无。
+- `b5_structural`（同文件）— 该 $\psi$ ⟹ $\pi_W(j_0A)$ 不循环（$T_W$ 的）。**对应**：B.5 的结构步骤（$\psi(v_W)=0$、$\psi|_W$ 左特征）。**差异**：无（桥梁来自 `ProjW`）。
+- `b5_five_b_fails_imp_not_cyclic`（同文件）— **合并**：$(5b)$ 秩降 ⟹ $v_W$ 不循环。**对应**：**B.5 的一个方向**（$(5b)$ 失败 $\Rightarrow$ 不循环）。**差异**："循环"写成 `cyclicSpan = ⊤`（秩形式 $\operatorname{rank}[v_W;\dots]=d$ 由 $\alpha$ 桥翻译）。
 
 ### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
 
