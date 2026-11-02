@@ -36,6 +36,18 @@ $V_{\min}$（闭包）+ 一步前像 $U=\{x: xA\in V_{\min}+W\}$。
 
 **待核**：闭包维数（$(5a)$ 下的精确最小行数）在 $2/12$ 个实例上**严格大于** $\Sigma\eta_j$。
 
+## 功能可观测性：上一轮"未找到"的真因（第 3 步）
+
+上一轮 24 个随机实例里只有 5 个**功能可观测**（$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal O_C$）；
+不满足时观测器**根本不存在**，$(5b)$ 无解是平凡的。在构造的可观测实例上（$n=5$，6 个 seed）：
+
+$$q_{\min}=\text{闭包}+1\quad(6/6,\ 10/10\ \text{见证})$$
+
+与上一轮两个精确例合并：**8/8**。见
+[attempts/03_functional_observability.md](attempts/03_functional_observability.md)。
+
+> **若该规律成立，则 $q1$ 是 $P$**——所以它只是**猜想**，需要证明或反例。
+
 ## 未做（下一步）
 
 1. **不可约性**：把 $(A)$ 写成 $\Theta$ 的多项式方程组，问其零集是否不可约（小 $n$ 上可用

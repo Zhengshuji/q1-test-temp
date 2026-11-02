@@ -61,6 +61,11 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 仍未解决的仍是：$\mathrm{DEC}(q)$ 的**复杂度**（下界/多项式算法）。
 
+**2026-11-02 晚的新线索（猜想，未证）**：在**功能可观测**实例上（$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal O_C$），
+实验显示 $q_{\min}=$ 闭包$(A,C,L_0)+1$（8/8，$n=5$，$p=r=1$）。见
+[workspace/augmentation_family/attempts/03_functional_observability.md](../workspace/augmentation_family/attempts/03_functional_observability.md)。
+**若成立则 $q1\in P$**——必须优先验证或推翻（$p\ge2$、$r\ge2$、$n\ge6$ 的实例）。
+
 ### 专家复核 2026-11-01 的补充（针对 Q1）
 
 > 完整记录：[archive/expert_correspondence/expert_review_2026-11-01/README.md](../archive/expert_correspondence/expert_review_2026-11-01/README.md)。
