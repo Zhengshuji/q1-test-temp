@@ -9,6 +9,12 @@
 |---|---|---|
 | **01** | **[01_problem_progress_requests.md](01_problem_progress_requests.md)** | 自包含：问题（q1、$(5a)/(5b)$、等价形式、文献已解决的问题）＋ 项目已做的工作（固定 $\mathcal L$ 的判据、已定区域、结构障碍、复杂度、Kronecker 结果与更正、方法）＋ 请求（复杂度缺口、编码规模、结构缺口、4 个问题）|
 
+## 提交状态
+
+`01_problem_progress_requests.md` 已于 2026-11-02 提交并收到答复；答复原文与摘要见
+`archive/expert_correspondence/answer_2026-11-02_to_01.md` 与
+`archive/expert_correspondence/answer_2026-11-02_notes.md`。
+
 ## 历史
 
 [archive/](archive/README.md)（按日期命名的旧版本，不再新增）。

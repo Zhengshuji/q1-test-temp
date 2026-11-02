@@ -1,6 +1,19 @@
 # 项目现状（一页纸）
 
-> **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
+> ## 专家答复（2026-11-02）与 WP1 落地
+>
+> - 答复原文：`archive/expert_correspondence/answer_2026-11-02_to_01.md`；摘要与行动项：
+>   `archive/expert_correspondence/answer_2026-11-02_notes.md`。
+> - 专家接受 B.6/B.7/B.8 与 descriptor 约化，并给出更干净的局部环证明（$v_\mu(\Delta_k)=\max\{0,k-\ell\}$）；
+>   明确列出"可写进论文的 7 条"与"不要声称的 6 条"。
+> - **新定理（专家 §9，WP1）已落地**：单 Toeplitz 矩阵判据
+>   $$(5b)\iff\nu_s=(s+1)m-s,\qquad s=\operatorname{rank}\mathcal L,\ m=q+2p-h,$$
+>   $\nu_s=\dim\ker T_s$（块 Toeplitz）。见 [proof/toeplitz_criterion](proof/toeplitz_criterion/README.md)
+>   （[已证-纸面] + 与 Smith 路径 **66/66** 交叉验证）；实现
+>   [tools/verification/toeplitz_criterion.py](tools/verification/toeplitz_criterion.py)。
+> - 下一阶段按专家 WP1–WP4；**最优先的实验**是"同一固定 $(A,C,L_0,q)$ 内是否出现不同的指标序列"。
+>
+> > **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
 > $(5b)$ 工作总图：`archive/project_reports/5b_map.md`；重复研究复盘：`archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md`。
 >
 > ## 框架更正（2026-11-02 晚·第三轮）：$(5a)$ 已由文献解决，DEC 在"完备增广族"上
