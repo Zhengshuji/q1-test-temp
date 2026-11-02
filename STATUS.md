@@ -19,7 +19,7 @@
 > |---|---|---|---|
 > | **WP1** Toeplitz 判据 | $(5b)\iff\nu_s=(s+1)m-s$；序列由 $\nu_d-2\nu_{d-1}+\nu_{d-2}$ 恢复 | [已证-纸面] + 精确验证 **66/66** | `proof/toeplitz_criterion/` |
 > | **E1** 同族内 $(5b)$ 变化 | 同一 $(A,C,L_0,q)$ 内既有 $(5b)$ 成立也有失败的成员（3/23 组显式证据） | 精确验证 | `workspace/kronecker/attempts/02_family_sequences.md` |
-> | **WP2-1** 增广族实现 | P1 §V 参数化，任意阶 $q$（$k=q-r$）；$(5a)$ 密度 35/306≈11.4% | 实现 + 核验 | `tools/verification/p1_family.py` |
+> | **WP2-1** 增广族实现 | P1 §V 参数化，任意阶 $q$（$k=q-r$）；盲抽 $\Theta$ 命中 $(5a)$ 35/306（抽样效率，非 $(5a)$ 结论） | 实现 + 核验 | `tools/verification/p1_family.py` |
 > | **G-2** 编码规模 | 常数比特长 $O(n^2(B+\log n))$，变量/方程 $O(n^3)$，次数 $\le n$ | [已证-纸面] + 精确验证 12/12（常数）| `proof/dec_q_existsR/bitsize.md` |
 >
 > **结论**：$\mathrm{DEC}(q)$ 是真正的存在性问题（不能由 $(A,C,L_0,q)$ 或聚合数据决定）；
