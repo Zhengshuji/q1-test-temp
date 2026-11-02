@@ -11,7 +11,11 @@
 > - Workstream B 的 Kronecker 数据**聚合层面确定**：右指标全 0（B.6）、无穷因子全 1 次（B.7）、
 >   左指标个数 $=q+2p-h$；**更正（R21）**：左指标的和是 $\operatorname{rank}L-d_{\rm fin}$，
 >   只有 $(5a)+(5b)$ 时才 $=\operatorname{rank}L$。
-> - **新必要条件**（专家建议收进屏障）：$(5a)+(5b)$ ⟹ $\operatorname{rank}L\le q+2p-h$。
+> - 专家建议的"新必要条件" $\operatorname{rank}L\le q+2p-h$ **被我们的数据推翻**
+>   （反例：$n=6$、seed 1001、$q=6$、$\operatorname{rank}L=6$、$s=2$、$\varepsilon=[5,1]$；单个左指标可以很大）。
+>   正确的必要条件只有 $\#\varepsilon=q+2p-h$、$\sum\varepsilon=\operatorname{rank}L$（$(5b)$ 时）、$\varepsilon_j\ge0$。
+> - **文献对接（任务 4）**：左指标 = descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的**可控性指标**
+>   （SLICOT AG08BZ；记录在 [literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md](literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md)）。
 > - **下一阶段主攻**（专家 §4，已证 + 66/66）：约化 descriptor 铅笔
 >   $R(\lambda)=[\lambda E-EX^{\mathsf T}\ B]$ 的**右**最小指标 $=$ $Q_L$ 的**左**最小指标
 >   （[proof/descriptor_reduction](proof/descriptor_reduction/README.md)）——左指标划分问题化为 descriptor 右指标问题。

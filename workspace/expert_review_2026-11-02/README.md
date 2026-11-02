@@ -230,3 +230,35 @@ $$R(\lambda)=J\,D(\lambda)^{\mathsf T}=[\lambda E-F\ B],\qquad E=J_1,\ F=J_1X^{\
 4. 找 descriptor 可控性指标的文献；5. 找划分的限制；6. 视情况 Lean 化行列式因子引理。
 
 ---
+
+---
+
+# 附四：对专家 §2 两条"新推论"的核对（2026-11-02 夜）
+
+## E.1 $d_{\rm fin}\le\operatorname{rank}L$ ✓ 成立
+
+由 $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$ 与 $\sum\varepsilon\ge0$ 立得 ✓。
+
+## E.2 $\operatorname{rank}L\le q+2p-h$ ✗ **不成立**（反例）
+
+专家的论证是"左指标个数 $=q+2p-h$ 且非负 ⟹ $\operatorname{rank}L\le q+2p-h$"。
+这隐含假设每个左指标 $\le 1$；但**单个左指标可以很大**。
+
+**反例（本项目数据，精确）**：$n=6$、seed 1001，取满足 $(5a)+(5b)$ 的 $L$（$q=6$ 行，$p=1$）：
+$$\operatorname{rank}L=6,\qquad h=6,\qquad s=q+2p-h=2,\qquad \varepsilon=[5,1] .$$
+左边 $6$，右边 $2$ ⟹ 不等式失败。证书：$L$ 的行
+$$\begin{pmatrix}0&1&0&0&0&0\\ 0&0&0&0&0&2\\ 0&0&-2&4&-2&0\\ -2&6&2&0&0&0\\ 0&0&0&-4&-2&12\\ -2&-2&-10&24&-14&0\end{pmatrix}$$
+（$A,C$ 由 `find_layer_instance.make_instance(6,1001)` 给出；复现脚本
+[proof/t4b_infinite_divisors/verify.py](../../proof/t4b_infinite_divisors/verify.py) 的同族候选里可见）。
+
+**正确的必要条件**只有：$\#\varepsilon=q+2p-h$、$\sum\varepsilon=\operatorname{rank}L$（$(5b)$ 时）、$\varepsilon_j\ge0$。
+**没有** $\operatorname{rank}L\le q+2p-h$。
+
+## E.3 两个任务（专家 §7 的 4、5）的交付
+
+* **任务 4（文献对接）**：已把左指标识别为 descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的**可控性指标**
+  （SLICOT AG08BZ 文档；记录在 [literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md](../../literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md)），
+  并给出标准情形（$E$ 可逆）$\sim[\lambda I-X^{\mathsf T},E^{-1}B]$ 的严格等价推导；
+* **任务 5（划分的限制）**：见 [attempts/01 第十轮](../../workspace/kronecker/attempts/01_kronecker_structure.md)——
+  140 个可行铅笔、35 个聚合组，**没有**发现同一 $(q,p,h,r)$ 下两种不同划分（不是证明）；
+  同时**推翻**了 E.2 这条"限制"。

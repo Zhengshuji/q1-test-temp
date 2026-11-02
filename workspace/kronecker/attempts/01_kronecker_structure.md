@@ -121,7 +121,22 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
   已证 **$R$ 的右最小指标 $=$ $Q_L$ 的左最小指标**（[proof/descriptor_reduction](../../../proof/descriptor_reduction/README.md)，
   66/66 验证）。左指标划分问题因此变成 descriptor 铅笔的右指标划分问题。
 
-**未做**：descriptor 可控性指标理论对接；划分的可实现性。
+**第十轮（专家 §7 的优先级 4、5）**：
+
+- **任务 4（文献对接）**：把 $Q_L$ 的左最小指标识别为 descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的
+  **可控性指标**（SLICOT AG08BZ 文档：$[A-\lambda E\ B]$ 的右 Kronecker 指标即可控性指标，
+  其引用为 Misra–Van Dooren–Varga, Automatica 1994）。记录：
+  [literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md](../../../literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md)。
+  标准情形（$E$ 可逆）我们给出严格等价 $R\sim[\lambda I-X^{\mathsf T},E^{-1}B]$ ⟹ 左指标 = $(X^{\mathsf T},E^{-1}B)$ 的可控性指标。
+- **任务 5（划分的限制）**：
+  * [partition_scan.py](../../../tools/verification/partition_scan.py)：203 个 $(5a)$ 铅笔（142 可行）上，
+    $\#\varepsilon=s$、$\sum\varepsilon=r$ 全部成立；**没有** $r\le s$ 这种限制；
+  * [partition_determinacy.py](../../../tools/verification/partition_determinacy.py)：140 个可行铅笔、35 个
+    $(q,p,h,r)$ 组，**没有**发现同组两种划分（不能证明"划分由聚合数据决定"，只说样本内一致）；
+  * **推翻专家的 $\operatorname{rank}L\le q+2p-h$**：反例 $n=6$、seed 1001、$q=6$、$r=6$、$s=2$、$\varepsilon=[5,1]$
+    （单个左指标可以很大）。
+
+**未做**：descriptor 可控性指标序列的完整可实现性刻画（需要读 Misra–Van Dooren–Varga 1994 原文）。
 
 ## 最终结论
 

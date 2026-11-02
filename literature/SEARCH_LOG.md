@@ -141,3 +141,23 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 **2026-11-02 更新**：两篇均已读（HTML 版），笔记见 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md)、
 [notes/LOFBERG_2026_SOF_NP_HARD.md](notes/LOFBERG_2026_SOF_NP_HARD.md)；docs/07 §9 已补定理级摘要。
 **待办**：Barkai–Shames（Subset Sum）与 Ahmadi et al.（3-SAT）两篇尚未找到/读。
+
+## 2026-11-02 · descriptor 可控性指标（Workstream B 优先级 4）
+
+**动机**：把 $Q_L$ 的左最小指标识别成文献里的量（专家 2026-11-02 §4）。
+
+| 查询式 | 命中/结论 |
+|---|---|
+| `descriptor system controllability indices right minimal indices pencil [sE-A B] Kronecker` | SLICOT AG08BZ 文档（**已取到全文**）、Varga 报告 PDF（无法取文本）|
+| `"right minimal indices" "controllability indices" pencil [sI-A B]` | 片段；De Terán actas、Dopico LAA 2022 |
+| `"left minimal indices" "observability indices" pencil system` | 无直接可引语句 |
+| `descriptor system "controllability indices" definition "Kronecker indices" system pencil survey Lewis singular systems` | Iwata KCF 论文（PDF，未取文本）、SLICOT 文档 |
+
+**已确认**（读到文档页）：SLICOT AG08BZ 把 $[A-\lambda E\ B]$ 的**右 Kronecker 指标**称为可控性指标
+（示例里判据是"completely controllable"），把 $[A-\lambda E;C]$ 的左 Kronecker 指标称为可观性指标；
+其引用为 Misra–Van Dooren–Varga, Automatica 30 (1994) 1921–1936。
+
+**未确认**（需读原文）：右 Kronecker 指标是否**总**叫"可控性指标"（还是只在可控时）、零指标的约定、
+以及"descriptor 系统的可控性指标序列可实现哪些划分"是否有现成刻画。
+
+记录：`literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md`。
