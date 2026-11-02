@@ -48,6 +48,11 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 *等级*：**[引用]**（arXiv:2609.33615, §II–III：$q_0=\sum_j\eta_j$ 是 $(A)$ 下的最小维数；本项目复核了它的算法与例子）+ **[精确验证 20/20]**（所有见证 $q_{\text{wit}}\ge q_0$；其中 **6/20 个实例 $q_0$ 比 A.3 更紧**）。
 *位置*：[tools/ledger/c208_q0_lower_bound.py](../tools/ledger/c208_q0_lower_bound.py)、[proof/layer_program/c207_q0_eta.py](../proof/layer_program/c207_q0_eta.py)（外部例子）。
 **注意**：$q_0$ 只用到 $(5a)$，所以它是**无条件**下界；$q_{\min}-q_0$ 才是 $(5b)$ 要付的代价 —— 这与项目的层分解 $\rho+c$ 互补。
+**待核（2026-11-02）**：定义级计算（$(5a)$ 下的精确最小 $\dim\mathcal V$，即"闭包"，见
+[tools/verification/omega_construct.py](../tools/verification/omega_construct.py) 的 `closure`）
+在 $2/12$ 个实例上**严格大于** $\sum_j\eta_j$（$n=7$ seed 1000：$4$ vs $3$；seed 1001：$5$ vs $3$）。
+可能是 c208 的淘汰规则过早，或"最小功能维数"与"最小行数"不是同一量。**未定论**；
+在此之前，$(5a)$ 侧的下界取两者中**较大者**（闭包）。
 
 ---
 
