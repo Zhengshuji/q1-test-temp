@@ -93,3 +93,12 @@ python tools/verification/family_sequences.py # 族内 $(5b)$ 变化（按 (inst
    公开例子 $q_0=3$、$q_{\min}=5$，间隔 **2**。
 3. 幸存：$q_0\le q_{\min}\le n_0-p$，上端点保证可行。
 4. **加强的必要条件**（已证）：$q+r_1-s\le h<q+r_1$，且 $d_{\rm fin}\le s-(q+r_1-h)$。
+
+## 任意阶候选生成：Z-参数化（第 5 步）
+
+闭包只能给 $\ge$ 闭包维数的候选；[z_generator.py](../../tools/verification/z_generator.py)
+用 $\mathcal Z=\ker[C;\mathcal L]\subseteq\ker[C;L_0]$ 的参数化生成**任意阶**（含最小阶 $q_0$）的候选。
+
+公开例子上的结果：$q=4$ 的 **40 个代数可行候选全部谱不可行**；$q=5$ 40/40 可行；
+$q=3$ **0/240**——$(A)$ 在 $q_0$ 处是薄集，抽样判不了，必须代数地解 $(A)$。见
+[attempts/06_z_generator.md](attempts/06_z_generator.md)。

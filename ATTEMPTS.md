@@ -18,6 +18,7 @@
 | WP2-4 | 闭包处 $(5b)$ 的可计算条件 | [workspace/augmentation_family/attempts/04_zero_left_indices.md](workspace/augmentation_family/attempts/04_zero_left_indices.md) | 完成（命题 B.9）| 零左指标 $=2p-r_1$、非零 $=q+r_1-h$ ⟹ $(5b)\Rightarrow h<q+r_1$；56 实例中 16 个失败全部被解释 |
 | WP2-5 | 复现公开的两阶差例子 | [proof/fernando_2gap/README.md](proof/fernando_2gap/README.md) | 完成（复现）| $q_0=3$、$q_{\min}=5$；$\mathcal L_5$ 的 $h=8,s=5,r_1=4,\varepsilon=[5]$；暴露闭包不是精确最小（4 vs 3）⟹ C3 推翻 |
 | WP2-6 | 专家三项任务：闭包更正 / 两阶差复现 / B.9 加强 | [workspace/augmentation_family/attempts/05_expert_followups.md](workspace/augmentation_family/attempts/05_expert_followups.md) | 完成 2/3 | 闭包不是最小值（公开例 4 vs q0=3）；两阶差复现（q0=3→q_min=5）；不等式 $q+r_1-s\le h<q+r_1$ 与 $d_{\rm fin}\le s-(q+r_1-h)$ 在 698 个铅笔上验证 |
+| WP2-7 | Z-参数化：任意阶（含 $q_0$）候选生成 | [workspace/augmentation_family/attempts/06_z_generator.md](workspace/augmentation_family/attempts/06_z_generator.md) | 完成（工具 + 实验）| 公开例子：$q=4$ 的 40 个代数可行候选全谱不可行；$q=5$ 40/40 可行；$q=3$ 0/240 ⟹ $(A)$ 在 $q_0$ 是薄集 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
