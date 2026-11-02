@@ -80,7 +80,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 （右零模有常值基）。只用 $(5a)$，不需要 $(5b)$。
 *证明*：[proof/kron_null_module/theorem.md](../proof/kron_null_module/theorem.md)——按 $\lambda$ 的幂展开，最高次系数
 $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后归纳。
-**等级**：[已证-纸面] $+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
+**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronCoeff.kron_coeff_chain_strong`：系数方程的倒向归纳；`KronCoeff.kron_coeff_mem_N`：系数全在 $N$ 里。**差异**：多项式←→系数序列的翻译、以及"右零模有常值基 ⟹ 右最小指标为 0"的 Kronecker 步骤在纸面，未 Lean 化）$+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
 位置：[proof/kron_null_module/](../proof/kron_null_module/README.md)。
 **注意**：这是一般铅笔理论中"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见 [proof/refuted R18](../proof/refuted/README.md)）的**对照**——
 这里用的是 $Q_L$ 的**分块结构 + $(5a)$**，不是 $(5b)$。

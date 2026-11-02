@@ -59,7 +59,10 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
   **精确验证 150/150**（$n=6,7,8$）。
   ⟹ 这一条**不是猜想**，是定理；它与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾（那条没有 $Q_L$ 的分块结构）。
 - **T4-b（无穷因子受限）**：**猜测 $d_\infty=h-\operatorname{rank}L$**（即无穷部分全是 1 次因子）。
-  一般铅笔只有 $d_\infty\ge h-\operatorname{rank}Q_1$；样本里**取等**（103/103）。
+  一般铅笔只有 $d_\infty\ge h-\operatorname{rank}Q_1$；样本里**取等**：
+  **188 个可行铅笔**（$n=6,7,8,9,10$，每维 6 个 seed）**全部满足**，且两种等价形式
+  （$d_\infty=h-\operatorname{rank}L$ 与 $\sum\varepsilon=\operatorname{rank}L$）同时成立 ✓
+  （脚本 [kron_t4b_search.py](../../tools/verification/kron_t4b_search.py)，反例 0 个）。
 
   **更正（专家 2026-11-02 §2）**：不能写成"等价于 $\ker L=N$"。
   由 B.6，$\dim N=n-h$，故 $\ker L=N\iff\operatorname{rank}L=h\iff d_\infty=0$ —— 那只是**特例**。

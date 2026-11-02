@@ -93,7 +93,15 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
   且**全部满足 $d_\infty=h-\operatorname{rank}L$**（一般铅笔只有 $\ge$）⟹ **T4-b 猜想**：无穷部分全是 1 次因子；
 - 由 B.6，$\sum\varepsilon=h-d_\infty$ ⟹ T4-c 与 T4-b **等价**，独立的猜想只剩 T4-b。
 
-**未做**：T4-b 的证明（需要 $\ker L$ 上的链结构分析）。
+**新增（第七轮，专家优先级 5/6）**：
+
+- [kron_t4b_search.py](../../../tools/verification/kron_t4b_search.py)：搜 $n=6,7,8,9,10$（每维 6 seed），
+  **260 个合法铅笔、188 个可行**，T4-b 两种等价形式**全部成立**，**反例 0 个**；
+- **B.6 的 Lean 内核**：[tools/lean/MyProof/KronCoeff.lean](../../../tools/lean/MyProof/KronCoeff.lean)
+  （`RowContains` / `kron_coeff_chain_strong` / `kron_coeff_chain` / `kron_coeff_const` / `kron_coeff_mem_N`），
+  `check_lean.sh` 51/51 OK，STATEMENT_MAP 144 声明 / 132 条 / 0 问题。
+
+**未做**：T4-b 的证明（需要把"奇异部分"从链方程里扣掉，即反转铅笔的 Smith 形论证）。
 
 ## 最终结论
 

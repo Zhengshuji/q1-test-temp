@@ -60,6 +60,20 @@
 - `square_iff` — $(r+t=w_m)\iff q=t$。**对应**：H.2 第 2 式（**方阵条件**）。**差异**：同 $\mathbb Z$ 写法。
 - `m_iff_h` — $q=t$ 下 $m=r+t\iff h=w$。**对应**：H.2 第 3 式。**差异**：同 $\mathbb Z$ 写法；$q=t$ 作为假设。
 
+
+### KronCoeff.lean —— B.6（$(5a)$ ⟹ 右最小指标全为 $0$）的**归纳核心**
+
+> 源文件 [tools/lean/MyProof/KronCoeff.lean](MyProof/KronCoeff.lean)；纸面证明见 [proof/kron_null_module/theorem.md](../../proof/kron_null_module/theorem.md)（docs/02 B.6）。
+
+- `RowContains` — $(5a)$ 的函数形式 `∀ v, L v = 0 → C v = 0 → CA v = 0 → LA v = 0`。**对应**：B.6 的假设 $(5a)$（行包含）。**差异**：从秩形式推出该核条件的翻译（$LA=XL+Y_1CA+Y_2C$）在纸面完成。
+- `kron_coeff_chain_strong` — 系数方程 $Lv_k=LAv_{k+1}$、$Lv_d=0$、$Cv_k=CAv_k=0$ ⟹ 每个 $Lv_k=0$ 且 $LAv_k=0$（倒向归纳）。**对应**：B.6 证明的归纳核心。**差异**：不含多项式←→系数序列的翻译。
+- `kron_coeff_chain` — 同上，取 $LAv_k=0$ 那一半。**对应**：B.6 的结论（系数全在 $\ker LA$）。**差异**：同上是归纳核心，不含 Kronecker 语言。
+- `kron_coeff_const` — $d=0$ 特例：$Lw=Cw=CAw=0$ ⟹ $LAw=0$。**对应**：B.6 的 $\lambda^0$ 项。**差异**：无（单步）。
+- `kron_coeff_mem_N` — 每一项属于 $N=\ker L\sqcap\ker LA\sqcap\ker C\sqcap\ker CA$。**对应**：B.6 的"系数全在常值零空间"。**差异**：不含"右零模由常值向量生成 ⟹ 右最小指标为 0"的 Kronecker 步骤。
+
+**整体差异**：本文件把 B.6 的**归纳核心**机器化；多项式翻译与 Kronecker 结论在纸面。
+故 B.6 的标注为 **[已证-纸面] + [Lean 内核] + [精确验证 150/150]**。
+
 ### D1Core.lean —— D.1（$P$ 下界）的证明核心
 
 > 源文件归档在 [proof/p_is_polynomial/lean/MyProof/D1Core.lean](../../proof/p_is_polynomial/lean/MyProof/D1Core.lean)。
