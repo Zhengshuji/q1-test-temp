@@ -78,11 +78,27 @@ $\widehat M$ 与 $\widetilde M$ 在 $\mu=0$ 处的初等因子相同。
 所以 $\mu=0$ 处的初等因子恰是 $h-r_1$ 个 $\mu$，每个**次数 1** ✓。于是
 $$d_\infty=h-\operatorname{rank}L . \qquad\blacksquare$$
 
-## 推论
+## 推论（**更正版**，专家 2026-11-02 §2）
 
-* 由 B.6（$\sum\eta=0$）与全局恒等式 $\sum\eta+\sum\varepsilon+d_\infty=h$ 得
+由 B.6（$\sum\eta=0$）、B.7（$d_\infty=h-\operatorname{rank}L$）与全局恒等式
+$$\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$$
+（$d_{\rm fin}$ = 全部**有限**初等因子的总次数）得
+
+$$\boxed{\ \sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}\ }\qquad(\text{只用 }(5a))$$
+
+只有在 $(5a)+(5b)$（即 $d_{\rm fin}=0$）时才有
 $$\sum_j\varepsilon_j=\operatorname{rank}L .$$
-* 特别地 $d_\infty=0\iff\operatorname{rank}L=h\iff\ker L=N$（与 R19 的更正一致）。
+
+**注意**：本文件早先的版本把后者写成"$(5a)$ 的推论"，**那是错的**（见
+[proof/refuted R21](../refuted/README.md)）；151 个验证样本里有 43 个不满足 $(5b)$，
+它们的 $d_{\rm fin}$ 从 $1$ 到 $7$ 不等，$\sum\varepsilon$ 因此**小于** $\operatorname{rank}L$。
+
+**两条立即的推论**：
+
+1. $d_{\rm fin}\le\operatorname{rank}L$（因为 $\sum\varepsilon\ge0$）；
+2. 若 $(5a)+(5b)$ 同时成立，左指标个数为 $q+2p-h$ 且非负，故
+$$\boxed{\ \operatorname{rank}L\le q+2p-h\ }$$
+——一条**谱可行性的必要条件**（专家建议收进秩/维数屏障清单）。
 
 ## 与数据的对照
 

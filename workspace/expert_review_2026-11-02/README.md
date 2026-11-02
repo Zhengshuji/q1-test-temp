@@ -187,3 +187,46 @@ $$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
 不是无穷初等因子。**所以 T4-b' 逐字版不是正确的判据**；正确判据要用**反转铅笔的 Smith 形**
 （看是否有不变因子被 $\mu^2$ 整除）——那正是 $d_\infty$ 的直接计算，已在 103/103 上验证 $d_\infty=h-\operatorname{rank}L$ ✓。
 
+---
+
+# 附三：FINAL 报告的复核（同日，第四封）
+
+## D.1 B.7 被接受 ✓
+
+六步证明（尤其第 4–6 步的局部 Smith 形与行列式因子）专家逐条核对同意；
+"不需要 $(5b)$"被点名为**最有价值的特征**。
+
+## D.2 **必须更正的推论**（R21）
+
+$$\sum\varepsilon_j=\operatorname{rank}L-d_{\rm fin}\quad((5a))\qquad
+\sum\varepsilon_j=\operatorname{rank}L\quad((5a)+(5b))$$
+我原来把后者写成 $(5a)$ 的推论。已登记 [R21](../../proof/refuted/README.md)，并更正
+FINAL 报告、docs/02 B.7、TARGET_FORM_T、kronecker/README 与 `verify.py`（现在核对四条恒等式）。
+
+## D.3 两条新推论（采纳）
+
+1. $d_{\rm fin}\le\operatorname{rank}L$；
+2. 若 $(5a)+(5b)$，则 $\operatorname{rank}L\le q+2p-h$（**谱可行性必要条件**，专家建议收进屏障清单）。
+
+另：聚合数据依赖的参数表是 $(n,q,p,h,\operatorname{rank}L)$（右指标个数 $n-h$）。
+
+## D.4 下一步：**约化 descriptor 铅笔**（专家给出，采纳为主攻方向）
+
+取 $J$ 满行秩且 $\ker J=\ker H^{\mathsf T}$（例如 $H^{\mathsf T}$ 的 $h$ 个独立行），令
+$$R(\lambda)=J\,D(\lambda)^{\mathsf T}=[\lambda E-F\ B],\qquad E=J_1,\ F=J_1X^{\mathsf T},\ B=[J_2\ J_3],$$
+其中 $J=[J_1\ J_2\ J_3]$ 按 $(q,p,p)$ 分块。则
+
+* $\operatorname{rank}E=\operatorname{rank}L$，$[E\ B]=J$ 满行秩 $h$；
+* **$R$ 的右最小指标 = $Q_L$ 的左最小指标**（专家给出等价链：$R y=0\iff JD^{\mathsf T}y=0\iff H^{\mathsf T}D^{\mathsf T}y=0\iff Q'^{\mathsf T}y=0$）。
+
+⟹ 分类问题变成：**哪些右最小指标序列能出现在这种 descriptor 铅笔 $[\lambda E-F\ B]$ 上**
+（$[E\ B]$ 满行秩、$\operatorname{rank}E=\operatorname{rank}L$）——可接 descriptor 系统的可控性指标理论。
+
+## D.5 专家给的六步优先级
+
+1. 更正左指标推论（**已做**）；2. 在代码里构造 $R(\lambda)$（**已做**：
+[tools/verification/descriptor_pencil.py](../../tools/verification/descriptor_pencil.py)）；
+3. 证明"左指标 = $R$ 的右指标"（**已做**：[proof/descriptor_reduction](../../proof/descriptor_reduction/README.md)，含精确验证）；
+4. 找 descriptor 可控性指标的文献；5. 找划分的限制；6. 视情况 Lean 化行列式因子引理。
+
+---

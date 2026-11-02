@@ -5,14 +5,18 @@
 设 $L$ 满足 $(5a)$，$H=[L;CA;C]$，$h=\operatorname{rank}H$。则观测器铅笔
 $$Q_L(\lambda)=\begin{bmatrix}\lambda L-LA\\ CA\\ C\end{bmatrix}$$
 的**无穷初等因子全是 1 次**，个数为 $h-\operatorname{rank}L$。于是
-$$d_\infty=h-\operatorname{rank}L,\qquad\text{等价地}\quad \sum_j\varepsilon_j=\operatorname{rank}L .$$
+$$d_\infty=h-\operatorname{rank}L .$$
+**左指标的和**（更正版）：只用 $(5a)$ 时
+$$\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin},$$
+再要求 $(5b)$（即 $d_{\rm fin}=0$）才有 $\sum_j\varepsilon_j=\operatorname{rank}L$。
 
 **只用 $(5a)$，不需要 $(5b)$。**
 
 ## 状态
 
 **[已证-纸面]**（[theorem.md](theorem.md)）+ **[精确验证 151/151]**（[verify.py](verify.py)，
-$n=6,7,8,9,10$，其中 108 个可行）。
+$n=6,7,8,9,10$，其中 108 个可行）。验证现在核对四条：$d_\infty=h-\operatorname{rank}L$、
+$\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$、恒等式、以及 $(5b)$ 时的 $\sum\varepsilon=\operatorname{rank}L$。
 
 ## 证明思路（六步）
 

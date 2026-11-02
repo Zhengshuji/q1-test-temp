@@ -227,3 +227,28 @@ $$1,\ 1,\ 1,\ \tfrac14-\mu+\mu^2 .$$
 **影响**：早期"103/103""188/188"两个数字是用总次数算的，碰巧在那些样本上一致；
 改成正确度量后，结论更强：**151/151**（含 43 个不可行的铅笔）并且已经**证明**（见
 [proof/t4b_infinite_divisors](../t4b_infinite_divisors/README.md)）。
+
+---
+
+## R21 · "$(5a)$ ⟹ $\sum_j\varepsilon_j=\operatorname{rank}L$"（**过度声称**，专家 2026-11-02 §2）
+
+**陈述（已更正）**：我在 T4-b 的"推论"里写"由 B.6 + 恒等式得 $\sum\varepsilon=\operatorname{rank}L$"，
+并把它当成 $(5a)$ 的推论（FINAL 报告 §1、§6，docs/02 B.7，TARGET_FORM_T）。
+**错**：全局恒等式是
+$$\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h,$$
+其中 $d_{\rm fin}$ 是**有限**初等因子的总次数。由 B.6（$\sum\eta=0$）与 B.7（$d_\infty=h-\operatorname{rank}L$）得
+$$\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}.$$
+只有再加 $(5b)$（$d_{\rm fin}=0$）才有 $\sum\varepsilon=\operatorname{rank}L$。
+
+**证据**：`proof/t4b_infinite_divisors/verify.py` 的 151 个满足 $(5a)$ 的铅笔里，**43 个不满足 $(5b)$**，
+它们的 $d_{\rm fin}$ 从 $1$ 到 $7$（分布见脚本输出），$\sum\varepsilon$ 因此**小于** $\operatorname{rank}L$。
+用旧说法这些全会被误判为"反例"。
+
+**崩点**：把 $d_{\rm fin}$ 当作 0——那是 $(5b)$ 的内容，不是 $(5a)$ 的。
+
+**顺带的两条正确推论**（已写入 [docs/02 B.7](../../docs/02_theorems_proven.md)）：
+1. $d_{\rm fin}\le\operatorname{rank}L$；
+2. 若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$（左指标个数非负、和 $=\operatorname{rank}L$）——
+   一条**谱可行性的必要条件**。
+
+---

@@ -110,7 +110,18 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
   用总次数会得到一个度-2 不变因子 $\tfrac14-\mu+\mu^2$ 被误读成"2 次无穷因子"的假反例。
   `kronecker_pencil.py` 已加 `d_infinity` 字段（$\mu$-adic 赋值之和）。
 
-**未做**：左侧最小指标的具体形式（现在只知道和 $=\operatorname{rank}L$ 与个数 $=q+2p-h$）。
+**第九轮（专家第四封复核之后）**：
+
+- **更正 R21**：左指标的和在 $(5a)$ 下是 $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，
+  **不是** $\operatorname{rank}L$；只有 $(5a)+(5b)$ 时才是后者。已在 `verify.py` 里改成核对四条恒等式
+  （151 个满足 $(5a)$ 的铅笔，含 43 个不可行，反例 0）；
+- **两条新推论**：$d_{\rm fin}\le\operatorname{rank}L$；$(5a)+(5b)$ ⟹ $\operatorname{rank}L\le q+2p-h$
+  （谱可行性必要条件）；
+- **新方向（专家 §4）**：约化 descriptor 铅笔 $R(\lambda)=J D(\lambda)^{\mathsf T}=[\lambda E-EX^{\mathsf T}\ B]$，
+  已证 **$R$ 的右最小指标 $=$ $Q_L$ 的左最小指标**（[proof/descriptor_reduction](../../../proof/descriptor_reduction/README.md)，
+  66/66 验证）。左指标划分问题因此变成 descriptor 铅笔的右指标划分问题。
+
+**未做**：descriptor 可控性指标理论对接；划分的可实现性。
 
 ## 最终结论
 

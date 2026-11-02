@@ -155,7 +155,7 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),\qq
 |---|---|
 | 恒等式 $\sum\eta+\sum\varepsilon+d_\infty=h$ | **103/103 ✓** |
 | $d_\infty=0\iff\operatorname{rank}L=h$ | **103/103 ✓** |
-| B.6（$\sum\eta=0$）| **103/103 ✓** |
+| B.6（$\sum\eta=0$）| **103/103 ✓**（注：$d_\infty$ 按正确度量重算见 [proof/t4b_infinite_divisors](../../proof/t4b_infinite_divisors/README.md)）|
 
 $d_\infty$ 的分布：$(\rho,c)=(0,1)$ 有 72 个（其中 9 个 $d_\infty=1$），其余组全部 $d_\infty=0$；
 $(h,\operatorname{rank}L,d_\infty)$ 的组合只有 $\{(1,1,0),(2,2,0),(2,1,1),(6,6,0),(3,3,0),(4,4,0),(7,7,0)\}$
@@ -172,6 +172,8 @@ $d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N)$。
 
 **已升级为定理**（[proof/t4b_infinite_divisors](../../proof/t4b_infinite_divisors/README.md)，docs/02 B.7）：
 $(5a)$（不需要 $(5b)$）⟹ 无穷初等因子全是 1 次。**精确验证 151/151**（$n=6..10$，含 43 个不可行）。
+左指标的和在 $(5a)$ 下是 $\operatorname{rank}L-d_{\rm fin}$（**不是** $\operatorname{rank}L$），
+只有再加 $(5b)$ 才等于 $\operatorname{rank}L$（[R21](../../proof/refuted/README.md)）。
 
 **注意量**：$d_\infty$ 用反转铅笔不变因子在 $\mu=0$ 处的**阶**（$\mu$-adic 赋值）算，
 不能用多项式总次数——后者会产生假的"反例"（[proof/refuted R20](../../proof/refuted/README.md)）。**更好的待证形式**（专家 §7.2）是反转铅笔 $\widehat Q(\mu)=Q_1+\mu Q_0$ 的链方程；

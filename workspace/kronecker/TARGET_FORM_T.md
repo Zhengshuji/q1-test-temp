@@ -60,14 +60,17 @@ $$\operatorname{rank}Q_L(\lambda)=j+\operatorname{rank}Q_{\rm quot}(\lambda),$$
   ⟹ 这一条**不是猜想**，是定理；它与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾（那条没有 $Q_L$ 的分块结构）。
 - **T4-b（无穷因子受限）**：**已证** ✓（[proof/t4b_infinite_divisors](../../proof/t4b_infinite_divisors/README.md)，docs/02 B.7）。
   **定理**：$(5a)$（**不需要 $(5b)$**）⟹ 无穷初等因子全是 1 次 ⟹
-  $$d_\infty=h-\operatorname{rank}L,\qquad\text{故}\quad \sum_j\varepsilon_j=\operatorname{rank}L .$$
+  $$d_\infty=h-\operatorname{rank}L .$$
+  左指标的和**不是** $\operatorname{rank}L$ 的普遍公式：由恒等式得
+  $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，只有 $(5b)$（$d_{\rm fin}=0$）时才等于 $\operatorname{rank}L$。
   证明：$LA=XL+Y_1CA+Y_2C$ ⟹ $Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 反转铅笔在 $\mu=0$ 局部等价于
   $[L;\mu CA;\mu C]$ ⟹ 行列式因子 $\Delta_k=\mu^{k-\operatorname{rank}L}$ ⟹ 不变因子 $\mu$ 的一次幂。
   **精确验证 151/151**（$n=6..10$）。
 
 - **T4-c（左侧，专家推荐的**主形式**）**：$$\boxed{\ \sum_j\varepsilon_j=\operatorname{rank}L\ }$$
   由 B.6（$\sum\eta=0$）、B.7（$d_\infty=h-\operatorname{rank}L$）与恒等式
-  $\sum\eta+\sum\varepsilon+d_\infty=h$，这条**已经成立**（是 B.7 的直接推论）。
+  $\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$，**在 $(5b)$ 下**这条成立
+  （等价形式是 $\sum\varepsilon=\operatorname{rank}L$）；只用 $(5a)$ 时右边要减去 $d_{\rm fin}$。
 
 ## 判定"成功"的标准
 

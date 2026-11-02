@@ -86,8 +86,10 @@ $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常�
 这里用的是 $Q_L$ 的**分块结构 + $(5a)$**，不是 $(5b)$。
 
 **B.7（无穷初等因子全是 1 次）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则观测器铅笔
-$Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\infty=h-\operatorname{rank}L$；
-由 B.6 与全局恒等式得 $\sum_j\varepsilon_j=\operatorname{rank}L$。**只用 $(5a)$，不需要 $(5b)$。**
+$Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\infty=h-\operatorname{rank}L$。
+配合 B.6 与全局恒等式得 $\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}$（$d_{\rm fin}$ = 有限初等因子的总次数）；
+**只有再加 $(5b)$（$d_{\rm fin}=0$）才有 $\sum_j\varepsilon_j=\operatorname{rank}L$**。
+**B.7 本身只用 $(5a)$，不需要 $(5b)$。**
 *证明*：[proof/t4b_infinite_divisors/theorem.md](../proof/t4b_infinite_divisors/theorem.md)——$(5a)\Rightarrow LA=XL+Y_1CA+Y_2C$ ⟹
 $Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 无穷因子 = 反转铅笔在 $\mu=0$ 的初等因子 ⟹
 局部等价化成 $[L;\mu CA;\mu C]$ ⟹ 行列式因子 $\Delta_k=\mu^{k-\operatorname{rank}L}$ ⟹ 不变因子是
@@ -95,6 +97,9 @@ $Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 无穷因子 = 反转铅笔在
 **等级**：[已证-纸面] $+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
 位置：[proof/t4b_infinite_divisors/](../proof/t4b_infinite_divisors/README.md)。
 **注意**：$d_\infty$ 必须按反转铅笔不变因子在 $\mu=0$ 的**阶**算，不能用多项式总次数（[proof/refuted R20](../proof/refuted/README.md)）。
+**推论（必要性屏障）**：若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$
+（左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
+**惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
 ## C. 特殊族的精确值
 

@@ -1,12 +1,19 @@
-"""verify.py —— T4-b 的精确验证：$d_\\infty = h-\\operatorname{rank}L$（**不需要 $(5b)$**）
+"""verify.py —— T4-b / B.7 的精确验证（**含有限部分的更正**，专家 2026-11-02 §2）
 
-定理（[theorem.md](theorem.md)）：设 $L$ 满足 $(5a)$，$h=\\operatorname{rank}[L;CA;C]$。则观测器铅笔
-$Q_L(\\lambda)=[\\lambda L-LA;CA;C]$ 的无穷初等因子**全是 1 次**，个数为 $h-\\operatorname{rank}L$，
-故 $d_\\infty=h-\\operatorname{rank}L$。
+定理（[theorem.md](theorem.md)）：
+  * **B.7**：设 $L$ 满足 $(5a)$，$h=\\operatorname{rank}[L;CA;C]$。则 $Q_L$ 的无穷初等因子全是 1 次，且
+    $$d_\\infty=h-\\operatorname{rank}L .$$
+  * **正确的推论**（**只用 $(5a)$**）：由 B.6（$\\sum\\eta=0$）与全局恒等式
+    $$\\sum\\eta+\\sum\\varepsilon+d_{\\rm fin}+d_\\infty=h$$
+    得
+    $$\\sum_j\\varepsilon_j=\\operatorname{rank}L-d_{\\rm fin}.$$
+    只有在 $(5a)+(5b)$（即 $d_{\\rm fin}=0$）时才有 $\\sum\\varepsilon=\\operatorname{rank}L$。
 
-本脚本对**所有**满足 $(5a)$ 的候选（**包括不可行的**——定理不需要 $(5b)$）核对：
-  * $d_\\infty$（反转铅笔非零不变因子的次数和）$=h-\\operatorname{rank}L$；
-  * 每个无穷因子的次数都是 1（即 $d_\\infty$ 等于无穷因子的个数）。
+本脚本对**所有**满足 $(5a)$ 的候选核对四条：
+  1. $d_\\infty=h-\\operatorname{rank}L$；
+  2. $\\sum\\varepsilon=\\operatorname{rank}L-d_{\\rm fin}$；
+  3. $\\sum\\varepsilon+d_{\\rm fin}+d_\\infty=h$（且 $\\sum\\eta=0$）；
+  4. 若 $d_{\\rm fin}=0$（即 $(5b)$ 成立）则 $\\sum\\varepsilon=\\operatorname{rank}L$。
 
 **验证不是证明**；证明见 theorem.md。
 """
@@ -49,10 +56,9 @@ def candidates(A, C, L0, n, seed, trials=2):
 
 
 def main():
-    tested = 0
+    tested = feas = 0
     bad = []
-    deg_pattern = Counter()
-    feas = 0
+    d_fin_dist = Counter()
     for n in (6, 7, 8, 9, 10):
         for k in range(4):
             seed = 1000 + k
@@ -73,24 +79,38 @@ def main():
                 kk = KP.pencil_kronecker(P0, P1)
                 rankL = LQ.rank(L)
                 d_inf = kk['d_infinity']
-                degs = [d['mu_valuation'] for d in kk['infinite_divisors'] if d['mu_valuation'] > 0]
-                deg_pattern[tuple(degs)] += 1
-                # (5b) 是否成立（只为统计）
-                if kk['no_finite_elementary_divisors']:
+                d_fin = sum(d['degree'] for d in kk['finite_divisors'])
+                sum_eta = sum(kk['right_min_indices'])
+                sum_eps = sum(kk['left_min_indices'])
+                d_fin_dist[d_fin] += 1
+                if d_fin == 0:
                     feas += 1
+                # 1. B.7
                 if d_inf != h - rankL:
-                    bad.append(dict(n=n, seed=seed, q=len(L), h=h, rankL=rankL,
-                                    d_inf=d_inf, expect=h - rankL, degs=degs))
+                    bad.append(dict(kind='B.7', n=n, seed=seed, q=len(L), h=h, rankL=rankL, d_inf=d_inf))
+                # 2. 正确的左指标公式
+                if sum_eps != rankL - d_fin:
+                    bad.append(dict(kind='sum_eps', n=n, seed=seed, q=len(L),
+                                    rankL=rankL, d_fin=d_fin, sum_eps=sum_eps))
+                # 3. 全局恒等式
+                if sum_eps + d_fin + d_inf != h or sum_eta != 0:
+                    bad.append(dict(kind='identity', n=n, seed=seed, q=len(L),
+                                    sum_eta=sum_eta, sum_eps=sum_eps, d_fin=d_fin, d_inf=d_inf, h=h))
+                # 4. (5b) 时更强
+                if d_fin == 0 and sum_eps != rankL:
+                    bad.append(dict(kind='feasible', n=n, seed=seed, q=len(L),
+                                    rankL=rankL, sum_eps=sum_eps))
                 # 每个无穷因子次数为 1
-                if any(x > 1 for x in degs):
-                    bad.append(dict(n=n, seed=seed, q=len(L), high_degree=True, degs=degs))
-    print(f'满足 (5a) 的铅笔：{tested} 个（其中 (5b) 成立 {feas} 个）')
+                if any(d['mu_valuation'] > 1 for d in kk['infinite_divisors']):
+                    bad.append(dict(kind='degree>1', n=n, seed=seed, q=len(L),
+                                    vals=[d['mu_valuation'] for d in kk['infinite_divisors']]))
+    print(f'满足 (5a) 的铅笔：{tested} 个（其中 d_fin=0，即 (5b) 成立：{feas} 个）')
     print(f'反例：{len(bad)} 个')
-    for b in bad[:5]:
+    for b in bad[:6]:
         print('  ', b)
-    print(f'无穷因子次数的形态分布（截断）：{list(deg_pattern.items())[:6]}')
-    assert not bad, 'T4-b 出现反例'
-    print('✓ 全部通过：d_inf = h - rank L，且每个无穷因子都是 1 次（验证不是证明）')
+    print(f'd_fin 的分布（截断）：{dict(sorted(d_fin_dist.items())[:8])}')
+    assert not bad, '出现反例'
+    print('✓ 全部通过：B.7（d_inf=h-rankL）、sum_eps=rankL-d_fin、恒等式、以及 (5b) 时的 sum_eps=rankL')
 
 
 if __name__ == '__main__':

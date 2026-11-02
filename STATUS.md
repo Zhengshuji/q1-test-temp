@@ -8,8 +8,13 @@
 > - **精确验证 151/151**（$n=6..10$，含 43 个不可行铅笔），反例 0。
 > - **更正 R20**：$d_\infty$ 要用反转铅笔不变因子在 $\mu=0$ 的**阶**，不是多项式总次数
 >   （旧数字是假反例）。工具已加 `d_infinity` 字段。
-> - Workstream B 的 Kronecker 数据现在**聚合层面完全确定**：右指标全 0（B.6）、无穷因子全 1 次（B.7）、
->   左指标个数 $=q+2p-h$ 且和 $=\operatorname{rank}L$。**剩下的唯一自由度是左指标的划分**。
+> - Workstream B 的 Kronecker 数据**聚合层面确定**：右指标全 0（B.6）、无穷因子全 1 次（B.7）、
+>   左指标个数 $=q+2p-h$；**更正（R21）**：左指标的和是 $\operatorname{rank}L-d_{\rm fin}$，
+>   只有 $(5a)+(5b)$ 时才 $=\operatorname{rank}L$。
+> - **新必要条件**（专家建议收进屏障）：$(5a)+(5b)$ ⟹ $\operatorname{rank}L\le q+2p-h$。
+> - **下一阶段主攻**（专家 §4，已证 + 66/66）：约化 descriptor 铅笔
+>   $R(\lambda)=[\lambda E-EX^{\mathsf T}\ B]$ 的**右**最小指标 $=$ $Q_L$ 的**左**最小指标
+>   （[proof/descriptor_reduction](proof/descriptor_reduction/README.md)）——左指标划分问题化为 descriptor 右指标问题。
 > - 三闸门全 0。
 >
 > ## 上一轮：B.6 出 Lean 内核 + T4-b 扫到 n=10（2026-11-02 晚）

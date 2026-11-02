@@ -15,7 +15,7 @@ Everything is exact rational arithmetic; every claim below is marked **proof** /
 |---|---|
 | right minimal indices of $Q_L$ | **Theorem B.6**: $(5a)\Rightarrow$ all zero (no $(5b)$ needed) — paper proof + Lean kernel + 150/150 |
 | infinite elementary divisors of $Q_L$ | **Theorem B.7 (= T4-b)**: all of degree 1, $d_\infty=h-\operatorname{rank}L$ — paper proof + 151/151 |
-| left minimal indices | count $=q+2p-h$, **sum $=\operatorname{rank}L$** (corollary of B.6 + B.7 + the global identity) |
+| left minimal indices | count $=n-h$ for the right side, $q+2p-h$ for the left; **sum $=\operatorname{rank}L-d_{\rm fin}$** under $(5a)$, and $=\operatorname{rank}L$ when $(5b)$ also holds (**corrected**, see R21) |
 | our own errors | **R18** (constant rank ⇏ zero right indices), **R19** ($\ker L=N$ wrong equivalence), **R20** ($d_\infty$ measured with degrees instead of $\mu$-adic valuations) |
 
 Consequence: the Kronecker data of an observer pencil is **completely determined in aggregate** by
@@ -84,8 +84,12 @@ $$d_\infty=h-\operatorname{rank}L .$$
 6. Hence the invariant factors are $r_1$ units and $h-r_1$ copies of $\mu$: all infinite elementary
    divisors have degree $1$, and $d_\infty=h-\operatorname{rank}L$. ∎
 
-**Corollary** (B.6 + B.7 + the global identity $\sum\eta+\sum\varepsilon+d_\infty=h$):
-$$\sum_j\varepsilon_j=\operatorname{rank}L .$$
+**Corollary (corrected).** With $d_{\rm fin}$ the total degree of the finite elementary divisors, B.6 + B.7
+and the global identity $\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$ give
+$$\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}\quad\text{under }(5a),\qquad
+\sum_j\varepsilon_j=\operatorname{rank}L\quad\text{under }(5a)+(5b).$$
+Consequences: $d_{\rm fin}\le\operatorname{rank}L$, and under $(5a)+(5b)$ the necessary bound
+$\operatorname{rank}L\le q+2p-h$.
 
 **Verification.** `proof/t4b_infinite_divisors/verify.py`: 151 pencils satisfying $(5a)$ for
 $n=6,7,8,9,10$ — **43 of them fail $(5b)$** — all have $\mu$-valuation pattern $()$, $(1)$ or $(1,1)$,
@@ -122,7 +126,10 @@ For an observer pencil $Q_L$ with $(5a)$:
 | infinite elementary divisors | all of degree 1, $d_\infty=h-\operatorname{rank}L$ | B.7 |
 | number of left minimal indices | $q+2p-h$ | dimensions |
 | sum of left minimal indices | $\operatorname{rank}L$ | corollary |
+| finite elementary divisors | free (bounded: $d_{\rm fin}\le\operatorname{rank}L$) | corollary |
 | **the individual left indices** | **open** | — |
+
+The aggregate data depend on $(n,q,p,h,\operatorname{rank}L)$: there are $n-h$ right and $q+2p-h$ left minimal indices.
 
 So the entire remaining content is: **which partitions of $\operatorname{rank}L$ into $q+2p-h$ parts are
 realizable?** Our samples show both extremes (one large index and the rest zero; and spread partitions),
@@ -167,3 +174,23 @@ python proof/kron_null_module/verify.py        # B.6: 150/150
 python proof/t4b_infinite_divisors/verify.py   # B.7: 151/151
 wsl -e bash tools/lean/check_lean.sh           # 51/51 OK
 ```
+
+---
+
+## 9. Addendum (after your review of this report)
+
+**Your correction is accepted and implemented (R21).** The left-index sum is
+$$\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}\ \text{under }(5a),\qquad
+\sum_j\varepsilon_j=\operatorname{rank}L\ \text{under }(5a)+(5b),$$
+registered as R21 in `proof/refuted/`, and `proof/t4b_infinite_divisors/verify.py` now asserts the four
+identities (including the finite/infinite split) on all 151 pencils. Consequences added: $d_{\rm fin}\le
+\operatorname{rank}L$, and the necessary feasibility bound $\operatorname{rank}L\le q+2p-h$.
+
+**Your descriptor reduction is now a lemma (proved + verified).**
+`proof/descriptor_reduction/`: with $J$ a basis of the row space of $H^{\mathsf T}$ (i.e. $h$ independent
+*columns* of $H$ — taking rows of $H$ instead breaks $\operatorname{rank}E=\operatorname{rank}L$, which we
+found numerically), $R(\lambda)=J D(\lambda)^{\mathsf T}=[\lambda E-EX^{\mathsf T}\ B]$ satisfies
+$$\{\text{right minimal indices of }R\}=\{\text{left minimal indices of }Q_L\},\qquad
+\operatorname{rank}E=\operatorname{rank}L .$$
+Proof: $R(\lambda)y=0\iff JD^{\mathsf T}y=0\iff D^{\mathsf T}y\in\ker J=\ker H^{\mathsf T}\iff
+Q'(\lambda)^{\mathsf T}y=0$. Verified on 66 pencils ($n=6,7,8$), no exceptions.
