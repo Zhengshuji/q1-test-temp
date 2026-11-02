@@ -49,6 +49,12 @@ def check(A, C, L):
     ok.append(('Σε = s - d_fin', sum(eps) == s - d_fin, (sum(eps), s - d_fin)))
     if h >= q + r1:
         ok.append(('B.9: h≥q+r1 ⟹ d_fin>0', d_fin > 0, (d_fin,)))
+    # 加强：d_fin ≤ s-(q+r1-h)（无条件成立，只用到 Σε ≥ 非零左指标个数）
+    ok.append(('d_fin ≤ s-(q+r1-h)', d_fin <= s - (q + r1 - h), (d_fin, s - (q + r1 - h))))
+    # 加强：若 (5b) 成立，则 q+r1-s ≤ h < q+r1
+    if abs(sum(eps) - s) < 10**-9 and d_fin == 0:
+        ok.append(('(5b) ⟹ q+r1-s ≤ h < q+r1',
+                   q + r1 - s <= h < q + r1, (q + r1 - s, h, q + r1)))
     return ok, dict(q=q, p=p, h=h, r1=r1, eps=eps, d_fin=d_fin, s=s)
 
 
@@ -66,7 +72,16 @@ def main():
                     if made is None:
                         continue
                     A, C, L0 = made
-                    for L in (OC.closure(A, C, L0),):
+                    clo = len(OC.closure(A, C, L0))
+                    batch = [OC.closure(A, C, L0)]
+                    for qq in range(clo, min(n, clo + 2) + 1):
+                        batch += OC.sample_chains(A, C, L0, qq, 6, seed * 13 + qq)
+                    seen = set()
+                    for L in batch:
+                        key = tuple(tuple(str(x) for x in row) for row in L)
+                        if key in seen:
+                            continue
+                        seen.add(key)
                         tested += 1
                         res, info = check(A, C, L)
                         for name, good, pair in res:

@@ -10,7 +10,7 @@ $h$ 为其正规秩、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\m
 
 ## 状态
 
-**[已证-纸面]**（[theorem.md](theorem.md)，用 B.6+B.8）$+$ **[精确验证 56/56]**（[verify.py](verify.py)）。
+**[已证-纸面]**（[theorem.md](theorem.md)，用 B.6+B.8）$+$ **[精确验证 698/698]**（[verify.py](verify.py)：56 个闭包 + 各阶链式抽样）。
 
 在 56 个功能可观测实例上，闭包处 $(5b)$ 失败的 **16 个全部**满足 $h\ge q+r_1$——
 B.9 解释了样本里**所有**失败。
@@ -35,7 +35,8 @@ $$q+r_1-s\ \le\ h\ <\ q+r_1\qquad(\text{左边是新的，右边是 B.9}),$$
 并由此得**有限初等因子总次数的上界**
 $$d_{\rm fin}=s-\sum\varepsilon\ \le\ s-(q+r_1-h).$$
 （本轮复现的公开例子 $\mathcal L_5$：$q=5,h=8,s=5,r_1=4$ ⟹ 区间 $4\le8<9$ ✓，$d_{\rm fin}=0\le4$ ✓。
-本文件的 [verify.py](verify.py) 与 [proof/fernando_2gap](../fernando_2gap/verify.py) 都断言这两条。）
+本文件的 [verify.py](verify.py) 在 **698 个** $(5a)$-可行铅笔上断言这两条（0 反例），
+[proof/fernando_2gap](../fernando_2gap/verify.py) 在公开例子上也断言。）
 
 ## 注：逆命题不成立
 
