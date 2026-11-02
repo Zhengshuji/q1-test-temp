@@ -74,6 +74,18 @@
 **整体差异**：本文件把 B.6 的**归纳核心**机器化；多项式翻译与 Kronecker 结论在纸面。
 故 B.6 的标注为 **[已证-纸面] + [Lean 内核] + [精确验证 150/150]**。
 
+### KronFactor.lean —— B.7 与 descriptor 约化的**线性代数内核**
+
+> 源文件 [tools/lean/MyProof/KronFactor.lean](MyProof/KronFactor.lean)；纸面证明见
+> [proof/t4b_infinite_divisors/theorem.md](../../proof/t4b_infinite_divisors/theorem.md) 与
+> [proof/descriptor_reduction/theorem.md](../../proof/descriptor_reduction/theorem.md)。
+
+- `kron_block_factor` — $LA=XL+Y_1CA+Y_2C$ ⟹ $\lambda L-LA=(\lambda I-X)L-Y_1CA-Y_2C$。**对应**：B.7 第 1 步（$Q_L=P(\lambda)H$ 的第一块）。**差异**：不组装完整的三块矩阵等式（另两块是 $CA$、$C$，恒等），也不含 Smith 形部分。
+- `descriptor_ker` — $\ker J=\ker H$ ⟹ $\ker(J\circ D)=\ker(H\circ D)$（线性映射形式）。**对应**：descriptor 约化引理中"$R(\lambda)y=0\iff Q'(\lambda)^{\mathsf T}y=0$"这一步（取 $D=D(\lambda)^{\mathsf T}$）。**差异**：矩阵实例化（$J$ 与 $H^{\mathsf T}$ 的左乘）未显式写出；$D$ 依赖 $\lambda$ 的版本未形式化。
+
+**整体差异**：B.7 的局部 Smith 形/行列式因子 $\mu$-赋值仍未 Lean 化；故 docs/02 B.7 的标注是
+**[已证-纸面] + [Lean 内核] + [精确验证 151/151]**。
+
 ### D1Core.lean —— D.1（$P$ 下界）的证明核心
 
 > 源文件归档在 [proof/p_is_polynomial/lean/MyProof/D1Core.lean](../../proof/p_is_polynomial/lean/MyProof/D1Core.lean)。

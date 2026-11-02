@@ -14,7 +14,7 @@ $$R(\lambda):=J D(\lambda)^{\mathsf T}=[\lambda E-E X^{\mathsf T}\ \ B],\qquad E
 
 ## 状态
 
-**[已证-纸面]**（[theorem.md](theorem.md)）+ **[精确验证 66/66]**（[verify.py](verify.py)，$n=6,7,8$）。
+**[已证-纸面]**（[theorem.md](theorem.md)）+ **[Lean 内核]**（`KronFactor.descriptor_ker`：$\ker J=\ker H\Rightarrow\ker(J\circ D)=\ker(H\circ D)$；**差异**：矩阵实例化与 $D$ 依赖 $\lambda$ 的版本未形式化）+ **[精确验证 66/66]**（[verify.py](verify.py)，$n=6,7,8$）。
 
 ## 文件
 

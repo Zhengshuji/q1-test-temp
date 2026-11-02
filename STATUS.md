@@ -14,6 +14,7 @@
 > - 专家建议的"新必要条件" $\operatorname{rank}L\le q+2p-h$ **被我们的数据推翻**
 >   （反例：$n=6$、seed 1001、$q=6$、$\operatorname{rank}L=6$、$s=2$、$\varepsilon=[5,1]$；单个左指标可以很大）。
 >   正确的必要条件只有 $\#\varepsilon=q+2p-h$、$\sum\varepsilon=\operatorname{rank}L$（$(5b)$ 时）、$\varepsilon_j\ge0$。
+> - **新增 Lean 内核**：[tools/lean/MyProof/KronFactor.lean](tools/lean/MyProof/KronFactor.lean)（`kron_block_factor`：B.7 第 1 步的分解恒等式；`descriptor_ker`：descriptor 约化的核等价），`check_lean.sh` 52/52 OK；`audit_lean_statements` 146 声明 / 134 条。
 > - **文献对接（任务 4）**：左指标 = descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的**可控性指标**
 >   （SLICOT AG08BZ；记录在 [literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md](literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md)）。
 > - **下一阶段主攻**（专家 §4，已证 + 66/66）：约化 descriptor 铅笔

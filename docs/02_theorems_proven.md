@@ -94,7 +94,7 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 $Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 无穷因子 = 反转铅笔在 $\mu=0$ 的初等因子 ⟹
 局部等价化成 $[L;\mu CA;\mu C]$ ⟹ 行列式因子 $\Delta_k=\mu^{k-\operatorname{rank}L}$ ⟹ 不变因子是
 "$\operatorname{rank}L$ 个单位 + $(h-\operatorname{rank}L)$ 个 $\mu$"。
-**等级**：[已证-纸面] $+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
+**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronFactor.kron_block_factor`：第 1 步的分解恒等式；**差异**：局部 Smith 形与行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
 位置：[proof/t4b_infinite_divisors/](../proof/t4b_infinite_divisors/README.md)。
 **注意**：$d_\infty$ 必须按反转铅笔不变因子在 $\mu=0$ 的**阶**算，不能用多项式总次数（[proof/refuted R20](../proof/refuted/README.md)）。
 **推论（必要性屏障）**：若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$
