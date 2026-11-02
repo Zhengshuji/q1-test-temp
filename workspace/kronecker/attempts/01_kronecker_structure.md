@@ -101,7 +101,16 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
   （`RowContains` / `kron_coeff_chain_strong` / `kron_coeff_chain` / `kron_coeff_const` / `kron_coeff_mem_N`），
   `check_lean.sh` 51/51 OK，STATEMENT_MAP 144 声明 / 132 条 / 0 问题。
 
-**未做**：T4-b 的证明（需要把"奇异部分"从链方程里扣掉，即反转铅笔的 Smith 形论证）。
+**新增（第八轮）：T4-b 已证 + 一个度量错误被更正**
+
+- **T4-b 证明**：[proof/t4b_infinite_divisors/theorem.md](../../../proof/t4b_infinite_divisors/theorem.md)
+  （六步：分解 $LA=XL+Y_1CA+Y_2C$ → 严格等价 → 反转铅笔 → 局部等价 → 行列式因子 → 不变因子）。
+  **只用 $(5a)$，不需要 $(5b)$**；精确验证 **151/151**（$n=6..10$，含 43 个不可行）；
+- **R20 更正**：$d_\infty$ 必须用反转铅笔不变因子在 $\mu=0$ 处的**阶**，不是多项式总次数。
+  用总次数会得到一个度-2 不变因子 $\tfrac14-\mu+\mu^2$ 被误读成"2 次无穷因子"的假反例。
+  `kronecker_pencil.py` 已加 `d_infinity` 字段（$\mu$-adic 赋值之和）。
+
+**未做**：左侧最小指标的具体形式（现在只知道和 $=\operatorname{rank}L$ 与个数 $=q+2p-h$）。
 
 ## 最终结论
 

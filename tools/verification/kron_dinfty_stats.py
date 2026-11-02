@@ -73,7 +73,7 @@ def main():
                     continue
                 kk = info['kron']
                 rho, c = KS.rho_c(L, A, C)
-                d_inf = sum(d['degree'] for d in kk['infinite_divisors'])
+                d_inf = kk['d_infinity']
                 sum_eta = sum(kk['right_min_indices'])
                 sum_eps = sum(kk['left_min_indices'])
                 rows.append(dict(n=n, seed=seed, q=len(L), rho=rho, c=c, h=info['h'],

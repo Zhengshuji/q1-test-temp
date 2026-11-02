@@ -205,3 +205,25 @@ $$d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N).$$
 
 **位置**：更正已在 [workspace/kronecker/TARGET_FORM_T.md](../../workspace/kronecker/TARGET_FORM_T.md)
 与 [workspace/kronecker/README.md](../../workspace/kronecker/README.md) §4.8 落地。
+
+---
+
+## R20 · "$d_\infty$ = 反转铅笔不变因子的**次数**和"（**错误**的度量）
+
+**陈述（已更正）**：T4-b 的早期统计里我把 $d_\infty$ 算成"反转铅笔 $Q_1+\mu Q_0$ 的不变因子的**多项式次数**之和"。
+**错**：无穷初等因子对应的是反转铅笔在 $\mu=0$ 处的**初等因子**，即不变因子的 **$\mu$-adic 赋值**（常数项为零的阶），
+不是总次数。
+
+**反例（具体数字）**：$n=6$、seed 1002、$q=4$ 的观测器铅笔，反转铅笔的不变因子是
+$$1,\ 1,\ 1,\ \tfrac14-\mu+\mu^2 .$$
+* 总次数读法：$0+0+0+2=2$ ⟹ 假的"反例"（$h-\operatorname{rank}L=4-4=0$，看似矛盾）；
+* $\mu$-adic 赋值：$0+0+0+0=0$ ⟹ 与 $h-\operatorname{rank}L=0$ 一致 ✓。
+
+**修正**：`tools/verification/kronecker_pencil.py` 现在输出 `d_infinity`（$\mu$-adic 赋值之和），
+`infinite_divisors` 每项也带 `mu_valuation` 字段。
+
+**崩点**：把"次数"当成"在 $\mu=0$ 处的阶"——当不变因子有非零常数项时两者不同。
+
+**影响**：早期"103/103""188/188"两个数字是用总次数算的，碰巧在那些样本上一致；
+改成正确度量后，结论更强：**151/151**（含 43 个不可行的铅笔）并且已经**证明**（见
+[proof/t4b_infinite_divisors](../t4b_infinite_divisors/README.md)）。

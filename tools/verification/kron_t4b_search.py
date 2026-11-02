@@ -76,7 +76,7 @@ def search(ns, seeds=3):
                 kk = info['kron']
                 h = info['h']
                 rankL = LQ.rank(L)
-                d_inf = sum(d['degree'] for d in kk['infinite_divisors'])
+                d_inf = kk['d_infinity']
                 sum_eta = sum(kk['right_min_indices'])
                 sum_eps = sum(kk['left_min_indices'])
                 # T4-b 两种等价形式

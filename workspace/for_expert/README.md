@@ -10,6 +10,8 @@
 | [REPORT_2026-11-02_WORKSTREAM_B_EN.md](REPORT_2026-11-02_WORKSTREAM_B_EN.md) | 英文报告（Workstream B）：Kronecker 工具箱、五步扫描（42 铅笔）、已知可行实例（ε=[4]）、撒网（12 实例 59 铅笔 4 个可行）、**已证观察：$(5b)\Rightarrow$ 右最小指标全为 0**、5 个问题（左指标/无穷因子/归一化/是否现在写猜想）|
 | **[REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md](REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md)** | **英文报告（Workstream B 汇总，取代上一篇）**：撤回 R18、修正后的恒等式、**新定理 B.6（$(5a)\Rightarrow$ 右指标全 0，已证 + 150/150）**、归一化=压缩、可观性链可行族、103 个可行铅笔的统计（$d_\infty=h-\operatorname{rank}L$，103/103）、T4-b 猜想与 5 个问题 |
 
+| **[NOTE_2026-11-02_T4B_PROVED_EN.md](NOTE_2026-11-02_T4B_PROVED_EN.md)** | 英文短简：**T4-b 已被证明**（六步：分解 $LA=XL+Y_1CA+Y_2C$ → 严格等价 → 反转铅笔 → 局部等价 → 行列式因子 → 不变因子），不需 $(5b)$；附两处更正（R20：$d_\infty$ 要用 $\mu$-adic 赋值；T4-b′ 逐字版不是正确判据）；并提出剩余问题（左指标的划分）|
+
 ## 阅读顺序（给专家）
 
 1. §1 现状 → §2 我们做了什么（可跳过 2.1–2.3 的明细）；

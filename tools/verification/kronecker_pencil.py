@@ -72,6 +72,20 @@ def smith_invariants_of_pencil(P0, P1):
     return PS.smith_invariants(Q)
 
 
+def mu_valuation(p):
+    r"""$\mu$-adic 赋值：$p$ 作为 $\mu$ 的多项式，常数项为零的最高前缀长度。
+
+    这是**无穷初等因子的次数**所依据的量：反转铅笔 $Q_1+\mu Q_0$ 的不变因子在 $\mu=0$ 处的阶。"""
+    p = ptrim(list(p))
+    v = 0
+    for c in p:
+        if c == 0:
+            v += 1
+        else:
+            break
+    return v
+
+
 def normal_rank(P0, P1):
     """一般位置秩 = 非零 Smith 不变因子的个数（精确）。"""
     inv = smith_invariants_of_pencil(P0, P1)
@@ -171,7 +185,10 @@ def pencil_kronecker(P0, P1, max_degree=None):
     finite = [dict(degree=pdeg(d), poly=[str(x) for x in d]) for d in inv if not _pzero(d)]
     # 反转铅笔：无穷初等因子 = 反转后铅笔在 μ=0 处的结构
     inv_rev = smith_invariants_of_pencil(P1, P0)
-    infinite = [dict(degree=pdeg(d), poly=[str(x) for x in d]) for d in inv_rev if not _pzero(d)]
+    infinite = [dict(degree=pdeg(d), mu_valuation=mu_valuation(d), poly=[str(x) for x in d])
+                for d in inv_rev if not _pzero(d)]
+    # **无穷初等因子的总次数** = 反转铅笔不变因子在 mu=0 处的总阶（不是多项式次数！）
+    d_infinity = sum(mu_valuation(d) for d in inv_rev if not _pzero(d))
 
     eta, eta_ok = minimal_indices(P0, P1, r, max_degree)
     eps, eps_ok = minimal_indices(transpose(P0), transpose(P1), r, max_degree)
@@ -191,11 +208,10 @@ def pencil_kronecker(P0, P1, max_degree=None):
     #   但在 (5b) 型（**没有有限初等因子**）时，deg(gamma_k) 全部由无穷部分贡献，于是有可核对的特例：
     #       sum(eta) + sum(eps) + sum(inf deg) = r     （专家 2026-11-02 的式 (2)）
     sum_fin = sum(d['degree'] for d in finite)
-    sum_inf = sum(d['degree'] for d in infinite)
-    lhs = sum(eta) + sum(eps) + sum_inf
+    lhs = sum(eta) + sum(eps) + d_infinity
     if all(pdeg(d) == 0 for d in inv if not _pzero(d)):
         assert lhs == r, (f'(5b) 型恒等式失败: sum(eta)={sum(eta)} + sum(eps)={sum(eps)}'
-                          f' + d_inf={sum_inf} = {lhs} != normal_rank {r}')
+                          f' + d_inf={d_infinity} = {lhs} != normal_rank {r}')
 
     # "无有限初等因子" ⟺ 全部非零不变因子是常数（即 (5b) 型的判据）
     no_finite = all(pdeg(d) == 0 for d in inv if not _pzero(d))
@@ -209,6 +225,7 @@ def pencil_kronecker(P0, P1, max_degree=None):
         right_stable=eta_ok,
         left_stable=eps_ok,
         no_finite_elementary_divisors=no_finite,
+        d_infinity=d_infinity,
         identity_lhs=lhs,
     )
 
@@ -217,7 +234,7 @@ def summary(k):
     """人类可读的一行摘要。"""
     return (f'{k["shape"][0]}x{k["shape"][1]} rank={k["normal_rank"]} '
             f'fin={[d["degree"] for d in k["finite_divisors"]]} '
-            f'inf={[d["degree"] for d in k["infinite_divisors"]]} '
+            f'inf={[d["degree"] for d in k["infinite_divisors"]]} d_inf={k["d_infinity"]} '
             f'eta={k["right_min_indices"]} eps={k["left_min_indices"]} '
             f'no_fin={k["no_finite_elementary_divisors"]}')
 

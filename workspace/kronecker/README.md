@@ -170,8 +170,11 @@ $Q_1=[L;0;0]$ 故 $\operatorname{rank}Q_1=\operatorname{rank}L$。样本里**取
 正确的是 $\dim(\ker L/N)=h-\operatorname{rank}L$，于是
 $d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N)$。
 
-**这仍是猜想**（103/103 是证据；扩到 $n=6\dots10$ 后是 **188/188**，见
-[kron_t4b_search.py](../../tools/verification/kron_t4b_search.py)，反例 0 个）。**更好的待证形式**（专家 §7.2）是反转铅笔 $\widehat Q(\mu)=Q_1+\mu Q_0$ 的链方程；
+**已升级为定理**（[proof/t4b_infinite_divisors](../../proof/t4b_infinite_divisors/README.md)，docs/02 B.7）：
+$(5a)$（不需要 $(5b)$）⟹ 无穷初等因子全是 1 次。**精确验证 151/151**（$n=6..10$，含 43 个不可行）。
+
+**注意量**：$d_\infty$ 用反转铅笔不变因子在 $\mu=0$ 处的**阶**（$\mu$-adic 赋值）算，
+不能用多项式总次数——后者会产生假的"反例"（[proof/refuted R20](../../proof/refuted/README.md)）。**更好的待证形式**（专家 §7.2）是反转铅笔 $\widehat Q(\mu)=Q_1+\mu Q_0$ 的链方程；
 注意逐字的"$LAw\in\operatorname{im}L\Rightarrow LAw=0$"判据**不对**（行满秩 $L$ 时几乎自动成立，
 那些链属于奇异部分）——见 [kron_t4b_prime.py](../../tools/verification/kron_t4b_prime.py) 的实测（59 个里 45 个"不成立"）。
 
