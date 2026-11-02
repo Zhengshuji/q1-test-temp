@@ -1,6 +1,14 @@
 # 项目现状（一页纸）
 
-> ## 最新：Workstream B 启动（2026-11-02）
+> ## 最新：B.6 出 Lean 内核 + T4-b 扫到 n=10（2026-11-02 晚）
+>
+> - **B.6 升级**：`[已证-纸面] + [Lean 内核] + [精确验证 150/150]`。Lean 文件
+>   [tools/lean/MyProof/KronCoeff.lean](tools/lean/MyProof/KronCoeff.lean)（5 条声明，`check_lean.sh` 51/51 OK）。
+> - **T4-b 压力测试**：`kron_t4b_search.py` 扫 $n=6..10$（每维 6 seed）⟹ 260 个合法铅笔、**188 个可行**、
+>   **反例 0 个**（两种等价形式都核对）。仍是猜想。
+> - 全部闸门 0：`audit_layout` / `audit_retractions` / `audit_lean_statements`（144 声明 / 132 条）。
+>
+> ## Workstream B 启动（2026-11-02）
 
 > 专家指定：做**观测器诱导铅笔的 Kronecker 结构**（目标定理"受限 Kronecker 结构"）。
 > 本轮建成三个精确工具（Kronecker 数据 / 观测器铅笔构造 / 五步扫描），自检通过；

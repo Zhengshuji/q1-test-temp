@@ -169,6 +169,14 @@ $$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
 1. 修正 §5 的等价（**已做**）；2. 把链族引理写干净（**已做**）；3. 用链方程检验无穷链（**已做，见下**）；
 4. 在精确数据上检验 T4-b'；5. 在 $n=9,10$ 找 T4-b 的反例；6. B.6 的 Lean 化等纸面稳定后再说。
 
+**更新（2026-11-02 晚）**：5 与 6 都已完成——
+- **5**：[kron_t4b_search.py](../../tools/verification/kron_t4b_search.py) 扫 $n=6,7,8,9,10$（每维 6 seed），
+  260 个合法铅笔、**188 个可行**，T4-b 的两种等价形式全部成立，**反例 0 个**；
+- **6**：纸面已稳定 ⟹ 做了 **Lean 内核** [tools/lean/MyProof/KronCoeff.lean](../../tools/lean/MyProof/KronCoeff.lean)
+  （`RowContains`、`kron_coeff_chain_strong`、`kron_coeff_mem_N` 等 5 条声明），
+  `check_lean.sh` 51/51 OK、STATEMENT_MAP 144 声明 / 132 条 / 0 问题；
+  差异（多项式翻译与 Kronecker 结论）在纸面，docs/02 B.6 标注为 [已证-纸面] + [Lean 内核] + [精确验证 150/150]。
+
 ## C.7 我方对 T4-b' 的实测（重要）
 
 按**逐字**实现 T4-b'（"$w\in\ker L,\ Cw=CAw=0,\ LAw\in\operatorname{im}L\Rightarrow LAw=0$"）在
