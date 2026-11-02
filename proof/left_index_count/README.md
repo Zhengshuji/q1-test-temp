@@ -28,6 +28,12 @@ B.9 解释了样本里**所有**失败。
 python proof/left_index_count/verify.py
 ```
 
+## 注：逆命题不成立
+
+"$h<q+r_1$ 充分"是**错的**：912 个 $(5a)$-可行铅笔中 415 个满足 $h<q+r_1$ 但 $(5b)$ 失败
+（非零左指标存在但 $\sum\varepsilon<s$）。见 [C2](../refuted/C2_h_lt_q_r1_not_sufficient.md)。
+B.9 只是**必要**条件。
+
 ## 意义
 
 * **一个廉价的必要条件**：只算 $q,r_1,h$ 三个整数即可排除一大类；
