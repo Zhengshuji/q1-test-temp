@@ -77,7 +77,7 @@ def preimage(A, S):
     return [list(r) for r in LQ.nullspace(M)]
 
 
-def sample_omega(A, C, L0, q, n_samples, seed):
+def sample_omega_one_step(A, C, L0, q, n_samples, seed):
     """在 $V_{\\min}$ + $U$ 的构造族中抽样（返回合格 $L$ 的列表）。"""
     rng = random.Random(seed)
     Vmin = closure(A, C, L0)
@@ -116,8 +116,53 @@ def sample_omega(A, C, L0, q, n_samples, seed):
     return out
 
 
+def sample_chains(A, C, L0, q, n_chains, seed):
+    """链式抽样：每次加入 $U=\\{x: xA\\in V+W\\}$ 中的方向，**逐维重算** $U$。
+
+    这样能覆盖"某方向只有在 $V$ 变大之后才可行"的情形（比一步前像更广）。
+    """
+    rng = random.Random(seed)
+    Vmin = closure(A, C, L0)
+    W = row_basis([row[:] for row in C] + [row[:] for row in LQ.mul(C, A)])
+    need = q - len(Vmin)
+    if need < 0:
+        return []
+    out, seen = [], set()
+    for _ in range(n_chains):
+        V = [row[:] for row in Vmin]
+        ok = True
+        while len(V) < q:
+            U = preimage(A, row_basis(V + W))
+            placed = False
+            for _try in range(40):
+                u = [F(0)] * len(A)
+                for i in range(len(U)):
+                    a = F(rng.randrange(-3, 4))
+                    if a:
+                        for j in range(len(A)):
+                            u[j] += a * U[i][j]
+                if LQ.rank(V + [u]) > len(V):
+                    V.append(u)
+                    placed = True
+                    break
+            if not placed:
+                ok = False
+                break
+        if not ok:
+            continue
+        key = tuple(tuple(str(x) for x in row) for row in V)
+        if key in seen:
+            continue
+        seen.add(key)
+        if LQ.rank([row[:] for row in V] + [row[:] for row in L0]) != LQ.rank(V):
+            continue
+        assert LQ.condA(A, C, V), '(5a) 应自动成立'
+        out.append(V)
+    return out
+
+
 def main():
-    print('=== 在 (5a) 可行集内构造式抽样，再判 (5b) ===')
+    print('=== 在 (5a) 可行集内构造式抽样（链式前像），再判 (5b) ===')
     tot = dict(inst=0, qmin_hit=0, samples=0, feasible=0)
     for n in (5, 6, 7):
         for seed in (1000, 1001, 1002, 1003):
@@ -129,10 +174,9 @@ def main():
             assert len(Vmin) >= q0, f'闭包维数 {len(Vmin)} < q0 {q0}（n={n}, seed={seed}）'
             qlo = len(Vmin)
             line = []
-            for q in (qlo, qlo + 1, qlo + 2, qlo + 3):
-                if q > n:
-                    continue
-                samples = sample_omega(A, C, L0, q, 40, seed * 31 + q)
+            first_hit = None
+            for q in range(qlo, n + 1):
+                samples = sample_chains(A, C, L0, q, 10, seed * 31 + q)
                 if not samples:
                     continue
                 tot['samples'] += len(samples)
@@ -142,12 +186,16 @@ def main():
                     if res['five_b']:
                         feas.append((L, res['eps_smith']))
                 tot['feasible'] += len(feas)
-                line.append(f'q={q}: {len(feas)}/{len(samples)}')
-                if feas and q == qlo and qlo == q0:
-                    tot['qmin_hit'] += 1
-            print(f'  n={n} seed={seed} q0={q0} 闭包(最小行数)={len(Vmin)}  ' + '  '.join(line))
+                line.append(f'q={q}:{len(feas)}/{len(samples)}')
+                if feas and first_hit is None:
+                    first_hit = q
+            verdict = (f'q_min={first_hit}（精确）' if first_hit == qlo + 1 else
+                       f'q_min<={first_hit}（上界）' if first_hit else 'q_min 未知（≤n 内未找到见证）')
+            print(f'  n={n} seed={seed} q0={q0} 闭包={len(Vmin)}  ' + ' '.join(line) + '  → ' + verdict)
+            if first_hit == qlo + 1:
+                tot['qmin_hit'] += 1
     print(f'\n合计：实例 {tot["inst"]}，样本 {tot["samples"]}，其中 (5b) 成立 {tot["feasible"]}；'
-          f'q0 处就找到可行解 {tot["qmin_hit"]} 个实例')
+          f'精确确定 q_min 的实例 {tot["qmin_hit"]} 个')
     print('注：这是 $\\Omega$ 的一个**构造性子族**（$V_{\\min}$ + 一步前像），不是整个 $\\Omega$。')
 
 
