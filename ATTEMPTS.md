@@ -21,6 +21,7 @@
 | WP2-7 | Z-参数化：任意阶（含 $q_0$）候选生成 | [workspace/augmentation_family/attempts/06_z_generator.md](workspace/augmentation_family/attempts/06_z_generator.md) | 完成（工具 + 实验）| 公开例子：$q=4$ 的 40 个代数可行候选全谱不可行；$q=5$ 40/40 可行；$q=3$ 0/240 ⟹ $(A)$ 在 $q_0$ 是薄集 |
 | WP2-8 | 最小阶上的正确统计 | [workspace/augmentation_family/attempts/07_q0_scan.md](workspace/augmentation_family/attempts/07_q0_scan.md) | 完成（实验）| Z-参数化在 $q_0$ 阶判定：56 个可观测实例中 **39 个 $q_{\min}=q_0$（精确）**、16 个 $>q_0$（其中 3 个 $(A)$ 满维但 $(5b)$ 全失败 = 几何型障碍）|
 | WP2-9 | $q_0$ 阶失败的三分类 | [workspace/augmentation_family/attempts/08_failure_types.md](workspace/augmentation_family/attempts/08_failure_types.md) | 完成（实验 + 猜想 T）| 228 个 $q_0$ 阶样本中失败**全是 Type I（B.9）**，无 Type II/III；猜想：$q=q_0$ 处 $(5b)\iff h<q_0+r_1$ |
+| WP2-10 | 猜想 T 的证明尝试 | [workspace/augmentation_family/attempts/09_T_proof_attempt.md](workspace/augmentation_family/attempts/09_T_proof_attempt.md) | 部分 | 得到等价改写 $(5b)\iff\operatorname{im}H\cap\ker D(\lambda)=0\ \forall\lambda$；把 T 化归为"有谱方向被杀 ⟹ 存在更小可行增广"，**未证** |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
