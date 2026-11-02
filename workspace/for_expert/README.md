@@ -5,6 +5,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| **[REPORT_2026-11-02_5B_STATE_EN.md](REPORT_2026-11-02_5B_STATE_EN.md)** | **$(5b)$ 现状清单 + 缺口**（英文）：等价形式、各层判据、结构障碍、复杂度（只有 $\in\exists\mathbb R$）、本周新增（B.6–B.8、descriptor 约化）、撤回记录、**4 个缺口（G-1..G-4）与 4 个问题** |
 | **[REPORT_2026-11-02_WORKSTREAM_B_FINAL_EN.md](REPORT_2026-11-02_WORKSTREAM_B_FINAL_EN.md)** | **最新（取代下面所有 Workstream B 报告）**：两条定理 **B.6**（$(5a)\Rightarrow$ 右最小指标全 0，Lean 内核 + 150/150）与 **B.7**（$(5a)\Rightarrow$ 无穷初等因子全 1 次，$d_\infty=h-\operatorname{rank}L$，151/151）；三处自我更正 R18/R19/R20；"Kronecker 数据在聚合层面完全确定，只剩左指标划分"这一剩余问题与 3 个问题 |
 | [REPORT_2026-11-01_EN.md](REPORT_2026-11-01_EN.md) | 英文报告：项目现状、近几轮 Lean 工作、方向与目标类、具体纸面证明复核、Lean 建模选择、开放问题入口与归约建议、期望回答的四项（共 18 个问题，编号 Q3.1–Q5.6）|
 | [REPORT_2026-11-02_WORKSTREAM_A_EN.md](REPORT_2026-11-02_WORKSTREAM_A_EN.md) | 英文报告（续）：Workstream A 的三次实验——闭包算法与 P 交叉核对（含约定差异更正）、图卡比较（合成+真实实例的精确反例）、最小层可行 U **不唯一**；以及因此对"最小秩层归约"的修正与 4 个新问题（Q4.1–Q4.4）|
