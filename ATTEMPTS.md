@@ -11,6 +11,8 @@
 | 支3 | D-5/D-4 Lean | [archive/workspace_notes/支3.md](archive/workspace_notes/支3.md) | 部分 | `finrank_map_mkQ_add`（$\ell$ 的语义形式）Lean ✓；完整恒等式卡在类型簿记 |
 | 支4 | E-1 Smith/adapted basis | [archive/workspace_notes/支4.md](archive/workspace_notes/支4.md) | 完成 | 适用条件是 $q=t$（方阵）；$\det$ 恒等式 $r\le3$ 全过；$r=1$ 判据含 True 点 |
 | 支5 | A-5 $D(K_S)$ vs $K_S$ | [archive/workspace_notes/支5.md](archive/workspace_notes/支5.md) | **仅 $q\ne t$ 域**（2026-11-01 更正）| 58 例全在 $q\ne t$、且用 $m$ 行截断对象；只能支持"截断对象上 $D\subsetneq K$" |
+| E1 | 固定 $(A,C,L_0,q)$ 族内指标序列/$(5b)$ 变化 | [workspace/kronecker/attempts/02_family_sequences.md](workspace/kronecker/attempts/02_family_sequences.md) | 完成（实验）| 同族内 $(5b)$ 判定会变（3/23 组有显式证据）⟹ $\mathrm{DEC}(q)$ 是真存在性问题 |
+| WP2-1 | P1 §V 最小增广族的实现 | [workspace/augmentation_family/attempts/01_p1_family.md](workspace/augmentation_family/attempts/01_p1_family.md) | 完成（实现）| 任意阶 $q$ 的族生成器；$(5a)$ 密度 35/306≈11.4%；$q_0$ 上未找到 $(5b)$ 点 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

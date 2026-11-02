@@ -1,0 +1,43 @@
+# augmentation_family —— 增广族的几何（专家 WP2）
+
+## 目标
+
+把 $(5a)$ 的**增广族**变成一个可计算的对象，并回答专家 §12 第 5 步：
+
+> 完备增广族是否**不可约**？（若不可约，"$(5b)$ 在某成员上成立"要么退化恒不成立、要么是稠密开集 ⟹
+> 一个点即可判定。）
+
+## 已有进展
+
+| 项 | 内容 | 位置 |
+|---|---|---|
+| P1 §V 的参数化 | $N_C$、$T$、$Y_J(\Theta)$、$W_J(\Theta)$、$L(\Theta)=W_J(\Theta)(N_CT)^{+}$；对**任意阶** $q$ 用 $k=q-r$ | [tools/verification/p1_family.py](../../tools/verification/p1_family.py) |
+| 逐点核验 | $n=5,6,7$ 各 3 seed：51 图卡、306 采样；每点断言行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}L$；$(5a)$ 成立 **35/306（11.4%）** | 同上，`python tools/verification/p1_family.py` |
+| 族内变化 | 同一 $(A,C,L_0,q)$ 内 $(5b)$ 的判定会变（3 个实例有显式证据）| [workspace/kronecker/attempts/02](../kronecker/attempts/02_family_sequences.md) |
+
+**一个直接读数**：$(5a)$ 在族内**不是**自动成立的——它把 $\Theta$ 空间切掉约 88%（在抽样意义上）。
+这与 P1 §V.B（"Imposing condition (A)"）一致：族参数化之后还要解一个代数条件。
+
+**另一个读数**：在 $q=q_0$ 上抽样 306 点，**没有**找到 $(5b)$ 成立的成员（所有 $(5a)$ 点都失败），
+与"$q_{\min}>q_0$ 常见"一致；但 $\Theta$ 的可行集可能是薄的（CLAUDE 纪律 12），**不能**由"没找到"下结论。
+
+## 未做（下一步）
+
+1. **不可约性**：把 $(A)$ 写成 $\Theta$ 的多项式方程组，问其零集是否不可约（小 $n$ 上可用
+   精确消元/Gröbner；当前环境没有 CAS，需要自己实现或只在 $k(s-k)\le2$ 的低维情形手算）；
+2. **维数**：每个图卡的可行集维数（$\Theta$ 空间维数 $k(s-k)$ 减去 $(A)$ 的独立方程数）；
+3. **$q>q_0$ 的完备族**：现在的 $k=q-r$ 推广覆盖"所有 $q$ 维、含 $L_0$ 的候选"，但没有用到
+   $(A)$ 的显式刻画（P1 Lemma 2），因此只能抽样。
+
+## 复现
+
+```bash
+python tools/verification/p1_family.py        # 族构造 + (5a) 密度
+python tools/verification/family_sequences.py # 族内 $(5b)$ 变化（按 (instance,q) 分组）
+```
+
+## 相关
+
+- [archive/expert_correspondence/answer_2026-11-02_notes.md](../../archive/expert_correspondence/answer_2026-11-02_notes.md)（专家 WP2 建议）
+- [proof/toeplitz_criterion](../../proof/toeplitz_criterion/README.md)（判据）
+- [docs/05 Q1](../../docs/05_open_questions.md)

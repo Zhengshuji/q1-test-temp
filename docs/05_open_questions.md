@@ -51,6 +51,16 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 ---
 
+### 专家复核 2026-11-02 之后的进展（Q1 的三个子项）
+
+| 子项 | 状态 | 位置 |
+|---|---|---|
+| **Toeplitz 判据**（固定 $\mathcal L$ 判 $(5b)$，不必算 Smith 形）| **[已证-纸面]** $+$ **[精确验证 66/66]** | [proof/toeplitz_criterion](../proof/toeplitz_criterion/README.md) |
+| **同族内 $(5b)$ 会变**（$\mathrm{DEC}(q)$ 是真存在性问题）| **[精确验证 3/23 组]**（显式证据） | [workspace/kronecker/attempts/02](../workspace/kronecker/attempts/02_family_sequences.md) |
+| **编码规模 $O(n^2(B+\log n))$** | **[已证-纸面]** $+$ **[精确验证 12/12（常数部分）]** | [proof/dec_q_existsR/bitsize.md](../proof/dec_q_existsR/bitsize.md) |
+
+仍未解决的仍是：$\mathrm{DEC}(q)$ 的**复杂度**（下界/多项式算法）。
+
 ### 专家复核 2026-11-01 的补充（针对 Q1）
 
 > 完整记录：[archive/expert_correspondence/expert_review_2026-11-01/README.md](../archive/expert_correspondence/expert_review_2026-11-01/README.md)。

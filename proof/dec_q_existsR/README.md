@@ -130,6 +130,12 @@ $$\dim(\mathcal V\cap Z)\ \ge\ \dim\mathcal V+\dim Z-\dim W\ =\ v-q,$$
 
 数值核对：60 个随机实例上 $s_{\min}=v+d-w=v-q$ 无反例。
 
+## 5.5 编码规模（G-2）
+
+**[bitsize.md](bitsize.md)**：常数比特长 $O(n^2(B+\log n))$、变量/方程 $O(n^3)$、次数 $\le n$、
+无除法电路表示；**[已证-纸面]** $+$ **[精确验证 12/12]**（[verify_bitsize.py](verify_bitsize.py)，只覆盖常数）。
+依据：专家 2026-11-02 答复 §4.5 的四项要求。
+
 ## 6. Lean 覆盖
 
 | 命题 | 文件 | 退出码 |

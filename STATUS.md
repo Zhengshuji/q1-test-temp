@@ -13,7 +13,20 @@
 >   [tools/verification/toeplitz_criterion.py](tools/verification/toeplitz_criterion.py)。
 > - 下一阶段按专家 WP1–WP4；**最优先的实验**是"同一固定 $(A,C,L_0,q)$ 内是否出现不同的指标序列"。
 >
-> > **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
+> > ## 按专家建议的推进（WP1–WP3，本轮）
+>
+> | 项 | 结果 | 等级 | 位置 |
+> |---|---|---|---|
+> | **WP1** Toeplitz 判据 | $(5b)\iff\nu_s=(s+1)m-s$；序列由 $\nu_d-2\nu_{d-1}+\nu_{d-2}$ 恢复 | [已证-纸面] + 精确验证 **66/66** | `proof/toeplitz_criterion/` |
+> | **E1** 同族内 $(5b)$ 变化 | 同一 $(A,C,L_0,q)$ 内既有 $(5b)$ 成立也有失败的成员（3/23 组显式证据） | 精确验证 | `workspace/kronecker/attempts/02_family_sequences.md` |
+> | **WP2-1** 增广族实现 | P1 §V 参数化，任意阶 $q$（$k=q-r$）；$(5a)$ 密度 35/306≈11.4% | 实现 + 核验 | `tools/verification/p1_family.py` |
+> | **G-2** 编码规模 | 常数比特长 $O(n^2(B+\log n))$，变量/方程 $O(n^3)$，次数 $\le n$ | [已证-纸面] + 精确验证 12/12（常数）| `proof/dec_q_existsR/bitsize.md` |
+>
+> **结论**：$\mathrm{DEC}(q)$ 是真正的存在性问题（不能由 $(A,C,L_0,q)$ 或聚合数据决定）；
+> 族内 $(5a)$ 是真条件（约 11% 的抽样点成立）；$q_0$ 上抽样未找到 $(5b)$ 成立的成员。
+> 复杂度（下界或多项式算法）仍开放。
+>
+> **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
 > $(5b)$ 工作总图：`archive/project_reports/5b_map.md`；重复研究复盘：`archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md`。
 >
 > ## 框架更正（2026-11-02 晚·第三轮）：$(5a)$ 已由文献解决，DEC 在"完备增广族"上
