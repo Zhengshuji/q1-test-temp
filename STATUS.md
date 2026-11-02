@@ -1,6 +1,18 @@
 # 项目现状（一页纸）
 
-> ## 最新：B.6 出 Lean 内核 + T4-b 扫到 n=10（2026-11-02 晚）
+> ## 最新：T4-b **已证明**（2026-11-02 晚·第二轮）
+>
+> - **定理 B.7**：$(5a)$（不需要 $(5b)$）⟹ 观测器铅笔的**无穷初等因子全是 1 次** ⟹
+>   $d_\infty=h-\operatorname{rank}L$；配合 B.6 得 $\sum_j\varepsilon_j=\operatorname{rank}L$。
+>   证明见 [proof/t4b_infinite_divisors](proof/t4b_infinite_divisors/README.md)（六步：分解 → 严格等价 → 反转 → 局部等价 → 行列式因子 → 不变因子）。
+> - **精确验证 151/151**（$n=6..10$，含 43 个不可行铅笔），反例 0。
+> - **更正 R20**：$d_\infty$ 要用反转铅笔不变因子在 $\mu=0$ 的**阶**，不是多项式总次数
+>   （旧数字是假反例）。工具已加 `d_infinity` 字段。
+> - Workstream B 的 Kronecker 数据现在**聚合层面完全确定**：右指标全 0（B.6）、无穷因子全 1 次（B.7）、
+>   左指标个数 $=q+2p-h$ 且和 $=\operatorname{rank}L$。**剩下的唯一自由度是左指标的划分**。
+> - 三闸门全 0。
+>
+> ## 上一轮：B.6 出 Lean 内核 + T4-b 扫到 n=10（2026-11-02 晚）
 >
 > - **B.6 升级**：`[已证-纸面] + [Lean 内核] + [精确验证 150/150]`。Lean 文件
 >   [tools/lean/MyProof/KronCoeff.lean](tools/lean/MyProof/KronCoeff.lean)（5 条声明，`check_lean.sh` 51/51 OK）。
