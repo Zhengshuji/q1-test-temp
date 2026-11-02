@@ -163,9 +163,12 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 15. **齐次系统"相容"≠"有解"**（右端为 $0$ 时零解恒在，判定会空洞；第 16 处）。
 16. **旧框架只作参考**：引用前查 [`archive/framework_map/`](archive/framework_map/README.md)，
     标 ❌ 的禁止引用；研究工作一律在**新框架** $(\rho,c,(5a),(5b))$ 下开展。
-17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS →
-    archive/expert_correspondence/expert_qa_*/REPLY → workspace/*/attempts/`。
-    **不许凭摘要或记忆动手**（本项目已因此重复劳动两次）。
+17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS → proof/README.md（命题关系表）→
+    需要的那几个 proof/*/README.md` → `archive/expert_correspondence/expert_qa_*/REPLY` →
+    `workspace/*/attempts/`。**不许凭摘要或记忆动手**（本项目已因此重复劳动三次；
+    2026-11-02 那次的复盘见 [workspace/process/repeat_research_postmortem_2026-11-02.md](workspace/process/repeat_research_postmortem_2026-11-02.md)）。
+    完整命题清单：`workspace/inventory/claims.tsv`，检索用
+    `python tools/hygiene/claim_index.py --grep <关键词>`。
 18. **实验永远不能替代证明**。任何 `[精确验证]`/`[数值]` 结论都必须**在同一处写明缺什么证明**；
     对 $q1$ 的最终结论（无论真假）**必须**是纸面证明或 Lean 检查，实验只用于**筛假**和**找方向**。
     这条是对 §4"验证分级"的操作化：分级不是终点，只是标记"证明还差什么"。
@@ -188,6 +191,14 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
     （2026-10-30 教训：`verify_counterexample_certificate.py` 的 `lift` 被 `% 1` 清零 ⟹ 脚本里的 "V" 秩 1
     ⟹ 28 个 6 阶子式**平凡**为零，脚本还打印 `r0 = 6（应 = 6）` 这种同义反复，照样宣布"证书成立"。
     后来加的 v2 先打印 `rank(A)`、`j`、`d`、`dim B`、`dim π(XA)` 并逐条 assert —— 这才是证书该有的形状。）
+
+22. **开工前"按命题形状"检索，并写进 attempt 文档**：新命题/新路线动手前，先跑
+    `python tools/hygiene/claim_index.py --grep "<形状词>"`（例：`row\(LA\)`、`初等因子`、`Smith`、
+    `descriptor`、`因子化`），**不许只按自己新造的记号检索**（例：`T4-b`、`d_infty`——archive 里没有这些词）。
+    命中列进 attempt 文档的「先前工作」小节，并写明"为什么这不是重复"。
+    2026-11-02 的教训：$(5a)$ 不是硬度来源、$LA=\Lambda L+G_0C+G_1CA$、$P=(\lambda I-\Lambda)H$
+    三件事早在 `proof/5a_archive` 与 `proof/5b_upper_bound`（2026-10-21）就有，
+    而本会话重新推导并重复做了 Lean 形式化。
 
 ---
 

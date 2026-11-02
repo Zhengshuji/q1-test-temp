@@ -1,0 +1,153 @@
+kind	path	title	status
+proof	proof/5a_archive	# (5a) 归档：4 块形式、行包含、(A)、最小增广 $q_0$	> 状态：**结构/判定 ✅ 已证；$q_0$ 闭式 ✅（P1 Theorem 2，项目未独立证明）；候选族 q2 ✅；q3 端点 ✅**
+proof	proof/5b_upper_bound	# (5b) 的上界：$\operatorname{rank}(\lambda H-F)\le \operatorname{rank}H$	> 状态：**数学证明 ✅；Lean 形式化 ✅（本次新增）；数值验证 ✅（本次修正）**
+proof	proof/PCC	# PCC：参数化共同补空间问题（QA22 Q4）	
+proof	proof/b4_full_space	# b4_full_space/ —— V = C^n 时 (5b) 的判据（B.4）	
+proof	proof/base_family	# A3：基族 $\mathcal B_{s,k}$ 与 $S$ 的选择	
+proof	proof/bivector_r2	# $r=2$ 的双向量问题（可分解性的第一道非线性门槛）	> **状态**：三条命题 [已证-纸面]（§2–§4），算法 [精确验证]（§6，可靠性交叉核对）。
+proof	proof/controllability_equivalence	# 命题：$(5b)\iff$ 可控性（Q5）	## 状态（2026-10-27）
+proof	proof/cyclic_vector_criterion	# 命题：$c_0=1$、$\rho=d$ 的循环向量判据	
+proof	proof/d0_boundary	# d0_boundary/ —— $d=0$ 边界的归档	
+proof	proof/dec_q_existsR	# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）	**状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
+proof	proof/descriptor_reduction	# descriptor_reduction —— 左指标 = 约化 descriptor 铅笔的右指标	## 状态
+proof	proof/global_incidence	# 全局入射空间 $\mathcal X_{s,k,\ell}$（QA21 里程碑 1）	
+proof	proof/h2_dim_arithmetic	# h2_dim_arithmetic/ —— H.2 维数算术	
+proof	proof/h_bound	# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）	
+proof	proof/incidence_strata	# A2：固定 $S$ 的纤维上的谱可行性（按 QA17 修订）	
+proof	proof/kron_null_module	# kron_null_module —— $(5a)$ ⟹ 右最小指标全为 $0$	## 状态
+proof	proof/l0_reduction	# 归约：$L_0$ 中落在 $\operatorname{row}C$ 的行可以去掉（每去一行，$q_{\min}$ 减 1）	
+proof	proof/layer_31_theorems	# `(3,1)` 层：格子级定理包	> **状态**：C.1–C.5 全部 **【已证-纸面】**；其中三处有 **【Lean】** 支撑（见 §3）。
+proof	proof/layer_program	# 层程序（$c=1$ 部分）：完整状态	# 层程序（$c=1$ 部分）：完整状态
+proof	proof/lower_bound	# 命题：$q_{\min}$ 的下界	
+proof	proof/observability_chain	# observability_chain —— 可观性链：$(5b)$ 恒成立，$(5a)$ 需"链闭合"	
+proof	proof/p_is_polynomial	# 命题：$P(A,B,S)$ 是多项式可算的	## 状态
+proof	proof/pencil_equivalence	# 命题：$(5b)$ 的商铅笔形式	
+proof	proof/quotient_equivalence	# 商等价定理（Theorem Q）	> **状态**：**[已证-纸面]**（§2、§4）+ **[精确验证]**（§6：18 个 $Z$、27 个行列式恒等式、40 个 $D0$ 实例）
+proof	proof/rank_barrier	# 秩屏障（rank barrier）：层 $(\rho,c)$ 可行为什么要求 $\rho$ 不太大	
+proof	proof/refuted	# 被推翻的命题（反例库）	
+proof	proof/rho0_layer	# 命题：$\rho=0$ 层	
+proof	proof/rho1_layer	# 命题：$\rho=d_0{+}1$ 层的二次型判据	## 状态
+proof	proof/s_j_family	# 命题：$S=\mathcal J$ 闭包族	## 状态
+proof	proof/spectral_locus	# 谱条件的几何：把 O1 修正成正确的引理（2026-10-30，回应专家 QA9）	
+proof	proof/t4b_infinite_divisors	# t4b_infinite_divisors —— 观测器铅笔的无穷初等因子全是 1 次	## 状态
+proof	proof/top_layer_observability	# 命题：顶层（$\rho=d$）的可观测判据	
+proof	proof/xw_decomposition	# xw_decomposition/ —— $E=W\oplus J$ 的投影与压缩（工具）	
+docs/02	docs/02_theorems_proven.md	**A.1** 对任何解 $\mathcal L$：$q=\rho+c$，$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$。	
+docs/02	docs/02_theorems_proven.md	**A.2** $c\ge\max(c_0,1)$。（**$c_0$ 是项目内下界参数**，与文献 $q_0$ 的恒等式**未证**：$\min(f+g)\ne\min f+\min g$，需证同一配置同时达到两个最小值——专家 2026-11-01 §Q5.5。）	
+docs/02	docs/02_theorems_proven.md	**A.3（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。	
+docs/02	docs/02_theorems_proven.md	**A.4（$q_0$ 下界，比 A.3 紧）** 记 $q_0:=\min\{\dim\mathcal V:\ \operatorname{row}L_0\subseteq\mathcal V,\ (5a)\}$（即条件 $(A)$ 下的最小维数）。则	
+docs/02	docs/02_theorems_proven.md	**B.1（商铅笔）** $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$，$Q_{\mathcal V}(\lambda)=\lambda\pi(\mathcal L)-\pi(\mathcal LA)$。	
+docs/02	docs/02_theorems_proven.md	**B.2（顶层）** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测**。	
+docs/02	docs/02_theorems_proven.md	**B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。	
+docs/02	docs/02_theorems_proven.md	**B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 	
+docs/02	docs/02_theorems_proven.md	**B.5（$c_0=1$、$\rho=d$：循环向量判据）** 设 $c_0=1$（$S=\operatorname{span}\{j_0\}\subseteq\mathcal J$），$W$ 为 $\mathcal J$ 的补、$\mathcal V=\operatorname{span}\{j_0\}\oplus W$（此时 $(5a)$ 自动）。记 	
+docs/02	docs/02_theorems_proven.md	**B.6（右最小指标为零）** 设 $L$ 满足 $(5a)$。则观测器铅笔 $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的**右最小指标全为 $0$**	
+docs/02	docs/02_theorems_proven.md	**B.7（无穷初等因子全是 1 次）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则观测器铅笔	
+docs/02	docs/02_theorems_proven.md	**B.7 本身只用 $(5a)$，不需要 $(5b)$。**	
+docs/02	docs/02_theorems_proven.md	**B.8（$(5b)$ 的离散等价）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则	
+docs/02	docs/02_theorems_proven.md	**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。	
+docs/02	docs/02_theorems_proven.md	**D.1（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。	
+docs/02	docs/02_theorems_proven.md	**D.2（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则	
+docs/02	docs/02_theorems_proven.md	**D.3（算法）** 由 D.2 迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $P\in\mathbf P$（$O(n^4)$）。**等级**：[已证]。	
+docs/02	docs/02_theorems_proven.md	**D.4（Lean）** D.2 的 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步、通用提升引理均已机器检查。	
+docs/02	docs/02_theorems_proven.md	**E.1** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。	
+docs/02	docs/02_theorems_proven.md	**E.2** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。**等级**：由 D.3。	
+docs/02	docs/02_theorems_proven.md	**F.1（秩屏障）** 设 $\mathcal L$ 是层 $(\rho,c)$ 的任一候选（$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$）。	
+docs/02	docs/02_theorems_proven.md	**F.2（无解判据）** 若 $\min_{\lambda}r(\lambda)<\rho_{ci}$，则原问题**没有解**。	
+docs/02	docs/02_theorems_proven.md	**A.0（$(5a)$ 的商形式——**再次校正**）** 记 $\mathcal J=\operatorname{row}[C;CA]$、$U=\pi(\mathcal V)$、$B=\pi(\mathcal J A)$。	
+docs/02	docs/02_theorems_proven.md	**C.3（$\mu=2$）12/12，且每条实例都逐项检查 10 个条件** ✓ ——	
+docs/02	docs/02_theorems_proven.md	**C.1、C.2 的端到端未做** ✗。	
+docs/02	docs/02_theorems_proven.md	**G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。	
+docs/02	docs/02_theorems_proven.md	**H.1（商等价定理 Theorem Q）** 设 $Z\subseteq H$、$S=Z\cap V$、$A(S)\subseteq Z$、$U=Z/S$、	
+docs/02	docs/02_theorems_proven.md	**H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。	
+docs/02	docs/02_theorems_proven.md	**H.3（$d=0$ 边界）** $d=0$ 时 $(A)$ 自动；$(S)\iff V\cap\ker(\lambda I-A)=0\ \forall\lambda$	
+docs/02	docs/02_theorems_proven.md	**K.1** $m=3$：每个非零双向量都可分解（$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$）。[已证-纸面]	
+docs/02	docs/02_theorems_proven.md	**K.2** $m=4$ 且 $\ell\ge2$：$q|_K$ 是 $\ge2$ 元二次型，$\mathbb C$ 上必有非零零点 ⟹ 必有可分解元；	
+docs/02	docs/02_theorems_proven.md	**K.3** $\ell\ge N-(2m-4)$：必有可分解元（由 $\mathbb P(K)$ 投影的维数计数）。[已证-纸面] **（复版本：$E=\mathbb C^m$、$K$ 复线性；若最终要求**实**观测器，需另加实点论证——专家 2026-11-01 §3.3 指出射影维数定理只给复交点。）**	
+docs/02	docs/02_theorems_proven.md	**K.4**（算法，$m\ge5$、$\ell\le3$）：$\ell=2$ 用 5 个一元二次式的 gcd；$\ell=3$ 用 $(x,y,z)^s\subseteq I$ 的理想成员判定	
+docs/03	docs/03_theorems_cited.md	**文献**：J. A. Fernando, H. Trinh, L. Jennings, *Functional observability and the design of minimum order linear functional observers*, IEEE TAC 55(5):1268–1273, 2010.	
+docs/03	docs/03_theorems_cited.md	**全文**：`literature/txt/fernando2010.txt`（转写）、`literature/pdf/Functional Observability ... .pdf`。	
+docs/03	docs/03_theorems_cited.md	**结论**：存在 $q$ 阶功能观测器 $\iff$ 存在 $\mathcal L=[L_0;R]$（$q$ 行）满足 $(5a)$ 与 $(5b)$（其 Condition 1/2 **逐项相同**）。他们给**构造算法**（需枚举 $\binom{n-a}{j}$ 个子集，指数级），**不讨论复杂度**。	
+docs/03	docs/03_theorems_cited.md	**本项目用法**：$q1$ 就是问这个阶数问题是否 NP-hard。已核：其条件与 $(5a)/(5b)$ 一致（项目早期已做等价性验证）。	
+docs/03	docs/03_theorems_cited.md	**文献**：W. M. Wonham, A. S. Morse, *Decoupling and pole assignment in linear multivariable systems: a geometric approach*, SIAM J. Control 8(1):1–18, 1970；及 **Automatica 8 (1972)** 	
+docs/03	docs/03_theorems_cited.md	**摘录**：`literature/txt/wonham_morse_1972.txt`。	
+docs/03	docs/03_theorems_cited.md	**结论（Thm 2.1 一系）**：$D\subseteq \operatorname{im}B$ 时，"最小维数 $(A,B)$-不变子空间" $=$ "最小维数 controllability subspace"。	
+docs/03	docs/03_theorems_cited.md	**本项目用法**：**只在 $D\subseteq B$ 时**我们的 $P$ 与 c.s. 版本重合；一般情形 $P$ 是 $(A,B)$-不变版本。	
+docs/03	docs/03_theorems_cited.md	**文献**：A. E. Warren, A. E. Eckberg Jr., *On the dimensions of controllability subspaces: a characterization via polynomial matrices and Kronecker invariants*, SIAM J. Control 13(2)	
+docs/03	docs/03_theorems_cited.md	**摘录**：`literature/txt/`（若无则见 `archive/process_logs/REVIEW_LOG.md` 记录 5）。	
+docs/03	docs/03_theorems_cited.md	**结论**：§5 明确写——"finding minimal dimension c.s. containing arbitrary subspaces **remains an open issue**"。$D\subseteq\operatorname{im}B$ 情形由 Kronecker 不变量解决（他们 Thm 2）。	
+docs/03	docs/03_theorems_cited.md	**本项目用法**：文献的 open 是 **c.s. 版**；本项目解决的是 **$(A,B)$-不变版**（$P$），二者只在 $D\subseteq B$ 时重合（见引用 2）。	
+docs/03	docs/03_theorems_cited.md	**文献**：N. Karcanias, D. Vafiadis, *On the cover problems of geometric theory*, Kybernetika 29(3):211–230, 1993.	
+docs/03	docs/03_theorems_cited.md	**全文**：`literature/pdf/Karcanias_Vafiadis_1993_cover.pdf`、`literature/txt/Karcanias_Vafiadis_1993_cover.txt`。	
+docs/03	docs/03_theorems_cited.md	**结论**：cover 问题（我们的 $(5a)$ 部分）的**最小维数仍 open**；他们处理的是"按包含"的极值。	
+docs/03	docs/03_theorems_cited.md	**本项目用法**：cover 只对应 $(5a)$，不含 $(5b)$；所以 cover 理论不能直接回答 $q1$。	
+docs/03	docs/03_theorems_cited.md	**文献**：E. Emre, M. L. J. Hautus, *A polynomial characterization of $(A,B)$-invariant and reachability subspaces*, SIAM J. Control Optim. 18(4):420–436, 1980.	
+docs/03	docs/03_theorems_cited.md	**状态**：项目**只读过它在 Trentelman 书里的引用**（`literature/txt/tsh.txt` 参考文献第 43 条），正文未读。	
+docs/03	docs/03_theorems_cited.md	**文献**：D. L. Kleiman, A. J. Krener, 相关闭包迭代（见任何几何控制教材）。	
+docs/03	docs/03_theorems_cited.md	**结论**：$B=0$ 时 $P=\dim\langle S\rangle_A$ 可用 $A$-不变闭包迭代 $O(n^3)$ 算出。	
+docs/03	docs/03_theorems_cited.md	**本项目用法**：$P$ 的**端点情形**；现在整个 $P$ 都多项式（[proof/p_is_polynomial](../proof/p_is_polynomial/README.md)），故它降级为"端点校验"。	
+docs/03	docs/03_theorems_cited.md	**文献**：*Control Theory for Linear Systems*, Springer, 2002（403 页）。	
+docs/03	docs/03_theorems_cited.md	**全文**：`literature/txt/tsh.txt`、`literature/pdf/Control Theory of Linear System.pdf`。	
+docs/03	docs/03_theorems_cited.md	**结论**：受控不变/conditioned invariant 的标准理论；$\mathcal V^*,\mathcal S^*$ 等。**没有**"最小维数含给定子空间"的算法或复杂度结果（项目已逐章核过）。	
+docs/03	docs/03_theorems_cited.md	**注意**：书里的 "no zeros" 20 处**全部**指传递矩阵零点，不是 $(5b)$ 的铅笔无零点。	
+attempts	ATTEMPTS.md	分支 | 方向 | 文件	状态 | 一句话结论
+attempts	ATTEMPTS.md	支1 | A-1→A-3 判据链验证 | [workspace/支1.md](workspace/支1.md)	完成 | **$(A)$ 是独立约束**（c282 的 4 条"可行"直线只是 $(S)$-可行）；R17 上 $(A)\wedge(S)=12/26$；1 条 Lean（`R17A`）
+attempts	ATTEMPTS.md	支2 | B-1→B-5 Bézout 编码 | [workspace/支2.md](workspace/支2.md)	完成（纸面/精确） | $\gcd=1\iff\exists g_i:\sum g_i f_i=1$；首个非平凡证书（$N=4$）；可行 $S$ 集 = **构造集**（B-4 的 14/14 是 null result）
+attempts	ATTEMPTS.md	支3 | D-5/D-4 Lean | [workspace/支3.md](workspace/支3.md)	部分 | `finrank_map_mkQ_add`（$\ell$ 的语义形式）Lean ✓；完整恒等式卡在类型簿记
+attempts	ATTEMPTS.md	支4 | E-1 Smith/adapted basis | [workspace/支4.md](workspace/支4.md)	完成 | 适用条件是 $q=t$（方阵）；$\det$ 恒等式 $r\le3$ 全过；$r=1$ 判据含 True 点
+attempts	ATTEMPTS.md	支5 | A-5 $D(K_S)$ vs $K_S$ | [workspace/支5.md](workspace/支5.md)	**仅 $q\ne t$ 域**（2026-11-01 更正） | 58 例全在 $q\ne t$、且用 $m$ 行截断对象；只能支持"截断对象上 $D\subsetneq K$"
+attempts	ATTEMPTS.md	— | 五分支合并 | [workspace/项目梳理_2026-11-01.md](workspace/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
+attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
+attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量
+attempts	ATTEMPTS.md	G3' | **$q=t,r=2$ 重做 G3** | [c301](workspace/A3_basefamily/scripts/c301_g3_square.py)	**完成**（精确，null） | R17 $q=2$：$\dim K=1$–$2$、$\dim D_{\rm adm}=0$ ⟹ $D\subsetneq K$ **在 $q=t$ 也发生**；但 $a_0 | _K=0$ ⟹ 无假阳性
+attempts	ATTEMPTS.md	A1 | **Smith 形/行列式因子**（固定 $U$ 的谱判据） | [poly_smith.py](tools/verification/poly_smith.py)、[verify_smith.py](tools/verification/verify_smith.py)	**完成** | 与枚举子式路径 84+86 例 0 不一致；$8\times8$ 0.06 s；判据矩阵进 docs/02 §I/§J
+attempts	ATTEMPTS.md	A2 | **$r=2$ 双向量问题**（可分解性） | [proof/bivector_r2](proof/bivector_r2/README.md)、[bivector.py](tools/verification/bivector.py)	**完成**（命题 + 算法） | $m=3$/$m=4,\ell\ge2$/$\ell\ge N-(2m-4)$ 恒有；$m\ge5,\ell\le3$ 有算法（可能"未决"）；可靠性核对 0 说谎
+attempts	ATTEMPTS.md	A4 | **双向量硬度**（blueprint） | [11_bivector_hardness.md](workspace/q1_true/attempts/11_bivector_hardness.md)	**未启动**（只列必要条件） | 硬度必须 $m\ge5$ 且 $\ell$ 随 $n$ 增长；$m\le4$ 与 $\ell$ 大的区域恒真、无硬度空间
+attempts	ATTEMPTS.md	G4 | $r=2$ 双向量问题（$\Lambda^2E$ 的线性截面） | —	**未开始** | 专家 §5.3 建议的第一个真正非线性靶子
+attempts	ATTEMPTS.md	H | 硬度归约（ETR / 二次可行性） | —	**未开始** | 专家 §10.2：先钉死对象，再谈硬度
+attempts	ATTEMPTS.md	# | 研究方向 | 文件	状态 | 一句话
+attempts	ATTEMPTS.md	**L1** | **S1：容器唯一区的判定**（$c\ge\rho-1$） | [STRATEGY](workspace/q1_false/STRATEGY_2026-10-28.md)、[theorem.md §21–§25](proof/rho1_layer/theorem.md)	**维数路线已死** | 判据 $\dim K\ge\rho$ 被反例反驳；更强的负结果：可行性**不由** $(\rho,c,\mu,\nu)$ 决定 ⟹ **没有维数捷径**。剩两条路：Q-C1（Grassmannian）或硬度
+attempts	ATTEMPTS.md	**L2** | **$\tau$ 量词的消除**（T11） | [theorem.md §17–§19, §27](proof/rho1_layer/theorem.md)	**完成**（判据层面） | 定理 27.2 证明 $m\ge3$（归纳 + 单调性，界 $2d(m-1)$）；[精确验证 195/195]。$\tau$ 量词 = 系数比较（多项式）✓。**剩**：$\exists(\mathcal U,\mathcal H)$ 的 Grassmannian 量词
+attempts	ATTEMPTS.md	**L3** | **算术侧收尾**：$P\in\mathbf P$ 的 Lean 补全（$\sigma$）+ Emre–Hautus 参数化备选 | [proof/p_is_polynomial/](proof/p_is_polynomial/README.md)	收尾 | 文献未覆盖（Emre–Hautus 只做 supremal）
+attempts	ATTEMPTS.md	**L4** | **硬度候选**：Löfberg gadget 迁移（Betweenness） | [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md)	备用 | 风险高、收益大，等 L1/L2 有结论再动
+attempts	ATTEMPTS.md	**L5** | **Phase III 硬度骨架**（专家 QA9 §6 的两段式） | [workspace/q1_true/attempts/02_hardness_skeleton.md](workspace/q1_true/attempts/02_hardness_skeleton.md)	**设计稿** | Stage 1：2 个子式给双线性消元多项式；Stage 2：$\lambda[V\mid0]+[B\mid Z]$ 恒可实现，但 $(C,L_0)$ 钉死 $V,Z$ 是缺口（随机普查：$Z\not\subseteq V$ 595/596）
+attempts	ATTEMPTS.md	# | 内容 | 文件	
+attempts	ATTEMPTS.md	R1 | 矩阵铅笔完成问题（Kronecker 型条件；Dodig 2008） | [F12](workspace/q1_false/attempts/09_pencil_completion.md)	
+attempts	ATTEMPTS.md	R2 | 已死的 17 条路线（T1–T7、F1–F8、F10） | [archive/attempts_2026-10/](archive/attempts_2026-10/)	
+attempts	ATTEMPTS.md	# | 路线 | 文件	最后更新 | 状态 | 一句话结论
+attempts	ATTEMPTS.md	T1 | 拟阵 / TAP（树增广） | [archive/attempts_2026-10/q1_true/01_matroid_tap.md](archive/attempts_2026-10/q1_true/01_matroid_tap.md)	2026-10-27 | **死** | 坐标层 $(5b)$ = 拟阵"无 coloop"，但 $(T)$ 有显式反例，且圈空间不可实现
+attempts	ATTEMPTS.md	T2 | min-rank / 覆盖 / 反馈设计 | [archive/attempts_2026-10/q1_true/02_minrank_cover.md](archive/attempts_2026-10/q1_true/02_minrank_cover.md)	2026-10-27 | 死/受阻 | 20 条路线全部落在公开的 min-rank $k{=}1$ 或 Lovitz 型
+attempts	ATTEMPTS.md	T3 | Z 形式（最大化子空间维数） | [archive/attempts_2026-10/q1_true/03_z_formulation.md](archive/attempts_2026-10/q1_true/03_z_formulation.md)	2026-10-27 | 未完成 | 形状对，但 (8c) 缺项、无归约
+attempts	ATTEMPTS.md	T4 | 谱切割 / 块结构 | [archive/attempts_2026-10/q1_true/04_speccut.md](archive/attempts_2026-10/q1_true/04_speccut.md)	2026-10-27 | 死 | 小素数枚举得到的是域伪影，非结构
+attempts	ATTEMPTS.md	T5 | 图/超图归约（CYCLIC-COVER） | [archive/attempts_2026-10/q1_true/05_graph_reduction.md](archive/attempts_2026-10/q1_true/05_graph_reduction.md)	2026-10-27 | 死 | 与 T1 同源，TAP 特化不可实现
+attempts	ATTEMPTS.md	T6 | 混合情形（代数⊗谱）分离 | [archive/attempts_2026-10/q1_true/06_mixed_case.md](archive/attempts_2026-10/q1_true/06_mixed_case.md)	2026-10-27 | 死 | 混合情形无额外组合结构
+attempts	ATTEMPTS.md	T7 | 线性截面秩一（Lovitz 型） | [archive/attempts_2026-10/q1_true/07_linear_section.md](archive/attempts_2026-10/q1_true/07_linear_section.md)	2026-10-27 | 受阻 | 落在公开问题（线性截面是否含秩一矩阵）
+attempts	ATTEMPTS.md	T8 | 五次归约尝试总结 | [archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md](archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md)	2026-10-27 | 记录 | 五个具体失败点
+attempts	ATTEMPTS.md	T9 | 静态输出反馈的 NP-hardness 传递（Löfberg 2026，Betweenness） | [workspace/q1_true/attempts/08_sof_betweenness.md](workspace/q1_true/attempts/08_sof_betweenness.md)	2026-10-28 | **提出，未做** | 形状匹配（∃参数+根条件+开条件）；有一套可迁移归约模板
+attempts	ATTEMPTS.md	T10 | 硬度归约的**精确目标**（blueprint：形式 A/B/C + Löfberg gadget 对照 + 三大障碍） | [workspace/q1_true/attempts/09_hardness_blueprint.md](workspace/q1_true/attempts/09_hardness_blueprint.md)	2026-10-29 | **蓝图**，未做 | 障碍：自由度不匹配、Bad 不可设计、$\exists(\mathcal U,\mathcal H)$ 第二层量词
+attempts	ATTEMPTS.md	T11 | 层判定 NP/$\exists\mathbb R$-难的**具体归约尝试**（路线 11c） | [workspace/q1_true/attempts/10_hardness_attempt.md](workspace/q1_true/attempts/10_hardness_attempt.md)	2026-10-30 | **失败**（有记录） | 用"两个型层成员编码一位布尔变量"；四个卡点：型层非乘积集、$(5b)$ 是闭集命中、正维数族要统一覆盖、$\mathbb F_p$ 构造不可提升到 $\mathbb Q/\mathbb C$
+attempts	ATTEMPTS.md	# | 路线 | 文件	最后更新 | 状态 | 一句话结论
+attempts	ATTEMPTS.md	F1 | $\dim V+1$ | [archive/attempts_2026-10/q1_false/01_dimV_plus_1.md](archive/attempts_2026-10/q1_false/01_dimV_plus_1.md)	2026-10-27 | **推翻** | $n{=}5$ 反例；差 $A^2V_0\subseteq V_0$ 未证
+attempts	ATTEMPTS.md	F2 | 层公式（$q(\rho)$ 表） | [archive/attempts_2026-10/q1_false/02_layer_formula.md](archive/attempts_2026-10/q1_false/02_layer_formula.md)	2026-10-27 | 部分有效 | 分层正确，紧性 70 对中 69 紧、1 例外已解释
+attempts	ATTEMPTS.md	F3 | 中间层 | [archive/attempts_2026-10/q1_false/03_middle_layer.md](archive/attempts_2026-10/q1_false/03_middle_layer.md)	2026-10-27 | 有证书 | 中间层存在且不可非平凡放大
+attempts	ATTEMPTS.md	F4 | $\rho_{ci}$ 闭式 | [archive/attempts_2026-10/q1_false/04_rho_ci.md](archive/attempts_2026-10/q1_false/04_rho_ci.md)	2026-10-27 | 推翻 | 极小 ci 元素上 $\rho$ 不恒定（$\mathbb Q$ 反例）
+attempts	ATTEMPTS.md	F5 | 贪心闭包 | [archive/attempts_2026-10/q1_false/05_greedy_closure.md](archive/attempts_2026-10/q1_false/05_greedy_closure.md)	2026-10-27 | 死 | 20/24，且不可修复（需要非贪心选择）
+attempts	ATTEMPTS.md	F6 | 两值假设 $\rho^*\in\{\rho_0,\dim V\}$ | [archive/attempts_2026-10/q1_false/06_two_values.md](archive/attempts_2026-10/q1_false/06_two_values.md)	2026-10-27 | 推翻 | 三值、甚至更多（F3 反例）
+attempts	ATTEMPTS.md	F7 | $\rho=d_0{+}1$ 二次型判据 | [archive/attempts_2026-10/q1_false/07_quadratic_criterion.md](archive/attempts_2026-10/q1_false/07_quadratic_criterion.md)	2026-10-27 | **有效** | 46/47，可多项式判定该层
+attempts	ATTEMPTS.md	F8 | 层紧性引理（THE_LEMMA） | [archive/attempts_2026-10/q1_false/00_the_lemma.md](archive/attempts_2026-10/q1_false/00_the_lemma.md)	2026-10-27 | 部分有效 | $\rho=1$ 层有完整刻画（D46/D47）
+attempts	ATTEMPTS.md	F9 | $P$ 定理（算术侧） | [proof/p_is_polynomial/README.md](proof/p_is_polynomial/README.md)	2026-10-27 | **成功** | $P\in\mathbf P$，$O(n^4)$
+attempts	ATTEMPTS.md	F10 | (5a) 地板 $\rho_{ci}$ vs 真实 $\rho^*$ | [archive/attempts_2026-10/q1_false/08_floor_gap.md](archive/attempts_2026-10/q1_false/08_floor_gap.md)	2026-10-27 | 测量完成 | 地板不紧（gap 分布 $\{0{:}7,1{:}8,2{:}1\}$）；地板层失败有线性/二次型判据
+attempts	ATTEMPTS.md	F11 | "可控性"刻画 $(5b)\iff(S_\tau,\beta | _H)$ 可控（Q5）	[proof/controllability_equivalence/](proof/controllability_equivalence/README.md) | 2026-10-27 | **否决** | $\beta(\mathcal H)\subseteq B$ 恒成立，输入算子为零
+attempts	ATTEMPTS.md	F12 | 矩阵铅笔完成问题（Kronecker 型判据） | [workspace/q1_false/attempts/09_pencil_completion.md](workspace/q1_false/attempts/09_pencil_completion.md)	2026-10-28 | **提出，未做** | $(5b)$ 是 Kronecker 型条件；完成问题有经典多项式解
+attempts	ATTEMPTS.md	F13 | **P 的扩展**：带整数不等式约束的最小维数（S1 区，$c\ge\rho-1$） | [workspace/q1_false/STRATEGY_2026-10-28.md](workspace/q1_false/STRATEGY_2026-10-28.md)	2026-10-28 | **确定为主攻**，未做 | S1 只有线性+整数条件，与 $P$ 同型
+attempts	ATTEMPTS.md	# | 主题 | 文件	最后更新
+attempts	ATTEMPTS.md	L1 | Fernando 2010（问题真身） | [literature/notes/LITERATURE_2026.md](literature/notes/LITERATURE_2026.md)	2026-10-24
+attempts	ATTEMPTS.md	L2 | 相邻问题的 NP-hardness | [literature/notes/LITERATURE_COMPLEXITY.md](literature/notes/LITERATURE_COMPLEXITY.md)	2026-10-24
+attempts	ATTEMPTS.md	L3 | cover 问题 | [literature/notes/LITERATURE_COVER.md](literature/notes/LITERATURE_COVER.md)	2026-10-24
+attempts	ATTEMPTS.md	L4 | 待补：Emre–Hautus 1980 | —	待读
+attempts	ATTEMPTS.md	q1_true | [03_hardness_pencil.md](workspace/q1_true/attempts/03_hardness_pencil.md) | 2026-10-30	已放弃 | 抽象矩形铅笔 rank-drop 多项式可判，不能作为硬度中间问题；硬度须来自实现约束
+attempts	ATTEMPTS.md	q1_true | [04_realization.md](workspace/q1_true/attempts/04_realization.md) | 2026-10-31	已完成 | 实现定理：给定 (V,Z,Ā) 总能实现（V⊆ker C、codim≤p），实现不限制 ⟹ 硬度不来自实现
+attempts	ATTEMPTS.md	L2 | **最小秩层 $\rho=\rho_{ci}$ 的判定**（能否化为 PIT） | [attempts/10](workspace/q1_false/attempts/10_minimal_rank_layer.md)	**进行中**（专家指定的第一目标） | 目标定理：$\mathrm{DEC}_{\rho_{ci}}(q)\iff F\ | _{\mathcal A_{\min}}\not\equiv0$；缺"$\mathcal A_{\min}$ 显式参数化"与"$F$ 的构造"两步
+attempts	ATTEMPTS.md	L3 | **方阵情形（$q=t$）的硬度编码**：系数映射的表达力 | [attempts/12](workspace/q1_true/attempts/12_square_case_encoding.md)	**进行中**（专家 §5 指定） | 设计约束：$D_U$ 对 $U$ 的列多重线性 ⟹ 可编码方程次数 $\le r$（$r=\dim U$）；编码 $z=xy$ 需 $r\ge2$（符号计算验证 4×4 例）
+attempts	ATTEMPTS.md	L4 | **Kronecker 结构**：观测器诱导铅笔能有哪些型 | [attempts/01](workspace/kronecker/attempts/01_kronecker_structure.md)	2026-11-02 | **工具已建 + 小样本地图** | 精确 Kronecker 工具（初等因子 + 左右最小指标）与观测器铅笔构造已就绪；37 个铅笔的样本里，可行铅笔的左最小指标非空（"只有右奇异块"的旧说法被独立确认是错的）
+attempts	ATTEMPTS.md	B.6 | **$(5a)$ ⟹ 观测器铅笔右最小指标全为 0** | [proof/kron_null_module](proof/kron_null_module/README.md)	2026-11-02 | **[已证-纸面] + [精确验证 150/150]** | 按 $\lambda$ 的幂展开 + $(5a')$ + 归纳；不需 $(5b)$；与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾

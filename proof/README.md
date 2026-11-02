@@ -55,3 +55,28 @@ python tools/p_algorithm/c197_P_witness.py --n 5
 
 > 这些数字只说明"实现与证明一致"，**不构成证明**。证明在各自的 `README.md` / `theorem.md` 里。
 
+## 其余命题目录（按字母；上面表格未列的）
+
+| 目录 | 命题 | 对 $q1$ 的意义 |
+|---|---|---|
+| [b4_full_space/](b4_full_space/README.md) | $\mathcal V=\mathbb C^n$ 时 $(5b)$ 的判据（B.4）| 顶层特例 |
+| [base_family/](base_family/README.md) | A3：基族 $\mathcal B_{s,k}$ 与 $S$ 的选择 | 层程序的输入 |
+| [bivector_r2/](bivector_r2/README.md) | $r=2$ 的双向量问题（可分解性，K.1–K.3）| 中间层的非线性门槛 |
+| [cyclic_vector_criterion/](cyclic_vector_criterion/README.md) | $c_0=1,\rho=d$：循环向量判据（B.5）| 层判据 |
+| [d0_boundary/](d0_boundary/README.md) | $d=0$ 边界（H.3）| 边界情形 |
+| [descriptor_reduction/](descriptor_reduction/README.md) | 左指标 $=$ 约化 descriptor 铅笔的右指标 | $(5b)$ 的离散化 |
+| [global_incidence/](global_incidence/README.md) | 全局入射空间 $\mathcal X_{s,k,\ell}$（QA21 里程碑 1）| 层程序几何 |
+| [h2_dim_arithmetic/](h2_dim_arithmetic/README.md) | H.2 维数算术（$w_m\times(r+t)$ 的书账）| 判据矩阵的形状 |
+| [incidence_strata/](incidence_strata/README.md) | A2：固定 $S$ 的纤维上的谱可行性 | 层程序 |
+| [kron_null_module/](kron_null_module/README.md) | $(5a)\Rightarrow$ 右最小指标全 $0$（B.6）| $(5b)$ 的离散化 |
+| [layer_31_theorems/](layer_31_theorems/README.md) | $(3,1)$ 层格子级定理包（C.1–C.5）| 单格子判据 |
+| [observability_chain/](observability_chain/README.md) | 可观性链：$(5b)$ 恒成立、$(5a)$ 需链闭合 | 可行族 |
+| [PCC/](PCC/README.md) | 参数化共同补空间问题（QA22 Q4）| 层程序几何 |
+| [quotient_equivalence/](quotient_equivalence/README.md) | 商等价定理 Theorem Q（H.1）| 判据的商形式 |
+| [t4b_infinite_divisors/](t4b_infinite_divisors/README.md) | 无穷初等因子全 1 次（B.7）| $(5b)$ 的离散化 |
+| [xw_decomposition/](xw_decomposition/README.md) | $E=W\oplus J$ 的投影与压缩（工具）| 记号与工具 |
+
+> **完整命题清单（含 docs/02、docs/03、ATTEMPTS）**见 `workspace/inventory/claims.tsv`，
+> 由 `python tools/hygiene/claim_index.py` 生成；检索用 `claim_index.py --grep <关键词>`。
+> **开工前先 grep 形状**（见 [CLAUDE.md](../CLAUDE.md) §7 第 22 条）。
+

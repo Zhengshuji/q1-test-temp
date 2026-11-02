@@ -1,5 +1,8 @@
 # 项目现状（一页纸）
 
+> **完整命题清单**：`workspace/inventory/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
+> $(5b)$ 工作总图：`workspace/inventory/5b_map.md`；重复研究复盘：`workspace/process/repeat_research_postmortem_2026-11-02.md`。
+>
 > ## 框架更正（2026-11-02 晚·第三轮）：$(5a)$ 已由文献解决，DEC 在"完备增广族"上
 >
 > - 用户指出并核实：**$(5a)$ 不是硬度来源**。Fernando（arXiv:2609.33615 = [P1]）
