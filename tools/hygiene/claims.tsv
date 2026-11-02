@@ -111,6 +111,7 @@ attempts	ATTEMPTS.md	WP2-7 | Z-参数化：任意阶（含 $q_0$）候选生成 
 attempts	ATTEMPTS.md	WP2-8 | 最小阶上的正确统计 | [workspace/augmentation_family/attempts/07_q0_scan.md](workspace/augmentation_family/attempts/07_q0_scan.md)	完成（实验） | Z-参数化在 $q_0$ 阶判定：56 个可观测实例中 **39 个 $q_{\min}=q_0$（精确）**、16 个 $>q_0$（其中 3 个 $(A)$ 满维但 $(5b)$ 全失败 = 几何型障碍）
 attempts	ATTEMPTS.md	WP2-9 | $q_0$ 阶失败的三分类 | [workspace/augmentation_family/attempts/08_failure_types.md](workspace/augmentation_family/attempts/08_failure_types.md)	完成（实验 + 猜想 T） | 228 个 $q_0$ 阶样本中失败**全是 Type I（B.9）**，无 Type II/III；猜想：$q=q_0$ 处 $(5b)\iff h<q_0+r_1$
 attempts	ATTEMPTS.md	WP2-10 | 猜想 T 的证明尝试 | [workspace/augmentation_family/attempts/09_T_proof_attempt.md](workspace/augmentation_family/attempts/09_T_proof_attempt.md)	部分 | 得到等价改写 $(5b)\iff\operatorname{im}H\cap\ker D(\lambda)=0\ \forall\lambda$；把 T 化归为"有谱方向被杀 ⟹ 存在更小可行增广"，**未证**
+attempts	ATTEMPTS.md	WP2-11 | 专家第二轮建议收尾（§10.5 / Q1） | [workspace/augmentation_family/attempts/10_expert_round2_closeout.md](workspace/augmentation_family/attempts/10_expert_round2_closeout.md)	完成（$q_0+1$ 阶） | 公开例子 $q=4$ 的可行族全在 $h=q+r_1=8$ 上（B.9 解释全部失败）；零空间判据与 Toeplitz 交叉核对 30/30 一致
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量
