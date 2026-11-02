@@ -53,7 +53,7 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 ### 专家复核 2026-11-01 的补充（针对 Q1）
 
-> 完整记录：[workspace/expert_review_2026-11-01/README.md](../workspace/expert_review_2026-11-01/README.md)。
+> 完整记录：[archive/expert_correspondence/expert_review_2026-11-01/README.md](../archive/expert_correspondence/expert_review_2026-11-01/README.md)。
 > 原文 §1/§9/§12/§13。
 
 1. **目标类**：首要目标是 **$\exists\mathbb R$-completeness**（不是 NP-hardness 本身；$\mathrm{NP}\subseteq\exists\mathbb R$）。

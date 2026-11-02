@@ -40,7 +40,7 @@ python proof/descriptor_reduction/verify.py
 - [proof/t4b_infinite_divisors](../t4b_infinite_divisors/README.md)（B.7：$d_\infty=h-\operatorname{rank}L$）
 - [proof/kron_null_module](../kron_null_module/README.md)（B.6）
 - [tools/verification/descriptor_pencil.py](../../tools/verification/descriptor_pencil.py)
-- [workspace/expert_review_2026-11-02/README.md](../../workspace/expert_review_2026-11-02/README.md)（D.4）
+- [archive/expert_correspondence/expert_review_2026-11-02/README.md](../../archive/expert_correspondence/expert_review_2026-11-02/README.md)（D.4）
 
 ## 接已有理论（专家 2026-11-02 §4 的优先级 4）
 

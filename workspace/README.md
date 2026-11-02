@@ -1,64 +1,49 @@
-# workspace/ —— 工作区索引
+# workspace/ —— 按任务/目标组织的工作区
 
-> **用途**：放**正在做的工作**（草稿、实验脚本、试算、任务笔记、对外材料）。
-> 结论沉到 `proof/`、`docs/`、`tools/`、`literature/`。
-> **规则**：每个目录必须有 `README.md`（`tools/hygiene/audit_layout.py` 会检查）；
-> 不删除，过时内容移 `trash/`（登记）或 `archive/`。
+> **规则**：一个目标一个目录；每目录必须有 `README.md`。结论不进这里——进 `proof/`（证明）+
+> `docs/02`（登记）；工具进 `tools/`；文献进 `literature/`；历史材料进 `archive/`；无用内容进 `trash/`。
 
----
+## 当前任务（只有四个）
 
-## 当前主线（2026-11-02 定位）
+| 目录 | 目标 | 状态 |
+|---|---|---|
+| [q1_true/](q1_true/README.md) | 证 $q1$ 为真（$\exists\mathbb R$-hard / NP-hard）：候选归约 | 停滞（无候选） |
+| [q1_false/](q1_false/README.md) | 证 $q1$ 为假（$\mathrm{DEC}(q)$ 多项式判定）：算法与判据 | 停滞 |
+| [kronecker/](kronecker/README.md) | 观测器铅笔的 Kronecker 结构（B.6/B.7 的实验、数据、总图）| 本轮完成，待专家回复后决定是否继续 |
+| [for_expert/](for_expert/README.md) | 对外材料：每次一份自包含文档 | [01_problem_progress_requests.md](for_expert/01_problem_progress_requests.md) 待专家回复 |
 
-$q1$ = 固定阶判定 $\mathrm{DEC}(q)$ 的**复杂度**：
+## 主线与缺口（一屏）
 
-$$\mathrm{DEC}(q):\quad \text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists\,\mathcal L\ (q\times n,\ \operatorname{row}L_0\subseteq\operatorname{row}\mathcal L)\ \text{使 }(5a)\wedge(5b).$$
+$q1$ = 固定阶判定 $\mathrm{DEC}(q)$ 的复杂度：
 
-* 存在性刻画已由文献完成（Fernando 2026 两篇：阶谱、$q_0=\sum_j\eta_j$、构造、最小增广的完备族），
-  $(5a)$ 亦有显式通式与完备族——**不由本项目承担**；
-* 本项目已有的上界：$\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码）；
-* **缺口**：复杂度下界（或多项式算法）、G.1 编码规模三项、左指标划分的刻画。
+$$\mathrm{DEC}(q):\ \text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists\,\mathcal L\ (q\times n,\ \operatorname{row}L_0\subseteq\operatorname{row}\mathcal L)\ \text{使 }(5a)\wedge(5b).$$
 
-详见 [docs/05 Q1](../docs/05_open_questions.md)、$(5b)$ 总图 [inventory/5b_map.md](inventory/5b_map.md)。
+* 存在性刻画与 $(5a)$ 的通式/完备族：文献已解决（Fernando 2026 两篇），**不由本项目承担**；
+* 本项目上界：$\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码）；
+* 缺口：复杂度下界（或多项式算法）、G.1 编码规模三项、左指标划分的刻画。
 
-> 早期的 A2/A3 分解（固定 $S$ / 存在 $S$）是**上一版框架**；余留目录
-> `A2_fixedS`（已并入 [notes/A2_fixedS_README.md](notes/A2_fixedS_README.md)）、
-> `A3_basefamily/`、`B_bezout/` 作历史入口，结论以 `proof/` 为准。
+详见 [docs/05 Q1](../docs/05_open_questions.md)；$(5b)$ 工作总图在
+[archive/project_reports/5b_map.md](../archive/project_reports/5b_map.md)。
 
----
+## 索引与工具（不在 workspace）
 
-## 目录一览
+| 需要什么 | 去哪 |
+|---|---|
+| 命题索引（152 条，可 `--grep` 检索）| [tools/hygiene/claims.tsv](../tools/hygiene/claims.tsv)（`python tools/hygiene/claim_index.py --grep <词>`）|
+| 命题依赖关系表 | [proof/README.md](../proof/README.md) |
+| 已证命题 | [docs/02](../docs/02_theorems_proven.md) |
+| 被推翻的命题 | [proof/refuted/README.md](../proof/refuted/README.md) |
+| 历史工作笔记、专家复核记录、旧框架目录 | [archive/](../archive/) 下的 `workspace_notes/`、`expert_correspondence/`、`attempts_2026-10/` |
+| 流程复盘（重复研究） | [archive/process_logs/repeat_research_2026-11-02/](../archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md) |
 
-| 目录 | 类型 | 内容 | 状态 |
-|---|---|---|---|
-| [for_expert/](for_expert/README.md) | **对外** | 当前唯一对外文档 [01_problem_progress_requests.md](for_expert/01_problem_progress_requests.md)（自包含三段式）；旧版本在 [archive/](for_expert/archive/README.md) | 等专家回复 |
-| [kronecker/](kronecker/README.md) | 方向 | 观测器铅笔的 Kronecker 结构（B.6/B.7 的实验与总图）| 本轮活跃 |
-| [inventory/](inventory/README.md) | 索引 | [claims.tsv](inventory/claims.tsv)（152 条命题索引）、[5b_map.md](inventory/5b_map.md)、[inventory.tsv](inventory/inventory.tsv) | 维护中 |
-| [notes/](notes/README.md) | 笔记 | 支线 1–5、任务清单、项目梳理、给专家的中文问题清单（历史入口）| 历史 |
-| [process/](process/README.md) | 流程 | 重复研究复盘 | 已完成 |
-| [expert_review_2026-11-01/](expert_review_2026-11-01/README.md) | 记录 | **专家**对第一份报告的复核 | 归档 |
-| [expert_review_2026-11-02/](expert_review_2026-11-02/README.md) | 记录 | **专家** 2026-11-02 的四封复核（附一–附四）| 归档 |
-| [review_2026-11-01/](review_2026-11-01/README.md) | 记录 | **接手方**对交接文档的核对脚本与证据（非专家）| 归档 |
-| [lean/](lean/README.md) | 工具 | workspace 侧的 Lean 探针（3 个 `.lean`）| 备用 |
-| [q1_true/](q1_true/README.md) | 方向 | 证 $q1$ 为真（$\exists\mathbb R$-hard / NP-hard）：`attempts/` | 停滞（无候选归约）|
-| [q1_false/](q1_false/README.md) | 方向 | 证 $q1$ 为假（多项式算法）：`attempts/` + `tests/` | 停滞 |
-| [A3_basefamily/](A3_basefamily/README.md) | 历史 | 上一版框架的 A3（$\exists S$、$\pi_S$ 支配性）| 历史 |
-| [B_bezout/](B_bezout/README.md) | 历史 | 上一版框架的 Bézout 编码支线 | 历史 |
+## 放置规则（2026-11-02 起）
 
-> `expert_review_*` 与 `review_2026-11-01` 名字相近但内容不同：前者是**专家**的回复记录，
-> 后者是**我们**接手时对交接文档的核对（含 `check_*.py` 证据）。
+| 内容类型 | 去处 |
+|---|---|
+| 结论 / 引理（要给别人用的）| `docs/`（登记）+ `proof/<claim>/`（证明）|
+| 可复用工具、脚本 | `tools/<类别>/` |
+| 文献与阅读笔记 | `literature/` |
+| 独立成篇、有留存价值但不是结论 | `archive/<内容类>/` |
+| 无用 / 被取代 | `trash/`（登记后移入，不删除）|
 
-## 常用入口
-
-```bash
-python tools/hygiene/claim_index.py --grep "<命题形状词>"   # 先查有没有做过
-python tools/hygiene/claim_index.py --check                  # 索引是否最新
-python tools/hygiene/audit_layout.py                         # 布局/断链（0 issue 才干净）
-```
-
-## 清洁规则
-
-1. 根目录只放 `README.md`；其余文件进子目录（已把 `支1–5`、`TASKS`、`项目梳理`、
-   `questions_for_expert`、`A2_fixedS` 移入 `notes/`，链接已重写）；
-2. 目录名不用日期；对外文档序号命名 `NN_topic.md`，历史进 `for_expert/archive/`；
-3. 每目录一个 `README.md`；
-4. 新结论不进 `workspace/`，进 `proof/` + `docs/02`。
+`workspace/` 只留**正在推进的任务/目标**；任务结束后，其材料按上表分派出去。

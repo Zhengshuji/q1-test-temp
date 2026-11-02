@@ -76,7 +76,7 @@ python tools/p_algorithm/c197_P_witness.py --n 5
 | [t4b_infinite_divisors/](t4b_infinite_divisors/README.md) | 无穷初等因子全 1 次（B.7）| $(5b)$ 的离散化 |
 | [xw_decomposition/](xw_decomposition/README.md) | $E=W\oplus J$ 的投影与压缩（工具）| 记号与工具 |
 
-> **完整命题清单（含 docs/02、docs/03、ATTEMPTS）**见 `workspace/inventory/claims.tsv`，
+> **完整命题清单（含 docs/02、docs/03、ATTEMPTS）**见 `tools/hygiene/claims.tsv`，
 > 由 `python tools/hygiene/claim_index.py` 生成；检索用 `claim_index.py --grep <关键词>`。
 > **开工前先 grep 形状**（见 [CLAUDE.md](../CLAUDE.md) §7 第 22 条）。
 

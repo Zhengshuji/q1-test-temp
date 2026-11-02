@@ -3,7 +3,7 @@
 > **状态**：三条命题 [已证-纸面]（§2–§4），算法 [精确验证]（§6，可靠性交叉核对）。
 > **脚本**：[`tools/verification/bivector.py`](../../tools/verification/bivector.py)、
 > [`verify_bivector.py`](../../tools/verification/verify_bivector.py)、
-> [`c302_bivector_m5.py`](../../workspace/A3_basefamily/scripts/c302_bivector_m5.py)。
+> [`c302_bivector_m5.py`](../../archive/attempts_2026-10/A3_basefamily/scripts/c302_bivector_m5.py)。
 > **动机**：专家 2026-11-01 §5.3 —— 这是 $q1$ 的第一个真正非线性靶子；$r=1$ 时 Plücker 条件为空。
 
 ---
@@ -36,7 +36,7 @@ $\mathrm{Gr}(2,m)\subset\mathbb P^{N-1}$ 的维数是 $2m-4$。
 $m=3$ 时 $\dim\Lambda^2\mathbb C^3=3=\dim\mathrm{Gr}(2,3)+1$，且 $\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$ 是**整个**射影空间。
 故每个非零双向量都可分解。**等级**：[已证-纸面]。
 
-> 这条解释了 [c301](../../workspace/A3_basefamily/scripts/c301_g3_square.py) 的 $m=3$ 实例为什么测的是"可容许性"：
+> 这条解释了 [c301](../../archive/attempts_2026-10/A3_basefamily/scripts/c301_g3_square.py) 的 $m=3$ 实例为什么测的是"可容许性"：
 > 那里的 $D_{\rm adm}(K)=0$ 与可分解性无关（$K$ 里每个点都可分解）。
 
 ## 3. 命题 K2（$m=4$：$\ell\ge2$ 时恒真）
@@ -106,7 +106,7 @@ $$\boxed{\ \text{可分解点在，但参数在二次扩张里——所以"用�
 
 ```bash
 python tools/verification/verify_bivector.py
-python workspace/A3_basefamily/scripts/c302_bivector_m5.py
+python archive/attempts_2026-10/A3_basefamily/scripts/c302_bivector_m5.py
 ```
 
 ## 9. 与 $q1$ 的关系

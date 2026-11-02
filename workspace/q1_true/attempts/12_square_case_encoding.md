@@ -64,7 +64,7 @@ $g_1,g_2$ 为符号列，展开 $\det M(\lambda)$：
 
 ## 相关文件
 
-- 专家复核记录：[workspace/expert_review_2026-11-02/README.md](../../expert_review_2026-11-02/README.md)（§3、§5）
+- 专家复核记录：[archive/expert_correspondence/expert_review_2026-11-02/README.md](../../../archive/expert_correspondence/expert_review_2026-11-02/README.md)（§3、§5）
 - 文献笔记：[literature/notes/LIU_2026_SOF_EXISTS_R.md](../../../literature/notes/LIU_2026_SOF_EXISTS_R.md)、
   [LOFBERG_2026_SOF_NP_HARD.md](../../../literature/notes/LOFBERG_2026_SOF_NP_HARD.md)
 - 脚本：[tools/verification/square_gadget_degree.py](../../../tools/verification/square_gadget_degree.py)

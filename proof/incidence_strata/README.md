@@ -1238,7 +1238,7 @@ $$\boxed{\ \text{第二实例在 } q=4 \text{ 上对\textbf{所有} } S\subseteq
 
 而 $q=5$（$d=0$）时 $Z=0$，$(5a)(5b)$ 平凡成立 ⟹ **该实例的 $q_{\min}=5$**（在 $d=0$ 可接受的约定下）。
 
-> **2026-11-01 撤回（专家 Q1 确认）**：$q=5$ 时 $(5b)$ 在 $\lambda=1$ 失败（$e_1,\dots,e_4\in V$ 是 1-特征向量），故本实例**无解**，$q_{\min}=5$ 不成立。证书 [check_qmin5.py](../../workspace/review_2026-11-01/check_qmin5.py)；正确维度与商等价定理见 [v2 §2/§4](../../archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)。
+> **2026-11-01 撤回（专家 Q1 确认）**：$q=5$ 时 $(5b)$ 在 $\lambda=1$ 失败（$e_1,\dots,e_4\in V$ 是 1-特征向量），故本实例**无解**，$q_{\min}=5$ 不成立。证书 [check_qmin5.py](../../archive/proof_audits/review_2026-11-01/check_qmin5.py)；正确维度与商等价定理见 [v2 §2/§4](../../archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)。
 
 ### 32.5 仍未覆盖
 
@@ -1296,8 +1296,8 @@ $$\boxed{\ \text{谱可行}\iff a_0\notin\operatorname{span}\{a_1,\dots,a_d\}\ }
 ## 34. $\exists S$ 的形状：可行集是**构造集**（A3-3，2026-10-31；2026-11-01 降级）
 
 > **2026-11-01 更正**：本节原写"Zariski 开"，只能主张**构造集**（constructible，Chevalley）——
-> 投影不必开。见 [支2](../../workspace/notes/支2.md) §3 与 HANDOVER2 §3.2。另：本节"固定 $S$ 可行"
-> 一律应读作 **"$(S)$-可行"**（只查了谱条件；$(A)$ 是独立约束，见 [支1](../../workspace/notes/支1.md) §2）。
+> 投影不必开。见 [支2](../../archive/workspace_notes/支2.md) §3 与 HANDOVER2 §3.2。另：本节"固定 $S$ 可行"
+> 一律应读作 **"$(S)$-可行"**（只查了谱条件；$(A)$ 是独立约束，见 [支1](../../archive/workspace_notes/支1.md) §2）。
 
 ### 34.1 结构结论
 
@@ -1386,7 +1386,7 @@ $$t=m-r\iff v-s=(h-s)-(d-s)\iff \boxed{q=w-h+v-s}$$
 **只有一个 $q$ 满足**（对给定 $s$）。其它 $q$ 上 $P_H$ 的列数与 $m$ 不符，判据要退回"gcd of minors"
 （`feasible_by_minors`）。这是 §33 的**适用域**，之前没写清楚。
 
-### 36.2 随机搜索（`workspace/A3_basefamily/scripts/c297`）
+### 36.2 随机搜索（`archive/attempts_2026-10/A3_basefamily/scripts/c297`）
 
 $n\in\{6,7,8\}$、$p\in\{1,2\}$、随机稀疏整数 $A$，取平衡 $q$、$s=1$、扫 $\operatorname{Gr}(1,D)$ 的格点：
 
@@ -1418,7 +1418,7 @@ $$\boxed{\ \text{第一个混合实例：}n=7,\ p=2,\ w=5,\ h=4,\ b=2,\ \dim D=3
 
 ### 37.1 错在哪
 
-§33 写的是"谱可行 $\iff a_0\notin\operatorname{span}\{a_j\}$"。**端到端检验（`workspace/A3_basefamily/scripts/c298`）证明这不够**：
+§33 写的是"谱可行 $\iff a_0\notin\operatorname{span}\{a_j\}$"。**端到端检验（`archive/attempts_2026-10/A3_basefamily/scripts/c298`）证明这不够**：
 
 在第一个混合实例上，判据说 3 个 $S$ 可行，但把解出的 $u$ 造回 $U$ 后，**独立检验 $(A)$ 与 $(S)$ 全部失败**。
 
@@ -1435,7 +1435,7 @@ $$\boxed{\ \text{可行}\iff\exists u\in K\setminus (G/S):\ \langle a_0,u\rangle
 ### 37.3 为什么之前没发现
 
 - `c293`（A3-2 的扫描）用的是**直接枚举 $U$ + `spectral_gcd`**——它把 $U\cap G=S$ 作为枚举约束，所以**没出错**；
-- `workspace/A3_basefamily/scripts/c296`/`workspace/A3_basefamily/scripts/c297` 用系数判据只判"存在常数 $q_U$"，**漏了另一条约束**——端到端检验才发现。
+- `archive/attempts_2026-10/A3_basefamily/scripts/c296`/`archive/attempts_2026-10/A3_basefamily/scripts/c297` 用系数判据只判"存在常数 $q_U$"，**漏了另一条约束**——端到端检验才发现。
 
 ### 37.4 影响
 
@@ -1503,7 +1503,7 @@ $$\boxed{\ \text{正确判据}=\gcd\ \text{of all }(r+t)\text{-minors（§27 的
 **这是 §33–§38 那串错误的又一个来源**，与可分解性（QA25）**独立**。
 
 **adapted basis**：`coeff_of_S.adapted_basis` 已验证（c282 上 $T^{-1}(H/S)=\operatorname{span}(e_1..e_m)$ ✓，
-脚本 `workspace/A3_basefamily/scripts/verify_adapted_basis.py`）。
+脚本 `archive/attempts_2026-10/A3_basefamily/scripts/verify_adapted_basis.py`）。
 
 ---
 
@@ -1516,7 +1516,7 @@ $$\boxed{\ r+t=w-q+v-2s,\qquad r+t=w-s\iff q=t\ }$$
 （**不是** $q\le t$，也不是 $r+t=m$。**2026-11-01 更正**：原文写"$r+t=w-q$"是笔误——
 c282 上 $r=1,t=3$，$r+t=4$ 而 $w-q=2$；见 HANDOVER2 §3.1。）
 
-### 40.2 机器验证（`workspace/A3_basefamily/scripts/verify_square_case.py`）
+### 40.2 机器验证（`archive/attempts_2026-10/A3_basefamily/scripts/verify_square_case.py`）
 
 | 实例 | $q$ | $s$ | 方阵? | $T^{-1}(H/S)$ | 换基缩放恒等式 |
 |---|---|---|---|---|---|
@@ -1556,7 +1556,7 @@ $$\det\big[U\mid P(\lambda)\big]=\pm\sum_{j=0}^{\deg}\lambda^j\,\langle a_j,u\ra
 其中 $a_j$ 由 `coeff_space.coeff_forms([P0,P1], w-s, 1)` 给出；$\pm$ 是**整体的符号约定**
 （列序/Plücker 记号的顺序），与"是否为零/是否为非零常数"无关。
 
-### 41.2 机器验证（`workspace/A3_basefamily/scripts/verify_det_identity.py`）
+### 41.2 机器验证（`archive/attempts_2026-10/A3_basefamily/scripts/verify_det_identity.py`）
 
 | 实例 | $q$ | $s$ | $w-s$ | $r$ | $t$ | 方阵 | 逐系数恒等 |
 |---|---|---|---|---|---|---|---|
@@ -1580,7 +1580,7 @@ $\det[U\mid P]$ 的列序与 `coeff_forms` 遍历 Plücker 坐标的次序共同
 
 ### 41.5 $r\ge2$：R17（$q=2$、$s=2$，$r=2$、$t=2$、$w-s=4$）的验证
 
-`workspace/A3_basefamily/scripts/verify_det_identity_r2.py`：
+`archive/attempts_2026-10/A3_basefamily/scripts/verify_det_identity_r2.py`：
 
 1. 用**坐标子空间** $U=\operatorname{span}(e_{i_1},e_{i_2})$ 定出每个 Plücker 坐标的符号：
    6 个坐标里 4 个给 $+1$、2 个**恒为零**（无关紧要）⟹ 全部 $+1$ ✓
@@ -1599,7 +1599,7 @@ $$\boxed{\ \text{逐系数恒等：}\mathbf{8/8}\ }$$
 
 ### 41.7 $r=3$：验证通过 + 符号是**逐坐标**的
 
-`workspace/A3_basefamily/scripts/verify_det_identity_r3.py`（需要 $p\ge3$，因为 $r\le w-v\le p$）：
+`archive/attempts_2026-10/A3_basefamily/scripts/verify_det_identity_r3.py`（需要 $p\ge3$，因为 $r\le w-v\le p$）：
 
 | 实例 | $n$ | $p$ | $s$ | $w-s$ | $r$ | $t$ | $q$ | 符号 | 逐系数恒等 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1625,7 +1625,7 @@ $$r=d-s=w-q-s\ \le\ w-v\ \le\ p,$$
 
 ### 41.9 判据（不只是恒等式）的验证：方阵、$r=1$
 
-`workspace/A3_basefamily/scripts/verify_criterion_square_r1.py` 同时检查**直接侧**与**判据侧**
+`archive/attempts_2026-10/A3_basefamily/scripts/verify_criterion_square_r1.py` 同时检查**直接侧**与**判据侧**
 （含可容许性 $T_S\subseteq U$、$U\notin G/S$）：
 
 | 实例 | 可容许 $u$ | 直接可行 | 判据可行 | 不一致 |

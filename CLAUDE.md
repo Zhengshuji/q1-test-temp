@@ -14,7 +14,7 @@
 |---|---|---|
 | 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/attempts/NN_*.md` 每条路线一篇开发日志 |
 | 2 | **建立在坚实基础上** | `docs/` 只放**纸面证明或 Lean** 的命题（§4 验证分级）；`proof/<claim>/` 一命题一目录，附 `verify.py`；`[精确验证]` 与 `[已证]` 严格区分 |
-| 3 | **不重复已完成的研究** | `ATTEMPTS.md` 总表（约 30 条路线 + 状态）；`archive/framework_map/`（旧框架结论现状）；§10.3 已死路线；`workspace/inventory/inventory.tsv`（885 文件总清单）|
+| 3 | **不重复已完成的研究** | `ATTEMPTS.md` 总表（约 30 条路线 + 状态）；`archive/framework_map/`（旧框架结论现状）；§10.3 已死路线；`archive/data/inventory.tsv`（885 文件总清单）|
 | 4 | **不重复过去的错误** | §7 纪律 **20 条** + §10 教训速查（**15 条禁区** / 7 条有效做法）；被推翻的命题进 `proof/refuted/` 而不是删掉 |
 | 5 | **查找文件方便快捷** | 固定目录语义（§2）；`inventory.tsv` 一行一文件（路径/大小/类型/标题）；`tools/hygiene/audit_layout.py` 保证不断链；`git log` 可回溯任何版本 |
 
@@ -187,8 +187,8 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 17. **开工先读全档案**：`CLAUDE → README → STATUS → ATTEMPTS → proof/README.md（命题关系表）→
     需要的那几个 proof/*/README.md` → `archive/expert_correspondence/expert_qa_*/REPLY` →
     `workspace/*/attempts/`。**不许凭摘要或记忆动手**（本项目已因此重复劳动三次；
-    2026-11-02 那次的复盘见 [workspace/process/repeat_research_postmortem_2026-11-02.md](workspace/process/repeat_research_postmortem_2026-11-02.md)）。
-    完整命题清单：`workspace/inventory/claims.tsv`，检索用
+    2026-11-02 那次的复盘见 [archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md](archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md)）。
+    完整命题清单：`tools/hygiene/claims.tsv`，检索用
     `python tools/hygiene/claim_index.py --grep <关键词>`。
 18. **实验永远不能替代证明**。任何 `[精确验证]`/`[数值]` 结论都必须**在同一处写明缺什么证明**；
     对 $q1$ 的最终结论（无论真假）**必须**是纸面证明或 Lean 检查，实验只用于**筛假**和**找方向**。

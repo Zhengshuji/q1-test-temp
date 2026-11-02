@@ -4,7 +4,7 @@
 里早已有 $(5a)$ 的三等价形式、$LA=\\Lambda L+G_0C+G_1CA$ 的 Lean 证明、以及 $P=(\\lambda I-\\Lambda)H$，
 但没有人（包括我）在读 `STATUS.md` / `ATTEMPTS.md` 时看到它们，于是重复推导 + 重复形式化。
 
-本脚本把四类来源抽成一张表（`workspace/inventory/claims.tsv`）：
+本脚本把四类来源抽成一张表（`tools/hygiene/claims.tsv`）：
 
   1. `proof/<claim>/README.md` 的标题行与"状态"行；
   2. `docs/02_theorems_proven.md` 的编号命题（`**A.1 …**` 之类）；
@@ -25,7 +25,7 @@ import time
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(_HERE))
-OUT = os.path.join(ROOT, 'workspace', 'inventory', 'claims.tsv')
+OUT = os.path.join(ROOT, 'tools', 'hygiene', 'claims.tsv')
 
 
 def _first_match(lines, pattern):

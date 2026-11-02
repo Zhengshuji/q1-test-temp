@@ -59,7 +59,7 @@
 ## 相关文件
 
 - [docs/05](../../../docs/05_open_questions.md) Q1（含专家四条补充）
-- [workspace/expert_review_2026-11-01/README.md](../../expert_review_2026-11-01/README.md) §6
+- [archive/expert_correspondence/expert_review_2026-11-01/README.md](../../../archive/expert_correspondence/expert_review_2026-11-01/README.md) §6
 - [proof/p_is_polynomial/](../../../proof/p_is_polynomial/)（$P$ 的递归与下界）
 - [literature/notes/LIU_2026_SOF_EXISTS_R.md](../../../literature/notes/LIU_2026_SOF_EXISTS_R.md)
 

@@ -1,7 +1,7 @@
 # 项目现状（一页纸）
 
-> **完整命题清单**：`workspace/inventory/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
-> $(5b)$ 工作总图：`workspace/inventory/5b_map.md`；重复研究复盘：`workspace/process/repeat_research_postmortem_2026-11-02.md`。
+> **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
+> $(5b)$ 工作总图：`archive/project_reports/5b_map.md`；重复研究复盘：`archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md`。
 >
 > ## 框架更正（2026-11-02 晚·第三轮）：$(5a)$ 已由文献解决，DEC 在"完备增广族"上
 >
@@ -56,7 +56,7 @@
 > ## 最新：专家复核（2026-11-01）与下一周期计划
 
 > 专家对 [REPORT_2026-11-01_EN.md](workspace/for_expert/archive/REPORT_2026-11-01_EN.md) 给了完整回复，记录在
-> [workspace/expert_review_2026-11-01/README.md](workspace/expert_review_2026-11-01/README.md)。要点：
+> [archive/expert_correspondence/expert_review_2026-11-01/README.md](archive/expert_correspondence/expert_review_2026-11-01/README.md)。要点：
 >
 > 1. **方向认可**；措辞改为"刻画由文献完成，剩余主要问题是**该刻画导出的固定阶可行性问题的复杂度**"。
 > 2. **目标类 = $\exists\mathbb R$-completeness**（不是 NP-hardness 本身）。G.1 需补**编码规模三项**。
@@ -74,10 +74,10 @@
 > 最后更新：2026-11-01。规范见 [CLAUDE.md](CLAUDE.md)，入口见 [README.md](README.md)；**交接已归档，见 [HANDOVER_2026-11-01](archive/handovers/HANDOVER_2026-11-01.md)**。
 
 
-> **2026-11-01 更新（A3 阶段）**：见 [workspace/A3_basefamily/README.md](workspace/A3_basefamily/README.md)。
+> **2026-11-01 更新（A3 阶段）**：见 [archive/attempts_2026-10/A3_basefamily/README.md](archive/attempts_2026-10/A3_basefamily/README.md)。
 > - **A3 主线**：`q1 = A2（固定 S）+ A3（∃S）`；A2 已基本收尾，A3 是唯一实质空白。
 > - **唯一可信的 A3 结论**：第二实例在 $q\le4$ 上无可行 $S$ ⟹ $q_{\min}=5$（用**直接枚举 + spectral_gcd** 得到）。
-> - **2026-11-01 撤回（专家 Q1 确认）**：上一条的 $q_{\min}=5$ **不成立**——该实例对任意 $\mathcal L$ 在 $\lambda=1$ 处 $(5b)$ 失败，$q_{\min}=\infty$。证书 [check_qmin5.py](workspace/review_2026-11-01/check_qmin5.py)；证明与维度更正见 [v2 §4](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)。
+> - **2026-11-01 撤回（专家 Q1 确认）**：上一条的 $q_{\min}=5$ **不成立**——该实例对任意 $\mathcal L$ 在 $\lambda=1$ 处 $(5b)$ 失败，$q_{\min}=\infty$。证书 [check_qmin5.py](archive/proof_audits/review_2026-11-01/check_qmin5.py)；证明与维度更正见 [v2 §4](archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)。
 > - **已撤回**：系数判据 $a_0\notin\operatorname{span}\{a_j\}$（缺可分解性，即 G3）；"可行 $S$ 集是 Zariski 开"（只能主张 constructible）。
 > - **中心问题**：在 $\mathrm{DEC}(q)$ 的 $K_S$ 上是否总有 $D(K_S)=K_S$（= G3 是否自动成立）。
 > - **工作路径约定**（2026-11-01）：`workspace/` 是工作路径（WIP 脚本、任务笔记），`proof/` 等是归档（只在验证后写入）。
@@ -95,9 +95,9 @@
 > 4. **G3 在 $q=t,r=2$ 域重做**（专家任务 3）：R17 $q=2$（$s=2$，12 个 $S$、60 个可容许 $U$）上
 >    **$\dim K=1\text{–}2$ 而 $\dim D_{\rm adm}(K)=0$** ⟹ 均匀条件 $D(K)=K$ **在 $q=t$ 域也不成立**；
 >    但 $a_0|_K=0$ 全部 12 例 ⟹ **无假阳性**；C1（系数路径）与直接 $\det$ 与 `check_Z` 三路**完全一致**
->    （60 个 $U$ / 24 个交叉核对）。脚本 [c301](workspace/A3_basefamily/scripts/c301_g3_square.py)。
+>    （60 个 $U$ / 24 个交叉核对）。脚本 [c301](archive/attempts_2026-10/A3_basefamily/scripts/c301_g3_square.py)。
 >    ⟹ HANDOVER v2 §6 开放问题 2（"$q=t$ 且 $r\ge2$ 时 $D(K)=K$ 是否成立"）**答：否**（但不产生假阳性）。
->    **注**：handover 已归档，**不再修改**；该条只记在这里与 [TASKS](workspace/notes/TASKS.md)，handover 里仍写"无证据"。
+>    **注**：handover 已归档，**不再修改**；该条只记在这里与 [TASKS](archive/workspace_notes/TASKS.md)，handover 里仍写"无证据"。
 >
 > **仍未做**：专家任务 4（$r=2$ 的双向量问题：$\Lambda^2E$ 的线性截面何时含可分解元）、任务 5（硬度归约）；
 > `audit_escapes`（把 A2 的转义损坏做成闸门，见 §5 的说明）。
@@ -294,7 +294,7 @@ $$\text{判定 }(\rho,c)\ \text{是否可达（即 }(5b)\text{ 是否可满足�
 | 逐层判据 #2 | $c_0=1$、$\rho=d$：**循环向量判据**（可行 $\iff v_W$ 是 $T_W$ 的循环向量）| [proof/cyclic_vector_criterion/](proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）|
 | 路线总表 | **约 30 条**历史路线 + 三个降落点（重建版）| [archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md](archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md)|
 | 地板测量 | $\rho^*$ 与 $\rho_{ci}$ 的 gap 分布 $\{0{:}7,1{:}8,2{:}1\}$（$d\le3$）| [archive/attempts_2026-10/q1_false/08_floor_gap.md](archive/attempts_2026-10/q1_false/08_floor_gap.md)|
-| 全项目审计 | 885 文件的逐目录审计与清单 | [workspace/inventory/AUDIT_2026-10-27.md](workspace/inventory/AUDIT_2026-10-27.md)|
+| 全项目审计 | 885 文件的逐目录审计与清单 | [archive/process_logs/AUDIT_2026-10-27.md](archive/process_logs/AUDIT_2026-10-27.md)|
 | $(2,1)$ 层 | 子式次数 $\le(2,2)$ [已证]；"有公根"的 $\tau$ 集闭 [已证]；**固定 $(\mathcal U,\mathcal H)$ 时该层已完全可判**（$w\ne0$：坏集仿射；$w=0$：恒不可行）；还需模 $B$ 的特征方向（定理 11.1-更正版）⟹ 该层稀有（随机 0/216）；必要条件之一；猜想 11.4 已被证伪（$\dim$ 比较是真判据） | [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §9 |
 | Q5 否决 | "可控性"刻画 $(5b)\iff$ 可控**是错的**（输入 $\beta(\mathcal H)\subseteq B$ 恒为零）；层判据只走铅笔形式 | [proof/controllability_equivalence/](proof/controllability_equivalence/theorem.md) §8 |
 | $(k,1)$ 判定 | **Bézout 线性化**：层可行 $\iff$ 某个极大子式在 $\mathcal A$ 上不恒为零（系数比较）——引理 17.2 的 **m=2 已证**（rank = D+max deg +1）；m≥3 缺 syzygy 计算| [proof/rho1_layer/theorem.md](proof/rho1_layer/theorem.md) §17 |
