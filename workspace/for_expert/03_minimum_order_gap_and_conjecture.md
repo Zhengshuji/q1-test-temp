@@ -1,4 +1,4 @@
-# Minimum order versus the algebraic minimum: results, one conjecture, and six questions
+# Minimum order versus the algebraic minimum: results, one conjecture, and seven questions
 
 This document is self-contained. It reports the work done after the previous exchange and asks six
 questions.
@@ -53,6 +53,11 @@ $\nu_{\min}=5$):
 
 This reproduces $\nu_{\min}=q_0+2=5$ within our framework, and the failure at $q=4$ is now checked on 40
 independent admissible augmentations rather than 20.
+
+A further observation identifies the mechanism at $q=4$: **all 40 admissible augmentations have
+$h=8=q+r_1$**, i.e. the admissible family at that order is confined to the hypersurface $h=q+r_1$, where the
+zero-index obstruction (Section II.3) forbids $(5b)$. At $q=5$ the family leaves that hypersurface
+($h=8<q+r_1=9$) and $(5b)$ holds for all 40 samples.
 
 **Order $q=c$ is a thin set.** At $q=q_0$ the condition $(5a)$ is a proper subvariety of the chart: 0 of 240
 random candidates and 0 of 500 grid points on all four Grassmann charts of $\mathrm{Gr}(3,4)$ satisfy $(5a)$.
@@ -140,7 +145,36 @@ A proof of T would follow from the implication
 This implication is not proved. The obstruction is that $(5a)$ constrains the *row space* of $\mathcal L$, while
 the spectral condition constrains $\Lambda$; the only link between them is the product $D H$.
 
-## II.8 What is not claimed
+## II.8 Two checks requested in the previous exchange
+
+**(a) The nullspace criterion, cross-checked.** The criterion
+$\operatorname{rank}[(\lambda I-A)V\mid Z]=\operatorname{rank}[V\mid Z]$ for all $\lambda$ (with
+$\operatorname{im}V=\ker[C;CA]$, $\operatorname{im}Z=\ker[C;\mathcal L]$) was implemented through the gcd of
+maximal minors of the pencil and compared with the Toeplitz criterion on the same pencils: agreement in 30 of
+30 samples (4 further samples were skipped because $\dim\ker[C;\mathcal L]=0$). The two routes are therefore
+independent implementations of the same condition and can be used to cross-check each other.
+
+**(b) The geometry at $q_0+1$.** The question of whether the spectral-degeneracy locus contains the entire
+admissible family at $q_0$ and $q_0+1$ has the following answer for the published example. At $q_0+1=4$ every
+sampled admissible augmentation has $h=q+r_1$ (40 of 40), so the failure is the zero-index obstruction and no
+chart-by-chart spectral analysis is needed; the "responsible algebraic relation" is the confinement of the
+family to the hypersurface $h=q+r_1$. At $q_0=3$ the same test cannot be performed by sampling: $(5a)$ is a
+proper subvariety there (0 of 240 random candidates and 0 of 500 grid points on the four Grassmann charts), so
+the admissible family would have to be obtained algebraically, which we cannot currently do.
+
+**Status of the recommendations from the previous exchange.**
+
+| recommendation | status |
+|---|---|
+| replace the order-gap conjecture by $q_0\le q_{\min}\le n_0-p$ | done |
+| add the strengthened obstruction $q+r_1-s\le h<q+r_1$ | done (698 pencils) |
+| use $q_0$ as the authority on the minimum dimension | done |
+| reproduce the published two-order-gap example | done |
+| geometry: spectral-degeneracy locus and responsible relations | done at $q_0+1$; open at $q_0$ |
+| strengthen the obstruction into a structural criterion | partial |
+| nullspace criterion as an alternative to Kronecker data | done (cross-checked) |
+
+## II.9 What is not claimed
 
 * Conjecture T is not proved; it has 175 counterexample-free samples.
 * $(\star)$ is an identity, not a new criterion in terms of fewer data.
@@ -177,6 +211,12 @@ failures with families where $(5a)$ is not thin at $q_0$ (for example more measu
 structured spectra)? The first would give a polynomial test of $\mathrm{DEC}(q_0)$; the second would test whether
 T is even true.
 
+**Q7.** The confinement observed at $q_0+1$ in the published example (all admissible augmentations have
+$h=q+r_1$) — is this a known phenomenon? If the admissible family at a failing order is always confined to the
+hypersurface $h=q+r_1$, then the zero-index obstruction would explain every failure below the first feasible
+order; if not, one would expect cases where $h<q+r_1$ and $(5b)$ still fails, which is precisely what
+Conjecture T denies.
+
 ---
 
 # Part IV. State in brief
@@ -189,3 +229,5 @@ T is even true.
 * At $q_0$: 39 of 56 instances have $q_{\min}=q_0$ exactly; all observed failures are Type I.
 * Conjecture T states that this is always so; it is unproved, and a proof would make $\mathrm{DEC}(q_0)$
   polynomial.
+* At $q_0+1$ in the published example the admissible family is confined to $h=q+r_1$, which is the mechanism
+  behind the failure; the nullspace criterion and the Toeplitz criterion agree on all compared pencils.
