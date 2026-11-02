@@ -121,6 +121,12 @@ $\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$ 得 $\sum\varepsilon=\operator
 **$(5b)$ 是一个关于可控性指标之和的离散条件**。
 位置：[literature/notes/FERNANDO_2026_BEYOND_DL.md](../literature/notes/FERNANDO_2026_BEYOND_DL.md) §4。
 
+**B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=[\lambda\mathcal L-\mathcal LA;CA;C]$ 有 $2p-r_1$ 个零左指标，非零左指标个数为 $q+r_1-h$；因此
+$$(5b)\ \Longrightarrow\ h<q+r_1 .$$
+*证明*：常值左零向量满足 $\varphi_1\mathcal L=0$（$\mathcal L$ 行满秩 ⟹ $\varphi_1=0$）与 $(\varphi_2,\varphi_3)\in\ker_{\rm left}[CA;C]$（维数 $2p-r_1$）；这些恰是零指标。若 $h\ge q+r_1$ 则无非零左指标，$\sum\varepsilon=0$，由 B.8 得 $d_{\rm fin}=s>0$，$(5b)$ 失败。
+*等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）。
+*位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
+
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。

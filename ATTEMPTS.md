@@ -15,6 +15,7 @@
 | WP2-1 | P1 §V 最小增广族的实现 | [workspace/augmentation_family/attempts/01_p1_family.md](workspace/augmentation_family/attempts/01_p1_family.md) | 完成（实现）| 任意阶 $q$ 的族生成器；盲抽 $\Theta$ 命中 $(5a)$ 35/306（抽样效率）；$q_0$ 上未找到 $(5b)$ 点 |
 | WP2-2 | $(5a)$ 可行集内的构造式抽样 | [workspace/augmentation_family/attempts/02_omega_construct.md](workspace/augmentation_family/attempts/02_omega_construct.md) | 完成（实验）| 12 实例/1172 合法样本/78 个 $(5b)$ 成立；精确 $q_{\min}=3$（5/1000）与 $5$（6/1001）；闭包维数可严格大于 $\Sigma\eta_j$（待核）|
 | WP2-3 | 功能可观测性与 $q_{\min}$ 规律 | [workspace/augmentation_family/attempts/03_functional_observability.md](workspace/augmentation_family/attempts/03_functional_observability.md) | 完成（实验 + 更正）| 上轮"未找到"的真因：实例大多不功能可观测（观测器不存在）；可观测实例上 $q_{\min}=$ 闭包 $+1$（8/8，**猜想**；若真则 $q1\in P$）|
+| WP2-4 | 闭包处 $(5b)$ 的可计算条件 | [workspace/augmentation_family/attempts/04_zero_left_indices.md](workspace/augmentation_family/attempts/04_zero_left_indices.md) | 完成（命题 B.9）| 零左指标 $=2p-r_1$、非零 $=q+r_1-h$ ⟹ $(5b)\Rightarrow h<q+r_1$；56 实例中 16 个失败全部被解释 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

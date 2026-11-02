@@ -50,6 +50,19 @@ $$q_{\min}=\text{闭包}+1\quad(6/6,\ 10/10\ \text{见证})$$
 > [proof/refuted/C1_closure_plus_one.md](../../proof/refuted/C1_closure_plus_one.md)）。
 > 幸存：$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$（54/56 可观测实例，未证）。
 
+## 闭包处 $(5b)$ 的可计算条件：B.9（第 4 步）
+
+$q=\mathrm{cl}$ 时 $(5a)$ 解唯一，故该处 $(5b)$ 是结构问题。交叉表（
+[closure_feasibility.py](../../tools/verification/closure_feasibility.py)）显示 $m=q+2p-h=0$ 的实例全失败；
+由此得
+
+$$\text{零左指标}=2p-r_1,\qquad \text{非零左指标}=q+r_1-h,\qquad
+\boxed{(5b)\Rightarrow h<q+r_1}$$
+
+**已证**（[proof/left_index_count](../../proof/left_index_count/README.md)，用 B.6+B.8）+ **验证 56/56**；
+样本里 16 个失败**全部**由它解释。见
+[attempts/04_zero_left_indices.md](attempts/04_zero_left_indices.md)。
+
 ## 未做（下一步）
 
 1. **不可约性**：把 $(A)$ 写成 $\Theta$ 的多项式方程组，问其零集是否不可约（小 $n$ 上可用
