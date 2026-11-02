@@ -20,7 +20,7 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 | 编号 | 任务 | 为什么 | 现状 | 下一步 | 产物 |
 |---|---|---|---|---|---|
 | **A3-1** | $a_j(S)$ 对 $S$ 的显式依赖 | — | ✅ **完成**：$a_j$ 由 $P$ 的 $H/S$ 行直接给出（A2 §33），80 个 $U$ 上 0 不一致 | 写出 $T_S,B_S,I_\lambda$ 关于 $S\in\operatorname{Gr}(s,D)$ 的公式，再算 $a_j(S)$ | `workspace/A3_basefamily/` |
-| **A3-2** | $\pi_S$ 的支配性 | 若 $\pi_S$ 支配，则"一般 $S$ 可行"⟹ 只需检验一个 $S$ | **首例**：第二实例 $q\le4$ 全不可行、$q_{\min}=5$（A2 §32；**2026-11-01 撤回：实例无解**，见 [v2 §4](../archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)）| 首选**显式有理截面**；否则 Jacobian 判据（专家 QA22 §3.3）| 同上 |
+| **A3-2** | $\pi_S$ 的支配性 | 若 $\pi_S$ 支配，则"一般 $S$ 可行"⟹ 只需检验一个 $S$ | **首例**：第二实例 $q\le4$ 全不可行、$q_{\min}=5$（A2 §32；**2026-11-01 撤回：实例无解**，见 [v2 §4](../../archive/expert_correspondence/REPORT_FOR_EXPERT_2026-11-01_v2_EN.md)）| 首选**显式有理截面**；否则 Jacobian 判据（专家 QA22 §3.3）| 同上 |
 | **A3-3** | $\exists S$ 的判定复杂度 | 这是 $q1$ 的实质 | **现在可做**（QA24 Q4）：用 Bézout 证书编码 minors-gcd | 先做小例子：$s=1$、$d$ 小，看是否是线性/半代数约束 | 同上 |
 | **A3-4a** | 基无关的有限编码：$\exists Z$，$a_0(Z)\ne0$、$a_j(Z)=0$ | 给复杂度分析一个明确靶子 | ✅ 形式已写（A2 §35）；去基化的 $a_j$ 待实现 |
 | **A3-4b** | 系数空间版（需 $S$-统一 frame） | 更强但更难 | 待 A3-1 | 写完 A3-1 后自然得到 | `proof/PCC/README.md` 的 Q-A |
@@ -68,7 +68,7 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 
 ## 7. 已死/停滞（不要重走）
 
-见 [`ATTEMPTS.md`](../ATTEMPTS.md) 与 [`q1_true/attempts/`](q1_true/attempts/)、[`q1_false/attempts/`](q1_false/attempts/)。
+见 [`ATTEMPTS.md`](../../ATTEMPTS.md) 与 [`q1_true/attempts/`](../q1_true/attempts)、[`q1_false/attempts/`](../q1_false/attempts)。
 
 ---
 
@@ -92,9 +92,9 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 >   $\dim K=1\text{–}2$ 而 $\dim D_{\rm adm}(K)=0$ ⟹ $D(K)\ne K$ **在 $q=t$ 域也发生**；
 >   但 $a_0|_K=0$ 全部 12 例 ⟹ **无假阳性**。三路一致（系数 / 直接 det / `check_Z`）。
 >   ⟹ 均匀条件 $D(K)=K$ 是**假的**；专家 §2.4 的逐 $a_0$ 条件 $a_0|_D\ne0\iff a_0|_K\ne0$ 在这 12 例上**未被违反**。
->   脚本 [c301_g3_square.py](A3_basefamily/scripts/c301_g3_square.py)；验收：精确（不是 Lean）。
+>   脚本 [c301_g3_square.py](../A3_basefamily/scripts/c301_g3_square.py)；验收：精确（不是 Lean）。
 > - **A-2 的补充**：商等价定理（铅笔秩 $=r+t$）已写成独立命题并证明，
->   [proof/quotient_equivalence](../proof/quotient_equivalence/README.md)（[已证-纸面] + 精确验证）。
+>   [proof/quotient_equivalence](../../proof/quotient_equivalence/README.md)（[已证-纸面] + 精确验证）。
 > - **A-1 的域**：`coeff_of_S.py` 现在有 `coeff_forms_full`（仅 $q=t$）与 `coeff_forms_balanced`（仅 $m=r+t$），
 >   域断言齐全；旧的"活版本"只是在 $m=r+t$ 域内自洽，**不是**铅笔行列式。
 
@@ -130,6 +130,6 @@ $$\mathrm{DEC}(q)\in\exists\mathbb R\ \text{（已知，上界）};\qquad \text{
 
 | ID | 任务 |
 |---|---|
-| **E-1** | Smith/Hermite 与 adapted basis | ✅ **分支4 完成**：文献笔记 + adapted basis 验证 + 适用条件 $q=t$ + 恒等式（$r\le3$，8/8）；总结见 [BRANCH4_SUMMARY](A3_basefamily/BRANCH4_SUMMARY.md) |
+| **E-1** | Smith/Hermite 与 adapted basis | ✅ **分支4 完成**：文献笔记 + adapted basis 验证 + 适用条件 $q=t$ + 恒等式（$r\le3$，8/8）；总结见 [BRANCH4_SUMMARY](../A3_basefamily/BRANCH4_SUMMARY.md) |
 | **E-2** | 斜 pencil 的 Kronecker 标准形 | ⬜ 未开始 |
 

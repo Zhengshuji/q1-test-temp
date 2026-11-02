@@ -97,7 +97,7 @@
 >    但 $a_0|_K=0$ 全部 12 例 ⟹ **无假阳性**；C1（系数路径）与直接 $\det$ 与 `check_Z` 三路**完全一致**
 >    （60 个 $U$ / 24 个交叉核对）。脚本 [c301](workspace/A3_basefamily/scripts/c301_g3_square.py)。
 >    ⟹ HANDOVER v2 §6 开放问题 2（"$q=t$ 且 $r\ge2$ 时 $D(K)=K$ 是否成立"）**答：否**（但不产生假阳性）。
->    **注**：handover 已归档，**不再修改**；该条只记在这里与 [TASKS](workspace/TASKS.md)，handover 里仍写"无证据"。
+>    **注**：handover 已归档，**不再修改**；该条只记在这里与 [TASKS](workspace/notes/TASKS.md)，handover 里仍写"无证据"。
 >
 > **仍未做**：专家任务 4（$r=2$ 的双向量问题：$\Lambda^2E$ 的线性截面何时含可分解元）、任务 5（硬度归约）；
 > `audit_escapes`（把 A2 的转义损坏做成闸门，见 §5 的说明）。

@@ -7,7 +7,7 @@
 
 $$q1\ =\ \mathbf{A2}\ +\ \mathbf{A3}$$
 
-而 A2（固定 $S$）在 $r=2$ 上已坍缩为线性代数（见 [A2_fixedS/](../A2_fixedS/README.md)）。所以：
+而 A2（固定 $S$）在 $r=2$ 上已坍缩为线性代数（见 [A2_fixedS/](../notes/A2_fixedS_README.md)）。所以：
 
 > **2026-11-01 更正**：这里的"线性代数"只指 **C2 线性松弛**（$a_0|_K\ne0$），它**只必要**；
 > 精确判据还要求 $p_U$ **可分解**、$U$ **可容许**。$q=t,r=2$ 上 $\dim K\ne0$ 而 $\dim D_{\rm adm}=0$
@@ -24,7 +24,7 @@ $$\boxed{\ q1\ \text{的复杂度}\ =\ \exists S\ \text{的复杂度}\ }$$
 - 派生量：$T_S=(A(S)+S)/S$、$B_S=G/S$、$I_\lambda=\operatorname{im}P(\lambda)\cap(H/S)$；
 - 判据：**C1（精确）** $=\exists$ 可容许 $U$、$p_U$ 可分解、$p_U\in K$、$a_0(p_U)\ne0$；
   **C2（松弛，只必要）** $=a_0|_K\ne0$。$r=2$ 时 C1 的"可分解"是**斜对称矩阵秩 $\le2$**（$m=3$ 时自动成立、$m\ge4$ 起是真约束）。
-  **切勿**把 C2 当 C1 用（2026-11-01 撤回；见 [支1](../../workspace/支1.md) §2 与 [c301](scripts/c301_g3_square.py)）。
+  **切勿**把 C2 当 C1 用（2026-11-01 撤回；见 [支1](../../workspace/notes/支1.md) §2 与 [c301](scripts/c301_g3_square.py)）。
 
 所以 $\exists S$ 是：**是否存在 $S$ 使一组（由 $S$ 决定的）齐次线性条件成立**。
 这是一个 $\exists$ + 代数条件的混合问题 ⟹ 形式上在 $\exists\mathbb R$ 里；**难度未知**。

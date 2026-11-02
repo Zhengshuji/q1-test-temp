@@ -6,12 +6,12 @@
 
 | 分支 | 方向 | 文件 | 状态 | 一句话结论 |
 |---|---|---|---|---|
-| 支1 | A-1→A-3 判据链验证 | [workspace/支1.md](workspace/支1.md) | 完成 | **$(A)$ 是独立约束**（c282 的 4 条"可行"直线只是 $(S)$-可行）；R17 上 $(A)\wedge(S)=12/26$；1 条 Lean（`R17A`）|
-| 支2 | B-1→B-5 Bézout 编码 | [workspace/支2.md](workspace/支2.md) | 完成（纸面/精确）| $\gcd=1\iff\exists g_i:\sum g_i f_i=1$；首个非平凡证书（$N=4$）；可行 $S$ 集 = **构造集**（B-4 的 14/14 是 null result）|
-| 支3 | D-5/D-4 Lean | [workspace/支3.md](workspace/支3.md) | 部分 | `finrank_map_mkQ_add`（$\ell$ 的语义形式）Lean ✓；完整恒等式卡在类型簿记 |
-| 支4 | E-1 Smith/adapted basis | [workspace/支4.md](workspace/支4.md) | 完成 | 适用条件是 $q=t$（方阵）；$\det$ 恒等式 $r\le3$ 全过；$r=1$ 判据含 True 点 |
-| 支5 | A-5 $D(K_S)$ vs $K_S$ | [workspace/支5.md](workspace/支5.md) | **仅 $q\ne t$ 域**（2026-11-01 更正）| 58 例全在 $q\ne t$、且用 $m$ 行截断对象；只能支持"截断对象上 $D\subsetneq K$" |
-| — | 五分支合并 | [workspace/项目梳理_2026-11-01.md](workspace/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
+| 支1 | A-1→A-3 判据链验证 | [workspace/notes/支1.md](workspace/notes/支1.md) | 完成 | **$(A)$ 是独立约束**（c282 的 4 条"可行"直线只是 $(S)$-可行）；R17 上 $(A)\wedge(S)=12/26$；1 条 Lean（`R17A`）|
+| 支2 | B-1→B-5 Bézout 编码 | [workspace/notes/支2.md](workspace/notes/支2.md) | 完成（纸面/精确）| $\gcd=1\iff\exists g_i:\sum g_i f_i=1$；首个非平凡证书（$N=4$）；可行 $S$ 集 = **构造集**（B-4 的 14/14 是 null result）|
+| 支3 | D-5/D-4 Lean | [workspace/notes/支3.md](workspace/notes/支3.md) | 部分 | `finrank_map_mkQ_add`（$\ell$ 的语义形式）Lean ✓；完整恒等式卡在类型簿记 |
+| 支4 | E-1 Smith/adapted basis | [workspace/notes/支4.md](workspace/notes/支4.md) | 完成 | 适用条件是 $q=t$（方阵）；$\det$ 恒等式 $r\le3$ 全过；$r=1$ 判据含 True 点 |
+| 支5 | A-5 $D(K_S)$ vs $K_S$ | [workspace/notes/支5.md](workspace/notes/支5.md) | **仅 $q\ne t$ 域**（2026-11-01 更正）| 58 例全在 $q\ne t$、且用 $m$ 行截断对象；只能支持"截断对象上 $D\subsetneq K$" |
+| — | 五分支合并 | [workspace/notes/项目梳理_2026-11-01.md](workspace/notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
 

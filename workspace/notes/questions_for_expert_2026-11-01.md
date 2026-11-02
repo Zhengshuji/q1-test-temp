@@ -4,14 +4,14 @@
 > 我们不再替它们做 Lean，而是把"纸面论证"原样登记，**统一请专家确认论证是否足够**。
 > 每条的"要问的问题"写在最后一行——专家只需回答那一条。
 >
-> 与 [docs/02](../docs/02_theorems_proven.md) 的等级标注一致：这些在 docs 里是 `[已证]` 或 `[已证] + [Lean 内核]`。
+> 与 [docs/02](../../docs/02_theorems_proven.md) 的等级标注一致：这些在 docs 里是 `[已证]` 或 `[已证] + [Lean 内核]`。
 
 ---
 
 ## 1. B.2（顶层可观测性，$\rho=d$）
 
 - **陈述**：$\rho=d$ 时 $(5b)\iff(D_W^{\mathsf T},T_W)$ 可观测。
-- **纸面证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)
+- **纸面证明**：[proof/top_layer_observability/theorem.md](../../proof/top_layer_observability/theorem.md)
   （引理 1.1 分块恒等式 + 定理 2.1 双向 + PBH）。
 - **Lean 到哪**：分块恒等式的**逐点版**（`B2Block.block_on_J / block_on_W`）✅；PBH ✅（`PBH.pbh_iff`）。
   **缺**：把逐点分块组装成矩阵并接"秩恒为 $d$"（纯建模，非数学）。
@@ -23,7 +23,7 @@
 ## 2. K.1（$m=3$：每个非零双向量可分解）
 
 - **陈述**：$\dim V=3$ 时每个 $0\ne w\in\Lambda^2V$ 都可写成 $u\wedge v$（即 $\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$）。
-- **纸面证明**：[proof/bivector_r2/README.md](../proof/bivector_r2/README.md) §2；
+- **纸面证明**：[proof/bivector_r2/README.md](../../proof/bivector_r2/README.md) §2；
   论证是"$\dim\Lambda^2V=3$ 且 $w\wedge w=0$（因 $\Lambda^4V=0$），而 $w\wedge w=0\iff w$ 可分解"。
 - **Lean 到哪**：**没有**（需要外代数与 $\wedge^4$；Mathlib 有 `ExteriorAlgebra`，但"$w\wedge w=0\iff$ 可分解"未现成）。
 - **要问的问题**：用"$w\wedge w=0\iff$ 可分解"作为 K.1 的证明**是否标准可接受**？
@@ -35,7 +35,7 @@
 ## 3. K.3（$\ell\ge N-(2m-4)$ 时必有可分解元）
 
 - **陈述**：$\ell\ge N-(2m-4)$ 时 $K\le\Lambda^2\mathbb C^m$ 必含可分解元。
-- **纸面证明**：[proof/bivector_r2/README.md](../proof/bivector_r2/README.md) §3（维数计数：
+- **纸面证明**：[proof/bivector_r2/README.md](../../proof/bivector_r2/README.md) §3（维数计数：
   $\mathbb P(K)$ 的维数是 $\ell-1$，而 $\mathrm{Gr}(2,m)$ 的维数是 $2m-4$，故相交非空）。
 - **Lean 到哪**：**没有**（需要 Grassmannian 的维数定理 $\dim\mathrm{Gr}(2,m)=2(m-2)$，Mathlib 无）。
 - **要问的问题**：这个维数计数论证**是否足够**？（"两个射影簇维数之和 $\ge$ 环境维数 $\Rightarrow$ 相交"需要代数闭域上的
@@ -46,7 +46,7 @@
 ## 4. D.1（$P$ 的下界）
 
 - **陈述**：$P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
-- **纸面证明**：[proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md)（
+- **纸面证明**：[proof/p_is_polynomial/theorem.md](../../proof/p_is_polynomial/theorem.md)（
   $AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，再取商维数）。
 - **Lean 到哪**：**已完整**（`D1Core.P` 定义 + `d1_P_lower_bound` 陈述；逐 $W$ 版 `d1_lower_bound`）。
   只剩"可行集非空"这一建模条件。
@@ -58,7 +58,7 @@
 ## 5. J（行列式因子判据）
 
 - **陈述**：$(5b)\iff[U\mid P(\lambda)]$ 的全部 $(r+t)$-阶子式的 $\gcd$ 为常数。
-- **纸面证明**：[docs/02](../docs/02_theorems_proven.md) §J + [tools/verification/poly_smith.py](../tools/verification/poly_smith.py) 的 Smith 形实现。
+- **纸面证明**：[docs/02](../../docs/02_theorems_proven.md) §J + [tools/verification/poly_smith.py](../../tools/verification/poly_smith.py) 的 Smith 形实现。
 - **Lean 到哪**：**没有**（需要 $\mathbb Q[\lambda]$ 上的 gcd/Smith 形与"秩 $=\rho\ \forall\lambda\iff$ 子式 gcd 为常数"的桥）。
 - **要问的问题**：这个判据的**多项式环版本**（在 $\mathbb C[\lambda]$ 上）是否是标准结果？
   我们只需要"$\gcd\ne1$ 的那组子式有公根 $\iff\exists\lambda$ 秩降"，是否可以用 Hilbert 零点定理直接说？
@@ -69,9 +69,9 @@
 
 | 命题 | 纸面位置 | 状态 |
 |---|---|---|
-| E.1（$\rho_{ci}=P$）| [proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md) | 依赖 D.1/D.2/D.3 的接口 |
-| F.2（$\min_\lambda r<\rho_{ci}\Rightarrow$ 无解）| [proof/rank_barrier/README.md](../proof/rank_barrier/README.md) | 由 E.1 + F.1 算术 |
-| H.2 | [proof/h2_dim_arithmetic/](../proof/h2_dim_arithmetic/README.md) | **已 Lean** ✓ |
+| E.1（$\rho_{ci}=P$）| [proof/p_is_polynomial/reduction.md](../../proof/p_is_polynomial/reduction.md) | 依赖 D.1/D.2/D.3 的接口 |
+| F.2（$\min_\lambda r<\rho_{ci}\Rightarrow$ 无解）| [proof/rank_barrier/README.md](../../proof/rank_barrier/README.md) | 由 E.1 + F.1 算术 |
+| H.2 | [proof/h2_dim_arithmetic/](../../proof/h2_dim_arithmetic/README.md) | **已 Lean** ✓ |
 | A.4（$q_0$ 下界）| 文献 P1/P2 | 引用，不是本项目定理 |
 
 ---
