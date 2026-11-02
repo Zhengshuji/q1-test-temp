@@ -61,10 +61,14 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
 
 仍未解决的仍是：$\mathrm{DEC}(q)$ 的**复杂度**（下界/多项式算法）。
 
-**2026-11-02 晚的新线索（猜想，未证）**：在**功能可观测**实例上（$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal O_C$），
-实验显示 $q_{\min}=$ 闭包$(A,C,L_0)+1$（8/8，$n=5$，$p=r=1$）。见
-[workspace/augmentation_family/attempts/03_functional_observability.md](../workspace/augmentation_family/attempts/03_functional_observability.md)。
-**若成立则 $q1\in P$**——必须优先验证或推翻（$p\ge2$、$r\ge2$、$n\ge6$ 的实例）。
+**2026-11-02 晚的实验（含一次推翻）**：在**功能可观测**实例上，$q_{\min}$ 与闭包
+$\operatorname{cl}=\min\{\dim V:\operatorname{row}L_0\subseteq V,VA\subseteq V+\operatorname{row}[C;CA]\}$ 的关系：
+
+* ~~$q_{\min}=\operatorname{cl}+1$~~：**已推翻**（[C1](../proof/refuted/C1_closure_plus_one.md)，40/56 反例）；
+* 幸存（未证）：$q_{\min}\in\{\operatorname{cl},\operatorname{cl}+1\}$，54/56 个实例成立，2 个未定。
+
+若该弱形式成立，$q_{\min}$ 的判定归结为"闭包处一次 $(5b)$ 检验 + 闭包 $+1$ 处的**存在性**"；
+后者仍非平凡，因此不直接给出多项式算法。
 
 ### 专家复核 2026-11-01 的补充（针对 Q1）
 

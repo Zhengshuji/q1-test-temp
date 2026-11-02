@@ -46,7 +46,9 @@ $$q_{\min}=\text{闭包}+1\quad(6/6,\ 10/10\ \text{见证})$$
 与上一轮两个精确例合并：**8/8**。见
 [attempts/03_functional_observability.md](attempts/03_functional_observability.md)。
 
-> **若该规律成立，则 $q1$ 是 $P$**——所以它只是**猜想**，需要证明或反例。
+> ~~**若该规律成立，则 $q1$ 是 $P$**~~ —— **C1（$q_{\min}=\mathrm{cl}+1$）已推翻**（40 个反例，见
+> [proof/refuted/C1_closure_plus_one.md](../../proof/refuted/C1_closure_plus_one.md)）。
+> 幸存：$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$（54/56 可观测实例，未证）。
 
 ## 未做（下一步）
 

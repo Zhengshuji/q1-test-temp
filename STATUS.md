@@ -23,7 +23,10 @@
 > | **G-2** 编码规模 | 常数比特长 $O(n^2(B+\log n))$，变量/方程 $O(n^3)$，次数 $\le n$ | [已证-纸面] + 精确验证 12/12（常数）| `proof/dec_q_existsR/bitsize.md` |
 >
 > **结论**：$\mathrm{DEC}(q)$ 是真正的存在性问题（不能由 $(A,C,L_0,q)$ 或聚合数据决定）；
-> 族内 $(5a)$ 是真条件（约 11% 的抽样点成立）；$q_0$ 上抽样未找到 $(5b)$ 成立的成员。
+> 族内盲抽 $\Theta$ 命中 $(5a)$ 只有 35/306（抽样效率，非 $(5a)$ 结论）。
+> **晚间的更新**：随机实例大多**不功能可观测**（观测器不存在，$q_{\min}=\infty$），故旧的"未找到"无意义；
+> 在 56 个可观测实例上 $q_{\min}\in\{\operatorname{cl},\operatorname{cl}+1\}$（40/14 分布）。
+> **$q_{\min}=\operatorname{cl}+1$ 已被推翻**（[C1](proof/refuted/C1_closure_plus_one.md)）。
 > 复杂度（下界或多项式算法）仍开放。
 >
 > **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
