@@ -165,7 +165,7 @@ $(A)$ 是真正的秩条件，$(S)$ 得以成立。
 ## R18 · "$(5b)$ ⟹ 铅笔的右最小指标全为 $0$"（**错误**）
 
 **陈述（已撤回）**：若铅笔 $Q(\lambda)$ 的秩恒等于其 normal rank（$(5b)$ 型），则它的**右**最小指标全为 $0$。
-2026-11-02 我把它作为"已证观察"写进了 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../../workspace/for_expert/REPORT_2026-11-02_WORKSTREAM_B_EN.md) §5，
+2026-11-02 我把它作为"已证观察"写进了 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../../workspace/for_expert/archive/REPORT_2026-11-02_WORKSTREAM_B_EN.md) §5，
 理由是"右零空间是常值子空间"。**该理由错误**：维数恒定不意味着子空间恒定。
 
 **反例（专家 2026-11-02 §1）**：$Q(\lambda)=\begin{pmatrix}\lambda&1\end{pmatrix}$（$1\times2$）。

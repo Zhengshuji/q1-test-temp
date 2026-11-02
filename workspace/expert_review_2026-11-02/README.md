@@ -1,6 +1,6 @@
 # 专家复核（2026-11-02，Workstream A 续）——记录与行动项
 
-> 来源：专家对我们第二份英文简报（[REPORT_2026-11-02_WORKSTREAM_A_EN.md](../for_expert/REPORT_2026-11-02_WORKSTREAM_A_EN.md)）的回复。
+> 来源：专家对我们第二份英文简报（[REPORT_2026-11-02_WORKSTREAM_A_EN.md](../for_expert/archive/REPORT_2026-11-02_WORKSTREAM_A_EN.md)）的回复。
 > 本文件是中文摘要 + 行动项。
 > **一句话结论**：不要放弃最小秩层，但**改目标**；先做三件短任务（**审计 $\rho_{ci}$ 与闭包的关系**、
 > **按 $\operatorname{rank}[G(\Theta)\ B]$ 分层**、**方阵情形的系数映射小 gadget**），之后把 Workstream B 作为主结构方向。
@@ -89,7 +89,7 @@ $$\boxed{\text{观测器诱导的最小层铅笔具有受限的 Kronecker 结构
 
 # 附：Workstream B 的复核（同日，第二封回复）
 
-> 对我方 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../for_expert/REPORT_2026-11-02_WORKSTREAM_B_EN.md) 的回复。
+> 对我方 [REPORT_2026-11-02_WORKSTREAM_B_EN.md](../for_expert/archive/REPORT_2026-11-02_WORKSTREAM_B_EN.md) 的回复。
 
 ## B.1 核心更正：$§5$ 的"右最小指标全为 0"是**错的**
 
@@ -127,7 +127,7 @@ degree-truncated nullspace 算最小指标、标准块自检、以及**对 $(5a)
 
 # 附二：Workstream B 汇总报告的复核（同日，第三封）
 
-> 对 [REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md](../for_expert/REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md) 的回复。
+> 对 [REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md](../for_expert/archive/REPORT_2026-11-02_WORKSTREAM_B_FULL_EN.md) 的回复。
 
 ## C.1 B.6 被接受 ✓
 

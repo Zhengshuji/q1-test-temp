@@ -55,7 +55,7 @@
 
 > ## 最新：专家复核（2026-11-01）与下一周期计划
 
-> 专家对 [REPORT_2026-11-01_EN.md](workspace/for_expert/REPORT_2026-11-01_EN.md) 给了完整回复，记录在
+> 专家对 [REPORT_2026-11-01_EN.md](workspace/for_expert/archive/REPORT_2026-11-01_EN.md) 给了完整回复，记录在
 > [workspace/expert_review_2026-11-01/README.md](workspace/expert_review_2026-11-01/README.md)。要点：
 >
 > 1. **方向认可**；措辞改为"刻画由文献完成，剩余主要问题是**该刻画导出的固定阶可行性问题的复杂度**"。
