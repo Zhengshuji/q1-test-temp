@@ -1,6 +1,18 @@
 # 项目现状（一页纸）
 
-> ## 最新：T4-b **已证明**（2026-11-02 晚·第二轮）
+> ## 框架更正（2026-11-02 晚·第三轮）：$(5a)$ 已由文献解决，DEC 在"完备增广族"上
+>
+> - 用户指出并核实：**$(5a)$ 不是硬度来源**。Fernando（arXiv:2609.33615 = [P1]）
+>   给出 $q_0=\sum_j\eta_j$（functional observability indices）、**显式构造**满足 $(5a)$ 的增广（Thm 1）、
+>   最小性（Thm 2）、以及**最小条件-(A) 增广的完备族**（Thm 3，§V）。
+>   读后记：[literature/notes/FERNANDO_2026_BEYOND_DL.md](literature/notes/FERNANDO_2026_BEYOND_DL.md)。
+> - 我们的 B.6/B.7 **不是在解 $(5a)$**：它们以 $(5a)$ 为假设，把谱条件变成**离散等式**
+>   （**B.8**）：$(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}L$
+>   （左指标之和 $=$ 增广矩阵的秩；左指标 $=$ descriptor 可控性指标）。
+> - ⟹ $q1$ 的精确形状：**在 P1 的完备增广族里，找 $\sum\varepsilon_j=\operatorname{rank}L$ 的成员**。
+>   复杂度仍未知；今后应直接在完备族上工作，不再按图卡 $\Theta$ 枚举。
+>
+> ## 上一轮：T4-b **已证明**（2026-11-02 晚·第二轮）
 >
 > - **定理 B.7**：$(5a)$（不需要 $(5b)$）⟹ 观测器铅笔的**无穷初等因子全是 1 次** ⟹
 >   $d_\infty=h-\operatorname{rank}L$；配合 B.6 得 $\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}$，

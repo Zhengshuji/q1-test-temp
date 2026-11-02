@@ -29,7 +29,25 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
   变量/方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 分支、无图卡析取；核心引理与"左逆⟹单射"已 Lean 验证。
   **这仍是上界**：下界（$\exists\mathbb R$-hard 或 NP-hard）与多项式算法都未知。
 
-**入口建议**：从 $\rho=\rho_{ci}$ 层开始（$\rho_{ci}=P(T,B,U_0)$ 已可算）。若该层可行性等价于"某多项式在仿射空间上不恒零"，则层判定是线性的 ⟹ $q1$ 假。
+### 2026-11-02 重述：$(5a)$ 已解决，DEC 是"完备增广族上的谱条件"
+
+> 依据：[literature/notes/FERNANDO_2026_BEYOND_DL.md](../literature/notes/FERNANDO_2026_BEYOND_DL.md)
+> （Fernando, arXiv:2609.33615 = [P1]）§2–§3。
+
+1. **$(5a)$ 不是硬度来源**：P1 给出 $q_0=\sum_j\eta_j$（functional observability indices）、
+   **Theorem 1** 显式构造满足 $(5a)$ 的增广、**Theorem 2** 最小性、**Theorem 3（§V）** 给出
+   **最小条件-(A) 增广的完备族**（up to row equivalence）。
+2. **本项目的 B.8** 把谱条件 $(5b)$ 换成**离散等式**：
+   $$(5b)\iff d_{\rm fin}=0\iff \sum_j\varepsilon_j=\operatorname{rank}L$$
+   （左最小指标之和 $=$ 增广矩阵的秩）；而左指标 $=$ descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的可控性指标
+   （[proof/descriptor_reduction](../proof/descriptor_reduction/README.md)）。
+3. **所以 $q1$ 的精确形状**：
+   $$\textbf{DEC}:\quad \exists\,R\in\{\text{P1 的完备增广族}\}:\ \textstyle\sum_j\varepsilon_j(R)=\operatorname{rank}L\ ?$$
+   即"**在一个离散可参数化的族里，找一个让可控性指标之和达到 $\operatorname{rank}L$ 的成员**"。
+4. **仍然未知**：该问题的复杂度（P？NP-hard？$\exists\mathbb R$-complete？）。
+   下一步应直接在 P1 的完备族上做，**不要**再按图卡 $\Theta$ 枚举。
+
+**入口建议**：从 $\rho=\rho_{ci}$ 层开始（$\rho_{ci}=P(T,B,U_0)$ 已可算，但它 $\le q_0$，只是弱下界）。若该层可行性等价于"某多项式在仿射空间上不恒零"，则层判定是线性的 ⟹ $q1$ 假。
 
 ---
 

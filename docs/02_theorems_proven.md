@@ -101,6 +101,21 @@ $Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 无穷因子 = 反转铅笔在
 （左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
 **惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
+**B.8（$(5b)$ 的离散等价）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则
+$$(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}L ,$$
+其中 $\varepsilon_j$ 是 $Q_L$ 的**左**最小指标，$d_{\rm fin}$ 是有限初等因子的总次数。
+即：**谱条件等价于左最小指标之和 $=$ 增广矩阵的秩**（不再量化 $\lambda$）。
+*证明*：$(5b)\iff$ 无有限初等因子 $\iff d_{\rm fin}=0$；由 B.6 与 B.7，
+$\sum\eta=0$、$d_\infty=h-\operatorname{rank}L$，代入全局恒等式
+$\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$ 得 $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，
+故 $d_{\rm fin}=0\iff\sum\varepsilon=\operatorname{rank}L$。
+**等级**：[已证-纸面]（B.6 + B.7 + 恒等式的直接推论）$+$ **[精确验证]**（`proof/t4b_infinite_divisors/verify.py`
+的四条恒等式里已包含等价的两侧）。
+**意义**：配合 [proof/descriptor_reduction](../proof/descriptor_reduction/README.md)，
+左最小指标 $=$ descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的可控性指标 ⟹
+**$(5b)$ 是一个关于可控性指标之和的离散条件**。
+位置：[literature/notes/FERNANDO_2026_BEYOND_DL.md](../literature/notes/FERNANDO_2026_BEYOND_DL.md) §4。
+
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。
