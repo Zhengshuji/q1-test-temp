@@ -64,3 +64,11 @@ $$\boxed{(5b)\ \Longrightarrow\ h<q+r_1}$$
 - [tools/verification/closure_feasibility.py](../../../tools/verification/closure_feasibility.py)（交叉表）
 - [tools/verification/omega_construct.py](../../../tools/verification/omega_construct.py)（闭包）
 - [proof/refuted/C1_closure_plus_one.md](../../../proof/refuted/C1_closure_plus_one.md)（C1 推翻）
+
+## 后续更正（专家答复后）
+
+1. 本 attempt 用的"闭包"**不是精确最小维数**：公开例子 $q_0=3$ 而闭包 $=4$（[复现](../../../proof/fernando_2gap/README.md)）。
+   贪心加入 $xA$ 可能加多行（专家 §8.1）。权威量是 $q_0=\sum_j\eta_j$。
+2. B.9 可加强为 $q+r_1-s\le h<q+r_1$，并给出 $d_{\rm fin}\le s-(q+r_1-h)$；
+   这两条在公开例子上都验证通过。
+3. B.9 本身不受影响（它对任意 $(5a)$ 增广成立，不依赖闭包）。

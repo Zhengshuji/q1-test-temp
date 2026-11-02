@@ -10,6 +10,7 @@ proof	proof/cyclic_vector_criterion	# 命题：$c_0=1$、$\rho=d$ 的循环向�
 proof	proof/d0_boundary	# d0_boundary/ —— $d=0$ 边界的归档	
 proof	proof/dec_q_existsR	# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）	**状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
 proof	proof/descriptor_reduction	# descriptor_reduction —— 左指标 = 约化 descriptor 铅笔的右指标	## 状态
+proof	proof/fernando_2gap	# fernando_2gap —— 复现"两阶差"的公开例子	
 proof	proof/global_incidence	# 全局入射空间 $\mathcal X_{s,k,\ell}$（QA21 里程碑 1）	
 proof	proof/h2_dim_arithmetic	# h2_dim_arithmetic/ —— H.2 维数算术	
 proof	proof/h_bound	# 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）	
@@ -104,6 +105,7 @@ attempts	ATTEMPTS.md	WP2-1 | P1 §V 最小增广族的实现 | [workspace/augmen
 attempts	ATTEMPTS.md	WP2-2 | $(5a)$ 可行集内的构造式抽样 | [workspace/augmentation_family/attempts/02_omega_construct.md](workspace/augmentation_family/attempts/02_omega_construct.md)	完成（实验） | 12 实例/1172 合法样本/78 个 $(5b)$ 成立；精确 $q_{\min}=3$（5/1000）与 $5$（6/1001）；闭包维数可严格大于 $\Sigma\eta_j$（待核）
 attempts	ATTEMPTS.md	WP2-3 | 功能可观测性与 $q_{\min}$ 规律 | [workspace/augmentation_family/attempts/03_functional_observability.md](workspace/augmentation_family/attempts/03_functional_observability.md)	完成（实验 + 更正） | 上轮"未找到"的真因：实例大多不功能可观测（观测器不存在）；可观测实例上 $q_{\min}=$ 闭包 $+1$（8/8，**猜想**；若真则 $q1\in P$）
 attempts	ATTEMPTS.md	WP2-4 | 闭包处 $(5b)$ 的可计算条件 | [workspace/augmentation_family/attempts/04_zero_left_indices.md](workspace/augmentation_family/attempts/04_zero_left_indices.md)	完成（命题 B.9） | 零左指标 $=2p-r_1$、非零 $=q+r_1-h$ ⟹ $(5b)\Rightarrow h<q+r_1$；56 实例中 16 个失败全部被解释
+attempts	ATTEMPTS.md	WP2-5 | 复现公开的两阶差例子 | [proof/fernando_2gap/README.md](proof/fernando_2gap/README.md)	完成（复现） | $q_0=3$、$q_{\min}=5$；$\mathcal L_5$ 的 $h=8,s=5,r_1=4,\varepsilon=[5]$；暴露闭包不是精确最小（4 vs 3）⟹ C3 推翻
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量

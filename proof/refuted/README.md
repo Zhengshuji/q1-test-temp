@@ -47,6 +47,7 @@
 |---|---|
 | **C1** | $q_{\min}=\mathrm{cl}+1$（闭包 $+1$）| [C1_closure_plus_one.md](C1_closure_plus_one.md) | $n=5$ seed 3001 等 **40/56** 个可观测实例是 $q_{\min}=\mathrm{cl}$ |
 | **C2** | "$h<q+r_1$ 充分"| [C2_h_lt_q_r1_not_sufficient.md](C2_h_lt_q_r1_not_sufficient.md) | 912 个铅笔中 **415 个**满足 $h<q+r_1$ 但 $(5b)$ 失败（有显式例）|
+| **C3** | "$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$"| [C3_gap_can_be_two.md](C3_gap_can_be_two.md) | Fernando 2026 §VII：$q_0=3$、$\nu_{\min}=5$（间隔 2）；本项目已复现 |
 | `certificates/certificate_middle_layer.json` | 中间层存在（$q_{\min}=2$，$d{=}2$，$c_0{=}1$，$\varepsilon{=}1$）|
 | `certificates/certificate_rho0_lt_dimV.json` | $\rho^*=0<\dim V$ 的解 |
 | `certificates/certificate_rhostar_lt_dimV.json` | $\rho^*<\dim V$ |

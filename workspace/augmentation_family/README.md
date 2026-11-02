@@ -83,3 +83,13 @@ python tools/verification/family_sequences.py # 族内 $(5b)$ 变化（按 (inst
 - [archive/expert_correspondence/answer_2026-11-02_notes.md](../../archive/expert_correspondence/answer_2026-11-02_notes.md)（专家 WP2 建议）
 - [proof/toeplitz_criterion](../../proof/toeplitz_criterion/README.md)（判据）
 - [docs/05 Q1](../../docs/05_open_questions.md)
+
+## 更正（专家 2026-11-02 答复后）：闭包不是精确最小维数；间隔可以为 2
+
+1. **闭包不可作为最小值**：公开例子（复现见 [proof/fernando_2gap](../../proof/fernando_2gap/README.md)）
+   $q_0=3$ 而闭包 $=4$。贪心加入 $xA$（而非其模 $W$ 的剩余类）可能**加多行**（专家 §8.1 的提醒成立）。
+   权威量：$q_0=\sum_j\eta_j$（`tools/ledger/c208_q0_lower_bound.py`）。
+2. **$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$ 被推翻**（[C3](../../proof/refuted/C3_gap_can_be_two.md)）：
+   公开例子 $q_0=3$、$q_{\min}=5$，间隔 **2**。
+3. 幸存：$q_0\le q_{\min}\le n_0-p$，上端点保证可行。
+4. **加强的必要条件**（已证）：$q+r_1-s\le h<q+r_1$，且 $d_{\rm fin}\le s-(q+r_1-h)$。

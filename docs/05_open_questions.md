@@ -67,8 +67,12 @@ $\operatorname{cl}=\min\{\dim V:\operatorname{row}L_0\subseteq V,VA\subseteq V+\
 * ~~$q_{\min}=\operatorname{cl}+1$~~：**已推翻**（[C1](../proof/refuted/C1_closure_plus_one.md)，40/56 反例）；
 * 幸存（未证）：$q_{\min}\in\{\operatorname{cl},\operatorname{cl}+1\}$，54/56 个实例成立，2 个未定。
 
-若该弱形式成立，$q_{\min}$ 的判定归结为"闭包处一次 $(5b)$ 检验 + 闭包 $+1$ 处的**存在性**"；
-后者仍非平凡，因此不直接给出多项式算法。
+**该弱形式也已推翻**：Fernando 2026（arXiv:2609.37992）§VII 的例子给出 $q_0=3$、$\nu_{\min}=5$（间隔 **2**），
+本项目已复现（[proof/fernando_2gap](../proof/fernando_2gap/README.md)、[C3](../proof/refuted/C3_gap_can_be_two.md)）。
+幸存的界：$q_0=\sum_j\eta_j\le q_{\min}\le n_0-p$（上端点保证可行）。
+
+**加强的必要条件（已证）**：$q+r_1-s\le h<q+r_1$，且 $d_{\rm fin}\le s-(q+r_1-h)$
+（[proof/left_index_count](../proof/left_index_count/README.md)）。
 
 ### 专家复核 2026-11-01 的补充（针对 Q1）
 

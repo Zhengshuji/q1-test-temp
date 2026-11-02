@@ -1,0 +1,47 @@
+# fernando_2gap —— 复现"两阶差"的公开例子
+
+**目的**：把 Fernando 2026（arXiv:2609.37992）§VII 的例子放回本项目的框架里，算它的全部不变量，
+作为**回归测试**，并检验 B.9 与更强不等式。
+
+## 例子（论文原文数据）
+
+$n=8$、$p=r=2$、$(A,C)$ 完全可观测（$n_0=8$）、$\eta=(2,1)$、$q_0=3$、$\nu_{\min}=5=q_0+2$、$n_0-p=6$。
+论文给出显式的 order-5 增广 $\mathcal L_5$（前两行即 $L$，后三行补到 5 阶），此处逐元素录入。
+
+## 结果
+
+| 项 | 值 |
+|---|---|
+| $\operatorname{rank}C,\operatorname{rank}L,\operatorname{rank}[C;L]$ | $2,2,4$ |
+| $(A,C)$ 可观测 / $L$ 可估 | 是 / 是 |
+| $q_0$（功能指标算法）| **3** |
+| 本项目的"闭包"维数 | **4** |
+| 论文 $\mathcal L_5$：$h,s,r_1,\varepsilon,d_{\rm fin}$ | $8,5,4,[5],0$ |
+| $\mathcal L_5$ 满足 $(5a),(5b)$ | 是，是 |
+| B.9 区间 $q+r_1-s\le h<q+r_1$ | $4\le 8<9$ ✓ |
+| $d_{\rm fin}\le s-(q+r_1-h)$ | $0\le 4$ ✓ |
+| $q=3$（论文：代数可行、谱不可行）| 本项目的闭包只有 **4** 行，故不能在 3 阶上检验 |
+| $q=4$ 抽样 20 个 | $(5b)$ 成立 **0** 个 |
+| $q=5$ 抽样 40 个 | $(5b)$ 成立 **40** 个（含论文的 $\mathcal L_5$，$\varepsilon=[5]$）|
+
+## 两个结论
+
+1. **复现成功**：$\nu_{\min}=q_0+2=5$。在 $q=4$ 处（代数可行阶）我们抽样 20 个增广全部谱不可行，
+   在 $q=5$ 处 40/40 可行——与论文的"order 3,4 infeasible；order 5 feasible"一致
+   （order 3 我们无法检验，原因见下）。
+2. **本项目的"闭包"不是精确最小维数**：它给出 4，而 $q_0=3$。
+   这与专家 2026-11-02 答复 §8.1 的提醒一致——贪心地加入 $xA$（而不是其模 $W$ 的剩余类）
+   可能**加多了行**。$\mathrm{cl}_{\rm closure}\ge q_0$ 只在部分实例取等号。
+   **权威的最小维数是功能指标算法的 $q_0$**（本项目实现见 `tools/ledger/c208_q0_lower_bound.py`）。
+
+## 复现
+
+```bash
+python proof/fernando_2gap/verify.py
+```
+
+## 相关
+
+- [proof/left_index_count](../left_index_count/README.md)（B.9 与 $q+r_1-s\le h<q+r_1$）
+- [proof/toeplitz_criterion](../toeplitz_criterion/README.md)（判 $(5b)$）
+- [proof/refuted/C3](../refuted/C3_gap_can_be_two.md)（"$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$"被此例推翻）

@@ -28,6 +28,15 @@ B.9 解释了样本里**所有**失败。
 python proof/left_index_count/verify.py
 ```
 
+## 加强：$q+r_1-s\le h<q+r_1$，且 $d_{\rm fin}\le s-(q+r_1-h)$
+
+非零左指标每个 $\ge1$，故 $\sum\varepsilon\ge q+r_1-h$；而 $(5b)$ 要求 $\sum\varepsilon=s$，于是
+$$q+r_1-s\ \le\ h\ <\ q+r_1\qquad(\text{左边是新的，右边是 B.9}),$$
+并由此得**有限初等因子总次数的上界**
+$$d_{\rm fin}=s-\sum\varepsilon\ \le\ s-(q+r_1-h).$$
+（本轮复现的公开例子 $\mathcal L_5$：$q=5,h=8,s=5,r_1=4$ ⟹ 区间 $4\le8<9$ ✓，$d_{\rm fin}=0\le4$ ✓。
+本文件的 [verify.py](verify.py) 与 [proof/fernando_2gap](../fernando_2gap/verify.py) 都断言这两条。）
+
 ## 注：逆命题不成立
 
 "$h<q+r_1$ 充分"是**错的**：912 个 $(5a)$-可行铅笔中 415 个满足 $h<q+r_1$ 但 $(5b)$ 失败
