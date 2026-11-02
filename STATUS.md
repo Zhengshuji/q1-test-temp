@@ -3,7 +3,8 @@
 > ## 最新：T4-b **已证明**（2026-11-02 晚·第二轮）
 >
 > - **定理 B.7**：$(5a)$（不需要 $(5b)$）⟹ 观测器铅笔的**无穷初等因子全是 1 次** ⟹
->   $d_\infty=h-\operatorname{rank}L$；配合 B.6 得 $\sum_j\varepsilon_j=\operatorname{rank}L$。
+>   $d_\infty=h-\operatorname{rank}L$；配合 B.6 得 $\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}$，
+>   **只有 $(5a)+(5b)$ 时**才 $=\operatorname{rank}L$（见下方 R21 与 [proof/refuted](proof/refuted/README.md)）。
 >   证明见 [proof/t4b_infinite_divisors](proof/t4b_infinite_divisors/README.md)（六步：分解 → 严格等价 → 反转 → 局部等价 → 行列式因子 → 不变因子）。
 > - **精确验证 151/151**（$n=6..10$，含 43 个不可行铅笔），反例 0。
 > - **更正 R20**：$d_\infty$ 要用反转铅笔不变因子在 $\mu=0$ 的**阶**，不是多项式总次数
