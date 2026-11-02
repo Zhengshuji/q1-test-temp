@@ -1,0 +1,63 @@
+# C4 —— 猜想 T 被推翻：$q_0$ 阶存在 $h<q_0+r_1$ 但 $d_{\rm fin}>0$ 的增广
+
+## 被推翻的陈述
+
+**T**（本项目 2026-11-02 提出，2026-11-03 报给专家）：在 $q=q_0$ 处
+$$(5b)\iff h<q_0+r_1 .$$
+等价说法：最小阶上的失败**总是**零指标型（Type I）。
+
+## 反例（精确、可复现）
+
+$n=6$、$p=2$、$r=2$，
+$$A=\begin{pmatrix}1&1&&&&\\&1&&&&\\&&2&1&&\\&&&2&&\\&&&&1&1\\&&&&&1\end{pmatrix}$$
+（三个 $2\times2$ Jordan 块：特征值 $1,2,1$，全部为重复特征值），
+$$C=\begin{pmatrix}0&0&1&1&1&1\\1&0&0&0&0&0\end{pmatrix},\qquad
+L_0=\begin{pmatrix}0&0&8&20&1&4\\1&3&0&0&0&0\end{pmatrix}.$$
+
+则 $r_1=\operatorname{rank}[C;CA]=4$、$q_0=3$（功能指标算法），且
+$$L=\begin{pmatrix}0&0&8&20&1&4\\1&3&0&0&0&0\\0&0&1/4&1&0&0\end{pmatrix}$$
+满足：
+
+| 检查 | 结果 |
+|---|---|
+| $(5a)$ | ✓ |
+| $\operatorname{row}L_0\subseteq\operatorname{row}L$ | ✓ |
+| $\operatorname{rank}L=q_0=3$ | ✓ |
+| $h=\operatorname{rank}[L;CA;C]$ | $6$ |
+| $h<q_0+r_1$ | $6<7$ ✓（**B.9 不适用**）|
+| $k=q+r_1-h$ | $1\le s=3$（**Type II 不适用**）|
+| 左指标 $\varepsilon$ | $[1]$ |
+| $d_{\rm fin}=s-\sum\varepsilon$ | $2>0$ ⟹ **$(5b)$ 失败** |
+
+**三重核验**（[verify_C4_type3.py](verify_C4_type3.py)）：
+1. Toeplitz/Smith 路径：`five_b = False`、`d_fin = 2`；
+2. 零空间判据 $P(\lambda)=[(\lambda I-A)V\mid Z]$：极大子式 gcd 次数 $=2>0$（有有限公共根）；
+3. 逐条 `assert`：$(5a)$、包含性、秩 $=q_0$。
+
+## 意义
+
+* **T 是错的**：$q_0$ 阶的失败**不**总能由零指标障碍（B.9）解释；存在独立的"有限初等因子型"障碍
+  （Type III）；
+* 这回答了专家 2026-11-03 §Q1/§Q6 的问题：他建议的**定向搜索**（结构化 $A$：重复特征值/Jordan 块、
+  $p\ge3$）立刻给出反例——我们此前 175 个"无反例"样本只是**实例族太窄**（无 Jordan 结构、$p\le2$）；
+* 因此"$q_{\min}>q_0$ 由 $h\ge q_0+r_1$ 刻画"是**错的**，最小阶的判定必须包含真正的谱分析。
+
+## 为什么之前的 175 个样本没发现
+
+先前的实例全部来自随机/稀疏 $A$（或有理稀疏小整数），**没有重复特征值与 Jordan 块**，
+且 $p\le2$。专家在 §Q6 明确指出应当用结构化 $A$ 与 $p\ge3$——按此执行后第一次扫描即命中。
+
+## 复现
+
+```bash
+python proof/refuted/verify_C4_type3.py
+```
+
+预期输出包含：`✓ 猜想 T 被推翻：q0 阶存在 h<q0+r1 但 d_fin>0 的增广（Type III）`。
+
+## 相关
+
+- [B.9](../left_index_count/README.md)（零指标障碍，仍成立；只是**不**是唯一的障碍）
+- [attempts/08](../../workspace/augmentation_family/attempts/08_failure_types.md)（提出 T 的那一轮）
+- [attempts/09](../../workspace/augmentation_family/attempts/09_T_proof_attempt.md)（T 的证明尝试，随之作废为历史）
+- [tools/verification/type3_structured.py](../../tools/verification/type3_structured.py)（定向搜索）

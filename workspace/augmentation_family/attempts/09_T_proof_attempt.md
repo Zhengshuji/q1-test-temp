@@ -1,5 +1,8 @@
 # 猜想 T 的证明尝试：因子化路线的中间结果与瓶颈
 
+> **2026-11-03 更正**：T 已被推翻（见 [C4](../../../proof/refuted/C4_type3_counterexample.md)），
+> 本文档的证明尝试因此**作废为历史**；但其中 $(*)$ 的结构性改写仍然成立且有用。
+
 ## 目标
 
 证明**猜想 T**：在 $q=q_0$ 处，
@@ -14,7 +17,10 @@ $$D(\lambda)=\begin{pmatrix}\lambda I-\Lambda&-G_1&-G_0\\0&I&0\\0&0&I\end{pmatri
 于是（秩-零化度，**严格恒等式**）
 $$\operatorname{rank}Q_{\mathcal L}(\lambda)=h-\dim\bigl(\operatorname{im}H\cap\ker D(\lambda)\bigr),$$
 所以
-$$\boxed{(5b)\iff \operatorname{im}H\cap\ker D(\lambda)=0\quad\forall\lambda .}\tag{$\star$}$$
+$$\boxed{(5b)\iff \operatorname{im}H\cap J\ker(\lambda I-\Lambda)=\{0\}\quad\forall\lambda ,}\tag{$\star$}$$
+其中 $Jv=(v,0,0)$。注意 $\ker D(\lambda)=\{Jv:(\lambda I-\Lambda)v=0\}$（专家 2026-11-03 §Q2 的收紧），
+所以准确的说法是"**嵌入的特征空间** $J\ker(\lambda I-\Lambda)$ 不能落在 $\operatorname{im}H$ 里"，
+而不是"$\Lambda$ 的谱避开 $\operatorname{im}H$"。
 
 这是 $(5b)$ 的一个等价改写，把"秩不降"变成"$H$ 的像与 $D$ 的核不交"。
 $\ker D(\lambda)$ 在 $\lambda\notin\sigma(\Lambda)$ 时是 $2p$ 维的；当 $\lambda\in\sigma(\Lambda)$ 时多出
@@ -29,8 +35,13 @@ $\ker(\lambda I-\Lambda)$，**谱障碍正是从这些特征方向漏进来的**
 
 $(\star)$ 成立。要进一步证 T，需要下面这一步：
 
-> **待证子命题**：若在 $q_0$ 阶存在 $\mathcal L$ 与 $\lambda$ 使 $\operatorname{im}H\cap\ker D(\lambda)\ne0$，
-> 则存在维数 $<q_0$ 的 $(5a)$-可行增广（与 $q_0$ 的最小性矛盾）。
+> **待证子命题（已按专家 2026-11-03 的意见收紧为条件形式）**：设 $\mathcal L$ 是 $q_0$ 阶、
+> 满足 $(5a)$ 且 $h<q_0+r_1$ 的增广。若 $(5b)$ 失败，则存在维数 $<q_0$ 的 $(5a)$-可行增广
+> （与 $q_0$ 的最小性矛盾）。
+
+**为什么必须收紧**：无条件的"$(5b)$ 失败 ⟹ 更小增广"是**错的**——公开两阶差例子在 $q_0=3$ 处
+就有失败的增广，而 $q_0$ 已是代数最小阶（专家 2026-11-03 §Q3）。$h\ge q_0+r_1$ 的情形本来就允许失败，
+不该期望更小的增广。
 
 这一步**本轮没有做出来**。难点在：$\operatorname{im}H\cap\ker D(\lambda)\ne0$ 只给出一个
 "谱方向" $z\in\operatorname{im}H$ 被 $D(\lambda)$ 杀掉，但**不直接给出**一个更小的可行行空间——

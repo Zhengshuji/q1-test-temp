@@ -1,5 +1,10 @@
 # 最小阶的失败分类：**全是 Type I（B.9）**，以及一个可检验的猜想 T
 
+> **2026-11-03 更正**：猜想 T **已被推翻**——结构化 $A$（Jordan 块）下立刻找到 Type III 反例
+> （$q_0$ 阶、$h<q_0+r_1$、$d_{\rm fin}=2>0$），见
+> [proof/refuted/C4_type3_counterexample.md](../../../proof/refuted/C4_type3_counterexample.md)。
+> 本文档记录的"228 个样本无 Type III"是**实例族太窄**（无重复特征值/Jordan 块、$p\le2$）的结果。
+
 ## 目标
 
 把 $q_0$ 阶的失败按专家 §Q1 的三类（Type I/II/III）分类，看哪一类真正需要几何分析。
