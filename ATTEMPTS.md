@@ -54,7 +54,8 @@
 | WP2-40 | 坐标行限制：结构数据（**更正**：不是归约靶子）| [workspace/augmentation_family/attempts/37_coordinate_rows.md](workspace/augmentation_family/attempts/37_coordinate_rows.md) | 完成（结构 + 靶子）| $\mathcal L=[L_0;\{e_i^{\mathsf T}\}_{i\in S}]$ 时判定退化为子集选择（$\binom{n}{q-r}$ 个子集）；68 组中 53 组有好子集；**跨阶单调性 59/95 失败** ⟹ 无拟阵/贪心结构。**更正**：收紧解集不传递困难性，'
      '历史档案（A1–A9 等）已记录同一陷阱，故该限制只是结构数据 |
 | WP2-41 | 带证书的逐阶判定 + 谱域参数化（专家 §8.1/§8.4/§8.6）| [workspace/augmentation_family/attempts/38_certificates_and_domain.md](workspace/augmentation_family/attempts/38_certificates_and_domain.md) | 完成（纪律 + 工具）| 结论改为带类型：`FEASIBLE`（见证+七条检查）/`INFEASIBLE_INTEGER`/`INFEASIBLE_SPECTRAL`/`INFEASIBLE_OCCLUSION`/`UNKNOWN`；谱域成显式参数并给"抽样会漏"诊断（C4 上 spec(A) 抽样确实会漏）；七条检查已接入回归测试。**仍缺**：$\dim\operatorname{Gr}\ge2$ 的精确消元 |
-| WP2-42 | §8.1 的正面进攻：消元器 / 单参数完整判定 / 一个 bug | [workspace/augmentation_family/attempts/39_elimination_attempt.md](workspace/augmentation_family/attempts/39_elimination_attempt.md) | 部分（有真发现）| Buchberger 已实现但**规模不可行**（$h_0+1$ 次子式、数十方程、2–4 变量）；单参数图卡（$\operatorname{Gr}(1,2)$）实现**精确**判定，4 例中 3 例与网格一致；第 4 例暴露**真 bug**：退化点处 `L_from_Z` 给出的 $\mathcal L$ 与给定 $\mathcal Z$ 不一致（110 例未复现，属特定退化）| 
+| WP2-42 | §8.1 的正面进攻：消元器 / 单参数完整判定（**已更正**）| [workspace/augmentation_family/attempts/39_elimination_attempt.md](workspace/augmentation_family/attempts/39_elimination_attempt.md) | 部分（有真发现）| Buchberger 已实现但**规模不可行**（$h_0+1$ 次子式、数十方程、2–4 变量）；单参数图卡（$\operatorname{Gr}(1,2)$）实现**精确**判定，4 例中 3 例与网格一致；第 4 例的"冲突"**是我新代码的转置 bug**（$(5a)$ 用 $A^{\mathsf T}$，我写成 $A$）；修正后 **4/4 与网格一致**，"
+     "`L_from_Z`/`ker_cols` **无 bug**，此前网格计数不受影响 | 
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

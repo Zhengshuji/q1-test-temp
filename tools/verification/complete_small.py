@@ -153,10 +153,12 @@ def Residual_matrix(A, C, L0, q, rows, rest, theta):
     B = [list(x) for x in LQ.nullspace(ZT)]          # 行 = Z^⊥ 的基
     nz = len(B)
     cols = [[B[t][i] for t in range(nz)] for i in range(n)]       # n × nz
+    # 注意方向：$(5a)$ 要求 $xA\\in\\mathcal Z^{\\perp}+W$（行向量右乘 $A$），
+    # 列向量形式即 $A^{\\mathsf T}v$，**不是** $Av$。
     Acols = []
     for jc in range(nz):
         v = [cols[i][jc] for i in range(n)]
-        Acols.append([sum(A[i][t] * v[t] for t in range(n)) for i in range(n)])
+        Acols.append([sum(A[t][i] * v[t] for t in range(n)) for i in range(n)])
     Wrows = [list(x) for x in C] + [list(x) for x in LQ.mul(C, A)]
     nw = len(Wrows)
     M = [[Acols[jc][i] for jc in range(nz)]
