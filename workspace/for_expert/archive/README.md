@@ -1,7 +1,7 @@
 # for_expert/archive —— 历史对外文档
 
 > 这些是按日期命名的历史版本，**不再新增**。当前对外文档只有一份：
-> [../01_problem_progress_requests.md](../01_problem_progress_requests.md)（自包含）。
+> [../01_problem_progress_requests.md](../archive/01_problem_progress_requests.md)（自包含）。
 > 命名规范见 [CLAUDE.md](../../../CLAUDE.md) §5.5。
 
 | 文件 | 内容 | 状态 |

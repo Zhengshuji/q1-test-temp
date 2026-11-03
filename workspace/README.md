@@ -10,7 +10,7 @@
 | [q1_true/](q1_true/README.md) | 证 $q1$ 为真（$\exists\mathbb R$-hard / NP-hard）：候选归约 | 停滞（无候选） |
 | [q1_false/](q1_false/README.md) | 证 $q1$ 为假（$\mathrm{DEC}(q)$ 多项式判定）：算法与判据 | 停滞 |
 | [kronecker/](kronecker/README.md) | 观测器铅笔的 Kronecker 结构（B.6/B.7 的实验、数据、总图）| 本轮完成，待专家回复后决定是否继续 |
-| [for_expert/](for_expert/README.md) | 对外材料：每次一份自包含文档 | [01_problem_progress_requests.md](for_expert/01_problem_progress_requests.md) 待专家回复 |
+| [for_expert/](for_expert/README.md) | 对外材料：每次一份自包含文档 | [01_problem_progress_requests.md](for_expert/archive/01_problem_progress_requests.md) 待专家回复 |
 
 ## 主线与缺口（一屏）
 
