@@ -1,0 +1,19 @@
+整理：给专家的第九份简报——把没有 Lean 的纸面证明写全请他核对，并汇报进展/困难/问题
+
+- 新增 workspace/for_expert/09_paper_proofs_for_review.md（自包含：无仓库路径、无日期）
+  Part I 问题与记号 + **已 Lean 的清单**（附声明名，如 TypeII.typeII_vacuous、TypeIGeom.B11_dim、
+    A0Row.five_a_row_iff、RowSpace.rowSpace_fromRows 等），并说明本文件只谈"未能 Lean 的"
+  Part II 逐条写全并标出"请核对哪一步"：
+    II.1 B.6 右最小指标为零（系数倒向归纳，$(\ast)$ 式的用法）
+    II.2 B.7 无穷初等因子全 1 次（$Q=D(\lambda)H$ 与反转铅笔在 μ=0 的局部 Smith）
+    II.3 B.8 离散等价（指标恒等式 + B.6 + B.7）
+    II.4 B.9 $h<q+r_1$（常数左零向量 = 零指标；总数 $q+2p-h$ 由左零模是 PID 上的核而自由）
+    II.5 B.10 谱障碍定位（分块三角可逆）
+    II.6 维数障碍 + 整族一致（含对假设 $V'\cap S=0$ 的坦白：这是最弱的一环）
+    II.7 C4 整族反例（两步几何证明；并说明另有三套代数证明）
+    II.8 $(5a)$ 的商形式（第一步已 Lean，商那一步是纸面；并请他确认那条"反向不成立"的否定陈述）
+  Part III 进展（Type II 为空、Type I 几何形式、编码规模指数、逐阶判定工具、阶差经验规律）
+    + 困难（秩跌落 locus、generic vs universal、无 Smith 形式化、Type III 只有一个整族定理）
+    + 六个问题（B.9 计数、B.7 的无穷因子论证、整族一致的假设、C4 满射性、指数编码后的路线、Type III 的不变量）
+- 08 及其答复归档；for_expert/README 索引更新；3 处 attempts 链接同步
+- 门：audit_layout 0、claims 223 条；grep 核对 09 自包含

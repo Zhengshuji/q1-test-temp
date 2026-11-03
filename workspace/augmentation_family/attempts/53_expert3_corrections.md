@@ -81,7 +81,7 @@ $(5a)$ 失败而"谱判据成立"——正确表述是"**辅助的零空间铅�
 
 ## 相关文件
 
-- [workspace/for_expert/08_per_order_decision_report-answer.md](../../for_expert/08_per_order_decision_report-answer.md)（专家原文）
+- [workspace/for_expert/08_per_order_decision_report-answer.md](../../for_expert/archive/08_per_order_decision_report-answer.md)（专家原文）
 - [docs/08_results.md](../../../docs/08_results.md)（§4.8/§5 已按更正修改）
 - [workspace/augmentation_family/attempts/47_x_vs_xsp.md](47_x_vs_xsp.md)（"处处可行"的出处）
 - [workspace/augmentation_family/attempts/48_rank_stratification_needed.md](48_rank_stratification_needed.md)（$\theta=5/4$ 的出处）
