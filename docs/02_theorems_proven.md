@@ -127,6 +127,13 @@ $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
 *等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）。
 *位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
 
+**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
+$$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$
+*证明*：$D(\lambda)$ 分块上三角、对角块为 $\lambda I-\Lambda$ 与 $I$，故 $\lambda\notin\operatorname{spec}\Lambda$ 时 $D$ 可逆，左乘不改秩。$\square$
+*推论*：$(5b)\iff$ 每个 $\lambda\in\operatorname{spec}\Lambda$ 处 $\operatorname{rank}Q_{\mathcal L}(\lambda)=h$；有限初等因子的根必在 $\operatorname{spec}\Lambda$ 内。
+*等级*：**[已证-纸面]** + **[精确验证 3/3]**（候选 #1 的坏根为复根，说明"扫有理 $\lambda$"不能当判据）。
+*位置*：[proof/eigenvalue_confinement](../proof/eigenvalue_confinement/README.md)。
+
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。

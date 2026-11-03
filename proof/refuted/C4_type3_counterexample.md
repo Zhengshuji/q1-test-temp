@@ -46,6 +46,13 @@ $$L=\begin{pmatrix}0&0&8&20&1&4\\1&3&0&0&0&0\\0&0&1/4&1&0&0\end{pmatrix}$$
 即障碍可以**精确定位到有理特征值**上（[type3_bad_lambda.py](../../tools/verification/type3_bad_lambda.py)），
 不需要特征多项式或有理根定理。
 
+## 机制（B.10）：坏 $\lambda$ 必在 $\operatorname{spec}\Lambda$ 内
+
+由 $Q=D(\lambda)H$ 与 $D$ 的可逆性（$\lambda\notin\operatorname{spec}\Lambda$ 时）立得
+$(5b)$ 只需在 $\operatorname{spec}\Lambda$ 上检查（见 [proof/eigenvalue_confinement](../eigenvalue_confinement/README.md)）。
+三个反例候选的核对：坏 $\lambda$ 全部落在 $\operatorname{spec}\Lambda$ 里；其中一个候选的坏根是**复根**
+（$\lambda^2-5\lambda+7$），说明"只扫有理 $\lambda$"会漏。
+
 ## 意义
 
 * **T 是错的**：$q_0$ 阶的失败**不**总能由零指标障碍（B.9）解释；存在独立的"有限初等因子型"障碍

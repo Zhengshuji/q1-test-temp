@@ -10,6 +10,7 @@ proof	proof/cyclic_vector_criterion	# 命题：$c_0=1$、$\rho=d$ 的循环向�
 proof	proof/d0_boundary	# d0_boundary/ —— $d=0$ 边界的归档	
 proof	proof/dec_q_existsR	# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）	**状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
 proof	proof/descriptor_reduction	# descriptor_reduction —— 左指标 = 约化 descriptor 铅笔的右指标	## 状态
+proof	proof/eigenvalue_confinement	# 谱障碍只发生在 $\\Lambda$ 的特征值上	**状态**：**[已证-纸面]**（两步恒等式）+ **[精确验证 3/3 候选]**（[type3_spectrum.py](../../tools/verification/type3_spectrum.py)）。
 proof	proof/fernando_2gap	# fernando_2gap —— 复现"两阶差"的公开例子	
 proof	proof/global_incidence	# 全局入射空间 $\mathcal X_{s,k,\ell}$（QA21 里程碑 1）	
 proof	proof/h2_dim_arithmetic	# h2_dim_arithmetic/ —— H.2 维数算术	
@@ -49,6 +50,7 @@ docs/02	docs/02_theorems_proven.md	**B.7（无穷初等因子全是 1 次）** �
 docs/02	docs/02_theorems_proven.md	**B.7 本身只用 $(5a)$，不需要 $(5b)$。**	
 docs/02	docs/02_theorems_proven.md	**B.8（$(5b)$ 的离散等价）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则	
 docs/02	docs/02_theorems_proven.md	**B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=	
+docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。	
 docs/02	docs/02_theorems_proven.md	**D.1（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。	
 docs/02	docs/02_theorems_proven.md	**D.2（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则	
