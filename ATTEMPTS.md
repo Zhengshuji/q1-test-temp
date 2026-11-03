@@ -47,6 +47,7 @@
 | WP2-33 | 遮蔽判据的修正（$h=n$、像维数） | [workspace/augmentation_family/attempts/30_occlusion_corrected.md](workspace/augmentation_family/attempts/30_occlusion_corrected.md) | 完成（更正）| 遮蔽定理须假设 $h=n$；充分条件改为 $\dim\overline{\Phi(\mathbb P(V))}\ge q-r$（不用满射）；有理映射延拓只在曲线情形；C4 证明不受影响（$h=n=6$、$q-r=1$、$\dim Y=1$）|
 | WP2-34 | 逐阶判定升级为穷举版 | [workspace/augmentation_family/attempts/31_exhaustive_per_order.md](workspace/augmentation_family/attempts/31_exhaustive_per_order.md) | 完成（升级）| 阶区间 $[q_0,n_0-p]$；图卡枚举 + 整数障碍先筛；异常实例 $q_{\min}=3$（18 可行/2 成功，新见证）；公开例子 $q=4$ 整族 Type I（486/486）；网格不证明空集 |
 | WP2-35 | 遮蔽判据的适用范围 | [workspace/augmentation_family/attempts/32_occlusion_applicability.md](workspace/augmentation_family/attempts/32_occlusion_applicability.md) | 完成（界定）| 判据（$\dim Y\ge q-r$）在 C4 上验证有效（$\dim Y=1$、$q-r=1$）；适用需 $z(x)\in K$ 的相容性（$r\ge2$ 时是 2 方程 1 未知数，通常不成立）；三基准实例覆盖"适用成功/适用性失败/映射不定义" |
+| WP2-36 | $r=1$ 上检验遮蔽判据 | [workspace/augmentation_family/attempts/33_dimY_r1_test.md](workspace/augmentation_family/attempts/33_dimY_r1_test.md) | 完成（检验）| 22 个 $r=1$ 实例中判据可用 3 个，**3/3 判对**（2 个预测无解且确实无解、1 个预测有解）；$h=n$ 是强条件（仅 3/22 满足）⟹ 判据是充分条件、适用面窄 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
