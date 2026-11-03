@@ -29,6 +29,19 @@
 > * $q=2$ 的 $h$ 曾误报 6（应为 5，$\gcd=\lambda-1$）；
 > * 阶区间曾误用 $n-p$（应为 $n_0-p$）。
 >
+> ### 专家 2026-11-03 的答复已落实（本轮）
+>
+> | 项 | 结论 |
+> |---|---|
+> | **Q1（$r\ge2$、$h<n$ 的判据）** | **闭合**：$(5b)\iff\operatorname{rank}[(\lambda I-A)V\ Z]=\operatorname{rank}[V\ Z]\ \forall\lambda$（零空间铅笔；= preprint Thm 4）。已用极大子式 gcd 精确实现，与 Toeplitz / $Q_{\mathcal L}$-gcd **6/6 一致**（`tools/verification/verify_Q1_nullspace.py`）|
+> | 遮蔽判据的地位 | 降为**特例/充分条件**（incidence obstruction）；主判据改用零空间铅笔 |
+> | 发现的自身 bug | 零空间判据若"只抽样有限个有理 $\lambda$"会**误报**（C4 的掉秩在非有理 $\lambda$）——与 §10.1 同一陷阱；已改精确 gcd |
+> | C4 的 $r=2$ 比例性 | 已证：$2\times2$ 行列式在 $V$ 上恒零（基 + 基和 ⟹ 极化恒等式）|
+> | 术语 | dimension obstruction / spectral obstruction / uniform spectral infeasibility / incidence obstruction |
+> | 阶区间 | $[q_0,n_0-p]$ 由 preprint Thm 7 确认；$q_{\min}\le n_0-p$；代数可行无空隙、**谱可行可有空隙** |
+> | 写作结构 | 专家 §6：Result 1 = 维数障碍 + 整族一致 + 公开例子；Result 2 = $n=6$ 整族谱反例（收紧射影证明）|
+> | 边界统计 | 只作 exploratory evidence（专家 §6 末）|
+>
 > ### 开放（下一步）
 >
 > 1. **$r\ge2$ 的遮蔽判据**：把目标空间从 $K=\ker[C;L_0]$ 换成 $\ker\mathcal L$（专家 §Q1）——唯一不知怎么做的点；
