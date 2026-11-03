@@ -247,6 +247,8 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U,$$
 即使枚举完整，仍需再判定哪些子空间有满足 $(5a)$ 的实际提升 ✗。
 $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)$）✗ —— 在层框架里它等价于 $\tau\in\mathcal A$（$\mathcal A$ 是仿射集）✓。
 
+*等级*：**[已证-纸面]** + **[Lean]**（`A0Row.five_a_row_iff`：$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$，即本条的第一步；`A0Row.rank_eq_of_rowSpace_le`：包含 $\Rightarrow$ 秩等式。**差异**：不含再往后的商形式 $\pi(\mathcal V A)\subseteq\pi(\mathcal V)$）。
+
 ---
 
 ## C. $(3,1)$ 层的四条**格子级**判据（2026-10-29）

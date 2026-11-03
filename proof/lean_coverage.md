@@ -71,7 +71,7 @@
 | K.2 | $m=4,\ \ell\ge2$：必有可分解元（二次型零点）| [已证-纸面] + 精确 20/20 | **✓（内核）** | `Isotropy.K2_isotropic`（限制到 $\ge2$ 维仍各向同性）、`exists_ne_zero_quadraticMap_eq_zero`；"Klein 二次型 $=0\iff$ 可分解"未形式化 |
 | K.3 | $\ell\ge N-(2m-4)$：射影维数计数 | [已证-纸面] | ✗ | (δ)：射影维数定理（只给**复**交点，实点需另证）|
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
-| A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | ✗ | (α)：需要 $(5a)$ 的行空间/商语义；反向不成立（专家 2026-10-30 指出），C 部分的三处 Lean 归入 C.1–C.5 行 |
+| A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |
 
 ---

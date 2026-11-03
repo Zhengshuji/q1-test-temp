@@ -314,3 +314,8 @@
 - `rowSpace_fromRows` —— $\operatorname{row}[A;B]=\operatorname{row}A\sqcup\operatorname{row}B$。**对应**：行堆叠的行空间并（(α) 桥的核心）。**差异**：无。
 - `rank_le_rank_fromRows` —— $\operatorname{rank}B\le\operatorname{rank}[A;B]$。**对应**：B.9 的矩阵级前提 $r_1\le h$。**差异**：只给不等式（这正是 B.9 用到的方向），不给等式。
 - `rank_le_rank_fromRows₂` —— $\operatorname{rank}[A;B;C]\ge\operatorname{rank}C$（三重）。**对应**：$[\mathcal L;CA;C]$ 的用法。**差异**：同上。
+
+### A0Row.lean —— A.0 的行空间形式（用 (α) 桥）
+
+- `five_a_row_iff` —— `rank [LA;L;CA;C] = rank [L;CA;C] ↔ row(LA) ≤ row[L;CA;C]`。**对应**：A.0 的第一步（$(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}\mathcal L+\mathcal J$）。**差异**：不含再往后的商形式 $\pi(\mathcal VA)\subseteq\pi(\mathcal V)$。
+- `rank_eq_of_rowSpace_le` —— 行空间包含 $\Rightarrow$ 秩等式。**对应**：$(5a)$ 检查时常用的方向。**差异**：无（`five_a_row_iff` 的 `.mpr`）。
