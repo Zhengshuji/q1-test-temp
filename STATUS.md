@@ -29,6 +29,17 @@
 > **$q_{\min}=\operatorname{cl}+1$ 已被推翻**（[C1](proof/refuted/C1_closure_plus_one.md)）。
 > 复杂度（下界或多项式算法）仍开放。
 >
+> ## 2026-11-03：猜想 T 被推翻；阶差的两种机制
+>
+> | 结果 | 等级 | 位置 |
+> |---|---|---|
+> | **C4**：$q_0$ 阶存在 $h<q_0+r_1$ 但 $d_{\rm fin}>0$ 的增广（Jordan 块 $A$，$n=6$）| 反例（三重核验）| `proof/refuted/C4_type3_counterexample.md` |
+> | **B.10**：$(5b)$ 只需在 $\operatorname{spec}\Lambda$ 上检查（$\lambda\notin\operatorname{spec}\Lambda$ 时 $D$ 可逆）| 已证 + 3/3 | `proof/eigenvalue_confinement/` |
+> | 阶差分布（结构化实例）| 精确/实验 | `workspace/augmentation_family/attempts/12,13` |
+>
+> **阶差的两种机制**：Type I（整数障碍，自有阶差 2 实例）与 Type III（谱障碍，文献例子与 C4）。
+> 阶差分布：13 个 0、6 个 1、**1 个 2**（`diag-distinct-n7`，$p=2$、$r=1$、$q_0=2$）。
+>
 > **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
 > $(5b)$ 工作总图：`archive/project_reports/5b_map.md`；重复研究复盘：`archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md`。
 >
