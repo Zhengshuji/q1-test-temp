@@ -105,6 +105,7 @@
 | D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
 | D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
 | D18 | 带证书的逐阶判定 + 谱域参数 + 七条检查接线 | 成功 | `attempts/38`、`tools/verification/decide_with_certificate.py` |
+| D24 | 掉落轨迹的实现与边界（候选集不完备）| 部分（默认 UNKNOWN）| `attempts/44`、`tools/verification/drop_locus.py` |
 | D23 | 更正：`deg≥1` ≠ 处处失败；可行点在 gcd 掉落轨迹 | 完成（更正 + 结构发现）| `attempts/43` |
 | D22 | 符号闭环逐阶判定（见证/gcd 证书）| 完成（参数 ≤3）| `attempts/42`、`tools/verification/decide_symbolic.py` |
 | D21 | 逐图卡符号 gcd 分析（§8.1 谱层）| 完成（不依赖网格；C4 的第二种证明）| `attempts/41`、`tools/verification/chart_gcd_analysis.py` |

@@ -60,6 +60,7 @@
 | WP2-44 | 逐图卡符号 gcd 分析（§8.1 谱层，无网格）| [workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md) | 完成（工具 + 第二种证明）| 对 $P_{\mathcal Z}(\lambda)$ 的极大子式在 $\mathbb Q(\theta)[\lambda]$ 上求 gcd：C4 两图卡一般点 $\deg=2$、例外点（$5/4$、$4/5$）$\deg=1$ ⟹ **所有 $\theta$ 都失败**（C4 的第二种独立证明）；公开例子 $q=5$ 四图卡 $\deg=0$ ⟹ 可行 ✓ |
 | WP2-45 | 符号闭环：逐阶判定（见证 / gcd 证书）| [workspace/augmentation_family/attempts/42_symbolic_decision_closed.md](workspace/augmentation_family/attempts/42_symbolic_decision_closed.md) | 完成（对参数 ≤3 的图卡）| `decide_symbolic.py`：C4 $q_0$ → **INFEASIBLE**（gcd 证书）；公开例子 $q=5$ → **FEASIBLE**（$\theta=0$ 的 5 行见证，过七条检查）；全程无网格，约 265 s |
 | WP2-46 | **更正**：`deg≥1` ≠ 处处失败；可行点在 gcd 掉落轨迹上 | [workspace/augmentation_family/attempts/43_drop_locus.md](workspace/augmentation_family/attempts/43_drop_locus.md) | 完成（更正 + 结构发现）| `decide_symbolic` 未核验例外点时只报 `UNKNOWN`（不再误报 `INFEASIBLE`）；6 个小图卡实例在 $q_0$ 阶**一般 $\theta$ 全失败**，而网格找到的见证正是 gcd 掉落到 0 的例外 $\theta$ ⟹ 解释了 $q_0$ 阶可行集的薄性；C4 的例外点 $\deg=1$（掉落轨迹为空）故其不可行性不受影响 |
+| WP2-47 | 掉落轨迹的实现与可靠性边界 | [workspace/augmentation_family/attempts/44_drop_locus_impl.md](workspace/augmentation_family/attempts/44_drop_locus_impl.md) | 部分（骨架 + 边界）| `drop_locus.py` 取 gcd 的 $\lambda$ 首项系数与分母的零点作候选，逐点精确核验：C4 两例外点 $\deg=1$（与手工核验一致）；但候选集**不完备**（掉落还可能在子式自身首项系数零点）⟹ 工具默认只报 `UNKNOWN`，不误报 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
