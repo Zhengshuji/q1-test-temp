@@ -53,6 +53,7 @@
 | WP2-39 | $r=1$ 的显式代数系统与结构实验 | [workspace/augmentation_family/attempts/36_r1_algebraic_system.md](workspace/augmentation_family/attempts/36_r1_algebraic_system.md) | 完成（表述 + 实验）| 写出 $\exists\Theta\exists u$ 的 Bézout 形式（变量/度数均多项式）⟹ $\mathrm{DEC}(q)$ 的规范 $\exists\mathbb R$ 表述；中点实验否定"$(5a)$ 解集仿射"（12/15、36/40）；好集薄（网格 0–1 点）⟹ $r=1$ 复杂度仍开放 |
 | WP2-40 | 坐标行限制：结构数据（**更正**：不是归约靶子）| [workspace/augmentation_family/attempts/37_coordinate_rows.md](workspace/augmentation_family/attempts/37_coordinate_rows.md) | 完成（结构 + 靶子）| $\mathcal L=[L_0;\{e_i^{\mathsf T}\}_{i\in S}]$ 时判定退化为子集选择（$\binom{n}{q-r}$ 个子集）；68 组中 53 组有好子集；**跨阶单调性 59/95 失败** ⟹ 无拟阵/贪心结构。**更正**：收紧解集不传递困难性，'
      '历史档案（A1–A9 等）已记录同一陷阱，故该限制只是结构数据 |
+| WP2-41 | 带证书的逐阶判定 + 谱域参数化（专家 §8.1/§8.4/§8.6）| [workspace/augmentation_family/attempts/38_certificates_and_domain.md](workspace/augmentation_family/attempts/38_certificates_and_domain.md) | 完成（纪律 + 工具）| 结论改为带类型：`FEASIBLE`（见证+七条检查）/`INFEASIBLE_INTEGER`/`INFEASIBLE_SPECTRAL`/`INFEASIBLE_OCCLUSION`/`UNKNOWN`；谱域成显式参数并给"抽样会漏"诊断（C4 上 spec(A) 抽样确实会漏）；七条检查已接入回归测试。**仍缺**：$\dim\operatorname{Gr}\ge2$ 的精确消元 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

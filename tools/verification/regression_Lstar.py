@@ -31,6 +31,7 @@ import linalg_q as LQ                     # noqa: E402
 import toeplitz_criterion as TC           # noqa: E402
 import spectral_gcd as SG                 # noqa: E402
 import qmin_scan_pr as QR                 # noqa: E402
+import consistency_checks as CC           # noqa: E402
 
 F = Fraction
 
@@ -104,6 +105,9 @@ def main():
     print(f'   h={h2}（应为 5）；(5a)={LQ.condA(A, C, L2)}；(5b)={r2["five_b"]}；gcd={g2}')
     assert h2 == 5 and r2['five_b'] is False and g2[0] == [F(-1), F(1)]
     print('   ✓ h=5、gcd=λ−1（在 λ=1 处失败）')
+    print('\n   [一致性] 七条检查：')
+    CC.check_candidate(A, C, L0, Ls, tag='Lstar')
+    CC.check_candidate(A, C, L0, L2, tag='L0@q=2')
     print('\n✓ 回归测试通过：q_min = 3（此前"所有阶无解"的结论作废）')
 
 
