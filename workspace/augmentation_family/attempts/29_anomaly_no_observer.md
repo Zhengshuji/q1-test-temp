@@ -1,5 +1,24 @@
 # 一个异常实例：功能可观测，但在所有阶都没有 $(5a)\wedge(5b)$ 的增广
 
+> ## 2026-11-03 撤回（专家答复）
+>
+> **本文的结论错误**："该实例在所有阶都无解"不成立。专家给出了 $q=3$ 的**显式**见证
+> $$\mathcal L_*=\begin{pmatrix}-1&0&0&0&-1&0&0\\ 1&0&0&0&0&0&1\\ 1&0&0&-1&0&-1&1\end{pmatrix}$$
+> （第三行恰是 $CA$ 的第二行），并指出其两个 $5\times5$ 极大子式为**非零常数**（$-1$ 与 $+1$），
+> 故 $\operatorname{rank}Q_*(\lambda)\ge5=h$ 对所有 $\lambda$，$(5b)$ 成立 ⟹ **$q_{\min}=3$**。
+>
+> 同时纠正本档的三处错误：
+>
+> | 错误 | 更正 |
+> |---|---|
+> | $q=2$ 的 $h=6$ | **$h=5$**（$\operatorname{rank}[L_0;CA;C]=5$）；$\gcd=\lambda-1$，在 $\lambda=1$ 处失败（是谱失败，不是整数失败）|
+> | "$q=3$ 只有 3 个候选，全失败" | 采样**不穷尽** $\operatorname{Gr}(2,3)$；[gr23_enumeration.py](../../../tools/verification/gr23_enumeration.py) 穷举后：$(5a)$-可行 **23** 个，其中 $(5b)$ 成立 **2** 个 |
+> | "$q=4,5$ 也失败" | 有意义的阶区间是 $[q_0,\ n_0-p]$，$n_0=\operatorname{rank}\mathcal O_C=5$ ⟹ $[2,3]$；$q=4,5$ **不在其内**（$q=5$ 的 $\lambda=0$ 掉秩另有解释：$e_3\in\ker A\cap\ker C$）|
+>
+> 回归测试：[regression_Lstar.py](../../../tools/verification/regression_Lstar.py)（结构、秩、两个常数子式、两路判据、$q=2$ 的修正）。
+> 教训：**候选枚举必须穷尽**（$\operatorname{Gr}(2,3)=\mathbb P^2$ 可精确枚举，不该抽样）。
+
+
 ## 目标
 
 在逐阶判定 $q_{\\min}$（[qmin_decide.py](../../../tools/verification/qmin_decide.py)）时遇到一个实例：
