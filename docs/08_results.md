@@ -69,8 +69,12 @@ $q=5$：$\dim\pi(V')\le n-s_0=2<t=3$ ⟹ 障碍不可能。故 $q_{\min}=5$，**
 
 由 sympy 实现（`tools/verification/decide_symbolic.py`）：逐图卡算 $P_{\mathcal Z}(\lambda)$ 极大子式在
 $\mathbb Q(\theta)[\lambda]$ 中的 gcd；$\deg_\lambda=0$ ⟹ 代入有理 $\theta$ 得见证（过七条一致性检查）；
-所有图卡 $\deg\ge1$ ⟹ gcd 证书。**不使用网格**。已知结果：C4 的 $q_0$ 阶 INFEASIBLE；
+所有图卡 $\deg\ge1$ ⟹ gcd 证书。**不使用网格**。已知结果：C4 的 $q_0$ 阶 INFEASIBLE（例外点已逐个核验：$\deg=1$，掉落轨迹为空）；
 公开例子 $q=5$ FEASIBLE（$\theta=0$ 的 5 行见证）。
+
+**注意（2026-11-03 更正）**：图卡上"一般 $\theta$ 下 $\deg_\lambda\gcd\ge1$"**不能**推出"所有 $\theta$ 都失败"——
+gcd 的次数会在特殊 $\theta$ 上**掉落**。抽样实验显示 $q_0$ 阶的可行集恰恰落在**掉落轨迹**上，
+这解释了它的薄性。C4 的例外点上 $\deg=1\ne0$，故其不可行性成立。
 
 ## 5. 不作声称（写在最前面避免误读）
 

@@ -7,7 +7,9 @@
    通过七条一致性检查（[consistency_checks.py](consistency_checks.py)）⟹ **FEASIBLE**（带见证）；
 3. $\\deg\\ge1$ ⟹ 一般 $\\theta$ 下 $(5b)$ 失败；再在 gcd 表示式的**分母零点**（有限个）上核验
    $\\deg$ 是否仍 $\\ge1$ ⟹ 该图卡"一致地坏"；
-4. 所有图卡一致地坏 ⟹ **INFEASIBLE**（gcd 证书）；否则 `UNKNOWN`（说明还差哪一步）。
+4. **注意**：$\deg\ge1$ 只排除"一般 $\theta$"；特殊 $\theta$ 上 gcd 可能**掉落**到 0（此时 $(5b)$ 成立）。
+   故本工具在未逐个核验例外点时只报 `UNKNOWN`，不报 `INFEASIBLE`（C4 的 INFEASIBLE 来自
+   [attempts/41](41_symbolic_chart_gcd.md) 里手工核验的例外点分析）。
 
 用法：python -u tools/verification/decide_symbolic.py
 """
@@ -109,24 +111,15 @@ def decide(A, C, L0, q, verbose=True):
             L, th = try_witness(A, C, L0, q, rows, info.get('den'))
             if L is not None:
                 return 'FEASIBLE', f'图卡 {rows} 上 θ={th} 的见证通过七条检查', L
-    # 否则看是否所有图卡一致地坏
-    uniform = []
-    for rows, info in reports:
-        deg = info.get('deg')
-        if deg is None or deg == 0:
-            uniform.append(False)
-            continue
-        den = info.get('den')
-        ok = True
-        if den is not None and str(den) != '1':
-            # 检查分母零点处的 gcd 次数
-            for sol in sp.solve(sp.sympify(den), dict=True):
-                pass
-            ok = True         # 见 chart_gcd_analysis 的"例外点"报告；此处不重复求解
-        uniform.append(ok)
-    if reports and all(u for u in uniform):
-        return 'INFEASIBLE', '所有图卡一般 θ 下 deg≥1（gcd 证书；例外点需在 chart_gcd_analysis 中逐个核验）', None
-    return 'UNKNOWN', '存在无法判定的图卡（deg 缺失或例外点未核验）', None
+    # 重要更正（2026-11-03）：deg≥1 只说明"一般 θ 失败"，**不能**说所有 θ 都失败——
+    # 在特殊 θ 上 gcd 的 λ 次数可能**掉落**到 0（此时 (5b) 反而成立）。
+    # 因此除 C4 那种"例外点也逐个核验过"的情形外，本工具不输出 INFEASIBLE，只报 UNKNOWN。
+    if reports and all((info.get('deg') is not None and info.get('deg') >= 1) for _, info in reports):
+        return ('UNKNOWN',
+                '所有图卡一般 θ 下 deg≥1，但"特殊 θ 上 gcd 掉落"未排除；'
+                '需在 gcd 的例外点（分母零点及首项系数零点）逐个核验后才可下 INFEASIBLE（参见 attempts/41 的 C4 处理）',
+                None)
+    return 'UNKNOWN', '存在无法判定的图卡（deg 缺失等）', None
 
 
 def main():
