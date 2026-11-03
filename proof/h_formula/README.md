@@ -57,3 +57,27 @@ $h=\\dim(\\mathcal Z^{\\perp}+W)$ **240/240** 成立。
 * 公开例子在 $q=4$ 处 $q+r_1=8=n$，故 $\\dim(\\mathcal Z^{\\perp}+W)\\le8$，而 $\\ge8$（因为 $\\ge q+r_1-\\)…），
   实际 $=8$ ⟹ $\\delta=0$ ⟹ B.9 必然触发（**这就是 §B 的结构解释**）；
 * C4 的反例说明 Type III 存在：它满足 $\\delta\\ge1$ 但仍有有限初等因子。
+
+## 补充（2026-11-03，专家 §Q2/§Q4）：限制映射形式与 Schubert 余维
+
+令 $K=\ker C$、$U=W/\operatorname{row}C\subset K^*$（$\dim U=a=r_1-p$）、
+$T=\mathcal Z^{\perp}\cap K^*$（$\dim T=q$）。限制映射
+$$\rho_{\mathcal Z}:U\to\mathcal Z^*,\qquad [w]\mapsto w|_{\mathcal Z}$$
+的核恰是"被 $\mathcal Z$ 消灭的 $W$ 的类"，于是
+$$\delta=\dim\ker\rho_{\mathcal Z}=\dim(U\cap T),\qquad h=q+r_1-\delta .$$
+从而
+$$\delta\ge1\iff T\cap U\ne\{0\},$$
+即"$\delta\ge1$"是 Grassmannian $\operatorname{Gr}(q,N)$（$N=n-p$）上"与固定 $a$ 维子空间 $U$ 非平凡相交"的
+**Schubert 簇**；当 $q+a\le N$ 时其余维为
+$$N-q-a+1=n-q-r_1+1=d-a+1 .$$
+特别地 $q+r_1=n$ 时它是**除子**（余维 1），所以 $\delta=0$ 是"一般位置"，
+**不能**从 $q+r_1=n$ 推出 $\delta=0$（此前 B.11 的推论 3 需按此更正）。
+
+## 更正（2026-11-03）
+
+* 推论 3 原文"$q+r_1=n\Rightarrow\delta=0$"**错**：由 $h\le n$ 只能得 $\delta\ge0$；
+  正确说法是"$q+r_1=n$ 时 $\delta\ge1$ 是 Schubert 除子，$\delta=0$ 为一般位置"；
+  "公开例子 $q=4$ 处全族 $\delta=0$"是**抽样证据**（1999/1999），符号证明仍开放。
+* $(5a)$ 的精确形式是 $\operatorname{rank}\varphi=0$（$\varphi:\mathcal Z^{\perp}\to\mathbb C^n/(\mathcal Z^{\perp}+W)$），
+  见 [attempts/21](../../workspace/augmentation_family/attempts/21_expert_corrections.md)；
+  样本核验 974/974。
