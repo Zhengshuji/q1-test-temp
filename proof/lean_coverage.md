@@ -26,7 +26,7 @@
 "未 Lean 的原因"用六个码：
 
 - **(α)** 需要 $(5a)/(5b)$ 的**行空间语义**（`rank[L;CA;C]` 这类"堆叠矩阵的秩" ↔ 子空间条件）——
-  Mathlib 没有现成的"矩阵行空间"层，要先建桥；
+  Mathlib 没有现成的"矩阵行空间"层——**2026-11-04 已建桥**：`RowSpace.rowSpace` / `rowSpace_fromRows` / `rank_le_rank_fromRows`（见 §2）；
 - **(β)** 需要**多项式环**上的 gcd / Smith 形 / 行列式因子；
 - **(γ)** 需要**特征值/代数闭域**上的 PBH、循环向量等判据；
 - **(δ)** 需要**代数几何**（Grassmannian、Plücker、constructible）；
@@ -47,7 +47,7 @@
 | B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
 | B.8 | $(5b)$ 的离散等价（$\sum\varepsilon=\operatorname{rank}\mathcal L$）| [已证-纸面] + 精确 | ✗ | (β)：要 Smith 标准形 / 初等因子赋值 |
-| B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化 |
+| B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
 | B.10 | 谱障碍的定域（$\lambda\notin\operatorname{spec}\Lambda$）| [已证-纸面] + [精确验证 3/3] | ✗ | (β)：要 $\mathbb C[\lambda]$ 上矩阵秩与 $D(\lambda)$ 的可逆性（多项式矩阵层）|
 | B.11 | $h=\dim(\mathcal Z^\perp+W)$、$h=q+r_1-\delta$ | [已证-纸面] + [精确验证 240/240] | **✓** | `TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$ |
@@ -108,6 +108,11 @@
 > `typeI_geometric`、`B11_dim`），WSL 下 `lake env lean` **0 error 0 warning**。
 > 同时新增闸门 [`audit_lean_coverage.py`](../tools/hygiene/audit_lean_coverage.py)：
 > 把 `docs/02` 的 `[Lean]` 标记与本表的 ✓/✗ **逐条对齐**（当前 35 条命题、35 行、0 不一致）。
+> 另外新增 `RowSpace.lean`（(α) 桥）：`rowSpace`、`rank_eq_finrank_rowSpace`、
+> `rowSpace_fromRows`（行堆叠的行空间 = 两个行空间之并）、`rank_le_rank_fromRows` 与
+> `rank_le_rank_fromRows₂`（$r_1\le h$ 的矩阵级形式），WSL 下 0 error 0 warning。
+> **作用**：把论文里"堆叠矩阵的秩"翻译成 `finrank`/`Submodule` 语言——这是 B.9、B.10 等
+> 以矩阵秩陈述的命题的**共同前提**。
 > 这一轮还更正了本表 8 处**陈旧行**（A.2、A.3、C.1、D.1、B.1、B.2、B.3、B.5、H.2 —— 早已有 Lean 却标 ✗）。
 
 > 这就是用户 2026-11-01 要求的"避免因 Lean 描述不一致而误判"的机制：

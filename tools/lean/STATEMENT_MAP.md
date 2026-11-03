@@ -306,3 +306,11 @@
 - `typeI_dim` —— `C ≤ W ⟹ dim ((C ⊔ R) ⊓ W) = dim C + dim (πR ⊓ πW)`。**对应**：B.11b 的维数形式。**差异**：无。
 - `typeI_geometric` —— `C ≤ W ⟹ C ⊓ R = ⊥ ⟹ dim ((C ⊔ R) ⊔ W) + dim (πR ⊓ πW) = dim R + dim W`。**对应**：B.11b 的主形式（Type I ⟺ πR ⊓ πW = 0）。**差异**：写成等式而非"⟺"；"⟺"由等式直接读出。
 - `B11_dim` —— `C ≤ W ⟹ C ⊓ R = ⊥ ⟹ dim ((C ⊔ R) ⊔ W) + (dim ((C ⊔ R) ⊓ W) - dim C) = dim R + dim W`。**对应**：B.11（$h=\dim(\mathcal Z^\perp+W)$ 与 $h=q+r_1-\delta$，$\delta\ge0$）。**差异**：$\delta$ 写成 `dim ((C⊔R)⊓W) - dim C`，非负性由 `C ≤ (C⊔R) ⊓ W` 保证。
+
+### RowSpace.lean —— (α) 桥：矩阵行空间 ↔ 子空间语言
+
+- `rowSpace` —— `Matrix.span_row` 在 Mathlib 里没有名字，本文件定义为 `Submodule.span K (Set.range A.row)`。**对应**：$\operatorname{row}M$ 的 Lean 实现。**差异**：无（纯定义）。
+- `rank_eq_finrank_rowSpace` —— `A.rank = finrank (rowSpace A)`。**对应**：论文里"$\operatorname{rank}$"与"行空间维数"的翻译。**差异**：无（直接调用 `Matrix.rank_eq_finrank_span_row`）。
+- `rowSpace_fromRows` —— $\operatorname{row}[A;B]=\operatorname{row}A\sqcup\operatorname{row}B$。**对应**：行堆叠的行空间并（(α) 桥的核心）。**差异**：无。
+- `rank_le_rank_fromRows` —— $\operatorname{rank}B\le\operatorname{rank}[A;B]$。**对应**：B.9 的矩阵级前提 $r_1\le h$。**差异**：只给不等式（这正是 B.9 用到的方向），不给等式。
+- `rank_le_rank_fromRows₂` —— $\operatorname{rank}[A;B;C]\ge\operatorname{rank}C$（三重）。**对应**：$[\mathcal L;CA;C]$ 的用法。**差异**：同上。

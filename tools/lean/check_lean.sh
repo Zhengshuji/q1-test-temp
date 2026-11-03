@@ -30,7 +30,7 @@ for m in Prelude ProjW CyclicVector; do
   fi
 done
 echo "== 组 1：MyProof/ =="
-for f in Prelude R17A G4 A3sem A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert QuotientEquivalence RankBarrier D0Boundary AlphaBridge Rho0Layer Isotropy PencilEquivalence Eigen A3Bound C1Closure B4FullSpace CyclicVector PBH DimArithmetic ProjW CyclicStructural B2Block D1Core KronCoeff KronFactor TypeII TypeIGeom; do
+for f in Prelude R17A G4 A3sem A3id A3 TheoremC TheoremD TheoremE QuotientPencil CoreLemma ExistsRLemmas A2 A2dim A2root A2prop3 R17Cert QuotientEquivalence RankBarrier D0Boundary AlphaBridge Rho0Layer Isotropy PencilEquivalence Eigen A3Bound C1Closure B4FullSpace CyclicVector PBH DimArithmetic ProjW CyclicStructural B2Block D1Core KronCoeff KronFactor TypeII TypeIGeom RowSpace; do
   if /home/zsj/.elan/bin/lake env lean "MyProof/$f.lean" >/dev/null 2>&1; then
     echo "$f OK"
   else
