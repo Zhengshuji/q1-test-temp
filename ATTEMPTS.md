@@ -61,6 +61,7 @@
 | WP2-45 | 符号闭环：逐阶判定（见证 / gcd 证书）| [workspace/augmentation_family/attempts/42_symbolic_decision_closed.md](workspace/augmentation_family/attempts/42_symbolic_decision_closed.md) | 完成（对参数 ≤3 的图卡）| `decide_symbolic.py`：C4 $q_0$ → **INFEASIBLE**（gcd 证书）；公开例子 $q=5$ → **FEASIBLE**（$\theta=0$ 的 5 行见证，过七条检查）；全程无网格，约 265 s |
 | WP2-46 | **更正**：`deg≥1` ≠ 处处失败；可行点在 gcd 掉落轨迹上 | [workspace/augmentation_family/attempts/43_drop_locus.md](workspace/augmentation_family/attempts/43_drop_locus.md) | 完成（更正 + 结构发现）| `decide_symbolic` 未核验例外点时只报 `UNKNOWN`（不再误报 `INFEASIBLE`）；6 个小图卡实例在 $q_0$ 阶**一般 $\theta$ 全失败**，而网格找到的见证正是 gcd 掉落到 0 的例外 $\theta$ ⟹ 解释了 $q_0$ 阶可行集的薄性；C4 的例外点 $\deg=1$（掉落轨迹为空）故其不可行性不受影响 |
 | WP2-47 | 掉落轨迹的实现与可靠性边界 | [workspace/augmentation_family/attempts/44_drop_locus_impl.md](workspace/augmentation_family/attempts/44_drop_locus_impl.md) | 部分（骨架 + 边界）| `drop_locus.py` 取 gcd 的 $\lambda$ 首项系数与分母的零点作候选，逐点精确核验：C4 两例外点 $\deg=1$（与手工核验一致）；但候选集**不完备**（掉落还可能在子式自身首项系数零点）⟹ 工具默认只报 `UNKNOWN`，不误报 |
+| WP2-48 | 专家的 $(*)$ 判据落地（Bézout 秩等式）| [workspace/augmentation_family/attempts/45_bezout_rank.md](workspace/augmentation_family/attempts/45_bezout_rank.md) | 完成（C4 第三证）| 逐图卡建 Bézout 系数矩阵 $M(\theta)$（$2D\times ND$）、取左零空间清分母 $C_j=y_j^{\mathsf T}e_0$；理想 $(C_j)=(1)$ ⟹ 无任何 $\theta$ 使 $e_0\in\operatorname{col}M$ ⟹ $(5b)$ 处处失败。C4 两图卡都 $(1)$ ⟹ **第三个独立证书**；适用条件：$\operatorname{rank}[V|Z]$ 恒定（否则需按秩析取）|
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

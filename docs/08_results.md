@@ -60,6 +60,7 @@ $q=5$：$\dim\pi(V')\le n-s_0=2<t=3$ ⟹ 障碍不可能。故 $q_{\min}=5$，**
 | 4.4 | 坏点映射 $\Phi:\mathbb P(V)\to\mathbb P(K)$ 非平凡 ⟹ $\mathbb P^1\to\mathbb P^1$ 满射 ⟹ 整族掉秩 | [已证-纸面] |
 | 4.5 | 该实例 $q=4$ 全可行 ⟹ $q_{\min}=4$ | [精确验证]（补构造扫描）|
 | 4.6 | 一般充分条件：若 $h=n$ 且 $\dim\overline{\Phi(\mathbb P(V))}\ge q-r$，则该阶无解 | [已证-纸面]（射影维数定理）|
+| 4.7b | **第三种独立证明**（专家建议的判据）：Bézout 系数矩阵 $M(\theta)$ 的左零空间给出 $C_j(\theta)=y_j^{\mathsf T}e_0$，$(C_j)=(1)$ ⟹ 无 $\theta$ 使 $e_0\in\operatorname{col}M$ ⟹ $(5b)$ 处处失败（C4 两图卡均为 $(1)$）| [精确计算（sympy）] | `tools/verification/bezout_rank_test.py`；`attempts/45` |
 | 4.7 | **第二种独立证明**（纯代数）：逐图卡算极大子式在 $\mathbb Q(\theta)[\lambda]$ 中的 gcd，两图卡一般点 $\deg=2$、例外点 $\deg=1$ ⟹ 所有 $\theta$ 都失败 | [精确计算（sympy）] | `tools/verification/chart_gcd_analysis.py`；`attempts/41` |
 
 **适用范围**（必须写清）：$4.6$ 需要 (i) $h=n$；(ii) 坏点映射有定义（$z(x)\in K$，$r\ge2$ 时是 2 方程 1 未知数，
