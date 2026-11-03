@@ -65,6 +65,6 @@ $\operatorname{rank}[V|Z]$ 在图卡上恒定（否则需按秩做析取，未�
 ## 相关文件
 
 - [tools/verification/bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)
-- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/07_programme_report_and_open_problems-answer.md)（专家 §6）
+- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/archive/07_programme_report_and_open_problems-answer.md)（专家 §6）
 - [workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](41_symbolic_chart_gcd.md)（第二证）
 - [workspace/augmentation_family/attempts/26_c4_proof.md](26_c4_proof.md)（第一证）

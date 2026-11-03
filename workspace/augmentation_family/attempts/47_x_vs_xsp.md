@@ -57,4 +57,4 @@ $X_{\rm sp}=\{\theta: e_0\in\operatorname{col}M(\theta)\}$，判断"薄性"是�
 - [tools/verification/bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)
 - [docs/08_results.md](../../../docs/08_results.md) §4.8（已同步更正）
 - [workspace/augmentation_family/attempts/43_drop_locus.md](43_drop_locus.md)
-- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/07_programme_report_and_open_problems-answer.md)（§3.3–§3.5）
+- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/archive/07_programme_report_and_open_problems-answer.md)（§3.3–§3.5）

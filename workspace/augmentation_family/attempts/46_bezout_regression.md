@@ -57,4 +57,4 @@ $(C_j)=(1)$ ⟹ 无任何 $\theta$ 可行。可行方向则需解理想 $I=(C_j)
 - [tools/verification/regress_bezout.py](../../../tools/verification/regress_bezout.py)
 - [tools/verification/bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)
 - [workspace/augmentation_family/attempts/45_bezout_rank.md](45_bezout_rank.md)
-- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/07_programme_report_and_open_problems-answer.md)（§6、§7）
+- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/archive/07_programme_report_and_open_problems-answer.md)（§6、§7）

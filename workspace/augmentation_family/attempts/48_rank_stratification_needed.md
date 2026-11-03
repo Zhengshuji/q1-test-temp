@@ -49,4 +49,4 @@
 - [tools/verification/fast_feasible.py](../../../tools/verification/fast_feasible.py)
 - [tools/verification/bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)
 - [workspace/augmentation_family/attempts/47_x_vs_xsp.md](47_x_vs_xsp.md)
-- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/07_programme_report_and_open_problems-answer.md)（§6 的"有限析取"）
+- [workspace/for_expert/07_programme_report_and_open_problems-answer.md](../../for_expert/archive/07_programme_report_and_open_problems-answer.md)（§6 的"有限析取"）
