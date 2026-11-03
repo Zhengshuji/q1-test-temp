@@ -95,6 +95,9 @@
 > **阶差的两种机制**：Type I（整数障碍，自有阶差 2 实例）与 Type III（谱障碍，文献例子与 C4）。
 > 阶差分布：13 个 0、6 个 1、**1 个 2**（`diag-distinct-n7`，$p=2$、$r=1$、$q_0=2$）。
 >
+> **成果与工作清单（2026-11-03 新增）**：结果收敛版 [docs/08_results.md](docs/08_results.md)；
+> 做过什么/别再重复 [docs/09_work_inventory.md](docs/09_work_inventory.md)。
+>
 > **完整命题清单**：`tools/hygiene/claims.tsv`（152 条，`python tools/hygiene/claim_index.py --grep <词>`）；
 > $(5b)$ 工作总图：`archive/project_reports/5b_map.md`；重复研究复盘：`archive/process_logs/repeat_research_2026-11-02/repeat_research_postmortem_2026-11-02.md`。
 >

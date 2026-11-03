@@ -1,0 +1,130 @@
+# 09 · 工作清单（做过什么 / 别再重复）
+
+> 目的：一眼看清**哪些已经做过**（成功或失败），避免重复劳动。
+> 每条给：结论一句话 + 状态 + 文件指针。细节不在本文。
+> 来源：`ATTEMPTS.md`（总表）、`proof/`、`workspace/*/attempts/`、`archive/attempts_2026-10/`、`archive/attack_A2V0/`。
+> **更新规则**：新增一条工作 → 在对应小节加一行；状态只写 成功 / 推翻 / 死 / 受阻 / 未完 / 记录。
+
+---
+
+## A. 已定的技术结果（可引用，勿重做）
+
+| # | 结论 | 状态 | 位置 |
+|---|---|---|---|
+| A1 | $(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}\mathcal L$ | 成功 | `02_theorems_proven.md` B.6–B.8 |
+| A2 | Toeplitz 判据 $\nu_s=(s+1)m-s$；序列由二阶差分恢复 | 成功（66/66）| `proof/toeplitz_criterion` |
+| A3 | 谱障碍定域：只需查 $\operatorname{spec}\Lambda$；坏 $\lambda$ 可复 | 成功（3/3）| `proof/eigenvalue_confinement` |
+| A4 | 零指标计数 B.9：零左指标 $=2p-r_1$、非零 $=q+r_1-h$；$(5b)\Rightarrow h<q+r_1$ | 成功（698/698）| `proof/left_index_count` |
+| A5 | $h=\dim(\mathcal Z^\perp+W)=s_0+\dim\pi(V')$ | 成功（495/495）| `proof/h_formula` |
+| A6 | 整族一致：$V'\cap S=0\Rightarrow h=s_0+q-r$，类型由 $s_0,r_1,r$ 定 | 成功 | `proof/h_formula` §推论；`08_results.md` §3 |
+| A7 | $h=n\Rightarrow(5a)$ 自动 | 成功（117/117）| 同上 |
+| A8 | C4 整族不可行（比例性 + $\mathbb P^1\to\mathbb P^1$ 满射）| 成功 | `proof/refuted/C4_type3_counterexample.md` |
+| A9 | 遮蔽充分条件 $\dim\overline{\Phi}\ge q-r$；$n=6$ 上 $\dim Y=1=q-r$ | 成功 | 同上 + `workspace/augmentation_family/attempts/30,32,33` |
+| A10 | 七条一致性检查模块（秩/维数/$CZ=LZ=0$/$(5a)$ 等价/目标秩=法秩/gcd=Toeplitz/域）| 成功 | `tools/verification/consistency_checks.py` |
+| A11 | 编码规模：$O(n^3)$ 变量、$O(n^3)$ 方程、次数 $\le n$ ⟹ 多项式规模归约到 ETR | 成功 | `proof/dec_q_existsR/bitsize.md` |
+| A12 | 商等价定理 + $d=0$ 边界（铅笔秩 $=r+t$；方阵 $\iff q=t$）| 成功 | `proof/quotient_equivalence` |
+| A13 | $P\in\mathbf P$（算术侧 $O(n^4)$）| 成功 | `proof/p_is_polynomial` |
+| A14 | $r=2$ 双向量问题：$m\le4$ 或 $\ell$ 大时恒有；$m\ge5,\ell\le3$ 有算法 | 成功（部分域）| `proof/bivector_r2` |
+| A15 | Lean 内核：`kron_block_factor`、`descriptor_ker` 等 | 成功（52/52、146 声明）| `tools/lean/` |
+
+## B. 已推翻的猜想 / 公式（勿再提出）
+
+| # | 陈述 | 反例 | 位置 |
+|---|---|---|---|
+| B1 | $q_{\min}=\dim V+1$ | $n=5$ | `proof/refuted` R1 |
+| B2 | $q_{\min}=\max(r,\rho^*+1)$ 及加 $\varepsilon$ 的变体 | $S=\mathcal J$ 时 $q_{\min}=n$ | R3 |
+| B3 | 四闭式 $F_3=\max(r+\varepsilon,\rho^*+\max(c_0,1))$ | $n=4$ | R4 |
+| B4 | 两值假设 $\rho^*\in\{\rho_0,\dim V\}$ | 中间层 | `attempts_2026-10/q1_false/06_two_values.md` |
+| B5 | $\rho_{ci}$ 闭式 / "最小 ci 唯一" | $\mathbb Q$ 反例 | 同上 `04_rho_ci.md` |
+| B6 | 贪心闭包 = 最小 | 20/24 | 同上 `05_greedy_closure.md` |
+| B7 | 闭包 $+1$（$q_{\min}=\mathrm{cl}+1$）| 公开例子 4 vs 3 | `proof/refuted/C1_closure_plus_one.md` |
+| B8 | "$h<q_0+r_1$ 充分"（猜想 T）| C4 反例 | `proof/refuted/C4_...` |
+| B9 | $(T)$：坐标解不劣于非坐标解 | $n=6$ | `attempts_2026-10/q1_true/01_matroid_tap.md` |
+| B10 | 可控性刻画 $(5b)\iff(S_\tau,\beta\vert_H)$ 可控 | 输入算子恒零 | `proof/controllability_equivalence` |
+| B11 | 专家建议的 $\operatorname{rank}\mathcal L\le q+2p-h$ | $n=6$、$\varepsilon=[5,1]$ | `STATUS`（R21）|
+| B12 | "$(5a)$ 只依赖 $\mathcal Z$"——**最终结论是它成立**（$\operatorname{rank}\varphi=0$）；中途两次更正 | — | `attempts/17,18,21` |
+
+## C. 已死的路线（勿在没有新想法时重走）
+
+### C.1 硬度（证 $q1$ 真）
+
+| # | 路线 | 死因 | 位置 |
+|---|---|---|---|
+| C1-1 | 拟阵 / TAP | $(T)$ 有 $n=6$ 反例；圈空间不可实现 | `attempts_2026-10/q1_true/01_matroid_tap.md` |
+| C1-2 | 图 / 超图归约（CYCLIC-COVER）| 坐标层是**松弛**，硬度不传递 | 同上 `05_graph_reduction.md` |
+| C1-3 | min-rank / 覆盖 / 反馈设计（20 条）| 全落 Lovitz 公开问题；$C=I$ 时结构被抹平；$(5b)$ 是开条件 | 同上 `02_minrank_cover.md` |
+| C1-4 | Z 形式（最大化子空间维数）| (8c) 缺项、被实例打停 | 同上 `03_z_formulation.md` |
+| C1-5 | 谱切割 / 块结构 | $\mathbb F_3$ 上是域伪影 | 同上 `04_speccut.md` |
+| C1-6 | 混合情形（代数⊗谱）| 无可用组合对象 | 同上 `06_mixed_case.md` |
+| C1-7 | 线性截面秩一（Lovitz）| 受阻：公开问题 | 同上 `07_linear_section.md` |
+| C1-8 | 层判定 NP/$\exists\mathbb R$-难的具体归约 | 四卡点（型层非乘积、闭集命中、正维族、$\mathbb F_p$ 不可提升）| `workspace/q1_true/attempts/10_hardness_attempt.md` |
+| C1-9 | 静态输出反馈（Löfberg Betweenness）传递 | 提出未做 | `workspace/q1_true/attempts/08_sof_betweenness.md` |
+| C1-10 | 坐标行限制当归约靶子 | **逻辑错误**：收紧解集不传递困难性 | `workspace/augmentation_family/attempts/37_coordinate_rows.md`（已更正）|
+
+### C.2 多项式算法（证 $q1$ 假）
+
+| # | 路线 | 状态 | 位置 |
+|---|---|---|---|
+| C2-1 | 层公式 + 紧性 | 部分有效（70 对中 69 紧）| `attempts_2026-10/q1_false/02_layer_formula.md` |
+| C2-2 | 二次型判据 $\rho=d_0+1$ | 有效 46/47 | 同上 `07_quadratic_criterion.md` |
+| C2-3 | 中间层 / 层紧性引理 | 部分有效 | 同上 `03_middle_layer.md`、`00_the_lemma.md` |
+| C2-4 | 地板 $\rho_{ci}$ vs 真实 $\rho^*$ | 地板不紧 | 同上 `08_floor_gap.md` |
+| C2-5 | S1 区（$c\ge\rho-1$）| 维数路线已死 | `workspace/q1_false/STRATEGY`、`proof/rho1_layer/theorem.md` §21–25 |
+| C2-6 | $\tau$ 量词消除 | 完成（判据层面）| 同上 §17–19、§27 |
+
+### C.3 其它（$(5a)$ / Kronecker / 描述系统）
+
+| # | 路线 | 状态 | 位置 |
+|---|---|---|---|
+| C3-1 | 五分支（A-1…A-5、B-1…B-5、D、E-1）| 完成/部分，详见总表 | `ATTEMPTS.md` 顶部 |
+| C3-2 | Smith 形 / 行列式因子判据 | 成功（84+86 例 0 不一致）| `tools/verification/poly_smith.py` |
+| C3-3 | 适配基（$q=t$ 方阵）| 完成 | `attempts_2026-10` 支4 |
+| C3-4 | 截断对象 $D(K_S)$ vs $K_S$ | 仅 $q\ne t$ 域 | 支5 |
+| C3-5 | 描述系统右指标 = $Q_L$ 左指标 | 成功 | `proof/descriptor_reduction` |
+| C3-6 | 无穷初等因子全 1 次（B.7）| 成功（151/151）| `proof/t4b_infinite_divisors` |
+
+## D. 本会话（2026-11-03）新增的工作
+
+| # | 工作 | 结论 | 位置 |
+|---|---|---|---|
+| D1 | 阶差分布（结构化实例）| 13/6/1（0/1/2 阶差）| `attempts/12,13` |
+| D2 | 自有阶差 2 实例 | 两阶均 Type I（B.9）| `attempts/13` |
+| D3 | $q_0+1$ 禁闭的大样本 | 1999/1999 全 $h=8$ | `attempts/14` |
+| D4 | 公开例子两阶都是 Type I + 显式 $L$ | 成功（已证）| `attempts/22`、`proof/fernando_2gap/fernando_type.py` |
+| D5 | 失败类型由整数决定 | 成功（495/495）| `attempts/23` |
+| D6 | 谱区统计：一般实例无 Type III | 1501/1501 | `attempts/24`（含更正）|
+| D7 | C4 整族不可行（含比例性）| 成功 | `attempts/26,34` |
+| D8 | Type III 只在边界 $r_1=p+r$ | 4/4（小样本）| `attempts/28` |
+| D9 | "无解实例"异常 | **撤回**（专家给出 $q=3$ 解）| `attempts/29` |
+| D10 | 遮蔽判据的修正与适用范围 | 成功（部分）| `attempts/30,32,33` |
+| D11 | 逐阶穷举判定（阶区间 $[q_0,n_0-p]$）| 成功（工具）| `attempts/31`、`tools/verification/qmin_exact.py` |
+| D12 | 零空间铅笔判据的实现与三路交叉 | 成功（6/6）| `attempts/34` |
+| D13 | 七条一致性检查 | 成功 | `attempts/35` |
+| D14 | $r=1$ 的 $\exists\mathbb R$ 表述 + 非仿射实验 | 成功（否定捷径）| `attempts/36` |
+| D15 | 坐标行限制的结构数据 | 成功（但非归约靶子）| `attempts/37`（已更正）|
+| D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
+| D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
+
+## E. 检验基础设施（勿重复造）
+
+| 工具 | 用途 |
+|---|---|
+| `tools/verification/toeplitz_criterion.py` | $(5b)$ 的 Toeplitz 判据 |
+| `tools/verification/spectral_gcd.py` | 极大子式 gcd（精确多项式）|
+| `tools/verification/verify_Q1_nullspace.py` | 零空间铅笔判据（含精确 gcd 版）|
+| `tools/verification/consistency_checks.py` | 七条一致性检查（**新增脚本必须调用**）|
+| `tools/verification/qmin_exact.py` | 逐阶穷举判定（图卡 + 整数先筛）|
+| `tools/verification/regression_Lstar.py` | 专家给的 $q=3$ 见证的回归测试 |
+| `tools/verification/dim_Y.py` | 坏点像闭包维数 |
+| `tools/verification/z_generator.py` / `omega_construct.py` | $Z$-参数化候选生成 |
+| `tools/hygiene/claim_index.py` | 命题检索（`--grep`）|
+
+## F. 结论：不要重复的事
+
+1. 不要再用**抽样**判"不存在"（薄集；已两次踩）；
+2. 不要用**有限个 $\lambda$** 代替 $\forall\lambda$（必须 gcd/恒等式）；
+3. 不要把**坐标层**（解集收紧）当硬度来源（不传递）；
+4. 不要重提 B 组任何被推翻的公式；
+5. 不要重走 C1-1…C1-7（除非有新想法）；
+6. 不要重新实现 E 组工具；
+7. 引用 $(5a)$ 的结论前先看 `08_results.md` §3/§5 的"不作声称"。

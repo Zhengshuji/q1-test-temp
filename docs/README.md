@@ -12,6 +12,8 @@
 | [04_structure.md](04_structure.md) | 主分解、算术侧（$P$）、已证的层结论、与 $q1$ 的关系 | 已证 |
 | [05_open_questions.md](05_open_questions.md) | 5 个真开放问题（Q1 是主问题） | 开放 |
 | [06_glossary.md](06_glossary.md) | 术语表 | 定义 |
+| [08_results.md](08_results.md) | **结果汇总**（按叙述组织：两个机制 + 精确判据 + 反例 + 不作声称）| 已证 / 验证 / 引用 |
+| [09_work_inventory.md](09_work_inventory.md) | **工作清单**（做过什么、成功/失败、别再重复）| 索引 |
 
 **不在本目录的**：经验数据（在 `workspace/q1_false/notes_data_shapes.md`）、
 被推翻的命题（在 `proof/refuted/`）、尝试记录（在 `workspace/*/attempts/`）、

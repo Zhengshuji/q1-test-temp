@@ -1,0 +1,90 @@
+# 08 · 结果汇总（给写作与对外沟通用）
+
+> 本文是**结果的收敛版**：只列已经站得住的陈述、它们的等级、以及一句话证明或指针。
+> 与 `02_theorems_proven.md` 的区别：02 按命题编号（A.x / B.x）组织，本文按**写作/叙述**组织
+> （两个机制 + 精确判据 + 反例），并且**只收当前仍成立的**陈述。
+> 检验分四级：`[已证-纸面]` / `[精确验证 n/N]` / `[Lean]` / `[猜想]`。
+
+---
+
+## 1. 问题与定位
+
+给定 $(A,C,L_0)$，求最小 $q$ 与 $R$，使 $\mathcal L=[L_0;R]$（$q$ 行）满足
+$$(5a)\ \operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C],\qquad
+(5b)\ \operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\ \forall\lambda\in\mathbb C .$$
+$q1$（$q_{\min}$ 的计算复杂度）**开放**。
+
+**定位**（2026-10-30 起、2026-11-03 明确）：文献已给出存在性、阶谱、逐阶充要、构造；$(5a)$ 只作**定义域**。
+本项目在 $(5b)$、阶谱、**阶差**上工作：现在问题被切成"**维数障碍**（已数字化）"与"**谱障碍**（开放）"两半。
+
+记号：$W=\operatorname{row}[C;CA]$、$r_1=\dim W$、$V=\ker[C;CA]$、$K=\ker[C;L_0]$、
+$S=\operatorname{row}[C;L_0]+W$、$s_0=\dim S$、$\mathcal Z=\ker[C;\mathcal L]$（$d=n-p-q$）、
+$h=\operatorname{rank}[\mathcal L;CA;C]$、$n_0=\operatorname{rank}\mathcal O_C$。
+
+---
+
+## 2. 精确判据（已证 / 已引用）
+
+| # | 陈述 | 等级 | 位置 |
+|---|---|---|---|
+| 2.1 | $(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}\mathcal L$（$\varepsilon_j$ 为 $Q_{\mathcal L}$ 的左最小指标）| [已证-纸面] | `02_theorems_proven.md` B.6–B.8；`proof/left_index_count` |
+| 2.2 | 固定增广的 Toeplitz 判据：$(5b)\iff\nu_s=(s+1)m-s$，$s=\operatorname{rank}\mathcal L$、$m=q+2p-h$；序列由 $\nu_d-2\nu_{d-1}+\nu_{d-2}$ 恢复 | [已证-纸面] + [精确验证 66/66]（对 Smith 路径）| `proof/toeplitz_criterion` |
+| 2.3 | $(5b)$ 只需在 $\operatorname{spec}\Lambda$ 上检查（$Q_{\mathcal L}=D(\lambda)H$，$D$ 在其外可逆）；坏 $\lambda$ 可为**复根** | [已证-纸面] + [精确验证 3/3] | `proof/eigenvalue_confinement`（B.10）|
+| 2.4 | 零空间铅笔判据：$(5b)\iff\operatorname{rank}[(\lambda I-A)V\ \ Z]=\operatorname{rank}[V\ \ Z]\ \forall\lambda$ | **引用**文献（Thm 4） | `03_theorems_cited.md`；实现见 `tools/verification/verify_Q1_nullspace.py`（与 2.2 交叉 6/6）|
+| 2.5 | 整数障碍的几何形式：$h=\dim(\mathcal Z^\perp+W)=s_0+\dim\pi(V')$ | [已证-纸面]（两行）+ [精确验证 495/495、360/360] | `proof/h_formula`（B.11）|
+
+## 3. 维数障碍与整族一致（本文档的主结果之一）
+
+**定义**：某阶的失败是**维数型的**，当且仅当 $h\ge q+r_1$。
+
+| # | 陈述 | 等级 |
+|---|---|---|
+| 3.1 | $h\ge q+r_1\iff\dim\pi(V')\ge q+r_1-s_0$ | [已证-纸面]（由 2.5）|
+| 3.2 | 若 $V'\cap S=0$（等价 $\dim\pi(V')=q-r$），则 $h\ge q+r_1\iff s_0\ge r_1+r$：**与增广无关**，故该阶**整族同类型** | [已证-纸面] + [精确验证 495/495] |
+| 3.3 | 若 $h=n$ 则该阶 $(5a)$ **自动成立**（$\mathcal Z^\perp+W=\mathbb C^n$）| [已证-纸面] + [精确验证 117/117] |
+
+**注意**：$3.2$ 的假设必须写出来；$q+r_1=n$ 本身**不**推出 $h=n$（$\delta\ge1$ 是 Schubert 除子；
+公开例子在 $q=4$ 处 $\delta=0$ 是**扫描证据**，非维数必然）。
+
+**应用（公开例子）**：$n=8$、$p=r=2$、$r_1=4$、$q_0=3$、$s_0=6$。
+$q=3$：$h=7=q+r_1$（**已证**，并给出显式可行 $\mathcal L$）；$q=4$：486/486 全为 $h=8=q+r_1$；
+$q=5$：$\dim\pi(V')\le n-s_0=2<t=3$ ⟹ 障碍不可能。故 $q_{\min}=5$，**整个阶谱由整数解释**。
+
+## 4. 谱障碍：整族不可行的精确例子（主结果之二）
+
+| # | 陈述 | 等级 |
+|---|---|---|
+| 4.1 | 存在 $n=6$、$p=r=2$、$q_0=3$、$r_1=4$ 的实例：$h=6<7$ 且**每个** $q_0$ 阶可行增广都失败 $(5b)$ | [已证-纸面] + 证书 |
+| 4.2 | 该实例 $s_0=5$、$t=1$ ⟹ $h=6=n$ ⟹ $(5a)$ 自动（用 3.3）| [已证-纸面] |
+| 4.3 | 比例性：$L_0Ax$ 与 $L_0x$ 对 $x\in V$ 总成比例（$2\times2$ 行列式在 $V$ 上恒零）⟹ $\lambda(x)$ 合法 | [已证-纸面] + 证书（极化恒等式：基 + 基和）|
+| 4.4 | 坏点映射 $\Phi:\mathbb P(V)\to\mathbb P(K)$ 非平凡 ⟹ $\mathbb P^1\to\mathbb P^1$ 满射 ⟹ 整族掉秩 | [已证-纸面] |
+| 4.5 | 该实例 $q=4$ 全可行 ⟹ $q_{\min}=4$ | [精确验证]（补构造扫描）|
+| 4.6 | 一般充分条件：若 $h=n$ 且 $\dim\overline{\Phi(\mathbb P(V))}\ge q-r$，则该阶无解 | [已证-纸面]（射影维数定理）|
+
+**适用范围**（必须写清）：$4.6$ 需要 (i) $h=n$；(ii) 坏点映射有定义（$z(x)\in K$，$r\ge2$ 时是 2 方程 1 未知数，
+通常不成立）；(iii) 用像**闭包**时需保证交点在像内（曲线情形自动）。随机实例上 (i) 仅 3/22 满足（3/3 判对）。
+
+## 5. 不作声称（写在最前面避免误读）
+
+* 维数恒等式（2.5）是初等的；**可能新的是整族一致性（3.2）**。
+* 谱反例（4.1）分离了两种机制，但**不是**分类。
+* **无复杂度结论**：既无多项式算法、也无归约。$\mathrm{DEC}(q)$ 只知 $\in\exists\mathbb R$（编码规模多项式，
+  见 `proof/dec_q_existsR/bitsize.md`）。
+* 随机族上的"整数障碍是唯一障碍"只是**小样本观察**（$n\le9$），按专家意见降为猜测。
+
+## 6. 与文献的关系
+
+| 内容 | 归属 |
+|---|---|
+| 存在性、阶谱 $[q_0,n_0-p]$、$q_{\min}=\min\Sigma_{FO}$、终点阶谱可行（$q_{\min}\le n_0-p$）| 文献（Thm 7 等）|
+| 逐阶充要（零空间铅笔、图卡参数化）| 文献（Thm 4/5/6）|
+| 整数障碍的几何化与**整族一致** | 本项目（未见于文献，见 3.2）|
+| 整族谱不可行的精确例子 | 本项目（4.1）|
+| Toeplitz 判据 | 专家建议、本项目证明（2.2）|
+
+## 7. 指针
+
+* 命题索引：[02_theorems_proven.md](02_theorems_proven.md)；引用定理：[03_theorems_cited.md](03_theorems_cited.md)
+* 开放问题：[05_open_questions.md](05_open_questions.md)
+* 工作清单（做过什么、别再重复）：[09_work_inventory.md](09_work_inventory.md)
+* 对外短 note 草稿：`workspace/paper_draft/00_note_draft.md`
