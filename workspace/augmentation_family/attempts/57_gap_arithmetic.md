@@ -6,7 +6,7 @@
 
 ## 设想与理由
 
-由 [docs/02](../../docs/02_theorems_proven.md) B.9：$(5b)\Rightarrow h<q+r_1$，故 **Type I（$h\ge q+r_1$）⟹ 该阶不可行**。
+由 [docs/02](../../../docs/02_theorems_proven.md) B.9：$(5b)\Rightarrow h<q+r_1$，故 **Type I（$h\ge q+r_1$）⟹ 该阶不可行**。
 由整族一致（$V'\cap S=0$ 时 $h=s_0+q-r$）得
 $$\text{Type I}\iff s_0\ge r_1+r.$$
 而 $s_0=\dim(\operatorname{row}[C;L_0]+W)$，且
@@ -17,7 +17,7 @@ $\Longrightarrow$ $q_0$ 阶不可行 $\Longrightarrow$ 有阶差（$q_{\\min}>q_
 
 ## 做法
 
-[gap_arithmetic.py](../../../tools/verification/gap_arithmetic.py)：对 [qmin_upper.tsv](../../data/qmin_upper.tsv)
+[gap_arithmetic.py](../../../tools/verification/gap_arithmetic.py)：对 [qmin_upper.tsv](../data/qmin_upper.tsv)
 的每个实例算 $s_0,r_1,\dim(\operatorname{row}L_0\cap W)$，与实测阶差对照。
 
 ## 进展
@@ -59,6 +59,6 @@ $\Longrightarrow$ $q_0$ 阶不可行 $\Longrightarrow$ 有阶差（$q_{\\min}>q_
 ## 相关文件
 
 - [tools/verification/gap_arithmetic.py](../../../tools/verification/gap_arithmetic.py)
-- [workspace/augmentation_family/data/qmin_upper.tsv](../../data/qmin_upper.tsv)
+- [workspace/augmentation_family/data/qmin_upper.tsv](../data/qmin_upper.tsv)
 - [workspace/augmentation_family/attempts/56_witness_scan.md](56_witness_scan.md)
 - [docs/02_theorems_proven.md](../../../docs/02_theorems_proven.md)（B.9、整族一致）
