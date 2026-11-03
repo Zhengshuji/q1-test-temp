@@ -41,6 +41,7 @@
 | WP2-27 | 更正：Type III 与 Jordan 结构无关 | [workspace/augmentation_family/attempts/25_type3_not_jordan.md](workspace/augmentation_family/attempts/25_type3_not_jordan.md) | 完成（实验 + 更正）| 扰动 $A$ 到互异特征值后 C4 仍 Type III（115/115）；枚举 C4 的 $q_0$ 族（68 条直线）**(5a) 自动、全部失败** ⟹ 坏集 = 全集 |
 | WP2-28 | C4 实例 $q_0$ 阶整族不可行的证明 | [workspace/augmentation_family/attempts/26_c4_proof.md](workspace/augmentation_family/attempts/26_c4_proof.md) | 完成（命题）| $h=s_0+t=6=n$ ⟹ $(5a)$ 自动；映射 $x\mapsto\operatorname{span}z(x)$ 非常数 ⟹ 满射 ⟹ 每个 $\mathcal Z$ 掉秩 ⟹ **整族失败**（不依赖抽样）|
 | WP2-29 | Type III 的坏点像与阻断判据 | [workspace/augmentation_family/attempts/27_bad_locus_blocking.md](workspace/augmentation_family/attempts/27_bad_locus_blocking.md) | 完成（框架 + 统计）| 某阶被整族排除 ⟸ 坏点像 $\Phi(\mathbb P(V))$ 阻断 $\operatorname{Gr}(d,K)$；$r_1>p+r$ ⟹ 必可行；C4 恰在阈值 $r_1=p+r$；谱区 36/36 可行 |
+| WP2-30 | 更大实例里的 Type III：都恰在 $r_1=p+r$ | [workspace/augmentation_family/attempts/28_type3_at_boundary.md](workspace/augmentation_family/attempts/28_type3_at_boundary.md) | 完成（实验）| 谱区 37 实例：Type III 仅 3 个，**全部 $r_1=p+r$**（含 C4 共 4/4）；$r_1$ 与 $p+r$ 不等时从未出现阻断 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
