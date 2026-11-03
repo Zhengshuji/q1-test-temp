@@ -134,6 +134,17 @@ $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q
 *等级*：**[已证-纸面]** + **[精确验证 3/3]**（候选 #1 的坏根为复根，说明"扫有理 $\lambda$"不能当判据）。
 *位置*：[proof/eigenvalue_confinement](../proof/eigenvalue_confinement/README.md)。
 
+**B.11（$h$ 的几何公式）** 设 $\mathcal L$ 行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，
+$\mathcal Z=\ker[C;\mathcal L]$、$W=\operatorname{row}[C;CA]$。则
+$$h=\operatorname{rank}[\mathcal L;CA;C]=\dim(\mathcal Z^{\perp}+W),$$
+且 $h=q+r_1-\delta$，$\delta=\dim(\mathcal Z^{\perp}\cap W)-p\ge0$。
+*证明*：$\operatorname{row}\mathcal L+W=\mathcal Z^{\perp}+W$（$\operatorname{row}[C;\mathcal L]=\mathcal Z^{\perp}$ 且 $\operatorname{row}C\subseteq W$）。$\square$
+
+*推论*：$(5b)\Rightarrow\delta\ge1\iff\mathcal Z^{\perp}\cap W\supsetneq\operatorname{row}C\iff\exists w\in W\setminus\operatorname{row}C$ 使 $\mathcal Z\subseteq\ker(w^{\mathsf T})$；
+若 $q+r_1>n$ 则整数障碍自动不触发。
+*等级*：**[已证-纸面]** + **[精确验证 240/240]**。
+*位置*：[proof/h_formula](../proof/h_formula/README.md)。
+
 ## C. 特殊族的精确值
 
 **C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。

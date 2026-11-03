@@ -28,6 +28,7 @@
 | WP2-14 | 自有阶差 2 实例的细查 | [workspace/augmentation_family/attempts/13_gap2_case.md](workspace/augmentation_family/attempts/13_gap2_case.md) | 完成（实验）| 阶差 2 的两种机制：本实例 $q=2,3$ 全为 **Type I**（B.9），与文献的 Type III（谱）形成对照；$q=4$ 时 60/60 可行 |
 | WP2-15 | $q_0+1$ 禁闭与 $q_0$ 薄性的大样本检验 | [workspace/augmentation_family/attempts/14_confinement_large_sample.md](workspace/augmentation_family/attempts/14_confinement_large_sample.md) | 完成（实验）| 公开例子 $q=4$：2000 抽样、1999 可行、**h=8 全部**；$q=3$：2000 抽样 **0 可行** ⟹ $(5a)$ 在 $q_0+1$ 开放、在 $q_0$ 是薄集 |
 | WP2-16 | 公开例子 $q_0+1$ 失败的结构解释 | [workspace/augmentation_family/attempts/15_confinement_structural.md](workspace/augmentation_family/attempts/15_confinement_structural.md) | 完成（结构解释）| $\mathcal Z^{\perp}\cap W=\operatorname{row}C$（199/199）⟹ $h=q+r_1$ ⟹ B.9；本例子 $h=\min(q+r_1,n)$，故 $q_{\min}=n-r_1+1=5$ |
+| WP2-17 | $h$ 的几何公式（B.11） | [proof/h_formula/README.md](proof/h_formula/README.md) | 完成（命题）| $h=\dim(\mathcal Z^{\perp}+W)=q+r_1-\delta$，$\delta=\dim(\mathcal Z^{\perp}\cap W)-p$；$(5b)\Rightarrow\delta\ge1$；240/240 验证 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
