@@ -45,6 +45,7 @@
 | WP2-31 | 异常实例：功能可观测但所有阶无解 | [workspace/augmentation_family/attempts/29_anomaly_no_observer.md](workspace/augmentation_family/attempts/29_anomaly_no_observer.md) | 记录（待专家判）| $n=7,p=r=2$ 实例满足 $\operatorname{rank}\mathcal O_C=\operatorname{rank}[\mathcal O_C;L_0]=5$，但 $q=2..5$ 逐阶都无 $(5a)\wedge(5b)$；$q=5$ 处 gcd $=\lambda$（掉秩在 $\lambda=0$，$A$ 奇异）|
 | WP2-32 | **撤回**：无解实例的异常不成立（专家给出 $q=3$ 见证） | [workspace/augmentation_family/attempts/29_anomaly_no_observer.md](workspace/augmentation_family/attempts/29_anomaly_no_observer.md) | 已撤回 | 专家给出 $\mathcal L_*$（第三行 $=CA_2$），两个非零常数极大子式 ⟹ $(5b)$ 成立 ⟹ **$q_{\min}=3$**；另修正 $q=2$ 的 $h=5$、$\gcd=\lambda-1$；阶区间应为 $[q_0,n_0-p]$；穷举 $\operatorname{Gr}(2,3)$：23 可行中 2 个成功 |
 | WP2-33 | 遮蔽判据的修正（$h=n$、像维数） | [workspace/augmentation_family/attempts/30_occlusion_corrected.md](workspace/augmentation_family/attempts/30_occlusion_corrected.md) | 完成（更正）| 遮蔽定理须假设 $h=n$；充分条件改为 $\dim\overline{\Phi(\mathbb P(V))}\ge q-r$（不用满射）；有理映射延拓只在曲线情形；C4 证明不受影响（$h=n=6$、$q-r=1$、$\dim Y=1$）|
+| WP2-34 | 逐阶判定升级为穷举版 | [workspace/augmentation_family/attempts/31_exhaustive_per_order.md](workspace/augmentation_family/attempts/31_exhaustive_per_order.md) | 完成（升级）| 阶区间 $[q_0,n_0-p]$；图卡枚举 + 整数障碍先筛；异常实例 $q_{\min}=3$（18 可行/2 成功，新见证）；公开例子 $q=4$ 整族 Type I（486/486）；网格不证明空集 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
