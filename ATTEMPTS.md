@@ -51,6 +51,7 @@
 | WP2-37 | **Q1 闭合**：零空间铅笔判据 + 抽样 λ 的 bug | [workspace/augmentation_family/attempts/34_q1_closed.md](workspace/augmentation_family/attempts/34_q1_closed.md) | 完成（核验 + 修复）| 专家的 $(5b)\iff\operatorname{rank}[(\lambda I-A)V\ Z]=\operatorname{rank}[V\ Z]$ 用极大子式 gcd 精确实现，与 Toeplitz/$Q_{\mathcal L}$-gcd **6/6 一致**；抽出并修复"抽样 λ"误报；C4 的 $r=2$ 比例性已证；术语与阶区间按专家建议更新 |
 | WP2-38 | 七条一致性检查落地（专家 §8.6）| [workspace/augmentation_family/attempts/35_consistency_checks.md](workspace/augmentation_family/attempts/35_consistency_checks.md) | 完成（工程）| `consistency_checks.py` 的 `check_candidate` 在 6 个基准候选（C4×2、$\mathcal L_*$、公开例子 $q_0$ 显式解、2 个随机）上全通过；并把"系数域=有理⟹实"与"谱域含 $\lambda=0$"变成断言 |
 | WP2-39 | $r=1$ 的显式代数系统与结构实验 | [workspace/augmentation_family/attempts/36_r1_algebraic_system.md](workspace/augmentation_family/attempts/36_r1_algebraic_system.md) | 完成（表述 + 实验）| 写出 $\exists\Theta\exists u$ 的 Bézout 形式（变量/度数均多项式）⟹ $\mathrm{DEC}(q)$ 的规范 $\exists\mathbb R$ 表述；中点实验否定"$(5a)$ 解集仿射"（12/15、36/40）；好集薄（网格 0–1 点）⟹ $r=1$ 复杂度仍开放 |
+| WP2-40 | 坐标行限制：一个组合化子问题 | [workspace/augmentation_family/attempts/37_coordinate_rows.md](workspace/augmentation_family/attempts/37_coordinate_rows.md) | 完成（结构 + 靶子）| $\mathcal L=[L_0;\{e_i^{\mathsf T}\}_{i\in S}]$ 时判定退化为子集选择（$\binom{n}{q-r}$ 个子集）；68 组中 53 组有好子集；**跨阶单调性 59/95 失败** ⟹ 无拟阵/贪心结构；该限制是合法 $q1$ 归约靶子 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
