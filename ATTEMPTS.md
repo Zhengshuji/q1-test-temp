@@ -65,6 +65,7 @@
 | WP2-49 | P1：$(*)$ 判据的全回归 | [workspace/augmentation_family/attempts/46_bezout_regression.md](workspace/augmentation_family/attempts/46_bezout_regression.md) | 完成（回归）| C4 $q_0$ **INFEASIBLE**（第三证书）；其余多为 `UNKNOWN`：主因是 $\operatorname{rank}[V|Z]$ 不恒定（需**按秩析取**）与实点求解缺失；预算：子式数×$D$ 增长快（公开例子 $q=4$ 达 $8\times224$，超预算）|
 | WP2-50 | $X$ 与 $X_{\rm sp}$ 的结构（两类实例）| [workspace/augmentation_family/attempts/47_x_vs_xsp.md](workspace/augmentation_family/attempts/47_x_vs_xsp.md) | 完成（结构 + 更正）| 单参数图卡上直算 $(5a)$ 与 $e_0\in\operatorname{col}M$：seed 3023（$5/2/1$）与 seed 3027（$6/2/2$）在 $q_0$ 阶 $\rho=2D$ ⟹ **$X_{\rm sp}=X$（处处可行）**；C4 等为"一般失败"类（跌落轨迹，C4 上为空）⟹ **"薄"不是普遍现象**，docs/08 §4.8 已更正 |
 | WP2-51 | 快速充分判据（满行秩 ⟹ 可行）及其边界 | [workspace/augmentation_family/attempts/48_rank_stratification_needed.md](workspace/augmentation_family/attempts/48_rank_stratification_needed.md) | 完成（判据 + 瓶颈诊断）| $\operatorname{rank}M(\theta)=2D$ ⟹ $e_0\in\operatorname{col}M$ ⟹ 该阶可行，但**触发率极低**（23/24 未触发）；根本障碍是 $\operatorname{rank}[V|Z]$ 在特殊 $\theta$ 处跌落、极大子式尺寸随之变化 ⟹ **必须做秩分层**（专家所说的"有限析取"）|
+| WP2-52 | 秩分层落地（单参数图卡的可行方向）| [workspace/augmentation_family/attempts/49_rank_stratified_impl.md](workspace/augmentation_family/attempts/49_rank_stratified_impl.md) | 完成（单参数）| 按 $\rho=\operatorname{rank}[V|Z]$ 分层、层上用 $\rho$ 阶极大子式做 $(*)$：seed 3003/3005/3023/3027 在 $q_0$ 阶全部 **FEASIBLE**（见证过七条检查）；左零空间为空 ⟹ 层内处处可行；仍缺多参数图卡与不可行方向的通用证明 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
