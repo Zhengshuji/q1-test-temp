@@ -105,6 +105,7 @@
 | D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
 | D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
 | D18 | 带证书的逐阶判定 + 谱域参数 + 七条检查接线 | 成功 | `attempts/38`、`tools/verification/decide_with_certificate.py` |
+| D27 | $X$ vs $X_{\rm sp}$：两类实例（"薄"不普遍）| 完成（结构 + 更正）| `attempts/47`、`tools/verification/x_vs_xsp.py` |
 | D26 | P1 回归：$(*)$ 判据实测（仅不可行方向可用）| 完成（回归）| `attempts/46`、`tools/verification/regress_bezout.py` |
 | D25 | Bézout 秩等式判据（专家 $(*)$，C4 第三证）| 完成（有适用条件）| `attempts/45`、`tools/verification/bezout_rank_test.py` |
 | D24 | 掉落轨迹的实现与边界（候选集不完备）| 部分（默认 UNKNOWN）| `attempts/44`、`tools/verification/drop_locus.py` |
