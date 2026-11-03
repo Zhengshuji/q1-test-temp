@@ -58,6 +58,7 @@
      "`L_from_Z`/`ker_cols` **无 bug**，此前网格计数不受影响 | 
 | WP2-43 | sympy 可用：§8.1 的精确消元落地 | [workspace/augmentation_family/attempts/40_sympy_elimination.md](workspace/augmentation_family/attempts/40_sympy_elimination.md) | 完成（工具 + 首个证书）| conda base 自带 sympy 1.13.2；用"分层 + Rabinowitsch"做 Gröbner：公开例子 $q=3$ 四图卡 **yes**（与显式 $\mathcal L$ 一致）；异常实例 $q=3$ 的图卡 `(1,2)` **certified 空集**；可靠性条件：见证子式不得截断（截断即降级 `unknown`）|
 | WP2-44 | 逐图卡符号 gcd 分析（§8.1 谱层，无网格）| [workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md) | 完成（工具 + 第二种证明）| 对 $P_{\mathcal Z}(\lambda)$ 的极大子式在 $\mathbb Q(\theta)[\lambda]$ 上求 gcd：C4 两图卡一般点 $\deg=2$、例外点（$5/4$、$4/5$）$\deg=1$ ⟹ **所有 $\theta$ 都失败**（C4 的第二种独立证明）；公开例子 $q=5$ 四图卡 $\deg=0$ ⟹ 可行 ✓ |
+| WP2-45 | 符号闭环：逐阶判定（见证 / gcd 证书）| [workspace/augmentation_family/attempts/42_symbolic_decision_closed.md](workspace/augmentation_family/attempts/42_symbolic_decision_closed.md) | 完成（对参数 ≤3 的图卡）| `decide_symbolic.py`：C4 $q_0$ → **INFEASIBLE**（gcd 证书）；公开例子 $q=5$ → **FEASIBLE**（$\theta=0$ 的 5 行见证，过七条检查）；全程无网格，约 265 s |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
