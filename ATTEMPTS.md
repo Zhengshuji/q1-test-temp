@@ -49,6 +49,7 @@
 | WP2-35 | 遮蔽判据的适用范围 | [workspace/augmentation_family/attempts/32_occlusion_applicability.md](workspace/augmentation_family/attempts/32_occlusion_applicability.md) | 完成（界定）| 判据（$\dim Y\ge q-r$）在 C4 上验证有效（$\dim Y=1$、$q-r=1$）；适用需 $z(x)\in K$ 的相容性（$r\ge2$ 时是 2 方程 1 未知数，通常不成立）；三基准实例覆盖"适用成功/适用性失败/映射不定义" |
 | WP2-36 | $r=1$ 上检验遮蔽判据 | [workspace/augmentation_family/attempts/33_dimY_r1_test.md](workspace/augmentation_family/attempts/33_dimY_r1_test.md) | 完成（检验）| 22 个 $r=1$ 实例中判据可用 3 个，**3/3 判对**（2 个预测无解且确实无解、1 个预测有解）；$h=n$ 是强条件（仅 3/22 满足）⟹ 判据是充分条件、适用面窄 |
 | WP2-37 | **Q1 闭合**：零空间铅笔判据 + 抽样 λ 的 bug | [workspace/augmentation_family/attempts/34_q1_closed.md](workspace/augmentation_family/attempts/34_q1_closed.md) | 完成（核验 + 修复）| 专家的 $(5b)\iff\operatorname{rank}[(\lambda I-A)V\ Z]=\operatorname{rank}[V\ Z]$ 用极大子式 gcd 精确实现，与 Toeplitz/$Q_{\mathcal L}$-gcd **6/6 一致**；抽出并修复"抽样 λ"误报；C4 的 $r=2$ 比例性已证；术语与阶区间按专家建议更新 |
+| WP2-38 | 七条一致性检查落地（专家 §8.6）| [workspace/augmentation_family/attempts/35_consistency_checks.md](workspace/augmentation_family/attempts/35_consistency_checks.md) | 完成（工程）| `consistency_checks.py` 的 `check_candidate` 在 6 个基准候选（C4×2、$\mathcal L_*$、公开例子 $q_0$ 显式解、2 个随机）上全通过；并把"系数域=有理⟹实"与"谱域含 $\lambda=0$"变成断言 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

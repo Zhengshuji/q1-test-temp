@@ -216,7 +216,10 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
     每个证书必须能被一条断言在**坏输入**上打挂。
     （2026-10-30 教训：`verify_counterexample_certificate.py` 的 `lift` 被 `% 1` 清零 ⟹ 脚本里的 "V" 秩 1
     ⟹ 28 个 6 阶子式**平凡**为零，脚本还打印 `r0 = 6（应 = 6）` 这种同义反复，照样宣布"证书成立"。
-    后来加的 v2 先打印 `rank(A)`、`j`、`d`、`dim B`、`dim π(XA)` 并逐条 assert —— 这才是证书该有的形状。）
+    后来加的 v2 先打印 `rank(A)`、`j`、`d`、`dim B`、`dim π(XA)` 并逐条 assert —— 这才是证书该有的形状。
+    **统一实现**：`tools/verification/consistency_checks.py` 的 `check_candidate(A,C,L0,L)` 提供专家 2026-11-03 §8.6
+    的七条检查（秩、零空间维数、$CZ=\mathcal LZ=0$、$(5a)$ 与零空间判据一致、目标秩=法秩、
+    gcd 与 Toeplitz 一致、系数域为有理）；新增 `verify_*.py` 必须调用它。
 
 22. **开工前"按命题形状"检索，并写进 attempt 文档**：新命题/新路线动手前，先跑
     `python tools/hygiene/claim_index.py --grep "<形状词>"`（例：`row\(LA\)`、`初等因子`、`Smith`、
