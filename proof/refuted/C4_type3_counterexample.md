@@ -74,6 +74,26 @@ python proof/refuted/verify_C4_type3.py
 
 预期输出包含：`✓ 猜想 T 被推翻：q0 阶存在 h<q0+r1 但 d_fin>0 的增广（Type III）`。
 
+## 该实例在 $q_0$ 阶**整族不可行**（已证）
+
+**命题**：该实例在 $q_0=3$ 阶，**每个** $(5a)$-可行增广都失败 $(5b)$。
+
+*证明*。两步。
+
+1. **$(5a)$ 自动**：$s_0=\dim(\operatorname{row}[C;L_0]+\operatorname{row}[C;CA])=5$、$t=q_0-r=1$，由 B.11
+   $h=s_0+t=6=n$，故 $\mathcal Z^{\perp}+W=\mathbb C^6$，$(5a)$ 对任意 $\mathcal Z$ 成立。
+2. **每个 $\mathcal Z$ 都有掉秩 $\lambda$**：设 $V=\ker[C;CA]$（$\dim2$）。对 $x\in V$ 且 $L_0x\ne0$，令
+   $\lambda(x)=L_0Ax/L_0x$、$z(x)=(\lambda(x)I-A)x$。则 $Cz(x)=0$、$L_0z(x)=0$，故
+   $z(x)\in\ker[C;L_0]$；取 $\mathcal Z=\operatorname{span}z(x)$，则
+   $(\lambda I-A)x=z(x)\in\mathcal Z\subseteq\ker\mathcal L$，于是
+   $[\lambda\mathcal L-\mathcal LA;CA;C]\,x=0$（$x\ne0$），即 $\operatorname{rank}Q_{\mathcal L}(\lambda)<h$。
+   映射 $x\mapsto\operatorname{span}z(x)$（$\mathbb P(V)\to\mathbb P(\ker[C;L_0])$）**非常数**
+   （$t=0$ 与 $t=-2$ 的像分别为 $[12/5:0]$ 与 $[4:-4]$），故作为 $\mathbb P^1\to\mathbb P^1$ 的有理映射满射，
+   每个 $\mathcal Z$ 都被某个 $x$ 命中。$\square$
+
+*等级*：**[已证-纸面]** + **[精确验证]**（[verify_C4_whole_family.py](verify_C4_whole_family.py)：
+$h=6=n$、15/15 条直线 $(5a)$ 成立、映射 5 个不同像、单个 $\mathcal Z$ 上 $\operatorname{rank}Q(\lambda)=5<6$）。
+
 ## 该实例的阶差：$q_{\min}=4$（阶差 1）
 
 在同一实例上往上扫：
