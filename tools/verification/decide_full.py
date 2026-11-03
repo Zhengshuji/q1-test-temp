@@ -1,5 +1,7 @@
 """decide_full.py —— 秩分层 + $(*)$ 的**完整逐阶判定**（可行给见证、不可行给逐层证书）
 
+**状态：不可用（见 attempts/50：子式集合/次数界约定与 bezout_rank_test 不一致）**
+
 对图卡（任意参数个数）与每个 $\\rho$：
 
 * 层条件：$g=\\{[V|Z]\\text{ 的 }(\\rho+1)\\text{-子式}\\}$（等式）、$f=\\{[V|Z]\\text{ 的 }\\rho\\text{-子式}\\}$（"某个 $\\ne0$"）；
@@ -48,6 +50,24 @@ def try_point(A, C, L0, q, rows, tam, gens, fs):
     k = len(Kc[0])
     nv = d * (k - d)
     sols = []
+    if not gens:
+        # 无等式约束：抽样找层内点（某个 f_k ≠ 0 且图卡参数有效）
+        grid = [sp.Rational(v) for v in (0, 1, -1, 2, -2, 3, -3, sp.Rational(1, 2),
+                                         sp.Rational(-1, 2), sp.Rational(3, 2))]
+        for combo in itertools.islice(itertools.product(grid, repeat=len(tam)), 400):
+            if not any(sp.simplify(fk.subs(dict(zip(tam, combo)))) != 0 for fk in fs):
+                continue
+            th = [F(int(sp.Rational(v).p), int(sp.Rational(v).q)) for v in combo]
+            Z = DS.Z_from_theta(A, C, L0, q, rows, th)
+            if ZG.bool_rank(ZG.cols_to_rows(Z)) != d:
+                continue
+            L = ZG.L_from_Z(A, C, L0, Z, q)
+            if L is None or not LQ.condA(A, C, L):
+                continue
+            if TC.analyse(A, C, L)['five_b']:
+                CC.check_candidate(A, C, L0, L, tag=f'q={q} theta={th}', verbose=False)
+                return L, th
+        return None, None
     try:
         if len(gens) == 1 and len(tam) == 1:
             for r0 in sp.roots(sp.Poly(gens[0], tam[0])).keys():
@@ -114,6 +134,19 @@ def decide_chart(A, C, L0, q, rows, verbose=False):
                 lcmden = sp.lcm(sp.expand(lcmden), sp.expand(dnm))
             poly = [sp.expand(sp.together(e * lcmden)) for e in list(yv)]
             Cs.append(sp.expand(sum(pp * qq for pp, qq in zip(poly, list(e0)))))
+        if verbose:
+            print(f'      [dbg] rho={rho}: |g|={len(g)} |fs|={len(fs)} |mins|={len(mins)} D={D} |Cs|={len(Cs)} M={M.shape}')
+        g_eq = [sp.expand(x) for x in g if sp.expand(x) != 0]
+        # 先判层本身是否为空（不论 Cs 是否为空）
+        if g_eq:
+            try:
+                G0 = sp.groebner(g_eq, *tam, order='grevlex')
+                if list(G0.exprs) == [sp.Integer(1)]:
+                    strata.append((rho, 'empty'))
+                    continue
+            except Exception:                      # noqa: BLE001
+                strata.append((rho, 'layer-groebner-fail'))
+                continue
         gens = [sp.expand(x) for x in (g + Cs) if sp.expand(x) != 0]
         if not Cs:
             # 层内处处可行：任取层内点验证
@@ -158,7 +191,7 @@ def decide(A, C, L0, q, verbose=True):
         return 'UNKNOWN', 'd 越界', None
     outs = []
     for rows in itertools.combinations(range(k), d):
-        v, why, w = decide_chart(A, C, L0, q, rows, verbose=verbose)
+        v, why, w = decide_chart(A, C, L0, q, rows, verbose=True)
         outs.append((v, why))
         if v == 'FEASIBLE':
             return v, why, w
