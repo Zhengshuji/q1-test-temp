@@ -19,7 +19,7 @@
 **当前状态：不可用。** 所有被测实例都返回 `UNKNOWN`，且原因暴露两处实现缺陷：
 
 1. **左零空间被算成空**（`auto-but-no-point`）：在 C4 的 $\rho=3$ 层上，本模块得到的
-   $M_\rho$ 左零空间为空（"满行秩"），而 [bezout_rank_test.py](../../tools/verification/bezout_rank_test.py)
+   $M_\rho$ 左零空间为空（"满行秩"），而 [bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)
    在**同一层、同一尺寸**上得到左零维数 2 且 $C_j\ne0$，理想为 $(1)$。两者矛盾，
    说明本模块的极大子式集合（或 $D$ 的取值）与已验证版本不一致——最可能是
    `pen_minors` 与 `build_minors` 在"非零过滤 / D 的取法"上不同（例如把在 $(\theta,\lambda)$ 上非零、
@@ -31,8 +31,8 @@
 
 1. `decide_full` **未打通**，不应作为判定工具使用；本轮的产出是**缺陷定位**，不是结果；
 2. **已验证可用的**仍是两件：
-   * [bezout_rank_test.py](../../tools/verification/bezout_rank_test.py)：C4 的第三个独立证书（理想 $(1)$）；
-   * [rank_stratified.py](../../tools/verification/rank_stratified.py)：单参数图卡的可行方向（4 个带见证的实例）；
+   * [bezout_rank_test.py](../../../tools/verification/bezout_rank_test.py)：C4 的第三个独立证书（理想 $(1)$）；
+   * [rank_stratified.py](../../../tools/verification/rank_stratified.py)：单参数图卡的可行方向（4 个带见证的实例）；
 3. 修复方向明确：让 `decide_full` 复用 `bezout_rank_test.build_minors` 的**同一套**子式构造与 $D$ 约定，
    并让 `try_point` 在无等式约束时按"抽样 + 层条件"取点。
 
