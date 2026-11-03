@@ -7,7 +7,8 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **06** | **[06_corrections_integer_criterion_occlusion.md](06_corrections_integer_criterion_occlusion.md)** | 自包含：**更正表**（撤回无解结论、$q=2$ 的 $h=5$、阶区间 $[q_0,n_0-p]$、遮蔽判据的正确形式）；显式 $q=3$ 解 $\mathcal L_*$ 与两个常数极大子式；整数判据（$h=s_0+\dim\pi(V')$，整族类型一致）；C4 的 $\dim Y=1=q-r$；遮蔽判据的适用范围与 $r=1$ 上 3/3 检验；三个问题 |
+| **07** | **[07_assessment_and_questions.md](07_assessment_and_questions.md)** | 自包含：更正表（7 条）；已确定的 10 项（含等级）；**我们对项目的判断**（整数/谱二分、整数判据最可辩护、遮蔽判据触及面窄、公开例子已解释、$r\ge2$ 是通往复杂性的缺口、样本偏弱、错误模式的复盘）；**建议的写作顺序**；**八个问题**（含 $r\ge2$ 判据、复杂度、阶区间、术语、写作取舍、哪里还可能系统性出错）|
+| **06** | **[06_corrections_integer_criterion_occlusion.md](archive/06_corrections_integer_criterion_occlusion.md)** | 自包含：**更正表**（撤回无解结论、$q=2$ 的 $h=5$、阶区间 $[q_0,n_0-p]$、遮蔽判据的正确形式）；显式 $q=3$ 解 $\mathcal L_*$ 与两个常数极大子式；整数判据（$h=s_0+\dim\pi(V')$，整族类型一致）；C4 的 $\dim Y=1=q-r$；遮蔽判据的适用范围与 $r=1$ 上 3/3 检验；三个问题 |
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；**一个无解实例**（异常）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |
