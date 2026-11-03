@@ -26,6 +26,7 @@
 | WP2-12 | 按专家 2026-11-03 答复推进 | [workspace/augmentation_family/attempts/11_type3_refutation.md](workspace/augmentation_family/attempts/11_type3_refutation.md) | 完成（T 被推翻）| 结构化 $A$（Jordan 块）下 $q_0$ 阶存在 $h<q_0+r_1$ 但 $d_{\rm fin}>0$；坏 $\lambda$ 精确定位（$5/3$、$3$）；技术注 1–4 已落实 |
 | WP2-13 | 专家 §Q5 的数据表（结构化实例） | [workspace/augmentation_family/attempts/12_structured_gap_table.md](workspace/augmentation_family/attempts/12_structured_gap_table.md) | 完成（实验）| 22 个结构化实例：13 个 $q_{\min}=q_0$、7 个正阶差（其中 **2 个 Type III**）；阶差与"重特征值"或"族厚度"都无简单对应 |
 | WP2-14 | 自有阶差 2 实例的细查 | [workspace/augmentation_family/attempts/13_gap2_case.md](workspace/augmentation_family/attempts/13_gap2_case.md) | 完成（实验）| 阶差 2 的两种机制：本实例 $q=2,3$ 全为 **Type I**（B.9），与文献的 Type III（谱）形成对照；$q=4$ 时 60/60 可行 |
+| WP2-15 | $q_0+1$ 禁闭与 $q_0$ 薄性的大样本检验 | [workspace/augmentation_family/attempts/14_confinement_large_sample.md](workspace/augmentation_family/attempts/14_confinement_large_sample.md) | 完成（实验）| 公开例子 $q=4$：2000 抽样、1999 可行、**h=8 全部**；$q=3$：2000 抽样 **0 可行** ⟹ $(5a)$ 在 $q_0+1$ 开放、在 $q_0$ 是薄集 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
