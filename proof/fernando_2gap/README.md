@@ -68,6 +68,21 @@ $$\mathcal Z^{\perp}\cap\operatorname{row}[C;CA]=\operatorname{row}C\quad(\dim=2
 即本例子满足 $h=\min(q+r_1,n)$，从而 $q\le n-r_1=4$ 全被 B.9 排除、$q_{\min}=n-r_1+1=5$。
 （该公式**不普遍**：`jordan-n6 p=2 r=1` 有 $\min(=5)\ne h(=4)$。）
 
+## 失败类型：$q_0$ 与 $q_0+1$ 都是 **Type I**（整数障碍）
+
+$q=3$：$(5a)$ 迫使 $\operatorname{class}(v)\propto c\ne0$（$c$ 是 $\operatorname{row}L_0$ 的像在 $\mathbb C^8/S$ 中的类，
+$S=\operatorname{row}[C;L_0]+\operatorname{row}[C;CA]$），故 $v\notin S$、$h=7=q+r_1$ ⟹ **Type I**（已证）。
+并且可**显式**解出 3 行可行增广（此前抽样 0/2000 未获得）：
+
+$$\mathcal L=\begin{pmatrix}L_{0,1}\\ L_{0,2}\\ v\end{pmatrix},\quad
+v=(-42919/32067,\ -55096/10689,\ 1,0,0,0,0,0),$$
+$(5a)$ ✓、$h=7=q+r_1$、$\varepsilon=[]$、$d_{\rm fin}=3$、$(5b)$ 失败。
+
+$q=4$：$h=8=q+r_1$（1999/1999 抽样）⟹ 也是 Type I（该阶无符号证明）。
+
+⟹ 公开例子的两阶失败**都是整数障碍**；本项目的 C4 反例（$h=6<7$、$d_{\rm fin}=2$）是**不同机制**。
+脚本：[fernando_type.py](fernando_type.py)。
+
 ## 复现
 
 ```bash

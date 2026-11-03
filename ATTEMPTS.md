@@ -35,6 +35,7 @@
 | WP2-21 | 用 $G_{\mathcal Z}$ 判据重扫 $q_0$ 阶 | [workspace/augmentation_family/attempts/19_q0_rescan_gz.md](workspace/augmentation_family/attempts/19_q0_rescan_gz.md) | 完成（实验）| 89 实例：$q_{\min}=q_0$ 精确 **38**、$>q_0$ 29、无候选 22；过必要条件的 $\mathcal Z$ 数目在 2–79 间变化（族厚度是真实结构量）|
 | WP2-22 | $G_{\mathcal Z}$ 的秩公式与 $h=n\Rightarrow(5a)$ 自动 | [workspace/augmentation_family/attempts/20_gz_rank_and_lemma.md](workspace/augmentation_family/attempts/20_gz_rank_and_lemma.md) | 完成（引理 + 更正）| 引理 A：$h=n\Rightarrow(5a)$ 自动（117/117）；引理 B：$\dim G_{\mathcal Z}=(p+q)-\operatorname{rank}\varphi$；`G_of` 只是子空间近似，商映射实现待修 |
 | WP2-23 | 专家两条更正的核验与落实 | [workspace/augmentation_family/attempts/21_expert_corrections.md](workspace/augmentation_family/attempts/21_expert_corrections.md) | 完成（核验 + 更正）| Correction B：$(5a)\iff\operatorname{rank}\varphi=0$（974/974），故 $(5a)$ **确实只依赖 $\mathcal Z$**；Correction A：$q+r_1=n$ 只给 $\delta\ge0$，$\delta\ge1$ 是 Schubert 除子 |
+| WP2-24 | 公开例子的失败类型（专家 §Q1 的对照） | [workspace/augmentation_family/attempts/22_fernando_failure_type.md](workspace/augmentation_family/attempts/22_fernando_failure_type.md) | 完成（判定）| $q_0=3$ 与 $q_0+1=4$ 都是 **Type I**（$h=q+r_1$）；$q_0$ 阶已证并给出显式 3 行可行 $\mathcal L$ ⟹ C4 反例是**不同机制** |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
