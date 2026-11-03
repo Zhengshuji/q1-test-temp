@@ -159,7 +159,11 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 
 ## 6. 工具与环境
 
-- Python：`python <path>`（Windows 侧，无第三方依赖；精确算术用 `fractions.Fraction`）。
+- Python：`python <path>`（Windows 侧）。**默认解释器是 conda base**（`C:\ProgramData\anaconda3-updata\python.exe`，3.12.7），
+  其中 **sympy 1.13.2 可用**（2026-11-03 核实）。约定：
+  * 常规脚本仍用 `fractions.Fraction` 纯 Python（保证可移植）；
+  * **CAS 只在 `tools/verification/exact_elimination.py` 这类"精确消元"模块里使用**，并在文件头注明；
+  * 用 CAS 得到的结论必须写明**可靠性条件**（例：Rabinowitsch 见证枚举不得截断，否则只能报 `unknown`）。
 - **Lean 4 + Mathlib 在 WSL**：WSL 内 `~/WorkSpace/lean4/MyProof`；Windows 备份在 `tools/lean/`（改完两边同步）。
   - 工具链 `leanprover/lean4:v4.35.0`，Mathlib 已预构建。
   - 单文件：`wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake env lean MyProof/X.lean'`

@@ -56,6 +56,8 @@
 | WP2-41 | 带证书的逐阶判定 + 谱域参数化（专家 §8.1/§8.4/§8.6）| [workspace/augmentation_family/attempts/38_certificates_and_domain.md](workspace/augmentation_family/attempts/38_certificates_and_domain.md) | 完成（纪律 + 工具）| 结论改为带类型：`FEASIBLE`（见证+七条检查）/`INFEASIBLE_INTEGER`/`INFEASIBLE_SPECTRAL`/`INFEASIBLE_OCCLUSION`/`UNKNOWN`；谱域成显式参数并给"抽样会漏"诊断（C4 上 spec(A) 抽样确实会漏）；七条检查已接入回归测试。**仍缺**：$\dim\operatorname{Gr}\ge2$ 的精确消元 |
 | WP2-42 | §8.1 的正面进攻：消元器 / 单参数完整判定（**已更正**）| [workspace/augmentation_family/attempts/39_elimination_attempt.md](workspace/augmentation_family/attempts/39_elimination_attempt.md) | 部分（有真发现）| Buchberger 已实现但**规模不可行**（$h_0+1$ 次子式、数十方程、2–4 变量）；单参数图卡（$\operatorname{Gr}(1,2)$）实现**精确**判定，4 例中 3 例与网格一致；第 4 例的"冲突"**是我新代码的转置 bug**（$(5a)$ 用 $A^{\mathsf T}$，我写成 $A$）；修正后 **4/4 与网格一致**，"
      "`L_from_Z`/`ker_cols` **无 bug**，此前网格计数不受影响 | 
+| WP2-43 | sympy 可用：§8.1 的精确消元落地 | [workspace/augmentation_family/attempts/40_sympy_elimination.md](workspace/augmentation_family/attempts/40_sympy_elimination.md) | 完成（工具 + 首个证书）| conda base 自带 sympy 1.13.2；用"分层 + Rabinowitsch"做 Gröbner：公开例子 $q=3$ 四图卡 **yes**（与显式 $\mathcal L$ 一致）；异常实例 $q=3$ 的图卡 `(1,2)` **certified 空集**；可靠性条件：见证子式不得截断（截断即降级 `unknown`）|
+| WP2-44 | 逐图卡符号 gcd 分析（§8.1 谱层，无网格）| [workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md) | 完成（工具 + 第二种证明）| 对 $P_{\mathcal Z}(\lambda)$ 的极大子式在 $\mathbb Q(\theta)[\lambda]$ 上求 gcd：C4 两图卡一般点 $\deg=2$、例外点（$5/4$、$4/5$）$\deg=1$ ⟹ **所有 $\theta$ 都失败**（C4 的第二种独立证明）；公开例子 $q=5$ 四图卡 $\deg=0$ ⟹ 可行 ✓ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

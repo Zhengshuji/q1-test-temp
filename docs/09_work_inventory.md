@@ -105,6 +105,8 @@
 | D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
 | D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
 | D18 | 带证书的逐阶判定 + 谱域参数 + 七条检查接线 | 成功 | `attempts/38`、`tools/verification/decide_with_certificate.py` |
+| D21 | 逐图卡符号 gcd 分析（§8.1 谱层）| 完成（不依赖网格；C4 的第二种证明）| `attempts/41`、`tools/verification/chart_gcd_analysis.py` |
+| D20 | sympy 精确消元（§8.1）| 完成（工具 + 首个空集证书）| `attempts/40`、`tools/verification/exact_elimination.py` |
 | D19 | 消元器（Buchberger）+ 单参数完整判定 | 部分（Buchberger 规模不可行；单参数方法**4/4 与网格一致**；曾误报的"退化 bug"是我新代码的转置错）| `attempts/39`、`tools/verification/{elimination,complete_small}.py` |
 
 ## E. 检验基础设施（勿重复造）

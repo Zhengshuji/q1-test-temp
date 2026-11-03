@@ -94,6 +94,19 @@ python proof/refuted/verify_C4_type3.py
 *等级*：**[已证-纸面]** + **[精确验证]**（[verify_C4_whole_family.py](verify_C4_whole_family.py)：
 $h=6=n$、15/15 条直线 $(5a)$ 成立、映射 5 个不同像、单个 $\mathcal Z$ 上 $\operatorname{rank}Q(\lambda)=5<6$）。
 
+## 第二种证明：逐图卡符号 gcd（不依赖射影论证）
+
+对 $P_{\mathcal Z}(\lambda)=[(\lambda I-A)V\,|\,Z(\theta)]$ 的极大子式，在 $\mathbb Q(\theta)[\lambda]$ 中求 gcd：
+
+| 图卡 | $\deg_\lambda\gcd$（一般 $\theta$）| 公共因子 | 例外 $\theta$ | 例外点上的 $\deg$ |
+|---|---|---|---|---|
+| $(0)$ | **2** | $\dfrac{4\lambda^2\theta-5\lambda^2-20\lambda\theta+22\lambda+28\theta-17}{4\theta-5}$ | $5/4$ | **1**（$\lambda-6$）|
+| $(1)$ | **2** | $\dfrac{5\lambda^2\theta-4\lambda^2-22\lambda\theta+20\lambda+17\theta-28}{5\theta-4}$ | $4/5$ | **1**（$\lambda-6$）|
+
+⟹ 两个图卡在**所有** $\theta$ 上都有 $\deg\ge1$（一般点 2、例外点 1）⟹ 每个可行增广都失败 $(5b)$。
+工具：[chart_gcd_analysis.py](../../tools/verification/chart_gcd_analysis.py)；记录：
+[workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](../../workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md)。
+
 ## 该实例的阶差：$q_{\min}=4$（阶差 1）
 
 在同一实例上往上扫：
