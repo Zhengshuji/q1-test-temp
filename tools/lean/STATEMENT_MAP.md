@@ -292,3 +292,17 @@
 2. 若某个命题只有"内核"被 Lean（本表"差异"列不写"无"），文档里**不得**把它写成 `[Lean]` 全称，
    只能写 `[Lean 内核]` 并注明差异；
 3. 新增 Lean 声明 → 必须在本表加一行，否则 `audit_lean_statements.py` 报错。
+
+### TypeII.lean —— B.9b（Type II 是空类）
+
+- `typeII_rank_mono` —— `dim J ≤ dim (V ⊔ J)`（`J ≤ V ⊔ J` + `finrank` 单调）。**对应**：B.9b 的来源 1（$h\ge r_1$，行堆叠）。**差异**：无。
+- `typeII_count` —— `r₁ ≤ h ⟹ q + r₁ - h ≤ q`（ℕ 截断减法，`omega`）。**对应**：B.9b 的计数核心。**差异**：无。
+- `typeII_vacuous` —— `s = q ⟹ r₁ ≤ h ⟹ ¬(s < q + r₁ - h)`。**对应**：B.9b 的结论（Type II 永不发生）。**差异**：`h ≥ r₁` 与 `s = q` 作为假设给入（由上一行与行满秩提供）。
+- `typeII_vacuous_geometric` —— `dim V + dim J - dim (V ⊔ J) ≤ dim V`。**对应**：B.9b 的维数版本。**差异**：同上。
+
+### TypeIGeom.lean —— B.11b（Type I 的几何形式）
+
+- `mkQ_map_inf_eq` —— `π((C ⊔ R) ⊓ W) = πR ⊓ πW`（`π = mkQ C`）。**对应**：B.11b 的核心引理。**差异**：不需要 `C ≤ W`（该假设只在读取维数时用）。
+- `typeI_dim` —— `C ≤ W ⟹ dim ((C ⊔ R) ⊓ W) = dim C + dim (πR ⊓ πW)`。**对应**：B.11b 的维数形式。**差异**：无。
+- `typeI_geometric` —— `C ≤ W ⟹ C ⊓ R = ⊥ ⟹ dim ((C ⊔ R) ⊔ W) + dim (πR ⊓ πW) = dim R + dim W`。**对应**：B.11b 的主形式（Type I ⟺ πR ⊓ πW = 0）。**差异**：写成等式而非"⟺"；"⟺"由等式直接读出。
+- `B11_dim` —— `C ≤ W ⟹ C ⊓ R = ⊥ ⟹ dim ((C ⊔ R) ⊔ W) + (dim ((C ⊔ R) ⊓ W) - dim C) = dim R + dim W`。**对应**：B.11（$h=\dim(\mathcal Z^\perp+W)$ 与 $h=q+r_1-\delta$，$\delta\ge0$）。**差异**：$\delta$ 写成 `dim ((C⊔R)⊓W) - dim C`，非负性由 `C ≤ (C⊔R) ⊓ W` 保证。

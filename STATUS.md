@@ -1,6 +1,16 @@
 # 项目现状（一页纸）
 
-> ## 当前状态（2026-11-03 晚，最新）
+> ## 当前状态（2026-11-04 凌晨，最新）
+>
+> **本轮（Lean 收尾）**：新增 8 个 Lean 声明、3 条命题升级为 `[Lean]`——
+> **B.9b**（Type II 是空类：`TypeII.typeII_vacuous` 等 4 条）、
+> **B.11**（`TypeIGeom.B11_dim`）、**B.11b**（`TypeIGeom.mkQ_map_inf_eq` / `typeI_dim` / `typeI_geometric`）；
+> 两个新文件 `TypeII.lean`、`TypeIGeom.lean` 均 **0 error 0 warning**，
+> `audit_lean_statements` 报告 **154 声明 / 142 条目 / 0 问题**。
+> 同时把 [proof/lean_coverage.md](proof/lean_coverage.md) 的陈旧行更正（B.1、B.2、B.3、B.5、H.2 其实**早已有 Lean**）。
+> 仍无 Lean 的（附原因）：B.8、B.9、B.10（Smith/Kronecker/多项式矩阵秩）、J、K.4（算法）。
+>
+> ## 上一版状态（2026-11-03 晚）
 >
 > **目标未变**：$q1$（$q_{\min}$ 的计算复杂度）开放；$(5a)$ 已由文献解决、只作定义域；
 > 本项目在 **$(5b)$ / 阶谱 / 阶差** 上工作。

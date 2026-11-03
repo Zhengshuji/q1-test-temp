@@ -131,7 +131,7 @@ $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
 $$k\le s\quad\text{恒成立；}\qquad\text{因此条件 }k>s\ \text{（"Type II"）永不可能发生。}$$
 *证明*：一方面 $[\mathcal L;CA;C]$ 是 $[CA;C]$ 的**行堆叠超矩阵**，故 $h=\operatorname{rank}[\mathcal L;CA;C]\ge\operatorname{rank}[CA;C]=r_1$；于是 $k=q+r_1-h\le q$。另一方面 $\operatorname{rank}[C;\mathcal L]=p+q$（$C$ 与 $\mathcal L$ 行不交）蕴含 $\operatorname{rank}\mathcal L=q=s$。故 $k\le q=s$。$\square$
 *推论*：$q_0$ 阶（或任意阶）的 $(5b)$ 失败**只有两类**：$h\ge q+r_1$（Type I，纯计数）与 $h<q+r_1$ 但 $d_{\rm fin}>0$（Type III，谱/几何）。专家原分类中的"计数不足"一类是空的，不需检查。
-*等级*：**[已证-纸面]** + **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
+*等级*：**[已证-纸面]** + **[Lean]**（`TypeII.typeII_rank_mono`：$\dim J\le\dim(V\sqcup J)$；`TypeII.typeII_vacuous`：$s=q$ 与 $r_1\le h$ 之下 $\neg(s<q+r_1-h)$；`TypeII.typeII_vacuous_geometric`：维数版。**差异**：$h\ge r_1$ 与 $s=q$ 作为假设给入——前者由 `typeII_rank_mono` 提供，后者即 $\operatorname{rank}\mathcal L=q$）$+$ **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
 *位置*：[workspace/augmentation_family/attempts/08_failure_types.md](../workspace/augmentation_family/attempts/08_failure_types.md)。
 
 **B.11b（Type I 的几何形式）** 记 $R=\operatorname{row}\mathcal L$、$\pi:\mathbb C^n\to\mathbb C^n/\operatorname{row}C$ 为商映射。则
@@ -141,7 +141,7 @@ $$\text{Type I}\ (h\ge q+r_1)\iff \pi(R)\cap\pi(W)=0\quad(\text{"}R\text{ 模 }C
 *证明*：$\mathcal Z^\perp=\operatorname{row}[C;\mathcal L]=C+R$（$C=\operatorname{row}C$），故
 $\dim(\mathcal Z^\perp\cap W)=\dim((C+R)\cap W)=\dim(W\cap C)+\dim(\pi(R)\cap\pi(W))$；代入 B.11 的 $h=q+r_1-\delta$、$\delta=\dim(\mathcal Z^\perp\cap W)-p$ 并用 $p=\dim C$、$\dim(W\cap C)=p-\dim\pi(W)$ 即得。$\square$
 *推论（可判的二分）*：设 $w=\dim\pi(W)$、$\dim(\mathbb C^n/C)=n-p$。若 $q+w>n-p$，则**任何** $R$ 都与 $\pi(W)$ 相交，Type I 在该阶**不可能发生**；若 $q+w\le n-p$，则"避开"是 $\\operatorname{Gr}(q,\mathbb C^n/C)$ 中的**开稠**条件，Type I 是该阶的**一般情形**——要它不发生，必须靠 $(5a)$ 把可容许簇整个压进 incidence 子簇（这正是 incidence/occlusion 现象）。
-*等级*：**[已证-纸面]** + **[精确验证 21/21]**（恒等式 $h=q+r_1-\dim(\pi(R)\cap\pi(W))$ 无违例）。
+*等级*：**[已证-纸面]** + **[Lean]**（`TypeIGeom.mkQ_map_inf_eq`：$\pi((C\sqcup R)\sqcap W)=\pi R\sqcap\pi W$；`TypeIGeom.typeI_dim`：维数形式；`TypeIGeom.typeI_geometric`：$\dim((C\sqcup R)\sqcup W)+\dim(\pi R\sqcap\pi W)=\dim R+\dim W$。**差异**：写成等式而非"$\iff$"，"$h\ge q+r_1\iff\pi R\sqcap\pi W=0$"由等式直接读出）$+$ **[精确验证 21/21]**（恒等式 $h=q+r_1-\dim(\pi(R)\cap\pi(W))$ 无违例）。
 *位置*：本文件 B.11；[workspace/augmentation_family/attempts/57_gap_arithmetic.md](../workspace/augmentation_family/attempts/57_gap_arithmetic.md)。
 
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
@@ -159,7 +159,7 @@ $$h=\operatorname{rank}[\mathcal L;CA;C]=\dim(\mathcal Z^{\perp}+W),$$
 
 *推论*：$(5b)\Rightarrow\delta\ge1\iff\mathcal Z^{\perp}\cap W\supsetneq\operatorname{row}C\iff\exists w\in W\setminus\operatorname{row}C$ 使 $\mathcal Z\subseteq\ker(w^{\mathsf T})$；
 若 $q+r_1>n$ 则整数障碍自动不触发。
-*等级*：**[已证-纸面]** + **[精确验证 240/240]**。
+*等级*：**[已证-纸面]** + **[Lean]**（`TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$；**差异**：$\delta$ 写成维数差，非负性由 $C\le(C\sqcup R)\sqcap W$ 保证）$+$ **[精确验证 240/240]**。
 *位置*：[proof/h_formula](../proof/h_formula/README.md)。
 
 ## C. 特殊族的精确值
