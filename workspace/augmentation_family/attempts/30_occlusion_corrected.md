@@ -58,7 +58,7 @@ $$m+(d-1)\\ \\ge\\ k-1\\iff \\boxed{\\,m\\ge k-d=q-r\\,},$$
 
 ## 相关文件
 
-- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/05_integer_obstruction_occlusion_anomaly-answer.md)（专家 2026-11-03 答复 §4）
+- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/archive/05_integer_obstruction_occlusion_anomaly-answer.md)（专家 2026-11-03 答复 §4）
 - [workspace/augmentation_family/attempts/26_c4_proof.md](26_c4_proof.md)
 - [workspace/augmentation_family/attempts/27_bad_locus_blocking.md](27_bad_locus_blocking.md)
 - [tools/verification/regression_Lstar.py](../../../tools/verification/regression_Lstar.py)

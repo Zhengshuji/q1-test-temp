@@ -61,4 +61,4 @@ $x\\mapsto z(x)$ 的 Jacobian 秩（投影维数 $=\\operatorname{rank}-1$）；
 - [tools/verification/dim_Y.py](../../../tools/verification/dim_Y.py)
 - [workspace/augmentation_family/attempts/30_occlusion_corrected.md](30_occlusion_corrected.md)
 - [workspace/augmentation_family/attempts/26_c4_proof.md](26_c4_proof.md)
-- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/05_integer_obstruction_occlusion_anomaly-answer.md)（§4）
+- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/archive/05_integer_obstruction_occlusion_anomaly-answer.md)（§4）

@@ -60,4 +60,4 @@ $r=1$ 时坏点映射普遍有定义（$z(x)\\in K$ 自动），所以这类实�
 - [tools/verification/dimY_vs_qr.py](../../../tools/verification/dimY_vs_qr.py)
 - [tools/verification/dim_Y.py](../../../tools/verification/dim_Y.py)
 - [workspace/augmentation_family/attempts/32_occlusion_applicability.md](32_occlusion_applicability.md)
-- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/05_integer_obstruction_occlusion_anomaly-answer.md)（§4.2、§5.3）
+- [workspace/for_expert/05_integer_obstruction_occlusion_anomaly-answer.md](../../for_expert/archive/05_integer_obstruction_occlusion_anomaly-answer.md)（§4.2、§5.3）
