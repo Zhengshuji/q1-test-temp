@@ -57,6 +57,17 @@ $n=8$、$p=r=2$、$(A,C)$ 完全可观测（$n_0=8$）、$\eta=(2,1)$、$q_0=3$�
 在 $q_0$ 处 $(5a)$ 是**薄集**（2000 次 0 命中）。脚本：
 [confinement_test.py](../../tools/verification/confinement_test.py)。
 
+## 结构解释：为什么 $q=4$ 的可行族全在 $h=q+r_1$ 上
+
+$h=q+r_1-\delta$，$\delta=\dim(\operatorname{row}\mathcal L\cap\operatorname{row}[C;CA])$，
+而 $\operatorname{row}\mathcal L\subseteq\mathcal Z^{\perp}$。本例子在 $q=4$ 处
+$$\mathcal Z^{\perp}\cap\operatorname{row}[C;CA]=\operatorname{row}C\quad(\dim=2,\ 199/199\ \text{抽样}),$$
+故 $\delta=0$、$h=q+r_1=8$（$300/300$ 抽样），**B.9 直接给出失败**——与 $(5a)$ 无关。
+在 $q=5$ 该交为 3 维，$\delta=1$、$h=8<9$，于是可行。
+
+即本例子满足 $h=\min(q+r_1,n)$，从而 $q\le n-r_1=4$ 全被 B.9 排除、$q_{\min}=n-r_1+1=5$。
+（该公式**不普遍**：`jordan-n6 p=2 r=1` 有 $\min(=5)\ne h(=4)$。）
+
 ## 复现
 
 ```bash
