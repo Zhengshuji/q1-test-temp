@@ -1,5 +1,47 @@
 # 项目现状（一页纸）
 
+> ## 当前状态（2026-11-03 晚，最新）
+>
+> **目标未变**：$q1$（$q_{\min}$ 的计算复杂度）开放；$(5a)$ 已由文献解决、只作定义域；
+> 本项目在 **$(5b)$ / 阶谱 / 阶差** 上工作。
+>
+> ### 已确定（可引用）
+>
+> | 结果 | 等级 | 位置 |
+> |---|---|---|
+> | **Toeplitz 判据**：$(5b)\iff\nu_s=(s+1)m-s$（$m=q+2p-h$）| [已证-纸面] + 66/66 | `proof/toeplitz_criterion/` |
+> | **B.9** 零指标计数（$h<q+r_1$ 必要；$q+r_1-s\le h$）| 已证 + 698/698 | `proof/left_index_count/` |
+> | **B.10** $(5b)$ 只需在 $\operatorname{spec}\Lambda$ 上查（坏 $\lambda$ 可为复根）| 已证 + 3/3 | `proof/eigenvalue_confinement/` |
+> | **B.11** $h=\dim(\mathcal Z^{\perp}+W)=s_0+\dim\pi(V')$ | 已证 + 495/495 | `proof/h_formula/` |
+> | **整数判据**：Type I $\iff\dim\pi(V')\ge q+r_1-s_0$；$V'\cap S=0$ 时 $\iff s_0\ge r_1+r$（整族类型一致）| 已证 + 495/495 | `proof/h_formula/` §推论 + `attempts/23` |
+> | **C4 反例**：$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$ | 反例（三路核验）| `proof/refuted/C4_type3_counterexample.md` |
+> | **C4 整族不可行**：$h=6=n$ ⟹ $(5a)$ 自动；坏点映射 $\mathbb P^1\to\mathbb P^1$ 满射 ⟹ 整族排除 | [已证-纸面] + 证书 | 同上 + `verify_C4_whole_family.py` |
+> | **公开例子两阶都是 Type I**（$h=q+r_1$）；$q_0$ 阶有显式可行 $\mathcal L$ | 已证 + 显式 | `proof/fernando_2gap/fernando_type.py` |
+> | **遮蔽判据**（$h=n$ 且 $\dim Y\ge q-r$ ⟹ 该阶无解）| 已证 + C4 上 $\dim Y=1=q-r$ | `attempts/30,32,33` |
+> | **逐阶穷举判定**（阶区间 $[q_0,n_0-p]$、图卡枚举、整数先筛）| 实现 + 回归 $\mathcal L_*$ | `tools/verification/qmin_exact.py`, `regression_Lstar.py` |
+>
+> ### 已撤回 / 更正（都在文件里留了痕迹）
+>
+> * 猜想 **T**（$q=q_0$ 时 $(5b)\iff h<q_0+r_1$）**被 C4 推翻**；
+> * "该实例所有阶无解"**撤回**（$q_{\min}=3$，专家给出 $\mathcal L_*$）；
+> * "$(5a)$ 只依赖 $\mathcal Z$" 曾两次更正中出错，最终结论**依赖 $\mathcal Z$**（$\operatorname{rank}\varphi=0$）；
+> * 遮蔽判据原版（$\Phi$ 满射）**缺 $h=n$ 假设**、有理映射延拓只对曲线成立；
+> * $q=2$ 的 $h$ 曾误报 6（应为 5，$\gcd=\lambda-1$）；
+> * 阶区间曾误用 $n-p$（应为 $n_0-p$）。
+>
+> ### 开放（下一步）
+>
+> 1. **$r\ge2$ 的遮蔽判据**：把目标空间从 $K=\ker[C;L_0]$ 换成 $\ker\mathcal L$（专家 §Q1）——唯一不知怎么做的点；
+> 2. "整数障碍是唯一障碍"是否普遍（目前只是小样本：$r=1$ 谱区全部可行）；
+> 3. $\mathrm{DEC}(q)$ 的复杂度（下界或多项式算法），仍开放。
+>
+> ### 工程现状
+>
+> 三闸门 0（`audit_layout` / `audit_retractions` / `audit_lean_statements`）；`claims.tsv` **197** 条；
+> 对外：`workspace/for_expert/06_...md`（更正版，待专家回复）。
+
+
+
 > ## 专家答复（2026-11-02）与 WP1 落地
 >
 > - 答复原文：`archive/expert_correspondence/answer_2026-11-02_to_01.md`；摘要与行动项：
