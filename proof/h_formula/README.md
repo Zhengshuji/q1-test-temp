@@ -81,3 +81,15 @@ $$N-q-a+1=n-q-r_1+1=d-a+1 .$$
 * $(5a)$ 的精确形式是 $\operatorname{rank}\varphi=0$（$\varphi:\mathcal Z^{\perp}\to\mathbb C^n/(\mathcal Z^{\perp}+W)$），
   见 [attempts/21](../../workspace/augmentation_family/attempts/21_expert_corrections.md)；
   样本核验 974/974。
+
+## 推论（2026-11-03）：失败类型由整数决定
+
+设 $K=\ker[C;L_0]$、$S=\operatorname{row}[C;L_0]+W$、$s_0=\dim S$。任何 $(5a)$-可行增广有
+$\mathcal Z^{\perp}=K^{\perp}+V$（$V=\operatorname{span}(v_1,\dots,v_t)$、$t=q-r$），故
+$$h=\dim(S+V)=s_0+\dim\pi(V),\qquad \pi:\mathbb C^n\to\mathbb C^n/S .$$
+于是
+$$\text{Type I}\ (h\ge q+r_1)\iff \dim\pi(V)\ge q+r_1-s_0 .$$
+若 $V\cap S=0$（$\dim\pi(V)=t=q-r$），则 Type I $\iff s_0\ge r_1+r$，**与增广的选取无关**。
+公开例子（$s_0=6,r_1=4,r=2,n=8$）：$q=3$ ⟹ $h=7=q+r_1$、$q=4$ ⟹ $h=8=q+r_1$（都是 Type I）、
+$q=5$ ⟹ $\dim\pi(V)\le2$ ⟹ $h\le8<9$ ⟹ 整数障碍消失。验证见
+[workspace/augmentation_family/attempts/23_type_is_integer.md](../../workspace/augmentation_family/attempts/23_type_is_integer.md)。
