@@ -105,6 +105,7 @@
 | D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
 | D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
 | D18 | 带证书的逐阶判定 + 谱域参数 + 七条检查接线 | 成功 | `attempts/38`、`tools/verification/decide_with_certificate.py` |
+| D30 | `decide_full`：分层+(*) 完整判定（未打通，工程缺陷）| 失败（记录）| `attempts/50`、`tools/verification/decide_full.py` |
 | D29 | 秩分层实现（单参数图卡的可行方向）| 完成（单参数）| `attempts/49`、`tools/verification/rank_stratified.py` |
 | D28 | 快速充分判据的边界：秩跌落是真正瓶颈 | 完成（诊断）| `attempts/48`、`tools/verification/fast_feasible.py` |
 | D27 | $X$ vs $X_{\rm sp}$：两类实例（"薄"不普遍）| 完成（结构 + 更正）| `attempts/47`、`tools/verification/x_vs_xsp.py` |
