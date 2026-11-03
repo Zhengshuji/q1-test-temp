@@ -51,6 +51,7 @@ docs/02	docs/02_theorems_proven.md	**B.7（无穷初等因子全是 1 次）** �
 docs/02	docs/02_theorems_proven.md	**B.7 本身只用 $(5a)$，不需要 $(5b)$。**	
 docs/02	docs/02_theorems_proven.md	**B.8（$(5b)$ 的离散等价）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则	
 docs/02	docs/02_theorems_proven.md	**B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=	
+docs/02	docs/02_theorems_proven.md	**B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则	
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.11（$h$ 的几何公式）** 设 $\mathcal L$ 行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，	
 docs/02	docs/02_theorems_proven.md	**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。	

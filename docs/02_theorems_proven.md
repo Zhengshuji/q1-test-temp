@@ -127,6 +127,13 @@ $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
 *等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）。
 *位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
 
+**B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则
+$$k\le s\quad\text{恒成立；}\qquad\text{因此条件 }k>s\ \text{（"Type II"）永不可能发生。}$$
+*证明*：一方面 $[\mathcal L;CA;C]$ 是 $[CA;C]$ 的**行堆叠超矩阵**，故 $h=\operatorname{rank}[\mathcal L;CA;C]\ge\operatorname{rank}[CA;C]=r_1$；于是 $k=q+r_1-h\le q$。另一方面 $\operatorname{rank}[C;\mathcal L]=p+q$（$C$ 与 $\mathcal L$ 行不交）蕴含 $\operatorname{rank}\mathcal L=q=s$。故 $k\le q=s$。$\square$
+*推论*：$q_0$ 阶（或任意阶）的 $(5b)$ 失败**只有两类**：$h\ge q+r_1$（Type I，纯计数）与 $h<q+r_1$ 但 $d_{\rm fin}>0$（Type III，谱/几何）。专家原分类中的"计数不足"一类是空的，不需检查。
+*等级*：**[已证-纸面]** + **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
+*位置*：[workspace/augmentation_family/attempts/08_failure_types.md](../workspace/augmentation_family/attempts/08_failure_types.md)。
+
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
 $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$
 *证明*：$D(\lambda)$ 分块上三角、对角块为 $\lambda I-\Lambda$ 与 $I$，故 $\lambda\notin\operatorname{spec}\Lambda$ 时 $D$ 可逆，左乘不改秩。$\square$

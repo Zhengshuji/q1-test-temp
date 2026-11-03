@@ -7,6 +7,11 @@
 
 ## 目标
 
+> **2026-11-04 补充（已证）**：**Type II 是空类**。由 $h\ge r_1$（行堆叠）与 $s=\operatorname{rank}\mathcal L=q$
+> （行满秩）得 $k=q+r_1-h\le q=s$，故 $k>s$ 永不可能。见 [docs/02](../../../docs/02_theorems_proven.md) B.9b。
+> 因此三类实际只有两类：**Type I（计数）** 与 **Type III（谱/几何）**。
+
+
 把 $q_0$ 阶的失败按专家 §Q1 的三类（Type I/II/III）分类，看哪一类真正需要几何分析。
 
 ## 设想与理由
