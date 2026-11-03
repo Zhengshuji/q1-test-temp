@@ -31,6 +31,7 @@
 | WP2-17 | $h$ 的几何公式（B.11） | [proof/h_formula/README.md](proof/h_formula/README.md) | 完成（命题）| $h=\dim(\mathcal Z^{\perp}+W)=q+r_1-\delta$，$\delta=\dim(\mathcal Z^{\perp}\cap W)-p$；$(5b)\Rightarrow\delta\ge1$；240/240 验证 |
 | WP2-18 | 阶差全景：三算例、两机制 | [workspace/augmentation_family/attempts/16_gap_landscape.md](workspace/augmentation_family/attempts/16_gap_landscape.md) | 完成（对照）| 公开例子（gap 2，Type I）、diag-distinct（gap 2，Type I）、C4 实例（**gap 1，Type III**）；"阶差大小"与"失败机制"是两个独立维度 |
 | WP2-19 | 判定只依赖 $\mathcal Z$（Grassmannian 化） | [workspace/augmentation_family/attempts/17_z_determinacy.md](workspace/augmentation_family/attempts/17_z_determinacy.md) | 完成（检验）| 固定 $\mathcal Z$、换 200 个不同补 × 6 组：$(5a)$、$(5b)$、$h$ **全部不变**；$h$ 的确定性已由 B.11 证明 |
+| WP2-20 | $(5a)$ 的 $\mathcal Z$-层判据 $G_{\mathcal Z}$ | [workspace/augmentation_family/attempts/18_gz_criterion.md](workspace/augmentation_family/attempts/18_gz_criterion.md) | 完成（判据 + 更正）| $(5a)\iff\operatorname{row}\mathcal L\subseteq G_{\mathcal Z}$（300/300）；$\dim G_{\mathcal Z}\ge q$ 必要；纠正上一轮"只依赖 $\mathcal Z$"的过度概括 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
