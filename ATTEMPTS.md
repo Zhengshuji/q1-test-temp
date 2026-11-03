@@ -29,6 +29,7 @@
 | WP2-15 | $q_0+1$ 禁闭与 $q_0$ 薄性的大样本检验 | [workspace/augmentation_family/attempts/14_confinement_large_sample.md](workspace/augmentation_family/attempts/14_confinement_large_sample.md) | 完成（实验）| 公开例子 $q=4$：2000 抽样、1999 可行、**h=8 全部**；$q=3$：2000 抽样 **0 可行** ⟹ $(5a)$ 在 $q_0+1$ 开放、在 $q_0$ 是薄集 |
 | WP2-16 | 公开例子 $q_0+1$ 失败的结构解释 | [workspace/augmentation_family/attempts/15_confinement_structural.md](workspace/augmentation_family/attempts/15_confinement_structural.md) | 完成（结构解释）| $\mathcal Z^{\perp}\cap W=\operatorname{row}C$（199/199）⟹ $h=q+r_1$ ⟹ B.9；本例子 $h=\min(q+r_1,n)$，故 $q_{\min}=n-r_1+1=5$ |
 | WP2-17 | $h$ 的几何公式（B.11） | [proof/h_formula/README.md](proof/h_formula/README.md) | 完成（命题）| $h=\dim(\mathcal Z^{\perp}+W)=q+r_1-\delta$，$\delta=\dim(\mathcal Z^{\perp}\cap W)-p$；$(5b)\Rightarrow\delta\ge1$；240/240 验证 |
+| WP2-18 | 阶差全景：三算例、两机制 | [workspace/augmentation_family/attempts/16_gap_landscape.md](workspace/augmentation_family/attempts/16_gap_landscape.md) | 完成（对照）| 公开例子（gap 2，Type I）、diag-distinct（gap 2，Type I）、C4 实例（**gap 1，Type III**）；"阶差大小"与"失败机制"是两个独立维度 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
