@@ -105,6 +105,7 @@
 | D16 | 对外简报 01–06（06 为合并版）| 已提交/待回复 | `workspace/for_expert/` |
 | D17 | 短 note 草稿骨架 | 草稿 | `workspace/paper_draft/00_note_draft.md` |
 | D18 | 带证书的逐阶判定 + 谱域参数 + 七条检查接线 | 成功 | `attempts/38`、`tools/verification/decide_with_certificate.py` |
+| D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
 | D33 | 专家第三封的四条更正 + 行动清单 | 完成（更正）| `attempts/53` |
 | D32 | B：编码规模指数增长 | 完成（测量）| `attempts/52`、`tools/verification/scale_measure2.py` |
 | D31 | A 收尾：工具覆盖表（可用/部分/不可用）| 完成（收尾）| `attempts/51` |
