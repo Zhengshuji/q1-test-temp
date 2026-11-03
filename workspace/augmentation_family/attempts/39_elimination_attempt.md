@@ -97,3 +97,15 @@ $$(5a)\\iff \\operatorname{rank}M(\\theta)=h\\iff\\text{所有 }(h_0+1)\\text{-�
 - [tools/verification/complete_small.py](../../../tools/verification/complete_small.py)
 - [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§8.1）
 - [tools/verification/decide_with_certificate.py](../../../tools/verification/decide_with_certificate.py)（证书式结论，上一轮）
+
+## 下一步的具体算法（双参数空集证书，已设计未实现）
+
+对 $\dim\operatorname{Gr}=2$ 的图卡（参数 $\theta_1,\theta_2$）：
+
+1. 采样确定 $h_0$（要求恒定）；子式 $p_i(\theta_1,\theta_2)$ 的次数上界 $s=h_0+1$；
+2. **固定 $\theta_1=v$**，对每个子式在 $\theta_2=0,\dots,s$ 上取值并插值，得一元多项式 $p_i(v,\cdot)$；
+3. 对每对 $(i,j)$ 用 Sylvester 行列式求 $R_{ij}(v)=\operatorname{Res}_{\theta_2}\bigl(p_i(v,\cdot),p_j(v,\cdot)\bigr)\in\mathbb Q$；
+4. 对 $\theta_1$ 插值得 $R_{ij}(\theta_1)$（次数 $\le 2s^2$，故需 $2s^2+1$ 个 $v$ 值）；
+5. $g=\gcd_{i<j}R_{ij}$：**非零常数 ⟹ 方程组无解（certified 空集）**；非常数只给候选 $\theta_1$（不证有解）。
+
+代价估算：子式数 $\times\,(2s^2+1)\,\times\,(s+1)$ 次 $s\times s$ 行列式。$s=5$、子式 5 个 ⟹ 约 $1.5\times10^3$ 次 $5\times5$ 行列式，可接受。

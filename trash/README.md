@@ -44,3 +44,4 @@
 | `for_expert_07_assessment_and_questions.md` | 对外简报（已被取代）| 与 `for_expert_06_corrections_integer_criterion_occlusion.md` 合并为
 `workspace/for_expert/06_state_corrections_and_assessment.md`（用户要求合并后一次提交）|
 | `for_expert_06_corrections_integer_criterion_occlusion.md` | 对外简报（已被取代）| 同上 |
+| `certify_empty_2param_sketch.py` | 未完成的草稿 | 双参数图卡空集证书的骨架（结式路线），二元插值部分未写对；算法已记入 `workspace/augmentation_family/attempts/39_elimination_attempt.md` 的"未做" |
