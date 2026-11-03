@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **06** | **[06_state_corrections_and_assessment.md](06_state_corrections_and_assessment.md)** | 自包含（合并版）：更正表 7 条；显式 $q=3$ 解与两个常数极大子式；已确定 9 项（含等级）；整数判据（含整族类型一致）；整族不可行与遮蔽判据（$h=n$、$\dim Y\ge q-r$）及其触及面；**我们对项目的判断 7 条**；建议写作顺序；**八个问题** |
+| **07** | **[07_programme_report_and_open_problems.md](07_programme_report_and_open_problems.md)** | 自包含：**逐条汇报**专家建议的执行情况（§1–§9，含 §8.1 的 sympy 消元/符号 gcd）；**三处自我更正**（"deg≥1 不等于处处失败"、转置 bug、网格计数撤回）；**新观察**：$q_0$ 阶可行点恰是 gcd 跌落轨迹（解释薄性）；**两个未解问题 + 四个问题** |
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |

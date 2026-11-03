@@ -58,6 +58,6 @@
 ## 相关文件
 
 - [tools/verification/consistency_checks.py](../../../tools/verification/consistency_checks.py)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§8.2、§8.4、§8.6）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（§8.2、§8.4、§8.6）
 - [workspace/augmentation_family/attempts/34_q1_closed.md](34_q1_closed.md)
 - [CLAUDE.md](../../../CLAUDE.md) §7 规则 21

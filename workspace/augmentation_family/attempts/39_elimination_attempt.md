@@ -95,7 +95,7 @@ $$(5a)\\iff \\operatorname{rank}M(\\theta)=h\\iff\\text{所有 }(h_0+1)\\text{-�
 
 - [tools/verification/elimination.py](../../../tools/verification/elimination.py)
 - [tools/verification/complete_small.py](../../../tools/verification/complete_small.py)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§8.1）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（§8.1）
 - [tools/verification/decide_with_certificate.py](../../../tools/verification/decide_with_certificate.py)（证书式结论，上一轮）
 
 ## 下一步的具体算法（双参数空集证书，已设计未实现）

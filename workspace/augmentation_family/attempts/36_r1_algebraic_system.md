@@ -81,6 +81,6 @@ $\Theta$-依赖退化。下面的实验测这一点。
 ## 相关文件
 
 - [tools/verification/r1_structure.py](../../../tools/verification/r1_structure.py)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§3.1–§3.2）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（§3.1–§3.2）
 - [workspace/augmentation_family/attempts/34_q1_closed.md](34_q1_closed.md)（零空间铅笔判据）
 - [proof/dec_q_existsR/bitsize.md](../../../proof/dec_q_existsR/bitsize.md)（编码规模）

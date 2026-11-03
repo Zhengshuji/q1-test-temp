@@ -86,4 +86,4 @@ q=3: FEASIBLE —— 见证（80 次抽样内找到）
 - [tools/verification/spectral_domain.py](../../../tools/verification/spectral_domain.py)
 - [tools/verification/consistency_checks.py](../../../tools/verification/consistency_checks.py)
 - [tools/verification/regression_Lstar.py](../../../tools/verification/regression_Lstar.py)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§8.1、§8.4、§8.6）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（§8.1、§8.4、§8.6）

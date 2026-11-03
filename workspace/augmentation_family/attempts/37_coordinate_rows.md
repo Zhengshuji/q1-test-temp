@@ -81,5 +81,5 @@ n=5 p=2 r=1 seed 3007：S=(1,) 在 q=2 好，但 (1,2) 在 q=3 不好
 
 - [tools/verification/coordinate_restriction.py](../../../tools/verification/coordinate_restriction.py)
 - [workspace/augmentation_family/attempts/36_r1_algebraic_system.md](36_r1_algebraic_system.md)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（§3.2）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（§3.2）
 - [ATTEMPTS.md](../../../ATTEMPTS.md)（历史路线与死因总表）

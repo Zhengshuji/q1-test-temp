@@ -67,6 +67,6 @@ $\\forall\\lambda$"是同一个陷阱。已改为精确的极大子式 gcd，并
 ## 相关文件
 
 - [tools/verification/verify_Q1_nullspace.py](../../../tools/verification/verify_Q1_nullspace.py)
-- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/06_state_corrections_and_assessment-answer.md)（专家答复 §1、§8）
+- [workspace/for_expert/06_state_corrections_and_assessment-answer.md](../../for_expert/archive/06_state_corrections_and_assessment-answer.md)（专家答复 §1、§8）
 - [proof/refuted/C4_type3_counterexample.md](../../../proof/refuted/C4_type3_counterexample.md)
 - [workspace/augmentation_family/attempts/32_occlusion_applicability.md](32_occlusion_applicability.md)（被取代的遮蔽判据）
