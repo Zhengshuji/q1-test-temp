@@ -38,6 +38,7 @@
 | WP2-24 | 公开例子的失败类型（专家 §Q1 的对照） | [workspace/augmentation_family/attempts/22_fernando_failure_type.md](workspace/augmentation_family/attempts/22_fernando_failure_type.md) | 完成（判定）| $q_0=3$ 与 $q_0+1=4$ 都是 **Type I**（$h=q+r_1$）；$q_0$ 阶已证并给出显式 3 行可行 $\mathcal L$ ⟹ C4 反例是**不同机制** |
 | WP2-25 | 失败类型由整数决定 | [workspace/augmentation_family/attempts/23_type_is_integer.md](workspace/augmentation_family/attempts/23_type_is_integer.md) | 完成（定理 + 验证）| $h=s_0+\dim\pi(V)$（$s_0=\dim(\operatorname{row}[C;L_0]+W)$）；Type I $\iff\dim\pi(V)\ge q+r_1-s_0$；$V\cap S=0$ 时退化为 $s_0\ge r_1+r$（与增广无关）；495/495 验证 |
 | WP2-26 | 谱区统计：一般实例无 Type III | [workspace/augmentation_family/attempts/24_generic_no_type3.md](workspace/augmentation_family/attempts/24_generic_no_type3.md) | 完成（实验）| 89 实例中谱区 67 个、**1501 个 $(5a)$-可行样本全部 $(5b)$ 成立**（Type III = 0）；结构化族里 17/45 为 Type III ⟹ Type III 与谱退化相关、非一般现象 |
+| WP2-27 | 更正：Type III 与 Jordan 结构无关 | [workspace/augmentation_family/attempts/25_type3_not_jordan.md](workspace/augmentation_family/attempts/25_type3_not_jordan.md) | 完成（实验 + 更正）| 扰动 $A$ 到互异特征值后 C4 仍 Type III（115/115）；枚举 C4 的 $q_0$ 族（68 条直线）**(5a) 自动、全部失败** ⟹ 坏集 = 全集 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
