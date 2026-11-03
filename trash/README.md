@@ -40,3 +40,4 @@
 | 2026-10-31 | `fix_hbound.py` | `workspace/` | 一次性补丁脚本（给 proof/h_bound/README.md 加反斜杠转义），已执行完毕、无复用价值 |
 | 2026-11-01 | `tmp_*.py.bak` / `tmp_*.txt.bak` / `tmp_ver.bin.bak`（20 个）| 根目录 | 本会话的一次性调试脚本：普查 A2 的转义损坏、修复 `\b/\t/\n` 被吞的宏、调试 `c301` 的枚举。结论已固化到 `proof/quotient_equivalence/`、`c301` 与 CLAUDE §10.1，脚本无复用价值（改 `.bak` 后缀以保持 `trash/` 根目录干净）|
 | 2026-11-01 | `coeff_of_S.py.*.bak` 等 10 个自动备份 | 各自原位 | `backup_before_edit.py` 在"止血"重写前的留底（`tools/verification/coeff_of_S.py`、A2 README、支1/支4、`项目梳理`、`BRANCH4_SUMMARY`、`HANDOVER v2`、`ATTEMPTS`、`STATUS`、`c300`）；可留可删 |
+| `tmp_fex.py` | 已删除的临时脚本 | 公开例子逐阶枚举的草稿，已被 `tools/verification/qmin_exact.py` 取代 |
