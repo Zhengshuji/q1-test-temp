@@ -164,10 +164,18 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
   * 常规脚本仍用 `fractions.Fraction` 纯 Python（保证可移植）；
   * **CAS 只在 `tools/verification/exact_elimination.py` 这类"精确消元"模块里使用**，并在文件头注明；
   * 用 CAS 得到的结论必须写明**可靠性条件**（例：Rabinowitsch 见证枚举不得截断，否则只能报 `unknown`）。
-- **Lean 4 + Mathlib 在 WSL**：WSL 内 `~/WorkSpace/lean4/MyProof`；Windows 备份在 `tools/lean/`（改完两边同步）。
-  - 工具链 `leanprover/lean4:v4.35.0`，Mathlib 已预构建。
-  - 单文件：`wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake env lean MyProof/X.lean'`
-  - 模块：`lake build MyProof.X`
+- **Lean 4 + Mathlib 在 WSL**：**WSL 里就是本项目的 Lean 树**（2026-11-04 核实：`~/WorkSpace/lean4/MyProof/MyProof/` 有 **107 个 `.lean`**，含 `proof/*/lean/` 归来的文件与 `Foundations/`、`Chk*.lean` 等）。
+  * **Windows 侧可直接读写它**（UNC 已验证可访问）：
+    `\\wsl$\Ubuntu-22.04\home\zsj\WorkSpace\lean4\MyProof\MyProof\` —— 读写都不必先拷进临时目录；
+  * `tools/lean/MyProof/`（31 个文件）是**部分备份**（入 git 的那部分，⊂ WSL 树，无"仅在 Windows"的文件）；
+    两边改动的规则：**改 WSL 里的文件后，把同名文件 `Copy-Item` 回 `tools/lean/MyProof/`**；
+    千万别只改 Windows 备份再跑 `check_lean.sh`（它的第 0 步会 `cp tools/lean/MyProof/*.lean → WSL`，把 WSL 的改动覆盖掉）；
+  * 工具链 `leanprover/lean4:v4.35.0`，Mathlib 已预构建。单文件编译（已验证）：
+    `wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake env lean MyProof/X.lean'`
+  * 被 `import` 的模块（如 `MyProof.RowSpace`）必须先 `lake build MyProof.RowSpace` 生成 `.olean`，
+    否则报 `object file ... does not exist`；
+  * 输出重定向到文件再读（`> /mnt/c/Windows/Temp/x.log 2>&1`），避免 PowerShell 管道吞掉 Unicode；
+  * **不要**再用 `C:\Windows\Temp\leanprobe` 一类临时目录中转（这是 2026-11-04 之前反复"重新发现路径"的原因）。
 - **Unicode 陷阱**：`⧸`/`⊔`/`⊆` 经 PowerShell 重定向或管道可能被替换；Lean 文件一律用 `write` 工具写，或先写到 `workspace/` 再 `cp` 进 WSL。
 - **卫生检查**：`python tools/hygiene/audit_layout.py`（布局、attempts 小节、docs 严谨性、trash、断链；0 issue 才算干净）。
 

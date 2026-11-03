@@ -1,6 +1,24 @@
 # 项目现状（一页纸）
 
-> ## 当前状态（2026-11-04 凌晨，最新）
+> ## 当前状态（2026-11-04 凌晨，Lean 收尾完成）
+>
+> **Lean 覆盖（本轮结论）**：`docs/02` 的 **35 条命题全部入表**，0 不一致（闸门
+> `tools/hygiene/audit_lean_coverage.py`）；Lean 共 **159 个声明 / 59 个文件**（`audit_lean_statements` 0 问题）。
+> 本轮新增 4 个文件（均 0 error 0 warning）：
+> * `TypeII.lean`——B.9b（Type II 是空类），4 条；
+> * `TypeIGeom.lean`——B.11b + B.11，4 条；
+> * `RowSpace.lean`——**(α) 桥**：`rowSpace` / `rowSpace_fromRows`（行堆叠的行空间 = 两行空间之并）/
+>   `rank_le_rank_fromRows(₂)`（矩阵级 $r_1\le h$）；
+> * `A0Row.lean`——A.0 的行空间形式：$(5a)\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$。
+>
+> **有 Lean 的命题（25/35）**：A.0（第一步）、A.1–A.3、B.1–B.7、B.9b、B.11、B.11b、C.1、C.1–C.5（部分）、
+> D.1、D.2（部分）、D.4、F.1、G.1（部分）、H.1–H.3、K.2。
+>
+> **仍未 Lean（10 条，逐条写明阻塞）**：A.4（文献引用，不应算本项目定理）、B.8/B.9/J（Smith 形 / Kronecker 指标）、
+> B.10（多项式矩阵的秩；(α) 已解决、仍缺 (β)）、D.3/E.2/K.4（算法正确性/复杂度，不是 Lean 对象）、
+> E.1/F.2（依赖 $P$ 的恒等式）、I（汇总表）、K.1/K.3（外代数 / 射影几何）。
+>
+> ## 上一版状态（2026-11-04 凌晨）
 >
 > **本轮（Lean 收尾）**：新增 8 个 Lean 声明、3 条命题升级为 `[Lean]`——
 > **B.9b**（Type II 是空类：`TypeII.typeII_vacuous` 等 4 条）、
