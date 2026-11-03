@@ -34,6 +34,18 @@ $$L=\begin{pmatrix}0&0&8&20&1&4\\1&3&0&0&0&0\\0&0&1/4&1&0&0\end{pmatrix}$$
 2. 零空间判据 $P(\lambda)=[(\lambda I-A)V\mid Z]$：极大子式 gcd 次数 $=2>0$（有有限公共根）；
 3. 逐条 `assert`：$(5a)$、包含性、秩 $=q_0$。
 
+## 坏 $\lambda$ 的定位
+
+对反例候选直接扫有理 $\lambda$（$\operatorname{rank}Q_{\mathcal L}(\lambda)<h$）：
+
+| 候选 | $d_{\rm fin}$ | 秩降的有理 $\lambda$ |
+|---|---|---|
+| #1（本文主反例）| 2 | $5/3$ 与 $3$ |
+| #2 | 2 | $1$（重根）|
+
+即障碍可以**精确定位到有理特征值**上（[type3_bad_lambda.py](../../tools/verification/type3_bad_lambda.py)），
+不需要特征多项式或有理根定理。
+
 ## 意义
 
 * **T 是错的**：$q_0$ 阶的失败**不**总能由零指标障碍（B.9）解释；存在独立的"有限初等因子型"障碍

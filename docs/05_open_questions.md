@@ -71,6 +71,17 @@ $\operatorname{cl}=\min\{\dim V:\operatorname{row}L_0\subseteq V,VA\subseteq V+\
 本项目已复现（[proof/fernando_2gap](../proof/fernando_2gap/README.md)、[C3](../proof/refuted/C3_gap_can_be_two.md)）。
 幸存的界：$q_0=\sum_j\eta_j\le q_{\min}\le n_0-p$（上端点保证可行）。
 
+> **2026-11-03：猜想 T 已被推翻**（[C4](../proof/refuted/C4_type3_counterexample.md)）：
+> 结构化 $A$（Jordan 块，$n=6,p=r=2$）下存在 $q_0$ 阶、$(5a)$ 成立、$h=6<7=q_0+r_1$、
+> 但 $d_{\rm fin}=2>0$ 的增广 ⟹ 最小阶上的失败**不**总能由零指标障碍解释。
+>
+> **三个层次要分开**（专家 2026-11-03 §技术注 4）：
+> ①候选验证（给定 $\mathcal L$ 判 $(5b)$，已解决）；②阶可行性（存在某个 $q$ 阶 $\mathcal L$）；
+> ③最小阶确定（最小的这样的 $q$）。
+>
+> **关于"若 T 成立则多项式"**：即使 T 成立，也只是把谱条件换成"秩可达性"问题，
+> **不自动**给出多项式算法（专家 §技术注 3）。
+
 **加强的必要条件（已证）**：$q+r_1-s\le h<q+r_1$，且 $d_{\rm fin}\le s-(q+r_1-h)$
 （[proof/left_index_count](../proof/left_index_count/README.md)）。
 
