@@ -36,23 +36,24 @@
 | # | 命题 | 现在等级 | Lean？ | 未 Lean 的原因 / 备注 |
 |---|---|---|---|---|
 | A.1 | $q=\rho+c$（$\rho=\dim\pi\mathcal V$、$c=\dim(\mathcal V\cap\mathcal J)$）| [已证] | **✓** | `A3sem.finrank_inter_add_finrank_map_mkQ`（$\dim(T\sqcap B)+\dim(T/B)=\dim T$）就是它的全部内容 |
-| A.2 | $c\ge\max(c_0,1)$ | [已证] | ✗ | (γ)：$c=0$ 时用 $A$ 在 $\mathcal V$ 上的特征向量 |
-| A.3 | $q_{\min}\ge\max(r+\varepsilon,\rho+\max(c_0,1))$ | [已证] | ✗ | (α)+(γ)：由 A.1/A.2 与 $\mathcal L$ 的行空间语义组合 |
+| A.2 | $c\ge\max(c_0,1)$ | [已证] | **✓（$c\ge1$ 那半）** | `Eigen.c_pos_of_five_b`（$V\ne0$、$V\cap J=\bot$、$AV\le V\sqcup J$ 与 $(5b)$ 矛盾）$+$ `Eigen.exists_eigenvector`、`Eigen.finrank_lt_of_eigenvector_mod`；$c\ge c_0$ 是 $S\subseteq\mathcal V$ 的定义性事实 |
+| A.3 | $q_{\min}\ge\max(r+\varepsilon,\rho+\max(c_0,1))$ | [已证] | **✓（维数部分）** | `A3Bound.a3_rows`（$q\ge r$）、`a3_epsilon`（$q\ge r+\varepsilon$）、`a3_rho`（$c\ge1\Rightarrow q\ge\rho+1$）$+$ `Eigen.c_pos_of_five_b`；**未覆盖**：$\max(c_0,1)$ 里的 $c_0$（需 $P$ 的语言）|
 | A.4 | $q_0$ 下界 + 多项式可算 | [引用] + [精确验证 20/20] | ✗ | 文献结果（P1），本项目未重证——**不应标成本项目定理** |
 | B.1 | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$ | [已证] | **✓** | `PencilEquivalence.pencil_rank_eq` / `pencil_rank_forall`（$+$ `pe_finrank_inter_add`、`finrank_sup_eq_add_quotient` 支撑）|
 | B.2 | $\rho=d$ 时 $(5b)\iff(D_W,T_W)$ 可观测 | [已证] | **✓（内核）** | `B2Block.block_on_J` / `block_on_W` / `block_on_W_compression`：分块形式的**逐点版**（坐标无关）；组装成矩阵接秩条件是 (α)，仍纸面 |
 | B.3 | $\rho=0$ 层的刻画 | [已证] | **✓** | `Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、`five_a_of_le`（$V\le J$ 时 $(5a)\iff AV\le J$）、`five_b_auto` |
 | B.4 | $V=\mathbb C^n$ 的谱判据 | [已证-纸面] | **✓** | `B4FullSpace.b4_iff_no_eigenvector`（陈述）+ `b4_finrank_iff`（对偶维数判据）；存档 `proof/b4_full_space/` |
 | B.5 | 循环向量判据 | [已证] | **✓** | `CyclicVector.isCyclic_iff`、`cyclic_iff_no_left_eigen`、`not_cyclic_of_left_eigen`、`exists_left_eigen_of_not_cyclic`（双向）$+$ `CyclicStructural.b5_five_b_fails_imp_not_cyclic`、`b5_converse` |
-| B.6–B.7 | 右最小指标为零 / 无穷初等因子 | [已证-纸面] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`KronFactor.kron_block_factor`；Smith 形部分仍纸面 |
+| B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
+| B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
 | B.8 | $(5b)$ 的离散等价（$\sum\varepsilon=\operatorname{rank}\mathcal L$）| [已证-纸面] + 精确 | ✗ | (β)：要 Smith 标准形 / 初等因子赋值 |
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化 |
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
 | B.10 | 谱障碍的定域（$\lambda\notin\operatorname{spec}\Lambda$）| [已证-纸面] + [精确验证 3/3] | ✗ | (β)：要 $\mathbb C[\lambda]$ 上矩阵秩与 $D(\lambda)$ 的可逆性（多项式矩阵层）|
 | B.11 | $h=\dim(\mathcal Z^\perp+W)$、$h=q+r_1-\delta$ | [已证-纸面] + [精确验证 240/240] | **✓** | `TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$ |
 | B.11b | $h=q+r_1-\dim(\pi R\sqcap\pi W)$（Type I 的几何形式）| [已证-纸面] + [精确验证 21/21] | **✓** | `TypeIGeom.mkQ_map_inf_eq`、`typeI_dim`、`typeI_geometric` |
-| C.1 | $S=\mathcal J$ 闭包族 $\Rightarrow q_{\min}=n$ | [已证] | ✗ | (α)+(秩) ：$\langle\mathcal J\rangle_A=\mathbb C^n$ 的闭包论证 |
-| D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | ✗ | (ζ)：$P$ 的定义 + 商空间维数；结构上可 Lean，需先形式化 $P$ |
+| C.1 | $S=\mathcal J$ 闭包族 $\Rightarrow q_{\min}=n$ | [已证] | **✓** | `C1Closure.c1_of_closure_top`（$A$-不变闭包 $=\top\Rightarrow V=\top$）+ `C1Closure.c1_finrank`（$q_{\min}=n$）|
+| D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | **✓** | `D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P`）；逐 $W$ 版 `d1_lower_bound`；假设可行集非空 |
 | D.2 | 递归定理 $\mathcal P=\dim T+\mathcal P'$ | [已证] | **部分 ✓** | `PRecursionStep`（$\le$ 半）+ `A3sem`（商维数）；$\sigma$ 区间包含仍纸面 |
 | D.3 | $P\in\mathbf P$（$O(n^4)$）| [已证] | ✗ | 算法复杂度不是 Lean 的对象（需要可计算性/复杂度形式化）|
 | D.4 | —— | [Lean] | **✓** | 见 tools/lean |
@@ -66,8 +67,11 @@
 | H.3 | $d=0$ 边界 | [已证-纸面] + [精确验证 40/40] | **✓** | `proof/d0_boundary/lean/MyProof/D0Boundary.lean`：`d0_rank_iff`（逐 $\lambda$）+ `d0_forall`（$\forall\lambda$）|
 | I | 判据矩阵 | 汇总表 | ✗ | 不是单一命题（表的每一行各自有等级）|
 | J | 行列式因子判据 | [已证-纸面] + [精确验证] | ✗ | (β)：$\mathbb Q[\lambda]$ 上的 gcd/Smith |
-| K.1–K.3 | $m=3$ / $m=4,\ell\ge2$ / 维数计数 | [已证-纸面] | **K.2 内核 ✓** | `Isotropy.K2_isotropic`（代数闭域上 $\ge2$ 元二次型有非零零点）；K.1/K.3 仍需外代数与射影几何 |
-| K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd/理想成员）不是 Lean 的对象 |
+| K.1 | $m=3$：每个非零双向量可分解 | [已证-纸面] | ✗ | (δ)：需 $\Lambda^2\mathbb C^3$ 与 Plücker 的建模（Mathlib 有 `ExteriorAlgebra`，但"$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$"未形式化）|
+| K.2 | $m=4,\ \ell\ge2$：必有可分解元（二次型零点）| [已证-纸面] + 精确 20/20 | **✓（内核）** | `Isotropy.K2_isotropic`（限制到 $\ge2$ 维仍各向同性）、`exists_ne_zero_quadraticMap_eq_zero`；"Klein 二次型 $=0\iff$ 可分解"未形式化 |
+| K.3 | $\ell\ge N-(2m-4)$：射影维数计数 | [已证-纸面] | ✗ | (δ)：射影维数定理（只给**复**交点，实点需另证）|
+| K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
+| A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | ✗ | (α)：需要 $(5a)$ 的行空间/商语义；反向不成立（专家 2026-10-30 指出），C 部分的三处 Lean 归入 C.1–C.5 行 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |
 
 ---
@@ -97,7 +101,14 @@
 [audit_lean_statements.py](../tools/hygiene/audit_lean_statements.py) 机械检查：
 **每个声明都登记了**、**每个登记都真实存在**、**每条都写了"对应"和"差异"**。
 
-当前：**73 个声明 / 54 条登记 / 0 问题**。
+当前：**154 个声明 / 142 条登记 / 0 问题**（2026-11-04 复核）。
+
+> **2026-11-04 新增**：`TypeII.lean`（B.9b：`typeII_rank_mono`、`typeII_count`、`typeII_vacuous`、
+> `typeII_vacuous_geometric`）与 `TypeIGeom.lean`（B.11b + B.11：`mkQ_map_inf_eq`、`typeI_dim`、
+> `typeI_geometric`、`B11_dim`），WSL 下 `lake env lean` **0 error 0 warning**。
+> 同时新增闸门 [`audit_lean_coverage.py`](../tools/hygiene/audit_lean_coverage.py)：
+> 把 `docs/02` 的 `[Lean]` 标记与本表的 ✓/✗ **逐条对齐**（当前 35 条命题、35 行、0 不一致）。
+> 这一轮还更正了本表 8 处**陈旧行**（A.2、A.3、C.1、D.1、B.1、B.2、B.3、B.5、H.2 —— 早已有 Lean 却标 ✗）。
 
 > 这就是用户 2026-11-01 要求的"避免因 Lean 描述不一致而误判"的机制：
 > 今后 `[Lean]` 必须带**声明名**（CLAUDE §4 硬规则 6），而声明名必须能在 STATEMENT_MAP 里查到它的"差异"。

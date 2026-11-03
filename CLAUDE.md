@@ -254,6 +254,7 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 python tools/hygiene/audit_layout.py                 # 布局/一致性审计（0 issue 才算干净）
 python tools/hygiene/audit_retractions.py             # 已撤回结论不得被正面引用
 python tools/hygiene/audit_lean_statements.py         # Lean 声明 ↔ 命题对照表（STATEMENT_MAP）一致
+python tools/hygiene/audit_lean_coverage.py          # docs/02 的 [Lean] 标记 ↔ proof/lean_coverage.md 表一致
 python tools/hygiene/backup_before_edit.py <path>     # 覆盖前备份到 trash/
 python tools/ledger/c189_ledger.py                   # 账本：所有实例的公式判定
 python tools/p_algorithm/c195_P_q.py                 # P 的值
