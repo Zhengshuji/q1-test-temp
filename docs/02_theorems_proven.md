@@ -286,6 +286,30 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、
+$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$、$N_{\mathcal Z}(\lambda)=T_{\mathcal Z}-\lambda J_{\mathcal Z}$。则
+
+1. **永久核**：$S\subseteq\ker N_{\mathcal Z}(\lambda)$ 对**一切** $\lambda$ 成立；
+2. **商判据**：
+$$(5b)\ \text{成立}\iff\ker N_{\mathcal Z}(\lambda)=S\ \ \forall\lambda
+\iff \overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z\ \text{对一切}\ \lambda\ \text{单射};$$
+3. **可计算形式**：取 $V'$ 为 $S$ 在 $V$ 中的补（$\dim\rho=\dim V-s$）、$P_{\mathcal Z}$ 满足 $\ker P_{\mathcal Z}=\mathcal Z$，则
+$\overline N_{\mathcal Z}(\lambda)$ 的矩阵为 $P_{\mathcal Z}(A-\lambda I)V'$（$(n-d)\times\rho$），它对**一切有限** $\lambda$ 单射
+$\iff$ 其 $\rho$ 阶极大子式的 gcd 为**非零常数**（$\rho=0$ 时条件空、自动可行）。
+
+*证明*：1. $x\in S$ 时 $x\in\mathcal Z$ 给 $J_{\mathcal Z}x=x+\mathcal Z=0$；由 B.16b 的 $(5a)\Rightarrow A(S)\subseteq\mathcal Z$ 给
+$T_{\mathcal Z}x=Ax+\mathcal Z=0$；故 $N_{\mathcal Z}(\lambda)x=0$。
+2. 由 B.16(c)，失败 $\iff\exists\lambda:\ker N_{\mathcal Z}(\lambda)\not\subseteq S$；而 1 说 $S\subseteq\ker$ 恒成立，
+故 $\neg$失败 $\iff\ker N_{\mathcal Z}(\lambda)=S\ \forall\lambda$。又 $\ker\overline N_{\mathcal Z}=\ker N_{\mathcal Z}/S$，
+故"核 $=S$"$\iff$"$\overline N_{\mathcal Z}$ 单射"。
+3. 多项式矩阵在一切有限 $\lambda$ 上单射 $\iff$ 极大子式无公共有限根 $\iff$ gcd 为非零常数（行列式因子论证）。
+**注意**：这与"法秩满"**不同**（专家 2026-11-04 §2.2）：法秩满只排除**一般** $\lambda$ 的掉秩，不排除有限个 $\lambda$。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**（**1513/1513** 个随机可容许 $(\mathcal Z,q)$ 样本上"商铅笔单射"与 B.12 可观性判据完全一致，
+`tools/verification/quotient_pencil.py`）。
+*意义*：这是**统一所有 $s$ 层的一条判据**——$s=0$ 时退化为 $N_{\mathcal Z}$ 本身，$s=\dim V$ 时条件空；
+它取代了"$s>0$ 时必须用核判据"的分情形叙述（专家 §2.1 的更正）。
+
 **B.16（按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的分层判据；专家 2026-11-04 §9 建议的分层纲领的第一步）**
 设 $\mathcal Z\in\mathrm{Gr}(d,K)$ 可容许（$(5a)$ 成立），
 $$S:=V\cap\mathcal Z,\qquad s:=\dim S\ (\in\{0,\dots,\min(d,\dim V)\}),$$
@@ -320,7 +344,7 @@ $\iff\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。$\square$
 **B.16b（中间层的结构限制与一个反例）** 设 $\mathcal L$ 满足 $(5a)$、$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$。则
 
 1. **（必要条件）** $A(S)\subseteq\mathcal Z$。即：中间层（$s>0$）上的可容许增广**必须**把 $S$ 映进 $\mathcal Z$；
-2. 若还有 $A(S)\subseteq S$，则 $S\setminus0$ 中的向量是 $A$ 在 $\ker C$ 里的特征向量方向——由 $(C,A)$ 可观测性被排除；
+2. 若还有 $A(S)\subseteq S$（$S\ne0$），则 $S$ 是 $\ker C$ 内的 $A$-不变子空间，与 $(C,A)$ 可观测矛盾；因此中间层上只能断言 $A(S)\subseteq\mathcal Z$ 而 $A(S)\not\subseteq S$——**不**能进一步说 $S$ 是"广义特征向量方向"（专家 2026-11-04 §6.1 的更正）；
 3. **（反例）** 存在 $(5a)$-可容许、$s=1$ 的实例，其铅笔 $N_{\mathcal Z}(\lambda)$ 对**所有** $\lambda$ 都**不满列秩**
    （$\operatorname{rank}N_{\mathcal Z}(\lambda)=1<2=\dim V$），但 $(5b)$ **成立**——
    故 B.16(b) 的判据在中间层**无效**，必须用 (c) 的核判据。

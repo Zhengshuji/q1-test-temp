@@ -98,6 +98,7 @@
 | WP2-82 | 中间层：$A(V\cap\mathcal Z)\subseteq\mathcal Z$ + "铅笔不满秩≠失败"的显式反例 | [workspace/augmentation_family/attempts/77_middle_strata.md](workspace/augmentation_family/attempts/77_middle_strata.md) | 完成 | $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$（已证）；定向搜索 20000 次得 1 个 $s{=}1$ 的可容许实例（52/53 被必要条件排除）；该实例铅笔秩恒 1<2 却 $(5b)$ 成立 ⟹ (b) 在中间层无效，须用 (c) |
 | WP2-83 | "中间层永不失败"猜想：**已否决** | [workspace/augmentation_family/attempts/78_conjecture_refuted.md](workspace/augmentation_family/attempts/78_conjecture_refuted.md) | 完成（否定）| 找到 $s{=}1$、$q{=}1$ 的反例（$U=\mathbb C^q$ 必含特征向量）；根因：$s=\dim V-\dim U$ 只约束维数，失败却要求 $U$ 含 $\Lambda$ 的特征向量 ⟹ 分层不简化谱条件；$q\ge2$ 时无反例但可容许中间层样本仅 1/27467（必要条件卡死）|
 | WP2-84 | J5 对照实验：结构化 $V,K$ 使谱失败率 25%→67% | [workspace/augmentation_family/attempts/79_avoid_control.md](workspace/augmentation_family/attempts/79_avoid_control.md) | 完成 | 同一 $A$、同维数：结构化 $V=\ker[C;CA],K=\ker[C;L_0]$ 失败率 **67.0%**（360/537）；随机子空间 **24.7%**（216/873）；⟹ 结构约束把情形推向失败（与 J1 一致），但随机组也有 25% 失败 ⟹ "无约束可解"≠"无约束失败率低" |
+| WP2-85 | 落实专家评审：B.17 永久核 + 商铅笔判据（1513/1513）+ 六点符号验证文档 | [workspace/augmentation_family/attempts/80_b17.md](workspace/augmentation_family/attempts/80_b17.md) | 完成 | $(5b)\iff\ker N_{\mathcal Z}(\lambda)=S\ \forall\lambda\iff$ 商铅笔 $\overline N:V/S\to X/\mathcal Z$ 单射；可计算形式 $P_{\mathcal Z}(A-\lambda I)V'$ 的 gcd 为非零常数；1513/1513 与 B.12 一致；两个反例补"六点符号验证假设"（无分母、gcd 与 θ 无关等）；B.16b 措辞更正 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

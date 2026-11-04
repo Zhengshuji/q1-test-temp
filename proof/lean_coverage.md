@@ -85,6 +85,7 @@
 | B.15 | 阶差无界：$k$ 个同型副本的直和把阶差乘 $k$ | [已证-纸面] + [**Lean 内核**] (`LemmaA.exists_witness_not_mem` 避免性；`LemmaB.finrank_range_prodMap` 秩可加) + $k=1,2,3$ 精确核验 | ✓ | **差异**：Lean 证的是两个抽象核（满射+交集为零 ⟹ 见证；直和映射的秩可加），分块直和/矩阵 `fromBlocks` 的实例化是纸面 |
 | B.16 | 分层判据（按 $s=\dim(V\cap\mathcal Z)=\dim V-\operatorname{rank}(J_{\mathcal Z}|_V)$ 分三层）| [已证-纸面] + $s{=}0$ 层 402/402 | ✗ | (β)：可 Lean（层上核判据），【待办】|
 | B.16b | 中间层结构限制 $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$；"铅笔不满列秩 $\ne$ 失败"的显式反例 | [已证-纸面]（条件）+ [精确验证]（反例）| ✗ | (β)：条件可 Lean（三行），后一条是实例 |
+| B.17 | 永久核 + 商铅笔判据：$(5b)\iff\ker N_{\mathcal Z}(\lambda)=S\ \forall\lambda\iff\overline N_{V/S\to X/\mathcal Z}$ 单射 | [已证-纸面] + 1513/1513 | ✗ | (β)：可 Lean（$S\subseteq\ker$ + 商空间），【待办】|
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |

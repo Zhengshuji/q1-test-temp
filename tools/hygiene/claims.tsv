@@ -59,6 +59,7 @@ docs/02	docs/02_theorems_proven.md	**B.11d（"计数-谱分离"下的可解性�
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
+docs/02	docs/02_theorems_proven.md	**B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、	
 docs/02	docs/02_theorems_proven.md	**B.16（按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的分层判据；专家 2026-11-04 §9 建议的分层纲领的第一步）**	
 docs/02	docs/02_theorems_proven.md	**B.16b（中间层的结构限制与一个反例）** 设 $\mathcal L$ 满足 $(5a)$、$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$。则	
 docs/02	docs/02_theorems_proven.md	**B.15（阶差无界：$k$ 个同型副本的直和把阶差乘以 $k$）** 设单副本 $(A_1,C_1,L_{0,1})$ 满足	
@@ -206,6 +207,7 @@ attempts	ATTEMPTS.md	WP2-80 | 专家评审落实：B.13c 为其建议的基础�
 attempts	ATTEMPTS.md	WP2-81 | 分层判据（B.16）：按 $\operatorname{rank}(J_{\mathcal Z} | _V)$ 分层，逐层给出谱判据	[workspace/augmentation_family/attempts/76_stratum.md](workspace/augmentation_family/attempts/76_stratum.md) | 完成（第一步） | $s=\dim(V\cap\mathcal Z)$ 三层：(a) $V\subseteq\mathcal Z$ 永远可
 attempts	ATTEMPTS.md	WP2-82 | 中间层：$A(V\cap\mathcal Z)\subseteq\mathcal Z$ + "铅笔不满秩≠失败"的显式反例 | [workspace/augmentation_family/attempts/77_middle_strata.md](workspace/augmentation_family/attempts/77_midd	完成 | $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$（已证）；定向搜索 20000 次得 1 个 $s{=}1$ 的可容许实例（52/53 被必要条件排除）；该实例铅笔秩恒 1<2 却 $(5b)$ 成立 ⟹ (b) 在中间层无效，须用 (c)
 attempts	ATTEMPTS.md	WP2-83 | "中间层永不失败"猜想：**已否决** | [workspace/augmentation_family/attempts/78_conjecture_refuted.md](workspace/augmentation_family/attempts/78_conjecture_refuted.md)	完成（否定） | 找到 $s{=}1$、$q{=}1$ 的反例（$U=\mathbb C^q$ 必含特征向量）；根因：$s=\dim V-\dim U$ 只约束维数，失败却要求 $U$ 含 $\Lambda$ 的特征向量 ⟹ 分层不简化谱条件；$q\ge2$ 时无反例但可容许中间层样本仅 1/27467（必要条件卡死）
+attempts	ATTEMPTS.md	WP2-84 | J5 对照实验：结构化 $V,K$ 使谱失败率 25%→67% | [workspace/augmentation_family/attempts/79_avoid_control.md](workspace/augmentation_family/attempts/79_avoid_control.md)	完成 | 同一 $A$、同维数：结构化 $V=\ker[C;CA],K=\ker[C;L_0]$ 失败率 **67.0%**（360/537）；随机子空间 **24.7%**（216/873）；⟹ 结构约束把情形推向失败（与 J1 一致），但随机组也有 25% 失败 ⟹ "无约束可解"≠"无约束失败率低"
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量
