@@ -286,6 +286,21 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.14（一个可判的多项式时间可解类：投影铅笔满列秩）** 设 $B_V$ 为 $V=\ker[C;CA]$ 的基，$P_K$ 为满行秩、
+$\ker P_K=K$ 的矩阵（$K=\ker[C;L_0]$）。若
+$$\operatorname{rank}\bigl(P_K(\lambda I-A)B_V\bigr)=\dim V\qquad\forall\lambda\in\mathbb C, \tag{T*}$$
+则该实例**在每一阶都谱可行**：任何 $\mathcal Z\subseteq K$、任何 $x\in V$，若 $(\lambda I-A)x\in\mathcal Z\subseteq K$
+则 $P_K(\lambda I-A)x=0$，由 (T*) 得 $x=0$，与 B.13c 要求的 $x\in V\setminus\mathcal Z$ 矛盾。$\square$
+
+*判据实现*：$P_K(\lambda I-A)B_V$ 是 $\lambda$ 的一次多项式矩阵；对每个 $\lambda$ 满列秩 $\iff$ 其
+$\dim V$ 阶极大子式的 gcd 为**非零常数**（且至少一个子式非零）。
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**（`tools/verification/t_star_coverage.py`：595 个随机可观测实例中
+**56** 个满足 (T*)（约 $9.4\%$），且这 56 个在 $q_0$ 阶**全部**找到显式可行见证；其余 539 个不满足）。
+*注*：(T*) 与候选 $\mathcal L$ 无关，故它给出的是**实例级**可解性证书；它**强于**单-$\lambda$ 证书所需
+（(T*) 成立时必有 $(\lambda I-A)V\cap K=0$，故单-$\lambda$ 证书**不可能**成立——两者互补）。
+这是专家 2026-11-04 §Q5 建议的"可验证可解类"的第一个实例。
+
 **B.13f（标量情形的不可行判据 = **一个二次方程**；gadget 构件）** 设 $\dim V=\dim K=1$，$V=\langle v\rangle$、$K=\langle k\rangle$
 （$v,k\in\mathbb C^3$ 的情形下用叉积；一般 $n$ 用下面的外积形式）。则"该阶不可行"（$\mathcal Z=K$ 被强制，$d=1$）
 $$\iff\ \exists\lambda:\ (\lambda I-A)v\parallel k
@@ -318,10 +333,16 @@ $(5b)$ 就在 $\lambda_0$ 处失败；因此若没有 $d$ 维子空间被 $(\lam
 *推论*：例外集是被 $(\lambda_0I-A)^{-1}$ 保持的 $d$ 维子空间——由广义特征向量张成，**有限**个；
 故该证书给出"除有限个 $\mathcal Z$ 外全部失败"，剩下的有限个需逐个核验。
 
+**参考形式（专家 2026-11-04 §1.2；比"13 个二次式"更安全）**：令 $u=\operatorname{vec}(M_1)$、$v=\operatorname{vec}(M_2)$，则
+$$\exists\lambda:\ \lambda M_1=M_2\iff\operatorname{rank}[u\ v]\le1\ (u\ne0),\qquad u=0\Rightarrow v=0 .$$
+这是"两列向量的比例检验"，**多项式时间可判**（一个标量的线性方程组），因此**不是**硬度的来源；
+其多项式方程虽为二次，但未知量只有一维。已核验它与逐列 $2\times2$ 子式 + 列间 $\lambda$ 一致的写法**等价**
+（含零列与退化情形，**3000/3000**，`tools/verification/t_star_coverage.py`）。
+
 **充分而非必要（2026-11-04 实测）**：在底座 $n=6,p=r=2,q=3$（$\dim V=\dim K=2$、$V\cap K=0$）的 2983 个实例上，
-该证书成立 ⟺ 一组 $2\times2$ 子式（$M_1=K^{\perp}V$、$M_2=K^{\perp}AV$ 的 12 个列子式 + 一个 $\lambda$ 一致性方程，
-全是**二次式**）成立，且**充分**推出整族不可行（2981/2981 无误报）；但有 **2** 例整族不可行而证书不成立——
-因为整族可以在**不同的** $\lambda$ 处逐 $\mathcal Z$ 失败。故本证书不能当充要条件用。
+该证书**充分**推出整族不可行（2981/2981 无误报）；但有 **2** 例整族不可行而证书不成立——
+因为整族可以在**不同的** $\lambda$ 处逐 $\mathcal Z$ 失败。故本证书是"显式描述的代数充分轨迹"，
+不能当充要条件用，也不能用来刻画整个不可行轨迹。
 
 **例外的更精确来源（2026-11-04 补）**：证明中的例外是"$x\in\mathcal Z$ 对所有 $z$ 成立"。因 $x\in V$、
 $\mathcal Z\subseteq K$，只需 $V\cap K=0$ 即**无例外**。而

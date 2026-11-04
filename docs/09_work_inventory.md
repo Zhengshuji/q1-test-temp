@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D52 | 落实 13 号答复：两处收紧 + B.14 可解类 (T*) | 完成 | `docs/02` B.14、`attempts/70`、`tools/verification/t_star_coverage.py` |
 | D51 | 构件 3：底座上不可行 ⟸ 一组二次方程（充分不必要）| 完成 | `attempts/69`、`tools/verification/base_quadrics.py` |
 | D50 | gadget 底座约束 $V\cap K=0\iff2p+r\ge n$；最小非退化是 $n=6,p=r=2$ | 完成 | `docs/02` B.13e、`attempts/68` |
 | D49 | 标量情形退化：B.13f 判据恒成立，gadget 需 $\dim\ge2$ | 完成（否定）| `attempts/67`、`tools/verification/gadget_degree.py` |
