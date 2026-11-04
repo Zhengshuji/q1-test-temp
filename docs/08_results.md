@@ -167,6 +167,7 @@ $$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\ \Longrightarrow\ q_0\
   则 $g_Y=0$ ⟺ 该分支的典型点无有限谱障碍；$g_Y>0$ ⟺ 典型点有。
   **注意**：专门化会改变 gcd 的次数——$g_Y>0$ 的分支仍可能含"专门化后 gcd 变成常数"的例外可行点。
   这正是我们此前把"典型次数"误当"处处"的根源。
+* **实例（我们的计算）**：C4 的两个图卡上 $g_Y=2$（一般点 $\deg_\lambda\gcd=2$，例外点 $1$），正是"$g_Y>0$ 但存在例外可行点"的边界情形在 C4 上**不发生**（例外点仍 $\deg=1\ne0$）——与逐图卡符号 gcd 的结论（`attempts/41`）一致。
 * **精确的整族不变量**：相对有限因子轨迹
   $$\mathscr D_Y=\{(y,\lambda):\operatorname{rank}P_y(\lambda)<\operatorname{normalrank}P_y\},$$
   它到 $Y$ 的投影就是谱失败轨迹；$y$ 谱可行 ⟺ 该点的纤维为空。

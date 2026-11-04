@@ -124,11 +124,19 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 $$(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}L ,$$
 其中 $\varepsilon_j$ 是 $Q_L$ 的**左**最小指标，$d_{\rm fin}$ 是有限初等因子的总次数。
 即：**谱条件等价于左最小指标之和 $=$ 增广矩阵的秩**（不再量化 $\lambda$）。
-*证明*：$(5b)\iff$ 无有限初等因子 $\iff d_{\rm fin}=0$；由 B.6 与 B.7，
-$\sum\eta=0$、$d_\infty=h-\operatorname{rank}L$，代入全局恒等式
-$\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$ 得 $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，
-故 $d_{\rm fin}=0\iff\sum\varepsilon=\operatorname{rank}L$。
-**等级**：[已证-纸面]（B.6 + B.7 + 恒等式的直接推论）$+$ **[精确验证]**（`proof/t4b_infinite_divisors/verify.py`
+*证明*：$(5b)\iff$ 无有限初等因子 $\iff d_{\rm fin}=0$。
+**指标恒等式的来源（2026-11-04 按专家 §3 的要求补全；不再只写"标准恒等式"）**：
+对 $m\times n$ 的**矩形**铅笔，Kronecker 标准形把 $Q_L$ **严格等价**地分解为四类块之和
+（存在性见 Gantmacher, *Theory of Matrices* II, Ch. XII；Kailath, *Linear Systems* §6.5）：
+右奇异块 $L_{\varepsilon}$（$(\varepsilon)\times(\varepsilon+1)$，秩 $\varepsilon$）、左奇异块 $L_{\eta}^{\mathsf T}$
+（$(\eta+1)\times\eta$，秩 $\eta$）、有限正则块（$k\times k$，秩 $k$）、无穷块（$k\times k$，秩 $k$）。
+秩在严格等价下不变且按块可加，故
+$$h=\sum_i\eta_i+\sum_j\varepsilon_j+\sum_{\text{有限块}}k+\sum_{\text{无穷块}}k
+=\sum_i\eta_i+\sum_j\varepsilon_j+d_{\rm fin}+d_\infty .$$
+（$d_{\rm fin}$、$d_\infty$ 分别是有限、无穷初等因子的**总次数**，等于对应块尺寸之和；右/左最小指标就是奇异块的尺寸。）
+代入 B.6（$\sum\eta=0$）与 B.7（$d_\infty=h-\operatorname{rank}L$）得
+$\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，故 $d_{\rm fin}=0\iff\sum\varepsilon=\operatorname{rank}L$。$\square$
+**等级**：[已证-纸面]（B.6 + B.7 + 上面按块的秩计数）$+$ **[精确验证]**（`proof/t4b_infinite_divisors/verify.py`
 的四条恒等式里已包含等价的两侧）。
 **意义**：配合 [proof/descriptor_reduction](../proof/descriptor_reduction/README.md)，
 左最小指标 $=$ descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的可控性指标 ⟹
@@ -320,10 +328,12 @@ $\overline U=(U+B)/B$，则
 $$\overline T(\overline U)\subseteq\overline U\iff\pi(\mathcal V A)\subseteq U+B,$$
 
 而 $(5a)$ 是 $\pi(\mathcal V A)\subseteq U$ —— **更强**。于是只有
-$$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U,$$
-反过来**不成立** ✗（专家 2026-10-30 指出，已核实）。所以枚举 $\overline T$-不变子空间**不能**替代 $(5a)$ ✗ ——
-即使枚举完整，仍需再判定哪些子空间有满足 $(5a)$ 的实际提升 ✗。
-$(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)$）✗ —— 在层框架里它等价于 $\tau\in\mathcal A$（$\mathcal A$ 是仿射集）✓。
+$$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
+**反向不成立**：此点由专家 2026-10-30 指出，但**本项目从未复现其反例**；按专家 2026-11-04 §8 的建议，
+该否定陈述**先从证明链中撤下**，仅作为"待复核的记录"保留（若复现出来再写回）。
+因此本文只使用上面的**单向蕴含**；"枚举 $\overline T$-不变子空间能否替代 $(5a)$"这个问题**保持开放**，
+不作断言。$(5a)$ 依赖 $\mathcal V$ 的提升（在层框架里等价于 $\tau\in\mathcal A$，$\mathcal A$ 仿射）✓ ——
+这一点不依赖上述否定陈述（它来自 $(5a)\iff\pi(\mathcal V A)\subseteq U$ 与 $U$ 只记录 $\pi(\mathcal V)$ 的维数）。
 
 *等级*：**[已证-纸面]** + **[Lean]**（`A0Row.five_a_row_iff`：$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$，即本条的第一步；`A0Row.rank_eq_of_rowSpace_le`：包含 $\Rightarrow$ 秩等式。**差异**：不含再往后的商形式 $\pi(\mathcal V A)\subseteq\pi(\mathcal V)$）。
 
