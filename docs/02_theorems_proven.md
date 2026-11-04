@@ -286,6 +286,27 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.18（$p=r=1$ 的结构与降维）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）且 $(c,A)$ 可观测。则
+
+1. $r_1=\operatorname{rank}[c;cA]=2$（若 $=1$，则 $cA=\alpha c$，故 $cA^k=\alpha^kc$，观测性矩阵秩为 $1$，矛盾），
+   $\dim V=\dim K=n-2$，$\dim(V\cap K)=\dim\ker\{c,cA,\ell\}\ge n-3$；
+2. $s_0=\dim(\operatorname{row}[c;\ell]+W)\in\{2,3\}$，且 $s_0=3\iff\ell\notin\operatorname{span}\{c,cA\}$；
+3. 因 $r_1+r=3$：若 $\ell\in\operatorname{span}\{c,cA\}$ 则 $s_0=2<3$，**该实例任何阶都无 Type I**（B.11c）；
+4. **降维**：若 $\mathcal Z\subseteq V\cap K$（当 $d=n-1-q\le\dim(V\cap K)$，即 $q\ge2$ 时可行），则 $S=\mathcal Z$，
+$$\rho=\dim(V/S)=\dim V-d=q-1,$$
+故商铅笔 $\overline N_{\mathcal Z}$ 的尺寸为 $(q+1)\times(q-1)$——形状只由 $q$ 决定；$q=2$ 时为 $3\times1$（单列）。
+
+*证明*：1. 见括号内论证；维数公式由 $\operatorname{rank}[c;cA]=2$、$\operatorname{rank}[c;\ell]=2$ 直接得到。
+2. 两个二维行空间都含 $c$，故并维数 $\in\{2,3\}$，取 $3$ 当且仅当 $\ell\notin W$。3. $s_0<r_1+r$ ⟹ 由 B.11c，任何可容许增广都不是 Type I。
+4. $\mathcal Z\subseteq V$ ⟹ $V\cap\mathcal Z=\mathcal Z$；再由 $\dim V=n-2$、$d=n-1-q$ 得 $\rho=q-1$；商铅笔的列数即 $\rho$、行数 $n-d=q+1$。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**（第 4 条的 $\rho=q-1$ 在 **714/714** 个 $(n,q,\mathcal Z\subseteq V\cap K)$ 样本上成立；
+第 2 条的二分在 393 个可观测实例上均取 $s_0=3$（$\ell\notin W$ 一般成立））。
+*注（负结果）*：$q=2$ 时 $d=n-3=\dim(V\cap K)$，故 $\mathcal Z=V\cap K$ 是 $V\cap K$ 内唯一的 $(n-3)$ 维子空间；
+在 77 个可构造实例上它**全部不可容许**（$(5a)$ 失败）——所以 $q=2$ 的候选必须落在 $s<d$ 的层里。
+*意义*：把 $p=r=1$、$n$ 增长的问题压成"每阶一个 $(q+1)\times(q-1)$ 的小铅笔"，
+是 Class I 分类的第一步（专家 15 号评审 §2.6）。
+
 **B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、
 $\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$、$N_{\mathcal Z}(\lambda)=T_{\mathcal Z}-\lambda J_{\mathcal Z}$。则
 
