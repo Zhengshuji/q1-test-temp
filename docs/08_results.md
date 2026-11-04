@@ -170,14 +170,15 @@ $$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\ \Longrightarrow\ q_0\
 * **精确的整族不变量**：相对有限因子轨迹
   $$\mathscr D_Y=\{(y,\lambda):\operatorname{rank}P_y(\lambda)<\operatorname{normalrank}P_y\},$$
   它到 $Y$ 的投影就是谱失败轨迹；$y$ 谱可行 ⟺ 该点的纤维为空。
-* **可能比"constructible"更锐**：在 $\Lambda(y)$ 可**正则选取**的图卡、固定秩层上，坏 $\lambda$ 必满足
-  $\det(\lambda I-\Lambda(y))=0$（B.10），故该投影是**有限**映射、因而**闭**，于是在这样的图卡与秩层上
-  **谱失败轨迹闭、可行轨迹开**。这要求 $\Lambda$ 的正则选取、固定秩层与图卡定义域都写清；把它们合起来时
-  才只是 constructible。**待办**：核对我们的参数化是否满足"$\Lambda$ 正则"这一条。
+* **比"constructible"更锐（已证，B.10b）**：在 $\Lambda$ 可正则选取的图卡、固定秩层
+  $\Sigma=\{\operatorname{rank}[V|Z]=\rho,\ h=h_0,\ (5a)\}$ 上，坏 $\lambda$ 必满足 $\det(\lambda I-\Lambda(\theta))=0$（B.10），
+  于是谱失败轨迹是 $\{(\theta,\lambda)\in\Sigma\times\mathbb P^1:\ \operatorname{rank}P<\rho,\ \det(\lambda I-\Lambda)=0\}$
+  的投影；$\mathbb P^1\to\mathrm{pt}$ 紧合 ⟹ 投影闭 ⟹ **层上失败集闭、可行集开**。
+  **但**跨层（不同 $\rho$ 或 $h$）取并时只是 constructible——两种陈述不矛盾，关键是"层内"。见 `docs/02` B.10b。
 
 ## 5. 不作声称（写在最前面避免误读）
 
-* 维数恒等式（2.5）是初等的；**可能新的是整族一致性（3.2）**。
+* 维数恒等式（2.5）是初等的；**可能新的是 $h=s_0+q-\dim(R\cap S)$（B.11c）与"$s_0<r_1+r$ 时无 Type I"这一无条件排除**。
 * 谱反例（4.1）分离了两种机制，但**不是**分类。
 * **无复杂度结论**：既无多项式算法、也无归约。
   **关于 $\exists\mathbb R$ 成员性（2026-11-03 更正）**：此前的"编码规模多项式"只涵盖了变量与次数，
