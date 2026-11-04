@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **13** | **[13_spectral_structure.md](13_spectral_structure.md)** | 自包含：近几轮的结构结果——$(5b)$ 失败的精确判据（含商空间对偶形式）、$\varepsilon=0$ 的三情形秩判据（5983/5983）、**第二个整族反例（阶差 2，跌落 locus 为空）**、失败 locus 在数据里是**薄集**、单-$\lambda$ 证书与设计约束 $2p+r\ge n$、底座上的**二次方程组**（充分不必要）、两个退化配置的排除；Part III 六问（归约是否可行 / 固定尺寸版本 / 铅笔秩一的复杂度 / 任意阶差 / 可解类 / 先做哪条）|
+| **14** | **[14_proofs_and_direction.md](14_proofs_and_direction.md)** | 自包含：**七条结果的完整纸面证明**（计数恒等式、观测性归约、失败判据、$\varepsilon=0$ 三情形、单-$\lambda$ 证书与 $2p+r\ge n$、(T*) 可解类、阶差无界），逐条标明 L1/L2/L3；明确"哪些已 Lean、哪些只纸面"；Part III 五条判断（J1–J5）请他核对，含"硬度只能来自 $V,K$ 的约束"这一核心判断与对照实验计划；Q1–Q5：判断是否正确、对照实验值不值得、哪条证明最可疑、该攻可行侧还是不可行侧、战略是否对 |
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |
