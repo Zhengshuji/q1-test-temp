@@ -271,6 +271,37 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
 * **边界（必须一起读）**：这是"给定 $\mathcal L$"的多项式时间检验；**不**给出选择 $\mathcal L$ 的多项式算法，
   也不改变 $q1$ 的开放状态。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
+
+**G.2（用可观性归约的**紧凑秩分层编码**；专家 2026-11-04 §4/§7 的 work package 2）** 固定阶 $q$。下列系统
+（对 $s\in\{0,\dots,q\}$ 作**有限析取**）与"存在 $(5a)\wedge(5b)$ 的 $\mathcal L$"等价：
+
+| 变量 | 尺寸 | 约束 |
+|---|---|---|
+| $\mathcal L$（或 $W$：$\mathcal Z=KW$）| $q\times n$（$W$：$k\times d$）| $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$；$Y_W W=I_d$；$\operatorname{rank}[C;\mathcal L]=p+q$（用 $\mathcal L$ 的行加 $C$ 的左逆证书）|
+| $T$ | $q\times(q+2p)$ | $(5a)$：$\mathcal LA=T[\mathcal L;CA;C]$ |
+| $\Lambda,G_0,G_1$ | $q\times q,\ q\times p,\ q\times p$ | $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$ |
+| $A,B$ | $q\times s,\ s\times d_V$ | $M:=\mathcal LV_0=AB$（$V_0$ 为 $V=\ker[C;CA]$ 的固定基）|
+| $Y_A,Y_B$ | $s\times q,\ d_V\times s$ | $Y_AA=I_s$、$BY_B=I_s$（$\operatorname{rank}M=s$ 的证书）|
+| $E$ | $(q-s)\times q$ | $EM=0$ |
+| $Y_E$ | $q\times(q-s)$ | $EY_E=I_{q-s}$（$\operatorname{rank}E=q-s$ 的证书）|
+| $Y_O$ | $q\times q(q-s)$ | $Y_O\mathcal O(E,\Lambda)=I_q$，$\mathcal O=[E;E\Lambda;\dots;E\Lambda^{q-1}]$ |
+
+**规模**：变量 $O(q^3+qn)$、约束 $O(q^3+qn)$、次数 $\le2$（全部线性/双线性）；析取 $q+1$ 项。
+
+*必要性*：给定满足 $(5a)\wedge(5b)$ 的 $\mathcal L$——$T$ 由 $(5a)$ 存在；$\Lambda,G_0,G_1$ 由 $(5a)$ 的
+行包含存在；$s=\operatorname{rank}M$、$A$ 取 $M$ 的 $s$ 个主元列、$B$ 取行最简形的 $s$ 行，则 $AB=M$；
+$E$ 取 $\operatorname{im}M$ 的零化子则 $EM=0$、$\operatorname{rank}E=q-s$；$Y_O$ 存在由 B.12
+（$(5b)\iff\operatorname{rank}\mathcal O=q$）。
+*充分性*：由 $T$ 得 $(5a)$；由 $Y_W$ 得 $\dim\mathcal Z=d$；由 $EM=0$、$\operatorname{rank}E=q-s$、
+$\operatorname{rank}M=s$ 得 $\ker E=\operatorname{im}M=\mathcal L(V)$；由 $Y_O\mathcal O=I_q$ 得
+$\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $(5b)$。$\square$
+
+*等级*：**[已证-纸面]**（必要性 + 充分性如上一段）$+$ **[精确验证]**：`tools/verification/compact_obs_encoding.py`
+在**两个已知可行见证**（C4 的 $q=4$ 见证、$n=5,p=2,r=1$ seed 3023 的 $q=2$ 见证）上**显式构造全部辅助变量**
+并逐条核验 16 条约束（含 $Y_O\mathcal O=I_q$ 的数值验证），全部通过。
+*注*：这是**编码**，不是算法；它把 $\exists\mathbb R$ 成员性做成"变量/约束多项式、次数 $\le2$"的形式，
+与 G.1 的 Bézout 左逆编码相比更短（不需要 $t^2q$ 个左逆系数与 Noferini–Van Dooren 次数界）。
+*位置*：本文件 B.12、G.1；专家 2026-11-04 §4/§7。
 *位置*：本文件 B.10；[docs/08_results.md](08_results.md) §4.11.1。
 
 **B.11（$h$ 的几何公式）** 设 $\mathcal L$ 行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，

@@ -73,6 +73,7 @@
 | B.10b | 谱失败轨迹在**层内**闭（$\Lambda$ 正则 + 固定 $(\rho,h)$ 层）| [已证-纸面]（紧合性）| ✗ | (δ)：需要 $\mathbb P^1$ 紧合性与层上正则选取的代数几何语言；Mathlib 无 proper morphism/closed-map 的代数几何层 |
 | B.11c | $h=s_0+q-\dim(R\cap S)$（无条件）；$s_0<r_1+r\Rightarrow$ 无 Type I | [已证-纸面] + [精确验证 35/35、54/54] | ✗ | (α) 已解决但**未 Lean 化**（只是还没做）：行空间桥已有，纯维数记账可 Lean；【待办】 |
 | B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | ✗ | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
+| G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |
