@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **09** | **[09_paper_proofs_for_review.md](09_paper_proofs_for_review.md)** | 自包含：把**没有 Lean 的纸面证明**逐条写全请专家核对——B.6（右指标为零）、B.7（无穷初等因子）、B.8（离散等价）、B.9（$h<q+r_1$ 的计数）、B.10（谱障碍定位）、维数障碍+整族一致、C4 整族反例、$(5a)$ 的商形式；每节给出「请核对哪一步」。Part III 给进展/困难/六个问题 |
+| **10** | **[10_status_and_direction.md](10_status_and_direction.md)** | 自包含：项目现状汇总——两类失败（Type II 为空，已 Lean）、计数侧**无条件**恒等式 $h=s_0+q-\dim(R\cap S)$ 与"$s_0<r_1+r$ 时无 Type I"、Kronecker 链（B.7 已换证、B.9 补约化最小基、B.8 按块证明）、C4 整族反例（三套代数证明 + 几何证明降级）、逐阶判定的覆盖与边界、层内开/跨层 constructible、$\exists\mathbb R$ 上界**成立**（结构化编码，附我们撤回的错误）、8 项更正记录；Part III 六个问题：先打哪一侧、$r_1=p+r$ 边界现象、$\exists\mathbb R$-hard vs NP-hard、是否投入子结式、能否利用 $\Lambda$ 的次数、先写论文还是继续 |
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |
