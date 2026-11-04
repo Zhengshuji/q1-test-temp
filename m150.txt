@@ -1,0 +1,21 @@
+命题+实验：完成专家 §4.2/§5 的两项（G.2 规模记账；II.4 审计 + B.13c）
+
+- **G.2 规模记账（专家 §4.2）**：新脚本 `tools/verification/encoding_size_accounting.py` 按明确的复杂度模型
+  （输入有理 ≤B 比特；复变量拆实/虚部；位复杂度；秩层析取计入规模）逐项数出单分支规模：
+  单分支 = $\mathcal L,T,\Lambda,G_0,G_1,A,B,Y_A,Y_B,E,Y_E,E_{0..q-1},Y_O$；
+  $n=8,p=r=2,q=4,s=2$ 时 **变量 200 / 约束 208 / 次数 ≤2**，含 $q+1=5$ 项析取 ≤1000/≤1040；
+  $n=12$ 时约 570/515 ⟹ $O(q^3+qn)$；位长 $O(n^2(B+\log n))$。已写入 docs/02 G.2。
+- **B.13c（新，已证）**：$(5a)$ 下
+  $(5b)$ 在 $\mathcal Z$ 处失败 $\iff\exists x\in V\setminus\mathcal Z,\ \lambda:\ (\lambda I-A)x\in\mathcal Z$。
+  三行证明（用 $\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$ 与 $x\in V\setminus\mathcal Z\iff\mathcal Lx\ne0$）。
+  这是文献 Thm 4 的**重述**（不声称新），新增的是把 $x\notin\mathcal Z$ 显式化、以及它与 B.12 的桥。
+- **II.4 审计（attempts/61）**：
+  * **B1**（$L_0x\ne0$ 且 $z=0$）**不再是漏洞**：它 ⟺ $q_{\min}=\infty$；且在 $(C,A)$ 可观测下为空
+    （$V\subseteq\ker C$ 不含特征向量，本项目全部实例满足）。B.13c 的判据自动覆盖它。
+  * **B2**（$L_0x=0$）**不是漏洞**：B.13c 不依赖"$\lambda$ 由 $x$ 决定"，B2 只是普通情形。
+  * **Issue A（非闭像）仍未解决** ⟹ 覆盖判据保持【条件性】，不进主结果（专家 §Q1/Q6 也如此建议）。
+- **6 个显式掉秩证书**（C4，$q_0=3$，`drop_certificate.py`）：给出 $(x,\lambda_0)$ 并核验 $\operatorname{rank}Q(\lambda_0)=5<6$；
+  $\lambda_0\in\{1,\ 1-2\sqrt3,\ 3-2i,\ \tfrac52-\tfrac{\sqrt3}2 i,\ 2-\sqrt3\}$ —— 含无理数与复数，
+  再次印证"不能只在有理 $\lambda$ 上检验"。
+- 文献新颖性（专家 §Q5）：零空间铅笔判据属 P2 Thm 4，只引用；新颖性限于"导出 $(E,\Lambda)$ 观测性检验 + 紧凑 ∃R 证书"。
+- 门：audit_layout 0、claims 237 条、lean 覆盖 43/43

@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D43 | II.4 审计 + B.13c（精确刻画）+ G.2 规模记账 | 完成 | `docs/02` B.13c、G.2；`attempts/61`；`tools/verification/encoding_size_accounting.py`、`drop_certificate.py` |
 | D42 | 专家第十一轮答复的七项更正（G.2 递推、B.13 降级、B.11d、文献新颖性）| 完成 | `docs/02` G.2/B.11d/B.12、`literature/notes/OBSERVABILITY_REDUCTION_VS_LITERATURE.md` |
 | D41 | B.13 incidence variety 维数 + 覆盖判据；更正 "Type III 只在 $r_1=p+r$" | 完成（含更正）| `docs/02` B.13、`docs/08` §4.11 |
 | D40 | G.2 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| 完成（2 见证 × 16 约束）| `docs/02` G.2、`tools/verification/compact_obs_encoding.py` |

@@ -286,6 +286,26 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.13c（$(5b)$ 失败的精确几何刻画；把"坏点直线"的说法换成显式条件）** 设 $(5a)$ 成立。则
+$$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff\exists x\in V\setminus\mathcal Z\ \text{与}\ \lambda:\ (\lambda I-A)x\in\mathcal Z .$$
+*证明*：取 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$（$(5a)$ 保证存在）。对 $x\in V$ 有 $Cx=CAx=0$。于是
+* $x\in V\setminus\mathcal Z\iff\mathcal Lx\ne0$（$\mathcal Lx=0$ 且 $Cx=0$ $\iff x\in\ker[C;\mathcal L]=\mathcal Z$）；
+* $C(\lambda x-Ax)=\lambda Cx-CAx=0$，故 $(\lambda I-A)x\in\mathcal Z\iff\mathcal L(\lambda x-Ax)=0$；
+* 而 $\mathcal L(\lambda x-Ax)=\lambda\mathcal Lx-\mathcal LAx=(\lambda I-\Lambda)\mathcal Lx$（因 $Cx=CAx=0$）。
+
+右侧于是等价于"$\exists\lambda:\ker(\lambda I-\Lambda)$ 含 $\operatorname{im}\mathcal L$ 中的非零元"，即 B.12 的掉秩条件；
+由 B.12 该条件等价于 $(5b)$ 失败。$\square$
+
+*注*：（i）**这个等价与文献 Thm 4（零空间铅笔判据）等价**——本条只是把它重述成"跨 $\mathcal Z$ 的一对 $(x,(\lambda I-A)x)$"，
+不声称新；新增的是**把 $x\notin\mathcal Z$ 这一必要条件的显式化**（旧"坏点直线"语言遗漏了它），
+以及它与 B.12 的桥。
+（ii）**"$L_0x\ne0$ 且 $Ax=\lambda x$"的情形自动被覆盖**：此时对**每个** $\mathcal Z$（$\mathcal Z\subseteq\ker L_0$）
+都有 $x\notin\mathcal Z$、$(\lambda I-A)x=0\in\mathcal Z$ ⟹ $(5b)$ 处处失败 ⟹ $q_{\min}=\infty$。
+在"$(C,A)$ 可观测"的标准假设下该情形为**空**（$V=\ker[C;CA]$ 不含 $A$ 的特征向量）。
+*等级*：**[已证-纸面]**（三行推导）$+$ **[精确验证]**：C4 的 $q_0=3$ 阶上对 6 个图卡/参数显式构造 $(x,\lambda_0)$
+并核验 $\operatorname{rank}Q(\lambda_0)=5<h=6$（`tools/verification/drop_certificate.py`；$\lambda_0$ 可为 $1-2\sqrt3$、
+$3-2i$ 等无理/复数——再次说明不能只在有理 $\lambda$ 上检验）。
+
 **B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**
 记 $V=\ker[C;CA]$、$K=\ker[C;L_0]$，并设 $h=n$（此时 $(5a)$ 对**每个** $\mathcal Z\subseteq K$ 自动成立，见 3.4）。
 考虑 incidence variety
@@ -394,6 +414,12 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 在**两个已知可行见证**（C4 的 $q=4$ 见证、$n=5,p=2,r=1$ seed 3023 的 $q=2$ 见证）上**显式构造全部辅助变量**
 并逐条核验 16 条约束（含 $Y_O\mathcal O=I_q$ 的数值验证），全部通过。
 *注*：这是**编码**，不是算法；它把 $\exists\mathbb R$ 成员性做成"变量/约束多项式、次数 $\le2$"的形式，
+* **规模记账（专家 2026-11-04 §4.2 的复杂度模型要求；脚本 `encoding_size_accounting.py`）**：
+  模型为——输入有理、$\le B$ 比特；实数变量（复变量拆实/虚部，变量与约束各 $\times2$）；**位复杂度**；
+  秩层析取**计入**规模（$\le(q+1)\times$单分支）。单分支在 $n=8,p=r=2,q=4,s=2$ 时为
+  **变量 200 / 约束 208 / 次数 $\le2$**（含 $q+1=5$ 项析取：$\le1000$ / $\le1040$）；
+  $n=12$ 时单分支约 570 / 515 ⟹ 均为 $O(q^3+qn)$，最大项来自 $E_j$ 递推与 $Y_O$（$q^2\cdot(q-s)$）。
+  位长 $O(n^2(B+\log n))$（Hadamard + Cramer）。
 与 G.1 的 Bézout 左逆编码相比更短（不需要 $t^2q$ 个左逆系数与 Noferini–Van Dooren 次数界）。
 *位置*：本文件 B.12、G.1；专家 2026-11-04 §4/§7。
 *位置*：本文件 B.10；[docs/08_results.md](08_results.md) §4.11.1。
