@@ -70,6 +70,8 @@
 | K.1 | $m=3$：每个非零双向量可分解 | [已证-纸面] | ✗ | (δ)：需 $\Lambda^2\mathbb C^3$ 与 Plücker 的建模（Mathlib 有 `ExteriorAlgebra`，但"$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$"未形式化）|
 | K.2 | $m=4,\ \ell\ge2$：必有可分解元（二次型零点）| [已证-纸面] + 精确 20/20 | **✓（内核）** | `Isotropy.K2_isotropic`（限制到 $\ge2$ 维仍各向同性）、`exists_ne_zero_quadraticMap_eq_zero`；"Klein 二次型 $=0\iff$ 可分解"未形式化 |
 | K.3 | $\ell\ge N-(2m-4)$：射影维数计数 | [已证-纸面] | ✗ | (δ)：射影维数定理（只给**复**交点，实点需另证）|
+| B.10b | 谱失败轨迹在**层内**闭（$\Lambda$ 正则 + 固定 $(\rho,h)$ 层）| [已证-纸面]（紧合性）| ✗ | (δ)：需要 $\mathbb P^1$ 紧合性与层上正则选取的代数几何语言；Mathlib 无 proper morphism/closed-map 的代数几何层 |
+| B.11c | $h=s_0+q-\dim(R\cap S)$（无条件）；$s_0<r_1+r\Rightarrow$ 无 Type I | [已证-纸面] + [精确验证 35/35、54/54] | ✗ | (α) 已解决但**未 Lean 化**（只是还没做）：行空间桥已有，纯维数记账可 Lean；【待办】 |
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |
