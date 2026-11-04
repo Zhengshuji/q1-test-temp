@@ -54,11 +54,12 @@ docs/02	docs/02_theorems_proven.md	**B.9（必要条件 $h<q+r_1$）** 设 $\mat
 docs/02	docs/02_theorems_proven.md	**B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则	
 docs/02	docs/02_theorems_proven.md	**B.11b（Type I 的几何形式）** 记 $R=\operatorname{row}\mathcal L$、$\pi:\mathbb C^n\to\mathbb C^n/\operatorname{row}C$ 为商映射。则	
 docs/02	docs/02_theorems_proven.md	**B.11c（$h$ 的**无条件**线性公式；取代原来依赖未定义 $V'$ 的"整族一致"）** 设 $\mathcal L$ 行满秩、	
+docs/02	docs/02_theorems_proven.md	**B.11d（"计数-谱分离"下的可解性归约；专家 2026-11-04 §Q2 建议的形式）** 称实例满足	
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
 docs/02	docs/02_theorems_proven.md	**B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**	
-docs/02	docs/02_theorems_proven.md	**B.13b（比例性轨迹的维数与整族不可行的**精确余维条件**）** 记 $u=L_0x$、$v=L_0Ax$，比例性条件是	
+docs/02	docs/02_theorems_proven.md	**B.13b（比例性轨迹的维数与整族不可行的**精确余维条件**；关于 $\varepsilon$ 的结构按专家 2026-11-04 §Q3 重述）**	
 docs/02	docs/02_theorems_proven.md	**G.2（用可观性归约的**紧凑秩分层编码**；专家 2026-11-04 §4/§7 的 work package 2）** 固定阶 $q$。下列系统	
 docs/02	docs/02_theorems_proven.md	**B.11（$h$ 的几何公式）** 设 $\mathcal L$ 行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，	
 docs/02	docs/02_theorems_proven.md	**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。	

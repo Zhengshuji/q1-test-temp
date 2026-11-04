@@ -161,3 +161,19 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 以及"descriptor 系统的可控性指标序列可实现哪些划分"是否有现成刻画。
 
 记录：`literature/notes/DESCRIPTOR_CONTROLLABILITY_INDICES.md`。
+
+
+## 2026-11-04 · 可观性归约的新颖性核对（专家 §Q5 提示）
+
+**动机**：专家在答复中指出，我们 II.3 的"谱条件 → 观测性"表述可能已有文献对应，要求先核对再声称新颖。
+
+| 查询式 | 命中/结论 |
+|---|---|
+| 专家点名的两条：Darouach & Fernando, *On functional observability and functional observer design*, Automatica 173 (2025) 112115；T. Fernando, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*（2026-09）| 后者即本项目已对接的 P1/P2（arXiv:2609.33615 / 2609.37992）；其 Thm 4 就是零空间铅笔判据 $\operatorname{rank}((\lambda I-A)V\mid Z)=\operatorname{rank}(V\mid Z)$ |
+| 专家定向检索的结论 | **未**找到与 $\ker E=\mathcal L(V)$、$(E,\Lambda)$ 可观测这一**具体**表述完全一致的文献 |
+
+**结论（采纳专家的措辞建议）**：零空间铅笔判据**不是**我们的新结果（已在 `docs/03` 引用为"文献 Thm 4"）；
+新颖性只限于"从增广功能观测器方程**导出** $q$ 维对 $(E,\Lambda)$ 的观测性检验，以及由此得到的紧凑
+$\exists\mathbb R$ 证书"。**不得**声称 PBH 判据本身是新结果。
+
+记录：本条目；相关比较表见 `literature/notes/OBSERVABILITY_REDUCTION_VS_LITERATURE.md`。

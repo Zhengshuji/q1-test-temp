@@ -202,6 +202,18 @@ $\text{Type I}\iff\dim(R\cap S)=r\iff R\cap S=\operatorname{row}L_0$（等价地
 $\dim(\mathcal Z^\perp\cap S)=p+r$）$+$ **[精确验证]（$s_0<r_1+r$ 的 39 个样本中 Type I 出现 0 次）**。
 *位置*：本文件 B.11、B.11b；[docs/08_results.md](08_results.md) §3（3.1–3.3 已按本条重写）。
 
+**B.11d（"计数-谱分离"下的可解性归约；专家 2026-11-04 §Q2 建议的形式）** 称实例满足
+**计数-谱分离（CSS）**，若对每个可容许阶 $q$：每个满足 $(5a)$ 且 $h<q+r_1$ 的增广**也**满足 $(5b)$（即无 Type III）。
+则在 CSS 下，对每个 $q$
+$$\exists\mathcal L:\ (5a)\wedge(5b)\ \iff\ \exists\mathcal L:\ (5a)\wedge h<q+r_1 .$$
+*证明*：$\Rightarrow$ 由 B.9b；$\Leftarrow$ 即 CSS。$\square$
+**推论**：若**在指定输入类上**"存在 $(5a)$ 且 $h<q+r_1$ 的增广"可多项式时间判定，则该类上 $q_{\min}$
+可多项式时间计算（逐阶 $O(n)$ 次调用；每候选的谱检验由 B.12 为多项式）。
+**注意（必须一起读）**：两个前提都不可省：(i) CSS 是结构假设，C4 是它的反例；
+(ii) 那个存在性判定在 $(5a)$ 限制可容许行空间时**不是自动的**（专家原话）——只有 $(5a)$ 自动成立（如 $h=n$，见 3.4）
+时才退化为 Grassmannian 上的秩计算。
+*等级*：**[已证-纸面]**（初等逻辑 + B.9b + B.12）。
+
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
 $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$
 *证明*：$D(\lambda)$ 分块上三角、对角块为 $\lambda I-\Lambda$ 与 $I$，故 $\lambda\notin\operatorname{spec}\Lambda$ 时 $D$ 可逆，左乘不改秩。$\square$
@@ -268,8 +280,10 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
 * **固定候选的谱检验降为一个 $q$ 维可观性秩计算**——不用极大子式、gcd、Smith 形，也不必对 $\lambda$ 量化；
 * 给 $\exists\mathbb R$ 编码一个更紧凑的证书（观测性矩阵的左逆），且 $s=\operatorname{rank}\mathcal L(V)$
   只有 $q+1$ 种取值 ⟹ 层析取是多项式的；
+* **因子化不唯一，但判据不变**：$\Lambda,G_0,G_1$ 的选取不是典范的；不同选取给出不同的 $(E,\Lambda)$，
+  但每个观测性检验都等价于**同一个** $(5b)$（第 5 步对任意可行因子化成立），故真值不依赖选取。
 * **边界（必须一起读）**：这是"给定 $\mathcal L$"的多项式时间检验；**不**给出选择 $\mathcal L$ 的多项式算法，
-  也不改变 $q1$ 的开放状态。
+  也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
 **B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**
@@ -294,10 +308,30 @@ $$\mathfrak I=\{([x],\lambda,[z]):\ x\in V\setminus0,\ L_0x\ne0,\ z=(\lambda I-A
    真正需要的是上面的**余维条件** $\dim S\ge q-r$；$r_1=p+r$ 只是使 $\mathbb P(V)$ 与 $\mathbb P(K)$ 等维的特例
    （C4 与另一 $n=7,p=2,r=2$ 实例均属此列）。
 
-*等级*：**[已证-纸面]**（第 1、2 条；第 2 条引射影维数定理）$+$ **[精确验证]**（C4 上 $\dim S=1=q-r$；
-$n=8,p=3,r=2,q_0=3$ 实例上 $r_1=6$、$\dim\mathbb P(V)=1$、30 个候选中 1 个 Type III）。
+*等级*：**第 1 条 [已证-纸面]；第 2 条（覆盖判据）降级为 [条件性]** —— 专家 2026-11-04 §2 指出两个未解决的点：
 
-**B.13b（比例性轨迹的维数与整族不可行的**精确余维条件**）** 记 $u=L_0x$、$v=L_0Ax$，比例性条件是
+1. **像未必射影闭**：$\mathfrak I$ 的定义排除了 $L_0x=0$ 与 $(\lambda I-A)x=0$，故其像 $S$ 只是**可构造集**；
+   射影维数定理只对**闭**子簇成立。取闭包 $\overline S$ 不修复论证：某个 $\mathbb P^{d-1}$ 可能只与
+   $\overline S\setminus S$ 相交，而边界点不给出真正的有限 $\lambda$ 障碍。修法：或证像闭，或证边界点也对应真实障碍。
+2. **被排除的两个轨迹不能直接丢掉**：$u\ne0$ 而 $z=0$（此时 $x$ 不在 $K$ 里、对任何 $\mathcal Z$ 都是障碍，
+   但没有射影直线 $[z]$）；以及 $u=0$（此时 $\lambda$ 不再被确定，若还有 $v=0$ 则对一切 $\lambda$ 成立，
+   是一族 $z$）。二者必须或加假设排除、或作为额外的 incidence 分量计入维数。
+
+**因此**：$P=\{x\in V:v\wedge u=0\}$、$\varepsilon=\dim V-\dim P$、$\dim S\le n-r_1-1-\varepsilon$ 作为
+**代数观察**保留；覆盖判据与"整族不可行"的推论标为**条件性**，在主结果中不出现（专家 §Q6 同意见）。
+$+$ **[精确验证]**（C4 上 $\dim S=1=q-r$；$n=8,p=3,r=2,q_0=3$ 实例上 $r_1=6$、$\dim\mathbb P(V)=1$、
+30 个候选中 1 个 Type III）——这些是**实例核对**，不修复上述两个一般性问题。
+
+**B.13b（比例性轨迹的维数与整族不可行的**精确余维条件**；关于 $\varepsilon$ 的结构按专家 2026-11-04 §Q3 重述）**
+记 $U_0=L_0|_V$、$U_1=L_0A|_V$，$\Phi(x)=\begin{pmatrix}U_0x\\U_1x\end{pmatrix}$（$2\times r$ 的线性形式矩阵），则
+$$P=\{x\in V:\operatorname{rank}\Phi(x)\le1\},$$
+即 $P$ 是**行列式簇 $\{\operatorname{rank}\le1\}\subseteq\mathbb C^{2r}$ 在 $x\mapsto(U_0x,U_1x)$ 下的原像**——
+一个**线性截面**。故 $\varepsilon$ 是"比例性行列式轨迹"的余维，可用 Gröbner 基 / Hilbert 多项式**实际计算**
+（在 $V$ 的坐标环里计算 $2\times2$ 子式的理想之维数），但**不能**只从 $V$ 上某个算子的 Kronecker 数据读出：
+$V=\ker[C;CA]$ 未必 $A$-不变，且该不变量依赖 $U_0,U_1$ 的**联合位置**（专家 §Q3）。
+命名建议：称 $\varepsilon$ 为"比例性行列式轨迹的余维"，不用未证实的标准名。
+
+记 $u=L_0x$、$v=L_0Ax$，比例性条件是
 $v\wedge u=0$，即**二次形式族**
 $$q_{ij}(x):=v_iu_j-v_ju_i=0\quad(i<j)$$
 的公共零点集 $P\subseteq V$（仿射锥）。令 $\varepsilon:=\dim V-\dim P\ge0$（比例性条件削减的维数；$r=1$ 时无此条件，$\varepsilon=0$）。
@@ -339,9 +373,14 @@ $$\boxed{\ q-r+\varepsilon\ \le\ n-r_1-1\ }$$
 | $Y_A,Y_B$ | $s\times q,\ d_V\times s$ | $Y_AA=I_s$、$BY_B=I_s$（$\operatorname{rank}M=s$ 的证书）|
 | $E$ | $(q-s)\times q$ | $EM=0$ |
 | $Y_E$ | $q\times(q-s)$ | $EY_E=I_{q-s}$（$\operatorname{rank}E=q-s$ 的证书）|
-| $Y_O$ | $q\times q(q-s)$ | $Y_O\mathcal O(E,\Lambda)=I_q$，$\mathcal O=[E;E\Lambda;\dots;E\Lambda^{q-1}]$ |
+| $E_0,\dots,E_{q-1}$ | $q\times(q-s)$ 各 | $E_0=E$、$E_{j+1}=E_j\Lambda$（**递推**，见下）|
+| $Y_O$ | $q\times q(q-s)$ | $Y_O\widetilde{\mathcal O}=I_q$，$\widetilde{\mathcal O}=[E_0;E_1;\dots;E_{q-1}]$ |
 
 **规模**：变量 $O(q^3+qn)$、约束 $O(q^3+qn)$、次数 $\le2$（全部线性/双线性）；析取 $q+1$ 项。
+**必须用递推（专家 2026-11-04 §4.1 的更正）**：若直接展开 $\mathcal O=[E;E\Lambda;\dots;E\Lambda^{q-1}]$，
+则 $E\Lambda^k$ 的条目次数是 $k+1$，**破坏"次数 $\le2$"**。改为引入辅助变量 $E_j$ 与双线性约束
+$E_0=E$、$E_{j+1}=E_j\Lambda$，观测性矩阵用 $\widetilde{\mathcal O}$ 代替，则每条约束都是双线性的，
+变量增加 $O(q^3)$ 而阶数不变。脚本已按递推实现并核验 $E_{j+1}=E_j\Lambda$ 与 $Y_O\widetilde{\mathcal O}=I_q$。
 
 *必要性*：给定满足 $(5a)\wedge(5b)$ 的 $\mathcal L$——$T$ 由 $(5a)$ 存在；$\Lambda,G_0,G_1$ 由 $(5a)$ 的
 行包含存在；$s=\operatorname{rank}M$、$A$ 取 $M$ 的 $s$ 个主元列、$B$ 取行最简形的 $s$ 行，则 $AB=M$；

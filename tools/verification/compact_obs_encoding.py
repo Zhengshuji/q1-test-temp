@@ -242,12 +242,15 @@ def build_and_check(A, C, L0, q, L, verbose=True):
                   prod == [[F(1) if i == j else F(0) for j in range(mE)] for i in range(mE)])
     check('E Y_E = I_{q−s} 可解', YE is not None or not E)
 
-    # 5) 观测性矩阵 O = [E; EΛ; …; EΛ^{q−1}] 与左逆 Y_O
-    blocks = []
-    cur = [row[:] for row in E]
-    for _ in range(qq):
-        blocks.append(cur)
-        cur = matmul(cur, Lam)
+    # 5) 观测性矩阵：用**递推** E_0 = E、E_{j+1} = E_j Λ（专家 2026-11-04 §4.1 的要求）
+    #    这样每条约束都是双线性的（直接展开 EΛ^k 的次数是 k+1，会破坏"次数 ≤2"）
+    blocks = [[row[:] for row in E]]
+    for _ in range(1, qq):
+        blocks.append(matmul(blocks[-1], Lam))
+    # 核验递推 E_{j+1} = E_j Λ 与 E_0 = E
+    for j in range(qq - 1):
+        check(f'E_{j}->E_{j+1} 的递推（双线性）', matmul(blocks[j], Lam) == blocks[j + 1])
+    check('E_0 = E', blocks[0] == E)
     O = [row[:] for b in blocks for row in b]           # (q·(q−s)) × q
     check('rank O = q（可观测）', (LQ.rank(O) if O else 0) == qq, f'{LQ.rank(O) if O else 0} vs {qq}')
     YO = None
