@@ -272,6 +272,32 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**
+记 $V=\ker[C;CA]$、$K=\ker[C;L_0]$，并设 $h=n$（此时 $(5a)$ 对**每个** $\mathcal Z\subseteq K$ 自动成立，见 3.4）。
+考虑 incidence variety
+$$\mathfrak I=\{([x],\lambda,[z]):\ x\in V\setminus0,\ L_0x\ne0,\ z=(\lambda I-A)x\ne0,\ z\in K\}\subseteq\mathbb P(V)\times\mathbb P^1\times\mathbb P(K),$$
+及其到 $\mathbb P(K)$ 的投影像 $S$（"坏点直线"全体）。
+
+*命题*：
+1. **$\lambda$ 与 $z$ 被 $x$ 决定**：$x\in V$ 时 $C(\lambda x-Ax)=0$ 自动成立，而
+   $L_0(\lambda x-Ax)=\lambda L_0x-L_0Ax$，故 $z\in K\iff\lambda L_0x=L_0Ax$。
+   * $r=1$：$\lambda=L_0Ax/L_0x$ 唯一确定；* $r\ge2$：仅当 $L_0Ax\in\operatorname{span}\{L_0x\}$（比例性）时有解，
+   且解唯一。故 $\mathfrak I$ 是 $\mathbb P(V)$ 上某个**开子集与比例性轨迹之交**上的图，特别地
+   $$\dim\mathfrak I\le\dim\mathbb P(V)=n-r_1-1,\qquad \dim S\le\min(n-r_1-1,\ n-p-r-1).$$
+2. **覆盖判据**：设 $d=n-p-q$。若 $\dim S\ge q-r$，则 $S$ 与 $\mathbb P(K)$ 的**每个** $\mathbb P^{d-1}$ 相交
+   （射影维数定理：$\mathbb P^{d-1}$ 与 $s$ 维子簇在 $\mathbb P^{N}$ 中必交当 $s+(d-1)\ge N$，
+   $N=\dim\mathbb P(K)=n-p-r-1$，代入得 $s\ge q-r$）。于是**每个** $\mathcal Z\in\mathrm{Gr}(d,K)$ 都含一条坏点直线，
+   $\mathcal Z$ 上必有掉秩 $\lambda$ ⟹ 该阶**整族不可行**。（这正是"遮蔽/incidence"判据，见 §4.6。）
+3. **对"$r_1=p+r$"的更正**：$\Phi$ 的**支配性**只要求 $n-r_1-1\ge n-p-r-1\iff r_1\le p+r$，
+   **等号不是必要的**；且 Type III 的**逐候选**出现并不要求等号——实测 $n=8,p=3,r=2,q_0=3$ 的实例
+   （$r_1=6>p+r=5$，$\dim\mathbb P(V)=1<\dim\mathbb P(K)=2$）**也有** Type III 候选（30 个候选里 1 个）。
+   真正需要的是上面的**余维条件** $\dim S\ge q-r$；$r_1=p+r$ 只是使 $\mathbb P(V)$ 与 $\mathbb P(K)$ 等维的特例
+   （C4 与另一 $n=7,p=2,r=2$ 实例均属此列）。
+
+*等级*：**[已证-纸面]**（第 1、2 条；第 2 条引射影维数定理）$+$ **[精确验证]**（C4 上 $\dim S=1=q-r$；
+$n=8,p=3,r=2,q_0=3$ 实例上 $r_1=6$、$\dim\mathbb P(V)=1$、30 个候选中 1 个 Type III）。
+*位置*：本文件 3.4（$h=n\Rightarrow(5a)$ 自动）、§4.6（遮蔽判据）；[docs/08_results.md](08_results.md) §4.11。
+
 **G.2（用可观性归约的**紧凑秩分层编码**；专家 2026-11-04 §4/§7 的 work package 2）** 固定阶 $q$。下列系统
 （对 $s\in\{0,\dots,q\}$ 作**有限析取**）与"存在 $(5a)\wedge(5b)$ 的 $\mathcal L$"等价：
 

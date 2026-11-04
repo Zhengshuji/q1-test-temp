@@ -57,6 +57,7 @@ docs/02	docs/02_theorems_proven.md	**B.11c（$h$ 的**无条件**线性公式；
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
+docs/02	docs/02_theorems_proven.md	**B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**	
 docs/02	docs/02_theorems_proven.md	**G.2（用可观性归约的**紧凑秩分层编码**；专家 2026-11-04 §4/§7 的 work package 2）** 固定阶 $q$。下列系统	
 docs/02	docs/02_theorems_proven.md	**B.11（$h$ 的几何公式）** 设 $\mathcal L$ 行满秩、$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，	
 docs/02	docs/02_theorems_proven.md	**C.1（$S=\mathcal J$ 闭包族）** 若 $\operatorname{row}(L_0)=\mathcal J$ 且 $\langle\mathcal J\rangle_A=\mathbb C^n$，则唯一可行解是 $\mathbb C^n$，$q_{\min}=n$。	
@@ -173,6 +174,7 @@ attempts	ATTEMPTS.md	WP2-59 | 见证优先的快速扫描（89 实例 48 s） | 
 attempts	ATTEMPTS.md	WP2-60 | 阶差的算术判据（$\dim(\operatorname{row}L_0\cap W)\le p$） | [workspace/augmentation_family/attempts/57_gap_arithmetic.md](workspace/augmentation_family/attempts/57_gap_arithmetic.	完成（73/74） | 由 B.9 + 整族一致：$s_0\ge r_1+r\iff p\ge\dim(\operatorname{row}L_0\cap W)$ $\Longrightarrow$ $q_0$ 阶不可行 $\Longrightarrow$ 有阶差；实测 18/18 **无假阳性**，反向 55/56（无证明）；唯一反例 $n=7,p=2,r
 attempts	ATTEMPTS.md	WP2-61 | 隐式多项式矩阵路线（结构化编码）+ 撤回"∃R 作废"的错误 | [workspace/augmentation_family/attempts/58_implicit_encoding.md](workspace/augmentation_family/attempts/58_implicit_encoding.md)	完成（含更正） | 结构化左逆 $X(\lambda)P(\lambda)=I_t$ 是多项式规模（G.1 早已如此：$O(n^3)$ 变量、$\deg X\le t-1$、退化层用 $O(n)$ 项 $s$-析取）；指数 $N=\binom{1.5n-3}{n}$ 只属**非结构化** $\sum u_im_i=1$ 变体 ⟹ **$\mathrm{DEC
 attempts	ATTEMPTS.md	WP2-62 | 核验专家的**可观性归约**（B.12） | [workspace/augmentation_family/attempts/59_observability_reduction.md](workspace/augmentation_family/attempts/59_observability_reduction.md)	完成（44/44） | $(5b)\iff\mathcal L(\ker[C;CA])$ 不含 $\Lambda$ 的特征向量 $\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}[E;E\Lambda;\dots]=q$；固定候选的谱检验降为 $q$ 维秩计算；与 Toeplitz **44/44** 一致（含掉秩样
+attempts	ATTEMPTS.md	WP2-63 | G.2 紧凑可观性编码（专家 work package 2） | [workspace/augmentation_family/attempts/59_observability_reduction.md](workspace/augmentation_family/attempts/59_observability_reduction.m	完成（编码 + 两见证验证） | 用 $s=\operatorname{rank}\mathcal L(V)$ 分层 + 零化子 $E$ + 观测性矩阵左逆 $Y_O$ 编码谱条件：变量/约束 $O(q^3+qn)$、次数 $\le2$；两个已知见证上 16 条约束全部通过；比 G.1 的 Bézout 左逆更短（不需 NVD 次数界）
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量
