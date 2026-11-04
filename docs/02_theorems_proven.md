@@ -286,6 +286,29 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.15（阶差无界：$k$ 个同型副本的直和把阶差乘以 $k$）** 设单副本 $(A_1,C_1,L_{0,1})$ 满足
+$$V_1\cap K_1=0\quad\text{且}\quad\exists\lambda_0:\ (\lambda_0I-A_1)V_1=K_1\qquad(\dim V_1=\dim K_1),$$
+并设它在某阶 $q_1$ 有可行的增广 $\mathcal L_1$（如 $q_1=q_{\min}$），且 $d_1=n_1-p_1-q_1=0$。
+取 $k$ 重直和 $(A,C,L_0)=(A_1,C_1,L_{0,1})^{\oplus k}$（于是 $n=kn_1$、$p=kp_1$）。则
+
+1. $V=V_1^{\oplus k}$、$K=K_1^{\oplus k}$、$V\cap K=0$，且 $(\lambda_0I-A)V=K$（**同一个** $\lambda_0$）；
+2. 由 B.13e，**每个**阶 $q$ 只要 $d=n-p-q\ge1$ 就整族不可行（无例外，因 $V\cap K=0$）；
+3. 在 $q=kq_1$（即 $d=0$）处，块对角增广 $\mathcal L=\mathcal L_1^{\oplus k}$ 满足 $(5a)$ 与 $(5b)$
+   （两者都按块相加）。
+
+于是
+$$\boxed{\ q_{\min}\big((A_1,C_1,L_{0,1})^{\oplus k}\big)=k\,q_{\min}(A_1,C_1,L_{0,1}),\qquad
+\text{阶差}=k\cdot(\text{单副本阶差})\ }$$
+*证明*：1 由分块对角结构直接得到；2 由 B.13e（例外集空）；3 因 $Q_{\mathcal L}$、$[\mathcal L;CA;C]$ 均分块对角，
+秩按块相加，故 $(5a)/(5b)$ 逐块成立即整体成立。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**：单副本（$\lambda_0=-2$、$q_{\min}=4$、阶差 2）；
+两副本（$q_0=4$、$q=4..7$ 的 1820 个候选无可行点、$q=8$ 块对角见证满足 $(5a)(5b)$）；
+三副本（$\exists\lambda=-2:(\lambda I-A)V=K$；$q=12$ 的块对角见证：$\operatorname{rank}[C;\mathcal L]=18$、
+$(5a)$ 真、B.12 可观性真）。
+*意义*：**阶差可以任意大**（$k$ 个 gap-2 副本给阶差 $2k$）——这是"阶差不是一步病态"的严格版本，
+也说明 $q_{\min}$ 与代数最小阶之间的差可随实例规模线性增长。
+
 **B.14（一个可判的多项式时间可解类：投影铅笔满列秩）** 设 $B_V$ 为 $V=\ker[C;CA]$ 的基，$P_K$ 为满行秩、
 $\ker P_K=K$ 的矩阵（$K=\ker[C;L_0]$）。若
 $$\operatorname{rank}\bigl(P_K(\lambda I-A)B_V\bigr)=\dim V\qquad\forall\lambda\in\mathbb C, \tag{T*}$$

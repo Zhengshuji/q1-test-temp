@@ -82,6 +82,7 @@
 | B.13e | 单-$\lambda$ 覆盖证书：$\exists\lambda:(\lambda I-A)V=K\Rightarrow$ 整族不可行（除有限例外）| [已证-纸面] + 探针族 10 点核验 | ✗ | (β)：可 Lean（线性同构 + 反证），【待办】|
 | B.13f | 标量情形：不可行 $\iff$ 二次方程（$\dim V=\dim K=1$ 时该式**恒零**，判据退化为 $V\ne K$）| [已证-纸面] + 2676/2676 | ✗ | (β)：可 Lean（叉积恒等式），【待办】|
 | B.14 | 可解类 (T*)：$\operatorname{rank}(P_K(\lambda I-A)B_V)=\dim V\ \forall\lambda\Rightarrow$ 各阶谱可行 | [已证-纸面] + 56/595 覆盖、56/56 有见证 | ✗ | (β)：可 Lean（(T*) ⇒ 无掉秩，一行反证），【待办】|
+| B.15 | 阶差无界：$k$ 个同型副本的直和把阶差乘 $k$（$q_{\min}(\text{copy}^{\oplus k})=k\,q_{\min}$）| [已证-纸面] + $k=1,2,3$ 精确核验 | ✗ | (β)：可 Lean（分块对角秩相加 + B.13e），【待办】|
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |

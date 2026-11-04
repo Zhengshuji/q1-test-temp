@@ -90,6 +90,7 @@
 | WP2-74 | 构件 3：底座上不可行 ⟸ 一组**二次方程**（充分不必要）| [workspace/augmentation_family/attempts/69_base_quadrics.md](workspace/augmentation_family/attempts/69_base_quadrics.md) | 完成 | 底座 $n{=}6,p{=}r{=}2,q{=}3$：单-λ 证书 ⟺ $12{+}1$ 个二次式；2981/2983 充分成立，**2 例**整族不可行而证书不成立（逐 $\mathcal Z$ 用不同 $\lambda$）⟹ 非充要；性能：B.12 可观性检验比 Toeplitz 快两个数量级 |
 | WP2-75 | 落实 13 号答复：两处收紧 + B.14 可解类 (T*) | [workspace/augmentation_family/attempts/70_t_star.md](workspace/augmentation_family/attempts/70_t_star.md) | 完成 | 证书两写法 3000/3000 等价；单-λ 判据是多项式时间（两向量比例）⟹ 非硬度源；新增 B.14：投影铅笔满列秩 (T*) 与候选无关，覆盖 56/595（9.4%）且 56/56 有显式见证；按专家要求把"薄集"改为"显式代数充分轨迹 + 沿线观测，余维开放" |
 | WP2-76 | 两副本直和：阶差可加的第一个数据点 | [workspace/augmentation_family/attempts/71_two_copy.md](workspace/augmentation_family/attempts/71_two_copy.md) | 完成（证据）| 直和后 $q_0{=}4{=}2{+}2$、$q_{\min}{=}8$、阶差 $4{=}2{+}2$；$q{=}4..7$ 的 1820 个候选无可行点，$q{=}8$ 有块对角见证；Lemma B 已核，Lemma A 未证（需排除混合增广）|
+| WP2-77 | Lemma A 第一轮：**同型副本直和的阶差可加已证**（B.15，阶差无界）| [workspace/augmentation_family/attempts/72_lemmaA.md](workspace/augmentation_family/attempts/72_lemmaA.md) | 完成（命题）| 副本共享**同一个** $\lambda_0$ ⟹ 直和仍满足单-$\lambda$ 证书 ⟹ 所有 $d\ge1$ 阶整族不可行；$q=kq_1$ 处块对角见证可行 ⟹ $q_{\min}(\text{copy}^{\oplus k})=k\,q_{\min}$、阶差 $=k\times$；混合增广（横截 $\mathcal Z$）被证书直接覆盖，不需单独排除 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
