@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D45 | 反向构造：第二个整族 Type III（阶差 2）| 完成（候选）| `attempts/63`、`tools/verification/reverse_construct.py` |
 | D44 | $\varepsilon=0$ 三情形刻画 + 结构化搜索（未找到第二例）| 完成 | `docs/02` B.13d、`attempts/62`、`tools/verification/epsilon_zero_characterization.py` |
 | D43 | II.4 审计 + B.13c（精确刻画）+ G.2 规模记账 | 完成 | `docs/02` B.13c、G.2；`attempts/61`；`tools/verification/encoding_size_accounting.py`、`drop_certificate.py` |
 | D42 | 专家第十一轮答复的七项更正（G.2 递推、B.13 降级、B.11d、文献新颖性）| 完成 | `docs/02` G.2/B.11d/B.12、`literature/notes/OBSERVABILITY_REDUCTION_VS_LITERATURE.md` |
