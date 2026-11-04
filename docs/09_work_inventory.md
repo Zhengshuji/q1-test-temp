@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D61 | J5 对照实验：结构化 vs 随机 $V,K$ 的失败率 67% vs 25% | 完成 | `attempts/79`、`tools/verification/avoid_control.py` |
 | D60 | "中间层永不失败"猜想被否决（$s$ 只约束 $\dim U$）| 完成（否定）| `attempts/78`、`tools/verification/middle_counterexample.py` |
 | D59 | 中间层：$A(V\cap\mathcal Z)\subseteq\mathcal Z$ + 显式反例 | 完成 | `docs/02` B.16b、`attempts/77` |
 | D58 | 分层判据 B.16（按 $\operatorname{rank}(J_{\mathcal Z}\|_V)$ 分三层）| 完成（第一步）| `docs/02` B.16、`attempts/76`、`tools/verification/stratum_criterion.py` |
