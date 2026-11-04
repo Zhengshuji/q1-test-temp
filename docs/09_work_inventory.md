@@ -16,7 +16,7 @@
 | A3 | 谱障碍定域：只需查 $\operatorname{spec}\Lambda$；坏 $\lambda$ 可复 | 成功（3/3）| `proof/eigenvalue_confinement` |
 | A4 | 零指标计数 B.9：零左指标 $=2p-r_1$、非零 $=q+r_1-h$；$(5b)\Rightarrow h<q+r_1$ | 成功（698/698）| `proof/left_index_count` |
 | A5 | $h=\dim(\mathcal Z^\perp+W)=s_0+\dim\pi(V')$ | 成功（495/495）| `proof/h_formula` |
-| A6 | 整族一致：$V'\cap S=0\Rightarrow h=s_0+q-r$，类型由 $s_0,r_1,r$ 定 | 成功 | `proof/h_formula` §推论；`08_results.md` §3 |
+| A6 | **（2026-11-04 改为无条件式）** $h=s_0+q-\dim(R\cap S)$，故 $h\le s_0+q-r$；$s_0<r_1+r$ 时**无** Type I | 成功（B.11c）| `docs/02` B.11c；`08_results` §3 |
 | A7 | $h=n\Rightarrow(5a)$ 自动 | 成功（117/117）| 同上 |
 | A8 | C4 整族不可行（比例性 + $\mathbb P^1\to\mathbb P^1$ 满射）| 成功 | `proof/refuted/C4_type3_counterexample.md` |
 | A9 | 遮蔽充分条件 $\dim\overline{\Phi}\ge q-r$；$n=6$ 上 $\dim Y=1=q-r$ | 成功 | 同上 + `workspace/augmentation_family/attempts/30,32,33` |

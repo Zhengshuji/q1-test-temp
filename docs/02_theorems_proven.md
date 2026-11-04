@@ -172,6 +172,28 @@ $\dim(\mathcal Z^\perp\cap W)=\dim((C+R)\cap W)=\dim(W\cap C)+\dim(\pi(R)\cap\pi
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeIGeom.mkQ_map_inf_eq`：$\pi((C\sqcup R)\sqcap W)=\pi R\sqcap\pi W$；`TypeIGeom.typeI_dim`：维数形式；`TypeIGeom.typeI_geometric`：$\dim((C\sqcup R)\sqcup W)+\dim(\pi R\sqcap\pi W)=\dim R+\dim W$。**差异**：写成等式而非"$\iff$"，"$h\ge q+r_1\iff\pi R\sqcap\pi W=0$"由等式直接读出）$+$ **[精确验证 21/21]**（恒等式 $h=q+r_1-\dim(\pi(R)\cap\pi(W))$ 无违例）。
 *位置*：本文件 B.11；[workspace/augmentation_family/attempts/57_gap_arithmetic.md](../workspace/augmentation_family/attempts/57_gap_arithmetic.md)。
 
+**B.11c（$h$ 的**无条件**线性公式；取代原来依赖未定义 $V'$ 的"整族一致"）** 设 $\mathcal L$ 行满秩、
+$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，记 $R=\operatorname{row}\mathcal L$、
+$C=\operatorname{row}C$、$W=\operatorname{row}[C;CA]$、$S=\operatorname{row}[C;L_0]+W=\operatorname{row}[C;L_0;CA]$、
+$s_0=\dim S$。则
+$$\boxed{\,h=s_0+q-\dim(R\cap S)\,},\qquad\text{从而}\quad h\le s_0+q-r .$$
+且 Type I（$h\ge q+r_1$）$\iff\dim(R\cap S)\le s_0-r_1$。
+*证明*：$\mathcal Z^\perp=C\oplus R$（因 $\operatorname{rank}[C;\mathcal L]=p+q$）。由 $\operatorname{row}L_0\subseteq R\subseteq
+\mathcal Z^\perp$ 得 $\mathcal Z^\perp+S=\mathcal Z^\perp+W$，故 $h=\dim(\mathcal Z^\perp+S)
+=(p+q)+s_0-\dim(\mathcal Z^\perp\cap S)$。又 $C\subseteq S$、$C\cap R=0$，故
+$\mathcal Z^\perp\cap S=(C\oplus R)\cap S=C\oplus(R\cap S)$，即 $\dim(\mathcal Z^\perp\cap S)=p+\dim(R\cap S)$。
+代入得 $h=q+s_0-\dim(R\cap S)$。再由 $\operatorname{row}L_0\subseteq R\cap S$（$\operatorname{row}L_0\subseteq R$ 且
+$\subseteq S$）得 $\dim(R\cap S)\ge r$，故 $h\le s_0+q-r$。$\square$
+*推论 1（$s_0$ 的上界）*：$s_0=\dim(\operatorname{row}[C;L_0]+W)=(p+r)+r_1-\dim(\operatorname{row}[C;L_0]\cap W)$，
+而 $\operatorname{row}C\subseteq\operatorname{row}[C;L_0]\cap W$，故 $s_0\le r_1+r$。
+*推论 2（**无条件**排除计数障碍）*：若 $s_0<r_1+r$，则对**任何** $\mathcal L$ 都有
+$h\le s_0+q-r<q+r_1$，即**不存在** Type I——计数障碍在该阶不可能触发，与 $\mathcal L$ 无关。
+*推论 3（Type I 的唯一可能情形）*：由推论 1–2，Type I 只在 $s_0=r_1+r$ 时可能，此时
+$\text{Type I}\iff\dim(R\cap S)=r\iff R\cap S=\operatorname{row}L_0$（等价地 $R\cap W=0$，即 B.11b）。
+*等级*：**[已证-纸面]** + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
+$\dim(\mathcal Z^\perp\cap S)=p+r$）$+$ **[精确验证]（$s_0<r_1+r$ 的 39 个样本中 Type I 出现 0 次）**。
+*位置*：本文件 B.11、B.11b；[docs/08_results.md](08_results.md) §3（3.1–3.3 已按本条重写）。
+
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
 $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$
 *证明*：$D(\lambda)$ 分块上三角、对角块为 $\lambda I-\Lambda$ 与 $I$，故 $\lambda\notin\operatorname{spec}\Lambda$ 时 $D$ 可逆，左乘不改秩。$\square$
