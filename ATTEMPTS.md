@@ -92,6 +92,7 @@
 | WP2-76 | 两副本直和：阶差可加的第一个数据点 | [workspace/augmentation_family/attempts/71_two_copy.md](workspace/augmentation_family/attempts/71_two_copy.md) | 完成（证据）| 直和后 $q_0{=}4{=}2{+}2$、$q_{\min}{=}8$、阶差 $4{=}2{+}2$；$q{=}4..7$ 的 1820 个候选无可行点，$q{=}8$ 有块对角见证；Lemma B 已核，Lemma A 未证（需排除混合增广）|
 | WP2-77 | Lemma A 第一轮：**同型副本直和的阶差可加已证**（B.15，阶差无界）| [workspace/augmentation_family/attempts/72_lemmaA.md](workspace/augmentation_family/attempts/72_lemmaA.md) | 完成（命题）| 副本共享**同一个** $\lambda_0$ ⟹ 直和仍满足单-$\lambda$ 证书 ⟹ 所有 $d\ge1$ 阶整族不可行；$q=kq_1$ 处块对角见证可行 ⟹ $q_{\min}(\text{copy}^{\oplus k})=k\,q_{\min}$、阶差 $=k\times$；混合增广（横截 $\mathcal Z$）被证书直接覆盖，不需单独排除 |
 | WP2-78 | Lemma A/B 的 **Lean 内核**（两文件，0 error 0 warning）| [workspace/augmentation_family/attempts/73_lean_lemmaAB.md](workspace/augmentation_family/attempts/73_lean_lemmaAB.md) | 完成（L3 内核）| `LemmaA.exists_witness_not_mem`（避免性：满射+交集为零 ⟹ 见证存在）与 `LemmaB.finrank_range_prodMap`（直和映射秩可加）；STATEMENT_MAP 记"差异"：实例化/矩阵 `fromBlocks` 仍是纸面；Lean 163 声明 / 61 文件 / 0 问题 |
+| WP2-79 | Q3 定型：AVOID = **带约束的 regular subpencil** | [workspace/augmentation_family/attempts/74_avoid.md](workspace/augmentation_family/attempts/74_avoid.md) | 完成（定型）| $\exists\mathcal Z\le K$ 使压缩 $\Pi_{\mathcal Z}(\lambda I-A)B_V$ 在 $\mathbb C[\lambda]$ 上满列秩；三种等价形式（B.13c / B.12 / gcd）；文献定位 regular subpencil + deflation；无约束版（Kronecker）多项式可解 ⟹ 硬度只能来自 $V,K$ 的约束 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

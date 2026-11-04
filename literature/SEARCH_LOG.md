@@ -188,3 +188,17 @@ $\exists\mathbb R$ 证书"。**不得**声称 PBH 判据本身是新结果。
 | **Darouach–Fernando, Automatica 173 (2025) 112115** | functional observability 与功能观测器设计 | related work（与 P1/P2 同一脉络）|
 
 **行动**：把 Liu 2026 记入 `docs/07` 的硬度文献表（若走 D2 路线则必须引用）；Guo 2024 记入"技术工具"而非"复杂度"栏。
+
+
+## 2026-11-04 · Q3 定型：正则子铅笔（regular subpencil）/ 压缩
+
+**动机**：专家 §Q3 要求"认清确切的秩可行性问题"。
+
+| 查询式 | 命中/结论 |
+|---|---|
+| `regular subpencil of a matrix pencil prescribed size Kronecker` | **Embedding a regular subpencil into a general linear pencil**（LAA 2000 前后，S002437959900049X）；经典概念"regular subpencil" |
+| `compression of matrix pencils zero-free subpencil generalized eigenvalue avoidance` | 压缩/deflation 传统（Van Dooren staircase）；与 Kronecker 标准形配套 |
+
+**结论**：我们的 AVOID = "**带约束的** regular subpencil"：行空间固定为 $V=\ker[C;CA]$、核固定落在
+$K=\ker[C;L_0]$ 内。无约束版由 Kronecker 形多项式可解；受约束版才是我们的问题。
+记录：`workspace/augmentation_family/attempts/74_avoid.md`。
