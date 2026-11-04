@@ -18,3 +18,16 @@
 | **$\mathbb F_p$ 伪影** | 小素数上"有解/无解"与 $\mathbb Q$ 不一致的现象（层数据、秩退化） | 见 [docs/04](04_structure.md) §4.4 的警告 |
 | **$F_3$** | 曾被当作"最后幸存的闭式"$\max(r+\varepsilon,\rho^*+\max(c_0,1))$，已被 $n{=}4$ 反例推翻 | [proof/refuted/](../proof/refuted/README.md) |
 | **$\sigma$** | $({\le})$ 证明里的修正映射 $\sigma:U'\to T\sqcup C$（纸面已证存在，Lean 部分） | [docs/05](05_open_questions.md) Q2 |
+
+## 术语映射（专家 2026-11-04 §Q2/§Q5 的建议）
+
+| 本文档用语 | 专家建议的英文名 | 条件 |
+|---|---|---|
+| Type I（计数障碍）| **dimension obstruction** | $h\ge q+r_1$ |
+| Type III（谱障碍）| **spectral obstruction** | $h<q+r_1$ 且 $d_{\rm fin}>0$ |
+| —— | uniform dimension criterion | 横截阶上 $s_0\ge r+r_1$ |
+| 遮蔽/覆盖判据（条件性）| projective occlusion criterion | $\dim Y\ge q-r$ 且 $h=n$ |
+| 谱可行 | spectral feasibility | $d_{\rm fin}=0$ |
+
+说明：$\text{失败}=\text{dimension obstruction}\ \vee\ \text{spectral obstruction}$；
+谱障碍是**通过维数检验之后**剩下的那一个（专家原话）。

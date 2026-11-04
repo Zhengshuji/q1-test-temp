@@ -324,6 +324,9 @@ $\dim V$ 阶极大子式的 gcd 为**非零常数**（且至少一个子式非�
 
 *等级*：**[已证-纸面]** $+$ **[精确验证]**（`tools/verification/t_star_coverage.py`：595 个随机可观测实例中
 **56** 个满足 (T*)（约 $9.4\%$），且这 56 个在 $q_0$ 阶**全部**找到显式可行见证；其余 539 个不满足）。
+*注（专家 2026-11-04 §1.4 的提醒）*：(T*) 只用于**充分性**。其**否定**并**不**蕴含失败：
+失败要求同时有 $P_{\mathcal Z}(\lambda I-A)B_Vu=0$ 且 $P_{\mathcal Z}B_Vu\ne0$；
+仅"压缩不满列秩"时，$u$ 可能落在 $\ker(P_{\mathcal Z}B_V)$ 里，那**不是**谱障碍。
 *注*：(T*) 与候选 $\mathcal L$ 无关，故它给出的是**实例级**可解性证书；它**强于**单-$\lambda$ 证书所需
 （(T*) 成立时必有 $(\lambda I-A)V\cap K=0$，故单-$\lambda$ 证书**不可能**成立——两者互补）。
 这是专家 2026-11-04 §Q5 建议的"可验证可解类"的第一个实例。
@@ -413,7 +416,12 @@ $$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff\exists x\in V\setminus\math
 右侧于是等价于"$\exists\lambda:\ker(\lambda I-\Lambda)$ 含 $\operatorname{im}\mathcal L$ 中的非零元"，即 B.12 的掉秩条件；
 由 B.12 该条件等价于 $(5b)$ 失败。$\square$
 
-*注*：（i）**这个等价与文献 Thm 4（零空间铅笔判据）等价**——本条只是把它重述成"跨 $\mathcal Z$ 的一对 $(x,(\lambda I-A)x)$"，
+*注*：（0）**专家 2026-11-04 独立导出了同一条件**，并建议把它作为整个谱侧论证的**基础定理**
+（原话：$(5a)\Rightarrow\bigl[(5b)\text{ 失败}\iff\exists x\in V,\lambda:\ x\notin\mathcal Z,\ (\lambda I-A)x\in\mathcal Z\bigr]$，
+"exact, applies beyond the special examples, and directly links the original matrix-pencil condition to the
+geometry of admissible nullspaces"）。他还特别提醒：**不能**把"压缩满列秩"的**否定**当成失败——
+失败还要求 $P_{\mathcal Z}B_Vu\ne0$（见 B.14 的注）。
+（i）**这个等价与文献 Thm 4（零空间铅笔判据）等价**——本条只是把它重述成"跨 $\mathcal Z$ 的一对 $(x,(\lambda I-A)x)$"，
 不声称新；新增的是**把 $x\notin\mathcal Z$ 这一必要条件的显式化**（旧"坏点直线"语言遗漏了它），
 以及它与 B.12 的桥。
 （ii）**"$L_0x\ne0$ 且 $Ax=\lambda x$"的情形自动被覆盖**：此时对**每个** $\mathcal Z$（$\mathcal Z\subseteq\ker L_0$）

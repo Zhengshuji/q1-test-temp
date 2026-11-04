@@ -157,3 +157,9 @@ $(5a)=$真 ✓、$h=6=$法秩 ✓、gcd 与 Toeplitz 一致（$(5b)$ **成立**�
 - [attempts/08](../../workspace/augmentation_family/attempts/08_failure_types.md)（提出 T 的那一轮）
 - [attempts/09](../../workspace/augmentation_family/attempts/09_T_proof_attempt.md)（T 的证明尝试，随之作废为历史）
 - [tools/verification/type3_structured.py](../../tools/verification/type3_structured.py)（定向搜索）
+
+**覆盖完备性（回应专家 2026-11-04 §8.1 的 Risk 1）**：我们用 $\binom{k}{d}$ 个**标准坐标图卡**
+（每个由"取定 $d$ 个坐标 $S$、其余 $k-d$ 个坐标为参数 $\theta$"给出）参数化 $\operatorname{Gr}(d,K)$。
+这些图卡的并**覆盖整个** $\operatorname{Gr}(d,K)$（对任何 $d$ 维子空间都存在一个 $d$ 元坐标集 $S$，
+使其到 $S$ 的投影是同构），因此本文件的符号计算（在 $\mathbb Q(\theta)[\lambda]$ 上，**不**采样）
+覆盖了**全部**可容许 $\mathcal Z$——不是"网格搜索"。再用 $(5a)$ 的可容许性约束取子集，结论不变。
