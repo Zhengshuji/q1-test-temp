@@ -59,6 +59,7 @@ docs/02	docs/02_theorems_proven.md	**B.11d（"计数-谱分离"下的可解性�
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
+docs/02	docs/02_theorems_proven.md	**B.13f（标量情形的不可行判据 = **一个二次方程**；gadget 构件）** 设 $\dim V=\dim K=1$，$V=\langle v\rangle$、$K=\langle k\rangle$	
 docs/02	docs/02_theorems_proven.md	**B.13e（单-$\lambda$ 覆盖证书：一个可判的整族不可行充分条件）** 设 $\dim V=\dim K=:d_0$，且	
 docs/02	docs/02_theorems_proven.md	**B.13d（$\varepsilon=0$ 的三情形刻画；专家 2026-11-04 §B/§Q6 给出，本项目核验）** 设	
 docs/02	docs/02_theorems_proven.md	**B.13c（$(5b)$ 失败的精确几何刻画；把"坏点直线"的说法换成显式条件）** 设 $(5a)$ 成立。则	
@@ -187,6 +188,7 @@ attempts	ATTEMPTS.md	WP2-66 | II.4 审计：B1/B2 轨迹 + 非闭像 + B.13c 精
 attempts	ATTEMPTS.md	WP2-67 | $\varepsilon=0$ 的三情形刻画（B.13d）+ 结构化搜索第二例 | [workspace/augmentation_family/attempts/62_structured_search.md](workspace/augmentation_family/attempts/62_structured_search.md)	完成（含负结果） | $\varepsilon=0\iff$ 秩判据（$\operatorname{rank}U_0=0$；$=1$ 像包含；$\ge2$ 标量倍数），5983/5983 验证；筛选式搜索 1500 例中命中 173 例"$\varepsilon=0$+取等"，**整族失败全是 Type I**、无新 Type III；$n{=}6,p{=}
 attempts	ATTEMPTS.md	WP2-68 | 第二个整族 Type III 反例（阶差 2）**完整证书** | [workspace/augmentation_family/attempts/63_reverse_construct.md](workspace/augmentation_family/attempts/63_reverse_construct.md)；[proof/t	完成（已证） | 符号 gcd 在两张卡上都是 $\lambda+2$（首一、与 $\theta$ 无关）⟹ **跌落 locus 为空**；$q_0{=}2$ Type I、$q{=}3$ 整族 Type III、$q{=}4$ 可行 ⟹ $q_{\min}{=}4$、阶差 2；反向构造在 86/86 实例上同类
 attempts	ATTEMPTS.md	WP2-69 | gadget 探针：整族不可行是**薄集**（扰动一点即失效） | [workspace/augmentation_family/attempts/64_gadget_probe.md](workspace/augmentation_family/attempts/64_gadget_probe.md)	完成 | 把第二实例 $A_{00}$ 改为 $t$：$q_0{+}1$ 阶 26 候选中 $t{=}2$ 可行 0 个、其余 9 个整点均 23 个可行；沿该参数线 $\varepsilon{=}0$ 恒成立（$U_1{=}(-t-4)U_0$）⟹ $\varepsilon{=}0$ 不蕴含整族不可行；多变量分式域 gcd 不可信（sympy 返回 1，正
+attempts	ATTEMPTS.md	WP2-70 | 单-$\lambda$ 覆盖证书（B.13e）：整族不可行的可判充分条件 | [workspace/augmentation_family/attempts/65_single_lambda.md](workspace/augmentation_family/attempts/65_single_lambda.md)	完成 | 若 $\dim V=\dim K$ 且 $\exists\lambda_0:(\lambda_0I-A)V=K$，则除有限个例外 $\mathcal Z$ 外整族在 $\lambda_0$ 处失败；$A_{00}{=}t$ 族上该条件**恰好**只对 $t{=}2$（唯一不可行点）成立 ⟹ 精确刻画了该族的薄集
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量

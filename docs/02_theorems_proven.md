@@ -286,6 +286,19 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.13f（标量情形的不可行判据 = **一个二次方程**；gadget 构件）** 设 $\dim V=\dim K=1$，$V=\langle v\rangle$、$K=\langle k\rangle$
+（$v,k\in\mathbb C^3$ 的情形下用叉积；一般 $n$ 用下面的外积形式）。则"该阶不可行"（$\mathcal Z=K$ 被强制，$d=1$）
+$$\iff\ \exists\lambda:\ (\lambda I-A)v\parallel k
+\iff\ \bigl((Av)\times k\bigr)\times\bigl(v\times k\bigr)=0\ \text{且}\ v\times k\ne0 .$$
+最后一条是**数据里的一个二次方程**（$Av$ 与 $k$、$v$ 与 $k$ 的双线性式再相乘一次；无非是消去 $\lambda$ 的结式）。
+*证明*：$\lambda v-Av=\mu k$ 对某个 $\lambda,\mu$ 有解 $\iff$ 向量 $Av$ 与 $k$、$v$ 与 $k$ 的张成条件相容，即
+$\exists\lambda:\ \lambda(v\times k)=Av\times k$；对 $\lambda$ 可解 $\iff (Av\times k)\parallel(v\times k)$；
+而 $v\times k=0$ 时（$V=K$）该式恒成立但**无信息**（正是 B.13e 的例外情形，此时反例表明该阶可以可行）。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证 2676/2676]**（`tools/verification/scalar_gadget.py`：$n=3,p=r=1,q=1$、
+$\dim V=\dim K=1$ 的 2707 个可容许实例中 2676 个非退化样本上"二次条件 $\iff$ 该阶不可行"完全一致；
+另 31 个退化样本 $V=K$ 全部**可行**，与 B.13e 的例外一致）。
+
 **B.13e（单-$\lambda$ 覆盖证书：一个可判的整族不可行充分条件）** 设 $\dim V=\dim K=:d_0$，且
 $$\exists\lambda_0:\quad (\lambda_0I-A)V=K .$$
 则对每个 $d$ 维子空间 $\mathcal Z\subseteq K$（$1\le d\le d_0$）只要 $(\lambda_0I-A)^{-1}\mathcal Z\not\subseteq\mathcal Z$，
