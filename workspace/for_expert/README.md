@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **15** | **[15_stratification.md](15_stratification.md)** | 自包含：分层纲领的结论（B.16 三层判据、B.16b 中间层结构限制 $A(V\cap\mathcal Z)\subseteq\mathcal Z$）、**"中间层永不失败"猜想被推翻**（根因：$s=\dim V-\dim U$ 只约束维数，失败取决于 $U$ 相对 $\Lambda$ 特征向量的位置）、"铅笔长期不满秩却可行"的显式实例、**对照实验**（结构化失败率 67% vs 随机 25%）、两个整族反例与**阶差无界**；Part III 五问，其中 **Q2 专门请教如何攻"带约束的子铅笔问题"** |
+| **16** | **[16_class_I.md](16_class_I.md)** | 自包含：$p=r=1$ 类的结果——商铅笔判据（永久核，1513/1513）、类结构（$r_1=2$、$s_0$ 二分）、**终阶必然可行**（589/589）、**$d=1$ 判据 = 坏像包含**（$z\in\operatorname{im}\psi$，229/229；240 样本列联表"可容许∧非成员 = 0"）、$q_{\min}=n-1$（881 实例扫描）；以及**唯一未证的引理** $\operatorname{im}\psi=\ker c$（534/534 支持）与其化简（转移到"传递函数在谱外有零点"）；Part III 四问（引理是否有反例、Class I 是否做到底、算法 vs 硬度、永久核命题的位置）|
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |
