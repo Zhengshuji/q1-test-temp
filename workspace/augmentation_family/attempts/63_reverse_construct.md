@@ -63,14 +63,26 @@ $$R=\begin{pmatrix}0&1&4&-4&3&-1\\-4&-2&-3&1&3&-1\end{pmatrix}$$
 ⟹ 该实例 $q_{\min}=4$，**阶差 2**，中间那一阶是**真正的**整族 Type III（$d=1<k=2$，参数空间正维）。
 两点都优于 C4：有**两种失败类型相继出现**（Type I 然后 Type III），且阶差是 2。
 
-### （3）仍需的确认（与 C4 同性质）
+### （3）跌落 locus 已证为空（2026-11-04 补）
 
-符号 gcd 次数 1 说明"**一般** $\theta$ 处失败"；要成为定理还需排除"跌落 locus"（special $\theta$ 使 gcd 变成常数）。
-C4 上该 locus 为空（已验证）；本实例尚未做同样分析。**因此在 docs 中记为"候选"**。
+用 B.13c 的形式：失败 $\iff\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$。
+因 $\dim(V\cap K)=0$，任何 $x\in V\setminus0$ 自动满足 $x\notin\mathcal Z$。令
+$M(\theta,\lambda)=(I-P_z)(\lambda I-A)V$（$6\times2$），失败 $\iff\operatorname{rank}M\le1$。
+把 15 个 $2\times2$ 子式看成 $\mathbb Q(\theta)[\lambda]$ 的元素：
+
+| 图卡 | 非零子式 | $\gcd$ 次数 | 共同根 | 全部子式在根处恒零 | 首项系数 |
+|---|---|---|---|---|---|
+| $(0)$ | 14 | 1 | $\lambda=-2$ | **是** | 1 |
+| $(1)$ | 14 | 1 | $\lambda=-2$ | **是** | 1 |
+
+$\gcd=\lambda+2$ 首一、与 $\theta$ 无关且整除全部子式 ⟹ **对每个** $\theta$ 都有 $\operatorname{rank}M(\theta,-2)\le1$
+⟹ **跌落 locus 为空**。加上 $\theta=-8..8$ 的 34 个精确核验（无一可行），该阶的整族失败成为**定理**。
+证书写在 [proof/type3_second_example/README.md](../../../proof/type3_second_example/README.md)。
 
 ## 最终结论
 
 1. **整族 Type III 不是孤例**：反向构造在 86/86 个实例上于 $q_0+1$ 阶产生整族 Type III；
+   其中一例已做成**完整证书**（跌落 locus 为空，见第 (3) 条与 `proof/type3_second_example/`）；
 2. **$\varepsilon=0$ 在随机数据里罕见（0/6000），但可系统构造**——这解释了"筛选找不到、构造一造就有"；
 3. 详细核验的实例：$q_0=2$ 为 Type I、$q_0+1=3$ 为整族 Type III、$q=4$ 可行 ⟹ $q_{\min}=4$，**阶差 2**；
 4. 待补：该实例的跌落 locus（subresultant 分析）；若能证空，则得到一个与 C4 **结构不同**的整族反例。
