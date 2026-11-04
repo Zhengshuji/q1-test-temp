@@ -109,7 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
-| D38 | 隐式路线：结构化编码多项式规模（典型层）；一般秩次数界未解决 | 完成（设计+核算）| `attempts/58`、`tools/verification/compact_encoding_check.py` |
+| D38 | 隐式路线：结构化编码多项式规模（G.1 早已如此）；指数只属非结构化变体 | 完成（含更正）| `attempts/58`、`proof/dec_q_existsR`、`tools/verification/compact_encoding_check.py` |
 | D33 | 专家第三封的四条更正 + 行动清单 | 完成（更正）| `attempts/53` |
 | D32 | B：编码规模指数增长 | 完成（测量）| `attempts/52`、`tools/verification/scale_measure2.py` |
 | D31 | A 收尾：工具覆盖表（可用/部分/不可用）| 完成（收尾）| `attempts/51` |

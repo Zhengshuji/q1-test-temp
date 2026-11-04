@@ -181,17 +181,16 @@ $$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\ \Longrightarrow\ q_0\
 * 维数恒等式（2.5）是初等的；**可能新的是 $h=s_0+q-\dim(R\cap S)$（B.11c）与"$s_0<r_1+r$ 时无 Type I"这一无条件排除**。
 * 谱反例（4.1）分离了两种机制，但**不是**分类。
 * **无复杂度结论**：既无多项式算法、也无归约。
-  **关于 $\exists\mathbb R$ 成员性（2026-11-04 再更正：必须区分两种 Bézout 写法）**：
-  * **非结构化**（$\sum_i u_im_i=1$，$m_i$ = 极大子式）：要显式列出全部 $m_i$，个数
-    $N=\binom{n}{\rho}\binom{\rho+d}{\rho}$；受控阶下 $N=\binom{1.5n-3}{n}$、$\log_2N/n$ 从 $0.40$（$n=8$）
-    升到 $1.09$（$n=28$）⟹ **指数规模**，此写法**不能**建立 $\exists\mathbb R$；
-  * **结构化**（矩阵等式 $X(\lambda)P_{\mathcal Z}(\lambda)=I_\rho$、$\deg X\le\rho-1$）：对 $X$ 的系数**线性**，
-    变量与方程 $O(n^3)$、次数 $\le2$；且用 $W$（$k\times d$）与 $YW=I_d$ 参数化 $\mathrm{Gr}(d,K)$，
-    **不需要枚举图卡** ⟹ **多项式规模**（`attempts/58`）。适用条件：典型层 $V\cap\mathcal Z=0$。
-  **因此**：典型层上 $\mathrm{DEC}(q)$ **有**显式的多项式规模 $\exists\mathbb R$ 编码；而**全秩层**
-  （$V\cap\mathcal Z\ne0$，实测占 $q_0$ 阶样本约 **93%**）需秩因子分解编码
-  $P=P_1P_2,\ XP_1=I_\rho,\ P_2Y=I_\rho$，其**次数界未解决**（Smith 酉模次数无界）⟹
-  **全阶的 $\exists\mathbb R$ 成员性仍未定**。参见专家 2026-11-03 §5.2 / 2026-11-04 §Q5。
+  **关于 $\exists\mathbb R$ 成员性（2026-11-04 更正之更正）**：这一条我们先后写错过两次，现在定稿如下。
+  * **成立**（G.1，[已证-纸面]）：每个固定阶 $q$ 的 $\mathrm{DEC}(q)\in\exists\mathbb R$，且编码是**多项式规模**：
+    结构化左逆 $X(\lambda)P(\lambda)=I_t$（对 $X$ 系数线性、$t^2q=O(n^3)$ 个未知数、$\deg X\le t-1\le n$，
+    次数界用 Noferini–Van Dooren 的铅笔右逆判据），退化层用 **$O(n)$ 项**"$s=\dim(Z\cap\mathcal V)$"析取
+    $+$ 在商 $V/S$ 上做左逆处理 —— **不需要**广义逆或 Smith 酉模的次数控制。
+  * **之前的错**：2026-11-03 我们按"列出全部极大子式的非结构化 Bézout $\sum u_im_i=1$"估规模，
+    得到 $N=\binom{1.5n-3}{n}$ 指数（实测 $\log_2N/n\to1.09$）就宣布"$\exists\mathbb R$ 路线作废"——
+    那是**另一个写法**的规模，不适用于 G.1 的编码。该错误已在 `docs/02` G.1 与 `attempts/58` 顶部
+    标注；指数规模数据仅作为"非结构化变体"的说明保留。
+  * **仍未定**：$\exists\mathbb R$-hard 与多项式算法（$q1$ 本体）。
 * 随机族上的"整数障碍是唯一障碍"只是**小样本观察**（$n\le9$），按专家意见降为猜测。
 
 ## 6. 与文献的关系

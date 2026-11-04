@@ -391,6 +391,14 @@ $(5a)$ 因此**依赖 $\mathcal V$ 的提升**（不只依赖 $U=\pi(\mathcal V)
 $+$ 多项式左逆证书 $X(\lambda)P(\lambda)=I_t$（$\deg X\le t-1$）。
 **等级**：[已证-纸面] $+$ 两实例精确验证 $+$ **部分 [Lean]**（`CoreLemma` 的核心引理、`ExistsRLemmas` 的左逆 $\Rightarrow$ 单射；$\exists\mathbb R$ 的**编码规模**不是 Lean 的对象）。
 **完整证明**：[proof/dec_q_existsR/README.md](../proof/dec_q_existsR/README.md)。
+
+**编码为什么是多项式规模（2026-11-04 澄清，此前被我们自己的"更正"误伤）**：编码**不用**"列出全部极大子式"的
+非结构化 Bézout $\sum u_im_i=1$（那个变体的规模是指数的：$N=\binom{n}{\rho}\binom{\rho+d}{\rho}$），而是
+* **结构化左逆** $X(\lambda)P(\lambda)=I_t$（对 $X$ 的系数线性，未知数 $t^2q=O(n^3)$、次数 $\le t-1\le n$），
+  次数界来自 Noferini–Van Dooren（LAA 658, 2023）Lemma 5.2 的右逆判据（转置使用），本文档已逐条核对条件；
+* **退化层（$Z\cap\mathcal V=S\ne0$）**由**对 $s=\dim S$ 的 $O(n)$ 项析取**处理，并在商 $V/S$ 上做左逆——
+  故不需要"一般秩的广义逆"或 Smith 酉模的次数控制。
+⟹ **每个固定阶 $q$ 的 $\mathrm{DEC}(q)$ 都在 $\exists\mathbb R$**，且编码为多项式规模；这一点从未被推翻。
 **注**：这是 $q1$ 的**上界**，不是答案；下界（$\exists\mathbb R$-hard）与多项式算法**均未知**。
 
 ## H. 商等价、方阵条件、$d=0$ 边界（2026-11-01）
