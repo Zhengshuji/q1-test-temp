@@ -87,6 +87,7 @@
 | WP2-71 | 标量情形：不可行 $\iff$ 一个**二次方程**（gadget 构件，B.13f）| [workspace/augmentation_family/attempts/66_scalar_gadget.md](workspace/augmentation_family/attempts/66_scalar_gadget.md) | 完成（构件 1/2）| $\dim V=\dim K=1$ 时不可行 $\iff((Av)\times k)\times(v\times k)=0$ 且 $v\times k\ne0$；$n{=}3,p{=}r{=}1,q{=}1$ 上 2676/2676 一致，31 个 $V{=}K$ 退化样本全可行（与 B.13e 例外吻合）；剩余难点：让 $v,k$ 对变量的依赖是**仿射**的 |
 | WP2-72 | 标量情形**退化**：B.13f 的二次方程无内容（构件 2 失败的结构原因）| [workspace/augmentation_family/attempts/67_scalar_degenerate.md](workspace/augmentation_family/attempts/67_scalar_degenerate.md) | 完成（否定结论）| $\dim V=\dim K=1$ 时 $v,Av,k\subseteq\ker C$ 且 $\dim\ker C=2$ ⟹ $\det[Av,v,k]\equiv0$；372 个实例逐点核验全部恒零；判据退化为 $V\ne K$；gadget 必须从 $\dim V=\dim K\ge2$ 起 |
 | WP2-73 | gadget 底座的设计约束：$V\cap K=0\iff2p+r\ge n$ | [workspace/augmentation_family/attempts/68_dim2_boundary.md](workspace/augmentation_family/attempts/68_dim2_boundary.md) | 完成 | $\dim(V\cap K)\ge n-(2p+r)$ ⟹ 无例外证书需 $2p+r\ge n$；$n{=}4,p{=}r{=}1$ 的 $\dim2$ 配置必然退化；最小非退化底座正是 $n{=}6,p{=}r{=}2$（两反例所在）|
+| WP2-74 | 构件 3：底座上不可行 ⟸ 一组**二次方程**（充分不必要）| [workspace/augmentation_family/attempts/69_base_quadrics.md](workspace/augmentation_family/attempts/69_base_quadrics.md) | 完成 | 底座 $n{=}6,p{=}r{=}2,q{=}3$：单-λ 证书 ⟺ $12{+}1$ 个二次式；2981/2983 充分成立，**2 例**整族不可行而证书不成立（逐 $\mathcal Z$ 用不同 $\lambda$）⟹ 非充要；性能：B.12 可观性检验比 Toeplitz 快两个数量级 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
