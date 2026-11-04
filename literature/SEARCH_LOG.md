@@ -177,3 +177,14 @@ $$\boxed{\ \text{它恰好覆盖本项目的开放量词：}\exists(\mathcal U,\
 $\exists\mathbb R$ 证书"。**不得**声称 PBH 判据本身是新结果。
 
 记录：本条目；相关比较表见 `literature/notes/OBSERVABILITY_REDUCTION_VS_LITERATURE.md`。
+
+
+## 2026-11-04 · 专家点名/本轮新知的文献（§D/§A）
+
+| 文献 | 内容 | 对本项目的作用 |
+|---|---|---|
+| **Liu（2026-09）** | static output-feedback stabilization（有理数据、可控可观测、两输入）是 $\exists\mathbb R$-complete；固定有效增益维数时多项式时间 | 硬度源候选（专家：条件不匹配——Hurwitz 是实半代数条件，我们的谱条件是代数秩条件；不可直接等同）|
+| **Guo（2024）** | variety-evasive subspaces（子空间与给定簇的交维数受控），连到多项式恒等测试与秩压缩 | 技术来源（Chow 形、incidence variety、维数估计），**不是**我们问题的复杂度定理 |
+| **Darouach–Fernando, Automatica 173 (2025) 112115** | functional observability 与功能观测器设计 | related work（与 P1/P2 同一脉络）|
+
+**行动**：把 Liu 2026 记入 `docs/07` 的硬度文献表（若走 D2 路线则必须引用）；Guo 2024 记入"技术工具"而非"复杂度"栏。

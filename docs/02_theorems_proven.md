@@ -286,6 +286,28 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.13d（$\varepsilon=0$ 的三情形刻画；专家 2026-11-04 §B/§Q6 给出，本项目核验）** 设
+$U_0=L_0|_V$、$U_1=L_0A|_V:V\to\mathbb C^r$，比例性轨迹 $P=\{x\in V:U_0x\wedge U_1x=0\}$，
+$\varepsilon=\dim V-\dim P$。因 $V$ 不可约、$P$ 代数，$\varepsilon=0\iff P=V$。且
+
+1. $\operatorname{rank}U_0=0$：条件自动成立；
+2. $\operatorname{rank}U_0=1$：$\varepsilon=0\iff\operatorname{im}U_1\subseteq\operatorname{im}U_0$；
+3. $\operatorname{rank}U_0\ge2$：$\varepsilon=0\iff U_1=\alpha U_0$ 对某个 $\alpha\in\mathbb C$。
+
+*证明*（专家给出）：
+(2) 若 $U_0x\ne0$ 则依赖性迫 $U_1x\in\operatorname{im}U_0$；对 $k\in\ker U_0$ 与使 $U_0x_0\ne0$ 的 $x_0$，
+$U_1x_0$ 与 $U_1(x_0+k)$ 都在 $\operatorname{im}U_0$ 中，故 $U_1k\in\operatorname{im}U_0$。反向显然。
+(3) 对每个 $U_0x\ne0$ 写 $U_1x=\alpha_xU_0x$；若 $U_0x,U_0y$ 线性无关，对 $x+y$ 用依赖性得 $\alpha_x=\alpha_y$；
+再对 $k\in\ker U_0$ 用两个像独立的向量夹逼得 $U_1k=0$；故 $U_1=\alpha U_0$。反向显然。$\square$
+
+*意义*：$\varepsilon=0$（整族覆盖判据的唯一非维数假设）变成**纯秩判据**——不需要 Gröbner 基：
+只需算 $\operatorname{rank}(L_0|_V)$ 再查"像包含"或"标量倍数"。对本项目的反例：$\operatorname{rank}U_0=1$，
+故其 $\varepsilon=0$ 恰是 $\operatorname{im}(L_0A|_V)\subseteq\operatorname{im}(L_0|_V)$。
+*等级*：**[已证-纸面]** $+$ **[精确验证 5983/5983]**（`tools/verification/epsilon_zero_characterization.py`；
+随机实例上"$q\equiv0$ on $V$"与三情形判据完全一致，覆盖 $\operatorname{rank}U_0=0/1/\ge2$ 三种）。
+*注*：**不能**由此推出"Type III $\Rightarrow\varepsilon=0$"——本项目的 $n=7,p=2,r=2$ 与 $n=8,p=3,r=2$
+实例上比例性在 $V$ 上**不**恒成立（$\varepsilon\ge1$），却有逐个候选的 Type III。该推测已撤回。
+
 **B.13c（$(5b)$ 失败的精确几何刻画；把"坏点直线"的说法换成显式条件）** 设 $(5a)$ 成立。则
 $$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff\exists x\in V\setminus\mathcal Z\ \text{与}\ \lambda:\ (\lambda I-A)x\in\mathcal Z .$$
 *证明*：取 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$（$(5a)$ 保证存在）。对 $x\in V$ 有 $Cx=CAx=0$。于是
@@ -302,6 +324,14 @@ $$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff\exists x\in V\setminus\math
 （ii）**"$L_0x\ne0$ 且 $Ax=\lambda x$"的情形自动被覆盖**：此时对**每个** $\mathcal Z$（$\mathcal Z\subseteq\ker L_0$）
 都有 $x\notin\mathcal Z$、$(\lambda I-A)x=0\in\mathcal Z$ ⟹ $(5b)$ 处处失败 ⟹ $q_{\min}=\infty$。
 在"$(C,A)$ 可观测"的标准假设下该情形为**空**（$V=\ker[C;CA]$ 不含 $A$ 的特征向量）。
+**商空间对偶形式（专家 2026-11-04 §9 的建议）**：令
+$$J_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto x+\mathcal Z,\qquad
+T_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto Ax+\mathcal Z .$$
+则 $(5b)$ 在 $\mathcal Z$ 处失败 $\iff$ 对 $(T_{\mathcal Z},J_{\mathcal Z})$ 存在**广义特征向量**：
+$\exists x\in V$，$J_{\mathcal Z}x\ne0$，$T_{\mathcal Z}x=\lambda J_{\mathcal Z}x$。
+这把问题从"比例性轨迹上的有理映射"变成"**一对线性映射**的广义特征值问题"，
+且 $x\notin\mathcal Z$ 自动由 $J_{\mathcal Z}x\ne0$ 表达——是 C2 路线（逐 $\mathcal Z$ 构造）的合适语言。
+
 *等级*：**[已证-纸面]**（三行推导）$+$ **[精确验证]**：C4 的 $q_0=3$ 阶上对 6 个图卡/参数显式构造 $(x,\lambda_0)$
 并核验 $\operatorname{rank}Q(\lambda_0)=5<h=6$（`tools/verification/drop_certificate.py`；$\lambda_0$ 可为 $1-2\sqrt3$、
 $3-2i$ 等无理/复数——再次说明不能只在有理 $\lambda$ 上检验）。
