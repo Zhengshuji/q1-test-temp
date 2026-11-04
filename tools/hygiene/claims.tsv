@@ -59,6 +59,7 @@ docs/02	docs/02_theorems_proven.md	**B.11d（"计数-谱分离"下的可解性�
 docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则	
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
+docs/02	docs/02_theorems_proven.md	**B.13e（单-$\lambda$ 覆盖证书：一个可判的整族不可行充分条件）** 设 $\dim V=\dim K=:d_0$，且	
 docs/02	docs/02_theorems_proven.md	**B.13d（$\varepsilon=0$ 的三情形刻画；专家 2026-11-04 §B/§Q6 给出，本项目核验）** 设	
 docs/02	docs/02_theorems_proven.md	**B.13c（$(5b)$ 失败的精确几何刻画；把"坏点直线"的说法换成显式条件）** 设 $(5a)$ 成立。则	
 docs/02	docs/02_theorems_proven.md	**B.13（incidence variety 的维数与"整族不可行"的覆盖判据；专家 2026-11-04 §5 的建议）**	

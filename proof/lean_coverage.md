@@ -79,6 +79,7 @@
 | B.11d | 计数-谱分离（CSS）下的可解性归约（命题 + 推论）| [已证-纸面] | ✗ | (β)：命题本身可 Lean，但需要 $(5b)\Rightarrow h<q+r_1$ 与 B.12 的桥；【待办】|
 | B.13c | $(5b)$ 失败的精确刻画 $\exists x\in V\setminus\mathcal Z:\ (\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + C4 上 6 个显式 $(x,\lambda_0)$ 证书 | ✗ | (β)：可 Lean（三行推导 + 线性代数），【待办】|
 | B.13d | $\varepsilon=0$ 三情形刻画（$\iff$ 纯秩条件）| [已证-纸面] + 5983/5983 | ✗ | (β)：可 Lean（线性代数），【待办】|
+| B.13e | 单-$\lambda$ 覆盖证书：$\exists\lambda:(\lambda I-A)V=K\Rightarrow$ 整族不可行（除有限例外）| [已证-纸面] + 探针族 10 点核验 | ✗ | (β)：可 Lean（线性同构 + 反证），【待办】|
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |

@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D47 | 单-$\lambda$ 覆盖证书（B.13e）| 完成 | `docs/02` B.13e、`attempts/65` |
 | D46 | gadget 探针：整族不可行是薄集；ε=0 不蕴含之 | 完成 | `attempts/64`、`tools/verification/gadget_probe.py` |
 | D45 | 第二个整族 Type III（阶差 2）+ 跌落 locus 为空 | 完成（已证）| `proof/type3_second_example/`、`attempts/63`、`tools/verification/drop_locus_new_instance.py` |
 | D44 | $\varepsilon=0$ 三情形刻画 + 结构化搜索（未找到第二例）| 完成 | `docs/02` B.13d、`attempts/62`、`tools/verification/epsilon_zero_characterization.py` |

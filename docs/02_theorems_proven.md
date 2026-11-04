@@ -286,6 +286,21 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.13e（单-$\lambda$ 覆盖证书：一个可判的整族不可行充分条件）** 设 $\dim V=\dim K=:d_0$，且
+$$\exists\lambda_0:\quad (\lambda_0I-A)V=K .$$
+则对每个 $d$ 维子空间 $\mathcal Z\subseteq K$（$1\le d\le d_0$）只要 $(\lambda_0I-A)^{-1}\mathcal Z\not\subseteq\mathcal Z$，
+$(5b)$ 就在 $\lambda_0$ 处失败；因此若没有 $d$ 维子空间被 $(\lambda_0I-A)^{-1}$ 保持，则该阶**整族不可行**。
+
+*证明*：$(\lambda_0I-A)|_V:V\to K$ 是线性同构（两空间同维、像为 $K$）。取 $z\in\mathcal Z\setminus0$，
+令 $x=(\lambda_0I-A)^{-1}z\ne0$；则 $(\lambda_0I-A)x=z\in\mathcal Z$。若 $x\notin\mathcal Z$，由 B.13c 即在 $\lambda_0$ 处掉秩。
+若对**所有** $z\in\mathcal Z$ 都有 $x\in\mathcal Z$，则 $(\lambda_0I-A)^{-1}\mathcal Z\subseteq\mathcal Z$，与假设矛盾。$\square$
+
+*推论*：例外集是被 $(\lambda_0I-A)^{-1}$ 保持的 $d$ 维子空间——由广义特征向量张成，**有限**个；
+故该证书给出"除有限个 $\mathcal Z$ 外全部失败"，剩下的有限个需逐个核验。
+*等级*：**[已证-纸面]**（三行）+ **[精确验证]**：在新实例的单参数族 $A_{00}=t$ 上，
+"$\exists\lambda:(\lambda I-A)V=K$" 当且仅当 $t=2$（10 个整点精确核验）；而 $t=2$ 正是整族不可行的唯一参数值。
+即该证书**恰好**刻画了该族里的不可行点。
+
 **B.13d（$\varepsilon=0$ 的三情形刻画；专家 2026-11-04 §B/§Q6 给出，本项目核验）** 设
 $U_0=L_0|_V$、$U_1=L_0A|_V:V\to\mathbb C^r$，比例性轨迹 $P=\{x\in V:U_0x\wedge U_1x=0\}$，
 $\varepsilon=\dim V-\dim P$。因 $V$ 不可约、$P$ 代数，$\varepsilon=0\iff P=V$。且
