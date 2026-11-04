@@ -313,6 +313,27 @@ $\iff\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。$\square$
 *注*：(a) 说明"顶层（$\mathcal Z\supseteq V$）永远可行"——所以整族不可行只能发生在 $s<\dim V$ 的层；
 (b) 说明 $s=0$ 层上判据**不需要**额外的 $x\notin\mathcal Z$ 条件（单射保证了它），这是最干净的层。
 
+**B.16b（中间层的结构限制与一个反例）** 设 $\mathcal L$ 满足 $(5a)$、$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$。则
+
+1. **（必要条件）** $A(S)\subseteq\mathcal Z$。即：中间层（$s>0$）上的可容许增广**必须**把 $S$ 映进 $\mathcal Z$；
+2. 若还有 $A(S)\subseteq S$，则 $S\setminus0$ 中的向量是 $A$ 在 $\ker C$ 里的特征向量方向——由 $(C,A)$ 可观测性被排除；
+3. **（反例）** 存在 $(5a)$-可容许、$s=1$ 的实例，其铅笔 $N_{\mathcal Z}(\lambda)$ 对**所有** $\lambda$ 都**不满列秩**
+   （$\operatorname{rank}N_{\mathcal Z}(\lambda)=1<2=\dim V$），但 $(5b)$ **成立**——
+   故 B.16(b) 的判据在中间层**无效**，必须用 (c) 的核判据。
+
+*证明*：1. 由 $(5a)$ 存在 $T$ 使 $\mathcal LA=T[\mathcal L;CA;C]$。取 $x\in S$：$\mathcal Lx=0$、$Cx=CAx=0$，故
+$(\mathcal LA)x=T[\mathcal Lx;CAx;Cx]=0$，即 $\mathcal L(Ax)=0$；又 $C(Ax)=CAx=0$，于是 $Ax\in\ker[C;\mathcal L]=\mathcal Z$。$\square$
+2. 若 $A(S)\subseteq S$ 且 $S\ne0$，则 $S$ 是 $\ker C$ 内的 $A$-不变子空间，与 $\operatorname{rank}\mathcal O(C,A)=n$ 矛盾。
+3. 具体实例（$n=p+r+2=6$、$p=r=2$、$\dim V=\dim K=2$、$\dim(V\cap K)=1$）：
+$$A=\begin{pmatrix}2&-1&1&-1&1&0\\-2&-2&1&0&-1&1\\-2&0&-2&2&0&2\\0&0&-1&1&-2&2\\0&0&0&1&-2&-2\\-2&1&-1&-1&-2&1\end{pmatrix},\
+C=\begin{pmatrix}2&0&1&0&1&2\\1&0&0&-1&0&1\end{pmatrix},\
+L_0=\begin{pmatrix}1&0&-1&1&0&1\\1&0&1&0&2&1\end{pmatrix},$$
+取 $\mathcal Z=K$（$d=2$）则 $s=1$；$(5a)$ 成立、$\operatorname{rank}\mathcal L=2$，而 $(5b)$ 经 B.12 核验**成立**；
+同时 $\operatorname{rank}N_{\mathcal Z}(\lambda)\equiv1$（$\lambda=0,\pm1,\pm2,3$ 全部为 1）。
+*意义*：这条反例把"**压缩不满列秩 $\ne$ 谱失败**"从口头提醒变成显式实例（正如专家 2026-11-04 §1.4 所告诫），
+并说明中间层必须用核判据。
+*等级*：1、2 **[已证-纸面]**；3 **[精确验证]**（有理算术）。
+
 **B.15（阶差无界：$k$ 个同型副本的直和把阶差乘以 $k$）** 设单副本 $(A_1,C_1,L_{0,1})$ 满足
 $$V_1\cap K_1=0\quad\text{且}\quad\exists\lambda_0:\ (\lambda_0I-A_1)V_1=K_1\qquad(\dim V_1=\dim K_1),$$
 并设它在某阶 $q_1$ 有可行的增广 $\mathcal L_1$（如 $q_1=q_{\min}$），且 $d_1=n_1-p_1-q_1=0$。

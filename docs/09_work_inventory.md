@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D59 | 中间层：$A(V\cap\mathcal Z)\subseteq\mathcal Z$ + 显式反例 | 完成 | `docs/02` B.16b、`attempts/77` |
 | D58 | 分层判据 B.16（按 $\operatorname{rank}(J_{\mathcal Z}\|_V)$ 分三层）| 完成（第一步）| `docs/02` B.16、`attempts/76`、`tools/verification/stratum_criterion.py` |
 | D57 | 专家评审落实：B.13c 基础定理 + 覆盖完备性 + 术语映射 | 完成 | `attempts/75`、`docs/02` B.13c/B.14、`docs/06` |
 | D56 | Q3 定型：AVOID = 带约束的 regular subpencil | 完成（定型）| `attempts/74`、`literature/SEARCH_LOG.md` |
