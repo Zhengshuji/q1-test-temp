@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **12** | **[12_research_direction.md](12_research_direction.md)** | 自包含：**明确论文暂不写、以推进 $q1$ 为目标**；Part I 记号；Part II 八条现状（两机制、计数算术化、固定候选观测性检验、**$(5b)$ 失败的精确刻画**$\exists x\in V\setminus\mathcal Z:\ (\lambda\!-\!A)x\in\mathcal Z$、整族障碍的条件性、整族反例、两套多项式编码与规模、CSS 下的条件性可解性）；Part III **五条进攻方案**（A 典范化 $\exists\forall$ 对象、B 判断反例是否孤立、C 修覆盖判据的两条路、D 两条硬度嵌入、E 无条件多项式类）+ 七个问题（含"该删哪三条方向"）|
+| **13** | **[13_spectral_structure.md](13_spectral_structure.md)** | 自包含：近几轮的结构结果——$(5b)$ 失败的精确判据（含商空间对偶形式）、$\varepsilon=0$ 的三情形秩判据（5983/5983）、**第二个整族反例（阶差 2，跌落 locus 为空）**、失败 locus 在数据里是**薄集**、单-$\lambda$ 证书与设计约束 $2p+r\ge n$、底座上的**二次方程组**（充分不必要）、两个退化配置的排除；Part III 六问（归约是否可行 / 固定尺寸版本 / 铅笔秩一的复杂度 / 任意阶差 / 可解类 / 先做哪条）|
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |
