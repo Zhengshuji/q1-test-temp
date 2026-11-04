@@ -122,7 +122,23 @@ $h=6=n$、15/15 条直线 $(5a)$ 成立、映射 5 个不同像、单个 $\mathc
 工具：[chart_gcd_analysis.py](../../tools/verification/chart_gcd_analysis.py)；记录：
 [workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](../../workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md)。
 
-## 该实例的阶差：$q_{\min}=4$（阶差 1）
+## 该实例的阶差：$q_{\min}=4$（阶差 1）——**含显式 $q=4$ 见证**
+
+> **2026-11-04 专家要求补上见证**（否则只证了 $q_{\min}>3$、没证 $\le4$）。以下是显式的 4 行见证
+> （$\mathcal L=[L_0;R]$，$R$ 为随机有理行），通过七条一致性检查：
+
+$$\mathcal L=\begin{pmatrix}
+0&0&8&20&1&4\\
+1&3&0&0&0&0\\
+-1&-2&0&2&-3&-3\\
+3&1&-3&-1&1&-3
+\end{pmatrix}$$
+
+检查结果：$\operatorname{rank}[C;\mathcal L]=6=p+q$ ✓、$\dim\ker[C;\mathcal L]=0=d$ ✓、$CZ=\mathcal LZ=0$ ✓、
+$(5a)=$真 ✓、$h=6=$法秩 ✓、gcd 与 Toeplitz 一致（$(5b)$ **成立**）✓、系数域为有理 ✓。
+注意 $h=6<q+r_1=8$：$q=4$ 阶**不是** Type I，这是"非计数型"的可行点，与 $q_0$ 阶的谱障碍形成对照。
+
+## 阶差 = 1 的扫描记录
 
 在同一实例上往上扫：
 

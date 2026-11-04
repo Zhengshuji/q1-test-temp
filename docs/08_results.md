@@ -31,6 +31,7 @@ $h=\operatorname{rank}[\mathcal L;CA;C]$、$n_0=\operatorname{rank}\mathcal O_C$
 | 2.2 | 固定增广的 Toeplitz 判据：$(5b)\iff\nu_s=(s+1)m-s$，$s=\operatorname{rank}\mathcal L$、$m=q+2p-h$；序列由 $\nu_d-2\nu_{d-1}+\nu_{d-2}$ 恢复 | [已证-纸面] + [精确验证 66/66]（对 Smith 路径）| `proof/toeplitz_criterion` |
 | 2.3 | $(5b)$ 只需在 $\operatorname{spec}\Lambda$ 上检查（$Q_{\mathcal L}=D(\lambda)H$，$D$ 在其外可逆）；坏 $\lambda$ 可为**复根** | [已证-纸面] + [精确验证 3/3] | `proof/eigenvalue_confinement`（B.10）|
 | 2.4 | 零空间铅笔判据：$(5b)\iff\operatorname{rank}[(\lambda I-A)V\ \ Z]=\operatorname{rank}[V\ \ Z]\ \forall\lambda$ | **引用**文献（Thm 4） | `03_theorems_cited.md`；实现见 `tools/verification/verify_Q1_nullspace.py`（与 2.2 交叉 6/6）|
+| 2.6 | **谱条件的可观性归约（专家 2026-11-04 §3）**：$(5b)\iff\mathcal L(\ker[C;CA])$ 不含 $\Lambda$ 的非零特征向量$\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}[E;E\Lambda;\dots;E\Lambda^{q-1}]=q$ ⟹ **给定候选的谱检验 = 一个 $q$ 维可观性秩计算（多项式时间）** | [已证-纸面] + [精确验证 44/44] | `docs/02` B.12；`tools/verification/observability_test.py` |
 | 2.5 | 整数障碍的几何形式：$h=\dim(\mathcal Z^\perp+W)=s_0+\dim\pi(V')$ | [已证-纸面]（两行）+ [精确验证 495/495、360/360] | `proof/h_formula`（B.11）|
 
 ## 3. 维数障碍与整族一致（本文档的主结果之一）
@@ -159,6 +160,17 @@ $$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\ \Longrightarrow\ q_0\
 | 编码规模 | ❌ 指数（$N=\binom{1.5n-3}{n}$），故朴素 $\exists\mathbb R$ 路线不成立 |
 
 **一句话**：Type III 的"单点判定"已完全解决，"整族/一般判据"只有 C4 这一个整族定理与经验规律。
+
+### 4.11.0 专家 2026-11-04 对"$r_1=p+r$"的反驳与正确提法
+
+我们曾把"Type III 只在 $r_1=p+r$ 出现（4/4）"当作候选定理。专家指出：若坏点映射 $\Phi:\mathbb P(V)\dashrightarrow\mathbb P(K)$
+是**支配**的，维数条件只给
+$$\dim\mathbb P(V)=n-r_1-1\ \ge\ \dim\mathbb P(K)=n-p-r-1\iff r_1\le p+r,$$
+**不**强制等号；且 $r>1$ 时比例性条件 $L_0Ax\in\operatorname{span}\{L_0x\}$ 额外削减定义域，实际的
+incidence 域可能维数更小。正确提法是研究**incidence variety**
+$$\mathscr I=\{([x],[z],\lambda):x\in V,\ z\in K,\ (\lambda I-A)x\in\operatorname{span}(z),\ \text{非零条件}\}$$
+到 $\mathbb P(K)$ 的投影的支配性，并且**第一步要证的是 incidence 域的维数上界**（若 $\le\dim\mathbb P(K)$，
+等号才成为支配的必要条件）。**因此在证出该维数界之前，$r_1=p+r$ 只能写成"等维边界上的观察"，不是定理。**
 
 ### 4.11.1 专家 2026-11-04 给出的 Type III 不变量（尚未实现）
 
