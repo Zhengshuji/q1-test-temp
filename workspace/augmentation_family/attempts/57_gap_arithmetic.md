@@ -1,5 +1,15 @@
 # 阶差能否由**纯算术量**预测？——73/74 命中，且"有阶差"方向无假阳性
 
+> **2026-11-04 更正（专家 §10.1 指出后复核）**：本文把判据等价改写成
+> "$\dim(\operatorname{row}L_0\cap W)\le p$" 是**错的**。正确形式是
+> $$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\quad\bigl(\iff s_0=r_1+r\iff\dim(\operatorname{row}[C;L_0]\cap W)=p\bigr).$$
+> 用 89 个实例复核（`tools/verification/gap_criterion_check.py`）：
+> 旧形式 19 命中 / **55 假阳性**（几乎无信息）；新形式 **18 命中 / 0 假阳性 / 1 漏 / 55 真阴性**。
+> 原因：$s_0=(p+r)+r_1-\dim(\operatorname{row}[C;L_0]\cap W)$，而 $\operatorname{row}C\subseteq
+> \operatorname{row}[C;L_0]\cap W$，故 $s_0-r_1-r=p-\dim(\operatorname{row}[C;L_0]\cap W)$ 恒 $\le0$，
+> 等号成立当且仅当该交恰为 $\operatorname{row}C$——这与"$\dim(\operatorname{row}L_0\cap W)\le p$"不是一回事。
+> 下文保留原记录（含被推翻的等价式），结论以本框为准。
+
 ## 目标
 
 把 [attempts/56](56_witness_scan.md) 的经验规律"$r=2$ 几乎没有阶差"变成可陈述的判据并检验。

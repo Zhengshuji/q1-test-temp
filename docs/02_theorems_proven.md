@@ -85,6 +85,8 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 （右零模有常值基）。只用 $(5a)$，不需要 $(5b)$。
 *证明*：[proof/kron_null_module/theorem.md](../proof/kron_null_module/theorem.md)——按 $\lambda$ 的幂展开，最高次系数
 $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后归纳。
+**表述要点（专家 2026-11-04 §1）**：结论应写成"右零模由常值向量在 $\mathbb C[\lambda]$ 上**生成**"：
+取常值零空间的**向量空间基**即得该模的多项式基，故右最小指标全为 0（这一步正是"模是常值零空间的多项式扩张"）。
 **等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronCoeff.kron_coeff_chain_strong`：系数方程的倒向归纳；`KronCoeff.kron_coeff_mem_N`：系数全在 $N$ 里。**差异**：多项式←→系数序列的翻译、以及"右零模有常值基 ⟹ 右最小指标为 0"的 Kronecker 步骤在纸面，未 Lean 化）$+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
 位置：[proof/kron_null_module/](../proof/kron_null_module/README.md)。
 **注意**：这是一般铅笔理论中"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见 [proof/refuted R18](../proof/refuted/README.md)）的**对照**——
@@ -95,11 +97,23 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 配合 B.6 与全局恒等式得 $\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}$（$d_{\rm fin}$ = 有限初等因子的总次数）；
 **只有再加 $(5b)$（$d_{\rm fin}=0$）才有 $\sum_j\varepsilon_j=\operatorname{rank}L$**。
 **B.7 本身只用 $(5a)$，不需要 $(5b)$。**
-*证明*：[proof/t4b_infinite_divisors/theorem.md](../proof/t4b_infinite_divisors/theorem.md)——$(5a)\Rightarrow LA=XL+Y_1CA+Y_2C$ ⟹
-$Q_L$ 严格等价于 $[(\lambda I-X)L;CA;C]$ ⟹ 无穷因子 = 反转铅笔在 $\mu=0$ 的初等因子 ⟹
-局部等价化成 $[L;\mu CA;\mu C]$ ⟹ 行列式因子 $\Delta_k=\mu^{k-\operatorname{rank}L}$ ⟹ 不变因子是
-"$\operatorname{rank}L$ 个单位 + $(h-\operatorname{rank}L)$ 个 $\mu$"。
-**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronFactor.kron_block_factor`：第 1 步的分解恒等式；**差异**：局部 Smith 形与行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
+*证明*（**2026-11-04 按专家审阅意见重写**；旧证明"$D(\lambda)$ 在 $\mu=0$ 可逆故不贡献无穷因子"是**错的**——反转后 $D_{\rm rev}(\mu)$ 的下对角块是 $\mu I$，在 $\mu=0$ 奇异）：
+
+反转铅笔 $Q_{\rm rev}(\mu)=\mu Q_L(1/\mu)=[\,\mathcal L-\mu\mathcal LA;\,\mu CA;\,\mu C\,]$。
+
+1. $\mu=0$ 处 $\operatorname{rank}Q_{\rm rev}(0)=\operatorname{rank}[\mathcal L;0;0]=q$（$\mathcal L$ 行满秩）；法秩为 $h$。
+2. 取 $H=[\mathcal L;CA;C]$ 的 $h$ 个线性无关行，**包含 $\mathcal L$ 的全部 $q$ 行**（可做到，因这 $q$ 行无关，
+   可延拓成 $H$ 的行基）；再取 $h$ 列使对应的 $h\times h$ 子式非零。
+   对应的 $Q_{\rm rev}(\mu)$ 的 $h\times h$ 子式为 $\mu^{h-q}(c+O(\mu))$，$c\ne0$：
+   每个被选中的下方行贡献一个 $\mu$，而前 $q$ 行在 $\mu=0$ 处 specialize 为 $\mathcal L$。
+3. 另一方面 $Q_{\rm rev}$ 的**任何** $h\times h$ 子式都被 $\mu^{h-q}$ 整除：只有 $q$ 个顶行，
+   故任意 $h$ 行的选取至少含 $h-q$ 个下方行。
+   ⟹ 第 $h$ 个行列式因子在 $\mu=0$ 的赋值**恰为** $h-q$。
+4. $\mu=0$ 处秩为 $q$ ⟹ 前 $q$ 个局部不变因子是单位；法秩为 $h$ ⟹ 其余 $h-q$ 个非单位，
+   其赋值之和 $=h-q$ ⟹ 每个赋值恰为 $1$。
+
+故无穷初等因子全为 1 次、总次数 $d_\infty=h-q=h-\operatorname{rank}\mathcal L$。$\square$
+**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronFactor.kron_block_factor`：分解恒等式 $LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$，仍用于第 2 步起点的写法；**差异**：行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
 位置：[proof/t4b_infinite_divisors/](../proof/t4b_infinite_divisors/README.md)。
 **注意**：$d_\infty$ 必须按反转铅笔不变因子在 $\mu=0$ 的**阶**算，不能用多项式总次数（[proof/refuted R20](../proof/refuted/README.md)）。
 **推论（必要性屏障）**：若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$
@@ -123,8 +137,22 @@ $\sum\eta+\sum\varepsilon+d_{\rm fin}+d_\infty=h$ 得 $\sum\varepsilon=\operator
 
 **B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=[\lambda\mathcal L-\mathcal LA;CA;C]$ 有 $2p-r_1$ 个零左指标，非零左指标个数为 $q+r_1-h$；因此
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
-*证明*：常值左零向量满足 $\varphi_1\mathcal L=0$（$\mathcal L$ 行满秩 ⟹ $\varphi_1=0$）与 $(\varphi_2,\varphi_3)\in\ker_{\rm left}[CA;C]$（维数 $2p-r_1$）；这些恰是零指标。若 $h\ge q+r_1$ 则无非零左指标，$\sum\varepsilon=0$，由 B.8 得 $d_{\rm fin}=s>0$，$(5b)$ 失败。
-*等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）。
+*证明*（**2026-11-04 按专家审阅意见补全"常值向量 ↔ 零指标"这一步**）：
+
+1. **左零模的秩**：$m:=q+2p$ 行。左零模是 $Q_{\mathcal L}:\mathbb C[\lambda]^m\to\mathbb C[\lambda]^n$ 的核；
+   核在 PID $\mathbb C[\lambda]$ 上**自由**，其秩 $=$ 分数域 $\mathbb C(\lambda)$ 上左核的维数 $=m-h$。
+   故左最小指标（按重数）共 $q+2p-h$ 个。
+2. **零指标的个数 $=$ 常值左零向量的维数**：取左零模的**约化最小基**（reduced minimal basis）$(b_1,\dots,b_k)$，
+   其次数即最小指标。约化最小基的 predictable-degree 性质给出：常值元素只能是**零次基向量的常系数组合**。
+   因此常值左零空间的维数 $=$ 零指标的个数。
+3. **常值左零向量的计算**：$\varphi=(\varphi_1,\varphi_2,\varphi_3)$ 常值且 $\varphi^{\mathsf T}Q_{\mathcal L}(\lambda)=0$
+   $\iff$ $\varphi_1\mathcal L=0$ 且 $-\varphi_1\mathcal LA+\varphi_2CA+\varphi_3C=0$。
+   $\mathcal L$ 行满秩 ⟹ $\varphi_1=0$；余下 $(\varphi_2,\varphi_3)\in\ker_{\rm left}[CA;C]$，维数 $2p-r_1$。
+   故零指标恰 $2p-r_1$ 个。
+4. **非零指标个数** $=(q+2p-h)-(2p-r_1)=q+r_1-h$。一致性检查：$h\ge r_1$（行堆叠）与
+   $h\le q+r_1$（$(5a)$ 给 $\operatorname{row}\mathcal LA\subseteq\operatorname{row}H$），故该数非负。
+5. 若 $h\ge q+r_1$ 则无非零左指标，$\sum\varepsilon=0$，由 B.8 得 $d_{\rm fin}=s>0$，$(5b)$ 失败。$\square$
+*等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）$+$ **[精确验证 698/698]**（第二实现）。
 *位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
 
 **B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则

@@ -57,7 +57,7 @@ $q=5$：$\dim\pi(V')\le n-s_0=2<t=3$ ⟹ 障碍不可能。故 $q_{\min}=5$，**
 | 4.1 | 存在 $n=6$、$p=r=2$、$q_0=3$、$r_1=4$ 的实例：$h=6<7$ 且**每个** $q_0$ 阶可行增广都失败 $(5b)$ | [已证-纸面] + 证书 |
 | 4.2 | 该实例 $s_0=5$、$t=1$ ⟹ $h=6=n$ ⟹ $(5a)$ 自动（用 3.3）| [已证-纸面] |
 | 4.3 | 比例性：$L_0Ax$ 与 $L_0x$ 对 $x\in V$ 总成比例（$2\times2$ 行列式在 $V$ 上恒零）⟹ $\lambda(x)$ 合法 | [已证-纸面] + 证书（极化恒等式：基 + 基和）|
-| 4.4 | 坏点映射 $\Phi:\mathbb P(V)\to\mathbb P(K)$ 非平凡 ⟹ $\mathbb P^1\to\mathbb P^1$ 满射 ⟹ 整族掉秩 | [已证-纸面] |
+| 4.4 | 坏点映射 $\Phi:\mathbb P(V)\to\mathbb P(K)$ 非平凡 ⟹ 满射 ⟹ 整族掉秩 | **降级为条件性**（专家 2026-11-04：① 需先引用 4.3 的比例性；② $L_0\|_V$ 秩为 **1**，公式在 $\mathbb P(V)$ 上有无定义点，开子集上的映射不能直接用完备性）——定理本身由**三套代数证明**支撑（见 4.7、4.7b 与逐图卡 gcd），不依赖几何论证 |
 | 4.5 | 该实例 $q=4$ 全可行 ⟹ $q_{\min}=4$ | [精确验证]（补构造扫描）|
 | 4.6 | 一般充分条件：若 $h=n$ 且 $\dim\overline{\Phi(\mathbb P(V))}\ge q-r$，则该阶无解 | [已证-纸面]（射影维数定理）|
 | 4.7b | **第三种独立证明**（专家建议的判据）：Bézout 系数矩阵 $M(\theta)$ 的左零空间给出 $C_j(\theta)=y_j^{\mathsf T}e_0$，$(C_j)=(1)$ ⟹ 无 $\theta$ 使 $e_0\in\operatorname{col}M$ ⟹ $(5b)$ 处处失败（C4 两图卡均为 $(1)$）| [精确计算（sympy）] | `tools/verification/bezout_rank_test.py`；`attempts/45` |
@@ -121,12 +121,24 @@ C4 的两图卡都给出 $[1]$ ⟹ 其第四个独立证明。边界：一般图
 即 $r=2$ 的实例几乎总是 $q_{\min}=q_0$。
 
 **更精确的算术形式（$[已证]$ 充分方向）**：由 B.9（$(5b)\Rightarrow h<q+r_1$）与整族一致，
-在 $V'\cap S=0$ 时 Type I $\iff s_0\ge r_1+r$，而
-$$s_0-(r_1+r)=p-\dim(\operatorname{row}L_0\cap W).$$
+在 $V'\cap S=0$ 时 Type I $\iff s_0\ge r_1+r$。而
+$$s_0=\dim(\operatorname{row}[C;L_0]+W)=(p+r)+r_1-\dim(\operatorname{row}[C;L_0]\cap W),$$
 故
-$$\dim(\operatorname{row}L_0\cap W)\le p\ \Longrightarrow\ q_0\ \text{阶不可行}\ \Longrightarrow\ q_{\min}>q_0.$$
-实测（74 个有见证实例）：预测"有阶差"18 例**全部命中**（无假阳性）；反向 55/56 命中但**无证明**。
-故 $r$ 只是间接相关（$r$ 越大，$\dim(\operatorname{row}L_0\cap W)>p$ 越常见）。
+$$s_0\ge r_1+r\iff\dim(\operatorname{row}[C;L_0]\cap W)=p\iff \operatorname{row}L_0\cap W\subseteq\operatorname{row}C .$$
+于是
+$$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C\ \Longrightarrow\ q_0\ \text{阶不可行}\ \Longrightarrow\ q_{\min}>q_0 .$$
+
+**2026-11-04 更正（专家 §10.1 指出后复核）**：此前把该条件写成
+"$\dim(\operatorname{row}L_0\cap W)\le p$" 是**错的**（两者不等价；且因 $\operatorname{row}C\subseteq W$，
+一个非零的 $\operatorname{row}L_0\cap W$ 反而指向"非 Type I"）。用 89 个实例的实测复核
+（`tools/verification/gap_criterion_check.py`）：
+
+| 判据 | 命中 | 假阳性 | 漏 | 真阴性 |
+|---|---|---|---|---|
+| 旧：$\dim(\operatorname{row}L_0\cap W)\le p$ | 19 | **55** | 0 | 0 |
+| 新：$\operatorname{row}L_0\cap W\subseteq\operatorname{row}C$（$\iff s_0=r_1+r$）| 18 | **0** | 1 | 55 |
+
+即旧形式**几乎无信息**（55 个假阳性），新形式无假阳性。
 
 ## 4.11 Type III（谱障碍）：现状
 
@@ -143,6 +155,21 @@ $$\dim(\operatorname{row}L_0\cap W)\le p\ \Longrightarrow\ q_0\ \text{阶不可�
 | 编码规模 | ❌ 指数（$N=\binom{1.5n-3}{n}$），故朴素 $\exists\mathbb R$ 路线不成立 |
 
 **一句话**：Type III 的"单点判定"已完全解决，"整族/一般判据"只有 C4 这一个整族定理与经验规律。
+
+### 4.11.1 专家 2026-11-04 给出的 Type III 不变量（尚未实现）
+
+* **逐分支的典型不变量**：固定可容许簇的一个不可约分支 $Y$ 并在其上固定秩层，令
+  $$g_Y:=\deg\gcd\bigl(\text{$P_y(\lambda)$ 的极大子式}\bigr)\in\mathbb Z_{\ge0}\quad(\text{在 }\mathbb C(Y)[\lambda]\text{ 上取 gcd}),$$
+  则 $g_Y=0$ ⟺ 该分支的典型点无有限谱障碍；$g_Y>0$ ⟺ 典型点有。
+  **注意**：专门化会改变 gcd 的次数——$g_Y>0$ 的分支仍可能含"专门化后 gcd 变成常数"的例外可行点。
+  这正是我们此前把"典型次数"误当"处处"的根源。
+* **精确的整族不变量**：相对有限因子轨迹
+  $$\mathscr D_Y=\{(y,\lambda):\operatorname{rank}P_y(\lambda)<\operatorname{normalrank}P_y\},$$
+  它到 $Y$ 的投影就是谱失败轨迹；$y$ 谱可行 ⟺ 该点的纤维为空。
+* **可能比"constructible"更锐**：在 $\Lambda(y)$ 可**正则选取**的图卡、固定秩层上，坏 $\lambda$ 必满足
+  $\det(\lambda I-\Lambda(y))=0$（B.10），故该投影是**有限**映射、因而**闭**，于是在这样的图卡与秩层上
+  **谱失败轨迹闭、可行轨迹开**。这要求 $\Lambda$ 的正则选取、固定秩层与图卡定义域都写清；把它们合起来时
+  才只是 constructible。**待办**：核对我们的参数化是否满足"$\Lambda$ 正则"这一条。
 
 ## 5. 不作声称（写在最前面避免误读）
 
