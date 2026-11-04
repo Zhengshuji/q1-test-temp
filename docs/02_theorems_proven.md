@@ -302,7 +302,11 @@ $$\boxed{\ q_{\min}\big((A_1,C_1,L_{0,1})^{\oplus k}\big)=k\,q_{\min}(A_1,C_1,L_
 *证明*：1 由分块对角结构直接得到；2 由 B.13e（例外集空）；3 因 $Q_{\mathcal L}$、$[\mathcal L;CA;C]$ 均分块对角，
 秩按块相加，故 $(5a)/(5b)$ 逐块成立即整体成立。$\square$
 
-*等级*：**[已证-纸面]** $+$ **[精确验证]**：单副本（$\lambda_0=-2$、$q_{\min}=4$、阶差 2）；
+*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`LemmaA.exists_witness_not_mem` / `_not_mem'`：若 $V\cap K=0$、
+$Z\le K$ 非零、$(\lambda_0I-A)|_V$ 满射，则 $\exists x\in V$ 使像在 $Z$ 内而 $x\notin Z$——即第 2 步的机制；
+`LemmaB.finrank_range_prodMap`：直和映射的秩可加——即第 3 步的抽象核。**差异**：两个 Lean 文件都只证抽象核，
+分块直和与矩阵 `fromBlocks`（Mathlib 无 `Matrix.rank_fromBlocks`）的实例化是纸面）
+$+$ **[精确验证]**：单副本（$\lambda_0=-2$、$q_{\min}=4$、阶差 2）；
 两副本（$q_0=4$、$q=4..7$ 的 1820 个候选无可行点、$q=8$ 块对角见证满足 $(5a)(5b)$）；
 三副本（$\exists\lambda=-2:(\lambda I-A)V=K$；$q=12$ 的块对角见证：$\operatorname{rank}[C;\mathcal L]=18$、
 $(5a)$ 真、B.12 可观性真）。

@@ -1,0 +1,18 @@
+命题：Lemma A / Lemma B 的 Lean 内核补齐（两个新文件，均 0 error 0 warning）
+
+- 回答用户的问题：此前 Lemma A、Lemma B 只有 L1（纸面）+ L2（精确计算），**没有 Lean**。本轮补上。
+- 新增 tools/lean/MyProof/LemmaA.lean（并在 WSL 树同名编译）：
+  `LemmaA.exists_witness_not_mem`：若 V∩K'=0、Z ≤ K' 非零、φ:V→K' 满射，则 ∃x∈V 使 φx∈Z 且 x∉Z
+  （Lemma A 的承重机制：每个 Z 都被"打到"）；加强版 `exists_witness_not_mem'` 另给 x≠0。
+  编译 exit=0，0 error 0 warning。
+- 新增 tools/lean/MyProof/LemmaB.lean：`LemmaB.finrank_range_prodMap`：直和映射 φ⊕ψ 的像的维数 = 两者之和
+  （Lemma B 的全部内容：块对角增广的秩按块相加）；另有 `finrank_range_prodMap_le`。
+  用 `LinearMap.range_prodMap` + `Submodule.prodEquiv` + `Module.finrank_prod` 组合而成。
+  编译 exit=0，0 error 0 warning。
+- 登记：STATEMENT_MAP 两条新条目（各含"对应"与"差异"）；lean_coverage 的 B.15 行 + docs/02 B.15 的等级
+  都改为 [已证-纸面] + [Lean 内核] + [精确验证]。闸门：Lean 163 声明 / 61 文件 / 152 条目 / 0 问题；
+  coverage 48/48 / 0 不一致；audit_layout 0。
+- 踩坑记录（写进 attempts/73）：write 工具不能直写 \\wsl$（9P rename 失败），须经 C:\Temp 的 ASCII 路径；
+  子模块 import 的 .olean 不存在 ⟹ 用 `import Mathlib`；Mathlib 无 `Matrix.rank_fromBlocks`/
+  `Submodule.finrank_prod`/`LinearMap.finrank_range_prodMap`；`Submodule.prodEquiv` 首参是子空间不是域。
+- 落盘：两个 Lean 文件、attempts/73、ATTEMPTS WP2-78、docs/09 D55。

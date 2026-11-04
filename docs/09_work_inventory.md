@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D55 | Lemma A/B 的 Lean 内核（`LemmaA.lean`/`LemmaB.lean`）| 完成（L3 内核）| `tools/lean/MyProof/LemmaA.lean`、`LemmaB.lean`、`attempts/73` |
 | D54 | Lemma A：同型副本直和的阶差可加（B.15，阶差无界）| 完成（命题）| `docs/02` B.15、`attempts/72` |
 | D53 | 两副本直和：阶差可加（证据）| 完成 | `attempts/71`、`tools/verification/two_copy_gap.py` |
 | D52 | 落实 13 号答复：两处收紧 + B.14 可解类 (T*) | 完成 | `docs/02` B.14、`attempts/70`、`tools/verification/t_star_coverage.py` |

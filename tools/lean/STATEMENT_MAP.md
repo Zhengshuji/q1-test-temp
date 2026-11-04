@@ -319,3 +319,13 @@
 
 - `five_a_row_iff` —— `rank [LA;L;CA;C] = rank [L;CA;C] ↔ row(LA) ≤ row[L;CA;C]`。**对应**：A.0 的第一步（$(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}\mathcal L+\mathcal J$）。**差异**：不含再往后的商形式 $\pi(\mathcal VA)\subseteq\pi(\mathcal V)$。
 - `rank_eq_of_rowSpace_le` —— 行空间包含 $\Rightarrow$ 秩等式。**对应**：$(5a)$ 检查时常用的方向。**差异**：无（`five_a_row_iff` 的 `.mpr`）。
+
+### LemmaA.lean —— B.15 的关键一步（避免性引理）
+
+- `exists_witness_not_mem` —— 若 $V\cap K'=0$、$Z\le K'$ 非零、$\varphi:V\to K'$ 满射，则 $\exists x\in V$ 使 $\varphi x\in Z$ 且 $x\notin Z$。**对应**：B.15 的核心机制（单-$\lambda$ 证书 ⟹ 每个 $\mathcal Z\subseteq K$ 都有见证）。**差异**：只证抽象线性代数核；不含 $\varphi=(\lambda_0I-A)|_V$ 的实例化与分块直和的秩记账（后者仍是纸面 L1）。
+- `exists_witness_not_mem'` —— 同上，另加 $x\ne0$。**对应**：B.13e/B.15 中"见证可取非零"的用法。**差异**：同 `exists_witness_not_mem`。
+
+### LemmaB.lean —— B.15 的另一半（直和下秩可加）
+
+- `finrank_range_prodMap` —— 对 $f:E_1\to F_1$、$g:E_2\to F_2$，有 $\dim\operatorname{range}(f\oplus g)=\dim\operatorname{range}f+\dim\operatorname{range}g$。**对应**：B.15 第 3 步"块对角增广的 $(5a)/(5b)$ 按块相加"的抽象核。**差异**：线性映射层面的直和，不含矩阵 `fromBlocks` 的桥（Mathlib 无 `Matrix.rank_fromBlocks`），也不含"$Q_{\mathcal L}$ 块对角"的矩阵实例化。
+- `finrank_range_prodMap_le` —— 上述等式的 $\le$ 形式。**对应**：只需不等式的场合（如 $h$ 的上界）。**差异**：由等式直接得到。
