@@ -1,6 +1,33 @@
 # 项目现状（一页纸）
 
-> ## 当前状态（2026-11-04 凌晨，Lean 收尾完成）
+> ## 当前状态（2026-11-04，Type I/III 结构收尾）
+>
+> **本轮新增（全部已证 + 精确验证，闸门全绿）**：
+> * **B.11c**（无条件）：$h=s_0+q-\dim(R\cap S)$ ⟹ $h\le s_0+q-r$；$\text{Type I}\iff R\cap W=0$；
+>   $\text{Type I}\iff s_0=r_1+r\wedge R\cap S=\operatorname{row}L_0$；$s_0<r_1+r$ ⟹ 该实例任何阶都无 Type I。
+>   取代了依赖未定义 $V'$ 的"整族一致"（后者已作废）。验证：35/35、54/54、56/56、33/33。
+> * **B.12 可观性归约**（专家给出、本项目核验）：$(5b)\iff\mathcal L(V)$ 不含 $\Lambda$ 的非零特征向量
+>   $\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}[E;E\Lambda;\dots;E\Lambda^{q-1}]=q$。
+>   **固定候选的谱检验 = 一个 $q$ 维秩计算**（44/44 与 Toeplitz 一致，含掉秩样本）。
+> * **B.13/B.13b**：incidence variety 是比例性轨迹上的图 ⟹ $\dim S\le n-r_1-1-\varepsilon$；
+>   覆盖判据 $\dim S\ge q-r$ 给出整族不可行的充分条件，必要条件 $q-r+\varepsilon\le n-r_1-1$。
+>   **撤回"Type III 只在 $r_1=p+r$"**（实测 $r_1=6>p+r=5$ 仍有 Type III 候选）。
+> * **B.10b**：谱失败轨迹在固定 $(\rho,h)$ 层内**闭**、可行集层内**开**；跨层只 constructible（专家 §10.2 的回答）。
+> * **G.2**：用 B.12 重建的紧凑编码（$s$ 分层 + 零化子 + 观测性左逆）：变量/约束 $O(q^3+qn)$、次数 $\le2$，
+>   在两个见证上显式构造全部辅助变量、16 条约束全过。
+> * **C4 的 $q=4$ 显式见证**（专家要求）：$q_{\min}=4$ 有了上界证书（$h=6<q+r_1=8$，非计数型可行点）。
+> * **8 处更正/撤回**（含 $\exists\mathbb R$ 路线"作废"这一我们自己造成的误判，已恢复）。
+>
+> **数字**：`docs/02` 命题 **41** 条（覆盖表 41 行、0 不一致）；Lean **159 声明 / 59 文件 / 148 条目 / 0 问题**，
+> 24 条命题有 Lean（含"部分/内核"）；`attempts` 126 篇；`claims.tsv` 233 条；
+> `audit_layout` / `audit_retractions`（104 处提及）/ `audit_lean_coverage` 均 0 issue。
+>
+> **$q1$ 定位（未变）**：上界 $\mathrm{DEC}(q)\in\exists\mathbb R$（多项式规模编码，两套）；
+> 计数侧**完全算术化**；**困难完全在 Type III**（整族反例仍只有 C4 一例）。
+> 对外文档：`for_expert/11_next_steps.md`（六问：下一步目标 / 可解类假设 / $\varepsilon$ 的计算 /
+> 硬度源 / 归约新颖性 / 论文时机）。
+>
+> ## 上一版状态（2026-11-04 凌晨，Lean 收尾完成）
 >
 > **Lean 覆盖（本轮结论）**：`docs/02` 的 **35 条命题全部入表**，0 不一致（闸门
 > `tools/hygiene/audit_lean_coverage.py`）；Lean 共 **159 个声明 / 59 个文件**（`audit_lean_statements` 0 问题）。
