@@ -51,3 +51,24 @@ $$c(\lambda I-A)x=\lambda cx-cAx=0\quad\Longrightarrow\quad \operatorname{im}\ps
 
 - `docs/02` B.18、B.18b、B.18c、B.17
 - `attempts/81`、`attempts/82`
+
+## 补充（同日）：精确成员判据 + d=1 整族列联表
+
+**精确判据**（`tools/verification/membership_test.py`）：$z\in\operatorname{im}\psi$ $\iff$ 增广铅笔
+$[\lambda B_V-AB_V\mid z]$ 的 $(d_V+1)$ 阶子式的 gcd 有正次数（或有子式恒零）。
+在 **229/229** 个 $(z,\mathcal Z=\langle z\rangle)$ 样本上，"$(5b)$ 失败 $\iff z\in\operatorname{im}\psi$" 完全成立
+（此前用有理 $\lambda$ 取样给出假阴性，已由精确判据纠正）。
+
+**d=1 的整族列联表**（240 个随机 $z\in K$）：
+
+| 类别 | 计数 |
+|---|---|
+| 可容许 $\wedge$ $z\in\operatorname{im}\psi$ | **239** |
+| 不可容许 $\wedge$ 成员 | 1 |
+| **可容许 $\wedge$ 非成员** | **0** |
+
+⟹ $d=1$（$q=n-2$）**没有可行候选**，与 B.18b（$q=n-1$ 必然可行）合起来给出
+$$q_{\min}=n-1\quad(p=r=1,\ \text{本次 240 个样本})$$
+
+**猜想（未证）**：$\operatorname{im}\psi=\ker c$（240/240 支持）。若成立，则 $K\subseteq\operatorname{im}\psi$ 自动成立，
+$d=1$ 的整族不可行成为定理。

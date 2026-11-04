@@ -330,6 +330,13 @@ $$K\subseteq\operatorname{im}\psi\iff K\ \text{是}\ \operatorname{im}\psi\ \tex
 
 *等级*：**[已证-纸面]**（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
 $\mathcal Z=\langle z\rangle$ 候选：$(5a)$ 全部成立、$(5b)$ **全部失败**，与"$K\subseteq\operatorname{im}\psi$"一致）。
+*核验（2026-11-05）*：精确判据（增广铅笔 $[\lambda B_V-AB_V\mid z]$ 的 $(d_V+1)$ 阶子式 gcd 有正次数）
+上，$229/229$ 个 $(z,\mathcal Z=\langle z\rangle)$ 样本满足"$(5b)$ 失败 $\iff z\in\operatorname{im}\psi$"；
+另在 240 个随机 $z\in K$ 上的列联表为：**可容许 $\wedge$ $z\in\operatorname{im}\psi$：239**、
+不可容许 $\wedge$ 成员：1、**可容许 $\wedge$ 非成员：0** ⟹ $d=1$ 上没有可行候选。
+
+**猜想（未证，240/240 支持）**：$\operatorname{im}\psi=\ker c$（即"坏像填满整个超平面"）。若成立，则由
+$K\subseteq\ker c$ 直接得 $K\subseteq\operatorname{im}\psi$，从而 $d=1$ 对每个可容许 $\mathcal Z$ 都失败。
 *注（实施陷阱）*：判断 $z\in\operatorname{im}\psi$ **不能**只在有理 $\lambda$ 上取样——坏 $\lambda$ 可为代数数
 （本项目已两次踩到此坑）；必须用消元/结式或对全部代数 $\lambda$ 判定。
 
