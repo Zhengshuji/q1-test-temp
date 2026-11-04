@@ -60,6 +60,7 @@ docs/02	docs/02_theorems_proven.md	**B.10（谱障碍的定域）** 设 $\mathca
 docs/02	docs/02_theorems_proven.md	**B.10b（谱失败轨迹在每个层上是闭的；专家 2026-11-04 §Q6/§10.2 的建议）** 固定一个图卡，并在其上取	
 docs/02	docs/02_theorems_proven.md	**B.12（谱条件的可观性归约；专家 2026-11-04 §3 给出，本项目独立核验）** 设 $(5a)$ 成立，取	
 docs/02	docs/02_theorems_proven.md	**B.18（$p=r=1$ 的结构与降维）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）且 $(c,A)$ 可观测。则	
+docs/02	docs/02_theorems_proven.md	**B.18b（$p=r=1$ 时终阶必然可行：$q=n-1$）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、$(c,A)$ 可观测，	
 docs/02	docs/02_theorems_proven.md	**B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、	
 docs/02	docs/02_theorems_proven.md	**B.16（按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的分层判据；专家 2026-11-04 §9 建议的分层纲领的第一步）**	
 docs/02	docs/02_theorems_proven.md	**B.16b（中间层的结构限制与一个反例）** 设 $\mathcal L$ 满足 $(5a)$、$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$。则	

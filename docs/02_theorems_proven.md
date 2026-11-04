@@ -311,6 +311,19 @@ $q_0$、$q_0+1$、$q_0+2$ 三阶**都没有**找到可行增广（多数小阶�
 *意义*：把 $p=r=1$、$n$ 增长的问题压成"每阶一个 $(q+1)\times(q-1)$ 的小铅笔"，
 是 Class I 分类的第一步（专家 15 号评审 §2.6）。
 
+**B.18b（$p=r=1$ 时终阶必然可行：$q=n-1$）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、$(c,A)$ 可观测，
+取 $q=n-1$（即 $d=0$、$\mathcal Z=0$），$\mathcal L$ 为任一满足 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ 且
+$[c;\mathcal L]$ 可逆的 $(n-1)\times n$ 矩阵。则 $(5a)$ 与 $(5b)$ **都成立**。
+
+*证明*：$(5b)$：由 B.13c，失败 $\iff\exists x\in V\setminus\{0\},\lambda:\ (\lambda I-A)x\in\mathcal Z=\{0\}$，
+即 $x$ 是 $A$ 在 $V\subseteq\ker c$ 中的特征向量；而 $(c,A)$ 可观测意味着 $\ker c$ 内没有特征向量，矛盾。
+$(5a)$：由 $[c;\mathcal L]$ 可逆得 $\operatorname{rank}[\mathcal L;CA;C]=n$，故
+$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]\ge n$，又只有 $n$ 列，故 $=n$。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证 589/589]**（$n=4..8$ 各约 120 个实例，$(5a)$ 与 $(5b)$ 全部成立）。
+*意义*：这是"终阶可行"（文献的 $q_{\min}\le n_0-p$）在 $p=r=1$ 情形下的**本证明**，
+与下面的扫描一起给出 $q_{\min}$ 的定量位置。
+
 **B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、
 $\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$、$N_{\mathcal Z}(\lambda)=T_{\mathcal Z}-\lambda J_{\mathcal Z}$。则
 

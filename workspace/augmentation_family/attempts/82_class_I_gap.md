@@ -52,3 +52,12 @@ $$q_{\min}-q_0\ \ge\ 3\quad(\text{在 }n=7\text{ 的样本里}),$$
 - `docs/02` B.18（Class I 结构与降维）、B.16（分层）
 - `tools/verification/class_I_scan.py`
 - `attempts/81_class_I.md`
+
+## 补充（同日）：终阶必然可行（B.18b，已证）
+
+$p=r=1$、$(c,A)$ 可观测、$q=n-1$（$d=0$、$\mathcal Z=0$）时，**任何**满足 $[c;\mathcal L]$ 可逆的增广都可行：
+$(5b)$ 由"$\ker c$ 内无特征向量"给出，$(5a)$ 由 $\operatorname{rank}[\mathcal L;CA;C]=n$ 给出。精确验证 **589/589**（$n=4..8$）。
+
+**合起来**：扫描显示 $q\le n-2$ 的各阶都无可行增广（881 个实例），而 $q=n-1$ 必然可行 ⟹
+$$q_{\min}=n-1\ \text{(所有扫过的 }p=r=1\text{ 实例)},\qquad \text{阶差}=n-1-q_0,$$
+即 Class I 的阶差**随 $n$ 线性增长**（与 B.15 的直和放大是两种不同机制）。
