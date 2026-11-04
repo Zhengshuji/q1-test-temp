@@ -299,6 +299,13 @@ $\exists\lambda:\ \lambda(v\times k)=Av\times k$；对 $\lambda$ 可解 $\iff (A
 $\dim V=\dim K=1$ 的 2707 个可容许实例中 2676 个非退化样本上"二次条件 $\iff$ 该阶不可行"完全一致；
 另 31 个退化样本 $V=K$ 全部**可行**，与 B.13e 的例外一致）。
 
+**重要限制（2026-11-04 自查）**：在 $\dim V=\dim K=1$ 的**唯一**情形（$n=p+r+1$、且 $\dim V=1$ 迫使 $r_1=n-1$），
+$v\in\ker C$、$Av\in\ker C$（因 $CAv=0$）、$k\in\ker C$，而 $\dim\ker C=n-p=r+1$；当 $p=r=1$ 时
+$\dim\ker C=2$，三个向量落在 2 维空间里 ⟹ 行列式**恒为零**，条件 $\det[Av,v,k]=0$ **自动成立**
+（数值核验：$C=(1,x,0)$、$L_0=(0,0,1)$ 的 372 个实例条件全部恒零）。此时真正的判据退化为 $v\not\parallel k$
+（即 $V\ne K$）。故 B.13f 的"二次方程"在该情形**没有内容**；有内容的 gadget 必须从
+$\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
+
 **B.13e（单-$\lambda$ 覆盖证书：一个可判的整族不可行充分条件）** 设 $\dim V=\dim K=:d_0$，且
 $$\exists\lambda_0:\quad (\lambda_0I-A)V=K .$$
 则对每个 $d$ 维子空间 $\mathcal Z\subseteq K$（$1\le d\le d_0$）只要 $(\lambda_0I-A)^{-1}\mathcal Z\not\subseteq\mathcal Z$，

@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D49 | 标量情形退化：B.13f 判据恒成立，gadget 需 $\dim\ge2$ | 完成（否定）| `attempts/67`、`tools/verification/gadget_degree.py` |
 | D48 | 标量 gadget 构件：不可行 $\iff$ 一个二次方程（B.13f）| 完成（构件 1/2）| `docs/02` B.13f、`attempts/66`、`tools/verification/scalar_gadget.py` |
 | D47 | 单-$\lambda$ 覆盖证书（B.13e）| 完成 | `docs/02` B.13e、`attempts/65` |
 | D46 | gadget 探针：整族不可行是薄集；ε=0 不蕴含之 | 完成 | `attempts/64`、`tools/verification/gadget_probe.py` |
