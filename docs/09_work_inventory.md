@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D65 | B.18c：$d=1$ 判据 = 像包含 $K\subseteq\operatorname{im}\psi$ | 完成（化归）| `docs/02` B.18c、`attempts/83` |
 | D64 | Class I：终阶必然可行（B.18b，589/589）+ $q_{\min}=n-1$（扫描）| 完成 | `docs/02` B.18b、`attempts/82`、`tools/verification/class_I_scan.py` |
 | D63 | Class I（$p=r=1$）结构测绘 + 降维 $\rho=q-1$ | 完成（测绘）| `docs/02` B.18、`attempts/81` |
 | D62 | B.17 永久核 + 商铅笔判据（1513/1513）+ 六点符号验证文档 | 完成 | `docs/02` B.17、`attempts/80`、`tools/verification/quotient_pencil.py` |

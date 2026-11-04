@@ -88,6 +88,7 @@
 | B.17 | 永久核 + 商铅笔判据：$(5b)\iff\ker N_{\mathcal Z}(\lambda)=S\ \forall\lambda\iff\overline N_{V/S\to X/\mathcal Z}$ 单射 | [已证-纸面] + 1513/1513 | ✗ | (β)：可 Lean（$S\subseteq\ker$ + 商空间），【待办】|
 | B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | ✗ | (β)：可 Lean（维数记账），【待办】|
 | B.18b | $p=r=1$ 终阶（$q=n-1$，$d=0$）必然可行 | [已证-纸面] + 589/589 | ✗ | (β)：可 Lean（"$\ker c$ 无特征向量" + 秩），【待办】|
+| B.18c | $p=r=1$：$\operatorname{im}\psi\subseteq\ker c$；$d=1$ 失败 $\iff z\in\operatorname{im}\psi$；整族不可行 $\iff K\subseteq\operatorname{im}\psi$ | [已证-纸面] + 12/12 实例 | ✗ | (β)：结构部分可 Lean，$d=1$ 判据可 Lean，包含条件不可（需代数几何）|
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
 | C.1–C.5 | $(3,1)$ 层五条判据 | [已证-纸面]（三处有 Lean 支撑）| **部分 ✓** | `Theorem12`、`QuadraticMu2`、`Perturbation` 覆盖关键引理；闭包族 C.1 另有 `C1Closure.c1_of_closure_top`；判据本体仍是 (α) |

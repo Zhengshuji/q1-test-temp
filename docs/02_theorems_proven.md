@@ -311,6 +311,28 @@ $q_0$、$q_0+1$、$q_0+2$ 三阶**都没有**找到可行增广（多数小阶�
 *意义*：把 $p=r=1$、$n$ 增长的问题压成"每阶一个 $(q+1)\times(q-1)$ 的小铅笔"，
 是 Class I 分类的第一步（专家 15 号评审 §2.6）。
 
+**B.18c（$p=r=1$ 的"坏像"落在超平面 $\ker c$ 内；$d=1$ 的判据是像的包含）** 设 $p=r=1$、$C=c^{\mathsf T}$，
+$$\psi:V\times\mathbb C\to\mathbb C^n,\quad (x,\lambda)\mapsto(\lambda I-A)x,\qquad
+\operatorname{im}\psi=\bigcup_{\lambda}(\lambda I-A)V .$$
+则
+
+1. **$\operatorname{im}\psi\subseteq\ker c$**（对 $x\in V$ 有 $cx=0$、$cAx=0$，故 $c(\lambda I-A)x=\lambda cx-cAx=0$）；
+2. 对 $d=1$（$\mathcal Z=\langle z\rangle$，$z\in K\setminus0$）且 $z\notin V$：
+$$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff z\in\operatorname{im}\psi;$$
+3. 因此在 $d=1$ 上**整族不可行 $\iff K\setminus\{0\}\subseteq\operatorname{im}\psi$**。
+而 $\dim\ker c=n-1$、$\dim K=n-2$、$\dim\operatorname{im}\psi\le n-2$，故
+$$K\subseteq\operatorname{im}\psi\iff K\ \text{是}\ \operatorname{im}\psi\ \text{的一个不可约分支（维数相配）}.$$
+
+*证明*：1 见括号。2：$\ker\overline N_{\mathcal Z}(\lambda)\ne0\iff\exists x\in V\setminus\langle z\rangle:\ (\lambda I-A)x\in\langle z\rangle$；
+若 $(\lambda I-A)x=tz$ 且 $t\ne0$，则 $z=(\lambda I-A)(x/t)\in\operatorname{im}\psi$；反之若 $z\in(\lambda I-A)V$，
+取原像 $x$，若 $x\in\langle z\rangle$ 则 $x=sz$ 给 $(\lambda I-A)z=(t/s)z$（$z$ 成为特征向量方向，另行排除），
+否则即得失败。3 由 2 逐 $z$ 取全称。$\square$
+
+*等级*：**[已证-纸面]**（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
+$\mathcal Z=\langle z\rangle$ 候选：$(5a)$ 全部成立、$(5b)$ **全部失败**，与"$K\subseteq\operatorname{im}\psi$"一致）。
+*注（实施陷阱）*：判断 $z\in\operatorname{im}\psi$ **不能**只在有理 $\lambda$ 上取样——坏 $\lambda$ 可为代数数
+（本项目已两次踩到此坑）；必须用消元/结式或对全部代数 $\lambda$ 判定。
+
 **B.18b（$p=r=1$ 时终阶必然可行：$q=n-1$）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、$(c,A)$ 可观测，
 取 $q=n-1$（即 $d=0$、$\mathcal Z=0$），$\mathcal L$ 为任一满足 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ 且
 $[c;\mathcal L]$ 可逆的 $(n-1)\times n$ 矩阵。则 $(5a)$ 与 $(5b)$ **都成立**。
