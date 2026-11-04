@@ -286,6 +286,33 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
+**B.16（按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的分层判据；专家 2026-11-04 §9 建议的分层纲领的第一步）**
+设 $\mathcal Z\in\mathrm{Gr}(d,K)$ 可容许（$(5a)$ 成立），
+$$S:=V\cap\mathcal Z,\qquad s:=\dim S\ (\in\{0,\dots,\min(d,\dim V)\}),$$
+$$J_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto x+\mathcal Z;\qquad
+T_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto Ax+\mathcal Z;\qquad
+N_{\mathcal Z}(\lambda):=T_{\mathcal Z}-\lambda J_{\mathcal Z}.$$
+注意 $\operatorname{rank}(J_{\mathcal Z}|_V)=\dim V-s$，故**按 $s$ 分层 = 按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 分层**
+（也正是 G.1/G.2 编码里那个 $O(n)$ 项析取的参数）。则
+
+* **(a)** $s=\dim V$（即 $V\subseteq\mathcal Z$）⟹ **谱可行**；
+* **(b)** $s=0$ ⟹ 失败 $\iff\exists\lambda:\operatorname{rank}N_{\mathcal Z}(\lambda)<\dim V$
+  $\iff$ 极大子式 gcd 有正次数（即铅笔有**有限零点**）；
+* **(c)** 一般情形：失败 $\iff\exists\lambda:\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。
+
+*证明*：(a) 由 B.13c，失败需要 $x\in V\setminus\mathcal Z$；$V\subseteq\mathcal Z$ 时该集合为空。
+(b) $\ker J_{\mathcal Z}=V\cap\mathcal Z=S=0$，故 $J_{\mathcal Z}$ 在 $V$ 上单射，于是对 $x\ne0$ 有 $J_{\mathcal Z}x\ne0$；
+失败 $\iff\exists\lambda,x\ne0:N_{\mathcal Z}(\lambda)x=0\iff\operatorname{rank}$ 掉；对多项式矩阵，"$\exists\lambda$ 使秩掉"
+$\iff$ 极大子式的 gcd 有正次数（B.8 之前的行列式因子论证）。 (c) $x\in\ker N_{\mathcal Z}(\lambda)$ 即
+$T_{\mathcal Z}x=\lambda J_{\mathcal Z}x$；失败的附加要求是 $J_{\mathcal Z}x\ne0$，即 $x\notin\mathcal Z$；
+而 $\ker N_{\mathcal Z}(\lambda)\subseteq V$，故"存在 $x\in\ker N_{\mathcal Z}(\lambda)\setminus(V\cap\mathcal Z)$"
+$\iff\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**（$s=0$ 层：402 个随机可容许 $(\mathcal Z,q)$ 样本上
+"gcd 有正次数" 与 B.12 可观性判据完全一致，`tools/verification/stratum_criterion.py`）。
+*注*：(a) 说明"顶层（$\mathcal Z\supseteq V$）永远可行"——所以整族不可行只能发生在 $s<\dim V$ 的层；
+(b) 说明 $s=0$ 层上判据**不需要**额外的 $x\notin\mathcal Z$ 条件（单射保证了它），这是最干净的层。
+
 **B.15（阶差无界：$k$ 个同型副本的直和把阶差乘以 $k$）** 设单副本 $(A_1,C_1,L_{0,1})$ 满足
 $$V_1\cap K_1=0\quad\text{且}\quad\exists\lambda_0:\ (\lambda_0I-A_1)V_1=K_1\qquad(\dim V_1=\dim K_1),$$
 并设它在某阶 $q_1$ 有可行的增广 $\mathcal L_1$（如 $q_1=q_{\min}$），且 $d_1=n_1-p_1-q_1=0$。

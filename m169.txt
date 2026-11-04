@@ -1,0 +1,15 @@
+命题：B.16 分层判据——按 s = dim(V∩Z) = dim V − rank(J_Z|_V) 分三层
+
+- 专家 2026-11-04 §9 把"按 rank(J_Z|_V) 分层、逐层给谱判据"列为最有前途的新方向。本轮做第一步。
+- 关键观察：ker J_Z = V∩Z =: S，故 rank(J_Z|_V) = dim V − dim S；按 s=dim S 分层 = 按秩分层，
+  而 s 正是编码 G.1/G.2 里那个 O(n) 项析取的参数——两条线索在此汇合。
+- B.16（已证）三情形：
+  (a) s = dim V（V ⊆ Z）⟹ 谱可行（V∖Z 为空）；
+  (b) s = 0 ⟹ 失败 ⟺ ∃λ: rank N_Z(λ) < dim V ⟺ 极大子式 gcd 有正次数（铅笔有有限零点）；
+  (c) 一般 ⟹ 失败 ⟺ ∃λ: ker N_Z(λ) ⊄ S。
+  其中 N_Z(λ) = T_Z − λJ_Z。
+- 结构性推论：**顶层（Z ⊇ V）永远可行** ⟹ 整族不可行只能发生在 s < dim V 的层。
+- 核验：s=0 层 402/402 样本上"gcd 有正次数"与 B.12 可观性判据一致（stratum_criterion.py；
+  符号 gcd 较慢，实例数缩到 40 才跑出 402 个样本，已记录）。
+- 落盘：docs/02 B.16、attempts/76、lean_coverage 49/49、ATTEMPTS WP2-81、docs/09 D58。
+- 门：audit_layout 0、claims 258 条
