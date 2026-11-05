@@ -1,0 +1,14 @@
+命题：B.24 显式判据 + $d=2$ 扫描（Class I $d\ge2$ 的第二、三步）
+
+- **B.24（已证）**：在 B.23 的记号下 $\ker P(\lambda)=\ker(\lambda I_q-K_1)\oplus\{0\}$，且 $\ker B=(\operatorname{row}B)^\perp=\ker[C;CA]=V$，故
+      (5b) 失败 ⟺ ∃x∈V, λ: Lx≠0 且 K₁Lx = λLx，
+  即 **LV 含 K₁ 的非零特征向量**（B.12 的显式版：Λ 换成可算的 q×q 矩阵 K₁）。
+  又 $\dim(LV)=\dim V-s=h-2$（B.21），于是谱条件成为"存在 (h−2) 维子空间 LV 避开 K₁ 的全部特征向量"，
+  **且 K₁ 与 LV 来自同一个 L——耦合就在这里**。
+- **$d=2$ 扫描**（class_I_low_orders.py，p=r=1、n=4..6）：266 个"阶 d=2"实例里仅 **5** 个有 (5a)-可容许候选，
+  且这 5 个**全部 (5b) 失败** ⟹ 与 q_min = n−1 一致；低阶的瓶颈主要是**可容许性稀有**。
+- 意义：$d\ge2$ 的剩余问题被压成一句话——
+  「Class I 中是否存在可容许 L 使 LV 避开 K₁ 的所有特征向量？」
+- 落盘：docs/02 B.23/B.24、proof/lean_coverage（两行）、attempts/91（续段）、
+  tools/verification/b23_factorization_rank.py、class_I_low_orders.py、ATTEMPTS WP2-99（改写）、docs/09 D76（改写）。
+- 门：audit_layout 0、lean_coverage 63/63/0、claims 291 条、attempts 161

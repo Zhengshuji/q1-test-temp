@@ -109,7 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
-| D76 | B.23 谱侧统一因子化（Class I $d\ge2$ 的第一步）| 完成 | `docs/02` B.23、`attempts/91`、`tools/verification/b23_factorization_rank.py` |
+| D76 | B.23 + B.24：谱侧统一因子化与显式判据（Class I $d\ge2$ 的形态）| 部分完成 | `docs/02` B.23/B.24、`attempts/91`、`tools/verification/{b23_factorization_rank,class_I_low_orders}.py` |
 | D75 | B.22 等号障碍（专家证明）+ B.8b/B.19/B.11d 修正 + `B22.lean` | 完成 | `docs/02` B.22、`attempts/90`、`tools/lean/MyProof/B22.lean` |
 | D74 | B.19 顶层与等号互斥（已证）+ 等号情形三次扫描 | 部分完成 | `docs/02` B.19、`attempts/89`、`tools/verification/equality_{case,search}.py`、`top_stratum2.py` |
 | D73 | 专家审稿修订：B.8a/B.8b 拆分、等号未证、标签制、公理审计 | 完成 | `docs/02`、`attempts/88`、`tools/verification/equality_case.py`、`tools/lean/MyProof/AxiomAudit.lean` |

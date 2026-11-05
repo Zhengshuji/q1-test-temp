@@ -67,6 +67,7 @@
 | B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
 | B.8b | 观测器铅笔的 Kronecker 恒等式 $h=\sum\varepsilon_i+d_{\rm fin}+d_\infty$（右指标全零次，$\sum\eta=0$）| [Paper proof] + 650/650 | ✗ | 需 Smith/Kronecker 层；2026-11-05 按专家 §Q3 更正（原版漏 $d_\infty$）|
 | B.23 | 谱侧统一因子化 $Q=P(\lambda)H_0$；$(5b)$ 失败 $\iff\exists\lambda:\ker P\cap\operatorname{im}H_0\ne0$（$\lambda$ 必为 $K_1$ 的特征值）| [Paper proof] + 8128/8128 | ✗ | 需矩阵秩层（$\operatorname{rank}(PH)$ 公式），【待办】|
+| B.24 | 显式判据：$(5b)$ 失败 $\iff\exists x\in V:\mathcal Lx\ne0$ 且 $\mathcal Lx$ 是 $K_1$ 的特征向量（$\mathcal LV$ 的维数 $=h-2$）| [Paper proof] + 精确验证（经 B.23）| ✗ | 可 Lean（$\ker P$ 的初等计算 + $\ker B=V$），【待办】|
 | B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |

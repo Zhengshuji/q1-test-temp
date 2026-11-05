@@ -174,6 +174,23 @@ $$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_
 *等级*：**[已证-纸面]** $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
 `tools/verification/b23_factorization_rank.py`）。
 
+**B.24（B.23 的显式化：失败 $\iff$ 某个"$V$ 上被 $\mathcal L$ 看见的向量"是 $K_1$ 的特征向量）** 在 B.23 的记号下，
+$$\ker P(\lambda)=\bigl\{(u,0):\ (\lambda I_q-K_1)u=0\bigr\}=\ker(\lambda I_q-K_1)\oplus\{0\},$$
+而 $\operatorname{im}H_0=\{(\mathcal Lx,Bx):x\in\mathbb C^n\}$，故
+$$\ker P(\lambda)\cap\operatorname{im}H_0\ne0
+\iff\exists x:\ Bx=0,\ \mathcal Lx\ne0,\ (\lambda I_q-K_1)\mathcal Lx=0 .$$
+由 $\ker B=(\operatorname{row}B)^\perp=(\operatorname{row}[CA;C])^\perp=\ker[C;CA]=V$，得
+$$\boxed{(5b)\ \text{失败}\iff\exists x\in V,\ \lambda:\ \mathcal Lx\ne0\ \text{且}\ K_1\mathcal Lx=\lambda\mathcal Lx .}$$
+即：**$\mathcal LV$ 含有 $K_1$ 的（非零）特征向量**。这与 B.12 的形式相同，只是把 $\Lambda$ 换成了**显式**的 $q\times q$ 矩阵 $K_1$
+（由 $\mathcal LA=K_1\mathcal L+K_2B$ 定义，等价于 B.12 的 $\Lambda$）。
+
+*证明*：$\ker P(\lambda)$ 的直接计算 + $\ker B=V$；再与 B.23 的秩公式合并。$\square$
+
+*等级*：**[已证-纸面]** $+$ **[精确验证]**（B.23 的 8128/8128 覆盖了因子化与秩公式；本条的 $\ker P$ 计算是初等的）。
+*意义*：$\mathcal LV$ 的维数是 $\dim V-s=h-2$（用 B.21 的 $s=n-h$），所以谱条件变成
+$$\text{存在一个 } (h-2)\text{ 维子空间}\ \mathcal LV\subseteq\mathbb C^q\ \text{避开}\ K_1\ \text{的全部特征向量},$$
+而 $K_1$ 与 $\mathcal LV$ **都来自同一个** $\mathcal L$——耦合就在这里。
+
 **B.22（等号障碍：$h=q+r_1$ 时 $(5b)$ 必失败；专家 2026-11-05 给出证明）** 设 $\mathcal L$ 满足 $(5a)$、
 $\operatorname{rank}\mathcal L=q\ge1$、$h=\operatorname{rank}[\mathcal L;CA;C]=q+r_1$，其中 $r_1=\operatorname{rank}[CA;C]$。则
 $$\exists\lambda_0\in\mathbb C:\ \operatorname{rank}Q_{\mathcal L}(\lambda_0)<h,$$
