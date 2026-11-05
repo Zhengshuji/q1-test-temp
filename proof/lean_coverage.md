@@ -79,6 +79,7 @@
 | B.33 | 分层与铅笔尺寸：$\dim(V/S)=q+\delta-\rho$，约化铅笔 $(p+q)\times(q+\delta-\rho)$ | [Paper proof] | **✓ [Lean-conditional]**（`B33.dim_quotient` 商维数 + `B33.dim_arith` 算术）|
 | B.34 | 最窄中间层 $r_1=p+2$：$\delta=2$ 层 0/742（B.22）、$\delta=1$ 层 745/745 可行、$q_{\min}-q_0\in\{0,1,2\}$、$q_{\min}<n-p$ 745/745 | [精确验证] | ✗ | 经验结论，非定理 |
 | B.35 | 两阶段流程（几何筛选对 B.31 可靠、省 44% 谱检验）+ $\Delta$ 剖面与阶差初步数据 | [精确验证] | ✗ | 工程性+统计性结论 |
+| B.36 | 控制变量实验：同 $A$、同 $L_0$、只变 $C$ 支撑 ⟹ 剖面 $(2,2)$ 与 $(2,1,1)$ 的 $q_{\min}$ 相同（$\rho$-only）；$\rho=1$ 时 $q_{\min}=n-p$（B.32 独立确认）；$q_{\rm geom}=q_{\rm spec}$（谱延迟 0）| [精确验证]（单族四例）| ✗ | 经验结论 |
 | **B.27** | **Class I 的 $q_{\min}=n-1$（定理）**：$p=r=1$、$(c,A)$ 可观测、$1\le q\le n-2$ ⟹ 任何可容许 $\mathcal L$ 都失败；$q=n-1$ 可行 | [Paper proof] + **2454/2454** | **✓ [Lean-conditional]**（`B27.krylov_le`/`eq_top_of_krylov` 情形 B 的归纳与 $\mathcal V=\top$、`B27.no_caseB` 维数矛盾；情形 A 用 `B22` 的 `exists_root_of_pos_natDegree`）| 差在行空间实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"|
 | B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|

@@ -57,6 +57,7 @@ docs/02	docs/02_theorems_proven.md	**B.23（谱侧的统一因子化：$Q_{\math
 docs/02	docs/02_theorems_proven.md	**B.25（Workstream A：矩形铅笔 $D-\lambda U$ 与 gcd 判据）** 设 $\mathcal L$ 可容许、$W=\mathcal LV\subseteq\mathbb C^q$、$\Phi$ 如 B.24。	
 docs/02	docs/02_theorems_proven.md	**B.28（一般 $(p,r)$ 的子空间归约与"不变子空间排除"；专家 2026-11-05 §2 给出）** 设 $\mathcal L$ 可容许	
 docs/02	docs/02_theorems_proven.md	**B.28b（分层参数 $\delta$；专家 2026-11-05 §3.3 的建议）** 在 B.28 的记号下（设 $\operatorname{row}(CA)\cap R=0$，一般位置成立）令	
+docs/02	docs/02_theorems_proven.md	**B.36（控制变量实验：同一 $A$、同一 $L_0$、只变 $C$ 的支撑 ⟹ 阶差只由 $\rho$ 决定；谱延迟为零）** 取	
 docs/02	docs/02_theorems_proven.md	**B.35（两阶段流程：几何筛选对 B.31 是**可靠**的；以及 $\Delta$ 剖面与阶差）** 记	
 docs/02	docs/02_theorems_proven.md	**B.34（最窄中间层 $r_1=p+2$：$\delta=1$ 层全可行、阶差 $\le2$；**[精确验证]**）** 设 $\rho=r_1-p=2$（即 $r_1=p+2$）。	
 docs/02	docs/02_theorems_proven.md	**B.32（终端唯一区：$r_1\le p+1$ ⟹ $q_{\min}=n-p$；专家 2026-11-05 §3.1 给出）** 设 $(C,A)$ 可观测、	
