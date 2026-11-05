@@ -282,7 +282,7 @@ $$\boxed{q_{\min}=n-p .}$$
 * **$p=1$**：$r_1\le 2p=2=p+1$ ⟹ $\rho\le1$ ⟹ $q_{\min}=n-1$ ——**这正是 B.29**，于是 B.29 成为 B.32 的特例；
 * $\rho\le p$（因 $r_1\le 2p$），故 $\rho\ge2$ 需要 $p\ge2$ ✓；
 * **$\rho\le1$ 是"终端唯一"的充分条件**；$\rho\ge2$ 只是"可能有次终端可行"，不保证。
-*等级*：**[已证-纸面]**（专家给出，本项目复核；终端可行部分与 B.18b 一致）。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`B32.terminal_only` + `B32.no_intermediate`（终端唯一 + 无中间层的算术））（专家给出，本项目复核；终端可行部分与 B.18b 一致）。
 
 **B.33（分层与约化铅笔尺寸的精确关系；专家 §5.2 给出）** 在 B.28/B.28b 的记号下，
 $$\dim(V/S)=\dim V-\dim S=(n-r_1)-(n-h)=h-r_1=q+\delta-\rho ,$$
@@ -290,7 +290,7 @@ $$\dim(V/S)=\dim V-\dim S=(n-r_1)-(n-h)=h-r_1=q+\delta-\rho ,$$
 $$\boxed{(p+q)\times(q+\delta-\rho)} .$$
 *证明*：$\dim V=n-r_1$、$\dim S=n-h$（B.21）、$h=q+p+\delta$、$r_1=p+\rho$，相减即得。$\square$
 *意义*：分层的几何参数 $\delta$ **直接就是**约化铅笔的列数偏移——这把"几何筛选"与"谱检验"接在同一条公式上。
-*等级*：**[已证-纸面]**。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`B33.dim_quotient` 商维数公式、`B33.dim_arith` 算术）。
 
 **B.31（可行性的必要条件：$\delta$ 必须落在中间层）** 设 $(p,r)$ 任意、$\mathcal L$ 可容许、$q+p<n$（即低于终阶）。则
 $$\boxed{(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p ,}$$
@@ -308,7 +308,7 @@ $$\boxed{(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p ,}$$
 *锐利性（中间层非空且可行）*：$n=6$、$p=r=2$、$q=3$（$q_0=2$）、$r_1=4$、$\delta=1$ 的显式证书（$(5a)$ ✓、$\operatorname{rank}[C;\mathcal L]=5$ ✓、
 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ ✓、$(5b)$ ✓）——见 `proof/delta1_feasible/README.md` 与
 `tools/verification/certificate_delta1.py`。
-*等级*：**[已证-纸面]**（必要条件）+ **[精确验证]**（锐利性证书）。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`B31.logic` / `B31.necessary` 的逻辑骨架（两极端层不可行 ⟹ 可行时 $1\le\delta<\rho$））（必要条件）+ **[精确验证]**（锐利性证书）。
 
 **B.30（$\delta$ 三分；2026-11-05 用**修正后的 $\delta$ 公式**重扫）** 在 B.28b 的记号下，
 $$\delta(\mathcal V)=h-\dim\mathcal V=h-(q+p)\qquad(\text{维数恒等式}),\qquad 0\le\delta\le\rho:=r_1-p .$$

@@ -74,9 +74,9 @@
 | B.28b | 分层参数 $\delta$：$h=q+p+\delta$，等号对应 $\delta=r_1-p$、不变排除 $\delta=0$、未决 $1\le\delta<r_1-p$ | [Paper proof] + [观察] | ✗ | 推导可 Lean；"未决=中间层"是问题定位 |
 | **B.29** | $p=1$、**任意** $r$：$q_{\min}=n-1$（两情形：B.22 或 不变性+可观测性矛盾）| [Paper proof] + 精确验证（597/593/589 全失败）| **✓ [Lean-conditional]**（同 B.27 的 `B27.lean` 内核；差异：行空间实例化与 $r_1=2$ 的界）|
 | B.30 | $\delta$ 三分（**修正后**）：$\delta=\rho$ 绝不可行（B.22）、$\delta=0$ 且 $q+p<n$ 绝不可行（B.28(3)）、$\delta=0$ 且 $q+p=n$ 可行（终阶）、中间层 **1107/1107 可行** | [Paper proof]（边界层）+ [精确验证]（中间层）| ✗ | 边界层可 Lean；中间层"可行"仍是经验 |
-| **B.31** | **可行性的必要条件**：$(5b)$ 且 $q+p<n$ ⟹ $1\le\delta<r_1-p$（统一 B.27/B.29）| [Paper proof] + 显式证书（锐利性）| ✗ | 可 Lean（两条边界层的排除 + 维数），【待办】|
-| **B.32** | **终端唯一区**：$r_1\le p+1\Rightarrow q_{\min}=n-p$（$p=1$ 即 B.29）| [Paper proof] + **385/385** | ✗ | 可 Lean（B.31 + 终阶构造），【待办】|
-| B.33 | 分层与铅笔尺寸：$\dim(V/S)=q+\delta-\rho$，约化铅笔 $(p+q)\times(q+\delta-\rho)$ | [Paper proof] | ✗ | 纯维数记账，可 Lean |
+| **B.31** | **可行性的必要条件**：$(5b)$ 且 $q+p<n$ ⟹ $1\le\delta<r_1-p$ | [Paper proof] + 显式证书 + 0 反例（3400 候选）| **✓ [Lean-conditional]**（`B31.logic`/`B31.necessary` 逻辑骨架、`B32.no_intermediate` 的算术；差在行空间推导与两层不可行性）|
+| **B.32** | **终端唯一区**：$r_1\le p+1\Rightarrow q_{\min}=n-p$（$p=1$ 即 B.29）| [Paper proof] + **385/385** | **✓ [Lean-conditional]**（`B32.terminal_only` + `B32.no_intermediate`；差在"次终端不可行"由 B.31 推出那一步）|
+| B.33 | 分层与铅笔尺寸：$\dim(V/S)=q+\delta-\rho$，约化铅笔 $(p+q)\times(q+\delta-\rho)$ | [Paper proof] | **✓ [Lean-conditional]**（`B33.dim_quotient` 商维数 + `B33.dim_arith` 算术）|
 | B.34 | 最窄中间层 $r_1=p+2$：$\delta=2$ 层 0/742（B.22）、$\delta=1$ 层 745/745 可行、$q_{\min}-q_0\in\{0,1,2\}$、$q_{\min}<n-p$ 745/745 | [精确验证] | ✗ | 经验结论，非定理 |
 | B.35 | 两阶段流程（几何筛选对 B.31 可靠、省 44% 谱检验）+ $\Delta$ 剖面与阶差初步数据 | [精确验证] | ✗ | 工程性+统计性结论 |
 | **B.27** | **Class I 的 $q_{\min}=n-1$（定理）**：$p=r=1$、$(c,A)$ 可观测、$1\le q\le n-2$ ⟹ 任何可容许 $\mathcal L$ 都失败；$q=n-1$ 可行 | [Paper proof] + **2454/2454** | **✓ [Lean-conditional]**（`B27.krylov_le`/`eq_top_of_krylov` 情形 B 的归纳与 $\mathcal V=\top$、`B27.no_caseB` 维数矛盾；情形 A 用 `B22` 的 `exists_root_of_pos_natDegree`）| 差在行空间实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"|

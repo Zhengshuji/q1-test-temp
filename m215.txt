@@ -1,0 +1,19 @@
+整理：B.31/B.32/B.33 的 Lean 内核 + 给专家的第二十二份简报（22_method_and_kernels）
+
+- **Lean 内核**（新增 `B31_32_33.lean`，**exit=0、0 error 0 warning**，6 条声明）：
+  * `B31.logic` / `B31.necessary`：$\delta\le\rho$ 且两个极端层都不可行 ⟹ 可行时 $1\le\delta<\rho$（逻辑骨架）；
+  * `B32.no_intermediate`：$\rho\le1$ 时无整数 $\delta$ 满足 $1\le\delta<\rho$（算术）；
+  * `B32.terminal_only`：次终端全不可行 + 终阶可行 ⟹ 最小可行阶 = 终阶（`IsLeast`）；
+  * `B33.dim_quotient`：$\dim(V/S)=\dim V-\dim S$（商维数）；
+  * `B33.dim_arith`：由 $\dim V=n-r_1$、$\dim S=n-h$、$h=q+p+\delta$、$r_1=p+\rho$ 得 $q+\delta-\rho$（算术）。
+  已登记 STATEMENT_MAP（**189 声明 / 70 文件 / 178 条目 / 0 问题**）；docs/02 的 B.31/B.32/B.33 均加
+  `[Lean-conditional]` 标记；覆盖表三行升级；**0 不一致**。
+- 新增 workspace/for_expert/22_method_and_kernels.md（120 行，自包含：0 日期、0 仓库路径），四段式：
+  Part I 机器检查清单（六条声明 + 仍为纸面的项及原因 + 两阶段流程结果 + Δ 剖面初步数据 + 三处 bug 记录）；
+  **Part II 三问**：阶差有界猜想的正确形式（只需 $\rho$ 还是要整个 $\Delta$ 剖面）、Δ 剖面控制变量实验的设计
+  （建议用分块对角 A 预设指标）、$q1$ 的最锐利形式（给定阶判"中间层里是否存在逐点单射的约化铅笔"）；
+  **Part III 三问关于方法**：图卡采样 vs 在 $\mathbb Q(\theta)[\lambda]$ 上符号计算、必查清单（$h$、$\dim\mathcal V$、$\delta$、
+  $\ker B=V$、构造出的子空间确实是核）、薄集上"多少证据算够"；
+  Part IV 两点：终阶命题的假设集应作为规范、B.22 与 B.28(3) 应作为独立引理前置。
+- 21 号简报归档；README 索引更新为 22。
+- 门：audit_layout 0、lean_statements 189/178/0、lean_coverage 71/75（0 不一致）、claims 313 条、attempts 169
