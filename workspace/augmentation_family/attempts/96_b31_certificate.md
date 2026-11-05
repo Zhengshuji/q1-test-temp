@@ -51,3 +51,25 @@
 - `proof/delta1_feasible/README.md`
 - `tools/verification/certificate_delta1.py`
 - `proof/lean_coverage.md`（B.31 行）
+
+## 专家 2026-11-05 的复核：B.31 通过，并给出更强的 **B.32** 与新公式 **B.33**
+
+**他确认**：B.31 正确（$q+p<n$ 在 $\delta=0$ 支是本质的）；B.29 是 B.31 的推论；中间层例子他**独立用有理算术复核**
+（秩、零空间、可观测性、极大子式 gcd = 1）；"almost always feasible" 只能当经验描述（**不能**说成 genericity 定理）；
+$q_{\min}$ 的纯几何刻画**不成立**（中间层条件必要但不充分，谱条件不能去掉）。
+
+**他的新定理 B.32**：$r_1\le p+1\Rightarrow q_{\min}=n-p$（"终端唯一区"）——
+$\rho:=r_1-p\le1$ ⟹ 中间层为空 ⟹ B.31 排除一切次终端 ⟹ 只剩终阶。$p=1$ 是它的特例（$r_1\le2=p+1$），
+于是 **B.29 成为 B.32 的推论** ✓。数值核验：$\rho\le1$ 的 **385/385** 实例 $q_{\min}=n-p$ ✓；
+$\rho\ge2$ 的 **812/812** 实例 $q_{\min}<n-p$ ✓。
+
+**他的新公式 B.33**：$\dim(V/S)=q+\delta-\rho$ ⟹ 约化铅笔尺寸 $(p+q)\times(q+\delta-\rho)$ ——
+分层的几何参数 $\delta$ 直接就是铅笔的列数偏移。
+
+**一个必须记录的 bug**：我先前把 $\delta$ 算成了 $\dim(\operatorname{row}(CA)\cap\mathcal V)$（**交维数**），
+与 $\delta$ 相差 $\dim\operatorname{row}(CA)$。用正确公式 $\delta=h-(q+p)$ 重扫后：**中间层 1107/1107 全可行**；
+"$\delta=0$ 层 0 可行"的样本其实是**等号层** $\delta=\rho$ ✓（结论方向未受影响，但标签错了，已在 B.30 更正）。
+
+**下一步（他的建议）**：先做 $r_1=p+2$、$\rho=2$、$\delta=1$ 这个最窄的中间层；
+并把问题**分成两阶段**：几何筛选（$\mathfrak S_{q,\delta}\ne\varnothing$？）与谱筛选（约化铅笔逐点满列秩）。
+他还给出 $q_{\min}$ 的精确刻画 (5.1) 与"先做几何维数、后做谱"的实施顺序。

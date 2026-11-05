@@ -230,6 +230,33 @@ $$h=q+p+\delta(\mathcal V),\qquad 0\le\delta\le r_1-p .$$
 
 *等级*：**[已证-纸面]**（$h=q+p+\delta$ 的推导）+ **[观察]**（"未决=中间层"是问题定位，不是定理）。
 
+**B.32（终端唯一区：$r_1\le p+1$ ⟹ $q_{\min}=n-p$；专家 2026-11-05 §3.1 给出）** 设 $(C,A)$ 可观测、
+$\operatorname{rank}[C;L_0]=p+r$、$r_1=\operatorname{rank}[CA;C]$，记 $\rho:=r_1-p$。若 $\rho\le1$（即 $r_1\le p+1$），则
+$$\boxed{q_{\min}=n-p .}$$
+
+*证明*：
+1. **无中间层**：由 B.28b，$0\le\delta\le\rho$；若 $\rho\le1$ 则不存在整数 $\delta$ 满足 $1\le\delta<\rho$，故中间层为空；
+2. **低于终阶不可行**：由 **B.31**（当 $q+p<n$），可行 ⟹ $1\le\delta<\rho$——与 1 矛盾；故 $q\le n-p-1$ 全部不可行；
+3. **终阶可行**（$q=n-p$、$d=0$、$\mathcal Z=0$）：取 $U$ 为 $\operatorname{row}L_0$ 的 $(n-p)$ 维扩张且 $U\cap\operatorname{row}C=0$
+   （存在，因 $\operatorname{rank}[C;L_0]=p+r$），令 $\mathcal L$ 以 $U$ 的基为行；则 $\operatorname{rank}[C;\mathcal L]=n$，
+   $(5a)$ 自动（行空间为整个 $\mathbb C^{1\times n}$）；$(5b)$：在 $T=[C;\mathcal L]$ 的坐标下化为
+   $\operatorname{rank}\begin{bmatrix}\lambda I_q-A_{22}\\ A_{12}\end{bmatrix}=q$ 对一切 $\lambda$，由 PBH 等价于 $(C,A)$ 可观测 ✓。
+故 $q_{\min}=n-p$。$\square$
+
+*推论*：
+* **$p=1$**：$r_1\le 2p=2=p+1$ ⟹ $\rho\le1$ ⟹ $q_{\min}=n-1$ ——**这正是 B.29**，于是 B.29 成为 B.32 的特例；
+* $\rho\le p$（因 $r_1\le 2p$），故 $\rho\ge2$ 需要 $p\ge2$ ✓；
+* **$\rho\le1$ 是"终端唯一"的充分条件**；$\rho\ge2$ 只是"可能有次终端可行"，不保证。
+*等级*：**[已证-纸面]**（专家给出，本项目复核；终端可行部分与 B.18b 一致）。
+
+**B.33（分层与约化铅笔尺寸的精确关系；专家 §5.2 给出）** 在 B.28/B.28b 的记号下，
+$$\dim(V/S)=\dim V-\dim S=(n-r_1)-(n-h)=h-r_1=q+\delta-\rho ,$$
+故商铅笔 $\overline N_{\mathcal Z}:V/S\to X/\mathcal Z$ 的尺寸是
+$$\boxed{(p+q)\times(q+\delta-\rho)} .$$
+*证明*：$\dim V=n-r_1$、$\dim S=n-h$（B.21）、$h=q+p+\delta$、$r_1=p+\rho$，相减即得。$\square$
+*意义*：分层的几何参数 $\delta$ **直接就是**约化铅笔的列数偏移——这把"几何筛选"与"谱检验"接在同一条公式上。
+*等级*：**[已证-纸面]**。
+
 **B.31（可行性的必要条件：$\delta$ 必须落在中间层）** 设 $(p,r)$ 任意、$\mathcal L$ 可容许、$q+p<n$（即低于终阶）。则
 $$\boxed{(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p ,}$$
 其中 $\delta(\mathcal V)=\dim\bigl(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V)\bigr)$、$\mathcal V=\mathcal Z^\perp$。
@@ -248,33 +275,23 @@ $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ ✓、$(5b)$ ✓）
 `tools/verification/certificate_delta1.py`。
 *等级*：**[已证-纸面]**（必要条件）+ **[精确验证]**（锐利性证书）。
 
-**B.30（$\delta$ 三分：两层绝不可行，中间层**几乎总可行**但可失败）** 在 B.28b 的记号下
-（$\delta=\dim(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V))$，$h=q+p+\delta$，$0\le\delta\le r_1-p$）：
+**B.30（$\delta$ 三分；2026-11-05 用**修正后的 $\delta$ 公式**重扫）** 在 B.28b 的记号下，
+$$\delta(\mathcal V)=h-\dim\mathcal V=h-(q+p)\qquad(\text{维数恒等式}),\qquad 0\le\delta\le\rho:=r_1-p .$$
 
 | 层 | 结论 | 依据 |
 |---|---|---|
-| $\delta=r_1-p$ | **绝不可行**（等号 $h=q+r_1$）| **B.22**（已证）|
-| $\delta=0$ | **绝不可行**（$\operatorname{row}(CA)\subseteq\mathcal V$ ⟹ $\mathcal V{A}\subseteq\mathcal V$ ⟹ 可观测性 ⟹ $n\le q+p$）| **B.28(3)**（已证，当 $q+p<n$）|
-| $1\le\delta<r_1-p$ | **几乎总可行**：**1060/1061 可行**，仅 1 例失败 | **[精确验证]**（不是定理）|
+| $\delta=\rho$ | **绝不可行**（等号 $h=q+r_1$）| **B.22**（已证）|
+| $\delta=0$ 且 $q+p<n$ | **绝不可行**（$\operatorname{row}(CA)\subseteq\mathcal V$ ⟹ $\mathcal VA\subseteq\mathcal V$ ⟹ 可观测性 ⟹ $n\le q+p$）| **B.28(3)**（已证）|
+| $\delta=0$ 且 $q+p=n$ | 可行（**终阶**，$\mathcal V=\mathbb C^{1\times n}$）| B.32 的终阶构造 |
+| $1\le\delta<\rho$ | **可行**（本次扫描 **1107/1107** 全可行）| **[精确验证]**（非定理）|
 
-*精确数据*（$n=6,7$，按 $(p,r,r_1)$ 分层）：
-
-| $p$ | $r$ | $r_1$ | $\delta=0$ | 中间层 |
-|---|---|---|---|---|
-| 2 | 1 | 4 | 0/387 | **386/387** |
-| 2 | 2 | 4 | 0/371 | **373/373** |
-| 3 | 1 | 6 | 0/192 | **744/744** |
-| 3 | 2 | 6 | —— | **542/542** |
-
-*含义*：
-1. 两个"边界层"**绝不可行**（已证）；中间层**绝大多数可行**，但**不是永远**——$(2,1,r_1=4)$ 上有 1 个失败样本，
-   与本项目早期在 $s$-分层下的发现（`attempts/78` 的"中间层可以失败"）一致；
-2. 因此可行侧是"大的一侧"，失败在中间层里是**薄集**；
-3. $p=1$ 时 $r_1\le 2p=2$ ⟹ $r_1-p\le1$ ⟹ **无中间层** ⟹ 只剩两个绝不可行的层 ⟹ $q_{\min}=n-1$（B.29）——
-   这就是 Class I 极端的**结构性原因**（也回答了专家 §3.3）。
-4. $p\ge2$ 时中间层存在且几乎总可行 ⟹ $q_{\min}$ 由"最早能取到中间层的阶"决定；$(2,2)$ 上阶差 $0$ 或 $1$（600 实例）。
-*等级*：前两行 **[已证-纸面]**；第三行 **[精确验证 1060/1061]**（`delta_scan_22.py`、`delta_general.py`、`qmin_22.py`）。
-*猜想（修正版）*：中间层的失败集是**真代数子集**（薄），即在中间层里"泛型可行"。
+*修正记录（2026-11-05）*：先前脚本把 $\delta$ 算成了 $\dim(\operatorname{row}(CA)\cap\mathcal V)$（**交维数**），与 $\delta$ 相差
+$\dim\operatorname{row}(CA)$；用正确公式 $\delta=h-(q+p)$ 重扫后上表才正确（此前"$\delta=0$ 层 0 可行"的样本其实是 $\delta=\rho$ 的等号层 ✓，
+结论方向未受影响）。
+*精确数据*（$n=6,7$；记 $\rho=r_1-p$）：$(p,r,r_1)=(2,1,4)$：$\delta=0$ 216 全可行（**均终阶**）、$\delta=\rho$ 216 全不可行、中间层 216 全可行；
+$(2,2,4)$：192 / 192（不可行）/ 192；$(3,1,6)$：208 / 107（不可行）/ 416；$(3,2,6)$：196 / — / 283。
+**B.32 的核验**：$\rho\le1$ 的 385 个实例**全部** $q_{\min}=n-p$ ✓；$\rho\ge2$ 的 812 个实例**全部** $q_{\min}<n-p$ ✓。
+*等级*：前两行 **[已证-纸面]**；第三行由 B.32 的终阶构造；第四行 **[精确验证 1107/1107]**（`delta_fixed.py`）。
 
 **B.29（$p=1$、**任意** $r$：$q_{\min}=n-1$）** 设 $p=1$（$C=c^{\mathsf T}$）、$r\ge1$、$\operatorname{rank}[C;L_0]=1+r$、
 $(c,A)$ 可观测、$\mathcal L$ 可容许。则对一切 $1\le q\le n-2$，$(5b)$ 失败；$q=n-1$ 可行。故
