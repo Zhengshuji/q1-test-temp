@@ -174,22 +174,29 @@ $$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_
 *等级*：**[已证-纸面]** $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
 `tools/verification/b23_factorization_rank.py`）。
 
-**B.24（B.23 的显式化：失败 $\iff$ 某个"$V$ 上被 $\mathcal L$ 看见的向量"是 $K_1$ 的特征向量）** 在 B.23 的记号下，
-$$\ker P(\lambda)=\bigl\{(u,0):\ (\lambda I_q-K_1)u=0\bigr\}=\ker(\lambda I_q-K_1)\oplus\{0\},$$
-而 $\operatorname{im}H_0=\{(\mathcal Lx,Bx):x\in\mathbb C^n\}$，故
-$$\ker P(\lambda)\cap\operatorname{im}H_0\ne0
-\iff\exists x:\ Bx=0,\ \mathcal Lx\ne0,\ (\lambda I_q-K_1)\mathcal Lx=0 .$$
-由 $\ker B=(\operatorname{row}B)^\perp=(\operatorname{row}[CA;C])^\perp=\ker[C;CA]=V$，得
-$$\boxed{(5b)\ \text{失败}\iff\exists x\in V,\ \lambda:\ \mathcal Lx\ne0\ \text{且}\ K_1\mathcal Lx=\lambda\mathcal Lx .}$$
-即：**$\mathcal LV$ 含有 $K_1$ 的（非零）特征向量**。这与 B.12 的形式相同，只是把 $\Lambda$ 换成了**显式**的 $q\times q$ 矩阵 $K_1$
-（由 $\mathcal LA=K_1\mathcal L+K_2B$ 定义，等价于 B.12 的 $\Lambda$）。
+**B.24（内蕴形式：偏算子 $\Phi$ 的特征向量；专家 2026-11-05 §2.1 的改进）** 设 $\mathcal L$ 满足 $(5a)$、
+$\operatorname{rank}\mathcal L=q$，$W:=\mathcal LV\subseteq\mathbb C^q$。定义**偏算子**
+$$\Phi:W\longrightarrow\mathbb C^q,\qquad \Phi(\mathcal Lx):=\mathcal LAx\quad(x\in V).$$
+则
 
-*证明*：$\ker P(\lambda)$ 的直接计算 + $\ker B=V$；再与 B.23 的秩公式合并。$\square$
+1. **$\Phi$ 良定义**：若 $\mathcal Lx_1=\mathcal Lx_2$（$x_i\in V$），则 $s=x_1-x_2\in S=V\cap\ker\mathcal L$；由 $(5a)$ 的因子化
+   $\mathcal LA=K_1\mathcal L+K_2B$ 得 $\mathcal LAs=K_1\mathcal Ls+K_2Bs=0$，故 $\mathcal LAx_1=\mathcal LAx_2$。
+2. **$\Phi=K_1|_W$**（对任何因子化）：$K_1$ 的选取只影响它在 $W$ 外的延拓，**在 $W$ 上的限制唯一**。
+3. **判据**：
+$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{span}\{u\}}$$
+4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
 
-*等级*：**[已证-纸面]** $+$ **[精确验证]**（B.23 的 8128/8128 覆盖了因子化与秩公式；本条的 $\ker P$ 计算是初等的）。
-*意义*：$\mathcal LV$ 的维数是 $\dim V-s=h-2$（用 B.21 的 $s=n-h$），所以谱条件变成
-$$\text{存在一个 } (h-2)\text{ 维子空间}\ \mathcal LV\subseteq\mathbb C^q\ \text{避开}\ K_1\ \text{的全部特征向量},$$
-而 $K_1$ 与 $\mathcal LV$ **都来自同一个** $\mathcal L$——耦合就在这里。
+*证明*：1、2 见上；3 由 B.23 的秩公式（$\ker P(\lambda)=\ker(\lambda I_q-K_1)\oplus\{0\}$、$\ker B=V$）得
+$\ker P\cap\operatorname{im}H_0\ne0\iff\exists x\in V:\ \mathcal Lx\ne0,\ K_1\mathcal Lx=\lambda\mathcal Lx$；4 用 B.21 的 $s=n-h$。$\square$
+
+*为何这是最终形式*：$h<q+r_1$ 时 $H_0$ 不满行秩、$K_1$ **不唯一**，但判据只涉及 $K_1|_W$，故与选取无关 ✓。
+*注（"一般位置可避开"需要修正，专家 §2.2）*：单个矩阵不一定只有有限条特征向量**直线**——特征空间维数 $\ge2$ 时含无穷多方向；
+且 $k$ 维子空间与固定 $g$ 维特征空间必有正维交当 $k+g>q$。故"维数不禁止"只在特征空间都小（如单谱）时成立。
+*等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（把 $\Phi$ 具体算成矩形铅笔 $D-\lambda U$，其极大子式 gcd 有正次数
+$\iff$ $(5b)$ 失败，与 B.12 判据完全一致；`tools/verification/partial_operator.py`）。
+*关于"不变子空间"（专家 §4 方向 A 的诊断）*：一维不变子空间 $\langle u\rangle$（$\Phi(u)\in\langle u\rangle$）**就是**失败条件本身，
+故"存在非零不变子空间"与失败**等价**（高维不变子空间也给出特征向量）。测试"整个 $W$ 不变"（$\Phi(W)\subseteq W$）：
+$2187/3453$ 的样本成立（那些样本必然失败），其余 1266 个**不**成立——所以不能指望"$W$ 整体不变"这条强形式。
 
 **B.22（等号障碍：$h=q+r_1$ 时 $(5b)$ 必失败；专家 2026-11-05 给出证明）** 设 $\mathcal L$ 满足 $(5a)$、
 $\operatorname{rank}\mathcal L=q\ge1$、$h=\operatorname{rank}[\mathcal L;CA;C]=q+r_1$，其中 $r_1=\operatorname{rank}[CA;C]$。则
@@ -1014,7 +1021,7 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
    于是 $P_z=\lambda x_n+(\text{次数}\le n-3\text{ 的项})$ 的次数**恰为** $n-2\ge1$；
    而 $\mathbb C$ 上正次数多项式必有根（代数基本定理），故 $P_z$ 有零点，即 $z\in\operatorname{im}\psi$。
    由 1、2、3 得：**$d=1$ 阶的每个可容许候选都违反 $(5b)$**（$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败）——准确说法不是"每个 $K$ 中的直线都可容许"（$K\cap V$ 内的直线被第 1 条排除），也不是"整族 $\mathcal Z$ 都失败"；
-   结合 B.18b 得 **$q_{\min}=n-1$**（$d\le1$ 的各阶 + 终阶，$p=r=1$）。
+   结合 B.18b 得 **$d\le1$ 的两个阶**各自的结论**（$d=0$ 可行、$d=1$ 必失败）。**注意（专家 2026-11-05 §6）**：这**不等于** $q_{\min}=n-1$——$d\ge2$ 对应**更小**的 $q$，而且"加行保持可容许性与 $(5a)$"没有单调性、不能自动归约；故 $q_{\min}=n-1$ 只能作为**猜想**（附精确验证证据）。
 
 *证据（第 3 条）*：伴矩阵实例 $n=5,6,7$ 的 $821$ 个 $z\in K$（$z_2\ne0$）样本**全部**落在 $\operatorname{im}\psi$ 中；
 同时 $z\in V$ 的 $77$ 个样本**全部**不可容许（与第 1 条一致）、$z_2\ne0$ 的 $821$ 个**全部**可容许（与第 2 条一致）。
