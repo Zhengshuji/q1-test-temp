@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D73 | 专家审稿修订：B.8a/B.8b 拆分、等号未证、标签制、公理审计 | 完成 | `docs/02`、`attempts/88`、`tools/verification/equality_case.py`、`tools/lean/MyProof/AxiomAudit.lean` |
 | D72 | `Logic.lean`：B.11d/B.18e 的逻辑骨架（exit=0）| 完成 | `tools/lean/MyProof/Logic.lean`、`attempts/87` |
 | D71 | `Dims.lean`：B.11c/B.18c 的记账内核（exit=0）| 完成 | `tools/lean/MyProof/Dims.lean`、`attempts/87` |
 | D70 | 三条核心判据的 Lean 内核（`Criterion.lean`）| 完成 | `tools/lean/MyProof/Criterion.lean`、`attempts/87` |

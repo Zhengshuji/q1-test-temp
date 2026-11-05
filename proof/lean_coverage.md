@@ -21,6 +21,21 @@
 
 ---
 
+## 标签约定（2026-11-05 按专家 §Q5 采纳）
+
+| 标签 | 含义 |
+|---|---|
+| **`[Lean-verified]`** | 陈述在 Lean 中由定义与已证结果完整证明（仅依赖 `propext`、`Classical.choice`、`Quot.sound`）。|
+| **`[Lean-conditional]`** | Lean 只验证**推理**，一个或多个实质数学假设仍未证（原称 `[Lean 内核]`，已改名以免歧义）。|
+| **`[Paper proof]`** | 完整纸面证明，未形式化。|
+| **`[Exact verification n/N]`** | 有限实例上的精确算术检查（只能证伪）。|
+| **`[Experimental]`** | 数值/随机证据，不能当证据。|
+
+公理审计（2026-11-05）：`PsiImage`、`Criterion`、`Dims`、`Logic` 四个文件的 13 条中心声明
+经 `#print axioms` 检查，均只依赖 `propext`、`Classical.choice`、`Quot.sound`，**无 `sorryAx`**。
+
+---
+
 ## 1. 清单（按 docs/02 的编号）
 
 "未 Lean 的原因"用六个码：
@@ -46,7 +61,8 @@
 | B.5 | 循环向量判据 | [已证] | **✓** | `CyclicVector.isCyclic_iff`、`cyclic_iff_no_left_eigen`、`not_cyclic_of_left_eigen`、`exists_left_eigen_of_not_cyclic`（双向）$+$ `CyclicStructural.b5_five_b_fails_imp_not_cyclic`、`b5_converse` |
 | B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
-| B.8 | $(5b)$ 的离散等价（$\sum\varepsilon=\operatorname{rank}\mathcal L$）| [已证-纸面] + 精确 | ✗ | (β)：要 Smith 标准形 / 初等因子赋值 |
+| B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
+| B.8b | 观测器指标恒等式 $h=\sum\varepsilon_i+d_{\rm fin}$（**条件性**：需无右指标、无无穷初等因子）| [Paper proof]，条件性 | ✗ | 同上；2026-11-05 按专家 §Q3 修正为条件命题 |
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
 | B.10 | 谱障碍的定域（$\lambda\notin\operatorname{spec}\Lambda$）| [已证-纸面] + [精确验证 3/3] | ✗ | (β)：要 $\mathbb C[\lambda]$ 上矩阵秩与 $D(\lambda)$ 的可逆性（多项式矩阵层）|
@@ -71,15 +87,15 @@
 | K.2 | $m=4,\ \ell\ge2$：必有可分解元（二次型零点）| [已证-纸面] + 精确 20/20 | **✓（内核）** | `Isotropy.K2_isotropic`（限制到 $\ge2$ 维仍各向同性）、`exists_ne_zero_quadraticMap_eq_zero`；"Klein 二次型 $=0\iff$ 可分解"未形式化 |
 | K.3 | $\ell\ge N-(2m-4)$：射影维数计数 | [已证-纸面] | ✗ | (δ)：射影维数定理（只给**复**交点，实点需另证）|
 | B.10b | 谱失败轨迹在**层内**闭（$\Lambda$ 正则 + 固定 $(\rho,h)$ 层）| [已证-纸面]（紧合性）| ✗ | (δ)：需要 $\mathbb P^1$ 紧合性与层上正则选取的代数几何语言；Mathlib 无 proper morphism/closed-map 的代数几何层 |
-| B.11c | 计数恒等式 $h=s_0+q-\dim(R\cap S)$ 与 Type I 判据 | [已证-纸面] + 精确验证 | **✓ [Lean 内核]** | `Dims.b11c_modular` + `Dims.b11c_add`（模格恒等式 + 维数相加）；差在 $h,s_0$ 的矩阵实例化 |
+| B.11c | 计数恒等式 $h=s_0+q-\dim(R\cap S)$ 与 Type I 判据 | [已证-纸面] + 精确验证 | **✓ [Lean-conditional]** | `Dims.b11c_modular` + `Dims.b11c_add`（模格恒等式 + 维数相加）；差在 $h,s_0$ 的矩阵实例化 |
 
 | B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | ✗ | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
 | G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
 | B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
 | B.13b | 比例性轨迹余维 $\varepsilon$ 与必要条件 $q-r+\varepsilon\le n-r_1-1$ | [已证-纸面] + 四实例核验 | ✗ | (δ)：同上；四实例的比例性核验是脚本（`attempts/60`）|
-| B.11d | CSS 归约：CSS 下 $\exists(5a)\wedge(5b)\iff\exists(5a)\wedge$计数侧 | [已证-纸面] | **✓ [Lean 内核]** | `Logic.b11d_css`（逻辑骨架）+ `Logic.typeI_kills`（Type I 的算术内核）；差在 $\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$ 的矩阵秩不等式 |
+| B.11d | CSS 归约：CSS 下 $\exists(5a)\wedge(5b)\iff\exists(5a)\wedge$计数侧 | [已证-纸面] | **✓ [Lean-conditional]** | `Logic.b11d_css`（逻辑骨架）+ `Logic.typeI_kills`（Type I 的算术内核）；差在 $\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$ 的矩阵秩不等式 |
 
-| B.13c | 失败的精确判据 $\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + 6 个显式证书 | **✓ [Lean 内核]** | `Criterion.b13c_factor`（因子化恒等式）；差在 $x\notin\mathcal Z\iff\mathcal Lx\ne0$ 与全称量词的组装 |
+| B.13c | 失败的精确判据 $\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + 6 个显式证书 | **✓ [Lean-conditional]** | `Criterion.b13c_factor`（因子化恒等式）；差在 $x\notin\mathcal Z\iff\mathcal Lx\ne0$ 与全称量词的组装 |
 
 | B.13d | $\varepsilon=0$ 三情形刻画（$\iff$ 纯秩条件）| [已证-纸面] + 5983/5983 | ✗ | (β)：可 Lean（线性代数），【待办】|
 | B.13e | 单-$\lambda$ 覆盖证书：$\exists\lambda:(\lambda I-A)V=K\Rightarrow$ 整族不可行（除有限例外）| [已证-纸面] + 探针族 10 点核验 | ✗ | (β)：可 Lean（线性同构 + 反证），【待办】|
@@ -87,17 +103,17 @@
 | B.14 | 可解类 (T*)：$\operatorname{rank}(P_K(\lambda I-A)B_V)=\dim V\ \forall\lambda\Rightarrow$ 各阶谱可行 | [已证-纸面] + 56/595 覆盖、56/56 有见证 | ✗ | (β)：可 Lean（(T*) ⇒ 无掉秩，一行反证），【待办】|
 | B.15 | 阶差无界：$k$ 个同型副本的直和把阶差乘 $k$ | [已证-纸面] + [**Lean 内核**] (`LemmaA.exists_witness_not_mem` 避免性；`LemmaB.finrank_range_prodMap` 秩可加) + $k=1,2,3$ 精确核验 | ✓ | **差异**：Lean 证的是两个抽象核（满射+交集为零 ⟹ 见证；直和映射的秩可加），分块直和/矩阵 `fromBlocks` 的实例化是纸面 |
 | B.16 | 分层判据（按 $s=\dim(V\cap\mathcal Z)=\dim V-\operatorname{rank}(J_{\mathcal Z}|_V)$ 分三层）| [已证-纸面] + $s{=}0$ 层 402/402 | ✗ | (β)：可 Lean（层上核判据），【待办】|
-| B.16b | 中间层结构限制 $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$；"铅笔不满列秩 $\ne$ 失败"的显式反例 | [已证-纸面]（条件）+ [精确验证]（反例）| **✓ [Lean 内核]** | `Criterion.b16b_mapsTo`（抽象映射层面；矩阵实例化见 RowSpace）；反例部分是实例 |
+| B.16b | 中间层结构限制 $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$；"铅笔不满列秩 $\ne$ 失败"的显式反例 | [已证-纸面]（条件）+ [精确验证]（反例）| **✓ [Lean-conditional]** | `Criterion.b16b_mapsTo`（抽象映射层面；矩阵实例化见 RowSpace）；反例部分是实例 |
 
-| B.17 | 永久核 + 商铅笔判据 | [已证-纸面] + 1513/1513 | **✓ [Lean 内核]** | `Criterion.permanent_kernel`（永久核）+ `Criterion.ker_eq_iff`（判据的核形式）；差在"诱导映射 $W/S\to W$ 单射"的商空间表述 |
+| B.17 | 永久核 + 商铅笔判据 | [已证-纸面] + 1513/1513 | **✓ [Lean-conditional]** | `Criterion.permanent_kernel`（永久核）+ `Criterion.ker_eq_iff`（判据的核形式）；差在"诱导映射 $W/S\to W$ 单射"的商空间表述 |
 
 | B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | ✗ | (β)：可 Lean（维数记账），【待办】|
 | B.18b | $p=r=1$ 终阶（$q=n-1$，$d=0$）必然可行 | [已证-纸面] + 589/589 | ✗ | (β)：可 Lean（"$\ker c$ 无特征向量" + 秩），【待办】|
-| B.18c | $p=r=1$ 的坏像落在 $\ker c$ 内；$d=1$ 判据 = 像包含 | [已证-纸面] + 229/229 + 240 样本 | **✓ [Lean 内核]** | `Dims.b18c_annihilate`（第 1 条）；差在 $\operatorname{im}\psi\subseteq\ker c$ 的集合表述与"$z\in\operatorname{im}\psi$"判据 |
+| B.18c | $p=r=1$ 的坏像落在 $\ker c$ 内；$d=1$ 判据 = 像包含 | [已证-纸面] + 229/229 + 240 样本 | **✓ [Lean-conditional]** | `Dims.b18c_annihilate`（第 1 条）；差在 $\operatorname{im}\psi\subseteq\ker c$ 的集合表述与"$z\in\operatorname{im}\psi$"判据 |
 
-| B.18d | 循环坐标下 $\operatorname{im}\psi$ 的精确刻画（$w\in\operatorname{im}\psi\iff P_w$ 不是非零常数）| [已证-纸面] + 300/300 | **✓ [Lean 内核]** | `PsiImage.recX_natDegree_and_ne`、`natDegree_X_mul_add_of_lt`、`exists_root_of_natDegree_eq_two`；差在 $P_w$ 的显式组装 |
+| B.18d | 循环坐标下 $\operatorname{im}\psi$ 的精确刻画（$w\in\operatorname{im}\psi\iff P_w$ 不是非零常数）| [已证-纸面] + 300/300 | **✓ [Lean-conditional]** | `PsiImage.recX_natDegree_and_ne`、`natDegree_X_mul_add_of_lt`、`exists_root_of_natDegree_eq_two`；差在 $P_w$ 的显式组装 |
 
-| B.18e | $d=1$ 三分解：$z\in V$ 不可容许（已证）、$z_2\ne0$ 自动可容许（已证）、$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$（已证）| [已证-纸面] + **412/412** | ✓ [Lean 内核] PsiImage.recX_natDegree_and_ne / natDegree_X_mul_add_of_lt / exists_root_of_natDegree_eq_two | 差在 $P_w$ 的显式组装（纸面 + 412/412）；另 `Logic.b18e_family` 给出整族不可行的逻辑骨架 |
+| B.18e | $d=1$ 三分解：$z\in V$ 不可容许（已证）、$z_2\ne0$ 自动可容许（已证）、$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$（已证）| [已证-纸面] + **412/412** | ✓ [Lean-conditional] PsiImage.recX_natDegree_and_ne / natDegree_X_mul_add_of_lt / exists_root_of_natDegree_eq_two | 差在 $P_w$ 的显式组装（纸面 + 412/412）；另 `Logic.b18e_family` 给出整族不可行的逻辑骨架 |
 
 
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |

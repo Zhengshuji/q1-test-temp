@@ -63,7 +63,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 位置：[proof/pencil_equivalence/](../proof/pencil_equivalence/README.md)。
 
 **B.2（顶层）** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测**。
-*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$；秩恒为 $d$ $\iff$ 不存在 $\ker D_W$ 里的特征向量 $\iff$ PBH $\iff$ 可观测。**等级**：[已证]（**完整证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)）$+$ **[Lean 内核]**（`PBH.pbh_iff` = 第三步 PBH；`PBH.Observable` = 可观测性定义。**差异**：分块形式已有**逐点版**（`B2Block.block_on_J`/`block_on_W`）；未做的是"组装成矩阵 + 接秩条件"的建模）。
+*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$；秩恒为 $d$ $\iff$ 不存在 $\ker D_W$ 里的特征向量 $\iff$ PBH $\iff$ 可观测。**等级**：[已证]（**完整证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)）$+$ **[Lean-conditional]**（`PBH.pbh_iff` = 第三步 PBH；`PBH.Observable` = 可观测性定义。**差异**：分块形式已有**逐点版**（`B2Block.block_on_J`/`block_on_W`）；未做的是"组装成矩阵 + 接秩条件"的建模）。
 位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
 
 **B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。
@@ -76,7 +76,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 
 **B.5（$c_0=1$、$\rho=d$：循环向量判据）** 设 $c_0=1$（$S=\operatorname{span}\{j_0\}\subseteq\mathcal J$），$W$ 为 $\mathcal J$ 的补、$\mathcal V=\operatorname{span}\{j_0\}\oplus W$（此时 $(5a)$ 自动）。记 $T_W$ 为 $A$ 沿 $\mathcal J$ 的压缩、$v_W=\pi_W(j_0A)$。则
 $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向量}\quad(\operatorname{rank}[v_W;v_WT_W;\dots;v_WT_W^{d-1}]=d).$$
-*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证] $+$ **[Lean 内核]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` + `exists_left_eigen_of_not_cyclic` = **双向**；`CyclicStructural.b5_five_b_fails_imp_not_cyclic` = **$(5b)$ 秩降 $\Rightarrow$ $v_W$ 不循环**（经 `ProjW` 的桥梁与 `exists_functional_of_rank_drop`））。**双向都已 Lean**：`b5_five_b_fails_imp_not_cyclic`（$(5b)$ 失败 $\Rightarrow$ 不循环）$+$ `b5_converse`（不循环 $\Rightarrow$ 存在 $\lambda$ 使秩降）。"循环"写成 $\operatorname{span}\{T_W^kv_W\}=W$，秩形式由 $\alpha$ 桥翻译）。
+*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证] $+$ **[Lean-conditional]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` + `exists_left_eigen_of_not_cyclic` = **双向**；`CyclicStructural.b5_five_b_fails_imp_not_cyclic` = **$(5b)$ 秩降 $\Rightarrow$ $v_W$ 不循环**（经 `ProjW` 的桥梁与 `exists_functional_of_rank_drop`））。**双向都已 Lean**：`b5_five_b_fails_imp_not_cyclic`（$(5b)$ 失败 $\Rightarrow$ 不循环）$+$ `b5_converse`（不循环 $\Rightarrow$ 存在 $\lambda$ 使秩降）。"循环"写成 $\operatorname{span}\{T_W^kv_W\}=W$，秩形式由 $\alpha$ 桥翻译）。
 位置：[proof/cyclic_vector_criterion/](../proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）。
 
 ---
@@ -87,7 +87,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 $v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后归纳。
 **表述要点（专家 2026-11-04 §1）**：结论应写成"右零模由常值向量在 $\mathbb C[\lambda]$ 上**生成**"：
 取常值零空间的**向量空间基**即得该模的多项式基，故右最小指标全为 0（这一步正是"模是常值零空间的多项式扩张"）。
-**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronCoeff.kron_coeff_chain_strong`：系数方程的倒向归纳；`KronCoeff.kron_coeff_mem_N`：系数全在 $N$ 里。**差异**：多项式←→系数序列的翻译、以及"右零模有常值基 ⟹ 右最小指标为 0"的 Kronecker 步骤在纸面，未 Lean 化）$+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
+**等级**：[已证-纸面] $+$ **[Lean-conditional]**（`KronCoeff.kron_coeff_chain_strong`：系数方程的倒向归纳；`KronCoeff.kron_coeff_mem_N`：系数全在 $N$ 里。**差异**：多项式←→系数序列的翻译、以及"右零模有常值基 ⟹ 右最小指标为 0"的 Kronecker 步骤在纸面，未 Lean 化）$+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
 位置：[proof/kron_null_module/](../proof/kron_null_module/README.md)。
 **注意**：这是一般铅笔理论中"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见 [proof/refuted R18](../proof/refuted/README.md)）的**对照**——
 这里用的是 $Q_L$ 的**分块结构 + $(5a)$**，不是 $(5b)$。
@@ -113,35 +113,32 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
    其赋值之和 $=h-q$ ⟹ 每个赋值恰为 $1$。
 
 故无穷初等因子全为 1 次、总次数 $d_\infty=h-q=h-\operatorname{rank}\mathcal L$。$\square$
-**等级**：[已证-纸面] $+$ **[Lean 内核]**（`KronFactor.kron_block_factor`：分解恒等式 $LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$，仍用于第 2 步起点的写法；**差异**：行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
+**等级**：[已证-纸面] $+$ **[Lean-conditional]**（`KronFactor.kron_block_factor`：分解恒等式 $LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$，仍用于第 2 步起点的写法；**差异**：行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
 位置：[proof/t4b_infinite_divisors/](../proof/t4b_infinite_divisors/README.md)。
 **注意**：$d_\infty$ 必须按反转铅笔不变因子在 $\mu=0$ 的**阶**算，不能用多项式总次数（[proof/refuted R20](../proof/refuted/README.md)）。
 **推论（必要性屏障）**：若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$
 （左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
 **惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
-**B.8（$(5b)$ 的离散等价）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则
-$$(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}L ,$$
-其中 $\varepsilon_j$ 是 $Q_L$ 的**左**最小指标，$d_{\rm fin}$ 是有限初等因子的总次数。
-即：**谱条件等价于左最小指标之和 $=$ 增广矩阵的秩**（不再量化 $\lambda$）。
-*证明*：$(5b)\iff$ 无有限初等因子 $\iff d_{\rm fin}=0$。
-**指标恒等式的来源（2026-11-04 按专家 §3 的要求补全；不再只写"标准恒等式"）**：
-对 $m\times n$ 的**矩形**铅笔，Kronecker 标准形把 $Q_L$ **严格等价**地分解为四类块之和
-（存在性见 Gantmacher, *Theory of Matrices* II, Ch. XII；Kailath, *Linear Systems* §6.5）：
-右奇异块 $L_{\varepsilon}$（$(\varepsilon)\times(\varepsilon+1)$，秩 $\varepsilon$）、左奇异块 $L_{\eta}^{\mathsf T}$
-（$(\eta+1)\times\eta$，秩 $\eta$）、有限正则块（$k\times k$，秩 $k$）、无穷块（$k\times k$，秩 $k$）。
-秩在严格等价下不变且按块可加，故
-$$h=\sum_i\eta_i+\sum_j\varepsilon_j+\sum_{\text{有限块}}k+\sum_{\text{无穷块}}k
-=\sum_i\eta_i+\sum_j\varepsilon_j+d_{\rm fin}+d_\infty .$$
-（$d_{\rm fin}$、$d_\infty$ 分别是有限、无穷初等因子的**总次数**，等于对应块尺寸之和；右/左最小指标就是奇异块的尺寸。）
-代入 B.6（$\sum\eta=0$）与 B.7（$d_\infty=h-\operatorname{rank}L$）得
-$\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$，故 $d_{\rm fin}=0\iff\sum\varepsilon=\operatorname{rank}L$。$\square$
-**等级**：[已证-纸面]（B.6 + B.7 + 上面按块的秩计数）$+$ **[精确验证]**（`proof/t4b_infinite_divisors/verify.py`
-的四条恒等式里已包含等价的两侧）。
-**意义**：配合 [proof/descriptor_reduction](../proof/descriptor_reduction/README.md)，
-左最小指标 $=$ descriptor 系统 $(-E,-EX^{\mathsf T},B)$ 的可控性指标 ⟹
-**$(5b)$ 是一个关于可控性指标之和的离散条件**。
-位置：[literature/notes/FERNANDO_2026_BEYOND_DL.md](../literature/notes/FERNANDO_2026_BEYOND_DL.md) §4。
+**B.8a（Smith 判据；(5b) $\iff$ 无有限初等因子）** 设 $L$ 满足 $(5a)$、$h=\operatorname{rank}[L;CA;C]$。则
+$$(5b)\iff d_{\rm fin}=0,$$
+其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。
+*证明*：设 Smith 形的非零不变因子为 $d_1,\dots,d_h$。在有限 $\lambda_0$ 处秩跌破 $h$，当且仅当某个 $d_i(\lambda_0)=0$；
+$\mathbb C$ 上非常数多项式必有根，故"$\operatorname{rank}Q(\lambda)=h$ 对一切 $\lambda\in\mathbb C$"$\iff$ 每个 $d_i$ 是非零常数
+$\iff d_{\rm fin}=0$。$\square$
+*等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
+
+**B.8b（观测器特有的指标恒等式；**条件性**）** 在 B.8a 的记号下，若再假设 $Q_L$ 的 Kronecker 形中
+**无右最小指标、无无穷初等因子**，则 $h=\sum_i\varepsilon_i+d_{\rm fin}$，从而 $d_{\rm fin}=0\iff\sum_i\varepsilon_i=h$。
+*证明*：Kronecker 形下 $h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty$（一般恒等式）；两项为零即得。$\square$
+*更正（2026-11-05，专家 §Q3）*：此前把上式当作**一般**矩形铅笔的恒等式是**错误**的。反例：$P(\lambda)=[\lambda\ \ 1]$ 有
+$h=1$、唯一的**右**最小指标 $\eta_1=1$、无左指标、无有限初等因子，而 $\sum\varepsilon+d_{\rm fin}=0\ne h$；
+$P(\lambda)=[1]$ 亦显示 $d_\infty$ 不可省。正确的一般恒等式为
+$$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
+m=\sum_i\varepsilon_i+\sum_j(\eta_j+1)+d_{\rm fin}+d_\infty,\qquad
+n=\sum_i(\varepsilon_i+1)+\sum_j\eta_j+d_{\rm fin}+d_\infty .$$
+故 **B.8b 的"无右指标、无无穷初等因子"两条必须在该处显式成立**，而本项目的观测器铅笔是否自动满足它们
+**尚未被证明**——这是当前纸面层最重要的缺口（专家 2026-11-05 判定为最需修复之处）。
 
 **B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=[\lambda\mathcal L-\mathcal LA;CA;C]$ 有 $2p-r_1$ 个零左指标，非零左指标个数为 $q+r_1-h$；因此
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
@@ -159,8 +156,15 @@ $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
    故零指标恰 $2p-r_1$ 个。
 4. **非零指标个数** $=(q+2p-h)-(2p-r_1)=q+r_1-h$。一致性检查：$h\ge r_1$（行堆叠）与
    $h\le q+r_1$（$(5a)$ 给 $\operatorname{row}\mathcal LA\subseteq\operatorname{row}H$），故该数非负。
-5. 若 $h\ge q+r_1$ 则无非零左指标，$\sum\varepsilon=0$，由 B.8 得 $d_{\rm fin}=s>0$，$(5b)$ 失败。$\square$
-*等级*：**[已证-纸面]** + **[精确验证 56/56]**（`verify.py`）$+$ **[精确验证 698/698]**（第二实现）。
+5. **两种情形必须分开（2026-11-05 按专家 §Q1(a)/§Q3 修订）**：
+   * $h>q+r_1$：无非零左指标，$\sum\varepsilon=0$；而行数给出 $\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1<h$，
+     故 $(5b)$ 不可能 ✓（**不需要** B.8）。
+   * $h=q+r_1$：仍无非零左指标（$\sum\varepsilon=0$），但行数界退化为 $\operatorname{rank}Q\le h$，**不能**排除 $(5b)$。
+     在**正确**的 Kronecker 恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$（B.8b）下只能推出
+     $\sum_j\eta_j+d_{\rm fin}+d_\infty=h>0$——这只在额外假设 $\sum_j\eta_j+d_\infty=0$ 时才给出 $d_{\rm fin}>0$。
+     **故等号情形在当前纸面层是未证的**；精确证据为 $22\,877$ 个 $h=q+r_1$ 可容许样本上 $(5b)$ 全部失败
+     （`tools/verification/equality_case.py`），但这不是证明。$\square$
+*等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **未证**（条件于 $\sum\eta_j+d_\infty=0$，见第 5 步）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
 *位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
 
 **B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则
@@ -198,21 +202,30 @@ $\subseteq S$）得 $\dim(R\cap S)\ge r$，故 $h\le s_0+q-r$。$\square$
 $h\le s_0+q-r<q+r_1$，即**不存在** Type I——计数障碍在该阶不可能触发，与 $\mathcal L$ 无关。
 *推论 3（Type I 的唯一可能情形）*：由推论 1–2，Type I 只在 $s_0=r_1+r$ 时可能，此时
 $\text{Type I}\iff\dim(R\cap S)=r\iff R\cap S=\operatorname{row}L_0$（等价地 $R\cap W=0$，即 B.11b）。
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Dims.b11c_modular`、`Dims.b11c_add`） + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Dims.b11c_modular`、`Dims.b11c_add`） + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
 $\dim(\mathcal Z^\perp\cap S)=p+r$）$+$ **[精确验证]（$s_0<r_1+r$ 的 39 个样本中 Type I 出现 0 次）**。
 *位置*：本文件 B.11、B.11b；[docs/08_results.md](08_results.md) §3（3.1–3.3 已按本条重写）。
 
 **B.11d（"计数-谱分离"下的可解性归约；专家 2026-11-04 §Q2 建议的形式）** 称实例满足
 **计数-谱分离（CSS）**，若对每个可容许阶 $q$：每个满足 $(5a)$ 且 $h<q+r_1$ 的增广**也**满足 $(5b)$（即无 Type III）。
 则在 CSS 下，对每个 $q$
-$$\exists\mathcal L:\ (5a)\wedge(5b)\ \iff\ \exists\mathcal L:\ (5a)\wedge h<q+r_1 .$$
+$$\exists\mathcal L:\ (5a)\wedge(5b)\ \iff\ \exists\mathcal L:\ (5a)\wedge h<q+r_1 ,$$
+**前提是 $h\ne q+r_1$**（见下注：等号情形未证，必须单列）。
 *证明*：$\Rightarrow$ 由 B.9b；$\Leftarrow$ 即 CSS。$\square$
 **推论**：若**在指定输入类上**"存在 $(5a)$ 且 $h<q+r_1$ 的增广"可多项式时间判定，则该类上 $q_{\min}$
 可多项式时间计算（逐阶 $O(n)$ 次调用；每候选的谱检验由 B.12 为多项式）。
 **注意（必须一起读）**：两个前提都不可省：(i) CSS 是结构假设，C4 是它的反例；
 (ii) 那个存在性判定在 $(5a)$ 限制可容许行空间时**不是自动的**（专家原话）——只有 $(5a)$ 自动成立（如 $h=n$，见 3.4）
 时才退化为 Grassmannian 上的秩计算。
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Logic.b11d_css` 逻辑骨架、`Logic.typeI_kills` 算术内核）（初等逻辑 + B.9b + B.12）。
+*注（等号情形 $h=q+r_1$，2026-11-05 按专家评审修订）*：$Q_{\mathcal L}$ 只有 $q+r_1$ 行，故 $\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1$。
+* $h>q+r_1$：$(5b)$（要求 $\operatorname{rank}Q=h$ 对一切 $\lambda$）**不可能** ✓；
+* $h=q+r_1$：只要求 $Q_{\mathcal L}(\lambda)$ 对一切有限 $\lambda$ 满行秩——**原则上可能**，故"Type I 杀掉 $(5b)$"
+  在等号处**不能**由行数推出。这一步目前**未证**（专家 2026-11-05 §Q1(a) 指出）。
+  精确证据：随机实例的 $22\,877$ 个 $h=q+r_1$ 可容许样本上 $(5b)$ **全部失败**（`tools/verification/equality_case.py`）；
+  这不是证明。两条修法（专家建议）：(i) 强化 CSS：把"$h=q+r_1\Rightarrow$ 失败"并入假设；
+  (ii) 证"等号处必有某 $\lambda$ 使 $\operatorname{rank}Q(\lambda)<h$"（PBH 路线：等号时 $Q$ 的行数等于法秩，
+  问题化为 $U=\mathcal LV$ 是否必含 $\Lambda$ 的特征向量）。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Logic.b11d_css` 逻辑骨架、`Logic.typeI_kills` 算术内核）（初等逻辑 + B.9b + B.12）。
 
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
 $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$
@@ -328,7 +341,7 @@ $$K\subseteq\operatorname{im}\psi\iff K\ \text{是}\ \operatorname{im}\psi\ \tex
 取原像 $x$，若 $x\in\langle z\rangle$ 则 $x=sz$ 给 $(\lambda I-A)z=(t/s)z$（$z$ 成为特征向量方向，另行排除），
 否则即得失败。3 由 2 逐 $z$ 取全称。$\square$
 
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Dims.b18c_annihilate`：第 1 条）（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Dims.b18c_annihilate`：第 1 条）（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
 $\mathcal Z=\langle z\rangle$ 候选：$(5a)$ 全部成立、$(5b)$ **全部失败**，与"$K\subseteq\operatorname{im}\psi$"一致）。
 *核验（2026-11-05）*：精确判据（增广铅笔 $[\lambda B_V-AB_V\mid z]$ 的 $(d_V+1)$ 阶子式 gcd 有正次数）
 上，$229/229$ 个 $(z,\mathcal Z=\langle z\rangle)$ 样本满足"$(5b)$ 失败 $\iff z\in\operatorname{im}\psi$"；
@@ -377,7 +390,7 @@ $T_{\mathcal Z}x=Ax+\mathcal Z=0$；故 $N_{\mathcal Z}(\lambda)x=0$。
 3. 多项式矩阵在一切有限 $\lambda$ 上单射 $\iff$ 极大子式无公共有限根 $\iff$ gcd 为非零常数（行列式因子论证）。
 **注意**：这与"法秩满"**不同**（专家 2026-11-04 §2.2）：法秩满只排除**一般** $\lambda$ 的掉秩，不排除有限个 $\lambda$。$\square$
 
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Criterion.permanent_kernel` 永久核、`Criterion.ker_eq_iff` 判据的核形式；差在"诱导映射 $W/S\to W$ 单射"的商空间表述）$+$ **[精确验证]**（**1513/1513** 个随机可容许 $(\mathcal Z,q)$ 样本上"商铅笔单射"与 B.12 可观性判据完全一致，`tools/verification/quotient_pencil.py`）。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.permanent_kernel` 永久核、`Criterion.ker_eq_iff` 判据的核形式；差在"诱导映射 $W/S\to W$ 单射"的商空间表述）$+$ **[精确验证]**（**1513/1513** 个随机可容许 $(\mathcal Z,q)$ 样本上"商铅笔单射"与 B.12 可观性判据完全一致，`tools/verification/quotient_pencil.py`）。
 *意义*：这是**统一所有 $s$ 层的一条判据**——$s=0$ 时退化为 $N_{\mathcal Z}$ 本身，$s=\dim V$ 时条件空；
 它取代了"$s>0$ 时必须用核判据"的分情形叙述（专家 §2.1 的更正）。
 
@@ -431,7 +444,7 @@ L_0=\begin{pmatrix}1&0&-1&1&0&1\\1&0&1&0&2&1\end{pmatrix},$$
 同时 $\operatorname{rank}N_{\mathcal Z}(\lambda)\equiv1$（$\lambda=0,\pm1,\pm2,3$ 全部为 1）。
 *意义*：这条反例把"**压缩不满列秩 $\ne$ 谱失败**"从口头提醒变成显式实例（正如专家 2026-11-04 §1.4 所告诫），
 并说明中间层必须用核判据。
-*等级*：1、2 **[已证-纸面]** $+$ **[Lean 内核]**（`Criterion.b16b_mapsTo`：抽象映射层面，矩阵实例化见 `RowSpace`）；3 **[精确验证]**（有理算术）。
+*等级*：1、2 **[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b16b_mapsTo`：抽象映射层面，矩阵实例化见 `RowSpace`）；3 **[精确验证]**（有理算术）。
 
 **B.15（阶差无界：$k$ 个同型副本的直和把阶差乘以 $k$）** 设单副本 $(A_1,C_1,L_{0,1})$ 满足
 $$V_1\cap K_1=0\quad\text{且}\quad\exists\lambda_0:\ (\lambda_0I-A_1)V_1=K_1\qquad(\dim V_1=\dim K_1),$$
@@ -449,7 +462,7 @@ $$\boxed{\ q_{\min}\big((A_1,C_1,L_{0,1})^{\oplus k}\big)=k\,q_{\min}(A_1,C_1,L_
 *证明*：1 由分块对角结构直接得到；2 由 B.13e（例外集空）；3 因 $Q_{\mathcal L}$、$[\mathcal L;CA;C]$ 均分块对角，
 秩按块相加，故 $(5a)/(5b)$ 逐块成立即整体成立。$\square$
 
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`LemmaA.exists_witness_not_mem` / `_not_mem'`：若 $V\cap K=0$、
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`LemmaA.exists_witness_not_mem` / `_not_mem'`：若 $V\cap K=0$、
 $Z\le K$ 非零、$(\lambda_0I-A)|_V$ 满射，则 $\exists x\in V$ 使像在 $Z$ 内而 $x\notin Z$——即第 2 步的机制；
 `LemmaB.finrank_range_prodMap`：直和映射的秩可加——即第 3 步的抽象核。**差异**：两个 Lean 文件都只证抽象核，
 分块直和与矩阵 `fromBlocks`（Mathlib 无 `Matrix.rank_fromBlocks`）的实例化是纸面）
@@ -494,7 +507,7 @@ $\dim V=\dim K=1$ 的 2707 个可容许实例中 2676 个非退化样本上"二�
 **重要限制（2026-11-04 自查）**：在 $\dim V=\dim K=1$ 的**唯一**情形（$n=p+r+1$、且 $\dim V=1$ 迫使 $r_1=n-1$），
 $v\in\ker C$、$Av\in\ker C$（因 $CAv=0$）、$k\in\ker C$，而 $\dim\ker C=n-p=r+1$；当 $p=r=1$ 时
 $\dim\ker C=2$，三个向量落在 2 维空间里 ⟹ 行列式**恒为零**，条件 $\det[Av,v,k]=0$ **自动成立**
-（数值核验：$C=(1,x,0)$、$L_0=(0,0,1)$ 的 372 个实例条件全部恒零）。此时真正的判据退化为 $v\not\parallel k$
+（数值核验：$C=(1,x,0)$、$L_0=(0,0,1)$ 的 372 个实例条件全部恒零）。**注意（2026-11-05 按专家 §B.13f 更正）**：这里"恒为零"的是三向量行列式 $\det[Av,v,k]$（三向量在 2 维空间里），**不是**商铅笔的行列式——后者是非零仿射多项式（有有限根，因此失败），两者不可混同；此前把后者说成"恒为零"是我们的措辞错误，已撤回。此时真正的判据退化为 $v\not\parallel k$
 （即 $V\ne K$）。故 B.13f 的"二次方程"在该情形**没有内容**；有内容的 gadget 必须从
 $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 
@@ -562,7 +575,7 @@ $$(5b)\ \text{在}\ \mathcal Z\ \text{处失败}\iff\exists x\in V\setminus\math
 
 右侧于是等价于"$\exists\lambda:\ker(\lambda I-\Lambda)$ 含 $\operatorname{im}\mathcal L$ 中的非零元"，即 B.12 的掉秩条件；
 由 B.12 该条件等价于 $(5b)$ 失败。$\square$
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Criterion.b13c_factor`：$F\circ(cI-A)=(cI-\Lambda)\circ F$，即上式"$\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$"的抽象版）$+$ **[精确验证]**（6 个显式证书）。
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b13c_factor`：$F\circ(cI-A)=(cI-\Lambda)\circ F$，即上式"$\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$"的抽象版）$+$ **[精确验证]**（6 个显式证书）。
 
 *注*：（0）**专家 2026-11-04 独立导出了同一条件**，并建议把它作为整个谱侧论证的**基础定理**
 （原话：$(5a)\Rightarrow\bigl[(5b)\text{ 失败}\iff\exists x\in V,\lambda:\ x\notin\mathcal Z,\ (\lambda I-A)x\in\mathcal Z\bigr]$，
@@ -879,12 +892,12 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
    $x_3=-z_2\ne0$ 且 $x_{k+1}=\lambda x_k-z_k$，故 $x_k$ 的次数**恰为** $k-3$、首项系数为 $-z_2\ne0$（归纳）；
    于是 $P_z=\lambda x_n+(\text{次数}\le n-3\text{ 的项})$ 的次数**恰为** $n-2\ge1$；
    而 $\mathbb C$ 上正次数多项式必有根（代数基本定理），故 $P_z$ 有零点，即 $z\in\operatorname{im}\psi$。
-   由 1、2、3 得：$d=1$ 阶**整族不可行**（$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败），
+   由 1、2、3 得：**$d=1$ 阶的每个可容许候选都违反 $(5b)$**（$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败）——准确说法不是"每个 $K$ 中的直线都可容许"（$K\cap V$ 内的直线被第 1 条排除），也不是"整族 $\mathcal Z$ 都失败"；
    结合 B.18b 得 **$q_{\min}=n-1$**（$d\le1$ 的各阶 + 终阶，$p=r=1$）。
 
 *证据（第 3 条）*：伴矩阵实例 $n=5,6,7$ 的 $821$ 个 $z\in K$（$z_2\ne0$）样本**全部**落在 $\operatorname{im}\psi$ 中；
 同时 $z\in V$ 的 $77$ 个样本**全部**不可容许（与第 1 条一致）、$z_2\ne0$ 的 $821$ 个**全部**可容许（与第 2 条一致）。
-*等级*：三条均 **[已证-纸面]**；第 3 条的**内核**已 **[Lean 内核]**（`PsiImage.recX_natDegree_and_ne`、
+*等级*：三条均 **[已证-纸面]**；第 3 条的**内核**已 **[Lean-conditional]**（`PsiImage.recX_natDegree_and_ne`、
 `PsiImage.natDegree_X_mul_add_of_lt`、`PsiImage.exists_root_of_natDegree_eq_two`：递归次数恰为 $k$、
 加低次项不改次数、$\mathbb C$ 上次数 $n-2$ 必有根），差在"$P_w$ 的显式组装"（纸面 + 精确验证 **412/412**：
 $w_2\ne0$ 时 $\deg P_w=n-2$ 全部成立）。
@@ -907,7 +920,7 @@ $$w\in\operatorname{im}\psi\iff P_w\ \text{不是非零常数}\qquad(P_w\equiv0\
 
 *推论*：$\operatorname{im}\psi$ 是 $\ker c$ 中的**稠密真子集**（被排除的是 $P_w$ 为非零常数的那些 $w$，一个非空代数集），
 这解释了为什么随机采样（534/534）看不到它——稠密真子集不能靠采样发现。
-*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`PsiImage.recX_natDegree_and_ne` 等三条） $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`PsiImage.recX_natDegree_and_ne` 等三条） $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
 实现中修过一个下标 off-by-one：$w_k$ 对应 `w[k-1]`）。
 
 **G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。
@@ -997,7 +1010,7 @@ $E=\mathbb C^m$、$N=\binom m2$、$K\subseteq\Lambda^2E$、$\ell=\dim K$；$p$ �
 **K.1** $m=3$：每个非零双向量都可分解（$\mathrm{Gr}(2,3)=\mathbb P(\Lambda^2\mathbb C^3)$）。[已证-纸面]
 
 **K.2** $m=4$ 且 $\ell\ge2$：$q|_K$ 是 $\ge2$ 元二次型，$\mathbb C$ 上必有非零零点 ⟹ 必有可分解元；
-$\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20] $+$ **[Lean 内核]**
+$\ell=1$ 时退化为 $q(p_0)=0$。[已证-纸面] $+$ [精确验证 20/20] $+$ **[Lean-conditional]**
 （`Isotropy.exists_root_quadratic`：$a\ne0$ 时 $at^2+bt+c$ 在代数闭域有根；
 `Isotropy.exists_ne_zero_quadraticMap_eq_zero`：$\dim\ge2$ 的二次型有非零零点；
 `Isotropy.K2_isotropic`：限制到 $\ge2$ 维子空间仍成立。

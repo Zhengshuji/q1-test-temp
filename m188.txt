@@ -1,0 +1,22 @@
+整理：按专家审稿修订——B.8 拆分（B.8a/B.8b）、B.9 等号未证、B.11d 边界、B.13f 撤回、标签制、公理审计
+
+- 专家指出五处具体更正 + 两条方法建议，全部落实：
+  1. **B.8 的 Kronecker 恒等式一般错误**（专家反例：P(λ)=[λ 1]，h=1、唯一右指标 η₁=1、无左指标）。
+     已拆为 **B.8a**（Smith 判据 (5b) ⟺ d_fin=0，已证）与 **B.8b**（观测器指标恒等式，**条件性**：
+     需"无右指标、无无穷初等因子"），并写入正确记账 h=Σε+Ση+d_fin+d_∞ 及另两条块维数公式。
+  2. **B.9 第 5 步**用了那个错误恒等式 ⟹ 已拆为两情形：h>q+r₁（行数即可，已证）与 h=q+r₁（**未证**，
+     条件于 Ση+d_∞=0）；等级行同步。
+  3. **B.11d** 的等号边界同样未证：陈述加"h≠q+r₁"限定，并加"等号情形"注（含专家给的两条修法）。
+     精确证据：**22877 个 h=q+r₁ 可容许样本上 (5b) 全部失败**（equality_case.py，0 例外）——不是证明。
+  4. **B.13f** 的"行列式恒零"指错对象：恒零的是三向量行列式 det[Av,v,k]（三向量在 2 维空间），
+     不是商铅笔行列式（后者是非零仿射多项式，有根）。**撤回**此前"商铅笔行列式恒零"的说法。
+  5. **B.18c** 补上 z∉V 的限定；**B.18e** 措辞改为"d=1 阶的每个可容许候选都违反 (5b)"。
+- 方法建议：
+  * 全局把 `[Lean 内核]` 改名为 **`[Lean-conditional]`**（22 处），并在 lean_coverage §0 加五级标签表
+    （[Lean-verified] / [Lean-conditional] / [Paper proof] / [Exact verification n/N] / [Experimental]）；
+  * **公理审计**：新增 AxiomAudit.lean，13 条中心声明经 `#print axioms` 检查，**只依赖** propext、
+    Classical.choice、Quot.sound，**无 sorryAx**。
+- 覆盖率表：B.8 行拆为 B.8a/B.8b，总行数 57。
+- 落盘：docs/02（B.8a/B.8b/B.9/B.11d/B.13f/B.18c/B.18e）、proof/lean_coverage.md（标签表）、
+  tools/verification/equality_case.py、tools/lean/MyProof/AxiomAudit.lean、attempts/88、ATTEMPTS WP2-96、docs/09 D73。
+- 门：audit_layout 0、retractions 0、lean_coverage 57/57/0、lean_statements 176/165/0、claims 280 条
