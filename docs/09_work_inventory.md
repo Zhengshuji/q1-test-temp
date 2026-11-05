@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D83 | B.35：两阶段流程（可靠、省 44%）+ $\Delta$ 剖面 | 完成（实验）| `docs/02` B.35、`attempts/98`、`tools/verification/{two_stage,kr_ranks}.py` |
 | D82 | B.34：最窄中间层 $r_1=p+2$ 的统计 | 完成（统计）| `docs/02` B.34、`attempts/97`、`tools/verification/narrow_intermediate.py` |
 | D81 | B.31 可行性必要条件 + 中间层可行证书 | 完成 | `docs/02` B.31、`attempts/96`、`proof/delta1_feasible/` |
 | D80 | B.30：$\delta$ 三分（中间层可行）+ $(2,2)$ 阶差 0/1 | 完成（含观察）| `docs/02` B.30、`attempts/95`、`tools/verification/{delta_scan_22,qmin_22}.py` |
