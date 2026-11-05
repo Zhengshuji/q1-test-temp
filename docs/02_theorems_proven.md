@@ -154,6 +154,28 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
 *等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
 
+**B.21（右零空间与指标：$s=n-h$、$\sum_j\eta_j=0$）** 设 $\mathcal L$ 可容许、$S=V\cap\mathcal Z$、$s=\dim S$、
+$h=\operatorname{rank}[\mathcal L;CA;C]$、$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$。则
+
+1. **$s=n-h$**。由对偶：$S=V\cap\mathcal Z=W^\perp\cap\mathcal Z$，故 $S^\perp=W+\mathcal Z^\perp$，于是
+   $s=n-\dim(W+\mathcal Z^\perp)=n-h$。
+2. **右零空间 $=S[\lambda]$**：$Q_{\mathcal L}(\lambda)x(\lambda)=0$（$x\in\mathbb C[\lambda]^n$）$\iff$ $x(\lambda)\in S[\lambda]$。
+   证明：$C$ 块与 $CA$ 块逐系数给 $x_i\in V$；$\mathcal L$ 块用 $\mathcal LAy=\Lambda\mathcal Ly$（$y\in V$）化为
+   $(\lambda I-\Lambda)\mathcal Lx(\lambda)=0$，而 $\lambda I-\Lambda$ 在 $\mathbb C(\lambda)$ 上可逆，故 $\mathcal Lx(\lambda)=0$，
+   即 $x_i\in V\cap\ker\mathcal L=S$。反向：$S[\lambda]$ 显然在右零空间里（用 B.16b 给 $A(S)\subseteq\mathcal Z$）。
+3. **推论**：$Q_{\mathcal L}$ 的右最小指标共 $n-h=s$ 个，且**全部为零次**；于是
+$$\sum_j\eta_j=0 .$$
+
+*意义*：把等号情形的 Kronecker 记账进一步钉死：$\sum\varepsilon=0$（B.9 第 4 步）、$\sum\eta=0$（本条），
+故恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$ 在等号时化为
+$$d_{\rm fin}+d_\infty=h=q+r_1 .$$
+于是**等号排除定理 $\iff d_\infty<h$**（即：铅笔必有非平凡的有限初等因子）。
+这条仍**未证**；本轮否掉了一条错误路线：曾以为 $d_\infty=h-\operatorname{rank}A_1$，反例
+$\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}$（$h=2$、$\operatorname{rank}A_1=1$，但 $\det\equiv1$ 故 $d_\infty=2$）表明该公式不成立。
+
+*等级*：**[已证-纸面]**（1、2、3）；**[精确验证 650/650]**（1 的恒等式）。
+*注*：第 1 条 $s=n-h$ 值得单独记住：它说明"交集维数"与"秩亏损"完全对偶。
+
 **B.8a（Smith 判据；(5b) $\iff$ 无有限初等因子）** 设 $L$ 满足 $(5a)$、$h=\operatorname{rank}[L;CA;C]$。则
 $$(5b)\iff d_{\rm fin}=0,$$
 其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。

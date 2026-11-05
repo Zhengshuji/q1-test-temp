@@ -72,3 +72,23 @@ $$\sum_j\eta_j+d_\infty<q+r_1 .$$
 
 **已知的计数**：左指标个数 $=2p-r_1$（等号时全为零次）；右指标个数 $=n-h$，其中 $s$ 个零次；
 $h=q+r_1$。若能把"$\sum\eta_j$ 的上界"与"$d_\infty=r_1$"（后者待确认）结合，就能得到 $d_{\rm fin}=q-\sum\eta_j>0$。
+
+## 再进一步：B.21（右零空间与指标，已证）——等号排除归结为 $d_\infty<h$
+
+**B.21（已证）**：
+1. **$s=n-h$**（对偶：$S=W^\perp\cap\mathcal Z$ ⟹ $S^\perp=W+\mathcal Z^\perp$ ⟹ $s=n-\dim(W+\mathcal Z^\perp)=n-h$）。
+   **精确验证 650/650**。
+2. **右零空间 $=S[\lambda]$**：$Q_{\mathcal L}(\lambda)x(\lambda)=0\iff x(\lambda)\in S[\lambda]$。
+   证明：$C$、$CA$ 块逐系数给 $x_i\in V$；$\mathcal L$ 块在 $V$ 上化为 $(\lambda I-\Lambda)\mathcal Lx(\lambda)=0$，
+   而 $\lambda I-\Lambda$ 在 $\mathbb C(\lambda)$ 上可逆 ⟹ $\mathcal Lx(\lambda)=0$ ⟹ $x_i\in S$。
+3. 推论：右指标共 $n-h=s$ 个且**全为零次**，故 $\sum_j\eta_j=0$。
+
+于是等号时恒等式退化为
+$$d_{\rm fin}+d_\infty=h=q+r_1,$$
+**等号排除定理 $\iff d_\infty<h$**（铅笔必有非平凡有限初等因子）。
+
+**一条错误路线被否掉**：曾猜 $d_\infty=h-\operatorname{rank}A_1$；反例
+$P(\lambda)=\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}$：$h=2$、$\operatorname{rank}A_1=1$，但 $\det\equiv1$ 故 $d_\infty=2$。
+所以 $d_\infty$ 不能用 $\operatorname{rank}A_1$ 直接算，这一步需要 Kronecker 理论里关于无穷部分的真正公式。
+
+**当前缺口的一句话形式**：等号排除 $\iff$ "$Q_{\mathcal L}$ 在无穷处的结构不满秩"$\iff$ $d_\infty<h$。
