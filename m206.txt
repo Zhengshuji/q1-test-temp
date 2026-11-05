@@ -1,0 +1,19 @@
+整理：专家完整版复核（answer2）——完整性评估 + 收录其推广 B.28/B.28b
+
+- 完整性：Q1–Q5 全部答复，另加 §6（技术细节）与 §7（polished statement）。仅两处截断
+  （§4 "Part I Section 1" 的 $\mathcal Z=\cdots$ 一行；§7 末尾 $\boxed{$），另有 1–2 处笔误
+  （$\operatorname{row}$ 写成 $\operatorname$）。**数学内容完整**。
+- 收录其推广为 **B.28**（一般 $(p,r)$ 的子空间归约）：
+  $\mathcal V=\mathcal Z^\perp=\operatorname{row}[\mathcal L;C]=U\oplus R$、$\dim\mathcal V=q+p$；
+  $(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$；$h=q+p+r_1-\dim(\mathcal V\cap W_0)$；
+  **不变子空间排除**：$q+p<n$ 且可容许 ⟹ $\operatorname{row}(CA)\not\subseteq\mathcal V$。
+- 收录其分层参数为 **B.28b**：$\delta=\dim(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V))$、$h=q+p+\delta$、
+  $0\le\delta\le r_1-p$；等号 ⟺ $\delta=r_1-p$（B.22）、不变排除 $\delta=0$、**未决=中间层** $1\le\delta<r_1-p$。
+  Class I 的 $r_1-p=1$ ⟹ 无中间层 ⟹ 这就是它能一次二分解决的**结构原因**。
+- 他的其余意见：B.27 拆成"下界 + 终阶可行"两个定理再合成；精确验证只作旁证（需说明图卡覆盖）；
+  Lean 标 [Lean-conditional] 正确；论文排序"子空间归约 → 计数/谱 → 等号障碍 → Class I"；
+  不要把计数不等式说成完整刻画；下一步先 $p=1,r=2$（$\delta=1$ 是第一个真正的新情形），再 $p=2,r=1$；
+  暂不直接攻一般复杂度，先把问题分成 verification 与 synthesis。
+- 落盘：docs/02 B.28/B.28b、proof/lean_coverage（两行）、attempts/93（完整版复核段）、ATTEMPTS WP2-102（改写）；
+  answer2 归档。
+- 门：audit_layout 0、lean_coverage 67/68（0 不一致）、claims 299 条、attempts 164

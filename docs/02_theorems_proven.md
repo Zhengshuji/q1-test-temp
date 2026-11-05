@@ -193,6 +193,43 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 * 与 Smith/gcd 工具直接相连：判定只需在 $\mathbb C[\lambda]$ 上算 $D-\lambda U$ 的不变因子。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 
+**B.28（一般 $(p,r)$ 的子空间归约与"不变子空间排除"；专家 2026-11-05 §2 给出）** 设 $\mathcal L$ 可容许
+（$\operatorname{rank}[C;\mathcal L]=p+q$）、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$（代数零化子）。
+记 $R=\operatorname{row}C$、$W_0=\operatorname{row}[CA;C]$、$r_1=\dim W_0$。则
+
+1. **子空间归约（对任意 $(p,r)$）**：
+$$\mathcal V=\operatorname{row}[\mathcal L;C]=U\oplus R\quad(U=\operatorname{row}\mathcal L),\qquad \dim\mathcal V=q+p ;$$
+$$(5a)\iff\mathcal VA\subseteq\mathcal V+W_0\ (=\mathcal V+\operatorname{row}(CA)),$$
+即 **$(5a)$ 只依赖于 $\mathcal V$**（从而只依赖 $\mathcal Z$），与 $\mathcal L$ 在补空间里的选取无关。
+2. **维数公式**：$h=\dim(\mathcal V+W_0)=q+p+r_1-\dim(\mathcal V\cap W_0)$，故
+$$q+p\le h\le q+r_1 .$$
+3. **不变子空间排除定理**：若 $\operatorname{row}(CA)\subseteq\mathcal V$，则 $\mathcal VA\subseteq\mathcal V$（由 1），于是由 $R\subseteq\mathcal V$ 归纳得
+$\operatorname{row}(CA^k)\subseteq\mathcal V$ 对一切 $k$；若 $(C,A)$ 可观测则 $\operatorname{span}\{\operatorname{row}(CA^k)\}=\mathbb C^{1\times n}$，故 $\mathcal V=\mathbb C^{1\times n}$，
+$q+p\ge n$。即
+$$\boxed{q+p<n\ \text{且}\ \mathcal L\ \text{可容许}\ \Longrightarrow\ \operatorname{row}(CA)\not\subseteq\mathcal V .}$$
+
+*证明*：1. $\mathcal L$ 的行与 $C$ 的行都零化 $\mathcal Z$，故 $\subseteq\mathcal Z^\perp$；$\operatorname{rank}[C;\mathcal L]=p+q$ 给出维数相等，
+且 $U\cap R=0$（否则堆叠秩 $<p+q$）。
+$(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;C;CA]=U+W_0$；$(\impliedby)$ 由 $\mathcal LA\subseteq UA$；
+$(\implies)$ 由 $\mathcal V=\operatorname{row}\mathcal L\oplus R$、$RA\subseteq\operatorname{row}(CA)\subseteq W_0$ 得
+$\mathcal VA\subseteq\operatorname{row}(\mathcal LA)+W_0\subseteq\mathcal V+W_0$ ✓。
+2. $h=\dim(\operatorname{row}[\mathcal L;CA;C])=\dim(\mathcal V+W_0)$（因 $h$ 是 $\mathcal V$ 与 $W_0$ 之和的行空间维数），再用法则
+$\dim(X+Y)=\dim X+\dim Y-\dim(X\cap Y)$；$R\subseteq\mathcal V\cap W_0$ 给出下界。
+3. 见文中。$\square$
+
+*等级*：**[已证-纸面]**（专家给出，本项目复核；Class I 的 $p=1$ 特例即 B.26，已 2954/2954 精确验证）。
+
+**B.28b（分层参数 $\delta$；专家 2026-11-05 §3.3 的建议）** 在 B.28 的记号下（设 $\operatorname{row}(CA)\cap R=0$，一般位置成立）令
+$$\delta(\mathcal V):=\dim\frac{\operatorname{row}(CA)}{\operatorname{row}(CA)\cap\mathcal V}
+=(r_1-p)-\dim\bigl(\operatorname{row}(CA)\cap\mathcal V\bigr),$$
+即"$\operatorname{row}(CA)$ 中落在 $\mathcal V$ 外的方向数"。则
+$$h=q+p+\delta(\mathcal V),\qquad 0\le\delta\le r_1-p .$$
+* **等号障碍**对应 $\delta=r_1-p$（此时 $\operatorname{row}(CA)\cap\mathcal V=0$、$h=q+r_1$，**B.22** 给失败）；
+* **不变子空间排除**排除 $\delta=0$（当 $q+p<n$，由 B.28 第 3 条）；
+* **未决**的恰是中间层 $1\le\delta<r_1-p$。Class I 时 $r_1-p=2-1=1$，故**没有中间层**——这正是它能被一次二分解决的**结构原因**（专家 §2.3 的判断）。
+
+*等级*：**[已证-纸面]**（$h=q+p+\delta$ 的推导）+ **[观察]**（"未决=中间层"是问题定位，不是定理）。
+
 **B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）**
 *约定*：$\mathcal Z^\perp$ 指**代数零化子**（$\{y: y^{\mathsf T}z=0\ \forall z\in\mathcal Z\}$），不是 Hermite 正交补；行空间恒等式在该约定下成立（专家 2026-11-05 §1.1）。
  设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。

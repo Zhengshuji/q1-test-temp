@@ -85,3 +85,25 @@ STATEMENT_MAP 现 **183 声明 / 173 条目 / 0 问题**；覆盖率表 B.27 行
 5. 他的答复在"我还看到一个应当先抽出来的推广"处**被截断**（原文止于 $\boxed{$），推广部分未收到——需另行索取。
 
 **另记**：他给出的终阶可行证明与我们的 B.18b 一致（$(\mathcal Z=0)$ 时失败需 $0\ne x\in\ker c$ 且 $Ax=\lambda x$，由 PBH 被可观测性排除）。
+
+## 专家 2026-11-05 的**完整版**复核（answer2，725 行）——含他承诺的推广
+
+**完整性评估**：Q1–Q5 全部答复，另加 §6（技术细节）与 §7（polished statement）。
+仅两处截断：§4 的 "Part I Section 1" 中 $\mathcal Z=\cdots$ 一行、§7 末尾的 $\boxed{$；另有 1–2 处笔误
+（$\operatorname{row}$ 写成 $\operatorname$）。数学内容完整。
+
+**他给出的推广（§2）已收录为 B.28 + B.28b**：
+* **B.28（一般 $(p,r)$ 的子空间归约）**：$\mathcal V=\mathcal Z^\perp=\operatorname{row}[\mathcal L;C]=U\oplus R$、$\dim\mathcal V=q+p$；
+  $(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$；$h=q+p+r_1-\dim(\mathcal V\cap W_0)$；**不变子空间排除**：
+  $q+p<n$ 且可容许 ⟹ $\operatorname{row}(CA)\not\subseteq\mathcal V$。
+* **B.28b（分层参数 $\delta$）**：$\delta=\dim(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V))$，$h=q+p+\delta$，
+  $0\le\delta\le r_1-p$；等号 ⟺ $\delta=r_1-p$（B.22）、不变排除 $\delta=0$、**未决 = 中间层** $1\le\delta<r_1-p$。
+  Class I 的 $r_1-p=1$ ⟹ **无中间层**，这就是它能一次二分解决的**结构原因**。
+
+**他对下一步的建议（Q5）**：先 $p=1,r=2$（保留单输出循环坐标，$r_1$ 可达 3 ⟹ $\delta=1$ 是第一个真正的新情形），
+再 $p=2,r=1$（多输出可观测几何）；暂不直接攻一般复杂度，先把问题分成
+**verification（给定 $\mathcal Z$ 判 $(5b)$）** 与 **synthesis（$\exists$ 可容许 $\mathcal Z$）**。
+
+**他的其余意见**：B.27 拆成"下界定理 + 终阶可行定理"再合成推论；精确验证只作旁证（需说明图卡覆盖）；
+Lean 标 `[Lean-conditional]` 是对的；论文排序按"子空间归约 → 计数/谱 → 等号障碍 → Class I"，
+且**不要把计数不等式说成完整刻画**。
