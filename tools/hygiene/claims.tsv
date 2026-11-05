@@ -9,6 +9,7 @@ proof	proof/controllability_equivalence	# 命题：$(5b)\iff$ 可控性（Q5）	
 proof	proof/cyclic_vector_criterion	# 命题：$c_0=1$、$\rho=d$ 的循环向量判据	
 proof	proof/d0_boundary	# d0_boundary/ —— $d=0$ 边界的归档	
 proof	proof/dec_q_existsR	# $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）	**状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
+proof	proof/delta1_feasible	# 中间层（$\delta=1$）**可行**的显式证书	
 proof	proof/descriptor_reduction	# descriptor_reduction —— 左指标 = 约化 descriptor 铅笔的右指标	## 状态
 proof	proof/eigenvalue_confinement	# 谱障碍只发生在 $\\Lambda$ 的特征值上	**状态**：**[已证-纸面]**（两步恒等式）+ **[精确验证 3/3 候选]**（[type3_spectrum.py](../../tools/verification/type3_spectrum.py)）。
 proof	proof/fernando_2gap	# fernando_2gap —— 复现"两阶差"的公开例子	
@@ -56,6 +57,7 @@ docs/02	docs/02_theorems_proven.md	**B.23（谱侧的统一因子化：$Q_{\math
 docs/02	docs/02_theorems_proven.md	**B.25（Workstream A：矩形铅笔 $D-\lambda U$ 与 gcd 判据）** 设 $\mathcal L$ 可容许、$W=\mathcal LV\subseteq\mathbb C^q$、$\Phi$ 如 B.24。	
 docs/02	docs/02_theorems_proven.md	**B.28（一般 $(p,r)$ 的子空间归约与"不变子空间排除"；专家 2026-11-05 §2 给出）** 设 $\mathcal L$ 可容许	
 docs/02	docs/02_theorems_proven.md	**B.28b（分层参数 $\delta$；专家 2026-11-05 §3.3 的建议）** 在 B.28 的记号下（设 $\operatorname{row}(CA)\cap R=0$，一般位置成立）令	
+docs/02	docs/02_theorems_proven.md	**B.31（可行性的必要条件：$\delta$ 必须落在中间层）** 设 $(p,r)$ 任意、$\mathcal L$ 可容许、$q+p<n$（即低于终阶）。则	
 docs/02	docs/02_theorems_proven.md	**B.30（$\delta$ 三分：两层绝不可行，中间层**几乎总可行**但可失败）** 在 B.28b 的记号下	
 docs/02	docs/02_theorems_proven.md	**B.29（$p=1$、**任意** $r$：$q_{\min}=n-1$）** 设 $p=1$（$C=c^{\mathsf T}$）、$r\ge1$、$\operatorname{rank}[C;L_0]=1+r$、	
 docs/02	docs/02_theorems_proven.md	**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）**	

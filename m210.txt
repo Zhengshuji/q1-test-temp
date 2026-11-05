@@ -1,0 +1,17 @@
+命题：B.31（可行性的必要条件，任意 $(p,r)$）+ 中间层可行的显式证书
+
+- **B.31（已证）**：设 $\mathcal L$ 可容许、$q+p<n$。若 $(5b)$ 成立，则
+      1 ≤ δ(𝒱) < r₁ − p，
+  其中 δ(𝒱) = dim(row(CA)/(row(CA)∩𝒱))、𝒱 = 𝒵^⊥。
+  证明（两条边界层取逆否）：
+  * δ = r₁−p ⟹ row(CA)∩𝒱 = 0 ⟹ h = q+r₁ ⟹ B.22 ⟹ 失败（矛盾）；
+  * δ = 0 ⟹ row(CA) ⊆ 𝒱 ⟹ 𝒱 A-不变（B.28(1)）⟹ 归纳得 row(CA^k) ⊆ 𝒱 ⟹ 可观测性 ⟹ 𝒱 = ℂ^{1×n} ⟹ n ≤ q+p（矛盾）。
+- 推论：$p=1$ ⟹ $r_1\le 2p=2$ ⟹ 中间层空 ⟹ 低于终阶无可行候选 ⟹ $q_{\min}=n-1$——这把 B.27/B.29 从"两情形巧合"
+  升级为"中间层不存在"的结构性解释。
+- **锐利性证书**（proof/delta1_feasible/）：$n=6$、$p=r=2$、$q=3$（$q_0=2$）、$r_1=4$、$\delta=1$ 的实例与 ℒ，
+  逐条断言：(5a) ✓、rank[C;L]=5 ✓、row L0 ⊆ row L ✓、δ=1（中间层）✓、**(5b) ✓**。
+  ⟹ 中间层非空且可行 ⟹ **可行性恰好住在中间层**。
+- 新的刻画思路：$q_{\min}$ = 最小的能取到中间层 δ 的阶。
+- 落盘：docs/02 B.31、proof/delta1_feasible/README.md、tools/verification/certificate_delta1.py、
+  proof/lean_coverage（B.31 行）、attempts/96、ATTEMPTS WP2-105、docs/09 D81、STATUS.md。
+- 门：audit_layout 0、lean_coverage 68/71（0 不一致）、claims 305 条、attempts 166

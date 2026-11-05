@@ -230,6 +230,24 @@ $$h=q+p+\delta(\mathcal V),\qquad 0\le\delta\le r_1-p .$$
 
 *等级*：**[已证-纸面]**（$h=q+p+\delta$ 的推导）+ **[观察]**（"未决=中间层"是问题定位，不是定理）。
 
+**B.31（可行性的必要条件：$\delta$ 必须落在中间层）** 设 $(p,r)$ 任意、$\mathcal L$ 可容许、$q+p<n$（即低于终阶）。则
+$$\boxed{(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p ,}$$
+其中 $\delta(\mathcal V)=\dim\bigl(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V)\bigr)$、$\mathcal V=\mathcal Z^\perp$。
+
+*证明*：设 $(5b)$ 成立且 $q+p<n$。
+* 若 $\delta=r_1-p$，则 $\operatorname{row}(CA)\cap\mathcal V=0$，由 B.28(2) 得 $h=q+r_1$，于是 **B.22** 断言 $(5b)$ 失败——矛盾；
+* 若 $\delta=0$，则 $\operatorname{row}(CA)\subseteq\mathcal V$，由 B.28(1) 的 $(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$ 得 $\mathcal VA\subseteq\mathcal V$，
+  归纳得 $\operatorname{row}(CA^k)\subseteq\mathcal V$（因 $\operatorname{row}C\subseteq\mathcal V$）；$(C,A)$ 可观测时
+  $\operatorname{span}\{\operatorname{row}(CA^k)\}=\mathbb C^{1\times n}$，故 $\mathcal V=\mathbb C^{1\times n}$，$n\le\dim\mathcal V=q+p$——矛盾。
+故 $1\le\delta<r_1-p$。$\square$
+
+*推论（统一 B.27/B.29）*：$p=1$ 时 $r_1\le 2p=2$ ⟹ $r_1-p\le1$ ⟹ 中间层为空 ⟹ 低于终阶无可行候选 ⟹ $q_{\min}=n-1$ ✓
+（这给出了 B.29 的**一行动机**：不是两情形的巧合，而是"中间层不存在"）。
+*锐利性（中间层非空且可行）*：$n=6$、$p=r=2$、$q=3$（$q_0=2$）、$r_1=4$、$\delta=1$ 的显式证书（$(5a)$ ✓、$\operatorname{rank}[C;\mathcal L]=5$ ✓、
+$\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ ✓、$(5b)$ ✓）——见 `proof/delta1_feasible/README.md` 与
+`tools/verification/certificate_delta1.py`。
+*等级*：**[已证-纸面]**（必要条件）+ **[精确验证]**（锐利性证书）。
+
 **B.30（$\delta$ 三分：两层绝不可行，中间层**几乎总可行**但可失败）** 在 B.28b 的记号下
 （$\delta=\dim(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V))$，$h=q+p+\delta$，$0\le\delta\le r_1-p$）：
 

@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D81 | B.31 可行性必要条件 + 中间层可行证书 | 完成 | `docs/02` B.31、`attempts/96`、`proof/delta1_feasible/` |
 | D80 | B.30：$\delta$ 三分（中间层可行）+ $(2,2)$ 阶差 0/1 | 完成（含观察）| `docs/02` B.30、`attempts/95`、`tools/verification/{delta_scan_22,qmin_22}.py` |
 | D79 | B.29：$p=1$、任意 $r$ 的 $q_{\min}=n-1$ | 完成 | `docs/02` B.29、`attempts/94`、`tools/verification/p1_general_r.py` |
 | D78 | **Class I 的 $q_{\min}=n-1$ 定理**（B.26+B.27）| 完成 | `docs/02` B.26/B.27、`attempts/93`、`tools/verification/{b26_class_I_only_Z,b27_check}.py` |
