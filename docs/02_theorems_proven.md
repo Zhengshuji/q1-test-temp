@@ -193,6 +193,58 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 * 与 Smith/gcd 工具直接相连：判定只需在 $\mathbb C[\lambda]$ 上算 $D-\lambda U$ 的不变因子。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 
+**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）** 设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。
+则
+
+1. **$\mathcal V=\operatorname{row}[\mathcal L;c]$**（故 $\dim\mathcal V=q+1$，且 $\mathcal V$ **只依赖 $\mathcal Z$**）；
+2. **$h=\dim(\mathcal V+\langle cA\rangle)$**（同理只依赖 $\mathcal Z$），故 $h\in\{q+1,q+2\}$，且
+   $$h=q+2\iff cA\notin\mathcal V ;$$
+3. **$(5a)\iff \mathcal VA\subseteq\mathcal V+\langle cA\rangle$**；
+4. 特别地：若 $cA\in\mathcal V$（即 $h=q+1$），则 $(5a)\iff\mathcal V$ 是 $A$-不变子空间。
+
+*证明*：1. $\mathcal L$ 的行与 $c$ 都零化 $\mathcal Z$，故都在 $\mathcal Z^\perp$ 里；又
+$\operatorname{rank}[C;\mathcal L]=1+q$ 给出 $\dim\operatorname{row}[\mathcal L;c]=q+1=\dim\mathcal V$ ✓。
+2. $h=\dim(\operatorname{row}[\mathcal L;c]+\langle cA\rangle)$（$[CA;C]$ 的行空间 $=\operatorname{row}[cA;c]$，$c\in\operatorname{row}[\mathcal L;c]$），
+   代入 1 即得；$cA\in\mathcal V$ 与否只改变一维。
+3. $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;c;cA]=\mathcal V+\langle cA\rangle$；
+   $(\impliedby)$ 显然；$(\implies)$ 用 $\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$ 得
+   $\mathcal VA\subseteq\operatorname{row}(\mathcal LA)+\langle cA\rangle\subseteq\mathcal V+\langle cA\rangle$ ✓。
+4. 由 3 与 $cA\in\mathcal V$ 即得。$\square$
+
+*意义*：Class I 的全部信息都压到 $\mathcal Z$（或 $\mathcal V$）上——$(5a)$、$h$、$(5b)$（B.13c）都只依赖它。
+这既解释了为什么"整族不可行"（同一 $\mathcal Z$ 的所有 $\mathcal L$ 行为一致），也给出 $h$ 只能取两个值的二分。
+*等级*：**[已证-纸面]** $+$ **[精确验证 2954/2954]**（`tools/verification/b26_class_I_only_Z.py`：1、2、3 与情形判别全部成立）。
+
+**B.27（Class I 的 $q_{\min}=n-1$ —— 定理，不再是猜想）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、
+$(c,A)$ 可观测、$\mathcal L$ 可容许（$(5a)$、$\operatorname{rank}[C;\mathcal L]=1+q$、含 $L_0$）。若 $1\le q\le n-2$，则
+$$(5b)\ \text{失败};\qquad\text{而 } q=n-1 \text{ 可行（B.18b）}\ \Longrightarrow\ \boxed{q_{\min}=n-1 .}$$
+
+*证明*：令 $\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。因 $\mathcal L$ 的行与 $c$ 都在 $\mathcal Z^\perp$ 里，
+且 $\operatorname{rank}[C;\mathcal L]=1+q$，故
+$$\mathcal V=\operatorname{row}[\mathcal L;c],\qquad \dim\mathcal V=q+1 .$$
+
+$h=\operatorname{rank}[\mathcal L;CA;C]=\dim\bigl(\operatorname{row}[\mathcal L;c]+\langle cA\rangle\bigr)=\dim(\mathcal V+\langle cA\rangle)$，
+故 $h\in\{q+1,q+2\}$，且 $h=q+2\iff cA\notin\mathcal V$。
+
+* **情形 A（$cA\notin\mathcal V$）**：$h=q+2=q+r_1$，由 **B.22**（等号障碍）得 $(5b)$ 失败 ✓。
+* **情形 B（$cA\in\mathcal V$）**：由 $(5a)$ 与 $\operatorname{row}[\mathcal L;c]=\mathcal V$ 得
+  $$\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;c;cA]=\mathcal V+\langle cA\rangle=\mathcal V ;$$
+  又 $\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$，故 $\mathcal VA\subseteq\operatorname{row}(\mathcal LA)+\langle cA\rangle\subseteq\mathcal V$，
+  即 $\mathcal V$ 是 $A$-不变子空间。于是 $c\in\mathcal V$ 与归纳给出 $cA^k\in\mathcal V$ 对一切 $k\ge0$；
+  由 $(c,A)$ 可观测，$\operatorname{span}\{c,cA,\dots\}=\mathbb C^n$，故 $\mathbb C^n\subseteq\mathcal V$，
+  $n\le\dim\mathcal V=q+1$，与 $q\le n-2$ 矛盾。故**情形 B 在 $1\le q\le n-2$ 时不可能发生**。
+
+两个情形合并：$q\le n-2$ 且可容许 ⟹ 必为情形 A ⟹ 失败 ✓；$q=n-1$ 时（$d=0$、$\mathcal Z=0$）由 B.18b 可行 ✓。
+故 $q_{\min}=n-1$。$\square$
+
+*备注*：
+* 证明只用到 $(c,A)$ 的可观测性（不需要 $(\ell,A)$，也不需要 $\mathcal Z\subseteq K$）；
+* 关键结构事实是 $\mathcal V=\operatorname{row}[\mathcal L;c]$（**$\mathcal V$ 只依赖 $\mathcal Z$**）与 $h=\dim(\mathcal V+\langle cA\rangle)$；
+* 这也解释了为什么整族不可行：情形 A 由 B.22 直接杀掉，情形 B 与维数矛盾。
+*等级*：**[已证-纸面]** $+$ **[精确验证 2454/2454]**（$1\le q\le n-1$ 的全部可容许样本都是情形 A 且全部失败；
+`tools/verification/b27_check.py`）；结构前提（$\mathcal V=\operatorname{row}[\mathcal L;c]$、$h=\dim(\mathcal V+\langle cA\rangle)$、
+"情形 B ⟺ $\mathcal V$ $A$-不变"）另由 **2954/2954** 核验（`b26_class_I_only_Z.py`）。
+
 **B.24（内蕴形式：偏算子 $\Phi$ 的特征向量；专家 2026-11-05 §2.1 的改进）** 设 $\mathcal L$ 满足 $(5a)$、
 $\operatorname{rank}\mathcal L=q$，$W:=\mathcal LV\subseteq\mathbb C^q$。定义**偏算子**
 $$\Phi:W\longrightarrow\mathbb C^q,\qquad \Phi(\mathcal Lx):=\mathcal LAx\quad(x\in V).$$
@@ -1040,7 +1092,7 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
    于是 $P_z=\lambda x_n+(\text{次数}\le n-3\text{ 的项})$ 的次数**恰为** $n-2\ge1$；
    而 $\mathbb C$ 上正次数多项式必有根（代数基本定理），故 $P_z$ 有零点，即 $z\in\operatorname{im}\psi$。
    由 1、2、3 得：**$d=1$ 阶的每个可容许候选都违反 $(5b)$**（$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败）——准确说法不是"每个 $K$ 中的直线都可容许"（$K\cap V$ 内的直线被第 1 条排除），也不是"整族 $\mathcal Z$ 都失败"；
-   结合 B.18b 得 **$d\le1$ 的两个阶**各自的结论**（$d=0$ 可行、$d=1$ 必失败）。**注意（专家 2026-11-05 §6）**：这**不等于** $q_{\min}=n-1$——$d\ge2$ 对应**更小**的 $q$，而且"加行保持可容许性与 $(5a)$"没有单调性、不能自动归约；故 $q_{\min}=n-1$ 只能作为**猜想**（附精确验证证据）。
+   结合 B.18b 得 **$d\le1$ 的两个阶**各自的结论**（$d=0$ 可行、$d=1$ 必失败）。**注意（专家 2026-11-05 §6 的提醒，现已解决）**：$d\ge2$ 对应**更小的** $q$，不能由 $d\le1$ 直接推出 $q_{\min}$。这一点已由 **B.27** 补上：$1\le q\le n-2$ 时任何可容许 $\mathcal L$ 都失败 ⟹ 配合 B.18b 得 **$q_{\min}=n-1$（定理）**。
 
 *证据（第 3 条）*：伴矩阵实例 $n=5,6,7$ 的 $821$ 个 $z\in K$（$z_2\ne0$）样本**全部**落在 $\operatorname{im}\psi$ 中；
 同时 $z\in V$ 的 $77$ 个样本**全部**不可容许（与第 1 条一致）、$z_2\ne0$ 的 $821$ 个**全部**可容许（与第 2 条一致）。

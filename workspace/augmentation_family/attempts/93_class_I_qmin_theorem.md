@@ -1,0 +1,58 @@
+# Class I 的 $q_{\min}=n-1$ —— 从猜想变成定理（B.26 + B.27）
+
+## 目标
+
+证明 Class I（$p=r=1$、$(c,A)$ 可观测）的 $q_{\min}=n-1$，即"$1\le q\le n-2$ 时任何可容许 $\mathcal L$ 都失败"。
+
+## 设想与理由
+
+关键是把 Class I 的条件都压到 $\mathcal Z$（或其正交补 $\mathcal V=\mathcal Z^\perp$）上：
+
+* **B.26**：$\mathcal V=\operatorname{row}[\mathcal L;c]$（故 $\dim\mathcal V=q+1$ 且只依赖 $\mathcal Z$）；
+  $h=\dim(\mathcal V+\langle cA\rangle)\in\{q+1,q+2\}$，其中 $h=q+2\iff cA\notin\mathcal V$；
+  $(5a)\iff\mathcal VA\subseteq\mathcal V+\langle cA\rangle$（$cA\in\mathcal V$ 时即 $\mathcal V$ $A$-不变）。
+* 于是二分：
+  * **情形 A**（$cA\notin\mathcal V$）：$h=q+2=q+r_1$ ⟹ **B.22**（等号障碍）直接给失败 ✓；
+  * **情形 B**（$cA\in\mathcal V$）：$(5a)$ ⟹ $\mathcal V$ $A$-不变 ⟹ $cA^k\in\mathcal V$ 对一切 $k$ ⟹
+    由 $(c,A)$ 可观测，$\mathbb C^n=\operatorname{span}\{cA^k\}\subseteq\mathcal V$ ⟹ $n\le q+1$，与 $q\le n-2$ 矛盾 ⟹
+    **情形 B 不可能** ✓。
+
+## 做法
+
+1. 证明 B.26（四条结构事实）并数值核验（2954/2954）；
+2. 证明 B.27（$q_{\min}=n-1$）并数值核验（2454/2454：$1\le q\le n-1$ 的可容许样本全部是情形 A 且全部失败）；
+3. 把 B.18e 的"猜想"注与 STATUS 的表述升级为定理。
+
+## 进展
+
+| 项 | 结果 |
+|---|---|
+| **B.26（已证）** | $\mathcal V=\operatorname{row}[\mathcal L;c]$、$h=\dim(\mathcal V+\langle cA\rangle)\in\{q+1,q+2\}$、$(5a)$ 的行空间判据、情形 B ⟺ $\mathcal V$ $A$-不变 |
+| **B.27（已证）** | $1\le q\le n-2$ 且可容许 ⟹ $(5b)$ 失败；配合 B.18b（$q=n-1$ 可行）得 **$q_{\min}=n-1$** |
+| 精确验证 | B.26：**2954/2954**；B.27：**2454/2454**（情形 A 全部失败，情形 B 零样本）|
+| 依赖 | 只用到 $(c,A)$ 的可观测性；不需要 $(\ell,A)$ 可观测、不需要 $\mathcal Z\subseteq K$ |
+| 文档 | B.18e 的"猜想"注与 STATUS 升级为定理 |
+
+## 最终结论
+
+1. **Class I 的 $q_{\min}=n-1$ 是定理**，不再是猜想；
+2. 证明的机制很清楚：**等号情形（情形 A）由 B.22 杀掉；非等号情形（情形 B）被"$\mathcal V$ 必须 $A$-不变 + 可观测性"挤死**；
+3. 这也解释了为什么"整族不可行"：同一 $\mathcal Z$ 的所有 $\mathcal L$ 行为一致（B.26），所以问题只在 $\mathcal Z$ 上；
+4. 与专家的判断一致：他认为 $d\ge2$ 是"下一个实质推进最可能出现的地方"，而实际上一旦把条件压到 $\mathcal Z$，证明只有半页。
+
+## 放弃原因
+
+不适用。
+
+## 残留价值
+
+* **B.26/B.27**：Class I 的完整答案（$q_{\min}=n-1$）+ 一个干净的两情形机制；
+* 两个精确验证脚本（2954/2954、2454/2454）；
+* 一条方法论：先证"条件只依赖哪个对象"，再在这个对象上做维数二分。
+
+## 相关文件
+
+- `docs/02` B.26、B.27（新）、B.18e（注升级）
+- `STATUS.md`
+- `tools/verification/b26_class_I_only_Z.py`、`b27_check.py`
+- 专家答复：`workspace/for_expert/archive/19_spectral_pair_and_class_I-answer.md`（§6 的提醒正是缺口所在）

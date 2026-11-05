@@ -69,6 +69,8 @@
 | B.23 | 谱侧统一因子化 $Q=P(\lambda)H_0$；$(5b)$ 失败 $\iff\exists\lambda:\ker P\cap\operatorname{im}H_0\ne0$ | [Paper proof] + 8128/8128 | **✓ [Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree` 正次数有根）| 差在矩阵实例化与 $\lambda$-依赖运算 |
 | B.24 | **B.24'（内蕴形式）**：偏算子 $\Phi:W=\mathcal LV\to\mathbb C^q$，$(5b)$ 失败 $\iff\exists0\ne u\in W:\Phi(u)\in\operatorname{span}\{u\}$；$\Phi=K_1|_W$ 唯一、$\dim W=h-r_1$ | [Paper proof] + **3453/3453** | ✗ | 可 Lean（良定义性 + 矩形铅笔判据），【待办】|
 | B.25 | 矩形铅笔 $D-\lambda U$ 判据：$(5b)$ 失败 $\iff\exists\lambda:\operatorname{rank}(D-\lambda U)<k$ $\iff$ gcd 有正次数 | [Paper proof] + 3453/3453 | ✗ | 可 Lean（核/秩计算），【待办】|
+| B.26 | Class I：$\mathcal V=\mathcal Z^\perp=\operatorname{row}[\mathcal L;c]$、$h=\dim(\mathcal V+\langle cA\rangle)\in\{q+1,q+2\}$、$(5a)\iff\mathcal VA\subseteq\mathcal V+\langle cA\rangle$（$cA\in\mathcal V$ 时即 $\mathcal V$ $A$-不变）| [Paper proof] + 2954/2954 | ✗ | 可 Lean（行空间/维数记账），【待办】|
+| **B.27** | **Class I 的 $q_{\min}=n-1$（定理）**：$p=r=1$、$(c,A)$ 可观测、$1\le q\le n-2$ ⟹ 任何可容许 $\mathcal L$ 都失败；$q=n-1$ 可行 | [Paper proof] + **2454/2454** | ✗ | 可 Lean（需 B.22 + 行空间/维数 + 可观测性），【待办】|
 | B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
