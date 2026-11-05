@@ -65,7 +65,8 @@
 | B.20 | 等号情形的结构记账：常值右零空间 $=S$；$W\cap\mathcal Z^\perp=C$ | [Paper proof] | ✗ | 可 Lean（核/秩的直接计算），【待办】|
 | B.21 | 右零空间 $=S[\lambda]$、$s=n-h$、$\sum_j\eta_j=0$ | [Paper proof] + 650/650 | ✗ | 可 Lean（对偶维数 + 核计算），【待办】|
 | B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
-| B.8b | 观测器指标恒等式 $h=\sum\varepsilon_i+d_{\rm fin}$（**条件性**：需无右指标、无无穷初等因子）| [Paper proof]，条件性 | ✗ | 同上；2026-11-05 按专家 §Q3 修正为条件命题 |
+| B.8b | 观测器铅笔的 Kronecker 恒等式 $h=\sum\varepsilon_i+d_{\rm fin}+d_\infty$（右指标全零次，$\sum\eta=0$）| [Paper proof] + 650/650 | ✗ | 需 Smith/Kronecker 层；2026-11-05 按专家 §Q3 更正（原版漏 $d_\infty$）|
+| B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
 | B.10 | 谱障碍的定域（$\lambda\notin\operatorname{spec}\Lambda$）| [已证-纸面] + [精确验证 3/3] | ✗ | (β)：要 $\mathbb C[\lambda]$ 上矩阵秩与 $D(\lambda)$ 的可逆性（多项式矩阵层）|

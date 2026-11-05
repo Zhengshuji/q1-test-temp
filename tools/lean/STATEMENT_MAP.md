@@ -354,3 +354,9 @@
 - `typeI_kills` —— 若 $R(s)\le c$ 对一切 $s$ 且 $c<h$，则"$R(s)=h$ 对一切 $s$"不成立。**对应**：Type I（$h>q+r_1$）杀掉 $(5b)$ 的算术内核（$c=q+r_1$）。**差异**：只做算术；"$\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$"这个矩阵秩不等式是纸面。
 - `b11d_css` —— 给定"Type I 杀掉 $(5b)$"与 CSS 两条前提，则 $\exists i,\ (5a)\wedge(5b)\iff\exists i,\ (5a)\wedge\text{计数侧}$。**对应**：B.11d。**差异**：纯逻辑骨架，两条前提作为假设；不含秩的具体计算。
 - `b18e_family` —— 给定"$z\in V$ ⟹ 不可容许"与"$z\notin V$ ⟹ $z\in\operatorname{im}\psi$ ⟹ $\neg(5b)$"与"$z\notin V$ ⟹ $z\in\operatorname{im}\psi$"，则该阶不存在可容许且满足 $(5b)$ 的候选。**对应**：B.18e 的整族不可行结论。**差异**：纯逻辑骨架；三件数学内容（B.18b/B.18c/B.18d）作为假设。
+
+### B22.lean —— B.22（等号障碍）的两块基石
+
+- `det_blockIdentity` —— $\det\begin{pmatrix}A&-B\\0&1\end{pmatrix}=\det A$。**对应**：B.22 第 3 步块因子化中的方块 $P(\lambda)=\begin{bmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{bmatrix}$ 的行列式 $=\det(\lambda I_q-K_1)$。**差异**：只做那个方块的行列式；$H_0$ 满行秩 ⟹ 秩不变、$K$ 的存在性、以及"秩化成方块秩"三步是纸面 + 精确验证。
+- `exists_root_of_pos_natDegree` —— $\mathbb C$ 上正次数多项式有根（`Complex.exists_root`）。**对应**：B.22 第 5 步"$q\ge1$ 时 $\det(\lambda I_q-K_1)$ 有根"。**差异**：不涉及 $K_1$ 的具体来源。
+- `exists_root_of_monic` —— 首一正次数多项式有根。**对应**：同上，带首一性。**差异**：首一性未被使用（保留以便与论文表述对齐）。

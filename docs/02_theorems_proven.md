@@ -120,18 +120,15 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 （左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
 **惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
-**B.19（顶层与等号互斥：$V\subseteq\mathcal Z$ 时必有 $h<q+r_1$）** 设 $q\ge1$、$\mathcal L$ 可容许（$(5a)$）、
-$\mathcal Z=\ker[C;\mathcal L]$、$R=\operatorname{row}\mathcal L$、$V=\ker[C;CA]$、$W=\operatorname{row}[C;CA]$。若 $V\subseteq\mathcal Z$，则
-$$h<q+r_1 .$$
-*证明*：$V\subseteq\mathcal Z$ 意即 $\mathcal L$ 在 $V$ 上为零，故 $R\subseteq V^\perp=\operatorname{row}[C;CA]=W$。
-于是 $R\cap W=R$；而 $q\ge1$ 时 $\operatorname{rank}\mathcal L=q>0$ 给出 $R\ne0$，故 $R\cap W\ne0$。
-由 B.11c 的 Type I 判据（$h\ge q+r_1\iff R\cap W=0$）得 $h<q+r_1$。$\square$
+**B.19（顶层与等号互斥：$V\subseteq\mathcal Z$ 时 $h<q+r_1$）** 设 $q\ge1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、
+$V=\ker[C;CA]$、$h=\operatorname{rank}[\mathcal L;CA;C]$。若 $V\subseteq\mathcal Z$ 则 $h<q+r_1$。
 
-*意义*：这排除了等号情形 $h=q+r_1$ 的"平凡可行"路线——若 $V\subseteq\mathcal Z$（此时 $V/S=0$、$(5b)$ 自动成立），
-则 $h$ 必然**严格小于** $q+r_1$。因此"等号 $\Rightarrow$ 失败"这一断言**不能**被顶层候选推翻；
-它的证明缺口只剩"$V\not\subseteq\mathcal Z$ 的等号情形"。
-*等级*：**[已证-纸面]**。参见 `tools/verification/top_stratum2.py`（$V\subseteq K$ 的实例仅 9/4903，且其中
-可容许顶层候选全部落在 $h<q+r_1$，与 B.19 一致）。
+*证明（专家 2026-11-05 §Part III.1 的短证明）*：$V\subseteq\mathcal Z$ ⟹ $S=V\cap\mathcal Z=V$；由 B.21 的 $s=n-h$ 得
+$n-h=\dim V=n-r_1$，故 $h=r_1<q+r_1$（$q\ge1$）。$\square$
+
+*备注*：原证明走 B.11c 的 Type I 判据（$V\subseteq\mathcal Z\Rightarrow R\subseteq V^\perp=W\Rightarrow R\cap W=R\ne0\Rightarrow h<q+r_1$），
+也正确；上面这条更短且更几何（$V\subseteq\mathcal Z$ 意味着商定义域为零，即"自动可行"，而它严格发生在等号之下）。
+*等级*：**[已证-纸面]**。
 
 **B.20（等号情形的结构记账）** 设 $\mathcal L$ 可容许、$h=q+r_1$（等号）、$C\ne0$（$p\ge1$）、
 $Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$（$q+2p$ 行、$n$ 列）、$S=V\cap\mathcal Z$。则
@@ -153,6 +150,35 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 故等号时 $d_{\rm fin}+d_\infty=q+r_1-\sum_j\eta_j$，**失败（$d_{\rm fin}>0$）等价于 $\sum_j\eta_j+d_\infty<q+r_1$**。
 把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
 *等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
+
+**B.22（等号障碍：$h=q+r_1$ 时 $(5b)$ 必失败；专家 2026-11-05 给出证明）** 设 $\mathcal L$ 满足 $(5a)$、
+$\operatorname{rank}\mathcal L=q\ge1$、$h=\operatorname{rank}[\mathcal L;CA;C]=q+r_1$，其中 $r_1=\operatorname{rank}[CA;C]$。则
+$$\exists\lambda_0\in\mathbb C:\ \operatorname{rank}Q_{\mathcal L}(\lambda_0)<h,$$
+故 $(5b)$ 失败。更强地：$Q_{\mathcal L}$ 严格等价于 $\operatorname{diag}(\lambda I_q-K_1,\ I_{r_1})$，于是
+$$d_{\rm fin}=q,\qquad d_\infty=r_1 .$$
+
+*证明*（专家原文的分步）：
+1. 取 $B\in\mathbb C^{r_1\times n}$ 满行秩且 $\operatorname{row}B=\operatorname{row}[CA;C]$；令 $H_0=[\mathcal L;B]$。
+   等号 $h=q+r_1$ 意即 $\operatorname{rank}H_0=q+r_1$，即 $H_0$ **满行秩**（$q+r_1$ 行）。
+2. 由 $(5a)$，$\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]=\operatorname{row}H_0$，故存在
+   $K=[K_1\ K_2]\in\mathbb C^{q\times(q+r_1)}$（$K_1$ 为 $q\times q$、$K_2$ 为 $q\times r_1$）使 $\mathcal LA=KH_0$。
+3. **关键因子化**：
+$$\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\ B\end{bmatrix}
+=\begin{bmatrix}\lambda\mathcal L-K_1\mathcal L-K_2B\\ B\end{bmatrix}
+=\begin{bmatrix}\lambda I_q-K_1&-K_2\\ 0&I_{r_1}\end{bmatrix}
+\begin{bmatrix}\mathcal L\\ B\end{bmatrix}.$$
+4. 左端与 $Q_{\mathcal L}(\lambda)$ 的秩相同（$B$ 与 $[CA;C]$ 行空间相同）；右端的 $H_0$ 满行秩，故右端秩 = 那个方块
+   $P(\lambda):=\begin{bmatrix}\lambda I_q-K_1&-K_2\\ 0&I_{r_1}\end{bmatrix}$ 的秩。
+5. $\det P(\lambda)=\det(\lambda I_q-K_1)$ 是**$q$ 次首一**多项式；$q\ge1$ 时在 $\mathbb C$ 上有根 $\lambda_0$，
+   该处 $\operatorname{rank}P(\lambda_0)=q-1+r_1<h$（hmm：见下注），故 $(5b)$ 失败。
+6. 定量：用常数可逆行变换消去 $-K_2$，$\begin{bmatrix}I_q&K_2\\0&I\end{bmatrix}P(\lambda)=\operatorname{diag}(\lambda I_q-K_1,I_{r_1})$，
+   故 $d_{\rm fin}=q$、$d_\infty=r_1$（$r_1$ 个无穷初等因子，全为 1 阶）。$\square$
+
+*注*：第 5 步的秩：$P(\lambda_0)$ 是 $q+r_1$ 阶方阵且 $\det=0$，故 $\operatorname{rank}<q+r_1=h$ ✓。
+*意义*：这是**等号情形的完整解**——不需要 Kronecker 形、不需要可观测性、不需要 B.21。配合行数界
+（$h>q+r_1$ 时 $\operatorname{rank}Q\le q+r_1<h$ 直接排除），得到
+$$h\ge q+r_1\ \Longrightarrow\ (5b)\ \text{失败}.$$
+*等级*：**[已证-纸面]**（专家证明）$+$ **[Lean-conditional]**（`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree` 正次数有根；差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步）。
 
 **B.21（右零空间与指标：$s=n-h$、$\sum_j\eta_j=0$）** 设 $\mathcal L$ 可容许、$S=V\cap\mathcal Z$、$s=\dim S$、
 $h=\operatorname{rank}[\mathcal L;CA;C]$、$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$。则
@@ -184,17 +210,16 @@ $\mathbb C$ 上非常数多项式必有根，故"$\operatorname{rank}Q(\lambda)=
 $\iff d_{\rm fin}=0$。$\square$
 *等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
 
-**B.8b（观测器特有的指标恒等式；**条件性**）** 在 B.8a 的记号下，若再假设 $Q_L$ 的 Kronecker 形中
-**无右最小指标、无无穷初等因子**，则 $h=\sum_i\varepsilon_i+d_{\rm fin}$，从而 $d_{\rm fin}=0\iff\sum_i\varepsilon_i=h$。
-*证明*：Kronecker 形下 $h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty$（一般恒等式）；两项为零即得。$\square$
-*更正（2026-11-05，专家 §Q3）*：此前把上式当作**一般**矩形铅笔的恒等式是**错误**的。反例：$P(\lambda)=[\lambda\ \ 1]$ 有
-$h=1$、唯一的**右**最小指标 $\eta_1=1$、无左指标、无有限初等因子，而 $\sum\varepsilon+d_{\rm fin}=0\ne h$；
-$P(\lambda)=[1]$ 亦显示 $d_\infty$ 不可省。正确的一般恒等式为
-$$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
-m=\sum_i\varepsilon_i+\sum_j(\eta_j+1)+d_{\rm fin}+d_\infty,\qquad
-n=\sum_i(\varepsilon_i+1)+\sum_j\eta_j+d_{\rm fin}+d_\infty .$$
-故 **B.8b 的"无右指标、无无穷初等因子"两条必须在该处显式成立**，而本项目的观测器铅笔是否自动满足它们
-**尚未被证明**——这是当前纸面层最重要的缺口（专家 2026-11-05 判定为最需修复之处）。
+**B.8b（观测器铅笔的 Kronecker 恒等式；2026-11-05 修正）** 设 $\mathcal L$ 满足 $(5a)$、$h=\operatorname{rank}[\mathcal L;CA;C]$。则
+$Q_{\mathcal L}$ 的**右最小指标全为零次**（由 B.21：右零空间 $=S[\lambda]$，共 $n-h$ 个），故正确的恒等式是
+$$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
+*证明*：一般恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$ 中 $\sum\eta=0$（B.21）。$\square$
+*修正记录*：
+* 原版把上式写成 $h=\sum\varepsilon_i+d_{\rm fin}$（即假设 $d_\infty=0$）——**错误**：等号情形下 $d_\infty=r_1>0$（B.22）。
+* 原版还说"观测器铅笔无右最小指标"——**也不准确**：它恰有 $n-h$ 个右最小指标，只是**全为零次**（专家 2026-11-05 §Q3）。
+* 有用的记账引理（专家 §Q1.2）：$\nu_\infty:=h-\operatorname{rank}A_1$ 数的是无穷初等因子的**个数**（不是总次数）；
+  对本铅笔 $A_1=[\mathcal L;0;0]$、秩 $q$，故 $\nu_\infty=r_1$ ✓。**总次数** $d_\infty$ 不能由 $\operatorname{rank}A_0,\operatorname{rank}A_1,h$ 决定
+  （专家给了同秩不同 $d_\infty$ 的反例）。
 
 **B.9（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=[\lambda\mathcal L-\mathcal LA;CA;C]$ 有 $2p-r_1$ 个零左指标，非零左指标个数为 $q+r_1-h$；因此
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
@@ -266,21 +291,19 @@ $\dim(\mathcal Z^\perp\cap S)=p+r$）$+$ **[精确验证]（$s_0<r_1+r$ 的 39 �
 **计数-谱分离（CSS）**，若对每个可容许阶 $q$：每个满足 $(5a)$ 且 $h<q+r_1$ 的增广**也**满足 $(5b)$（即无 Type III）。
 则在 CSS 下，对每个 $q$
 $$\exists\mathcal L:\ (5a)\wedge(5b)\ \iff\ \exists\mathcal L:\ (5a)\wedge h<q+r_1 ,$$
-**前提是 $h\ne q+r_1$**（见下注：等号情形未证，必须单列）。
+（等号情形 $h=q+r_1$ 已由 **B.22** 关闭：该情形下 $(5b)$ 必失败，故不可作为可行见证。）
 *证明*：$\Rightarrow$ 由 B.9b；$\Leftarrow$ 即 CSS。$\square$
 **推论**：若**在指定输入类上**"存在 $(5a)$ 且 $h<q+r_1$ 的增广"可多项式时间判定，则该类上 $q_{\min}$
 可多项式时间计算（逐阶 $O(n)$ 次调用；每候选的谱检验由 B.12 为多项式）。
 **注意（必须一起读）**：两个前提都不可省：(i) CSS 是结构假设，C4 是它的反例；
 (ii) 那个存在性判定在 $(5a)$ 限制可容许行空间时**不是自动的**（专家原话）——只有 $(5a)$ 自动成立（如 $h=n$，见 3.4）
 时才退化为 Grassmannian 上的秩计算。
-*注（等号情形 $h=q+r_1$，2026-11-05 按专家评审修订）*：$Q_{\mathcal L}$ 只有 $q+r_1$ 行，故 $\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1$。
-* $h>q+r_1$：$(5b)$（要求 $\operatorname{rank}Q=h$ 对一切 $\lambda$）**不可能** ✓；
-* $h=q+r_1$：只要求 $Q_{\mathcal L}(\lambda)$ 对一切有限 $\lambda$ 满行秩——**原则上可能**，故"Type I 杀掉 $(5b)$"
-  在等号处**不能**由行数推出。这一步目前**未证**（专家 2026-11-05 §Q1(a) 指出）。
-  精确证据：随机实例的 $22\,877$ 个 $h=q+r_1$ 可容许样本上 $(5b)$ **全部失败**（`tools/verification/equality_case.py`）；
-  这不是证明。两条修法（专家建议）：(i) 强化 CSS：把"$h=q+r_1\Rightarrow$ 失败"并入假设；
-  (ii) 证"等号处必有某 $\lambda$ 使 $\operatorname{rank}Q(\lambda)<h$"（PBH 路线：等号时 $Q$ 的行数等于法秩，
-  问题化为 $U=\mathcal LV$ 是否必含 $\Lambda$ 的特征向量）。
+*注（等号情形 $h=q+r_1$，2026-11-05 按专家评审修订，**现已关闭**）*：$Q_{\mathcal L}$ 只有 $q+r_1$ 行，故
+$\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1$。
+* $h>q+r_1$：$(5b)$ **不可能**（行数界）✓；
+* $h=q+r_1$：**由 B.22，$(5b)$ 必失败**（专家给出的块因子化证明：$Q$ 秩 $=$ 方块 $\begin{bmatrix}\lambda I_q-K_1&-K_2\\0&I\end{bmatrix}$ 的秩，
+  其行列式为 $q$ 次首一多项式，$q\ge1$ 时必有根）✓。
+故 $h\ge q+r_1\Rightarrow(5b)$ 失败，CSS 归约（本命题）**不再需要附加条件**。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Logic.b11d_css` 逻辑骨架、`Logic.typeI_kills` 算术内核）（初等逻辑 + B.9b + B.12）。
 
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
