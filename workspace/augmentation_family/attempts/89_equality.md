@@ -55,3 +55,20 @@ $(5b)$ 自动成立的唯一"平凡"途径是 $V\subseteq\mathcal Z$（此时 $V
 - `docs/02` B.19、B.9（等号未证）、B.11d（等号注）
 - `tools/verification/equality_case.py`、`equality_search.py`、`top_stratum2.py`
 - 专家答复：`workspace/for_expert/archive/17_paper_layer-answer.md` §Direction A
+
+## 再进一步：B.20（等号情形的结构记账，已证）
+
+对等号情形把 Kronecker 记账落到可用锚点上：
+
+1. **常值右零空间恰是 $S=V\cap\mathcal Z$**：$Q_{\mathcal L}(\lambda)v=0\ \forall\lambda$ $\iff$ $v\in S$。
+   证明：$CAv=Cv=0$ ⟹ $v\in V$；$\lambda$-系数与常数项分别给 $\mathcal Lv=0$、$\mathcal LAv=0$；反向用 B.16b。
+   故**零次右最小指标个数 $=s$**。
+2. **$W\cap\mathcal Z^\perp=C$**：由 $h=\dim(\mathcal Z^\perp+W)=p+q+r_1-\dim(\mathcal Z^\perp\cap W)$ 与 $h=q+r_1$
+   得 $\dim(\mathcal Z^\perp\cap W)=p$；而 $C\subseteq W\cap\mathcal Z^\perp$ 且 $\dim C=p$ ⟹ 相等。
+
+于是等号时 $d_{\rm fin}+d_\infty=q+r_1-\sum_j\eta_j$，**等号排除定理等价于**
+$$\sum_j\eta_j+d_\infty<q+r_1 .$$
+这就是现在还缺的那一步（只有 26 822 个样本的精确证据，没有证明）。
+
+**已知的计数**：左指标个数 $=2p-r_1$（等号时全为零次）；右指标个数 $=n-h$，其中 $s$ 个零次；
+$h=q+r_1$。若能把"$\sum\eta_j$ 的上界"与"$d_\infty=r_1$"（后者待确认）结合，就能得到 $d_{\rm fin}=q-\sum\eta_j>0$。

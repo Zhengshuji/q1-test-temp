@@ -133,6 +133,27 @@ $$h<q+r_1 .$$
 *等级*：**[已证-纸面]**。参见 `tools/verification/top_stratum2.py`（$V\subseteq K$ 的实例仅 9/4903，且其中
 可容许顶层候选全部落在 $h<q+r_1$，与 B.19 一致）。
 
+**B.20（等号情形的结构记账）** 设 $\mathcal L$ 可容许、$h=q+r_1$（等号）、$C\ne0$（$p\ge1$）、
+$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$（$q+2p$ 行、$n$ 列）、$S=V\cap\mathcal Z$。则
+
+1. **常值右零空间恰是 $S$**：$\{v:\ Q_{\mathcal L}(\lambda)v=0\ \ \forall\lambda\}=S$，且 $\dim S=s$。
+   故 Kronecker 形中**零次右最小指标的个数**为 $s$。
+2. **$W\cap\mathcal Z^\perp=C$**：由 $h=\dim(\mathcal Z^\perp+W)=p+q+r_1-\dim(\mathcal Z^\perp\cap W)$ 与 $h=q+r_1$ 得
+   $\dim(\mathcal Z^\perp\cap W)=p$；又 $C\subseteq W\cap\mathcal Z^\perp$ 且 $\dim C=p$，故相等。
+3. 由 B.11c 的 Type I 判据，等号时还有 $R\cap W=0$、$s_0=r_1+r$、$R\cap S=\operatorname{row}L_0$。
+
+*证明*：1. 由 $CAv=0$ 与 $Cv=0$ 得 $v\in V$；再由 $\lambda\mathcal Lv-\mathcal LAv=0$ 对一切 $\lambda$ 得
+$\mathcal Lv=0$ 与 $\mathcal LAv=0$，故 $v\in V\cap\ker\mathcal L=S$；反向显然（$C,\mathcal L$ 在 $S$ 上为零且 $A(S)\subseteq\mathcal Z$，
+后者用 B.16b）。2. 见文中推导。3. 即 B.11c。$\square$
+
+*意义*：等号情形的 Kronecker 记账现在有了可用的锚点：
+$$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
+\#\{\text{左指标}\}=2p-r_1\ (\text{等号时全为零次}),\qquad
+\#\{\text{零次右指标}\}=s .$$
+故等号时 $d_{\rm fin}+d_\infty=q+r_1-\sum_j\eta_j$，**失败（$d_{\rm fin}>0$）等价于 $\sum_j\eta_j+d_\infty<q+r_1$**。
+把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
+*等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
+
 **B.8a（Smith 判据；(5b) $\iff$ 无有限初等因子）** 设 $L$ 满足 $(5a)$、$h=\operatorname{rank}[L;CA;C]$。则
 $$(5b)\iff d_{\rm fin}=0,$$
 其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。

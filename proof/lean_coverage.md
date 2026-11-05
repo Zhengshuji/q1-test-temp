@@ -62,6 +62,7 @@
 | B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
 | B.19 | 顶层与等号互斥：$V\subseteq\mathcal Z\Rightarrow h<q+r_1$ | [Paper proof] | ✗ | 可 Lean（行空间对偶 + B.11c 的 Type I 判据），【待办】|
+| B.20 | 等号情形的结构记账：常值右零空间 $=S$；$W\cap\mathcal Z^\perp=C$ | [Paper proof] | ✗ | 可 Lean（核/秩的直接计算），【待办】|
 | B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
 | B.8b | 观测器指标恒等式 $h=\sum\varepsilon_i+d_{\rm fin}$（**条件性**：需无右指标、无无穷初等因子）| [Paper proof]，条件性 | ✗ | 同上；2026-11-05 按专家 §Q3 修正为条件命题 |
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
