@@ -54,7 +54,7 @@ docs/02	docs/02_theorems_proven.md	**B.19（顶层与等号互斥：$V\subseteq\
 docs/02	docs/02_theorems_proven.md	**B.20（等号情形的结构记账）** 设 $\mathcal L$ 可容许、$h=q+r_1$（等号）、$C\ne0$（$p\ge1$）、	
 docs/02	docs/02_theorems_proven.md	**B.23（谱侧的统一因子化：$Q_{\mathcal L}(\lambda)=P(\lambda)H_0$）** 设 $\mathcal L$ 满足 $(5a)$、$\operatorname{rank}\mathcal L=q$；	
 docs/02	docs/02_theorems_proven.md	**B.25（Workstream A：矩形铅笔 $D-\lambda U$ 与 gcd 判据）** 设 $\mathcal L$ 可容许、$W=\mathcal LV\subseteq\mathbb C^q$、$\Phi$ 如 B.24。	
-docs/02	docs/02_theorems_proven.md	**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）** 设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。	
+docs/02	docs/02_theorems_proven.md	**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）**	
 docs/02	docs/02_theorems_proven.md	**B.27（Class I 的 $q_{\min}=n-1$ —— 定理，不再是猜想）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、	
 docs/02	docs/02_theorems_proven.md	**B.24（内蕴形式：偏算子 $\Phi$ 的特征向量；专家 2026-11-05 §2.1 的改进）** 设 $\mathcal L$ 满足 $(5a)$、	
 docs/02	docs/02_theorems_proven.md	**B.22（等号障碍：$h=q+r_1$ 时 $(5b)$ 必失败；专家 2026-11-05 给出证明）** 设 $\mathcal L$ 满足 $(5a)$、	
@@ -240,7 +240,7 @@ attempts	ATTEMPTS.md	WP2-98 | **等号情形关闭**：B.22（专家证明）+ B
 attempts	ATTEMPTS.md	WP2-99 | Class I 的 $d\ge2$：B.23 + **B.24'（内蕴偏算子）** + 方向 A 诊断 + 过度陈述修正 | [workspace/augmentation_family/attempts/91_b23.md](workspace/augmentation_family/attempts/91_b23.md)	部分完成 | B.24'：$\Phi:W\to\mathbb C^q$ 良定义、$\Phi=K_1 | _W$ 唯一、$(5b)$ 失败 $\iff W$ 含 $\Phi$-特征向量、$\dim W=h-r_1$；**3453/3453** 精确验证；方向 A：一维不变子空间与失败等价、$\Phi(W)\subseteq W$ 仅 2187/3453；修正"
 attempts	ATTEMPTS.md	WP2-100 | Workstream A 完成：**B.25**（矩形铅笔 $D-\lambda U$ 判据）+ **WorkA.lean**（秩公式，exit=0） | [workspace/augmentation_family/attempts/92_workstream_A.md](workspace/augmentation_family/at	完成 | $(5b)$ 失败 $\iff\exists\lambda:\operatorname{rank}(D-\lambda U)<k$ $\iff$ 极大子式 gcd 正次数 $\iff$ Smith 不变因子非常数；3453/3453；`WorkA.finrank_range_comp` 形式化专家优先级 1 的秩公式；STATEMENT_MAP 1
 attempts	ATTEMPTS.md	WP2-101 | Class I $d\ge2$：谱侧与可容许侧的**分离**，并在整个 $\mathcal L$ 族上重搜 | [workspace/augmentation_family/attempts/91_b23.md](workspace/augmentation_family/attempts/91_b23.md)	部分完成 | 关键观察：谱条件只依赖 $\mathcal Z$（B.13c），$(5a)$ 依赖 $\mathcal L$ ⟹ 问题分裂为两侧；在"核 $=\mathcal Z$"的 $\mathcal L$ 族上重搜：2955 个 $\mathcal Z$ 中 9 个有可容许 $\mathcal L$，**0 谱可行**；提出二分假设（谱可行 $\math
-attempts	ATTEMPTS.md	WP2-102 | **Class I 的 $q_{\min}=n-1$ 成为定理**（B.26 + B.27）+ `B27.lean` | [workspace/augmentation_family/attempts/93_class_I_qmin_theorem.md](workspace/augmentation_family/attempts/93	完成 | B.26（2954/2954）+ B.27（2454/2454）：情形 A 由 B.22 杀掉、情形 B 与 $n\le q+1$ 矛盾；`B27.lean` exit=0（`krylov_le`、`eq_top_of_krylov`、`no_caseB`）；B.27 标 ✓ [Lean-conditional]
+attempts	ATTEMPTS.md	WP2-102 | **Class I 的 $q_{\min}=n-1$ 定理**（B.26 + B.27）+ `B27.lean` + 专家复核通过 | [workspace/augmentation_family/attempts/93_class_I_qmin_theorem.md](workspace/augmentation_family/atte	完成 | 专家判定 "Main theorem correct / Class I minimum order resolved"，并给 B.26(3) 的更简证明（已采用）、零化子约定与 $\operatorname{rank}[c;\ell]=2$ 假设（已写入）；其答复在"推广"处**被截断**，需另索取
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量

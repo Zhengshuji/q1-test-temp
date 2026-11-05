@@ -1,0 +1,16 @@
+整理：专家复核通过 B.27（Class I 的 q_min=n−1），并落实三处更正；其答复被截断
+
+- 专家判定：**"Main theorem correct / Class I minimum order resolved"**，两情形穷尽且都成立，
+  "lower-bound proof is complete"，建议把 B.27 提为主定理。**不需要 $(\ell,A)$ 可观测**。
+- 三处更正已落实：
+  1. **B.26(3) 的更简证明**（他给出）：由 $\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$（直和）得
+     $\mathcal VA=\operatorname{row}(\mathcal LA)+\langle cA\rangle$；而 $(5a)$ 恰为 row(LA) ⊆ 𝒱+⟨cA⟩，合并即得 ⟹ 已替换原证明；
+  2. **约定**：$\mathcal Z^\perp$ 明确为**代数零化子**（非 Hermite 正交补）⟹ 已在 B.26 开头加约定说明；
+  3. **假设写全**：$\operatorname{rank}[c;\ell]=2$（终阶可行所需）+ 明确"不需要 $(\ell,A)$ 可观测" ⟹ 已写入 B.27 陈述。
+- **重要**：他的答复在"我还看到一个应当先抽出来的推广"处**被截断**（原文止于 $\boxed{$），
+  推广部分未收到 ⟹ 需要另行索取。
+- 另记：他给出的终阶可行证明与我们的 B.18b 一致（$\mathcal Z=0$ 时失败需 $0\ne x\in\ker c$ 且 $Ax=\lambda x$，
+  由 PBH 被可观测性排除）。
+- 落盘：docs/02 B.26（约定 + 更简证明）、B.27（假设）、attempts/93（专家复核段）、ATTEMPTS WP2-102（改写）；
+  20 号答复归档。
+- 门：audit_layout 0、lean_coverage 65/65/0、claims 297 条、attempts 164

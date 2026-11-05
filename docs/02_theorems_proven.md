@@ -193,7 +193,9 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 * 与 Smith/gcd 工具直接相连：判定只需在 $\mathbb C[\lambda]$ 上算 $D-\lambda U$ 的不变因子。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 
-**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）** 设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。
+**B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）**
+*约定*：$\mathcal Z^\perp$ 指**代数零化子**（$\{y: y^{\mathsf T}z=0\ \forall z\in\mathcal Z\}$），不是 Hermite 正交补；行空间恒等式在该约定下成立（专家 2026-11-05 §1.1）。
+ 设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。
 则
 
 1. **$\mathcal V=\operatorname{row}[\mathcal L;c]$**（故 $\dim\mathcal V=q+1$，且 $\mathcal V$ **只依赖 $\mathcal Z$**）；
@@ -206,9 +208,9 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 $\operatorname{rank}[C;\mathcal L]=1+q$ 给出 $\dim\operatorname{row}[\mathcal L;c]=q+1=\dim\mathcal V$ ✓。
 2. $h=\dim(\operatorname{row}[\mathcal L;c]+\langle cA\rangle)$（$[CA;C]$ 的行空间 $=\operatorname{row}[cA;c]$，$c\in\operatorname{row}[\mathcal L;c]$），
    代入 1 即得；$cA\in\mathcal V$ 与否只改变一维。
-3. $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;c;cA]=\mathcal V+\langle cA\rangle$；
-   $(\impliedby)$ 显然；$(\implies)$ 用 $\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$ 得
-   $\mathcal VA\subseteq\operatorname{row}(\mathcal LA)+\langle cA\rangle\subseteq\mathcal V+\langle cA\rangle$ ✓。
+3. $(5a)\iff\mathcal VA\subseteq\mathcal V+\langle cA\rangle$：由 1 与可容许性，$\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$（直和），
+   故 $\mathcal VA=\operatorname{row}(\mathcal LA)+\langle cA\rangle$；而 $(5a)$ 恰为 $\operatorname{row}(\mathcal LA)\subseteq\mathcal V+\langle cA\rangle$，两者合并即得 ✓
+   （这是专家 2026-11-05 §1.3 给出的更简证明）。
 4. 由 3 与 $cA\in\mathcal V$ 即得。$\square$
 
 *意义*：Class I 的全部信息都压到 $\mathcal Z$（或 $\mathcal V$）上——$(5a)$、$h$、$(5b)$（B.13c）都只依赖它。
@@ -216,7 +218,7 @@ $\operatorname{rank}[C;\mathcal L]=1+q$ 给出 $\dim\operatorname{row}[\mathcal 
 *等级*：**[已证-纸面]** $+$ **[精确验证 2954/2954]**（`tools/verification/b26_class_I_only_Z.py`：1、2、3 与情形判别全部成立）。
 
 **B.27（Class I 的 $q_{\min}=n-1$ —— 定理，不再是猜想）** 设 $p=r=1$（$C=c^{\mathsf T}$、$L_0=\ell^{\mathsf T}$）、
-$(c,A)$ 可观测、$\mathcal L$ 可容许（$(5a)$、$\operatorname{rank}[C;\mathcal L]=1+q$、含 $L_0$）。若 $1\le q\le n-2$，则
+$(c,A)$ **可观测**、$\operatorname{rank}[c;\ell]=2$（保证终阶可行；**不需要** $(\ell,A)$ 可观测，专家 2026-11-05 §2）、$\mathcal L$ 可容许（$(5a)$、$\operatorname{rank}[C;\mathcal L]=1+q$、含 $L_0$）。若 $1\le q\le n-2$，则
 $$(5b)\ \text{失败};\qquad\text{而 } q=n-1 \text{ 可行（B.18b）}\ \Longrightarrow\ \boxed{q_{\min}=n-1 .}$$
 
 *证明*：令 $\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。因 $\mathcal L$ 的行与 $c$ 都在 $\mathcal Z^\perp$ 里，

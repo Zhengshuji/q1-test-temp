@@ -71,3 +71,17 @@
 仍是纸面 + 精确验证（2954/2954、2454/2454）。
 
 STATEMENT_MAP 现 **183 声明 / 173 条目 / 0 问题**；覆盖率表 B.27 行升级为 **✓ [Lean-conditional]**。
+
+## 专家 2026-11-05 的复核：**B.27 通过**（"Main theorem correct / Class I minimum order resolved"）
+
+他的具体意见与落实：
+1. **B.26(1)(2)(4) 全部正确**；并指出 B.26(3) 有更简证明：由 $\mathcal V=\operatorname{row}\mathcal L\oplus\langle c\rangle$（直和）得
+   $\mathcal VA=\operatorname{row}(\mathcal LA)+\langle cA\rangle$，而 $(5a)$ 恰为 $\operatorname{row}(\mathcal LA)\subseteq\mathcal V+\langle cA\rangle$
+   ⟹ 两者合并即得。**已采用**（替换原证明）。
+2. **约定**：$\mathcal Z^\perp$ 应明确为**代数零化子**而非 Hermite 正交补。**已加约定说明**。
+3. **假设写全**：$\operatorname{rank}[c;\ell]=2$ 是终阶可行（B.18b）所需的；并明确 **不需要** $(\ell,A)$ 可观测。
+   **已在 B.27 陈述中写明**。
+4. **B.27 判定**：两情形穷尽且都成立；"lower-bound proof is complete"；建议把 B.27 提为主定理。
+5. 他的答复在"我还看到一个应当先抽出来的推广"处**被截断**（原文止于 $\boxed{$），推广部分未收到——需另行索取。
+
+**另记**：他给出的终阶可行证明与我们的 B.18b 一致（$(\mathcal Z=0)$ 时失败需 $0\ne x\in\ker c$ 且 $Ax=\lambda x$，由 PBH 被可观测性排除）。
