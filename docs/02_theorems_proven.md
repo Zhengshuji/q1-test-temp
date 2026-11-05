@@ -195,9 +195,11 @@ $$\sum_j\eta_j=0 .$$
 *意义*：把等号情形的 Kronecker 记账进一步钉死：$\sum\varepsilon=0$（B.9 第 4 步）、$\sum\eta=0$（本条），
 故恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$ 在等号时化为
 $$d_{\rm fin}+d_\infty=h=q+r_1 .$$
-于是**等号排除定理 $\iff d_\infty<h$**（即：铅笔必有非平凡的有限初等因子）。
-这条仍**未证**；本轮否掉了一条错误路线：曾以为 $d_\infty=h-\operatorname{rank}A_1$，反例
-$\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}$（$h=2$、$\operatorname{rank}A_1=1$，但 $\det\equiv1$ 故 $d_\infty=2$）表明该公式不成立。
+于是等号排除定理等价于 $d_\infty<h$（即：铅笔必有非平凡的有限初等因子）。
+**这一点已由 B.22 给出更强结论**：等号时 $d_{\rm fin}=q$、$d_\infty=r_1$，故 $d_\infty=r_1<h=q+r_1$（$q\ge1$）✓。
+*附记（错误路线的记录）*：$d_\infty$ **不能**由 $\operatorname{rank}A_0,\operatorname{rank}A_1,h$ 决定——反例
+$\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}$（$h=2$、$\operatorname{rank}A_1=1$、$\det\equiv1$ 故 $d_\infty=2$）；
+$\nu_\infty:=h-\operatorname{rank}A_1$ 数的是无穷初等因子的**个数**（专家 §Q1.2）。
 
 *等级*：**[已证-纸面]**（1、2、3）；**[精确验证 650/650]**（1 的恒等式）。
 *注*：第 1 条 $s=n-h$ 值得单独记住：它说明"交集维数"与"秩亏损"完全对偶。
@@ -243,9 +245,9 @@ $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
    * $h=q+r_1$：仍无非零左指标（$\sum\varepsilon=0$），但行数界退化为 $\operatorname{rank}Q\le h$，**不能**排除 $(5b)$。
      在**正确**的 Kronecker 恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$（B.8b）下只能推出
      $\sum_j\eta_j+d_{\rm fin}+d_\infty=h>0$——这只在额外假设 $\sum_j\eta_j+d_\infty=0$ 时才给出 $d_{\rm fin}>0$。
-     **故等号情形在当前纸面层是未证的**；精确证据为 $22\,877$ 个 $h=q+r_1$ 可容许样本上 $(5b)$ 全部失败
+     **等号情形已由 B.22 关闭**（$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败）；精确证据为 $22\,877$ 个
      （`tools/verification/equality_case.py`），但这不是证明。$\square$
-*等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **未证**（条件于 $\sum\eta_j+d_\infty=0$，见第 5 步）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
+*等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **[已证-纸面]**（由 B.22）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
 *位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
 
 **B.9b（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则

@@ -1,0 +1,18 @@
+整理：全面自查（闸门 + Lean 重编译 + 三个验证脚本重跑 + STATUS 更新 + 过时说法清理）
+
+- 闸门：audit_layout 0、audit_retractions 0（104 处提及）、audit_lean_statements 179/168/0、audit_lean_coverage 61/61/0。
+- **Lean 重编译**：五个本方文件（PsiImage、Criterion、Dims、Logic、B22）逐个 `lake env lean`，
+  全部 **exit=0、0 error 0 warning**（日志已核）。
+- **验证脚本重跑**（冒烟测试）：
+  * scalar_gadget.py：2676/2676 agree（31 个 V=K 退化样本全部可行）✓；
+  * stratum_criterion.py：402/402（$s=0$ 层上 gcd 判据与 B.12 一致）✓；
+  * membership_test.py：可容许但不在 im ψ 中的候选数 = 0 ✓（与 d=1 结论一致）。
+- **清理过时说法**（等号情形关闭后遗留）：
+  * B.21 的注："等号排除仍等价于 $d_\infty<h$、未证" ⟹ 改为"已由 B.22 给出更强结论 $d_{\rm fin}=q$、$d_\infty=r_1$"，
+    并保留两条错误路线的记录（$d_\infty$ 不能由秩决定；$\nu_\infty=h-\operatorname{rank}A_1$ 数的是个数）；
+  * B.9 第 5 步："等号情形当前未证" ⟹ 改为"已由 B.22 关闭"；B.9 等级行同步（$h=q+r_1$ 半改为已证）。
+- **STATUS.md 重写当前状态**：等号边界关闭、Class I $d\le1$ 完成、数字更新（61 命题 / 179 声明 / 67 文件 /
+  35 行有 Lean：18 完整 + 17 conditional / 27 仅纸面 / 160 篇 attempts / 288 条 claims），
+  并列出仍开放的三处（B.8b 的 $d_\infty$ 记账、Class I 的 $d\ge2$、$q1$ 复杂度）。
+- 下一步（按专家 Q5）：**Class I 的 $d\ge2$**。
+- 门：全部 0 issue。
