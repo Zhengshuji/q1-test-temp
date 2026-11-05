@@ -54,3 +54,19 @@ B.13c 只形式化了因子化恒等式，$x\notin\mathcal Z\iff\mathcal Lx\ne0$
 
 - `tools/lean/MyProof/Criterion.lean`
 - `tools/lean/STATEMENT_MAP.md`、`proof/lean_coverage.md`、`docs/02` B.16b/B.17/B.13c
+
+## 续（同一轮）：`Dims.lean`——记账型三条
+
+新增 `tools/lean/MyProof/Dims.lean`（**exit=0，0 error 0 warning**），三条声明：
+
+| 声明 | 对应 |
+|---|---|
+| `b11c_modular` | B.11c 的模格恒等式 $C_0\le S\Rightarrow C_0\sqcup(R\sqcap S)=(C_0\sqcup R)\sqcap S$ |
+| `b11c_add` | B.11c 的维数相加（$\dim(C_0\sqcup(R\sqcap S))=\dim C_0+\dim(R\sqcap S)$，当交为零）|
+| `b18c_annihilate` | B.18c 第 1 条：$Cx=0,C(Ax)=0\Rightarrow C((cI-A)x)=0$ |
+
+踩坑记录：`finrank Φ (p ⊔ q)` 会被当成"类型上的 `⊔`"（报 `Min (Type)`）——**必须写 `finrank Φ ↥(p ⊔ q)`**；
+`c • LinearMap.id` 需标注 `(LinearMap.id : X →ₗ[Φ] X)`；`sup_inf_assoc_of_le` 给出的是反向等式，需 `.symm`；
+`[FiniteDimensional]` 只放在 `b11c_add`（否则 `b11c_modular`/`b18c_annihilate` 报 unused variable 警告）。
+
+覆盖率（三条新标的）：**25 完整 + 15 部分 + 17 无**（其中 B.11c、B.18c、B.18d 归入部分）。

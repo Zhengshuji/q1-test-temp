@@ -198,7 +198,7 @@ $\subseteq S$）得 $\dim(R\cap S)\ge r$，故 $h\le s_0+q-r$。$\square$
 $h\le s_0+q-r<q+r_1$，即**不存在** Type I——计数障碍在该阶不可能触发，与 $\mathcal L$ 无关。
 *推论 3（Type I 的唯一可能情形）*：由推论 1–2，Type I 只在 $s_0=r_1+r$ 时可能，此时
 $\text{Type I}\iff\dim(R\cap S)=r\iff R\cap S=\operatorname{row}L_0$（等价地 $R\cap W=0$，即 B.11b）。
-*等级*：**[已证-纸面]** + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
+*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Dims.b11c_modular`、`Dims.b11c_add`） + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
 $\dim(\mathcal Z^\perp\cap S)=p+r$）$+$ **[精确验证]（$s_0<r_1+r$ 的 39 个样本中 Type I 出现 0 次）**。
 *位置*：本文件 B.11、B.11b；[docs/08_results.md](08_results.md) §3（3.1–3.3 已按本条重写）。
 
@@ -328,7 +328,7 @@ $$K\subseteq\operatorname{im}\psi\iff K\ \text{是}\ \operatorname{im}\psi\ \tex
 取原像 $x$，若 $x\in\langle z\rangle$ 则 $x=sz$ 给 $(\lambda I-A)z=(t/s)z$（$z$ 成为特征向量方向，另行排除），
 否则即得失败。3 由 2 逐 $z$ 取全称。$\square$
 
-*等级*：**[已证-纸面]**（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
+*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Dims.b18c_annihilate`：第 1 条）（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
 $\mathcal Z=\langle z\rangle$ 候选：$(5a)$ 全部成立、$(5b)$ **全部失败**，与"$K\subseteq\operatorname{im}\psi$"一致）。
 *核验（2026-11-05）*：精确判据（增广铅笔 $[\lambda B_V-AB_V\mid z]$ 的 $(d_V+1)$ 阶子式 gcd 有正次数）
 上，$229/229$ 个 $(z,\mathcal Z=\langle z\rangle)$ 样本满足"$(5b)$ 失败 $\iff z\in\operatorname{im}\psi$"；
@@ -907,7 +907,7 @@ $$w\in\operatorname{im}\psi\iff P_w\ \text{不是非零常数}\qquad(P_w\equiv0\
 
 *推论*：$\operatorname{im}\psi$ 是 $\ker c$ 中的**稠密真子集**（被排除的是 $P_w$ 为非零常数的那些 $w$，一个非空代数集），
 这解释了为什么随机采样（534/534）看不到它——稠密真子集不能靠采样发现。
-*等级*：**[已证-纸面]** $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
+*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`PsiImage.recX_natDegree_and_ne` 等三条） $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
 实现中修过一个下标 off-by-one：$w_k$ 对应 `w[k-1]`）。
 
 **G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。

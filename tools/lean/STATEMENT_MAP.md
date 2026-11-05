@@ -342,3 +342,9 @@
 - `permanent_kernel` —— $S\subseteq\ker J$、$S\subseteq\ker T$ ⟹ $S\subseteq\ker(T-cJ)$ 对一切 $c$。**对应**：B.17 第 1 条（永久核）。**差异**：只做 $T-cJ$ 这一形状，不含 $J,T$ 来自 $\mathcal L,A,\mathcal Z$ 的实例化。
 - `ker_eq_iff` —— 若 $S\subseteq\ker N$，则 $\ker N=S\iff$ 每个核向量都落在 $S$ 里。**对应**：B.17 第 2 条的核形式。**差异**：**未**形式化"诱导映射 $W/S\to W$ 单射"这一商空间表述（等价，但需 Mathlib 商空间 API 的记账）。
 - `b13c_factor` —— 若 $F\circ A=\Lambda\circ F$ 则 $F\circ(cI-A)=(cI-\Lambda)\circ F$。**对应**：B.13c 证明中的因子化一步。**差异**：只这一恒等式；"失败 $\iff\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$"的组装未形式化。
+
+### Dims.lean —— B.11c 与 B.18c 的记账内核
+
+- `b11c_modular` —— $C_0\le S\Rightarrow C_0\sqcup(R\sqcap S)=(C_0\sqcup R)\sqcap S$（模格恒等式）。**对应**：B.11c 证明中"$\mathcal Z^\perp\cap S=C\oplus(R\cap S)$"这一步。**差异**：抽象子空间层面；$\mathcal Z^\perp=\operatorname{row}C\sqcup R$ 等实例化是纸面。
+- `b11c_add` —— 若 $C_0\sqcap(R\sqcap S)=\bot$ 则 $\dim(C_0\sqcup(R\sqcap S))=\dim C_0+\dim(R\sqcap S)$。**对应**：B.11c 的维数相加（$h=s_0+q-\dim(R\cap S)$ 的最后一步）。**差异**：只做这一加法定理，不含 $h,s_0,q$ 的具体记号。
+- `b18c_annihilate` —— $Cx=0$、$C(Ax)=0$ ⟹ $C((cI-A)x)=0$。**对应**：B.18c 第 1 条（坏像落在 $\ker C$ 内）。**差异**：只这一恒等式；"$\operatorname{im}\psi\subseteq\ker c$"的集合表述与后续 $d=1$ 判据仍是纸面 + 精确验证。

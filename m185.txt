@@ -1,0 +1,13 @@
+整理：Dims.lean——B.11c / B.18c 的记账内核（exit=0，无警告）
+
+- 新增 tools/lean/MyProof/Dims.lean，**编译 exit=0、0 error 0 warning**，三条声明：
+  b11c_modular（模格恒等式 C₀ ≤ S ⟹ C₀ ⊔ (R⊓S) = (C₀⊔R) ⊓ S）、
+  b11c_add（交为零时维数相加）、b18c_annihilate（Cx=0、C(Ax)=0 ⟹ C((cI−A)x)=0）。
+- 已登记 STATEMENT_MAP（173 声明 / 162 条目 / 0 问题）；覆盖率表 B.11c、B.18c、B.18d 三行改 ✓ [Lean 内核]；
+  docs/02 三处补 [Lean 内核] 标记；覆盖审计 0 不一致。
+- 踩坑记录（写进 attempts/87）：finrank Φ (p ⊔ q) 会被当成类型上的 ⊔（报 Min (Type)），
+  必须写 finrank Φ ↥(p ⊔ q)；c • LinearMap.id 需标注类型；sup_inf_assoc_of_le 是反向等式需 .symm；
+  [FiniteDimensional] 只放在 b11c_add 以免 unused variable 警告。
+- 覆盖率：25 完整 + 15 部分 + 17 无（共 57 条）。
+- 落盘：Dims.lean、STATEMENT_MAP、lean_coverage、docs/02、attempts/87、ATTEMPTS WP2-94、docs/09 D71。
+- 门：audit_layout 0、lean_coverage 56/56/0、lean_statements 173/162/0、claims 279 条、attempts 156

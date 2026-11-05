@@ -71,7 +71,8 @@
 | K.2 | $m=4,\ \ell\ge2$：必有可分解元（二次型零点）| [已证-纸面] + 精确 20/20 | **✓（内核）** | `Isotropy.K2_isotropic`（限制到 $\ge2$ 维仍各向同性）、`exists_ne_zero_quadraticMap_eq_zero`；"Klein 二次型 $=0\iff$ 可分解"未形式化 |
 | K.3 | $\ell\ge N-(2m-4)$：射影维数计数 | [已证-纸面] | ✗ | (δ)：射影维数定理（只给**复**交点，实点需另证）|
 | B.10b | 谱失败轨迹在**层内**闭（$\Lambda$ 正则 + 固定 $(\rho,h)$ 层）| [已证-纸面]（紧合性）| ✗ | (δ)：需要 $\mathbb P^1$ 紧合性与层上正则选取的代数几何语言；Mathlib 无 proper morphism/closed-map 的代数几何层 |
-| B.11c | $h=s_0+q-\dim(R\cap S)$（无条件）；$s_0<r_1+r\Rightarrow$ 无 Type I | [已证-纸面] + [精确验证 35/35、54/54] | ✗ | (α) 已解决但**未 Lean 化**（只是还没做）：行空间桥已有，纯维数记账可 Lean；【待办】 |
+| B.11c | 计数恒等式 $h=s_0+q-\dim(R\cap S)$ 与 Type I 判据 | [已证-纸面] + 精确验证 | **✓ [Lean 内核]** | `Dims.b11c_modular` + `Dims.b11c_add`（模格恒等式 + 维数相加）；差在 $h,s_0$ 的矩阵实例化 |
+
 | B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | ✗ | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
 | G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
 | B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
@@ -91,8 +92,10 @@
 
 | B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | ✗ | (β)：可 Lean（维数记账），【待办】|
 | B.18b | $p=r=1$ 终阶（$q=n-1$，$d=0$）必然可行 | [已证-纸面] + 589/589 | ✗ | (β)：可 Lean（"$\ker c$ 无特征向量" + 秩），【待办】|
-| B.18c | $p=r=1$：$\operatorname{im}\psi\subseteq\ker c$；$d=1$ 失败 $\iff z\in\operatorname{im}\psi$；整族不可行 $\iff K\subseteq\operatorname{im}\psi$ | [已证-纸面] + 12/12 实例 | ✗ | (β)：结构部分可 Lean，$d=1$ 判据可 Lean，包含条件不可（需代数几何）|
-| B.18d | 循环坐标下 $\operatorname{im}\psi$ 的精确刻画（$w\in\operatorname{im}\psi\iff P_w$ 不是非零常数）| [已证-纸面] + 300/300 | ✗ | (β)：可 Lean（伴矩阵坐标记账），【待办】|
+| B.18c | $p=r=1$ 的坏像落在 $\ker c$ 内；$d=1$ 判据 = 像包含 | [已证-纸面] + 229/229 + 240 样本 | **✓ [Lean 内核]** | `Dims.b18c_annihilate`（第 1 条）；差在 $\operatorname{im}\psi\subseteq\ker c$ 的集合表述与"$z\in\operatorname{im}\psi$"判据 |
+
+| B.18d | 循环坐标下 $\operatorname{im}\psi$ 的精确刻画（$w\in\operatorname{im}\psi\iff P_w$ 不是非零常数）| [已证-纸面] + 300/300 | **✓ [Lean 内核]** | `PsiImage.recX_natDegree_and_ne`、`natDegree_X_mul_add_of_lt`、`exists_root_of_natDegree_eq_two`；差在 $P_w$ 的显式组装 |
+
 | B.18e | $d=1$ 三分解：$z\in V$ 不可容许（已证）、$z_2\ne0$ 自动可容许（已证）、$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$（已证）| [已证-纸面] + **412/412** | ✓ [Lean 内核] PsiImage.recX_natDegree_and_ne / natDegree_X_mul_add_of_lt / exists_root_of_natDegree_eq_two | 差在 $P_w$ 的显式组装（纸面 + 412/412）|
 
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
