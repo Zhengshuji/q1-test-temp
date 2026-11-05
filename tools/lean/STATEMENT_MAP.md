@@ -329,3 +329,9 @@
 
 - `finrank_range_prodMap` —— 对 $f:E_1\to F_1$、$g:E_2\to F_2$，有 $\dim\operatorname{range}(f\oplus g)=\dim\operatorname{range}f+\dim\operatorname{range}g$。**对应**：B.15 第 3 步"块对角增广的 $(5a)/(5b)$ 按块相加"的抽象核。**差异**：线性映射层面的直和，不含矩阵 `fromBlocks` 的桥（Mathlib 无 `Matrix.rank_fromBlocks`），也不含"$Q_{\mathcal L}$ 块对角"的矩阵实例化。
 - `finrank_range_prodMap_le` —— 上述等式的 $\le$ 形式。**对应**：只需不等式的场合（如 $h$ 的上界）。**差异**：由等式直接得到。
+
+### PsiImage.lean —— B.18e 第 3 条的内核（$P_w$ 的次数与根）
+
+- `recX_natDegree_and_ne` —— 对 $c\ne0$，递归 $x_3=-c$、$x_{k+1}=X\,x_k-w_k$ 给出的多项式序列非零且次数恰为 $k$。**对应**：B.18d/B.18e 中"$x_k$ 的次数为 $k-3$、首项系数为 $-w_2\ne0$"这一步（故 $\deg P_w=n-2$）。**差异**：证明的是多项式次数记账；$P_w$ 的显式组装（把 $\sum a_{k-1}x_k$ 与 $-w_n$ 并进去）由纸面 + 精确验证 412/412 覆盖。
+- `natDegree_X_mul_add_of_lt` —— 若 $\deg r<\deg(Xq)$ 且 $q\ne0$，则 $\deg(Xq+r)=\deg(Xq)$。**对应**：$P_w=\lambda x_n+(\text{低次项})$ 的次数等于 $n-2$。**差异**：只做加法的次数论证，不含 $\mathbb C$ 上的根存在。
+- `exists_root_of_natDegree_eq_two` —— $\mathbb C$ 上次数为 $n-2$（$n\ge3$）的多项式必有根（`IsRoot`）。**对应**：B.18e 第 3 条的收尾"正次数 $\Rightarrow$ 有根（代数闭）"。**差异**：用 Mathlib 的 `Complex.exists_root`（代数基本定理），不涉及 $A$、$c$、$\ell$ 的具体数据。

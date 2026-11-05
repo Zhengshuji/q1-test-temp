@@ -875,12 +875,19 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
    （维数相同且前者包含于后者），于是 $cA\in\operatorname{row}[C;\mathcal L]$，从而对 $z\in\ker[C;\mathcal L]$ 有
    $cAz=0$；但在伴矩阵坐标下 $cAz=(Az)_1=z_2\ne0$，矛盾。故 $\operatorname{rank}[\mathcal L;CA;C]=n$，此时 $(5a)$ 自动成立
    （两边都等于 $n$）。
-3. **（猜想）$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$**。若成立，则由 1、2、3 得：$d=1$ 阶**整族不可行**
-   （$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败），结合 B.18b 得 $q_{\min}=n-1$。
+3. **（已证）$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$**。证明：由 B.18d 的递归，
+   $x_3=-z_2\ne0$ 且 $x_{k+1}=\lambda x_k-z_k$，故 $x_k$ 的次数**恰为** $k-3$、首项系数为 $-z_2\ne0$（归纳）；
+   于是 $P_z=\lambda x_n+(\text{次数}\le n-3\text{ 的项})$ 的次数**恰为** $n-2\ge1$；
+   而 $\mathbb C$ 上正次数多项式必有根（代数基本定理），故 $P_z$ 有零点，即 $z\in\operatorname{im}\psi$。
+   由 1、2、3 得：$d=1$ 阶**整族不可行**（$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败），
+   结合 B.18b 得 **$q_{\min}=n-1$**（$d\le1$ 的各阶 + 终阶，$p=r=1$）。
 
 *证据（第 3 条）*：伴矩阵实例 $n=5,6,7$ 的 $821$ 个 $z\in K$（$z_2\ne0$）样本**全部**落在 $\operatorname{im}\psi$ 中；
 同时 $z\in V$ 的 $77$ 个样本**全部**不可容许（与第 1 条一致）、$z_2\ne0$ 的 $821$ 个**全部**可容许（与第 2 条一致）。
-*等级*：第 1、2 条 **[已证-纸面]**；第 3 条 **[猜想]**（$821/821$）。
+*等级*：三条均 **[已证-纸面]**；第 3 条的**内核**已 **[Lean 内核]**（`PsiImage.recX_natDegree_and_ne`、
+`PsiImage.natDegree_X_mul_add_of_lt`、`PsiImage.exists_root_of_natDegree_eq_two`：递归次数恰为 $k$、
+加低次项不改次数、$\mathbb C$ 上次数 $n-2$ 必有根），差在"$P_w$ 的显式组装"（纸面 + 精确验证 **412/412**：
+$w_2\ne0$ 时 $\deg P_w=n-2$ 全部成立）。
 *位置*：本文件 B.16b、B.18b、B.18c、B.18d；`attempts/84`、`attempts/85`；`tools/verification/class_I_d1.py`。
 
 **B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，
