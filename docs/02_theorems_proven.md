@@ -151,6 +151,29 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
 *等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
 
+**B.23（谱侧的统一因子化：$Q_{\mathcal L}(\lambda)=P(\lambda)H_0$）** 设 $\mathcal L$ 满足 $(5a)$、$\operatorname{rank}\mathcal L=q$；
+取 $B\in\mathbb C^{r_1\times n}$ 满行秩且 $\operatorname{row}B=\operatorname{row}[CA;C]$，令 $H_0=[\mathcal L;B]$。由 $(5a)$ 的
+$\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}H_0$ 得 $\mathcal LA=KH_0$，记 $K=[K_1\ K_2]$（$K_1$ 为 $q\times q$、$K_2$ 为 $q\times r_1$）。则
+$$Q_{\mathcal L}(\lambda)=\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\ B\end{bmatrix}
+=P(\lambda)\,H_0,\qquad P(\lambda)=\begin{bmatrix}\lambda I_q-K_1&-K_2\\ 0&I_{r_1}\end{bmatrix},$$
+且对每个 $\lambda\in\mathbb C$：
+$$\operatorname{rank}Q_{\mathcal L}(\lambda)=\operatorname{rank}H_0-\dim\bigl(\ker P(\lambda)\cap\operatorname{im}H_0\bigr),\qquad
+\det P(\lambda)=\det(\lambda I_q-K_1).$$
+于是
+$$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_0\ne0,$$
+且这样的 $\lambda$ **必是 $K_1$ 的特征值**（因 $\det P(\lambda)=\det(\lambda I_q-K_1)$）。
+
+*证明*：逐块相乘即得因子化；秩公式是 $\operatorname{rank}(PH)=\operatorname{rank}H-\dim(\ker P\cap\operatorname{im}H)$；
+行列式由下三角块的 $I_{r_1}$ 得到。$\square$
+
+*推论*：
+1. **B.22 是等号特例**：$h=q+r_1$ 时 $\operatorname{im}H_0=\mathbb{C}^{q+r_1}$，于是 $K_1$ 的任一特征值都给出秩跌；$q\ge1$ 时必有特征值 ⟹ 必失败 ✓。
+2. **谱侧统一为一个对 $(K_1,\operatorname{im}H_0)$ 的问题**：$(5b)\iff$ 对 $K_1$ 的每个特征值 $\lambda$，$\ker P(\lambda)$ 与 $\operatorname{im}H_0$ 交为零。
+   即"坏广义特征向量避开子空间 $\operatorname{im}H_0$"。
+3. 由此 $(5b)$ 的失败只可能发生在**有限个** $\lambda$ 上（$K_1$ 的特征值），这与 B.16 的"坏集是有限并"一致。
+*等级*：**[已证-纸面]** $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
+`tools/verification/b23_factorization_rank.py`）。
+
 **B.22（等号障碍：$h=q+r_1$ 时 $(5b)$ 必失败；专家 2026-11-05 给出证明）** 设 $\mathcal L$ 满足 $(5a)$、
 $\operatorname{rank}\mathcal L=q\ge1$、$h=\operatorname{rank}[\mathcal L;CA;C]=q+r_1$，其中 $r_1=\operatorname{rank}[CA;C]$。则
 $$\exists\lambda_0\in\mathbb C:\ \operatorname{rank}Q_{\mathcal L}(\lambda_0)<h,$$

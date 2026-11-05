@@ -1,0 +1,16 @@
+命题：B.23 谱侧统一因子化（Class I $d\ge2$ 的第一步，8128/8128 核验）
+
+- 自查完成后的第一步推进：把 **B.22 的证明提成对任意阶都成立的因子化**。
+  **B.23（已证）**：取 B 满行秩使 row B = row[CA;C]，H₀=[L;B]；由 (5a) 得 LA = K H₀，K=[K₁ K₂]。则
+      Q_L(λ) = [[λI_q−K₁, −K₂],[0, I_{r₁}]]·H₀ =: P(λ) H₀，
+  rank Q(λ) = rank H₀ − dim(ker P(λ) ∩ im H₀)，det P(λ) = det(λI_q−K₁)。
+  于是 **(5b) 失败 ⟺ ∃λ: ker P(λ) ∩ im H₀ ≠ 0**，且这样的 λ **必是 K₁ 的特征值**。
+- 推论：
+  1. **B.22 是等号特例**：h=q+r₁ 时 im H₀ = ℂ^{q+r₁}，K₁ 的任一特征值都造成秩跌；q≥1 ⟹ 必有特征值 ⟹ 必失败。
+  2. 谱侧统一为"坏广义特征向量是否避开 im H₀"；失败只可能发生在**有限个** λ（K₁ 的特征值）。
+- 数值核验：2032 个可容许 (q,Z) × 4 个 λ = **8128/8128**（因子化、秩一致、行列式一致）。
+- 意义：$d$ 只通过 $H_0$（即 $\mathcal L$ 与 $B$）进入，谱数据全在 $q\times q$ 的 $K_1$ 里——
+  这正是 $d\ge2$ 需要的形状（研究"子空间 $\operatorname{im}H_0$ 避开 $\ker P(\lambda)$"的存在性）。
+- 落盘：docs/02 B.23、proof/lean_coverage（B.23 行）、attempts/91、tools/verification/b23_factorization_rank.py、
+  ATTEMPTS WP2-99、docs/09 D76。
+- 门：audit_layout 0、lean_coverage 62/62/0、claims 290 条、attempts 161
