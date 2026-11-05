@@ -7,7 +7,7 @@
 
 | 编号 | 文件 | 内容 |
 |---|---|---|
-| **16** | **[16_class_I.md](16_class_I.md)** | 自包含：$p=r=1$ 类的结果——商铅笔判据（永久核，1513/1513）、类结构（$r_1=2$、$s_0$ 二分）、**终阶必然可行**（589/589）、**$d=1$ 判据 = 坏像包含**（$z\in\operatorname{im}\psi$，229/229；240 样本列联表"可容许∧非成员 = 0"）、$q_{\min}=n-1$（881 实例扫描）；以及**唯一未证的引理** $\operatorname{im}\psi=\ker c$（534/534 支持）与其化简（转移到"传递函数在谱外有零点"）；Part III 四问（引理是否有反例、Class I 是否做到底、算法 vs 硬度、永久核命题的位置）|
+| **17** | **[17_paper_layer.md](17_paper_layer.md)** | 自包含：**逐条列出所有未完全 Lean 验证的命题**并给出完整纸面证明——Kronecker/Smith 链（B.8/B.9/B.10）、谱侧（B.12、B.13c/d/e/f、B.14）、计数侧（B.11c、B.11d）、Class I（B.18/18b/18c/18d/18e）、以及旧的计数侧结果表（A.4、D.3、E.1/E.2、F.2、B.13b、K.1/K.3/K.4）；并说明"机器检查层"覆盖什么（十个文件、逐条声明）与 **`[Lean 内核]` 的含义**（数学内容作为假设、机器只查推理）；Part III 五问：B.11d 的边界 $h=q+r_1$、B.18e(ii) 的坐标论证、B.13d 的两个退化情形、Kronecker 指标关系的出处、以及"假设式 Lean 是否可接受"|
 | **05** | **[05_integer_obstruction_occlusion_anomaly.md](archive/05_integer_obstruction_occlusion_anomaly.md)** | 自包含：失败类型的**整数判据**（$h=s_0+\dim\pi(V')\ge q+r_1$）；公开例子两阶都是 Type I（$q_0$ 阶已证并给出显式 $L$）；整族不可行的**遮蔽论证**（坏点像满射）；边界观察 $r_1=p+r$；~~一个无解实例~~（**该结论已撤回**，见 06 的更正表与非零常数子式证书）；六个问题 |
 | **04** | **[04_two_obstructions.md](archive/04_two_obstructions.md)** | 自包含：T 的反例（$q_0$ 阶 $h<q_0+r_1$ 但 $d_{\rm fin}>0$，Jordan 块 $A$）；$h=\dim(\mathcal Z^{\perp}+W)$ 的恒等式；$h=n\Rightarrow(5a)$ 自动；公开例子 $q_0+1$ 失败的**整数**解释；$(5a)$ 的 $G_{\mathcal Z}$ 判据；阶差与机制的正交性；**七个问题** |
 | **03** | **[03_minimum_order_gap_and_conjecture.md](archive/03_minimum_order_gap_and_conjecture.md)** | 自包含：闭包不是最小值的更正；公开两阶差例子复现（$q_0=3\to q_{\min}=5$，$q=4$ 的 40 个可行增广全失败）；加强的必要条件 $q+r_1-s\le h<q+r_1$、$d_{\rm fin}\le s-(q+r_1-h)$（已证+698 例）；$q_0$ 阶统计（39/56 精确 $q_{\min}=q_0$）；失败全为 Type I；**猜想 T**；$(*)$ 等价改写；**七个问题** |

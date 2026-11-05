@@ -1,0 +1,18 @@
+整理：给专家的第十七份简报（17_paper_layer）——逐条列出所有未完全 Lean 验证的命题及其完整纸面证明
+
+- 新增 workspace/for_expert/17_paper_layer.md（230 行，自包含：0 日期、0 仓库路径），三段式。
+  Part I：验证分级（L3/L1/L2）+ **机器检查层清单**（十个 Lean 文件、逐条声明与覆盖的命题）
+  + **`[Lean 内核]` 的诚实说明**（数学内容作为假设、机器只查推理，故不能标 `[Lean]`）。
+  Part II：纸面层，按五组给完整证明：
+   A. Kronecker/Smith 链 B.8（$d_{fin}=0$ 与 $h=\sum\varepsilon_j+d_{fin}$）、B.9、B.9b、B.10；
+   B. 谱侧 B.12（可观性归约五步）、B.13c、B.13d（$\varepsilon=0$ 三情形，含两个退化情形的逐元素论证）、
+      B.13e（单-λ 证书 + $2p+r\ge n$）、B.13f（标量退化）、B.14（(T*) 及"否定不是失败"的实例）；
+   C. 计数侧 B.11c（$h=s_0+q-\dim(R\cap S)$ 与 Type I 判据）、B.11d（CSS 归约，**并自评边界 $h=q+r_1$ 是最弱一步**）；
+   D. Class I：B.18（结构、$\rho=q-1$）、B.18b（终阶可行）、B.18c（坏像在 ker c、$d=1$ 判据）、
+      B.18d（循环坐标刻画）、B.18e（三分解，(ii) 标注为最想请他核的一步）；
+   E. 旧计数侧结果的表（A.4、D.3、E.1、E.2、F.2、B.13b、K.1、K.3、K.4）及各自"为什么没 Lean"。
+  Part III 五问：Q1 两个最弱步骤（B.11d 的 $h=q+r_1$ 边界、B.18e(ii) 的坐标论证）；
+   Q2 B.13d 的两个退化情形（"第三个向量"手法是否成立）；Q3 Kronecker 指标关系的出处（是否依赖方阵）；
+   Q4 下一步优先补哪层库（Smith/PBH/矩阵秩）；Q5 "假设式 Lean"（[Lean 内核]）是否可接受。
+- 16 号简报归档；README 索引更新为 17。
+- 门：audit_layout 0、claims 280 条、attempts 157
