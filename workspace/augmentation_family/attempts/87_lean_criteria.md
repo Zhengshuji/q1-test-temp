@@ -1,0 +1,56 @@
+# 三条核心判据补 Lean：`Criterion.lean`（B.16b、B.17、B.13c 的内核）
+
+## 目标
+
+按用户要求把可 Lean 的核心判据补成 Lean。选中的三条（原因码 (α) 的桥 `RowSpace.lean` 已建好，
+故它们只剩纯线性代数）：**B.16b**、**B.17**、**B.13c**。
+
+## 设想与理由
+
+三条的实质都是线性映射/子空间层面的**抽象**命题，不需要矩阵、多项式或代数几何：
+
+* B.16b：$(5a)$ 的行空间形式（存在线性 `T` 使 `L ∘ A = T ∘ (L, CA, C)`）⟹ $A(V\cap\mathcal Z)\subseteq\mathcal Z$；
+* B.17：$S\subseteq\ker J\cap\ker T$ ⟹ $S\subseteq\ker(T-cJ)$（永久核）；判据的核形式；
+* B.13c：$F\circ A=\Lambda\circ F$ ⟹ $F\circ(cI-A)=(cI-\Lambda)\circ F$。
+
+## 做法
+
+新文件 `tools/lean/MyProof/Criterion.lean`，四条声明：
+`b16b_mapsTo`、`permanent_kernel`、`ker_eq_iff`、`b13c_factor`。
+迭代过程（记录）：`stack` 的定义要用显式 `toFun`（`LinearMap.prod` 的 `Function.prod` 形式无法直接 `rw`）；
+`hxCA` 需先 `simp only [LinearMap.comp_apply]` 才能重写；`T (0,(0,0))` 要显式给 `h0 : ((0:Y₂),(0:Y₁),(0:Y₁)) = 0`（`rfl`）再 `map_zero`。
+
+## 进展
+
+| 项 | 结果 |
+|---|---|
+| `Criterion.lean` | **编译 exit=0，0 error 0 warning**（4 条声明）|
+| `STATEMENT_MAP` | 已登记 4 条（含对应/差异），**170 声明 / 159 条目 / 0 问题** |
+| `docs/02` | B.16b、B.17、B.13c 均已加 `[Lean 内核]` 并写明差异 |
+| `lean_coverage` | B.16b/B.17/B.13c 三行改为 ✓ [Lean 内核]，**0 不一致** |
+
+差异（写在每处）：抽象映射层面；矩阵实例化与"行堆叠秩 ↔ 行空间包含"由 `RowSpace` 提供；
+B.17 的"诱导映射 $W/S\to W$ 单射"商空间表述未形式化（等价于已证的核形式）；
+B.13c 只形式化了因子化恒等式，$x\notin\mathcal Z\iff\mathcal Lx\ne0$ 的组装仍是纸面。
+
+## 最终结论
+
+1. 三条判据现在都有 **Lean 内核**（`Criterion.lean`，exit=0）；
+2. 覆盖率从 19/57 完整 + 8 部分 + 30 无 ⟹ **19 完整 + 11 部分 + 27 无**；
+3. 仍然无 Lean 的主要是 (β)/(γ)/(δ) 类：B.8/B.9/B.10（多项式矩阵/Smith）、B.12（PBH）、
+   B.13d（$\varepsilon=0$ 三情形）、B.16/B.18*（已部分 Lean 或纯记账）。
+
+## 放弃原因
+
+不适用。
+
+## 残留价值
+
+* 一个可复用的 `Criterion.lean`（后续"核 = S"、"永久核"类命题可直接引用）；
+* 三条主判据的 Lean 内核 + 明确的差异说明；
+* 迭代中记下的三个 Lean 技巧（显式 `toFun`、`comp_apply` 先展开、零元组用 `rfl` 桥）。
+
+## 相关文件
+
+- `tools/lean/MyProof/Criterion.lean`
+- `tools/lean/STATEMENT_MAP.md`、`proof/lean_coverage.md`、`docs/02` B.16b/B.17/B.13c

@@ -335,3 +335,10 @@
 - `recX_natDegree_and_ne` —— 对 $c\ne0$，递归 $x_3=-c$、$x_{k+1}=X\,x_k-w_k$ 给出的多项式序列非零且次数恰为 $k$。**对应**：B.18d/B.18e 中"$x_k$ 的次数为 $k-3$、首项系数为 $-w_2\ne0$"这一步（故 $\deg P_w=n-2$）。**差异**：证明的是多项式次数记账；$P_w$ 的显式组装（把 $\sum a_{k-1}x_k$ 与 $-w_n$ 并进去）由纸面 + 精确验证 412/412 覆盖。
 - `natDegree_X_mul_add_of_lt` —— 若 $\deg r<\deg(Xq)$ 且 $q\ne0$，则 $\deg(Xq+r)=\deg(Xq)$。**对应**：$P_w=\lambda x_n+(\text{低次项})$ 的次数等于 $n-2$。**差异**：只做加法的次数论证，不含 $\mathbb C$ 上的根存在。
 - `exists_root_of_natDegree_eq_two` —— $\mathbb C$ 上次数为 $n-2$（$n\ge3$）的多项式必有根（`IsRoot`）。**对应**：B.18e 第 3 条的收尾"正次数 $\Rightarrow$ 有根（代数闭）"。**差异**：用 Mathlib 的 `Complex.exists_root`（代数基本定理），不涉及 $A$、$c$、$\ell$ 的具体数据。
+
+### Criterion.lean —— B.16b / B.17 / B.13c 的内核
+
+- `b16b_mapsTo` —— 设 $(5a)$ 取行空间形式（存在线性 `T` 使 `L ∘ A = T ∘ stack`，`stack x = (Lx, (CAx, Cx))`），则 `A(V ∩ 𝒵) ⊆ 𝒵`，其中 $V=\ker C\cap\ker(CA)$、$\mathcal Z=\ker C\cap\ker L$。**对应**：B.16b 的结论。**差异**：抽象线性映射层面；$A,C,\mathcal L$ 的矩阵实例化与"行堆叠的秩 ↔ 行空间包含"由 `RowSpace.lean` 另行提供。
+- `permanent_kernel` —— $S\subseteq\ker J$、$S\subseteq\ker T$ ⟹ $S\subseteq\ker(T-cJ)$ 对一切 $c$。**对应**：B.17 第 1 条（永久核）。**差异**：只做 $T-cJ$ 这一形状，不含 $J,T$ 来自 $\mathcal L,A,\mathcal Z$ 的实例化。
+- `ker_eq_iff` —— 若 $S\subseteq\ker N$，则 $\ker N=S\iff$ 每个核向量都落在 $S$ 里。**对应**：B.17 第 2 条的核形式。**差异**：**未**形式化"诱导映射 $W/S\to W$ 单射"这一商空间表述（等价，但需 Mathlib 商空间 API 的记账）。
+- `b13c_factor` —— 若 $F\circ A=\Lambda\circ F$ 则 $F\circ(cI-A)=(cI-\Lambda)\circ F$。**对应**：B.13c 证明中的因子化一步。**差异**：只这一恒等式；"失败 $\iff\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$"的组装未形式化。

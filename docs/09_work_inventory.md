@@ -109,6 +109,7 @@
 | D36 | 见证优先扫描：89 实例 48 s，74 个上界 + 阶差$\leftrightarrow r$ 规律 | 完成（上界）| `attempts/56`、`tools/verification/witness_scan.py` |
 | D35 | $q_{\min}$ 证书化扫描（有阶差，但单例达 945 s）| 部分（性能受限）| `attempts/55`、`tools/verification/qminsweep.py` |
 | D34 | $\theta$ 上行列式消元（C4 第四证；26 实例 24 个证书化）| 完成（可用）| `attempts/54`、`tools/verification/joint_theta.py` |
+| D70 | 三条核心判据的 Lean 内核（`Criterion.lean`）| 完成 | `tools/lean/MyProof/Criterion.lean`、`attempts/87` |
 | D69 | B.18e 第 3 条已证 + Lean 内核（PsiImage.lean）| 完成 | `docs/02` B.18e、`attempts/86`、`tools/lean/MyProof/PsiImage.lean` |
 | D68 | B.18e 拆三条：两条已证（$z\in V$ 不可容许、$z_2\ne0$ 自动可容许）| 完成（部分）| `docs/02` B.18e、`attempts/85` |
 | D67 | Class I 的 $d=1$ 分类（猜想 B.18e，0/44 证据）| 完成（猜想）| `docs/02` B.18e、`attempts/84`、`tools/verification/class_I_d1.py` |

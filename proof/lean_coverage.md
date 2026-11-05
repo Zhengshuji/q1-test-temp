@@ -77,15 +77,18 @@
 | B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
 | B.13b | 比例性轨迹余维 $\varepsilon$ 与必要条件 $q-r+\varepsilon\le n-r_1-1$ | [已证-纸面] + 四实例核验 | ✗ | (δ)：同上；四实例的比例性核验是脚本（`attempts/60`）|
 | B.11d | 计数-谱分离（CSS）下的可解性归约（命题 + 推论）| [已证-纸面] | ✗ | (β)：命题本身可 Lean，但需要 $(5b)\Rightarrow h<q+r_1$ 与 B.12 的桥；【待办】|
-| B.13c | $(5b)$ 失败的精确刻画 $\exists x\in V\setminus\mathcal Z:\ (\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + C4 上 6 个显式 $(x,\lambda_0)$ 证书 | ✗ | (β)：可 Lean（三行推导 + 线性代数），【待办】|
+| B.13c | 失败的精确判据 $\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + 6 个显式证书 | **✓ [Lean 内核]** | `Criterion.b13c_factor`（因子化恒等式）；差在 $x\notin\mathcal Z\iff\mathcal Lx\ne0$ 与全称量词的组装 |
+
 | B.13d | $\varepsilon=0$ 三情形刻画（$\iff$ 纯秩条件）| [已证-纸面] + 5983/5983 | ✗ | (β)：可 Lean（线性代数），【待办】|
 | B.13e | 单-$\lambda$ 覆盖证书：$\exists\lambda:(\lambda I-A)V=K\Rightarrow$ 整族不可行（除有限例外）| [已证-纸面] + 探针族 10 点核验 | ✗ | (β)：可 Lean（线性同构 + 反证），【待办】|
 | B.13f | 标量情形：不可行 $\iff$ 二次方程（$\dim V=\dim K=1$ 时该式**恒零**，判据退化为 $V\ne K$）| [已证-纸面] + 2676/2676 | ✗ | (β)：可 Lean（叉积恒等式），【待办】|
 | B.14 | 可解类 (T*)：$\operatorname{rank}(P_K(\lambda I-A)B_V)=\dim V\ \forall\lambda\Rightarrow$ 各阶谱可行 | [已证-纸面] + 56/595 覆盖、56/56 有见证 | ✗ | (β)：可 Lean（(T*) ⇒ 无掉秩，一行反证），【待办】|
 | B.15 | 阶差无界：$k$ 个同型副本的直和把阶差乘 $k$ | [已证-纸面] + [**Lean 内核**] (`LemmaA.exists_witness_not_mem` 避免性；`LemmaB.finrank_range_prodMap` 秩可加) + $k=1,2,3$ 精确核验 | ✓ | **差异**：Lean 证的是两个抽象核（满射+交集为零 ⟹ 见证；直和映射的秩可加），分块直和/矩阵 `fromBlocks` 的实例化是纸面 |
 | B.16 | 分层判据（按 $s=\dim(V\cap\mathcal Z)=\dim V-\operatorname{rank}(J_{\mathcal Z}|_V)$ 分三层）| [已证-纸面] + $s{=}0$ 层 402/402 | ✗ | (β)：可 Lean（层上核判据），【待办】|
-| B.16b | 中间层结构限制 $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$；"铅笔不满列秩 $\ne$ 失败"的显式反例 | [已证-纸面]（条件）+ [精确验证]（反例）| ✗ | (β)：条件可 Lean（三行），后一条是实例 |
-| B.17 | 永久核 + 商铅笔判据：$(5b)\iff\ker N_{\mathcal Z}(\lambda)=S\ \forall\lambda\iff\overline N_{V/S\to X/\mathcal Z}$ 单射 | [已证-纸面] + 1513/1513 | ✗ | (β)：可 Lean（$S\subseteq\ker$ + 商空间），【待办】|
+| B.16b | 中间层结构限制 $(5a)\Rightarrow A(V\cap\mathcal Z)\subseteq\mathcal Z$；"铅笔不满列秩 $\ne$ 失败"的显式反例 | [已证-纸面]（条件）+ [精确验证]（反例）| **✓ [Lean 内核]** | `Criterion.b16b_mapsTo`（抽象映射层面；矩阵实例化见 RowSpace）；反例部分是实例 |
+
+| B.17 | 永久核 + 商铅笔判据 | [已证-纸面] + 1513/1513 | **✓ [Lean 内核]** | `Criterion.permanent_kernel`（永久核）+ `Criterion.ker_eq_iff`（判据的核形式）；差在"诱导映射 $W/S\to W$ 单射"的商空间表述 |
+
 | B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | ✗ | (β)：可 Lean（维数记账），【待办】|
 | B.18b | $p=r=1$ 终阶（$q=n-1$，$d=0$）必然可行 | [已证-纸面] + 589/589 | ✗ | (β)：可 Lean（"$\ker c$ 无特征向量" + 秩），【待办】|
 | B.18c | $p=r=1$：$\operatorname{im}\psi\subseteq\ker c$；$d=1$ 失败 $\iff z\in\operatorname{im}\psi$；整族不可行 $\iff K\subseteq\operatorname{im}\psi$ | [已证-纸面] + 12/12 实例 | ✗ | (β)：结构部分可 Lean，$d=1$ 判据可 Lean，包含条件不可（需代数几何）|

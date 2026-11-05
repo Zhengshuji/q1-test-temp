@@ -1,0 +1,16 @@
+整理：三条核心判据补 Lean 内核（Criterion.lean，exit=0）
+
+- 新增 tools/lean/MyProof/Criterion.lean，**编译 exit=0、0 error 0 warning**，四条声明：
+  * b16b_mapsTo —— (5a) 行空间形式 ⟹ A(V∩Z) ⊆ Z（B.16b）；
+  * permanent_kernel —— S ⊆ ker J、S ⊆ ker T ⟹ S ⊆ ker(T − cJ) 对一切 c（B.17 永久核）；
+  * ker_eq_iff —— ker N = S ⟺ 每个核向量都落在 S 里（B.17 判据的核形式）；
+  * b13c_factor —— F∘A = Λ∘F ⟹ F∘(cI−A) = (cI−Λ)∘F（B.13c 的因子化）。
+- 差异已逐条写明：抽象映射层面；矩阵实例化与"行堆叠秩↔行空间包含"由 RowSpace 提供；
+  B.17 的"诱导映射 W/S → W 单射"商空间表述未形式化（与已证核形式等价）；B.13c 只形式化因子化恒等式。
+- 登记：STATEMENT_MAP 170 声明 / 159 条目 / 0 问题；proof/lean_coverage 三行（B.16b、B.17、B.13c）
+  改为 ✓ [Lean 内核]；docs/02 三处加 [Lean 内核] 标记；覆盖审计 0 不一致。
+- 覆盖率变化：19 完整 + 8 部分 + 30 无 ⟹ **19 完整 + 11 部分 + 27 无**。
+- 迭代中记录三个 Lean 技巧：stack 要用显式 toFun（LinearMap.prod 的 Function.prod 形式不能直接 rw）；
+  hxCA 需先 simp only [comp_apply]；T (0,(0,0)) 需显式 h0 : ((0:Y₂),(0:Y₁),(0:Y₁)) = 0（rfl）再 map_zero。
+- 落盘：Criterion.lean、STATEMENT_MAP、lean_coverage、docs/02、attempts/87、ATTEMPTS WP2-93、docs/09 D70。
+- 门：audit_layout 0、lean_coverage 56/56/0、lean_statements 170/159/0、retractions 0、claims 277 条
