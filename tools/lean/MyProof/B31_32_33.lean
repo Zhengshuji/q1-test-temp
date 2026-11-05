@@ -46,7 +46,7 @@ theorem no_intermediate {ρ : ℕ} (hρ : ρ ≤ 1) : ¬ ∃ δ : ℕ, 1 ≤ δ 
   omega
 
 /-- **B.32（终端唯一，逻辑形式）**：若"次终端的每个阶都不可行"且"终阶可行"，则最小可行阶就是终阶。 -/
-theorem terminal_only {feasible : ℕ → Prop} {q0 Q : ℕ}
+theorem terminal_only {feasible : ℕ → Prop} {Q : ℕ}
     (h_sub : ∀ q : ℕ, q < Q → ¬ feasible q) (h_Q : feasible Q) :
     IsLeast {q : ℕ | feasible q} Q := by
   refine ⟨h_Q, ?_⟩
