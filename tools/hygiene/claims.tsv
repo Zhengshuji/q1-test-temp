@@ -87,6 +87,7 @@ docs/02	docs/02_theorems_proven.md	**F.2（无解判据）** 若 $\min_{\lambda}
 docs/02	docs/02_theorems_proven.md	**A.0（$(5a)$ 的商形式——**再次校正**）** 记 $\mathcal J=\operatorname{row}[C;CA]$、$U=\pi(\mathcal V)$、$B=\pi(\mathcal J A)$。	
 docs/02	docs/02_theorems_proven.md	**C.3（$\mu=2$）12/12，且每条实例都逐项检查 10 个条件** ✓ ——	
 docs/02	docs/02_theorems_proven.md	**C.1、C.2 的端到端未做** ✗。	
+docs/02	docs/02_theorems_proven.md	**B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，	
 docs/02	docs/02_theorems_proven.md	**G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。	
 docs/02	docs/02_theorems_proven.md	**H.1（商等价定理 Theorem Q）** 设 $Z\subseteq H$、$S=Z\cap V$、$A(S)\subseteq Z$、$U=Z/S$、	
 docs/02	docs/02_theorems_proven.md	**H.2（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。	

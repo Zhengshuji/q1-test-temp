@@ -335,8 +335,13 @@ $\mathcal Z=\langle z\rangle$ 候选：$(5a)$ 全部成立、$(5b)$ **全部失�
 另在 240 个随机 $z\in K$ 上的列联表为：**可容许 $\wedge$ $z\in\operatorname{im}\psi$：239**、
 不可容许 $\wedge$ 成员：1、**可容许 $\wedge$ 非成员：0** ⟹ $d=1$ 上没有可行候选。
 
-**猜想（未证，240/240 支持）**：$\operatorname{im}\psi=\ker c$（即"坏像填满整个超平面"）。若成立，则由
-$K\subseteq\ker c$ 直接得 $K\subseteq\operatorname{im}\psi$，从而 $d=1$ 对每个可容许 $\mathcal Z$ 都失败。
+**撤回（2026-11-05）**：曾猜 $\operatorname{im}\psi=\ker c$——**为假**。专家给出 $n=3$ 反例
+（$A$ 为循环移位、$c=e_1^{\mathsf T}$、$\ell=e_2^{\mathsf T}$）：$V=K=\langle e_3\rangle$、$\ker c=\langle e_2,e_3\rangle$、
+$\operatorname{im}\psi=\{0\}\cup\{ae_2+be_3:a\ne0\}$，故 $e_3\notin\operatorname{im}\psi$。已核验，见
+proof/refuted/psi_image_ker_c.md。
+同时更正两处：$\dim\operatorname{im}\psi\le(n-2)+1=n-1=\dim\ker c$（**不是** $n-2$）；
+$d=1$ 的整族条件应是 $\mathbb P(K)\setminus\mathbb P(K\cap V)\subseteq\mathbb P(\operatorname{im}\psi)$
+（只排除 $S=0$ 的那些直线），且 $(5a)$ 必须**另行**处理（该反例的 $q=1$ 唯一候选正是 $(5a)$ 失败）。
 *注（实施陷阱）*：判断 $z\in\operatorname{im}\psi$ **不能**只在有理 $\lambda$ 上取样——坏 $\lambda$ 可为代数数
 （本项目已两次踩到此坑）；必须用消元/结式或对全部代数 $\lambda$ 判定。
 
@@ -858,6 +863,26 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
 > "条件不变子空间对交封闭 / 有最小元"也已被专家反例推翻 ✗（同文件 §30）。
 
 ## G. 复杂度上界
+
+**B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，
+取循环基使 $c=e_1^{\mathsf T},cA=e_2^{\mathsf T},\dots,cA^{n-1}=e_n^{\mathsf T}$（于是 $A$ 呈伴矩阵形状：
+$Ae_1=-a_0e_n$、$Ae_j=e_{j-1}-a_{j-1}e_n$），则 $V=\operatorname{span}\{e_3,\dots,e_n\}$ 且
+$$(\lambda I-A)x=\Bigl(0,\ -x_3,\ \lambda x_3-x_4,\ \dots,\ \lambda x_{n-1}-x_n,\
+\lambda x_n+\sum_{k\ge3}a_{k-1}x_k\Bigr).$$
+对 $w\in\ker c$（坐标 $w=(0,w_2,\dots,w_n)$）令
+$$x_3=-w_2,\qquad x_{k+1}=\lambda x_k-w_k\ (k=3,\dots,n-1),\qquad
+P_w(\lambda)=\lambda x_n(\lambda)+\sum_{k\ge3}a_{k-1}x_k(\lambda)-w_n .$$
+则
+$$w\in\operatorname{im}\psi\iff P_w\ \text{不是非零常数}\qquad(P_w\equiv0\ \text{也算}).$$
+
+*证明*：把 $x=\sum_{k\ge3}x_ke_k$ 代入坐标表达式，前 $n-1$ 个分量给出递归 $x_3=-w_2$、$x_{k+1}=\lambda x_k-w_k$，
+最后一个分量给出一个方程 $P_w(\lambda)=0$。故 $w\in\operatorname{im}\psi\iff P_w$ 在 $\mathbb C$ 有零点；
+而多项式在 $\mathbb C$ 上必有零点**除非**它是非零常数（$\equiv0$ 时任意 $\lambda$ 都是解）。$\square$
+
+*推论*：$\operatorname{im}\psi$ 是 $\ker c$ 中的**稠密真子集**（被排除的是 $P_w$ 为非零常数的那些 $w$，一个非空代数集），
+这解释了为什么随机采样（534/534）看不到它——稠密真子集不能靠采样发现。
+*等级*：**[已证-纸面]** $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
+实现中修过一个下标 off-by-one：$w_k$ 对应 `w[k-1]`）。
 
 **G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。
 *证明要点*：$Z$-表述（无图卡析取）$+$ 核心引理 $\ker(CAZ)=Z\cap\mathcal V$（故 $(A)\iff A(S)\subseteq Z$）

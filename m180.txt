@@ -1,0 +1,20 @@
+整理：专家反例推翻我的猜想 im ψ = ker c；新增 B.18d（循环坐标下的精确刻画，300/300）
+
+- 专家给出 n=3 反例：A = 循环移位 [[0,1,0],[0,0,1],[1,0,0]]、c=e1、ℓ=e2。
+  核验（精确算术）：(c,A) 与 (ℓ,A) 均可观测、rank[c;ℓ]=2、V=K=⟨e3⟩、ker c=⟨e2,e3⟩、Ae3=e2，
+  im ψ = {0} ∪ {a e2 + b e3 : a ≠ 0} ⟹ **e3 ∉ im ψ**（gcd 判据 deg=0）⟹ im ψ ≠ ker c ✓ 猜想为假。
+  顺带核验该实例仍满足 q_min = 2 = n−1（q=1 的唯一候选 L=ℓ 因 (5a) 失败；q=2 有可行候选）。
+- 我的两处错误（已写入 proof/refuted）：
+  1. 维数界写错：dim im ψ ≤ (n−2)+1 = n−1 = dim ker c，我写成 ≤ n−2，正好掩盖了问题；
+  2. 把"稠密"当"相等"：534/534 的随机样本都落在稠密子集上，永远看不到被排除的方向
+     —— 这正是本项目第 12 条纪律（薄集/稠密真子集不能靠采样发现）的又一次实例。
+- 采纳专家 §7 的目标：改做"刻画 im ψ ∩ K，再交 (5a) 可容许候选"。
+  已新增 **B.18d**（已证 + 300/300）：循环坐标（c=e1, cA=e2, …, A 伴矩阵）下
+  (λI−A)x 的坐标显式，w ∈ im ψ ⟺ 递归 x3=−w2、x_{k+1}=λx_k−w_k 给出的多项式
+  P_w(λ) = λx_n + Σ a_{k−1}x_k − w_n **不是非零常数**。
+  推论：im ψ 是 ker c 的稠密真子集（被排除的是一个非空代数集）。
+  实现中修过一个下标 off-by-one（w_k ↔ w[k−1]），修后 300/300。
+- 同时更正 B.18c：维数界改为 ≤ n−1；d=1 的整族条件改为 P(K)∖P(K∩V) ⊆ P(im ψ)，且 (5a) 另行处理。
+- 落盘：proof/refuted/psi_image_ker_c.md、docs/02 B.18c（更正）+ B.18d（新）、
+  tools/verification/psi_image_canonical.py、ATTEMPTS WP2-89、docs/09 D66、lean_coverage 55/55。
+- 门：audit_layout 0、audit_retractions 0、claims 272 条、attempts 150
