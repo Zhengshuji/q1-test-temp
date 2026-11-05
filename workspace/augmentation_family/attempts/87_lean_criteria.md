@@ -70,3 +70,17 @@ B.13c 只形式化了因子化恒等式，$x\notin\mathcal Z\iff\mathcal Lx\ne0$
 `[FiniteDimensional]` 只放在 `b11c_add`（否则 `b11c_modular`/`b18c_annihilate` 报 unused variable 警告）。
 
 覆盖率（三条新标的）：**25 完整 + 15 部分 + 17 无**（其中 B.11c、B.18c、B.18d 归入部分）。
+
+## 续（同轮）：`Logic.lean`——两条归约型命题的逻辑骨架
+
+新增 `tools/lean/MyProof/Logic.lean`（**exit=0，0 error 0 warning**），三条声明：
+
+| 声明 | 对应 | 差异 |
+|---|---|---|
+| `typeI_kills` | Type I（$h>q+r_1$）杀掉 $(5b)$ 的算术内核 | 只做算术；秩不等式是纸面 |
+| `b11d_css` | B.11d 的 CSS 归约 | 纯逻辑骨架，两条前提作为假设 |
+| `b18e_family` | B.18e 的整族不可行结论 | 纯逻辑骨架；三件数学内容作为假设 |
+
+踩坑：`Classical.arbitrary` 需要 `[Nonempty σ]`；未用的假设会触发 unused-variable 警告（已删 `hnotV`）。
+
+覆盖率：**25 完整 + 16 部分 + 16 无**（B.11d 归入部分）。

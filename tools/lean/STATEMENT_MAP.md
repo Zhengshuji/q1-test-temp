@@ -348,3 +348,9 @@
 - `b11c_modular` —— $C_0\le S\Rightarrow C_0\sqcup(R\sqcap S)=(C_0\sqcup R)\sqcap S$（模格恒等式）。**对应**：B.11c 证明中"$\mathcal Z^\perp\cap S=C\oplus(R\cap S)$"这一步。**差异**：抽象子空间层面；$\mathcal Z^\perp=\operatorname{row}C\sqcup R$ 等实例化是纸面。
 - `b11c_add` —— 若 $C_0\sqcap(R\sqcap S)=\bot$ 则 $\dim(C_0\sqcup(R\sqcap S))=\dim C_0+\dim(R\sqcap S)$。**对应**：B.11c 的维数相加（$h=s_0+q-\dim(R\cap S)$ 的最后一步）。**差异**：只做这一加法定理，不含 $h,s_0,q$ 的具体记号。
 - `b18c_annihilate` —— $Cx=0$、$C(Ax)=0$ ⟹ $C((cI-A)x)=0$。**对应**：B.18c 第 1 条（坏像落在 $\ker C$ 内）。**差异**：只这一恒等式；"$\operatorname{im}\psi\subseteq\ker c$"的集合表述与后续 $d=1$ 判据仍是纸面 + 精确验证。
+
+### Logic.lean —— B.11d 与 B.18e 的逻辑骨架
+
+- `typeI_kills` —— 若 $R(s)\le c$ 对一切 $s$ 且 $c<h$，则"$R(s)=h$ 对一切 $s$"不成立。**对应**：Type I（$h>q+r_1$）杀掉 $(5b)$ 的算术内核（$c=q+r_1$）。**差异**：只做算术；"$\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$"这个矩阵秩不等式是纸面。
+- `b11d_css` —— 给定"Type I 杀掉 $(5b)$"与 CSS 两条前提，则 $\exists i,\ (5a)\wedge(5b)\iff\exists i,\ (5a)\wedge\text{计数侧}$。**对应**：B.11d。**差异**：纯逻辑骨架，两条前提作为假设；不含秩的具体计算。
+- `b18e_family` —— 给定"$z\in V$ ⟹ 不可容许"与"$z\notin V$ ⟹ $z\in\operatorname{im}\psi$ ⟹ $\neg(5b)$"与"$z\notin V$ ⟹ $z\in\operatorname{im}\psi$"，则该阶不存在可容许且满足 $(5b)$ 的候选。**对应**：B.18e 的整族不可行结论。**差异**：纯逻辑骨架；三件数学内容（B.18b/B.18c/B.18d）作为假设。

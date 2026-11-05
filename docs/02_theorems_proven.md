@@ -212,7 +212,7 @@ $$\exists\mathcal L:\ (5a)\wedge(5b)\ \iff\ \exists\mathcal L:\ (5a)\wedge h<q+r
 **注意（必须一起读）**：两个前提都不可省：(i) CSS 是结构假设，C4 是它的反例；
 (ii) 那个存在性判定在 $(5a)$ 限制可容许行空间时**不是自动的**（专家原话）——只有 $(5a)$ 自动成立（如 $h=n$，见 3.4）
 时才退化为 Grassmannian 上的秩计算。
-*等级*：**[已证-纸面]**（初等逻辑 + B.9b + B.12）。
+*等级*：**[已证-纸面]** $+$ **[Lean 内核]**（`Logic.b11d_css` 逻辑骨架、`Logic.typeI_kills` 算术内核）（初等逻辑 + B.9b + B.12）。
 
 **B.10（谱障碍的定域）** 设 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$，$Q_{\mathcal L}=D(\lambda)H$（$H=[\mathcal L;CA;C]$）。则
 $$\lambda\notin\operatorname{spec}\Lambda\ \Longrightarrow\ \operatorname{rank}Q_{\mathcal L}(\lambda)=h .$$

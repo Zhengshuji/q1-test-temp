@@ -1,0 +1,15 @@
+整理：Logic.lean——B.11d / B.18e 的逻辑骨架与 Type I 的算术内核（exit=0）
+
+- 新增 tools/lean/MyProof/Logic.lean，**编译 exit=0、0 error 0 warning**，三条声明：
+  * typeI_kills —— 若 R(s) ≤ c 对一切 s 且 c < h，则"R(s) = h 对一切 s"不成立
+    （Type I 即 h > q+r1 杀掉 (5b) 的算术内核）；
+  * b11d_css —— 给定"Type I 杀掉 (5b)"与 CSS 两条前提，则 ∃(5a)∧(5b) ⟺ ∃(5a)∧计数侧（B.11d）；
+  * b18e_family —— 给定"z∈V ⟹ 不可容许"、"z∉V ⟹ z∈imψ ⟹ ¬(5b)"、"z∉V ⟹ z∈imψ"，
+    则该阶不存在可容许且满足 (5b) 的候选（B.18e 的整族不可行结论）。
+- 差异逐条写明：三条都是逻辑/算术骨架，数学内容（秩不等式、B.18b/c/d）作为假设。
+- 登记：STATEMENT_MAP 176 声明 / 165 条目 / 0 问题；覆盖率表 B.11d 改 ✓ [Lean 内核]、
+  B.18e 行补注 b18e_family；docs/02 B.11d 加 [Lean 内核] 标记；覆盖审计 0 不一致。
+- 覆盖率：25 完整 + 16 部分 + 16 无（共 57 条）。
+- 踩坑：Classical.arbitrary 需 [Nonempty σ]；未用假设触发 unused-variable 警告（已删 hnotV）。
+- 落盘：Logic.lean、STATEMENT_MAP、lean_coverage、docs/02、attempts/87、ATTEMPTS WP2-95、docs/09 D72。
+- 门：audit_layout 0、lean_coverage 56/56/0、lean_statements 176/165/0、claims 279 条

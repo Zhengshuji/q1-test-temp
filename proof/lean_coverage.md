@@ -77,7 +77,8 @@
 | G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
 | B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
 | B.13b | 比例性轨迹余维 $\varepsilon$ 与必要条件 $q-r+\varepsilon\le n-r_1-1$ | [已证-纸面] + 四实例核验 | ✗ | (δ)：同上；四实例的比例性核验是脚本（`attempts/60`）|
-| B.11d | 计数-谱分离（CSS）下的可解性归约（命题 + 推论）| [已证-纸面] | ✗ | (β)：命题本身可 Lean，但需要 $(5b)\Rightarrow h<q+r_1$ 与 B.12 的桥；【待办】|
+| B.11d | CSS 归约：CSS 下 $\exists(5a)\wedge(5b)\iff\exists(5a)\wedge$计数侧 | [已证-纸面] | **✓ [Lean 内核]** | `Logic.b11d_css`（逻辑骨架）+ `Logic.typeI_kills`（Type I 的算术内核）；差在 $\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$ 的矩阵秩不等式 |
+
 | B.13c | 失败的精确判据 $\exists x\in V\setminus\mathcal Z,\lambda:(\lambda I-A)x\in\mathcal Z$ | [已证-纸面] + 6 个显式证书 | **✓ [Lean 内核]** | `Criterion.b13c_factor`（因子化恒等式）；差在 $x\notin\mathcal Z\iff\mathcal Lx\ne0$ 与全称量词的组装 |
 
 | B.13d | $\varepsilon=0$ 三情形刻画（$\iff$ 纯秩条件）| [已证-纸面] + 5983/5983 | ✗ | (β)：可 Lean（线性代数），【待办】|
@@ -96,7 +97,8 @@
 
 | B.18d | 循环坐标下 $\operatorname{im}\psi$ 的精确刻画（$w\in\operatorname{im}\psi\iff P_w$ 不是非零常数）| [已证-纸面] + 300/300 | **✓ [Lean 内核]** | `PsiImage.recX_natDegree_and_ne`、`natDegree_X_mul_add_of_lt`、`exists_root_of_natDegree_eq_two`；差在 $P_w$ 的显式组装 |
 
-| B.18e | $d=1$ 三分解：$z\in V$ 不可容许（已证）、$z_2\ne0$ 自动可容许（已证）、$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$（已证）| [已证-纸面] + **412/412** | ✓ [Lean 内核] PsiImage.recX_natDegree_and_ne / natDegree_X_mul_add_of_lt / exists_root_of_natDegree_eq_two | 差在 $P_w$ 的显式组装（纸面 + 412/412）|
+| B.18e | $d=1$ 三分解：$z\in V$ 不可容许（已证）、$z_2\ne0$ 自动可容许（已证）、$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$（已证）| [已证-纸面] + **412/412** | ✓ [Lean 内核] PsiImage.recX_natDegree_and_ne / natDegree_X_mul_add_of_lt / exists_root_of_natDegree_eq_two | 差在 $P_w$ 的显式组装（纸面 + 412/412）；另 `Logic.b18e_family` 给出整族不可行的逻辑骨架 |
+
 
 | K.4 | $m\ge5,\ell\le3$ 的算法 | [精确验证] | ✗ | 算法正确性（gcd / 理想成员）不是 Lean 的对象 |
 | A.0 | $(5a)$ 的商形式（$\pi(\mathcal V A)\subseteq U$）| [已证-纸面] | **✓（第一步）** | `A0Row.five_a_row_iff`：秩等式 $\iff$ 行空间包含（即 $(5a)\iff\operatorname{row}(\mathcal LA)\subseteq\operatorname{row}[\mathcal L;CA;C]$）；商形式那一步仍纸面 |
