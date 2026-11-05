@@ -1,0 +1,18 @@
+命题：B.19（顶层与等号互斥，已证）+ 等号情形 h=q+r₁ 的扫描结论
+
+- 目标（专家 §Direction A）：判定 h=q+r₁ 是否必然导致 (5b) 失败；若不然构造反例。
+- 新命题 **B.19（已证）**：若 V ⊆ Z（即 L 在 V 上为零），则 h < q+r₁。
+  证明：V ⊆ Z ⟹ L|_V = 0 ⟹ R = row L ⊆ V^⊥ = row[C;CA] = W ⟹ R∩W = R ≠ 0（q≥1 ⟹ rank L = q > 0）
+  ⟹ 由 B.11c 的 Type I 判据（h ≥ q+r₁ ⟺ R∩W = 0）得 h < q+r₁。
+  意义：等号情形的"平凡可行"路线（V ⊆ Z ⟹ V/S=0 ⟹ (5b) 自动成立）**被排除**；
+  "等号 ⟹ 失败"剩下的缺口只有"V ⊄ Z 的等号情形"。
+- 扫描（三次，合计 26822 个 h=q+r₁ 可容许样本）：**(5b) 全部失败，0 例外**。另：
+  h>q+r₁ 的样本 0 个；h<q+r₁ 的 1727 个中 1720 个 (5b) 成立（7 个 Type III）。
+  注意：这些是精确验证，不是证明。
+- 抓住一个构造 bug：第一版 top_stratum.py 把 V 的列直接拼进 Z ⟹ Z ⊄ K ⟹ 它不可能是 ker[C;L]；
+  那些"样本"其实是 L=L₀ 的普通候选。修正版（top_stratum2.py，先验 V⊆K、再验 Z⊆K）结论完全不同：
+  V⊆K 仅 9/4903，且顶层可容许候选全部 h<q+r₁，与 B.19 一致。
+  教训（已写入 attempts/89）：**构造完 Z 必须验证它就是核**。
+- 落盘：docs/02 B.19、proof/lean_coverage（B.19 行）、attempts/89、tools/verification/equality_{case,search}.py、
+  top_stratum2.py、ATTEMPTS WP2-97、docs/09 D74。
+- 门：audit_layout 0、lean_coverage 58/58/0、claims 282 条、attempts 159

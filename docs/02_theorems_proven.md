@@ -120,6 +120,19 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 （左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
 **惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
+**B.19（顶层与等号互斥：$V\subseteq\mathcal Z$ 时必有 $h<q+r_1$）** 设 $q\ge1$、$\mathcal L$ 可容许（$(5a)$）、
+$\mathcal Z=\ker[C;\mathcal L]$、$R=\operatorname{row}\mathcal L$、$V=\ker[C;CA]$、$W=\operatorname{row}[C;CA]$。若 $V\subseteq\mathcal Z$，则
+$$h<q+r_1 .$$
+*证明*：$V\subseteq\mathcal Z$ 意即 $\mathcal L$ 在 $V$ 上为零，故 $R\subseteq V^\perp=\operatorname{row}[C;CA]=W$。
+于是 $R\cap W=R$；而 $q\ge1$ 时 $\operatorname{rank}\mathcal L=q>0$ 给出 $R\ne0$，故 $R\cap W\ne0$。
+由 B.11c 的 Type I 判据（$h\ge q+r_1\iff R\cap W=0$）得 $h<q+r_1$。$\square$
+
+*意义*：这排除了等号情形 $h=q+r_1$ 的"平凡可行"路线——若 $V\subseteq\mathcal Z$（此时 $V/S=0$、$(5b)$ 自动成立），
+则 $h$ 必然**严格小于** $q+r_1$。因此"等号 $\Rightarrow$ 失败"这一断言**不能**被顶层候选推翻；
+它的证明缺口只剩"$V\not\subseteq\mathcal Z$ 的等号情形"。
+*等级*：**[已证-纸面]**。参见 `tools/verification/top_stratum2.py`（$V\subseteq K$ 的实例仅 9/4903，且其中
+可容许顶层候选全部落在 $h<q+r_1$，与 B.19 一致）。
+
 **B.8a（Smith 判据；(5b) $\iff$ 无有限初等因子）** 设 $L$ 满足 $(5a)$、$h=\operatorname{rank}[L;CA;C]$。则
 $$(5b)\iff d_{\rm fin}=0,$$
 其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。
