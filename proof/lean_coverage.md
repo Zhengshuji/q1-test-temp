@@ -73,7 +73,7 @@
 | B.28 | 一般 $(p,r)$ 的子空间归约：$\mathcal V=\operatorname{row}[\mathcal L;C]$、$(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$、$h=q+p+r_1-\dim(\mathcal V\cap W_0)$、以及不变子空间排除 $q+p<n\Rightarrow\operatorname{row}(CA)\not\subseteq\mathcal V$ | [Paper proof]（专家给出）| ✗ | 可 Lean（行空间/维数 + 归纳），【待办】|
 | B.28b | 分层参数 $\delta$：$h=q+p+\delta$，等号对应 $\delta=r_1-p$、不变排除 $\delta=0$、未决 $1\le\delta<r_1-p$ | [Paper proof] + [观察] | ✗ | 推导可 Lean；"未决=中间层"是问题定位 |
 | **B.29** | $p=1$、**任意** $r$：$q_{\min}=n-1$（两情形：B.22 或 不变性+可观测性矛盾）| [Paper proof] + 精确验证（597/593/589 全失败）| **✓ [Lean-conditional]**（同 B.27 的 `B27.lean` 内核；差异：行空间实例化与 $r_1=2$ 的界）|
-| B.30 | $\delta$ 三层三分：$\delta=r_1-p$ 不可行（B.22）、$\delta=0$ 不可行（B.28(3)）、中间层**可行**（2248/2248，观察）| [Paper proof]（两层）+ [观察]（中间层）| ✗ | 前两层可 Lean；中间层的"可行"需新证明 |
+| B.30 | $\delta$ 三分：$\delta=r_1-p$ 绝不可行（B.22）、$\delta=0$ 绝不可行（B.28(3)）、中间层**几乎总可行**（1060/1061，仅 1 例失败）| [Paper proof]（两层）+ [精确验证]（中间层）| ✗ | 前两层可 Lean；中间层的"泛型可行"是薄集猜想 |
 | **B.27** | **Class I 的 $q_{\min}=n-1$（定理）**：$p=r=1$、$(c,A)$ 可观测、$1\le q\le n-2$ ⟹ 任何可容许 $\mathcal L$ 都失败；$q=n-1$ 可行 | [Paper proof] + **2454/2454** | **✓ [Lean-conditional]**（`B27.krylov_le`/`eq_top_of_krylov` 情形 B 的归纳与 $\mathcal V=\top$、`B27.no_caseB` 维数矛盾；情形 A 用 `B22` 的 `exists_root_of_pos_natDegree`）| 差在行空间实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"|
 | B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
 | B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
