@@ -365,3 +365,9 @@
 
 - `kerRestrictEquiv` —— 限制映射的核与交的线性同构：$\ker(P|_S)\simeq S\cap\ker P$。**对应**：B.23 秩公式证明中的对齐步骤。**差异**：抽象的线性映射层面。
 - `finrank_range_comp` —— $\dim\operatorname{range}(P\circ H)+\dim(\ker P\sqcap\operatorname{range}H)=\dim\operatorname{range}H$，即 $\operatorname{rank}(PH)=\operatorname{rank}H-\dim(\ker P\cap\operatorname{im}H)$。**对应**：B.23 的核心秩公式。**差异**：不含 $Q_{\mathcal L},H_0,K_1,K_2$ 的矩阵实例化与 $\lambda$-依赖运算。
+
+### B27.lean —— B.27 情形 B 的代数内核
+
+- `krylov_le` —— 若 $c\in S$ 且 $S$ 对"右乘 $A$"封闭，则 $\operatorname{span}\{cA^k:k\ge0\}\le S$。**对应**：B.27 情形 B 的归纳步骤。**差异**：只做对偶侧的线性子空间记账；行空间 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 的实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"（B.26 第 3 条）是纸面 + 精确验证。
+- `eq_top_of_krylov` —— 若 Krylov 张成 $=\top$（可观测性），则 $S=\top$。**对应**：B.27 情形 B 得出 $\mathcal V=\top$ 的那一步。**差异**：同上。
+- `no_caseB` —— $d=q+1$、$d=n$、$q+2\le n$ 矛盾。**对应**：B.27 情形 B 的维数矛盾。**差异**：纯算术。

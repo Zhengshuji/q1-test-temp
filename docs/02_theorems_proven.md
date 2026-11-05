@@ -241,7 +241,7 @@ $h=\operatorname{rank}[\mathcal L;CA;C]=\dim\bigl(\operatorname{row}[\mathcal L;
 * 证明只用到 $(c,A)$ 的可观测性（不需要 $(\ell,A)$，也不需要 $\mathcal Z\subseteq K$）；
 * 关键结构事实是 $\mathcal V=\operatorname{row}[\mathcal L;c]$（**$\mathcal V$ 只依赖 $\mathcal Z$**）与 $h=\dim(\mathcal V+\langle cA\rangle)$；
 * 这也解释了为什么整族不可行：情形 A 由 B.22 直接杀掉，情形 B 与维数矛盾。
-*等级*：**[已证-纸面]** $+$ **[精确验证 2454/2454]**（$1\le q\le n-1$ 的全部可容许样本都是情形 A 且全部失败；
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`B27.krylov_le`、`B27.eq_top_of_krylov` 给出情形 B 的归纳与 $\mathcal V=\top$；`B27.no_caseB` 给维数矛盾；情形 A 由 `B22` 的 `exists_root_of_pos_natDegree`；差在行空间实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"）$+$ **[精确验证 2454/2454]**
 `tools/verification/b27_check.py`）；结构前提（$\mathcal V=\operatorname{row}[\mathcal L;c]$、$h=\dim(\mathcal V+\langle cA\rangle)$、
 "情形 B ⟺ $\mathcal V$ $A$-不变"）另由 **2954/2954** 核验（`b26_class_I_only_Z.py`）。
 

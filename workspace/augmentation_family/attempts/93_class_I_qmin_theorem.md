@@ -56,3 +56,18 @@
 - `STATUS.md`
 - `tools/verification/b26_class_I_only_Z.py`、`b27_check.py`
 - 专家答复：`workspace/for_expert/archive/19_spectral_pair_and_class_I-answer.md`（§6 的提醒正是缺口所在）
+
+## 续：B.27 的 Lean 内核（`B27.lean`）
+
+新增 `tools/lean/MyProof/B27.lean`，**exit=0、0 error 0 warning**，三条声明：
+
+| 声明 | 对应 |
+|---|---|
+| `K27.krylov_le`（实为 `B27.krylov_le`）| 若 $c\in S$ 且 $S$ 对"右乘 $A$"封闭，则 $\operatorname{span}\{cA^k\}\le S$（情形 B 的归纳步骤）|
+| `B27.eq_top_of_krylov` | Krylov 张成 $=\top$（可观测性）⟹ $S=\top$ |
+| `B27.no_caseB` | $d=q+1$、$d=n$、$q+2\le n$ ⟹ False（维数矛盾）|
+
+差在哪里：行空间 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 的实例化、"$(5a)\Rightarrow$ 右乘 $A$ 封闭"（B.26 第 3 条）
+仍是纸面 + 精确验证（2954/2954、2454/2454）。
+
+STATEMENT_MAP 现 **183 声明 / 173 条目 / 0 问题**；覆盖率表 B.27 行升级为 **✓ [Lean-conditional]**。
