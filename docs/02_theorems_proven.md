@@ -864,21 +864,24 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
 
 ## G. 复杂度上界
 
-**B.18e（$d=1$ 的分类：**猜想**——可容许的直线都在坏像里）** $p=r=1$、$q=n-2$（$d=1$）、
-$\mathcal Z=\langle z\rangle$。由 B.18c/B.18d：谱条件只依赖 $z$——$z\in V$ 时 $(5b)$ 自动成立；
-$z\notin V$ 时 $(5b)$ 失败 $\iff z\in\operatorname{im}\psi$。猜想：
-$$\text{若 }\mathcal L\ \text{满足 }(5a)\ \text{且 }\ker[C;\mathcal L]=\langle z\rangle,\ \text{则 } z\in V\ \text{或}\ z\in\operatorname{im}\psi .$$
-即 **$d=1$ 阶整族不可行**（每个可容许直线都谱上失败）。
+**B.18e（$d=1$ 的三分解：两半已证，第三半是猜想）** $p=r=1$、$q=n-2$（$d=1$）、$\mathcal Z=\langle z\rangle$，$0\ne z\in K$。
 
-*证据*（精确算术，伴矩阵实例 $n=5,6,7$，$599$ 个 $(z,\mathcal L)$ 样本）：
-谱上坏（$z\in V$ 或 $z\in\operatorname{im}\psi$）$555$ 个，**全部可容许**；
-谱上好（$z\notin V$ 且 $z\notin\operatorname{im}\psi$）$44$ 个，**可容许者为 0**。
-$$\text{谱上好}\wedge\text{可容许}=0/44 .$$
+1. **（已证）$z\in V$ ⟹ 不可容许**。此时 $\mathcal Z\subseteq V$，故 $S=V\cap\mathcal Z=\mathcal Z$；
+   由 B.16b 的 $(5a)\Rightarrow A(S)\subseteq\mathcal Z$ 得 $Az\in\langle z\rangle$，即 $z$ 是 $A$ 在 $V\subseteq\ker c$
+   中的特征向量——与 $(c,A)$ 可观测矛盾。故**不存在**可容许的 $\mathcal L$ 使 $\ker[C;\mathcal L]=\langle z\rangle$。
+2. **（已证）$z_2\ne0$（即 $z\notin V$，在标准坐标下）⟹ 可容许性自动成立**。
+   因 $\dim\ker[C;\mathcal L]=1$ 得 $\operatorname{rank}[C;\mathcal L]=n-1$，故
+   $\operatorname{rank}[\mathcal L;CA;C]\in\{n-1,n\}$。若 $=n-1$，则 $\operatorname{row}[C;\mathcal L]=\operatorname{row}[\mathcal L;CA;C]$
+   （维数相同且前者包含于后者），于是 $cA\in\operatorname{row}[C;\mathcal L]$，从而对 $z\in\ker[C;\mathcal L]$ 有
+   $cAz=0$；但在伴矩阵坐标下 $cAz=(Az)_1=z_2\ne0$，矛盾。故 $\operatorname{rank}[\mathcal L;CA;C]=n$，此时 $(5a)$ 自动成立
+   （两边都等于 $n$）。
+3. **（猜想）$z_2\ne0\Rightarrow z\in\operatorname{im}\psi$**。若成立，则由 1、2、3 得：$d=1$ 阶**整族不可行**
+   （$z\in V$ 者不可容许；$z\notin V$ 者可容许但谱上失败），结合 B.18b 得 $q_{\min}=n-1$。
 
-*推论（若猜想成立）*：结合 B.18b（$q=n-1$ 必然可行）得 **$q_{\min}=n-1$**（Class I，$n\ge4$），
-阶差 $=n-1-q_0$ 随 $n$ 线性增长。
-*等级*：**[猜想]**（$0/44$ 的采样证据 + $555/555$ 的可容许性）。**未证**：需要把 $(5a)$ 的约束与 $P_w$ 条件联立。
-*位置*：本文件 B.18b、B.18c、B.18d；`attempts/84`；`tools/verification/class_I_d1.py`。
+*证据（第 3 条）*：伴矩阵实例 $n=5,6,7$ 的 $821$ 个 $z\in K$（$z_2\ne0$）样本**全部**落在 $\operatorname{im}\psi$ 中；
+同时 $z\in V$ 的 $77$ 个样本**全部**不可容许（与第 1 条一致）、$z_2\ne0$ 的 $821$ 个**全部**可容许（与第 2 条一致）。
+*等级*：第 1、2 条 **[已证-纸面]**；第 3 条 **[猜想]**（$821/821$）。
+*位置*：本文件 B.16b、B.18b、B.18c、B.18d；`attempts/84`、`attempts/85`；`tools/verification/class_I_d1.py`。
 
 **B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，
 取循环基使 $c=e_1^{\mathsf T},cA=e_2^{\mathsf T},\dots,cA^{n-1}=e_n^{\mathsf T}$（于是 $A$ 呈伴矩阵形状：
