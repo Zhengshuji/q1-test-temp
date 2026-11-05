@@ -1,0 +1,14 @@
+实验（Workstream B 第一步）：$d\ge2$ 的谱侧/可容许侧分离 + 在整个 $\mathcal L$ 族上重搜
+
+- 关键结构性观察（由 B.13c）：**谱条件只依赖 $\mathcal Z=\ker[C;\mathcal L]$**（失败 ⟺ ∃x∈V∖Z, λ: (λI−A)x∈Z），
+  而 $(5a)$ 依赖整个 $\mathcal L$。于是 $d\ge2$ 的问题分裂为两侧：
+  (1) 哪些 $\mathcal Z$ 谱可行；(2) 哪些 $\mathcal Z$ 存在可容许的 $\mathcal L$
+  （即 $\ker[C;\mathcal L]=\mathcal Z$ 且 (5a) 成立；这是 $\operatorname{Gr}(q,\mathcal Z^\perp/\operatorname{row}C)$ 里的一大族，
+  比之前用的单一构造 $L_{\mathrm{from}\,Z}$ 宽得多——这一点之前没意识到）。
+- 更宽的搜索（dichotomy_test.py，p=r=1、n=5,6、d≥2）：
+  2955 个 $\mathcal Z$ 样本，其中 9 个存在可容许 $\mathcal L$，而这 9 个里**谱可行 0 个**。
+  ⟹ 即便把 $\mathcal L$ 的搜索放宽到整个族，$d\ge2$ 仍没有可行案例（与之前 47/0 一致）。
+- 由此提出**二分假设**（未证）：Class I 的 $d\ge2$ 处，谱可行的 $\mathcal Z$ 不存在可容许的 $\mathcal L$。
+  若证得，则 $d\ge2$ 自动不可行，配合 B.18e（d=1）与 B.18b（终阶）即得 $q_{\min}=n-1$。
+- 落盘：attempts/91（续段）、tools/verification/dichotomy_test.py、ATTEMPTS WP2-101。
+- 门：audit_layout 0、claims 294 条、attempts 163
