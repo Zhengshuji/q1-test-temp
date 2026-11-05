@@ -19,7 +19,7 @@
 > * **B.21**：$s=n-h$（650/650）、右零空间 $=S[\lambda]$、$\sum_j\eta_j=0$。
 > * **Class I（$p=r=1$）**：结构（B.18）→ 终阶可行（B.18b）→ $d=1$ 的像判据（B.18c）→ 循环坐标刻画（B.18d，300/300）
 >   → **$d=1$ 的每个可容许候选都违反 $(5b)$**（B.18e，三分解全证）。
->   ⟹ **$q_{\min}=n-1$（定理，B.27）**：$1\le q\le n-2$ 时由 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 与 $h=\dim(\mathcal V+\langle cA\rangle)$ 把问题二分——情形 A（$cA\notin\mathcal V$，$h=q+2$）由 B.22 杀掉；情形 B（$cA\in\mathcal V$）迫使 $\mathcal V$ $A$-不变，于是 $\mathbb C^n=\operatorname{span}\{cA^k\}\subseteq\mathcal V$，与 $q\le n-2$ 矛盾。精确验证 2454/2454（全部可容许样本都是情形 A 且全部失败）。
+>   ⟹ **$q_{\min}=n-1$（定理，B.27；并已推广到 $p=1$、任意 $r$，见 B.29）**：$1\le q\le n-2$ 时由 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 与 $h=\dim(\mathcal V+\langle cA\rangle)$ 把问题二分——情形 A（$cA\notin\mathcal V$，$h=q+2$）由 B.22 杀掉；情形 B（$cA\in\mathcal V$）迫使 $\mathcal V$ $A$-不变，于是 $\mathbb C^n=\operatorname{span}\{cA^k\}\subseteq\mathcal V$，与 $q\le n-2$ 矛盾。精确验证 2454/2454（全部可容许样本都是情形 A 且全部失败）。
 >
 > **数字**：`docs/02` 命题 **61** 条（覆盖表 61 行 / 0 不一致）；Lean **179 声明 / 67 文件 / 168 条目 / 0 问题**；
 > 覆盖表 62 行中 **35 行有 Lean**（18 完整 `[Lean-verified]` + 17 `[Lean-conditional]`）、27 行仅纸面；

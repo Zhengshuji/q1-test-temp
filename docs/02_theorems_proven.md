@@ -230,6 +230,26 @@ $$h=q+p+\delta(\mathcal V),\qquad 0\le\delta\le r_1-p .$$
 
 *等级*：**[已证-纸面]**（$h=q+p+\delta$ 的推导）+ **[观察]**（"未决=中间层"是问题定位，不是定理）。
 
+**B.29（$p=1$、**任意** $r$：$q_{\min}=n-1$）** 设 $p=1$（$C=c^{\mathsf T}$）、$r\ge1$、$\operatorname{rank}[C;L_0]=1+r$、
+$(c,A)$ 可观测、$\mathcal L$ 可容许。则对一切 $1\le q\le n-2$，$(5b)$ 失败；$q=n-1$ 可行。故
+$$\boxed{q_{\min}=n-1 .}$$
+
+*证明*（与 B.27 同构，只用 $p=1$）：
+1. $r_1=\operatorname{rank}[CA;C]\le 2p=2$（$[CA;C]$ 只有 $2$ 行），又 $\ge\operatorname{rank}C=1$；$(c,A)$ 可观测使 $c,cA$ 独立，故 **$r_1=2$**；
+2. 由 B.28(1)，$\mathcal V=\mathcal Z^\perp=\operatorname{row}[\mathcal L;c]$、$\dim\mathcal V=q+1$、$c\in\mathcal V$；
+3. $W_0=\operatorname{row}[CA;C]=\langle cA,c\rangle$，故 $h=\dim(\mathcal V+W_0)=\dim(\mathcal V+\langle cA\rangle)\in\{q+1,q+2\}$，
+   且 $h=q+2\iff cA\notin\mathcal V$；
+4. **情形 A**（$cA\notin\mathcal V$）：$h=q+2=q+r_1$，由 **B.22** 得失败 ✓；
+5. **情形 B**（$cA\in\mathcal V$）：$W_0\subseteq\mathcal V$，由 B.28(1) 的 $(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$ 得 $\mathcal VA\subseteq\mathcal V$；
+   归纳得 $cA^k\in\mathcal V$ 对一切 $k$；可观测性给 $\operatorname{span}\{cA^k\}=\mathbb C^{1\times n}$，故 $n\le q+1$，与 $q\le n-2$ 矛盾 ✓；
+6. $q=n-1$（$d=0$、$\mathcal Z=0$）：与 B.18b 同理——$\operatorname{rank}[\mathcal L;C]=n$ 使 $(5a)$ 自动，$(5b)$ 的失败会需要 $V\ni x\ne0$ 且 $x$ 是 $A$ 的特征向量，被可观测性排除 ✓。
+
+*注意*：$r$ **完全不进入**论证——$p=1$ 已决定 $\dim\mathcal V=q+1$、$r_1=2$、$W_0=\langle c,cA\rangle$。
+*与 B.28b 的关系*：$r_1-p=2-1=1$，故 $\delta\in\{0,1\}$ **没有中间层**。这说明**中间层需要 $p\ge2$**；
+专家 2026-11-05 §5.1 猜测 "$p=1,r=2$ 有 $r_1=3$、$\delta=1$ 的中间情形"——由于 $r_1\le 2p=2$（$[CA;C]$ 只有 $2p$ 行），
+该情形**对 $p=1$ 不可能出现**。
+*等级*：**[已证-纸面]** $+$ **[精确验证 597/593/589（$r=1,2,3$）全部失败、$q=n-1$ 无样本]**（`tools/verification/p1_general_r.py`）。
+
 **B.26（Class I：$\mathcal V=\mathcal Z^\perp$ 决定一切）**
 *约定*：$\mathcal Z^\perp$ 指**代数零化子**（$\{y: y^{\mathsf T}z=0\ \forall z\in\mathcal Z\}$），不是 Hermite 正交补；行空间恒等式在该约定下成立（专家 2026-11-05 §1.1）。
  设 $p=r=1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、$\mathcal V:=\mathcal Z^\perp$。
