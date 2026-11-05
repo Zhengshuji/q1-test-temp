@@ -63,7 +63,7 @@
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
 | B.19 | 顶层与等号互斥：$V\subseteq\mathcal Z\Rightarrow h<q+r_1$ | [Paper proof] | ✗ | 可 Lean（行空间对偶 + B.11c 的 Type I 判据），【待办】|
 | B.20 | 等号情形的结构记账：常值右零空间 $=S$；$W\cap\mathcal Z^\perp=C$ | [Paper proof] | ✗ | 可 Lean（核/秩的直接计算），【待办】|
-| B.21 | 右零空间 $=S[\lambda]$、$s=n-h$、$\sum_j\eta_j=0$ | [Paper proof] + 650/650 | ✗ | 可 Lean（对偶维数 + 核计算），【待办】|
+| B.21 | 右零空间与指标：$s=n-h$、$\sum_j\eta_j=0$ | [Paper proof] | **✓ [Lean-conditional]**（`B21.dim_inf_ker`：$\dim(\ker f\cap\ker g)=\dim X-\operatorname{rank}(f\times g)$；差在矩阵翻译）|
 | B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
 | B.8b | 观测器铅笔的 Kronecker 恒等式 $h=\sum\varepsilon_i+d_{\rm fin}+d_\infty$（右指标全零次，$\sum\eta=0$）| [Paper proof] + 650/650 | ✗ | 需 Smith/Kronecker 层；2026-11-05 按专家 §Q3 更正（原版漏 $d_\infty$）|
 | B.23 | 谱侧统一因子化 $Q=P(\lambda)H_0$；$(5b)$ 失败 $\iff\exists\lambda:\ker P\cap\operatorname{im}H_0\ne0$ | [Paper proof] + 8128/8128 | **✓ [Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree` 正次数有根）| 差在矩阵实例化与 $\lambda$-依赖运算 |
