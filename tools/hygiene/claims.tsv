@@ -87,6 +87,7 @@ docs/02	docs/02_theorems_proven.md	**F.2（无解判据）** 若 $\min_{\lambda}
 docs/02	docs/02_theorems_proven.md	**A.0（$(5a)$ 的商形式——**再次校正**）** 记 $\mathcal J=\operatorname{row}[C;CA]$、$U=\pi(\mathcal V)$、$B=\pi(\mathcal J A)$。	
 docs/02	docs/02_theorems_proven.md	**C.3（$\mu=2$）12/12，且每条实例都逐项检查 10 个条件** ✓ ——	
 docs/02	docs/02_theorems_proven.md	**C.1、C.2 的端到端未做** ✗。	
+docs/02	docs/02_theorems_proven.md	**B.18e（$d=1$ 的分类：**猜想**——可容许的直线都在坏像里）** $p=r=1$、$q=n-2$（$d=1$）、	
 docs/02	docs/02_theorems_proven.md	**B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，	
 docs/02	docs/02_theorems_proven.md	**G.1** $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码；变量/方程 $O(n^3)$、次数 $\le n$、$O(n)$ 个 $s$ 分支）。	
 docs/02	docs/02_theorems_proven.md	**H.1（商等价定理 Theorem Q）** 设 $Z\subseteq H$、$S=Z\cap V$、$A(S)\subseteq Z$、$U=Z/S$、	
@@ -216,6 +217,8 @@ attempts	ATTEMPTS.md	WP2-85 | 落实专家评审：B.17 永久核 + 商铅笔判
 attempts	ATTEMPTS.md	WP2-86 | Class I（$p=r=1$）结构测绘：$\rho=q-1$、Type I 二分、$q{=}2$ 负结果 | [workspace/augmentation_family/attempts/81_class_I.md](workspace/augmentation_family/attempts/81_class_I.md)	完成（测绘） | 查重：$p=r=1$ 只有 $n{=}3$（退化）与编码规模两处做过；$r_1{=}2$、$s_0{\in}\{2,3\}$、$s_0{=}3\iff\ell\notin\operatorname{span}\{c,cA\}$ ⟹ 否则任何阶无 Type I；$\mathcal Z\subseteq V\cap K$ 时 $\rho=q-1
 attempts	ATTEMPTS.md	WP2-87 | Class I：$q_{\min}=n-1$（终阶必然可行 + 其余阶扫描无解） | [workspace/augmentation_family/attempts/82_class_I_gap.md](workspace/augmentation_family/attempts/82_class_I_gap.md)	完成 | 新增 **B.18b（已证）**：$p{=}r{=}1$、$(c,A)$ 可观测时 $q{=}n{-}1$ **必然可行**（589/589）；扫描 881 实例显示 $q\le n{-}2$ 各阶无可行增广 ⟹ $q_{\min}=n{-}1$、阶差 $=n{-}1{-}q_0$ 随 $n$ 线性增长
 attempts	ATTEMPTS.md	WP2-88 | B.18c：$p=r=1$ 的坏像落在 $\ker c$ 内；$d=1$ 判据 = 像包含（229/229 + 240 样本列联表） | [workspace/augmentation_family/attempts/83_class_I_image.md](workspace/augmentation_family/attempts/83	完成（化归 + 核验） | $\operatorname{im}\psi\subseteq\ker c$；$d=1$ 失败 $\iff z\in\operatorname{im}\psi$（229/229）；240 个随机 $z\in K$ 上"可容许 $\wedge$ 非成员"为 **0** ⟹ $d=1$ 无可行候选；猜想 $\operatorname{
+attempts	ATTEMPTS.md	WP2-89 | 撤回 im ψ = ker c（专家反例）+ B.18d 循环坐标刻画（300/300） | [proof/refuted/psi_image_ker_c.md](proof/refuted/psi_image_ker_c.md)	完成（含撤回） | $n{=}3$ 反例：$A$ 循环移位、$c{=}e_1,\ell{=}e_2$ ⟹ $e_3\notin\operatorname{im}\psi$；我的两处错误：$\dim\operatorname{im}\psi\le n-1$（不是 $n-2$）、把"稠密"当"相等"；新增 B.18d：循环坐标下 $w\in\operatorna
+attempts	ATTEMPTS.md	WP2-90 | Class I 的 $d=1$ 分类：可容许直线都在坏像里（0/44 + 555/555） | [workspace/augmentation_family/attempts/84_class_I_d1.md](workspace/augmentation_family/attempts/84_class_I_d1.md)	完成（猜想 + 证据） | 谱上好（$z\notin V$ 且 $z\notin\operatorname{im}\psi$）的 44 个直线**无一可容许**；谱上坏的 555 个**全部可容许** ⟹ $d=1$ 整族失败（B.18e，未证）；若成立则 $q_{\min}=n-1$、阶差 $=n-1-q_0$
 attempts	ATTEMPTS.md	— | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md)	— | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行
 attempts	ATTEMPTS.md	# | 路线 | 文件	状态 | 一句话结论
 attempts	ATTEMPTS.md	Q | **商等价定理 + $d=0$ 边界** | [proof/quotient_equivalence](proof/quotient_equivalence/README.md)	**完成**（[已证-纸面]+精确） | 铅笔秩 $=r+t$（不是 $h-s$）；方阵 $\iff q=t$；$d=0$ 时 $(S)\iff V$ 无特征向量

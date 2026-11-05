@@ -864,6 +864,22 @@ $$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
 
 ## G. 复杂度上界
 
+**B.18e（$d=1$ 的分类：**猜想**——可容许的直线都在坏像里）** $p=r=1$、$q=n-2$（$d=1$）、
+$\mathcal Z=\langle z\rangle$。由 B.18c/B.18d：谱条件只依赖 $z$——$z\in V$ 时 $(5b)$ 自动成立；
+$z\notin V$ 时 $(5b)$ 失败 $\iff z\in\operatorname{im}\psi$。猜想：
+$$\text{若 }\mathcal L\ \text{满足 }(5a)\ \text{且 }\ker[C;\mathcal L]=\langle z\rangle,\ \text{则 } z\in V\ \text{或}\ z\in\operatorname{im}\psi .$$
+即 **$d=1$ 阶整族不可行**（每个可容许直线都谱上失败）。
+
+*证据*（精确算术，伴矩阵实例 $n=5,6,7$，$599$ 个 $(z,\mathcal L)$ 样本）：
+谱上坏（$z\in V$ 或 $z\in\operatorname{im}\psi$）$555$ 个，**全部可容许**；
+谱上好（$z\notin V$ 且 $z\notin\operatorname{im}\psi$）$44$ 个，**可容许者为 0**。
+$$\text{谱上好}\wedge\text{可容许}=0/44 .$$
+
+*推论（若猜想成立）*：结合 B.18b（$q=n-1$ 必然可行）得 **$q_{\min}=n-1$**（Class I，$n\ge4$），
+阶差 $=n-1-q_0$ 随 $n$ 线性增长。
+*等级*：**[猜想]**（$0/44$ 的采样证据 + $555/555$ 的可容许性）。**未证**：需要把 $(5a)$ 的约束与 $P_w$ 条件联立。
+*位置*：本文件 B.18b、B.18c、B.18d；`attempts/84`；`tools/verification/class_I_d1.py`。
+
 **B.18d（标准（循环）坐标下 $\operatorname{im}\psi$ 的精确刻画；专家 2026-11-05 §3 建议的目标）** 设 $p=r=1$、$(c,A)$ 可观测，
 取循环基使 $c=e_1^{\mathsf T},cA=e_2^{\mathsf T},\dots,cA^{n-1}=e_n^{\mathsf T}$（于是 $A$ 呈伴矩阵形状：
 $Ae_1=-a_0e_n$、$Ae_j=e_{j-1}-a_{j-1}e_n$），则 $V=\operatorname{span}\{e_3,\dots,e_n\}$ 且
