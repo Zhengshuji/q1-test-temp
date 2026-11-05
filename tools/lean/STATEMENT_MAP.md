@@ -360,3 +360,8 @@
 - `det_blockIdentity` —— $\det\begin{pmatrix}A&-B\\0&1\end{pmatrix}=\det A$。**对应**：B.22 第 3 步块因子化中的方块 $P(\lambda)=\begin{bmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{bmatrix}$ 的行列式 $=\det(\lambda I_q-K_1)$。**差异**：只做那个方块的行列式；$H_0$ 满行秩 ⟹ 秩不变、$K$ 的存在性、以及"秩化成方块秩"三步是纸面 + 精确验证。
 - `exists_root_of_pos_natDegree` —— $\mathbb C$ 上正次数多项式有根（`Complex.exists_root`）。**对应**：B.22 第 5 步"$q\ge1$ 时 $\det(\lambda I_q-K_1)$ 有根"。**差异**：不涉及 $K_1$ 的具体来源。
 - `exists_root_of_monic` —— 首一正次数多项式有根。**对应**：同上，带首一性。**差异**：首一性未被使用（保留以便与论文表述对齐）。
+
+### WorkA.lean —— B.23 的秩公式（专家 §5 形式化优先级第 1 项）
+
+- `kerRestrictEquiv` —— 限制映射的核与交的线性同构：$\ker(P|_S)\simeq S\cap\ker P$。**对应**：B.23 秩公式证明中的对齐步骤。**差异**：抽象的线性映射层面。
+- `finrank_range_comp` —— $\dim\operatorname{range}(P\circ H)+\dim(\ker P\sqcap\operatorname{range}H)=\dim\operatorname{range}H$，即 $\operatorname{rank}(PH)=\operatorname{rank}H-\dim(\ker P\cap\operatorname{im}H)$。**对应**：B.23 的核心秩公式。**差异**：不含 $Q_{\mathcal L},H_0,K_1,K_2$ 的矩阵实例化与 $\lambda$-依赖运算。

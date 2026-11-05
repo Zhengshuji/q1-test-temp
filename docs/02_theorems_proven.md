@@ -171,8 +171,27 @@ $$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_
 2. **谱侧统一为一个对 $(K_1,\operatorname{im}H_0)$ 的问题**：$(5b)\iff$ 对 $K_1$ 的每个特征值 $\lambda$，$\ker P(\lambda)$ 与 $\operatorname{im}H_0$ 交为零。
    即"坏广义特征向量避开子空间 $\operatorname{im}H_0$"。
 3. 由此 $(5b)$ 的失败只可能发生在**有限个** $\lambda$ 上（$K_1$ 的特征值），这与 B.16 的"坏集是有限并"一致。
-*等级*：**[已证-纸面]** $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
+*等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree`；差在矩阵实例化与 $\lambda$-依赖运算） $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
 `tools/verification/b23_factorization_rank.py`）。
+
+**B.25（Workstream A：矩形铅笔 $D-\lambda U$ 与 gcd 判据）** 设 $\mathcal L$ 可容许、$W=\mathcal LV\subseteq\mathbb C^q$、$\Phi$ 如 B.24。
+取 $U\in\mathbb C^{q\times k}$ 列满秩、$\operatorname{col}U=W$（$k=\dim W=h-r_1$），并令 $D\in\mathbb C^{q\times k}$ 的第 $i$ 列为 $\Phi(u_i)$
+（$u_i$ 为 $U$ 的第 $i$ 列），则 $\Phi(Ua)=Da$。于是
+
+1. **矩形广义特征值判据**：
+$$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lambda U)<k ;$$
+2. **gcd 判据**：$\iff$ 矩形铅笔 $D-\lambda U$（$q\times k$，法秩 $k$）的 $k$ 阶极大子式的 gcd 是**正次数**多项式
+   （等价地：它在 $\mathbb C[\lambda]$ 上的 Smith 形有非常数不变因子，即 B.8a 的 $d_{\rm fin}>0$）；
+3. **次数界**：极大子式是次数 $\le k$ 的多项式，故失败判据是"有限个次数 $\le k$ 的多项式有公根"。
+
+*证明*：1 由 $\operatorname{rank}(D-\lambda U)<k\iff\exists a\ne0:Da=\lambda Ua\iff\exists0\ne u=Ua:\Phi(u)=\lambda u$（B.24 第 3 条）。
+2 由"多项式矩阵在某个 $\lambda$ 掉秩 $\iff$ 极大子式 gcd 有根 $\iff$ 正次数"（B.8a 的行列式因子论证）。3 直接。$\square$
+
+*意义*：
+* 这是把谱条件写成**一个矩形广义特征值问题**——正是我们先前定位的"约束子铅笔/AVOID"在 Class I 的具体形式；
+* $U$ 由 $\mathcal L$（经 $W=\mathcal LV$）决定、$D$ 由 $\Phi=\mathcal L A|_V$ 决定，两者**同源**，耦合显式化；
+* 与 Smith/gcd 工具直接相连：判定只需在 $\mathbb C[\lambda]$ 上算 $D-\lambda U$ 的不变因子。
+*等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 
 **B.24（内蕴形式：偏算子 $\Phi$ 的特征向量；专家 2026-11-05 §2.1 的改进）** 设 $\mathcal L$ 满足 $(5a)$、
 $\operatorname{rank}\mathcal L=q$，$W:=\mathcal LV\subseteq\mathbb C^q$。定义**偏算子**
