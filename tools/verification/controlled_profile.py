@@ -109,15 +109,15 @@ def scan(A_, C_, L0_, rng_seed=7):
             h = LQ.rank([list(x) for x in Lc] + [list(x) for x in CA] + [list(x) for x in C_])
             Vd = LQ.rank([list(x) for x in Lc] + [list(x) for x in C_])
             delta = h - Vd
-            intermediate = (q + p == n) or (1 <= delta < rho)
-            if not intermediate:
-                continue
-            if q_geom is None:
+            # q_geom 只统计**次终端**的中间层候选（终阶另列），避免 rho=1 时把终阶误记为 q_geom
+            sub_terminal = (q + p < n)
+            intermediate = sub_terminal and (1 <= delta < rho)
+            if intermediate and q_geom is None:
                 q_geom = q
             V = ZG.ker_cols([list(x) for x in C_] + [list(x) for x in CA])
             ok = True if not (V and V[0]) else bool(OT.observability_ok(A_, C_, Lc)[0])
             if ok:
-                if q_spec is None:
+                if intermediate and q_spec is None:
                     q_spec = q
                 if q_min is None:
                     q_min = q
@@ -131,7 +131,8 @@ def main():
         res = scan(A, C, L0)
         print(f'{name}: 支撑=({sup},{N-sup})，Δ 剖面={prof}，' +
               (f'q0={res["q0"]}，r1={res["r1"]}，ρ={res["rho"]}，'
-               f'q_geom={res["q_geom"]}，q_spec={res["q_spec"]}，q_min={res["q_min"]}' if res else '扫描失败'))
+               f'q_geom={res["q_geom"] if res["q_geom"] is not None else "∞（无中间层）"}，'
+               f'q_spec={res["q_spec"] if res["q_spec"] is not None else "∞"}，q_min={res["q_min"]}' if res else '扫描失败'))
 
 
 if __name__ == '__main__':
