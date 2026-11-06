@@ -1,5 +1,17 @@
 # 项目现状（一页纸）
 
+> ## 文档/证明收口（2026-11-07）
+>
+> * **docs/02**：76 条碎片 → **29 条主条目 + 分部**（`B.18（b）〔原 B.18b〕` 形式，§0.1 别名表）；
+>   非命题内容（经验结论、判据矩阵、复核记录）移出到 `workspace/`。
+> * **proof/**：29 份**命题卷宗**，每份含陈述 / 纸面证明 / Lean / 实验（不计入证明）/ 验证状态 / 专家意见；
+>   另有 71 个支撑目录（工具、历史、实例、反例库）。
+> * **验收规则**：能用 Lean 就用 Lean；不能或不方便的接受可信纸面（专家/文献）；实验不计入证明。
+> * **状态双维**：每份卷宗记 (M, F)——M3 = 独立复核，F3 = 字面已形式化。
+> * **结果**：**29/29 完成**（22 条有 Lean：8 字面 + 14 内核；7 条可接受纸面）；未完成 0。
+> * 专家复核：25–28 号四轮裁决全部落实；B.4（对偶/右特征向量之辨）、D.1（$\sigma$ 六项检查）、
+>   B.13（B.13a/b/c 三段）三处缺口全部闭合或定性。
+>
 > ## 当前状态（2026-11-05，等号边界关闭 / Class I $d\le1$ 完成）
 >
 > **本轮核心（全部已证，闸门全绿）**
@@ -21,7 +33,9 @@
 >   → **$d=1$ 的每个可容许候选都违反 $(5b)$**（B.18e，三分解全证）。
 >   ⟹ **$q_{\min}=n-1$（定理，B.27；并已推广到 $p=1$、任意 $r$，见 B.29）**：$1\le q\le n-2$ 时由 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 与 $h=\dim(\mathcal V+\langle cA\rangle)$ 把问题二分——情形 A（$cA\notin\mathcal V$，$h=q+2$）由 B.22 杀掉；情形 B（$cA\in\mathcal V$）迫使 $\mathcal V$ $A$-不变，于是 $\mathbb C^n=\operatorname{span}\{cA^k\}\subseteq\mathcal V$，与 $q\le n-2$ 矛盾。精确验证 2454/2454（全部可容许样本都是情形 A 且全部失败）。
 >
-> **数字**：`docs/02` **30 条主条目**（含分部共 76 个旧编号，见 §0.1 对照表；覆盖表 33 行按别名对账 / 0 不一致）；Lean 内核 **46 个模块在构建图**（WSL，`lake build MyProof` exit=0）；
+> **数字（2026-11-07 收口）**：`docs/02` **29 条主条目**（由 76 条旧编号归并，§0.1 有完整对照）；`proof/` **29 份卷宗**（陈述/纸面证明/Lean/实验/状态）+ 71 个支撑目录；
+> **完成 29/29**（数学全部 M3）；其中 **22 条有 Lean 覆盖**（8 条字面 + 14 条内核）、**7 条为可接受纸面**；
+> Lean：**219 声明 / 78 文件 / 207 条目 / 0 问题**；`audit_layout` / `audit_lean_statements` / `audit_lean_coverage` / `audit_proof_map` 全 0 issue；未完成登记为 0（`proof/UNFINISHED.md`）。
 > 覆盖表 62 行中 **35 行有 Lean**（18 完整 `[Lean-verified]` + 17 `[Lean-conditional]`）、27 行仅纸面；
 > `attempts` 160 篇；`claims.tsv` 288 条；`audit_layout` / `audit_retractions` / `audit_lean_{statements,coverage}` 全 0 issue。
 > 五个本方 Lean 文件（`PsiImage`、`Criterion`、`Dims`、`Logic`、`B22`）逐个编译 **exit=0、0 error 0 warning**。

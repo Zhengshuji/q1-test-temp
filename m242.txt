@@ -1,0 +1,7 @@
+整理：收口——STATUS 记录 29/29 与文档/证明分工的最终形态
+
+- `STATUS.md` 顶部插入"文档/证明收口"摘要：docs 29 条主条目 + 分部、proof 29 份卷宗 + 71 支撑目录、
+  验收规则（能用 Lean 用 Lean；否则可信纸面；实验不计入）、(M,F) 双维、结果 29/29（22 Lean + 7 纸面）
+- 数字行改为：Lean **219 声明 / 78 文件 / 207 条目 / 0 问题**；四道闸门全 0 issue；未完成 0
+- 专家四轮裁决（B.4 对偶之辨、D.1 σ 六项、B.13 三段）与它们的闭合情况一并记录
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_statements 0、audit_lean_coverage 0 不一致
