@@ -209,3 +209,9 @@
 | L3 | **方阵情形（$q=t$）的硬度编码**：系数映射的表达力 | [attempts/12](workspace/q1_true/attempts/12_square_case_encoding.md) | **进行中**（专家 §5 指定）| 设计约束：$D_U$ 对 $U$ 的列多重线性 ⟹ 可编码方程次数 $\le r$（$r=\dim U$）；编码 $z=xy$ 需 $r\ge2$（符号计算验证 4×4 例）|
 | L4 | **Kronecker 结构**：观测器诱导铅笔能有哪些型 | [attempts/01](workspace/kronecker/attempts/01_kronecker_structure.md) | 2026-11-02 | **工具已建 + 小样本地图** | 精确 Kronecker 工具（初等因子 + 左右最小指标）与观测器铅笔构造已就绪；37 个铅笔的样本里，可行铅笔的左最小指标非空（"只有右奇异块"的旧说法被独立确认是错的）|
 | B.6 | **$(5a)$ ⟹ 观测器铅笔右最小指标全为 0** | [proof/kron_null_module](proof/kron_null_module/README.md) | 2026-11-02 | **[已证-纸面] + [精确验证 150/150]** | 按 $\lambda$ 的幂展开 + $(5a')$ + 归纳；不需 $(5b)$；与一般铅笔的反例 $[\lambda\ 1]$ 不矛盾 |
+
+## 参数化（parametrization，2026-11-07 新增）
+
+| # | 路线 | 文件 | 状态 | 一句话结论 |
+|---|---|---|---|---|
+| P1 | $\Phi_R$ 的低维不变量（专家 Task 2 第 2 问）| [workspace/parametrization/attempts/01_phi_invariant.md](workspace/parametrization/attempts/01_phi_invariant.md) | 进行中 | 三条引理已证（$\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$ 的双线性 / 可容许集为构造集 / $\Phi_R$ 为 $R$ 的有理函数）；**未找到**规范低维不变量；手算小例不可靠，下一步须用 `consistency_checks` 生成并校验实例 |
