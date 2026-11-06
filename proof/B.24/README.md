@@ -99,6 +99,20 @@ $$(5b)\ \text{失败}\iff\exists\,0\ne v\in V_0:\ \mathcal Lv\ne0\ \text{且}\ \
 两者在 $S\ne0$ 时不同。已向专家提出（见 30 号送审件）。
 
 
+
+## Lean 里程碑 L2/L3/L6 已形式化（`B37Domain.lean`，exit=0）
+
+| 里程碑 | 陈述 | Lean 声明 |
+|---|---|---|
+| **L2** | $\ker(L|_K)\le\ker(T|_K)$ ⟹ $T|_K$ 沿 $L|_K$ 因子化：$\exists\Phi:K/\ker(L|_K)\to F$，$\Phi([v])=Tv$ | `l2_factor` |
+| **L3** | 该 $\Phi$ **唯一** ⟹ 与 $\Lambda$ 的选法无关 | `l3_unique` |
+| **L6** | $\dim(LK)=\dim K-\dim\ker(L|_K)$ | `l6_finrank` |
+
+差异：L2 给的是**商形式**（$K/\ker(L|_K)$），与"像 $W_K=LK$"的同一化仍用纸面（商 ≅ 像，标准同构）。
+
+L1（$(5a)\iff\exists(\Lambda,G_0,G_1)$）仍是纸面：需要"沿满射因子化 + 把映射延拓到整个乘积空间"的
+线性代数引理，未形式化。L4、L7 仍未做。
+
 ## L5 已被否证：$\mathcal LK\ne\mathcal L(V\cap K)$（反例 + 统计）
 
 专家把"证或反证 $\mathcal LK=\mathcal L(V\cap K)$"列为第一任务。结论：**等式在一般可容许实例上不成立**。

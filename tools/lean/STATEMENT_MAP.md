@@ -821,3 +821,9 @@
 - `b24_factor` —— $\ker\pi\le\ker\sigma$ ⟹ $\sigma$ 沿 $\pi$ 在商上因子化：存在线性 $\Phi:E/\ker\pi\to F'$ 使 $\Phi([x])=\sigma x$。**对应**：B.24 的"$\Phi(xL)=x\Lambda$ 良定义"。**差异**：把具体 $\pi=(\cdot)L$、$\sigma=(\cdot)\Lambda$ 的实例化留给纸面。
 - `b24_factor_unique` —— 该 $\Phi$ 唯一。**对应**：B.24 良定义性的唯一性部分。**差异**：无。
 - `b24_no_full_row_rank` —— 因子化**不要求** $\pi$ 满射（即不要求 $L$ 行满秩）。**对应**：B.24 与旧版的关键差别（旧版要求满行秩）。**差异**：无。
+
+### B37Domain.lean —— 专家第五轮里程碑 L2/L3/L6（域 $W_K$ 的代数内核）
+
+- `l2_factor` —— $\ker(L|_{K})\le\ker(T|_{K})$ ⟹ $T|_K$ 沿 $L|_K$ 因子化：存在 $\Phi:K/\ker(L|_K)\to F$ 使 $\Phi([v])=Tv$。**对应**：L2（$\Phi_K$ 良定义，商形式）。**差异**：与 $\operatorname{range}(L|_K)=W_K$ 的同一化仍用纸面（商 vs 像）。
+- `l3_unique` —— 该 $\Phi$ 唯一。**对应**：L3（与 $\Lambda$ 选法无关）。**差异**：无。
+- `l6_finrank` —— $\dim(LK)=\dim K-\dim\ker(L|_K)$。**对应**：L6（维数公式）。**差异**：无。
