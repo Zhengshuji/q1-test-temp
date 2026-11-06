@@ -155,9 +155,17 @@ def main():
 
         d = os.path.join('proof', main_)
         os.makedirs(d, exist_ok=True)
-        io.open(os.path.join(d, 'README.md'), 'w', encoding='utf-8', newline='\n').write(
-            TEMPLATE.format(main=main_, title=title, statement=statement, proof=proof_wo_lvl,
-                            lean=lean, check=check, status=status, sup=sup))
+        rendered = TEMPLATE.format(main=main_, title=title, statement=statement,
+                                   proof=proof_wo_lvl, lean=lean, check=check,
+                                   status=status, sup=sup)
+        # 卷宗位于 proof/<条目>/：把仓库根相对的链接改成正确层级
+        rendered = rendered.replace('](../proof/', '](../')
+        rendered = rendered.replace('](proof/', '](../')
+        rendered = re.sub(r'\]\((tools|workspace|literature|archive|trash|docs)/',
+                          r'](../../\1/', rendered)
+        rendered = re.sub(r'\]\(\.\./(tools|workspace|literature|archive|trash|docs)/',
+                          r'](../../\1/', rendered)
+        io.open(os.path.join(d, 'README.md'), 'w', encoding='utf-8', newline='\n').write(rendered)
 
         # docs 条目 → 陈述 + 指针 + 等级
         new = [head, '', statement, '',

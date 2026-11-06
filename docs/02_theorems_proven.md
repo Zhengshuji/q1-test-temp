@@ -161,21 +161,9 @@
 **B.8（a）〔原 B.8a〕（Smith 判据；(5b) $\iff$ 无有限初等因子）** 设 $L$ 满足 $(5a)$、$h=\operatorname{rank}[L;CA;C]$。则
 $$(5b)\iff d_{\rm fin}=0,$$
 其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。
-*证明*：设 Smith 形的非零不变因子为 $d_1,\dots,d_h$。在有限 $\lambda_0$ 处秩跌破 $h$，当且仅当某个 $d_i(\lambda_0)=0$；
-$\mathbb C$ 上非常数多项式必有根，故"$\operatorname{rank}Q(\lambda)=h$ 对一切 $\lambda\in\mathbb C$"$\iff$ 每个 $d_i$ 是非零常数
-$\iff d_{\rm fin}=0$。$\square$
-*等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
 
-**B.8（b）〔原 B.8b〕（观测器铅笔的 Kronecker 恒等式；2026-11-05 修正）** 设 $\mathcal L$ 满足 $(5a)$、$h=\operatorname{rank}[\mathcal L;CA;C]$。则
-$Q_{\mathcal L}$ 的**右最小指标全为零次**（由 B.21：右零空间 $=S[\lambda]$，共 $n-h$ 个），故正确的恒等式是
-$$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
-*证明*：一般恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$ 中 $\sum\eta=0$（B.21）。$\square$
-*修正记录*：
-* 原版把上式写成 $h=\sum\varepsilon_i+d_{\rm fin}$（即假设 $d_\infty=0$）——**错误**：等号情形下 $d_\infty=r_1>0$（B.22）。
-* 原版还说"观测器铅笔无右最小指标"——**也不准确**：它恰有 $n-h$ 个右最小指标，只是**全为零次**（专家 2026-11-05 §Q3）。
-* 有用的记账引理（专家 §Q1.2）：$\nu_\infty:=h-\operatorname{rank}A_1$ 数的是无穷初等因子的**个数**（不是总次数）；
-  对本铅笔 $A_1=[\mathcal L;0;0]$、秩 $q$，故 $\nu_\infty=r_1$ ✓。**总次数** $d_\infty$ 不能由 $\operatorname{rank}A_0,\operatorname{rank}A_1,h$ 决定
-  （专家给了同秩不同 $d_\infty$ 的反例）。
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.8/](../proof/B.8/README.md)。
+*等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
 
 
 ---
@@ -184,67 +172,11 @@ $$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
 
 **B.9（a）〔原 B.9〕（必要条件 $h<q+r_1$）** 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$h=\operatorname{rank}[\mathcal L;CA;C]$、$r_1=\operatorname{rank}[C;CA]$、$s=\operatorname{rank}\mathcal L$。则 $Q_{\mathcal L}=[\lambda\mathcal L-\mathcal LA;CA;C]$ 有 $2p-r_1$ 个零左指标，非零左指标个数为 $q+r_1-h$；因此
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
-*证明*（**2026-11-04 按专家审阅意见补全"常值向量 ↔ 零指标"这一步**）：
 
-1. **左零模的秩**：$m:=q+2p$ 行。左零模是 $Q_{\mathcal L}:\mathbb C[\lambda]^m\to\mathbb C[\lambda]^n$ 的核；
-   核在 PID $\mathbb C[\lambda]$ 上**自由**，其秩 $=$ 分数域 $\mathbb C(\lambda)$ 上左核的维数 $=m-h$。
-   故左最小指标（按重数）共 $q+2p-h$ 个。
-2. **零指标的个数 $=$ 常值左零向量的维数**：取左零模的**约化最小基**（reduced minimal basis）$(b_1,\dots,b_k)$，
-   其次数即最小指标。约化最小基的 predictable-degree 性质给出：常值元素只能是**零次基向量的常系数组合**。
-   因此常值左零空间的维数 $=$ 零指标的个数。
-3. **常值左零向量的计算**：$\varphi=(\varphi_1,\varphi_2,\varphi_3)$ 常值且 $\varphi^{\mathsf T}Q_{\mathcal L}(\lambda)=0$
-   $\iff$ $\varphi_1\mathcal L=0$ 且 $-\varphi_1\mathcal LA+\varphi_2CA+\varphi_3C=0$。
-   $\mathcal L$ 行满秩 ⟹ $\varphi_1=0$；余下 $(\varphi_2,\varphi_3)\in\ker_{\rm left}[CA;C]$，维数 $2p-r_1$。
-   故零指标恰 $2p-r_1$ 个。
-4. **非零指标个数** $=(q+2p-h)-(2p-r_1)=q+r_1-h$。一致性检查：$h\ge r_1$（行堆叠）与
-   $h\le q+r_1$（$(5a)$ 给 $\operatorname{row}\mathcal LA\subseteq\operatorname{row}H$），故该数非负。
-5. **两种情形必须分开（2026-11-05 按专家 §Q1(a)/§Q3 修订）**：
-   * $h>q+r_1$：无非零左指标，$\sum\varepsilon=0$；而行数给出 $\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1<h$，
-     故 $(5b)$ 不可能 ✓（**不需要** B.8）。
-   * $h=q+r_1$：仍无非零左指标（$\sum\varepsilon=0$），但行数界退化为 $\operatorname{rank}Q\le h$，**不能**排除 $(5b)$。
-     在**正确**的 Kronecker 恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$（B.8b）下只能推出
-     $\sum_j\eta_j+d_{\rm fin}+d_\infty=h>0$——这只在额外假设 $\sum_j\eta_j+d_\infty=0$ 时才给出 $d_{\rm fin}>0$。
-     **等号情形已由 B.22 关闭**（$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败）；精确证据为 $22\,877$ 个
-     （`tools/verification/equality_case.py`），但这不是证明。$\square$
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.9/](../proof/B.9/README.md)。
 *等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **[已证-纸面]**（由 B.22）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
-*位置*：[proof/left_index_count](../proof/left_index_count/README.md)。
-
-**B.9（b）〔原 B.9b〕（"Type II" 是空类）** 在 B.9 的同一假设下，令 $k=q+r_1-h$（非零左指标个数）、$s=\operatorname{rank}\mathcal L$。则
-$$k\le s\quad\text{恒成立；}\qquad\text{因此条件 }k>s\ \text{（"Type II"）永不可能发生。}$$
-*证明*：一方面 $[\mathcal L;CA;C]$ 是 $[CA;C]$ 的**行堆叠超矩阵**，故 $h=\operatorname{rank}[\mathcal L;CA;C]\ge\operatorname{rank}[CA;C]=r_1$；于是 $k=q+r_1-h\le q$。另一方面 $\operatorname{rank}[C;\mathcal L]=p+q$（$C$ 与 $\mathcal L$ 行不交）蕴含 $\operatorname{rank}\mathcal L=q=s$。故 $k\le q=s$。$\square$
-*推论*：$q_0$ 阶（或任意阶）的 $(5b)$ 失败**只有两类**：$h\ge q+r_1$（Type I，纯计数）与 $h<q+r_1$ 但 $d_{\rm fin}>0$（Type III，谱/几何）。专家原分类中的"计数不足"一类是空的，不需检查。
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeII.typeII_rank_mono`：$\dim J\le\dim(V\sqcup J)$；`TypeII.typeII_vacuous`：$s=q$ 与 $r_1\le h$ 之下 $\neg(s<q+r_1-h)$；`TypeII.typeII_vacuous_geometric`：维数版。**差异**：$h\ge r_1$ 与 $s=q$ 作为假设给入——前者由 `typeII_rank_mono` 提供，后者即 $\operatorname{rank}\mathcal L=q$）$+$ **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
-*位置*：[workspace/augmentation_family/attempts/08_failure_types.md](../workspace/augmentation_family/attempts/08_failure_types.md)。
-
-**B.9（c）〔原 B.19〕（顶层与等号互斥：$V\subseteq\mathcal Z$ 时 $h<q+r_1$）** 设 $q\ge1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、
-$V=\ker[C;CA]$、$h=\operatorname{rank}[\mathcal L;CA;C]$。若 $V\subseteq\mathcal Z$ 则 $h<q+r_1$。
-
-*证明（专家 2026-11-05 §Part III.1 的短证明）*：$V\subseteq\mathcal Z$ ⟹ $S=V\cap\mathcal Z=V$；由 B.21 的 $s=n-h$ 得
-$n-h=\dim V=n-r_1$，故 $h=r_1<q+r_1$（$q\ge1$）。$\square$
-
-*备注*：原证明走 B.11c 的 Type I 判据（$V\subseteq\mathcal Z\Rightarrow R\subseteq V^\perp=W\Rightarrow R\cap W=R\ne0\Rightarrow h<q+r_1$），
-也正确；上面这条更短且更几何（$V\subseteq\mathcal Z$ 意味着商定义域为零，即"自动可行"，而它严格发生在等号之下）。
 *等级*：**[已证-纸面]**。
-
-**B.9（d）〔原 B.20〕（等号情形的结构记账）** 设 $\mathcal L$ 可容许、$h=q+r_1$（等号）、$C\ne0$（$p\ge1$）、
-$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$（$q+2p$ 行、$n$ 列）、$S=V\cap\mathcal Z$。则
-
-1. **常值右零空间恰是 $S$**：$\{v:\ Q_{\mathcal L}(\lambda)v=0\ \ \forall\lambda\}=S$，且 $\dim S=s$。
-   故 Kronecker 形中**零次右最小指标的个数**为 $s$。
-2. **$W\cap\mathcal Z^\perp=C$**：由 $h=\dim(\mathcal Z^\perp+W)=p+q+r_1-\dim(\mathcal Z^\perp\cap W)$ 与 $h=q+r_1$ 得
-   $\dim(\mathcal Z^\perp\cap W)=p$；又 $C\subseteq W\cap\mathcal Z^\perp$ 且 $\dim C=p$，故相等。
-3. 由 B.11c 的 Type I 判据，等号时还有 $R\cap W=0$、$s_0=r_1+r$、$R\cap S=\operatorname{row}L_0$。
-
-*证明*：1. 由 $CAv=0$ 与 $Cv=0$ 得 $v\in V$；再由 $\lambda\mathcal Lv-\mathcal LAv=0$ 对一切 $\lambda$ 得
-$\mathcal Lv=0$ 与 $\mathcal LAv=0$，故 $v\in V\cap\ker\mathcal L=S$；反向显然（$C,\mathcal L$ 在 $S$ 上为零且 $A(S)\subseteq\mathcal Z$，
-后者用 B.16b）。2. 见文中推导。3. 即 B.11c。$\square$
-
-*意义*：等号情形的 Kronecker 记账现在有了可用的锚点：
-$$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
-\#\{\text{左指标}\}=2p-r_1\ (\text{等号时全为零次}),\qquad
-\#\{\text{零次右指标}\}=s .$$
-故等号时 $d_{\rm fin}+d_\infty=q+r_1-\sum_j\eta_j$，**失败（$d_{\rm fin}>0$）等价于 $\sum_j\eta_j+d_\infty<q+r_1$**。
-把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
 *等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
 
 
@@ -1105,25 +1037,14 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 ### D.1 · $P$ 的多项式可解性
 
 **D.1（a）〔原 D.1〕（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
-*证明*：$AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，故 $\dim\frac{AS+M}{M}\le\dim\frac{W+M}{M}\le\dim\frac{W}{S}$。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 
-**D.1（b）〔原 D.2〕（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则
-$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
-*证明*：$({\ge})$ 用 $T\subseteq U\cap M$ 与 $\dim U=\dim(U\cap M)+\dim\pi(U)$；$({\le})$ 用截面 $s$ 与 $M\to C'$ 的满射性构造修正映射 $\sigma$。**等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
-位置：[proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md)。
-
-**D.1（c）〔原 D.3〕（算法）** 由 D.2 迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $P\in\mathbf P$（$O(n^4)$）。**等级**：[已证]。
-
-**D.1（d）〔原 D.4〕（Lean）** D.2 的 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步、通用提升引理均已机器检查。
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/D.1/](../proof/D.1/README.md)。
+**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
+**等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
+**等级**：[已证]。
 **等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。
-**未形式化**：$\sigma$ 存在性的区间包含一步（纸面已证）。
-
----
-
-**D.1（e）〔原 E.1〕** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。
-*证明*：$(5a)\iff T(U)\subseteq U+B$ 且 $U\supseteq U_0$，而 $\rho=\dim U$；对 $U$ 取最小即得。**等级**：[已证]（**完整证明**：[proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md)，含 $T$ 的良定义）。
-
-**D.1（f）〔原 E.2〕** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。**等级**：由 D.3。
+**等级**：[已证]（**完整证明**：[proof/p_is_polynomial/reduction.md](../proof/p_is_polynomial/reduction.md)，含 $T$ 的良定义）。
+**等级**：由 D.3。
 
 ---
 
@@ -1138,21 +1059,9 @@ $$r(\lambda_0):=\dim\pi\big(\mathbb C^n(\lambda_0I-A)\big)=\operatorname{rank}[\
 则：**若 $(5b)$ 在 $\lambda_0$ 处成立，必有 $\rho\le r(\lambda_0)$。**
 特别地，若 $\rho>\min_{\lambda}r(\lambda)$，该层**不可行**。
 
-*证明*：$\lambda_0\mathcal L-\mathcal LA=\mathcal L(\lambda_0I-A)$，故其行空间含于 $\mathbb C^n(\lambda_0I-A)$，于是
-$\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{row}(\mathcal L)(\lambda_0I-A)+\mathcal J)\le j+r(\lambda_0)$；
-而 $(5b)$ 在该处要求左端 $=\operatorname{rank}[\mathcal L;CA;C]=j+\rho$。$\square$
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/F.1/](../proof/F.1/README.md)。
 **等级**：[已证-纸面] $+$ [精确验证 1484+113] $+$ **[Lean]**（`RankBarrier.rank_barrier_full`：$(5b)$ ⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$，
-即本条陈述；内核 `RankBarrier.rank_barrier`。差异：$r(\lambda)$ 在 Lean 里写成 $\dim\pi_J(\operatorname{range}(\lambda I-A))$，
-未与"$\operatorname{rank}[\lambda I-A;C;CA]-j$"显式等同——见 [STATEMENT_MAP](../tools/lean/STATEMENT_MAP.md)）。
-**位置**：[proof/rank_barrier/](../proof/rank_barrier/README.md)；
-
-**F.1（b）〔原 F.2〕（无解判据）** 若 $\min_{\lambda}r(\lambda)<\rho_{ci}$，则原问题**没有解**。
-*证明*：任何解满足 $\rho\ge\rho_{ci}$（E.1）与 $\rho\le\min_\lambda r(\lambda)$（F.1），矛盾。$\square$
 **等级**：[已证-纸面]（由 E.1 + F.1）。
-
-**注**：$\lambda\notin\operatorname{spec}(A)$ 时 $r(\lambda)=d$，故 $\min_\lambda r$ 只在**特征值**上取到；
-实践中常取 $\lambda_0=0$ 做快速筛。用途：①过滤层（$\rho>\min_\lambda r$ 的全部不看）；
-②约束 hardness gadget（必须 $r(\lambda)\ge\rho$ 对所有 $\lambda$）；③§82 反例即 $r(0)=1<3=\rho$。
 
 ---
 
@@ -1219,6 +1128,8 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 *位置*：本文件 B.12、G.1；专家 2026-11-04 §4/§7。
 *位置*：本文件 B.10；[docs/08_results.md](08_results.md) §4.11.1。
 
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/G.1/](../proof/G.1/README.md)。
+
 
 ---
 
@@ -1228,25 +1139,11 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 $P(\lambda)=(A-\lambda I)|_{V/S}$。则
 $$\operatorname{rank}\big[(\lambda I-A)V\mid Z\big]=\dim(V+Z)
 \iff \operatorname{rank}\big[U\mid P(\lambda)\big]=r+t .$$
-*证明*：$S\subseteq Z$ ⟹ $\operatorname{rank}M=s+\dim(\operatorname{col}M/S)$；模 $S$ 后列空间 $=[U\mid P(\lambda)]$（需 $(A)$ 才良定义）；
-$\dim(V+Z)=s+r+t$。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/H.1/](../proof/H.1/README.md)。
 **等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$] $+$ **[Lean]**（`QuotientEquivalence.qe_full` = 本条陈述；
-内核 `qe_colspace` / `qe_finrank` / `qe_well_defined`。差异：$r+t$ 写成 $\dim((V+Z)/S)$，二者的相等是纸面记账）。
-**位置**：[proof/quotient_equivalence](../proof/quotient_equivalence/README.md)。
-
-**H.1（b）〔原 H.2〕（方阵条件）** $[U\mid P(\lambda)]$ 是 $w_m\times(r+t)$；它方阵 $\iff q=t$。
-而 $m=r+t\iff h=w$（$L_0\subseteq\operatorname{row}C$）——与 $q=t$ 无关。
-*证明*：$r+t=w-q+v-2s$、$t=v-s$、$w_m=w-s$。**等级**：[已证-纸面] $+$ 精确验证 $+$ **[Lean]**（`DimArithmetic.r_add_t`、`square_iff`、`m_iff_h`；$\mathbb N$ 无截断前提 `no_truncation`）。归档：[proof/h2_dim_arithmetic/](../proof/h2_dim_arithmetic/README.md)。
-**注**：这更正了旧文档的 $r+t=w-q$（笔误）与"$h-s=w_m\iff q=t$"（错）。
-
-**H.1（c）〔原 H.3〕（$d=0$ 边界）** $d=0$ 时 $(A)$ 自动；$(S)\iff V\cap\ker(\lambda I-A)=0\ \forall\lambda$
-$\iff A$ 在 $V$ 里没有特征向量。加行满秩条件：$q_{\min}=w$ 可行 $\iff$
-$\operatorname{rank}[C;L_0]=p+r_0$ 且 $V$ 无特征向量。
-*证明*：$Z=0\Rightarrow S=0$，$(S)$ 即 $(\lambda I-A)|_V$ 单射。
+**等级**：[已证-纸面] $+$ 精确验证 $+$ **[Lean]**（`DimArithmetic.r_add_t`、`square_iff`、`m_iff_h`；$\mathbb N$ 无截断前提 `no_truncation`）。归档：[proof/h2_dim_arithmetic/](../proof/h2_dim_arithmetic/README.md)。
 **等级**：[已证-纸面] $+$ [精确验证 40/40] $+$ **[Lean]**（`D0Boundary.d0_forall` = 本条陈述的 $\forall\lambda$ 版；
-内核 `d0_rank_nullity` / `d0_rank_iff`。差异：未形式化"$A$ 在 $V$ 里没有特征向量"这一说法）。
-**推论**：第二实例 $e_1..e_4\in V$ 是 $\lambda=1$ 的特征向量 ⟹ $q=w$ 也不可行 ⟹ $q_{\min}=\infty$
-（"$q=w$ 时 $(5b)$ 平凡"是错的）。
 
 
 ---

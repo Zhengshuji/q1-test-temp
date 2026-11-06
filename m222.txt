@@ -1,0 +1,9 @@
+整理：批次 2 的六份命题卷宗（B.8 / B.9 / D.1 / F.1 / G.1 / H.1）
+
+- 新增 `proof/{B.8,B.9,D.1,F.1,G.1,H.1}/README.md`（卷宗六节齐全）
+- docs 条目同步改为"陈述 + 指针 + 等级行"；证明正文迁入卷宗
+- `make_dossier.py` 增强：整篇链接后处理（`proof/` 前缀去掉、`tools/` 等升两级），
+  批次 2 一次通过
+- `proof/README.md` 重生成：55 个目录全部登记，卷宗 15 条
+- 基线 22 → **16**
+- 门：audit_layout 0、audit_lean_coverage 0 不一致、audit_proof_map 0 问题
