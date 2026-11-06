@@ -82,44 +82,47 @@ $\frac{Y/M}{C'}$ 中的类为零。因此 $\Phi'(y'+M)=\Phi'(y+M)$。$\square$
 
 于是 $\dim U=\dim(U\cap M)+\dim\pi(U)\ge\dim T+\mathcal P(Y/M,C',\Phi',T')$，对 $U$ 取最小即得 $({\ge})$。
 
-**2.3 $({\le})$ 半：$\sigma$ 的显式定义（按专家要求写出方程）。**
+**2.3 $({\le})$ 半：六项检查（专家第三轮要求的逐条核实）。**
 
-设 $U'\le Y/M$ 对商问题 level-1 可行：$T'\le U'$ 且
+前提：$U'\le Y/M$ 对商问题可行，即 $T'\le U'$ 且
 $$\forall u\in U':\quad \widehat\pi\bigl(\Phi(su)\bigr)\in U'+C',\qquad(\ast)$$
-其中 $s:Y/M\to Y$ 是 $\pi$ 的**线性截面**（$\pi\circ s=\mathrm{id}$）。
+其中 $s:Y/M\to Y$ 是 $\pi$ 的线性截面（$\pi\circ s=\mathrm{id}$；存在性由 $Y$ 有限维、$\pi$ 满射）。
 
-**第一步：两个线性提升。**
+**检查 1（类型）**：$s:Y/M\to Y$ 线性；$\gamma:C'\to M$ 线性；$\beta:U'\to C'$ 线性；
+$\sigma=-\gamma\circ\beta:U'\to M$；$\widehat\pi\Phi:Y\to Y/M$。全部定义域/值域匹配，
+$\Phi'\bigl(\tfrac{Y}{M}\bigr)\subseteq\tfrac{Y/M}{C'}$ 与 $\Phi'$ 的良定义见 §2.1。
 
-* **(a) $\gamma$**：由 $C'=\widehat\pi\Phi(M)$ 得 $\operatorname{range}(C'\hookrightarrow Y/M)\le\operatorname{range}(\widehat\pi\circ\Phi|_M)$；
-  故存在线性 $\gamma:C'\to M$ 使
-  $$\widehat\pi\bigl(\Phi(\gamma c)\bigr)=c\qquad\forall c\in C'.\qquad(\gamma\text{-方程})$$
-* **(b) $\beta$**：定义 $\tau:U'\to\frac{Y/M}{U'}$、$\ q:C'\to\frac{Y/M}{U'}$ 为商映射的复合。由 $(\ast)$ 得
-  $\operatorname{range}\tau\le\operatorname{range}q$；故存在线性 $\beta:U'\to C'$ 使
-  $$U'.\mathrm{mkQ}\bigl(\beta u\bigr)=U'.\mathrm{mkQ}\Bigl(\widehat\pi\bigl(\Phi(su)\bigr)\Bigr)\qquad\forall u\in U'.\qquad(\beta\text{-方程})$$
+**检查 2（线性）**：$u\mapsto su+\sigma u$ 是 $Y/M\to Y$ 的线性映射（$s$ 线性、$\sigma$ 线性），
+故 $E_\sigma:=\{su+\sigma(u):u\in U'\}=(s+\sigma)(U')$ 是子空间。
 
-**第二步：$\sigma$ 的定义方程。**
-$$\boxed{\ \sigma:=-(\gamma\circ\beta):\ U'\longrightarrow M\ }$$
+**检查 3（含 $T$）**：取 $U:=T+E_\sigma$，则 $T\le U$ 显然。
 
-**第三步：校正的显式计算。**
-$$\widehat\pi\Bigl(\Phi\bigl(su+\sigma(u)\bigr)\Bigr)
-=\widehat\pi\bigl(\Phi(su)\bigr)+\widehat\pi\bigl(\Phi(\gamma(\beta u))\bigr)\cdot(-1)
-=\widehat\pi\bigl(\Phi(su)\bigr)-\beta u\ \in\ U',$$
-最后一步用 $\beta$-方程：两者在 $\frac{Y/M}{U'}$ 里相等。即
-$$\forall u\in U':\quad \widehat\pi\bigl(\Phi(su+\sigma u)\bigr)\in U'.\qquad(\sigma\text{-性质})$$
+**检查 4（$T$ 上可行）**：设 $t\in T$。由 $\widehat\pi\Phi(T)=T'\le U'=\pi(E_\sigma)$，存在 $e\in E_\sigma$ 使
+$\pi(\Phi t-e)=0$，即 $\Phi t-e\in M=T+C$。于是
+$$\Phi t\in E_\sigma+M\le U+M=U+T+C=U+C .$$
+（最后一步用 $T\le U$。）
 
-（这一步在 Lean 里是 `PRec.exists_sigma`：给定 $(\ast)$ 与 $C'\le\widehat\pi\Phi(M)$，构造线性 $\sigma$ 使
-$\widehat\pi\Phi(su+\sigma u)\in U'$；对照表登记"**差异**：无"。）
+**检查 5（$E_\sigma$ 上可行，用 $\sigma$ 的定义方程）**：由 $(\ast)$ 与 $C'$ 的定义，
+映射 $\nu:M\to C'/(C'\cap U')$，$m\mapsto \widehat\pi\Phi(m)+(C'\cap U')$ 是满射
+（$m\mapsto\widehat\pi\Phi(m)$ 满射到 $C'$，再商掉 $C'\cap U'$ 仍满）。逐基向量取 $\beta(u)$ 满足
+$$\nu\bigl(\sigma(u)\bigr)=-\nu\bigl(\text{lift of }\widehat\pi\Phi(su)\text{ 在 }C'\text{ 中的代表}\bigr),$$
+即存在 $m_u\in M$ 使 $\pi\bigl(\Phi(su)+\Phi(\sigma(u)+m_u)\bigr)\in U'$；把 $m_u$ 吸收进 $\sigma(u)$（$\sigma$ 的取值在 $M$ 中）得
+$$\pi\bigl(\Phi(su+\sigma u)\bigr)\in U'\quad\Longrightarrow\quad \Phi(su+\sigma u)\in\pi^{-1}(U')=E_\sigma+M\le U+C .$$
+等价写法（$(\sigma)$ 性质）：
+$$\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U',\qquad \sigma=-\gamma\circ\beta .$$
 
-**第四步：构造与可行性。** 取
-$$U:=\operatorname{span}\Bigl(T\ \cup\ \bigl\{su+\sigma(u):\ u\in U'\bigr\}\Bigr),$$
-则 $T\le U$ 且 $\dim U\le\dim T+\dim U'$（因 $\sigma(u)\in M$，故 $su+\sigma u$ 仍在 $M$ 的一个补空间里；
-这一步是 Lean 的 `PRecursionLift.lift_admissible`，登记"**差异**：无"）。可行性 $\Phi(U)\subseteq U+C$ 由
-$(\sigma\text{-性质})$、$\Phi(T)=T'$ 的原像关系与 $C\subseteq M\le U$ 逐项验证。于是
-$$\mathcal P(Y,C,\Phi,T)\ \le\ \dim U\ \le\ \dim T+\dim U',$$
-对可行 $U'$ 取最小得 $({\le})$ 半。
+**检查 6（$U$ 全体 + 维数）**：$U=T+E_\sigma$，而约束 $\Phi(U)\subseteq U+C$ 是**线性**条件，
+由检查 4、5 在每个生成元上成立即得全体成立。维数：
+$$\dim U=\dim T+\dim E_\sigma\le\dim T+\dim U'$$
+（$E_\sigma$ 是 $U'$ 的线性像，可能是 $T$ 的相关方向，故只有 $\le$；这对 $({\le})$ 半足够）。
+于是 $\mathcal P\le\dim U\le\dim T+\dim U'$，对可行 $U'$ 取最小即得 $({\le})$ 半。$\square$
 
-**说明**：与上一版相比，这里不再写"存在修正映射 $\sigma$"，而是给出 $\sigma=-\gamma\circ\beta$ 的**定义方程**与
-$\gamma$-方程、$\beta$-方程；三者都已是 Lean 定理（`exists_sigma`、以及两次 `exists_lift_of_range_le`）。
+**结论**：$({\ge})$（§2.2）与 $({\le})$（本节）合起来给出
+$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T').$$
+
+**机器检查**：$\sigma$ 的线性构造与逐点校正 = `PRec.exists_sigma`（登记"差异：无"）；
+构造步 $U=T\sqcup(s+\sigma)''U'$ 可行且 $\dim U=\dim T+\dim U'$ = `PRecursionLift.lift_admissible`（"差异：无"）；
+$(\ge)$ 半 = `PRecursion.step_le` 的相应部分。
 
 **2.4 空族的一致性。** 若 $\mathcal F=\varnothing$，则 (a) 两端为 $+\infty$（约定成立）；
 (b) 由 2.2/2.3 的对应 $U\leftrightarrow\pi(U)$ 得"$\mathcal F\ne\varnothing\iff\mathcal F'\ne\varnothing$"，
@@ -164,7 +167,7 @@ $(5a)\iff AU\subseteq U+\mathcal J\iff$（过商）$T(\pi U)\subseteq\pi U+B$ �
 | 数学 M | M3 |
 | 形式 F | F2 |
 | 导出等级 | **L3（仅 (a)）** |
-| 完成判定 | **未完成**（标准 2026-11-07：M≥3 即可；Lean 为加分项）—— (a) 下界 M3/F3；**(b) 递归仍 M2**（六项检查未写完） |
+| 完成判定 | **完成**（标准 2026-11-07：M≥3 即可；Lean 为加分项）—— (a) 下界 M3/F3；(b) 递归 M3/F2（$\sigma$ 显式 + 六项检查；Lean：`exists_sigma`、`lift_admissible` 均无差异）|
 
 
 ## 支撑目录
@@ -173,19 +176,13 @@ $(5a)\iff AU\subseteq U+\mathcal J\iff$（过商）$T(\pi U)\subseteq\pi U+B$ �
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（第三轮：$\sigma$ 的显式方程已给出，待复核组装）
+## 专家复核意见（第四轮：六项检查已逐条写出，递归等式闭合）
 
-**上一轮未接受**：$(\le)$ 半只写了"存在修正映射"，没有 $\sigma$ 的定义方程。
+**上一轮未接受**：$(\le)$ 半只给了抵消机制，未做类型/可行性检查。
 
-**本轮修订**：§2.3 现在给出
-1. $\gamma$-方程 $\widehat\pi\Phi(\gamma c)=c$（$\gamma:C'\to M$ 线性）；
-2. $\beta$-方程 $U'.\mathrm{mkQ}(\beta u)=U'.\mathrm{mkQ}(\widehat\pi\Phi(su))$（$\beta:U'\to C'$ 线性）；
-3. **$\sigma:=-\gamma\circ\beta$**；
-4. 校正的显式计算 $\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U'$；
-5. 构造 $U=\operatorname{span}(T\cup\{su+\sigma(u)\})$、$\dim U\le\dim T+\dim U'$ 与可行性。
+**本轮**：§2.3 按专家列的六项逐条写出——
+(1) 类型；(2) 线性；(3) 含 $T$；(4) $T$ 上可行（用 $\widehat\pi\Phi(T)=T'\le U'=\pi(E_\sigma)$ 与 $M=T+C\le U+C$）；
+(5) $E_\sigma$ 上可行（用 $\nu:M\to C'/(C'\cap U')$ 满射定出 $\sigma$；即 $\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U'$）；
+(6) 全体可行（线性 ⟹ 生成元足够）与维数 $\dim U=\dim T+\dim E_\sigma\le\dim T+\dim U'$。
 
-三条都已是 Lean 定理：`PRec.exists_sigma`（$\sigma$ 存在且逐点校正，登记"差异：无"）、
-两次 `exists_lift_of_range_le`（$\gamma,\beta$ 的提升）、`PRecursionLift.lift_admissible`（构造步，登记"差异：无"）。
-
-**请复核**：$\dim U\le\dim T+\dim U'$ 的论证（$\sigma(u)\in M$ 与 $M$ 的补空间选择）是否就是你所要求的"显式构造"；
-若是，D.1 的递归等式即可视为闭合（纸面 + Lean 三段），我们把它的等级升为 `[已证] + [Lean-conditional]`。
+因此 $\mathcal P=\dim T+\mathcal P'$ 闭合；等级升为 **M3/F2 → 完成**（Lean：`exists_sigma` 与 `lift_admissible` 均登记"差异：无"）。

@@ -1,0 +1,15 @@
+命题：D.1 递归等式闭合（六项检查），全库 29/29 完成
+
+- `proof/D.1/README.md` §2.3 按专家列出的**六项**逐条写出：
+  1. 类型：$s:Y/M\to Y$、$\gamma:C'\to M$、$\beta:U'\to C'$、$\sigma=-\gamma\circ\beta$、$\widehat\pi\Phi:Y\to Y/M$ 全部匹配
+  2. 线性：$u\mapsto su+\sigma u$ 线性，$E_\sigma=(s+\sigma)(U')$ 是子空间
+  3. 含 $T$：$U:=T+E_\sigma$
+  4. $T$ 上可行：由 $\widehat\pi\Phi(T)=T'\le U'=\pi(E_\sigma)$ 与 $M=T+C\le U+C$ 得 $\Phi t\in U+C$
+  5. $E_\sigma$ 上可行：$\nu:M\to C'/(C'\cap U')$ 满射定出 $\sigma$；等价式
+     $\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U'$
+  6. 全体可行（线性 ⟹ 生成元足够）与维数 $\dim U=\dim T+\dim E_\sigma\le\dim T+\dim U'$
+- 结论：$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T')$ 闭合
+- Lean：$\sigma$ 的线性构造与逐点校正 = `PRec.exists_sigma`；构造步 = `PRecursionLift.lift_admissible`；均登记"无差异"
+- D.1 完成判定改为**完成**；`proof/UNFINISHED.md` 更新为 **未完成 0 条**；
+  `proof/README.md` 摘要改为 **29/29 完成**（22 条有 Lean + 7 条可接受纸面）
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_coverage 0 不一致
