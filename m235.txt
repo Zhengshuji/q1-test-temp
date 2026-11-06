@@ -1,0 +1,21 @@
+整理：采纳专家四条答复——(M,F) 双维状态、B.13b/B.13c 纸面证明、UNFINISHED 按优先级重排
+
+**专家答复（28 号）已全部落实**
+1. **B.4**：不重写为矩阵；用抽象求值配对，自定义 `annihilator (J : Submodule K (Dual K E)) : Submodule K E`，
+   分四引理（和的零化子 / $\operatorname{Ann}(\operatorname{range}M^\vee)=\ker M$ / $\operatorname{Ann}(H)=0\iff H=\top$ / 合并）
+2. **B.8**：走 **gcd/Bézout** 路线（Layer A 有限族 gcd 引理 → B 秩-子式 → C 极大子式特化 → D 代数闭域取根），
+   明确 $g(\alpha)=0\iff$ 全 $p_i(\alpha)=0$；不需要 Smith 形
+3. **B.13**：覆盖蕴含成立 ⟹ **B.13b**（$\dim\mathfrak I<k-1\Rightarrow$ 投影不满，像为真闭集）与
+   **B.13c**（$\mathcal B=\varnothing$ 且 $v<k-1$ ⟹ 存在未被覆盖的 $[z]$）已写入卷宗；
+   无穷远点符号更正为 $P_{0,1}=-A$；量词必须是**非零** $x$
+4. **L3 口径**：缺 Lean 的四条（B.4/B.10/B.14/B.24）**保持 L2**，不得因纸面被接受而升级；
+   建议改用 **(M, F) 双维**记录
+
+**改动**
+- `CLAUDE.md` §4 增加 (M,F) 双维状态与导出规则（L4⟺F3；L3⟺F2∧M≥3；L2⟺M≥3∧F≤1）
+- 全部 29 份卷宗的 `## 验证状态` 改为 **M / F / 导出等级 / 完成判定** 四行
+- `proof/B.13/README.md` 新增 B.13b、B.13c 的完整证明与"$\mathcal B\ne\varnothing$ 则投影必满"的注
+- `proof/UNFINISHED.md` 重写为 7 条，按专家给的优先级排（B.13 → B.4 → B.8 → D.1 → B.10 → B.14 → B.24），
+  每条附 M/F 与"专家给的路"
+- **完成度修正为 22/29**：D.1 因递归等式未闭合而移出完成（(a) 下界仍为 M3/F3）
+- 门：audit_layout 0、audit_proof_map 0

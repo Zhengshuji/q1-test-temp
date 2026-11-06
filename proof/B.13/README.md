@@ -218,11 +218,10 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 
 | 维度 | 状态 |
 |---|---|
-| 纸面证明 | 完整（`## 纸面证明` 一节）|
-| 可信来源 | 专家复核 / 文献 |
-| Lean | 内核级（不覆盖字面陈述） |
-| 实验（不计入证明）| [精确验证] |
-| 等级 / 完成判定 | **L3 · 可接受纸面 + Lean 内核** → **未完成**（B.13a 已证；覆盖定理未证）|
+| 数学 M | M3 |
+| 形式 F | F1 |
+| 导出等级 | **L2** |
+| 完成判定 | **未完成** —— B.13a/b/c 纸面均已被专家接受；缺 Lean |
 
 
 ## 支撑目录
@@ -230,6 +229,36 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 [spectral_locus/](../spectral_locus/README.md)、[eigenvalue_confinement/](../eigenvalue_confinement/README.md)、[incidence_strata/](../incidence_strata/README.md)、[global_incidence/](../global_incidence/README.md)、[observability_chain/](../observability_chain/README.md)、[PCC/](../PCC/README.md)、[type3_second_example/](../type3_second_example/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## B.13b：抽象覆盖引理（纸面证明，专家已复核）
+
+**陈述**：设 $V\le E$（$v=\dim V$）、$K\le E$（$k=\dim K\ge1$）、$P_{\alpha,\beta}=\alpha I-\beta A$，
+$$\mathfrak I=\bigl\{([x],[z],[\alpha:\beta])\in\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1:\ z\wedge P_{\alpha,\beta}x=0\bigr\},$$
+$\operatorname{pr}_z:\mathfrak I\to\mathbb P(K)$ 为 $[z]$ 投影。则
+$$\dim\mathfrak I<k-1=\dim\mathbb P(K)\ \Longrightarrow\ \operatorname{pr}_z(\mathfrak I)\ne\mathbb P(K),$$
+且像为真闭子集，故存在 $[z]\in\mathbb P(K)$ 使
+$$z\wedge(\alpha x-\beta Ax)\ne0\qquad\text{对一切 }0\ne x\in V,\ [\alpha:\beta]\in\mathbb P^1 .$$
+
+*证明*：任意态射的像维数不超过源维数：$\dim\operatorname{pr}_z(\mathfrak I)\le\dim\mathfrak I<k-1=\dim\mathbb P(K)$，
+故像不能是整个 $\mathbb P(K)$。又 $\mathfrak I$ 是射影簇乘积中的闭集（B.13a 引理 1），
+$\operatorname{pr}_z$ 是射影态射，其像闭，故为**真闭子集**。$\square$
+
+**注（量词）**：$x$ 必须取**非零**；$x=0$ 时 $z\wedge P x=0$ 恒成立。
+
+## B.13c：由基轨迹估计得到的充分条件（纸面证明，专家已复核）
+
+**陈述**：若 $\mathcal B=\varnothing$ 且 $v<k-1$，则存在 $[z]\in\mathbb P(K)$ 避开整个入射族。
+
+*证明*：由 B.13a 的推论，$\mathcal B=\varnothing\Rightarrow\dim\mathfrak I\le v$；
+再由 $v<k-1$ 得 $\dim\mathfrak I<k-1$，套用 B.13b 即得。$\square$
+
+**注**：$\mathcal B\ne\varnothing$ 时 B.13a 无法给出 $\dim\mathfrak I<k-1$——
+这不是估计的弱点：只要 $\mathcal B$ 有一个点 $([x_0],[\alpha_0:\beta_0])$，就有
+$\{([x_0],[z],[\alpha_0:\beta_0]):[z]\in\mathbb P(K)\}\subseteq\mathfrak I$，于是 $\operatorname{pr}_z(\mathfrak I)=\mathbb P(K)$
+（投影**满**）。故"$\mathcal B=\varnothing$"是本质条件，不能省。
+
+**无穷远点的正确式子**：$P_{1,0}=I$、$P_{0,1}=-A$，故 $\beta=0$ 时 $[z]=[x]$；
+若要写成 $A$ 的方向则应取 $-Ax$（楔积的零性与符号无关，但公式要一致）。
 
 ## B.13a：齐次入射簇（完整证明）
 
