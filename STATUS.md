@@ -21,7 +21,7 @@
 >   → **$d=1$ 的每个可容许候选都违反 $(5b)$**（B.18e，三分解全证）。
 >   ⟹ **$q_{\min}=n-1$（定理，B.27；并已推广到 $p=1$、任意 $r$，见 B.29）**：$1\le q\le n-2$ 时由 $\mathcal V=\operatorname{row}[\mathcal L;c]$ 与 $h=\dim(\mathcal V+\langle cA\rangle)$ 把问题二分——情形 A（$cA\notin\mathcal V$，$h=q+2$）由 B.22 杀掉；情形 B（$cA\in\mathcal V$）迫使 $\mathcal V$ $A$-不变，于是 $\mathbb C^n=\operatorname{span}\{cA^k\}\subseteq\mathcal V$，与 $q\le n-2$ 矛盾。精确验证 2454/2454（全部可容许样本都是情形 A 且全部失败）。
 >
-> **数字**：`docs/02` 命题 **61** 条（覆盖表 61 行 / 0 不一致）；Lean **179 声明 / 67 文件 / 168 条目 / 0 问题**；
+> **数字**：`docs/02` **30 条主条目**（含分部共 76 个旧编号，见 §0.1 对照表；覆盖表 33 行按别名对账 / 0 不一致）；Lean 内核 **46 个模块在构建图**（WSL，`lake build MyProof` exit=0）；
 > 覆盖表 62 行中 **35 行有 Lean**（18 完整 `[Lean-verified]` + 17 `[Lean-conditional]`）、27 行仅纸面；
 > `attempts` 160 篇；`claims.tsv` 288 条；`audit_layout` / `audit_retractions` / `audit_lean_{statements,coverage}` 全 0 issue。
 > 五个本方 Lean 文件（`PsiImage`、`Criterion`、`Dims`、`Logic`、`B22`）逐个编译 **exit=0、0 error 0 warning**。
@@ -38,8 +38,15 @@
 > $1\le\delta(\mathcal V)<r_1-p$。两条边界层绝不可行分别由 B.22（等号）与 B.28(3)（不变性）给出；
 > 中间层非空且可行有显式证书（$n=6,p=r=2,q=3,\delta=1$）⟹ **可行性恰好住在中间层**。
 >
-> **$ho$ 二分（B.32 + B.34）**：$\rho=r_1-p\le1$ ⟹ $q_{\min}=n-p$（终端唯一，385/385 核验）；
+> **$
+ho$ 二分（B.32 + B.34）**：$\rho=r_1-p\le1$ ⟹ $q_{\min}=n-p$（终端唯一，385/385 核验）；
 > $\rho=2$ ⟹ 次终端可行（745/745 的 $q_{\min}<n-p$），阶差 $\in\{0,1,2\}$。
+>
+> **文档结构（2026-11-06 归并）**：`docs/02` 从 **76 条碎片** 合并为 **30 条主条目 + 分部**
+> （`B.18（b）〔原 B.18b〕` 形式，旧编号仍可检索，§0.1 有完整对照表）。
+> 纯经验/参考表内容（原 B.30/B.34/B.35/B.36、判据矩阵 I、复核记录、第二处 C）已移出到
+> `workspace/augmentation_family/notes/99_criteria_and_empirical.md`。
+> 覆盖表按别名对账（`audit_lean_coverage.py` 已支持 §0.1 归并表）。
 >
 > **仍开放的三处**：
 > 1. **B.8b 的 $d_\infty$ 记账**——不影响计数/谱二分（B.22 已给出等号时的精确值）；

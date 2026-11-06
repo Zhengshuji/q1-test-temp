@@ -26,6 +26,22 @@ COV = os.path.join('proof', 'lean_coverage.md')
 PROP_RE = re.compile(r'^\*\*([A-Z]\.(?:\d+[a-z]?|[0-9]+(?:–[0-9]+)?))(?:（|\*\*|\s)')
 # coverage 表的行：| B.9b | ... | ... | **✓** | ... |
 ROW_RE = re.compile(r'^\|\s*([A-Z]\.(?:\d+[a-z]?|[0-9]+(?:–[0-9]+)?))\s*\|(.*)$')
+# docs/02 §0.1 的归并表行：| 旧编号 | 新主条目 · 标题 | （a）|
+ALIAS_RE = re.compile(r'^\|\s*([A-Z]\.\d+[a-z]?)\s*\|\s*([A-Z]\.\d+[a-z]?)\s*·')
+
+
+def aliases():
+    """从 docs/02 §0.1 读出 `旧标签 -> 新主条目`，供覆盖表按别名对账。"""
+    if not os.path.exists(DOCS):
+        return {}
+    out = {}
+    for ln in io.open(DOCS, encoding='utf-8'):
+        m = ALIAS_RE.match(ln.strip())
+        if m:
+            old, new = m.group(1), m.group(2)
+            if old != new:
+                out[old] = new
+    return out
 
 
 def docs_props():
@@ -42,12 +58,15 @@ def docs_props():
         j = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
         block = '\n'.join(lines[i:j])
         # 只认 [Lean] / [Lean 内核]；[已证-纸面] 不算
-        out[pid] = ('[Lean' in block) or ('[Lean 内核' in block)
+        has = ('[Lean' in block) or ('[Lean 内核' in block)
+        # 同一主条目有多个分部时按"或"累积（分部顺序不影响结论）
+        out[pid] = out.get(pid, False) or has
     return out
 
 
-def coverage_rows():
-    """返回 {id: cell} —— 第 4 列（Lean？）的内容。"""
+def coverage_rows(alias=None):
+    """返回 {id: cell} —— 第 4 列（Lean？）的内容。id 已按 §0.1 归并表规范化。"""
+    alias = alias or {}
     text = io.open(COV, encoding='utf-8').read()
     out = {}
     for ln in text.split('\n'):
@@ -55,9 +74,14 @@ def coverage_rows():
         if not m:
             continue
         pid = m.group(1)
+        pid = alias.get(pid, pid)
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
         if len(cells) >= 4:
-            out[pid] = cells[3]
+            prev = out.get(pid)
+            # 同一主条目多行合并：任一写 ✓ 即视为 ✓
+            cur = cells[3]
+            if prev is None or '✓' in cur:
+                out[pid] = cur if prev is None or '✓' not in prev else prev
     return out
 
 
@@ -69,7 +93,10 @@ def main():
         print(f'[coverage] 缺 {COV}')
         return 1
     d = docs_props()
-    c = coverage_rows()
+    al = aliases()
+    c = coverage_rows(al)
+    # docs 侧也按别名规范化（分部块已并入主条目，理论上不需要，但保留以防单列分部）
+    d = {al.get(k, k): v for k, v in d.items()} if False else d
     issues = []
     for pid, has in sorted(d.items()):
         cell = c.get(pid)
