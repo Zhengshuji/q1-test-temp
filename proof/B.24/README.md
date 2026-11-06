@@ -32,7 +32,12 @@ $2187/3453$ 的样本成立（那些样本必然失败），其余 1266 个**不
 
 ## Lean
 
-* 无独立 Lean 内核（该条为纸面证明）。
+**辅助内核（F1，不升级本条等级）**：`B24Phi.lean` 三条声明（`lake env lean` exit=0，已登记）：
+* `b24_factor`：$\ker\pi\le\ker\sigma$ ⟹ $\sigma$ 沿 $\pi$ 在商上因子化（存在线性 $\Phi:E/\ker\pi\to F'$ 使 $\Phi([x])=\sigma x$）；
+* `b24_factor_unique`：该 $\Phi$ 唯一；
+* `b24_no_full_row_rank`：因子化**不要求** $\pi$ 满射（不要求 $L$ 行满秩）。
+
+**未形式化（因此仍记 F1）**：把 $\pi=(\cdot)L$、$\sigma=(\cdot)\Lambda$ 具体化，并由 $(5a)$ 证 $\ker(\cdot L)\subseteq\ker(\cdot\Lambda)$ —— 这是本条的项目特定内容，也是"$\Phi$ 良定义"的真正难点。
 
 ## 精确验证
 

@@ -1,0 +1,12 @@
+命题：B.24 的商泛性质内核（B24Phi.lean，辅助 F1）
+
+- 新增 `B24Phi.lean`（3 条声明，`lake env lean` exit=0，已同步 `tools/lean/MyProof/`）：
+  * `b24_factor`：$\\ker\\pi\\le\\ker\\sigma$ ⟹ $\\sigma$ 沿 $\\pi$ 在商上因子化
+    （存在线性 $\\Phi:E/\\ker\\pi\\to F'$ 使 $\\Phi([x])=\\sigma x$）
+  * `b24_factor_unique`：该 $\\Phi$ 唯一
+  * `b24_no_full_row_rank`：因子化**不要求** $\\pi$ 满射（即不要求 $L$ 行满秩）——B.24 与旧版的关键差别
+- `STATEMENT_MAP` 已登记三节（含"对应/差异"）：219 声明 / 78 文件 / 207 条目 / 0 问题
+- 卷宗明确：未形式化的是**项目特定实例化**（$\\pi=(\\cdot)L$、$\\sigma=(\\cdot)\\Lambda$，由 $(5a)$ 证
+  $\\ker(\\cdot L)\\subseteq\\ker(\\cdot\\Lambda)$），故 B.24 仍记 **M3/F1（L2，未完成）**——
+  辅助引理不升级等级（专家口径）
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_statements 0

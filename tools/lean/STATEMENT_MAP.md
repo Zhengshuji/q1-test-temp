@@ -815,3 +815,9 @@
 - `scalar_unique_of_ne_zero` —— $w\ne0$ 且 $w=c\,z=d\,z$ 则 $c=d$。**对应**：B.13a 引理 2（$\mathcal B$ 之外纤维至多一点）。**差异**：只给比例唯一性；"纤维确实存在"还需 $Mx\in K$ 的条件。
 - `zero_vec_proportional` —— $0=0\cdot z$。**对应**：B.13a 引理 3（$\mathcal B$ 之上纤维是整个 $\mathbb P(K)$）。**差异**：仅代数内核；射影化是纸面。
 - `proportional_set_subsingleton` —— $\{c: w=c\,z\}$ 在 $w\ne0$ 时是 subsingleton。**对应**：同上（纤维唯一性）。**差异**：无。
+
+### B24Phi.lean —— B.24 偏算子 $\Phi$ 的良定义（商泛性质，F2）
+
+- `b24_factor` —— $\ker\pi\le\ker\sigma$ ⟹ $\sigma$ 沿 $\pi$ 在商上因子化：存在线性 $\Phi:E/\ker\pi\to F'$ 使 $\Phi([x])=\sigma x$。**对应**：B.24 的"$\Phi(xL)=x\Lambda$ 良定义"。**差异**：把具体 $\pi=(\cdot)L$、$\sigma=(\cdot)\Lambda$ 的实例化留给纸面。
+- `b24_factor_unique` —— 该 $\Phi$ 唯一。**对应**：B.24 良定义性的唯一性部分。**差异**：无。
+- `b24_no_full_row_rank` —— 因子化**不要求** $\pi$ 满射（即不要求 $L$ 行满秩）。**对应**：B.24 与旧版的关键差别（旧版要求满行秩）。**差异**：无。
