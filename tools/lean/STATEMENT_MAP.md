@@ -809,3 +809,9 @@
 - `no_common_root_of_gcd_ne_zero` —— 上条的逆否。**对应**：B.25。**差异**：无。
 - `gcd_is_const_of_no_common_root` —— 无公共根 $\Rightarrow\deg\gcd=0$。**对应**：B.25 的另一支。**差异**：无。
 - `no_common_root_iff_gcd_const` —— 无公共根 $\iff\gcd$ 是非零常数。**对应**：B.25 的二元完整判据。**差异**：推广到"极大子式的 gcd"（多子式）与矩阵秩的翻译仍是纸面。
+
+### B13Fiber.lean —— B.13a 纤维二分的线性代数内核（辅助引理，F1）
+
+- `scalar_unique_of_ne_zero` —— $w\ne0$ 且 $w=c\,z=d\,z$ 则 $c=d$。**对应**：B.13a 引理 2（$\mathcal B$ 之外纤维至多一点）。**差异**：只给比例唯一性；"纤维确实存在"还需 $Mx\in K$ 的条件。
+- `zero_vec_proportional` —— $0=0\cdot z$。**对应**：B.13a 引理 3（$\mathcal B$ 之上纤维是整个 $\mathbb P(K)$）。**差异**：仅代数内核；射影化是纸面。
+- `proportional_set_subsingleton` —— $\{c: w=c\,z\}$ 在 $w\ne0$ 时是 subsingleton。**对应**：同上（纤维唯一性）。**差异**：无。
