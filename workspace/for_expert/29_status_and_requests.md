@@ -1,220 +1,249 @@
-# 项目现状、缺口与请求
+# Project status, gaps, and requests
 
-本份完整描述：**问题**、**已做的工作**（含关键证明思路与等级）、**当前卡点**、**我们的思路**，
-最后是具体请求。全部陈述自包含；记号一次定义，后文沿用。
+This note states the problem, the results obtained so far with their verification level,
+the present obstacles, and the two approaches we are considering. It ends with specific questions.
 
 ---
 
-# Part I 问题与标准形式
+# Part I. Problem and standard forms
 
-## I.1 原始问题（$q1$）
+## I.1 The original problem
 
-给定 $A\in\mathbb C^{n\times n}$、$C\in\mathbb C^{p\times n}$、行块 $L_0\in\mathbb C^{r\times n}$。
-对 $q\ge r$ 取 $\mathcal L=\begin{bmatrix}L_0\\R\end{bmatrix}\in\mathbb C^{q\times n}$（$R$ 自由），要求
-$$(5a)\ \operatorname{rank}\begin{bmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{bmatrix}=\operatorname{rank}\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix},
+Given $A\in\mathbb C^{n\times n}$, $C\in\mathbb C^{p\times n}$ and a row block $L_0\in\mathbb C^{r\times n}$,
+for $q\ge r$ set $\mathcal L=\begin{bmatrix}L_0\\R\end{bmatrix}\in\mathbb C^{q\times n}$ with $R$ free, and require
+
+$$(5a)\quad \operatorname{rank}\begin{bmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix},
 \qquad
-(5b)\ \operatorname{rank}\bigl[\lambda\mathcal L-\mathcal LA;\ CA;\ C\bigr]=h\ \ \forall\lambda\in\mathbb C,$$
-其中 $h:=\operatorname{rank}\begin{bmatrix}\mathcal L\\CA\\C\end{bmatrix}$（**法秩**）。
-$$q_{\min}:=\min\{q:\ \exists R\ \text{使 }(5a)\wedge(5b)\},\qquad q1:\ \text{计算 }q_{\min}\ \text{是否 NP-hard？}$$
+(5b)\quad \operatorname{rank}\bigl[\lambda\mathcal L-\mathcal LA;\ CA;\ C\bigr]=h
+\ \ \text{for all }\lambda\in\mathbb C,$$
 
-**文献已解决（不由本项目承担）**：[P1] arXiv:2609.33615、[P2] arXiv:2609.37992（Fernando, 2026）给出
-阶谱 $\Sigma_{FO}\subseteq[q_0,\,n_0-p]$、每阶充要条件（P2 Thm 5 的 $\exists Z$；Thm 6 的图卡 $Z_I(\Theta)$）、
-$\nu_{\min}=\min\Sigma_{FO}$、以及构造；$q_0=\sum_j\eta_j$（functional observability indices）亦是多项式。
+where $h:=\operatorname{rank}\begin{bmatrix}\mathcal L\\CA\\C\end{bmatrix}$ is the normal rank. Define
 
-$$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度\ —— 即 }q1\ }$$
+$$q_{\min}:=\min\{q:\ \exists R\ \text{satisfying }(5a)\text{ and }(5b)\}.$$
 
-## I.2 记号
+**Question $q1$.** Is computing $q_{\min}$ NP-hard?
 
-* $\mathcal J:=\operatorname{row}[C;CA]$（$j:=\operatorname{rank}C$，$r_1:=\operatorname{rank}[CA;C]$）；
-* $\mathcal V:=\operatorname{row}[\mathcal L;C]\le\mathbb C^n$（$d:=\dim\mathcal V$），$\mathcal Z:=\ker[C;\mathcal L]$，$\mathcal V=\mathcal Z^{\perp}$（在 $\mathcal L$ 行满秩时）；
-* $S:=\mathcal V\cap\mathcal Z$（$c:=\dim S$）；$\rho:=\dim\pi(\mathcal V)$，$\pi$ 为模 $\mathcal J$ 的商映射；
-* $K:=\ker[C;CA]$（$k:=\dim K$）；$W:=\mathcal LV\le\mathbb C^q$；
-* 铅笔 $Q_{\mathcal L}(\lambda):=\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\CA\\C\end{bmatrix}\in\mathbb C^{(q+2p)\times n}$；
-* $\delta:=\dim\bigl(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V)\bigr)=h-(q+p)$；
-* $d_{\rm fin}$ / $d_\infty$：有限 / 无穷初等因子的总次数；$r(\lambda):=\dim\pi\bigl(\mathbb C^n(\lambda I-A)\bigr)=\operatorname{rank}[\lambda I-A;\,C;\,CA]-j$。
+The characterisation of $q_{\min}$ is settled in the literature: arXiv:2609.33615 and arXiv:2609.37992
+(Fernando, 2026) give the order spectrum $\Sigma_{FO}\subseteq[q_0,\,n_0-p]$, a necessary and sufficient
+condition for each order (the $\exists Z$ criterion of Thm 5, and the chart form $Z_I(\Theta)$ of Thm 6),
+$\nu_{\min}=\min\Sigma_{FO}$, and an explicit construction; $q_0=\sum_j\eta_j$ is polynomial as well.
+What remains open is the complexity of the chart-by-semialgebraic existence problem
 
-## I.3 三个等价形式（后面反复用到）
+$$\exists\,\text{chart } I\ \ \exists\,\Theta\in\mathbb R^{d(m_L-d)}:\ (5b)\ \text{holds},$$
 
-* $(5a)\iff\pi(\mathcal VA)\subseteq\pi(\mathcal V)$（$\pi$ 模 $\mathcal J$）；
-* $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \ \forall\lambda$，其中 $Q_{\mathcal V}(\lambda)=\lambda\pi(\mathcal L)-\pi(\mathcal LA)$；
-* 层分解：$q=\rho+c$，其中 $\rho$ 是"模 $\mathcal J$ 的维数"、$c$ 是"落在 $\mathcal Z$ 里的维数"。
+and this is $q1$: if it is polynomial then $q1$ is false; if it is $\exists\mathbb R$-hard then $q1$ is hard.
+
+## I.2 Notation
+
+* $\mathcal J:=\operatorname{row}[C;CA]$, with $j:=\operatorname{rank}C$ and $r_1:=\operatorname{rank}[CA;C]$;
+* $\mathcal V:=\operatorname{row}[\mathcal L;C]\le\mathbb C^n$, $d:=\dim\mathcal V$; $\mathcal Z:=\ker[C;\mathcal L]$;
+  when $\mathcal L$ has full row rank, $\mathcal V=\mathcal Z^{\perp}$;
+* $S:=\mathcal V\cap\mathcal Z$, $c:=\dim S$; $\rho:=\dim\pi(\mathcal V)$, where $\pi$ is the quotient map modulo $\mathcal J$;
+* $K:=\ker[C;CA]$, $k:=\dim K$; $W:=\mathcal LV\le\mathbb C^q$;
+* the pencil $Q_{\mathcal L}(\lambda):=\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\CA\\C\end{bmatrix}\in\mathbb C^{(q+2p)\times n}$;
+* $\delta:=\dim\bigl(\operatorname{row}(CA)/(\operatorname{row}(CA)\cap\mathcal V)\bigr)=h-(q+p)$;
+* $d_{\rm fin}$ and $d_\infty$: total degrees of the finite and infinite elementary divisors;
+* $r(\lambda):=\dim\pi\bigl(\mathbb C^n(\lambda I-A)\bigr)=\operatorname{rank}[\lambda I-A;\,C;\,CA]-j$.
+
+## I.3 Three equivalent forms
+
+* $(5a)\iff\pi(\mathcal VA)\subseteq\pi(\mathcal V)$;
+* $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ for all $\lambda$, where $Q_{\mathcal V}(\lambda)=\lambda\pi(\mathcal L)-\pi(\mathcal LA)$;
+* order decomposition: $q=\rho+c$, with $\rho$ the dimension modulo $\mathcal J$ and $c$ the dimension inside $\mathcal Z$.
 
 ---
 
-# Part II 已做的工作
+# Part II. Results
 
-等级记号：**[纸面]** = 有完整纸面证明；**[Lean]** = 有机器检查的内核（字面或内核级，注明差在哪）；
-**[复核]** = 经独立专家复核。所有实验（精确算术/随机实例）只作参考，**不计入证明**。
+Every statement below has a complete paper proof; 22 of the 29 propositions also have a machine-checked
+Lean kernel (8 of them formalise the literal statement, 14 formalise the non-trivial core and record
+which step remains on paper). Independent review is marked as such. Numerical experiments are reported
+only as evidence of the form "n/N instances", never as proof.
 
-## II.1 阶序的结构与下界
+## II.1 Order structure and lower bounds
 
-**A.1（层分解与下界）[纸面 + Lean，复核]** $q=\rho+c$，且
+**A.1 (layer decomposition and lower bound).** $q=\rho+c$, and
+
 $$q_{\min}\ \ge\ \max\bigl\{r+\varepsilon,\ \ \rho+\max(c_0,1)\bigr\}.$$
-*思路*：$q=\rho+c$ 是定义性的加性分解；两个下界各自对可行 $U$ 取最小，加性下界来自
-$\min(f+g)\ge\min f+\min g$（**不**假设同时可达）。
 
-## II.2 铅笔与谱条件
+The decomposition is definitional. Each lower bound is obtained by minimising over feasible $U$;
+the additive bound uses $\min(f+g)\ge\min f+\min g$ and does not assume simultaneous attainability.
 
-**B.1（商铅笔等价）[纸面 + Lean 字面，复核]** $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$。
-*思路*：对 $\mathcal J$ 取商，秩条件变成 $\operatorname{rank}(\lambda\pi(\mathcal L)-\pi(\mathcal LA))=\dim\pi(\mathcal V)$。
+## II.2 Pencils and the spectral condition
 
-**B.2（顶层）[纸面 + Lean 内核，复核]** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ 可观测（PBH）。
-**B.3（$\rho=0$ 层）[纸面 + Lean 字面]** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5b)$ 自动成立。
-**B.4（$V=\mathbb C^n$）[纸面 + 精确核验，复核]** 全空间铅笔列满秩 $\iff$ $A$ 在 $K=\ker[C;CA]$ 里**没有右特征向量**。
+**B.1 (quotient pencil).** $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho$ for all $\lambda$.
+Passing to the quotient modulo $\mathcal J$ turns the rank condition into
+$\operatorname{rank}(\lambda\pi(\mathcal L)-\pi(\mathcal LA))=\dim\pi(\mathcal V)$.
 
-> **一处更正（值得记录）**：我们原先把它写成"$A^{\mathsf T}$ 没有落在 $K$ 里的特征向量"。
-> 复核时被指出这是**对偶写法**、与铅笔秩降不等价。我们用 3962 个随机整数实例核验：
-> 右特征向量判据 **3962/3962** 与铅笔秩降一致；对偶写法有 **117 个反例**。现已改为右特征向量形式。
+**B.2 (top layer).** If $\rho=d$, then $(5b)\iff(D_W^{\mathsf T},T_W)$ is observable (PBH).
 
-**F.1（秩屏障）[纸面 + Lean 内核，复核]** 若 $(5b)$ 在 $\lambda_0$ 处成立，则
-$$\rho\ \le\ r(\lambda_0);\qquad\text{故 }\ \rho>\min_\lambda r(\lambda)\ \Longrightarrow\ \text{该层不可行。}$$
-*思路*：$Q_{\mathcal L}(\lambda_0)$ 的行空间包含 $\pi_\mathcal J\bigl((\lambda_0I-A)\mathbb C^n\bigr)$ 的像，其维数至少 $\rho$。
-**秩屏障只是必要条件**，不能反过来当充分条件用。
+**B.3 (layer $\rho=0$).** $\rho=0\iff\mathcal V\subseteq\mathcal J$; in that case $(5b)$ holds automatically.
 
-**B.9（边界与等号）[纸面 + Lean 字面(矩阵级)，复核]** $h\le q+r_1$，且 $L_0\ne0$ 时严格；等号处 $\mathcal V\cap W_0=0$（$W_0=\operatorname{row}[CA;C]$）。
-**B.22（等号障碍）[纸面 + Lean 内核，复核]** 若 $h=q+r_1$、$q\ge1$，则 $(5b)$ 必失败；更强：
-$$Q_{\mathcal L}\ \text{严格等价于}\ \operatorname{diag}(\lambda I_q-K_1,\ I_{r_1}),\qquad d_{\rm fin}=q,\ \ d_\infty=r_1.$$
-*思路*：取 $B$ 使 $\operatorname{row}B=\operatorname{row}[CA;C]$、$H_0=[\mathcal L;B]$ 满行秩；由 $(5a)$ 得 $\mathcal LA=KH_0$，
-于是 $\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\B\end{bmatrix}=\begin{bmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{bmatrix}H_0$，
-方块行列式 $=\det(\lambda I_q-K_1)$ 是 $q$ 次首一 ⟹ 有根 ⟹ 秩跌。
+**B.4 (full space).** For $\mathcal V=\mathbb C^n$, the pencil has constant column rank $n$ if and only if
+$A$ has no right eigenvector in $K=\ker[C;CA]$, i.e.
+$$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=0 .$$
 
-**B.6（右最小指标与无穷初等因子）[纸面 + Lean 内核，复核]** 只用 $(5a)$：$Q_{\mathcal L}$ 的右最小指标全为 $0$
-（右零模由常值向量生成）；无穷初等因子全是 $1$ 次，故 $d_\infty=h-\operatorname{rank}\mathcal L$。
+The dual form $(\nexists\,0\ne\varphi:\ \varphi C=\varphi CA=0,\ \varphi(\lambda I-A)=0)$ is a different
+statement and is not equivalent to constant column rank. A check on 3962 random integer instances:
+the right-eigenvector criterion agrees with the rank computation on 3962/3962 instances, while the dual
+form has 117 counterexamples. An earlier Lean kernel formalised the dual form; it is retained as a
+standalone lemma and no longer counts as coverage of B.4.
 
-**B.8（Smith/gcd 判据）[纸面，复核]** 设 $Q(\lambda)$ 为 $a\times b$ 多项式矩阵、正规秩 $h$。则
-$$\operatorname{rank}Q(\lambda)=h\ \ \forall\lambda\in\mathbb C\iff \Delta_h(\lambda):=\gcd\{\text{全部 } h\times h\text{ 极大子式}\}\in\mathbb Q^{\times},$$
-且 $\Delta_h=d_1d_2\cdots d_h$（不变因子之积）。
-*思路（不需要 Smith 形）*：有限族 Bézout 恒等式 $g=\sum a_ip_i$ 给出 $g(\alpha)=0\iff\forall i,\ p_i(\alpha)=0$；
-再用"$\mathbb C$ 上非常数多项式必有根"。
+**F.1 (rank barrier).** If $(5b)$ holds at $\lambda_0$, then $\rho\le r(\lambda_0)$. Consequently a layer
+with $\rho>\min_\lambda r(\lambda)$ is infeasible. The argument is that the row space of
+$Q_{\mathcal L}(\lambda_0)$ contains the image of $\pi_{\mathcal J}\bigl((\lambda_0I-A)\mathbb C^n\bigr)$,
+whose dimension is at least $\rho$. This is a necessary condition only.
 
-## II.3 必要条件与终端区
+**B.9 (boundary and equality).** $h\le q+r_1$, with strict inequality when $L_0\ne0$; at equality
+$\mathcal V\cap W_0=0$, where $W_0=\operatorname{row}[CA;C]$.
 
-**B.31（可行性必要条件）[纸面 + Lean 内核，复核]** $\mathcal L$ 可容许、$q+p<n$ 时
-$$(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p.$$
-*思路*：$\delta=r_1-p$ 时得 $h=q+r_1$，由 B.22 必失败；$\delta=0$ 时用 B.28(a) 的不变子空间排除。
+**B.22 (equality obstruction).** If $h=q+r_1$ and $q\ge1$, then $(5b)$ fails. More precisely,
+$Q_{\mathcal L}$ is strictly equivalent to $\operatorname{diag}(\lambda I_q-K_1,\ I_{r_1})$, hence
+$d_{\rm fin}=q$ and $d_\infty=r_1$. Choose $B$ with $\operatorname{row}B=\operatorname{row}[CA;C]$ and
+$H_0=[\mathcal L;B]$ of full row rank; then $(5a)$ gives $\mathcal LA=KH_0$, so
+$$\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\B\end{bmatrix}
+=\begin{bmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{bmatrix}H_0,$$
+and the block determinant $\det(\lambda I_q-K_1)$ is monic of degree $q$, hence has a root, and the rank drops there.
 
-**B.32（终端唯一区）[纸面 + Lean 内核，复核]** $r_1\le p+1$ 时 $q_{\min}=n-p$。
-（$p=r=1$ 的 Class I 定理是该条的实例；证明用 B.31 的"次终端全不可行 + 终阶可行"。）
+**B.6 (right indices and infinite divisors).** Using $(5a)$ only: all right minimal indices of $Q_{\mathcal L}$
+are zero (the right null module is generated by constant vectors), and all infinite elementary divisors have
+degree one, so $d_\infty=h-\operatorname{rank}\mathcal L$.
 
-## II.4 统一商铅笔定理（三层合一）
+**B.8 (Smith/gcd criterion).** Let $Q(\lambda)$ be an $a\times b$ polynomial matrix of normal rank $h$. Then
+$$\operatorname{rank}Q(\lambda)=h\ \ \forall\lambda\in\mathbb C
+\iff \Delta_h(\lambda):=\gcd\{\text{all } h\times h \text{ maximal minors}\}\in\mathbb Q^{\times},$$
+and $\Delta_h=d_1d_2\cdots d_h$ is the product of the invariant factors. No Smith normal form is needed:
+the finite-family Bézout identity $g=\sum a_ip_i$ gives $g(\alpha)=0\iff p_i(\alpha)=0$ for all $i$,
+and every non-constant polynomial over $\mathbb C$ has a root.
 
-**B.17（统一商铅笔定理）[纸面 + Lean 内核，复核]** 记 $\overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z$。则
-* **永久核**：$\ker\overline N_{\mathcal Z}(\lambda)$ 与 $\lambda$ 无关的部分 = $S$（只用 $(5a)$）；
-* **精确失败判据**：$(5b)\iff\ker\overline N_{\mathcal Z}(\lambda)=S\ \ \forall\lambda$；
-* **右零空间**：$s=n-h$，右零空间 $=S\otimes\mathbb C[\lambda]$，$\sum_j\eta_j=0$；
-* **分层**：按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的三层判据（$s=0$ / 中间 / $s=\dim V$），中间层的正确判据是
-  $\exists\lambda:\ker N_Z(\lambda)\not\subseteq S$（**不能**用"$N_Z(\lambda)$ 满列秩"）。
+## II.3 Necessary condition and terminal region
 
-## II.5 内蕴谱刻画（本项目最"可计算"的形式）
+**B.31 (necessary condition for feasibility).** Let $\mathcal L$ be admissible and $q+p<n$. Then
+$$(5b)\ \text{holds}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p .$$
+If $\delta=r_1-p$ then $h=q+r_1$ and B.22 gives failure; if $\delta=0$ the invariant-subspace exclusion
+of B.28(a) applies.
 
-**B.23（分块因子化）[纸面 + Lean 内核，复核]** $Q_{\mathcal L}(\lambda)=P(\lambda)H_0$，
-$P(\lambda)=\begin{pmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{pmatrix}$，$\det P=\det(\lambda I_q-K_1)$（只需块三角性）。
+**B.32 (terminal region).** If $r_1\le p+1$ then $q_{\min}=n-p$. The proof combines B.31 (no sub-terminal
+order is feasible) with feasibility of the terminal order.
 
-**B.24（偏算子）[纸面 + Lean 内核（商泛性质），复核]** 定义
-$$\Phi:W\to\mathbb C^q,\qquad \Phi(x\mathcal L):=x\Lambda,$$
-它**良定义**只需 $(5a)$（**不需要** $\mathcal L$ 行满秩），且 $\Phi=K_1|_W$。于是
-$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne w\in W:\ \Phi(w)\in\mathbb C\,w.}$$
-注意 $\Phi$ 的像在 $\mathbb C^q$ 而非 $W$，故这是**部分特征向量条件**，不是"$W$ 上的算子"。
-等价地令 $\mathcal E_\Phi:=\{[w]\in\mathbb P(W):\Phi(w)\in\mathbb Cw\}$，则
-$$(5b)\iff\mathcal E_\Phi=\varnothing .$$
-**这一形式不依赖人为选择的整空间扩张 $\Lambda$。**
+## II.4 Unified quotient-pencil theorem
 
-## II.6 入射簇与覆盖判据（"结构性不可行"的现成工具）
+**B.17.** Let $\overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z$. Then:
 
-**B.13a（齐次入射簇）[纸面，复核]** 取 $P_{\alpha,\beta}=\alpha I-\beta A$、$[\alpha:\beta]\in\mathbb P^1$、
-$\mathfrak I=\{([x],[z],[\alpha:\beta])\in\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1:\ z\wedge P_{\alpha,\beta}x=0\}$、
-基轨迹 $\mathcal B=\{([x],[\alpha:\beta]):P_{\alpha,\beta}x=0\}$。则
-* $\mathfrak I$ 闭；
-* $\mathcal B$ 之外纤维维数 $\le0$（$P_{\alpha,\beta}x\ne0$ 时 $[z]=[P_{\alpha,\beta}x]$ 至多一个点）；
-* $\mathcal B$ 之上纤维 $=\mathbb P(K)$（维数 $k-1$）；
+* *permanent kernel*: the $\lambda$-independent part of $\ker\overline N_{\mathcal Z}(\lambda)$ equals $S$; this uses $(5a)$ only;
+* *exact failure criterion*: $(5b)\iff\ker\overline N_{\mathcal Z}(\lambda)=S$ for all $\lambda$;
+* *right null space*: $s=n-h$, the right null space is $S\otimes\mathbb C[\lambda]$, and $\sum_j\eta_j=0$;
+* *stratification*: a three-layer criterion in terms of $\operatorname{rank}(J_{\mathcal Z}|_V)$; the correct
+  criterion for the intermediate layer is $\exists\lambda:\ker N_Z(\lambda)\not\subseteq S$, not full column
+  rank of $N_Z(\lambda)$.
+
+## II.5 Intrinsic spectral characterisation
+
+**B.23 (block factorisation).** $Q_{\mathcal L}(\lambda)=P(\lambda)H_0$ with
+$P(\lambda)=\begin{pmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{pmatrix}$ and
+$\det P(\lambda)=\det(\lambda I_q-K_1)$; only block triangularity is used.
+
+**B.24 (partial operator).** Define
+$$\Phi:W\to\mathbb C^q,\qquad \Phi(x\mathcal L):=x\Lambda .$$
+It is well defined using $(5a)$ alone (full row rank of $\mathcal L$ is not needed), and $\Phi=K_1|_W$. Then
+$$\boxed{(5b)\ \text{fails}\iff\exists\,0\ne w\in W:\ \Phi(w)\in\mathbb C\,w .}$$
+Since $\Phi$ maps into $\mathbb C^q$ and not into $W$, this is a partial eigenvector condition rather than a
+statement about an operator on $W$. Equivalently, with
+$\mathcal E_\Phi:=\{[w]\in\mathbb P(W):\Phi(w)\in\mathbb Cw\}$ one has $(5b)\iff\mathcal E_\Phi=\varnothing$.
+The formulation does not depend on the choice of the extension $\Lambda$.
+
+## II.6 Incidence variety and coverage criterion
+
+**B.13a (homogeneous incidence variety).** Let $P_{\alpha,\beta}=\alpha I-\beta A$, $[\alpha:\beta]\in\mathbb P^1$,
+$$\mathfrak I=\{([x],[z],[\alpha:\beta])\in\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1:\ z\wedge P_{\alpha,\beta}x=0\},
+\qquad
+\mathcal B=\{([x],[\alpha:\beta]):P_{\alpha,\beta}x=0\}.$$
+Then $\mathfrak I$ is closed; outside $\mathcal B$ the fibres have dimension at most zero (for $P_{\alpha,\beta}x\ne0$
+the only possible point is $[z]=[P_{\alpha,\beta}x]$); over $\mathcal B$ the fibre is all of $\mathbb P(K)$, of
+dimension $k-1$. Hence
 $$\dim\mathfrak I\ \le\ \max\{v,\ \dim\mathcal B+k-1\},\qquad v=\dim V .$$
 
-**B.13b（抽象覆盖引理）[纸面，复核]** $\dim\mathfrak I<k-1=\dim\mathbb P(K)\ \Longrightarrow$ 投影 $\mathfrak I\to\mathbb P(K)$ 不满，
-故存在 $[z]$ 使 $z\wedge(\alpha x-\beta Ax)\ne0$ 对一切**非零** $x$ 与一切 $[\alpha:\beta]$。
+**B.13b (abstract coverage lemma).** If $\dim\mathfrak I<k-1=\dim\mathbb P(K)$, the projection
+$\mathfrak I\to\mathbb P(K)$ is not surjective, so some $[z]$ satisfies $z\wedge(\alpha x-\beta Ax)\ne0$
+for every non-zero $x$ and every $[\alpha:\beta]$.
 
-**B.13c（充分条件）[纸面，复核]** $\mathcal B=\varnothing$ 且 $v<k-1\ \Longrightarrow\ \dim\mathfrak I\le v<k-1$，套用 B.13b。
-并注意：$\mathcal B\ne\varnothing$ 时投影**必满**（一个基轨迹点就让所有 $[z]$ 进来），故 $\mathcal B=\varnothing$ 是本质条件。
+**B.13c (sufficient condition).** If $\mathcal B=\varnothing$ and $v<k-1$, then $\dim\mathfrak I\le v<k-1$ and
+B.13b applies. Note that $\mathcal B\ne\varnothing$ forces the projection to be surjective: a single base point
+admits every $[z]$. The condition $\mathcal B=\varnothing$ is therefore essential, and B.13c is a sufficient
+condition for infeasibility, not an equivalence.
 
-> 这条是**充分条件**（否定可行性），不是充要；我们把它当"做硬度的接口"。
+## II.7 Arithmetic and complexity
 
-## II.7 算术侧与复杂度侧
+**D.1 ($P\in\mathbf P$).** Define
+$$P(A,B,S):=\min\{\dim U:\ S\le U,\ \Phi(U)\subseteq(U+B)/B\},$$
+with value $+\infty$ if the family is empty. Then
+$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T'),\qquad
+M=T+C,\quad C'=\widehat\pi\Phi(M),\quad T'=\widehat\pi\Phi(T),$$
+where $\widehat\pi:Y/C\to Y/M$ is the natural quotient map (well defined because $C\subseteq M$) and the
+correction map is $\sigma=-\gamma\circ\beta$ with $\gamma:C'\to M$ and $\beta:U'\to C'$ determined by
+$\widehat\pi\Phi(\gamma c)=c$ and $U'.\mathrm{mkQ}(\beta u)=U'.\mathrm{mkQ}(\widehat\pi\Phi(su))$.
+Iterating $O(n)$ times with $O(n^3)$ work per step gives $O(n^4)$. Moreover $\rho_{ci}=P(T,B,U_0)$, where $T$ is
+the action of $A$ on $\mathbb C^n/\mathcal J$. Note that $\rho_{ci}$ is the minimum dimension on the $(A)$ side
+and is weaker than $q_{\min}$, which also involves $(5b)$.
 
-**D.1（$P\in\mathbf P$）[纸面 + Lean 内核，复核]** 定义
-$$P(A,B,S):=\min\{\dim U:\ S\le U,\ \Phi(U)\subseteq(U+B)/B\}\quad(\text{空族时 }=+\infty),$$
-则 $P$ 满足一步递归
-$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T'),\qquad M=T+C,\ C'=\widehat\pi\Phi(M),\ T'=\widehat\pi\Phi(T),$$
-由 $\widehat\pi:Y/C\to Y/M$（$C\subseteq M$）与 $\sigma=-\gamma\circ\beta$ 的显式校正给出，迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $O(n^4)$。
-并且 $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用。
+**G.1 (DEC $\in\exists\mathbb R$).** A chart-free encoding uses $O(n^3)$ variables and equations, degree at most $n$,
+and only $O(n)$ branches in $s$, with no disjunction over charts. The core lemma $\ker(CAZ)=Z\cap\mathcal V$ and
+the implication "left inverse $\Rightarrow$ injective" are machine checked. This is an upper bound only.
 
-> **限定**：$\rho_{ci}$ 只对应 $(A)$ 侧的最小维数，**弱于** $q_{\min}$（不含谱条件）。
-
-**G.1（DEC $\in\exists\mathbb R$）[纸面 + Lean 内核，复核]** chart-free 编码：变量/方程 $O(n^3)$、次数 $\le n$、
-只有 $O(n)$ 个 $s$ 分支，无图卡析取。核心引理 $\ker(CAZ)=Z\cap\mathcal V$ 与"左逆 ⟹ 单射"已机器检查。
-**这仍是上界**：下界（$\exists\mathbb R$-hard 或 NP-hard）与多项式算法都未知。
-
-**H.1（商等价 Theorem Q）[纸面 + Lean 字面，复核]** $Z\subseteq H$、$A(S)\subseteq Z$ 时，
+**H.1 (Theorem Q).** If $Z\subseteq H$ and $A(S)\subseteq Z$, then
 $$\operatorname{rank}[(\lambda I-A)V\mid Z]=\dim(V+Z)\iff\operatorname{rank}[U\mid P(\lambda)]=r+t,$$
-其中 $U=Z/S$、$P(\lambda)=(A-\lambda I)|_{V/S}$。注意 $A(S)\subseteq Z$ 必须作为**显式假设**保留；
-$[U\mid P(\lambda)]$ 一般**不必方阵**，方阵性对应 $q=t$。
+with $U=Z/S$ and $P(\lambda)=(A-\lambda I)|_{V/S}$. The hypothesis $A(S)\subseteq Z$ is retained explicitly, and
+$[U\mid P(\lambda)]$ need not be square; squareness corresponds to $q=t$.
 
-**C.1（特殊族）[纸面 + Lean 字面]** $S=\mathcal J$ 的闭包族：唯一可行解是全空间，$q_{\min}=n$。
+**C.1 (a special family).** For the closure family with $S=\mathcal J$ the only feasible solution is the whole
+space, so $q_{\min}=n$.
 
-## II.8 已撤回 / 已死（不要重走）
+## II.8 Withdrawn results
 
-* 四个"闭式"（$q_{\min}$ 的四种猜测公式）——被反例推翻；
-* "可控性"刻画（$(5b)\iff$ 某可控性）：桥 $\beta(\mathcal H)\subseteq B$ **恒为零**，是退化项；
-* 拟阵 / TAP / Schubert 计数路线；
-* "$\dim V+1$" 型猜测。
-
-## II.9 验证纪律（供核对）
-
-* 每条命题都有完整纸面证明，收在各自的"卷宗"里（陈述 / 证明 / 内核 / 实验 / 状态）；
-* 22/29 条有 Lean 内核（其中 8 条是**字面陈述**，14 条是**非平凡内核**并写明差在哪一步）；
-* 每条标注数学状态（M3 = 独立复核/可信来源）与形式化状态（F1–F3）；
-* 实验（精确算术、随机实例）**不计入证明**；全部机器检查可用同一条命令复跑（整图编译 exit=0）。
+Four closed-form conjectures for $q_{\min}$ (refuted by explicit counterexamples); the "controllability"
+characterisation (the bridge $\beta(\mathcal H)\subseteq B$ vanishes identically, so the criterion is degenerate);
+matroid, TAP and Schubert-counting routes; and conjectures of the form $\dim V+1$.
 
 ---
 
-# Part III 当前卡点、我们的思路与请求
+# Part III. Obstacles, approaches, and requests
 
-## III.1 卡点（诚实版）
+## III.1 Obstacles
 
-$$\nexists\ \text{归约（无 } \exists\mathbb R\text{-hard / NP-hard 证据）};\qquad
-\nexists\ \text{多项式判定算法}$$
+$$\text{no reduction is known (no }\exists\mathbb R\text{-hardness, no NP-hardness)},\qquad
+\text{no polynomial decision procedure is known}.$$
 
-真正的瓶颈被我们记为 **带约束的 regular subpencil（AVOID）**：
-在满足 $(5a)$ 的增广族里，判定"能否避开谱条件"。
+The obstruction in our formulation is a constrained regular subpencil problem (AVOID): among the augmentations
+satisfying $(5a)$, decide whether the spectral condition can be avoided. The difficulty is that the spectral
+obstruction is analytic rather than combinatorial: it is the statement that a certain eigenvector exists, either
+a right eigenvector of $A$ in $K$ (B.4) or a partial eigenvector of $\Phi$ in $W$ (B.24). All purely combinatorial
+routes we tried fail because the obstruction does not live in the dimension or counting layer.
 
-**为什么难**：谱障碍是**解析性**的（"$A$ 的右特征向量是否落在 $K$ 里"、或"$\Phi$ 在 $W$ 里是否有特征向量"），
-不是组合性的。所有纯组合归约（拟阵/TAP/Schubert/计数）都已失败——障碍不在维数/计数层。
+## III.2 Two approaches
 
-## III.2 我们的思路（两条，互斥）
+**Approach A (hardness).** Use an infeasibility interface to build a reduction. Two interfaces are available:
+the rank barrier F.1, which is a necessary condition ($\rho$ large forces infeasibility), and the coverage
+criterion B.13c, which is a sufficient condition for infeasibility. A reduction would encode a real-algebraic
+problem into the requirement that some $[z]$ avoids the incidence family, or into the triggering of the
+rank barrier at some layer.
 
-**路线 A（证 hard）**：用"不可行"接口做归约。
-现成接口有二：**F.1 秩屏障**（$\rho$ 太大 ⟹ 不可行，是**必要**条件）与 **B.13c 覆盖判据**
-（$\mathcal B=\varnothing$ 且 $v<k-1$ ⟹ 存在 $[z]$ 避开整个入射族，是**充分**的不可行条件）。
-自然的做法：把某个 real-algebraic 难题编码成"某个 $[z]$ 必须存在"或"某个层的秩屏障被触发"。
+**Approach B (tractability).** Use the intrinsic form of B.23 and B.24 to remove chart enumeration. At present
+$(5b)$ fails if and only if $\mathcal E_\Phi\ne\varnothing$. If membership in $\mathcal E_\Phi$ can be decided
+by finitely many linear-algebraic tests, for instance through the minimal polynomial of $\Phi$ restricted to $W$,
+the chart enumeration disappears and a polynomial algorithm follows.
 
-**路线 B（证易）**：用 **B.23 + B.24** 的内蕴形式消掉图卡枚举。
-现状：$(5b)$ 失败 $\iff\mathcal E_\Phi\ne\varnothing$，即"$\Phi$ 在 $W$ 上有部分特征向量"。
-若能在不枚举图卡的前提下把 $\mathcal E_\Phi$ 的判定化成有限个线性代数判据（例如 $\Phi$ 的极小多项式在 $W$ 上的根判定），
-就是多项式算法。
+## III.3 Questions
 
-## III.3 具体请求
-
-1. **问题定位**：DEC-Θ（$\exists$ 图卡 × 半代数）这个判定问题，在文献里是否已有相近的复杂度结果
-   （例如静态输出反馈的 NP-hard 结果、regular subpencil / 谱指定问题的硬度）？我们应把它归到哪个已知问题类别？
-2. **路线 A**：若要做归约，你建议从哪个已知难题出发？我们手上的两个接口（秩屏障 / 覆盖判据）
-   哪一个更像"可编码的否定条件"？覆盖判据的 $\mathcal B=\varnothing$ 条件是否过强（是否需要先把它弱化）？
-3. **路线 B**：$\Phi:W\to\mathbb C^q$ 的部分特征向量判定，是否存在不枚举图卡的多项式判据？
-   换言之，**图卡枚举**是否就是本问题的真正障碍，还是它可以被内蕴化？
-4. **结构侧**：B.17（统一商铅笔）与 B.23+B.24（内蕴刻画）是否已经构成你设想的"统一谱障碍描述"？
-   如果还差一块，是哪一块？
-5. **论文层面**：以上结果里，哪些是值得写入论文的**新结果**、哪些只是 $\exists Z$ 判据（P2 Thm 5）的重新表述？
-   我们不想与 [P1][P2] 重复声称。
-
-## III.4 我们明确不做什么
-
-* 不把 $(5a)$ 的几何结果当"结果"写（$(5a)$ 只作定义域）；
-* 不为迁就证明库而改陈述（宁可停在"内核级"，也不把弱命题标成整条命题）；
-* 不把实验当证明；不用"采样没找到反例"支持任何结论。
+1. **Placement in the literature.** Is the complexity of DEC-Θ (existence of a chart together with a semialgebraic
+   solution set) known, or closely related to known results, for instance the NP-hardness of static output feedback
+   or of spectral assignment for regular subpencils? Under which standard problem should it be classified?
+2. **Approach A.** Which known hard problem would you start a reduction from? Which of the two interfaces
+   (rank barrier, coverage criterion) is the more likely to give an encodable negative condition? Is the
+   hypothesis $\mathcal B=\varnothing$ in B.13c too strong, and if so how should it be weakened?
+3. **Approach B.** Is there a polynomial test for the partial eigenvector condition on $\Phi$ that avoids chart
+   enumeration? In other words, is chart enumeration the actual obstruction, or can it be made intrinsic?
+4. **Structure.** Do B.17 and B.23+B.24 together constitute the unified description of the spectral obstruction
+   you had in mind, or is a further piece missing, and if so which one?
+5. **Scope for a paper.** Which of these results are worth stating as new, and which are reformulations of the
+   $\exists Z$ criterion of Thm 5 in arXiv:2609.37992? We do not wish to claim overlap with that work.
