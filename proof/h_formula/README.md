@@ -1,5 +1,7 @@
 # $h=\\dim(\\mathcal Z^{\\perp}+W)$：正规秩的几何公式与它给出的必要条件
 
+> **对应 docs 条目**：B.9（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **状态**：**[已证-纸面]**（本文件）+ **[精确验证 240/240]**（[verify.py](verify.py)）。
 
 ## 记号

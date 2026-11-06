@@ -1,5 +1,7 @@
 # 全局入射空间 $\mathcal X_{s,k,\ell}$（QA21 里程碑 1）
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > **定位**：把 A2（固定 $S$ 的纤维）与 A3（基族选择）合成**一个**对象，使"$\exists S$"与"$\exists U$"同时被建模。
 > 依据：[QA21](../../archive/expert_correspondence/QA21_2026-10-31.md) §7（里程碑 1）。
 > 证明本体：[A2](../incidence_strata/README.md)、[A3](../base_family/README.md)；本文件只做**联合表述 + 维数 + 投影问题**。

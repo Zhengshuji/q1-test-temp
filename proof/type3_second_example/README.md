@@ -1,5 +1,7 @@
 # 第二个整族 Type III 反例（阶差 2）——完整证书
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **结论**：下列 $(A,C,L_0)$（$n=6$、$p=r=2$）满足
 $$q_0=2,\qquad q=2\ \text{为 Type I 失败},\qquad q=3\ \text{对每个}\ \mathcal Z\ \text{都失败（Type III）},\qquad q=4\ \text{可行},$$
 故 $q_{\min}=4$，阶差 $=2$。

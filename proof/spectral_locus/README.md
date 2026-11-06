@@ -1,5 +1,7 @@
 # 谱条件的几何：把 O1 修正成正确的引理（2026-10-30，回应专家 QA9）
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 背景：我们在给专家的报告里写了"incidence 簇闭 ⟹ 投影闭 ⟹ (14b) 是开条件"（观察 O1）。
 > 专家指出：**仿射簇的投影一般不必闭**（例：$\{(\theta,\lambda):\theta\lambda-1=0\}$ 投影到 $\theta$ 是 $\mathbb C\setminus\{0\}$）。
 > 本文件把这个观察修正为**对本文铅笔成立**的引理，并给出证明；同时给出 (14b) 的 Bézout 表述 ⟹ $\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$。

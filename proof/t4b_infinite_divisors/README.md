@@ -1,5 +1,7 @@
 # t4b_infinite_divisors —— 观测器铅笔的无穷初等因子全是 1 次
 
+> **对应 docs 条目**：B.6（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $L$ 满足 $(5a)$，$H=[L;CA;C]$，$h=\operatorname{rank}H$。则观测器铅笔

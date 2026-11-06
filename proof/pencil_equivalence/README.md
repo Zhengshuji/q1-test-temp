@@ -1,5 +1,7 @@
 # 命题：$(5b)$ 的商铅笔形式
 
+> **对应 docs 条目**：B.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 $$(5b)\iff \operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\quad\forall\lambda,\qquad
 Q_{\mathcal V}(\lambda)=\lambda\,\pi(\mathcal L)-\pi(\mathcal LA)\in\mathbb C^{q\times d},\ \ \rho=\dim\pi(\mathcal V).$$
 

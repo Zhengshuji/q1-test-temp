@@ -1,5 +1,7 @@
 # 命题：顶层（$\rho=d$）的可观测判据
 
+> **对应 docs 条目**：B.2（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $\rho=d$（即 $\pi(\mathcal V)=\mathbb C^n/\mathcal J$）。则

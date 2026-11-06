@@ -1,5 +1,7 @@
 # 命题：$c_0=1$、$\rho=d$ 的循环向量判据
 
+> **对应 docs 条目**：B.2（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 来源：`archive/expert_correspondence/Q1_FOR_EXPERT_9.md` §4（那里有完整纸面证明）。
 > 这是 $(5b)$ 侧**第二条**层判据（第一条是顶层可观测性，见 [../top_layer_observability/](../top_layer_observability/README.md)）。
 

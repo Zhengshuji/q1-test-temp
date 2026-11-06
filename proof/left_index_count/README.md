@@ -1,5 +1,7 @@
 # left_index_count —— 零左最小指标计数 + $(5b)$ 的必要条件 $h<q+r_1$（B.9）
 
+> **对应 docs 条目**：B.6（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $\mathcal L$ 行满秩、含 $L_0\ne0$，$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$，

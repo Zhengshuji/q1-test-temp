@@ -1,5 +1,7 @@
 # 商等价定理（Theorem Q）
 
+> **对应 docs 条目**：H.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > **2026-11-01 起本目录按约定组织**：[01_描述与意义.md](01_描述与意义.md)（命题与意义）、
 > [02_证明.md](02_证明.md)（学术式证明）、[03_验证.md](03_验证.md)（Lean/精确验证）、
 > [lean/](lean/README.md)（Lean 归档）。$d=0$ 的姐妹命题已分到 [../d0_boundary/](../d0_boundary/README.md)。与 $d=0$ 边界

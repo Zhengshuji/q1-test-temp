@@ -1,5 +1,7 @@
 # 命题：$(5b)\iff$ 可控性（Q5）
 
+> **对应 docs 条目**：B.2（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 $$\text{问题：}(5b)\iff(S_\tau,\beta|_{\mathcal H})\ \text{可控}\ ?$$
 
 ## 状态（2026-10-27）

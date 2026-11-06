@@ -1,5 +1,7 @@
 # (5b) 的上界：$\operatorname{rank}(\lambda H-F)\le \operatorname{rank}H$
 
+> **对应 docs 条目**：B.8（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 归档日期：2026-10-21
 > 状态：**数学证明 ✅；Lean 形式化 ✅（本次新增）；数值验证 ✅（本次修正）**
 >

@@ -1,5 +1,7 @@
 # 方阵情形的谱障碍：$\ker C=\mathcal V\oplus Z$ 时 $(S)$ 必失败（更正版 2026-10-30，含宽矩阵数据）
 
+> **对应 docs 条目**：B.9（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 本文件经历过一次更正：原先把结论写成"$h=n-p\Rightarrow(S)$ 失败"（无条件），**错了**；
 > 宽矩阵反例见 [proof/refuted/README.md](../refuted/README.md) **R13**。
 > 正确的形式是下面的"互补障碍"，它要求**同时**满足列数 $N_c=h$ 与 $h=n-p$。

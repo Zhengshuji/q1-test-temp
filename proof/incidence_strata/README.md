@@ -1,5 +1,7 @@
 # A2：固定 $S$ 的纤维上的谱可行性（按 QA17 修订）
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **目标**：给定可容许 $S\subseteq G=\mathcal V\cap H$，判定纤维中是否存在谱可行的 $U$。
 **修订依据**：[QA17](../../archive/expert_correspondence/QA17_2026-10-31.md)。
 

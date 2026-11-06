@@ -1,5 +1,7 @@
 # kron_null_module —— $(5a)$ ⟹ 右最小指标全为 $0$
 
+> **对应 docs 条目**：B.6（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $(A,C,L_0)$ 给定、$L$ 满足 $(5a)$。则观测器铅笔

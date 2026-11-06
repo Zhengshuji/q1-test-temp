@@ -1,5 +1,7 @@
 # 命题：$\rho=d_0{+}1$ 层的二次型判据
 
+> **对应 docs 条目**：C.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 在 $\rho=d_0{+}1$ 层（$d_0=\dim U_0=r-c_0$），记 $b=\beta(h)$（$h\in\mathcal J$ 的像），$\tau$ 遍历一个由 $S$ 的约束给出的**仿射空间**。则

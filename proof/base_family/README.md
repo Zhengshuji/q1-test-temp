@@ -1,5 +1,7 @@
 # A3：基族 $\mathcal B_{s,k}$ 与 $S$ 的选择
 
+> **对应 docs 条目**：A.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **动机**：A2 解决了"固定 $S$ 时纤维里是否有谱可行 $U$"。剩下的问题是**$S$ 本身怎么选**——
 即基族 $\mathcal B_{s,k}=\{S:\ \dim S=s,\ \dim T_S=k,\ S\ \text{可容许}\}$ 的结构。
 **依据**：[QA18 §9](../../archive/expert_correspondence/QA18_2026-10-31.md) 的入口建议。

@@ -1,5 +1,7 @@
 # 层程序（$c=1$ 部分）：完整状态
 
+> **对应 docs 条目**：C.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 这是 $c=1$ 这一支的**总览**，把 [proof/rho1_layer/theorem.md](../rho1_layer/theorem.md) §9–§19 串成一篇可独立阅读的文档。
 > 写作原则：每条都标等级；**没证的地方明说没证**（纪律 18）。
 

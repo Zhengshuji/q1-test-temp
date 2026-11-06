@@ -1,5 +1,7 @@
 # PCC：参数化共同补空间问题（QA22 Q4）
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > **定位**：把"给一**族**子空间找一个共同补空间"抽成**独立的判定问题**，以便先研究它的复杂度，
 > 而不是一上来就攻 $\mathrm{DEC}(q)$。依据：[QA22 §3 Q4](../../archive/expert_correspondence/QA22_2026-10-31.md)。
 

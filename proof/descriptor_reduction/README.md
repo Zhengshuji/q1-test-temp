@@ -1,5 +1,7 @@
 # descriptor_reduction —— 左指标 = 约化 descriptor 铅笔的右指标
 
+> **对应 docs 条目**：B.6（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $(A,C,L)$ 满足 $(5a)$，$H=[L;CA;C]$，$h=\operatorname{rank}H$，$LA=XL+Y_1CA+Y_2C$，

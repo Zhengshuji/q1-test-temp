@@ -1,5 +1,7 @@
 # 命题：$S=\mathcal J$ 闭包族
 
+> **对应 docs 条目**：C.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 $$\operatorname{row}(L_0)=\mathcal J,\ \ \langle\mathcal J\rangle_A=\mathbb C^n\ \Longrightarrow\ q_{\min}=n\ \text{（或不可行）}$$
 
 ## 状态

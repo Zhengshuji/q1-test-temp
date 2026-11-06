@@ -1,5 +1,7 @@
 # $\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，按 QA15 修订）
 
+> **对应 docs 条目**：G.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **状态**：**[已证-纸面]**（编码、充要性、规模）+ 两实例精确验证 + 部分 Lean（见 §6）。
 **修订依据**：[QA15](../../archive/expert_correspondence/QA15_2026-10-31.md)（专家对本文档上一版的审阅）。
 

@@ -1,5 +1,7 @@
 # 归约：$L_0$ 中落在 $\operatorname{row}C$ 的行可以去掉（每去一行，$q_{\min}$ 减 1）
 
+> **对应 docs 条目**：B.9（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 2026-10-30。目的：对接 P2（arXiv:2609.37992）的假设 $\operatorname{rank}[C;L]=p+r$
 > （即"$L$ 独立于 $C$"）。本项目的 $L_0$ 可能含 $\operatorname{row}C$ 的分量。
 

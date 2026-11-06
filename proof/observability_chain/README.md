@@ -1,5 +1,7 @@
 # observability_chain —— 可观性链：$(5b)$ 恒成立，$(5a)$ 需"链闭合"
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $L_k=\begin{bmatrix}C\\ CA\\ \vdots\\ CA^{k-1}\end{bmatrix}$（$k\ge1$），$H_k=\begin{bmatrix}C\\ \vdots\\ CA^{k}\end{bmatrix}$。

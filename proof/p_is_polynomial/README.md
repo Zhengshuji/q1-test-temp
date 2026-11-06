@@ -1,5 +1,7 @@
 # 命题：$P(A,B,S)$ 是多项式可算的
 
+> **对应 docs 条目**：D.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 $$P(A,B,S)=\min\{\dim W:\ W\supseteq S,\ AW\subseteq W+B\}$$
 
 ## 状态

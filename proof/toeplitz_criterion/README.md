@@ -1,5 +1,7 @@
 # toeplitz_criterion —— 用单个 Toeplitz 矩阵的零度判 $(5b)$
 
+> **对应 docs 条目**：B.6（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 设 $L$ 满足 $(5a)$，$s=\operatorname{rank}L$、$h=\operatorname{rank}H$、$m=q+2p-h$，

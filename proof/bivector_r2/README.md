@@ -1,5 +1,7 @@
 # $r=2$ 的双向量问题（可分解性的第一道非线性门槛）
 
+> **对应 docs 条目**：K.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > **状态**：三条命题 [已证-纸面]（§2–§4），算法 [精确验证]（§6，可靠性交叉核对）。
 > **脚本**：[`tools/verification/bivector.py`](../../tools/verification/bivector.py)、
 > [`verify_bivector.py`](../../tools/verification/verify_bivector.py)、

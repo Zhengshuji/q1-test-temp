@@ -1,5 +1,7 @@
 # 被推翻的命题（反例库）
 
+> **对应 docs 条目**：—（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 > 这些命题**曾经**是本项目的主猜想。全部被精确反例推翻，证书保留在此。
 > 证书 = 带矩阵数字的 JSON，可用 `tools/verification/c164_trusted_baseline.py` 的有理数判据复核。
 

@@ -1,5 +1,7 @@
 # 命题：$q_{\min}$ 的下界
 
+> **对应 docs 条目**：A.1（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 $$\boxed{\ q_{\min}\ \ge\ \max\big(r+\varepsilon,\ \rho+\max(c_0,1)\big)\ }$$
 
 其中 $\rho=\dim\pi(\mathcal V)$ 对任意可行解取最小，$c_0=\dim(\operatorname{row}L_0\cap\mathcal J)$，$\varepsilon=1-[L_0\ \text{本身是解}]$。

@@ -1,5 +1,7 @@
 # 命题：$\rho=0$ 层
 
+> **对应 docs 条目**：B.3（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 ## 陈述
 
 $$\rho=0\iff\pi(\mathcal V)=0\iff\mathcal V\subseteq\mathcal J .$$

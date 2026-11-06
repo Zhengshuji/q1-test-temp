@@ -1,5 +1,7 @@
 # 谱障碍只发生在 $\\Lambda$ 的特征值上
 
+> **对应 docs 条目**：B.13（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
+
 **状态**：**[已证-纸面]**（两步恒等式）+ **[精确验证 3/3 候选]**（[type3_spectrum.py](../../tools/verification/type3_spectrum.py)）。
 
 ## 记号
