@@ -112,7 +112,11 @@ $$q_{\min}\ge\max\{r+\varepsilon,\ \rho+\max(c_0,1)\}.$$
 
 $$\mathfrak P:=\{(\rho(\mathcal L),c(\mathcal L)):\ \mathcal L\ \text{可容许}\},\qquad
 \mathfrak P_{\rm spec}:=\{(\rho,c)\in\mathfrak P:\ (5b)\ \text{成立}\},$$
-$$q_{\min}=\min_{(\rho,c)\in\mathfrak P}\ (\rho+c)\ \ge\ \min_{(\rho,c)\in\mathfrak P_{\rm spec}}(\rho+c).$$
+$$q_{\min}=\min_{(\rho,c)\in\mathfrak P_{\rm spec}}(\rho+c)\qquad\Bigl(\le\ \min_{(\rho,c)\in\mathfrak P}(\rho+c)\ \text{若}\ \mathfrak P_{\rm spec}\subseteq\mathfrak P\Bigr).$$
+**方向说明（专家第六轮 §6.2 的更正）**：因为 $\mathfrak P_{\rm spec}\subseteq\mathfrak P$，故
+$\min_{\mathfrak P}\le\min_{\mathfrak P_{\rm spec}}$，**不能**反写。两种一致写法：
+① 若 $\mathfrak P_{\rm spec}$ 是**谱可行**候选的剖面，则 $q_{\min}=\min_{\mathfrak P_{\rm spec}}(\rho+c)$（等式）；
+② 若 $\mathfrak P$ 是**放宽**的可行集，则 $\min_{\mathfrak P}(\rho+c)\le q_{\min}$（下界）。
 
 **定义** $c_{\min}(\rho):=\min\{c:(\rho,c)\in\mathfrak P_{\rm spec}\}$（无则 $+\infty$）。则
 $$\boxed{\ q_{\min}\ \ge\ \min_{\rho}\bigl\{\rho+c_{\min}(\rho)\bigr\}.}$$

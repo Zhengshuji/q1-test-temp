@@ -100,6 +100,29 @@ $$(5b)\ \text{失败}\iff\exists\,0\ne v\in V_0:\ \mathcal Lv\ne0\ \text{且}\ \
 
 
 
+
+## 判据的**直接证明**（专家第六轮 §6.1）：不依赖 Kronecker 记账
+
+记 $D:=K\cap\ker\mathcal L$。由 $(5a)$，若 $v\in D$ 则 $v\in\ker[\mathcal L;CA;C]\subseteq\ker(\mathcal LA)$，故
+$$\mathcal Lv=CAv=Cv=0\ \Longrightarrow\ \mathcal LAv=0,$$
+即 $D\subseteq\ker Q_{\mathcal L}(\lambda)$ 对**一切** $\lambda$。
+
+**关键维数恒等式**：对每个 $\lambda$，映射
+$$\ker Q_{\mathcal L}(\lambda)\longrightarrow\ker P_K(\lambda),\qquad v\longmapsto\mathcal Lv$$
+是**满射**（若 $w\in\ker P_K(\lambda)$ 且 $w=\mathcal Lv$，则 $\mathcal LAv=\Phi_K(w)=\lambda w=\lambda\mathcal Lv$，且 $Cv=CAv=0$），
+核为 $D$。故
+$$\boxed{\dim\ker Q_{\mathcal L}(\lambda)=\dim D+\dim\ker P_K(\lambda).}\qquad(12)$$
+
+**$P_K$ 的满列法秩**：$\iota_K$ 单射，取左逆 $J$，则 $JP_K(\lambda)=\lambda I-J\Phi_K$ 的行列式是 $\omega$ 次首一多项式，
+故 $P_K(\lambda)$ 对除有限个 $\lambda$ 外满列秩，法秩 $=\omega=\dim W_K$。
+
+**结论**：由 (12)，
+$$\operatorname{nrank}Q_{\mathcal L}=n-\dim D,$$
+且 $Q_{\mathcal L}(\lambda)$ 的秩**低于法秩** $\iff\ker P_K(\lambda)\ne0$ $\iff\exists\,0\ne w\in W_K:\ \Phi_K(w)=\lambda w$。
+
+**意义**：这条证明**不用** Kronecker 记账恒等式，也不依赖 $W_0$ 或 $V/S$ 的识别，
+应作为 B.24 判据的**主证明**（原来经 $\Phi=K_1|_W$ 的路线保留为第二条路径）。
+
 ## Lean 里程碑 L2/L3/L6 已形式化（`B37Domain.lean`，exit=0）
 
 | 里程碑 | 陈述 | Lean 声明 |

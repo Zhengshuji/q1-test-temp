@@ -129,6 +129,15 @@ $\Delta_h$ 的次数与 Smith 不变因子的次数，核对恒等式）。
 在该项完成前，$d_{\rm fin}$ 一侧仍只采用 $\Delta_h$ 形式（B.8 的精确判据）。
 另：首轮打印的各实例数值**完全相同**，提示脚本还有别的 bug（行块顺序或矩形 Smith 处理），修好前不引用其数字。
 
+
+**记账恒等式的正确形式（专家第六轮 §1）**：对一般矩形铅笔，
+$$h=\sum_j\varepsilon_j+\sum_i\eta_i+d_{\rm fin}+d_\infty$$
+（$\varepsilon$ 右最小指标、$\eta$ **左**最小指标）。我们原来的短式 $h=\sum\varepsilon+d_{\rm fin}+d_\infty$
+**只在没有左最小指标时**成立（即 $m=h$，满行法秩）。本项目铅笔有 $q+2p$ 行，法秩不必等于 $q+2p$，
+故**不能**直接用短式。另：最小指标**不能**从方阵子式的 Smith 形读出（专家 §1.2）。
+参考文献：Gantmacher《The Theory of Matrices》Vol. II；Lancaster–Tismenetsky；Van Dooren (1979)
+"The computation of Kronecker's canonical form of a singular pencil"。
+
 ### (iii) Bézout 证书（专家 §3.5，等价于 (i) 但更适合做 $\exists\mathbb R$ 编码）
 
 设极大子式为 $p_1(\lambda;R),\dots,p_N(\lambda;R)$。则
