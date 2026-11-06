@@ -1,6 +1,8 @@
 # D.1 · $P$ 的多项式可解性
 
 > **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `D.1` 条目（§0.1 归并表）。
+> **状态：需要额外假设（专家复核）** —— 修订要求见文末的专家复核意见一节。
+> 修订完成前，docs 里该条的等级按"待修"对待。
 
 ## 命题
 
@@ -56,7 +58,7 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：需要额外假设**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
 | 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
 
@@ -65,3 +67,7 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 [p_is_polynomial/](../p_is_polynomial/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（需要额外假设）
+
+$\Phi'$ 的**良定义**必须显式给出（需 $\Phi(S+B)\subseteq S+B$ 之类的商不变性；注意 $A(\mathcal J)\not\subseteq\mathcal J$，原算子不诱导 $\mathbb C^n/\mathcal J$ 上的自同态）；$P$ 的空可行族须约定为 $+\infty$。建议改用"逐可行 $U$"证明：先固定 $U$、证 $S\subseteq U$、过商、得维数不等式，最后再取最小。

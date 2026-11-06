@@ -88,7 +88,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
 | 精确验证 | [精确验证 20/20] |
 
@@ -97,3 +97,7 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 [lower_bound/](../lower_bound/README.md)、[base_family/](../base_family/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+把"商等价"与"下界可达性"拆成两条：$(5a)\iff\pi(\mathcal VA)\subseteq\pi(\mathcal V)$ 本身不需要 $\mathcal L$ 行满秩或含 $L_0$；而 $q\ge\rho_0+c_0$ 只在下界各自成立时有效，$c\ge\max(c_0,1)$ 的**同时可达**不可作为 A.1 的一部分。

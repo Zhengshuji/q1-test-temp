@@ -48,7 +48,7 @@ $$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | **无 Lean** —— 纯纸面证明（原因见 `## Lean` 一节） |
 | 精确验证 | [精确验证] |
 
@@ -80,3 +80,7 @@ $\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b
 引文：Kaltofen–Krishnamoorthy–Saunders (1987) 的并行 Hermite/Smith 算法；Storjohann–Labahn (1997) 的多项式矩阵 Smith 形 Las Vegas 算法。
 
 ---
+
+## 专家复核意见（成立）
+
+矩形情形要用**正规秩** $h$ 的第 $h$ 个行列式因子 $\Delta_h$（不是任意的第 $b$ 个）；先述 Smith 形再推行列式因子判据。

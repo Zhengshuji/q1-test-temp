@@ -129,6 +129,7 @@
 **B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.3/](../proof/B.3/README.md)。
+*专家意见（2026-11-06）*：$\rho=0$ 的等价**不需要** $L_0\ne0$。
 **等级**：[已证] $+$ **[Lean]**（`Rho0Layer.rho_zero_iff`：$\pi_J V=\bot\iff V\le J$；`Rho0Layer.five_a_of_le`：$V\le J$ 时 $(5a)\iff AV\le J$；`Rho0Layer.five_b_auto`：$V\le J$ 且 $AV\le J$ ⟹ 每个 $\lambda$ 的 $(5b)$ 自动）。
 
 
@@ -136,7 +137,9 @@
 
 ### B.4 · $V=\mathbb C^n$ 的判据
 
-**B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../proof/b4_full_space/README.md)。
+**B.4（$V=\mathbb C^n$ 的可行性判据；2026-11-06 按专家意见更正）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ **$A$ 在 $K=\ker[C;CA]$ 里没有（右）特征向量**，即
+$$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=0 .$$
+*更正说明*：原表述写作"$A^{\mathsf T}$ 没有落在 $K$ 里的特征向量"，与推导不符——使铅笔降秩的是**右**特征向量（$(\lambda I-A)x=0$ 且 $Cx=CAx=0$），不是对偶侧的 $A^{\mathsf T}$ 特征向量。相应的 Lean 陈述（`B4FullSpace.b4_iff_no_eigenvector`）需按本更正复核。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../proof/b4_full_space/README.md)。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.4/](../proof/B.4/README.md)。
 **等级**：[已证]。
@@ -163,6 +166,7 @@ $$(5b)\iff d_{\rm fin}=0,$$
 其中 $d_{\rm fin}$ 是 $Q_L(\lambda)$ 的 Smith 形中**非零不变因子的次数之和**（等价地：有限初等因子的总大小）。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.8/](../proof/B.8/README.md)。
+*专家意见（2026-11-06）*：矩形情形用**正规秩** $h$ 的 $\Delta_h$（不是任意第 $b$ 个行列式因子）。
 *等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
 
 
@@ -174,6 +178,7 @@ $$(5b)\iff d_{\rm fin}=0,$$
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.9/](../proof/B.9/README.md)。
+*专家意见（2026-11-06）*：本质假设是 $q\ge1$；$L_0\ne0$ 只是保证 $q\ge1$ 的一种方式。
 *Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `finrank_sup_lt_of_inf_ne_bot`、`inf_bot_of_finrank_sup_eq`（子空间层）+ `MatrixBridge.rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`（字面矩阵层）；差异见 [proof/B.9/](../proof/B.9/README.md) 的 `## Lean` 一节。
 *等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **[已证-纸面]**（由 B.22）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeII.typeII_rank_mono`：$\dim J\le\dim(V\sqcup J)$；`TypeII.typeII_vacuous`：$s=q$ 与 $r_1\le h$ 之下 $\neg(s<q+r_1-h)$；`TypeII.typeII_vacuous_geometric`：维数版。**差异**：$h\ge r_1$ 与 $s=q$ 作为假设给入——前者由 `typeII_rank_mono` 提供，后者即 $\operatorname{rank}\mathcal L=q$）$+$ **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
@@ -203,6 +208,7 @@ $$h=\operatorname{rank}[\mathcal L;CA;C]=\dim(\mathcal Z^{\perp}+W),$$
 且 $h=q+r_1-\delta$，$\delta=\dim(\mathcal Z^{\perp}\cap W)-p\ge0$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.11/](../proof/B.11/README.md)。
+*专家意见（2026-11-06）*：Type I 的二分只是**数值**分类，不覆盖子空间相对位置的全部几何型。
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$；**差异**：$\delta$ 写成维数差，非负性由 $C\le(C\sqcup R)\sqcap W$ 保证）$+$ **[精确验证 240/240]**。
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeIGeom.mkQ_map_inf_eq`：$\pi((C\sqcup R)\sqcap W)=\pi R\sqcap\pi W$；`TypeIGeom.typeI_dim`：维数形式；`TypeIGeom.typeI_geometric`：$\dim((C\sqcup R)\sqcup W)+\dim(\pi R\sqcap\pi W)=\dim R+\dim W$。**差异**：写成等式而非"$\iff$"，"$h\ge q+r_1\iff\pi R\sqcap\pi W=0$"由等式直接读出）$+$ **[精确验证 21/21]**（恒等式 $h=q+r_1-\dim(\pi(R)\cap\pi(W))$ 无违例）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Dims.b11c_modular`、`Dims.b11c_add`） + **[精确验证 35/35]**（公式）$+$ **[精确验证 54/54]**（不等式与等号判据
@@ -285,7 +291,8 @@ $$\dim S\le\dim\mathbb P(P)=\dim P-1=n-r_1-1-\varepsilon,$$
 $$\boxed{\ q-r+\varepsilon\ \le\ n-r_1-1\ }$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.13/](../proof/B.13/README.md)。
-*等级*：**[已证-纸面]** $+$ **[精确验证]**（四实例的比例性与维数见上表；C4 上已有 $\dim S=q-r=1$ 的独立核验）。
+
+**[有缺口]** —— 入射构造须射影化（$[\alpha:\beta]$ 与齐次铅笔 $\alpha I-\beta A$），并区分可构造集 / 其投影 / 纤维维数；单-$\lambda$ 证书（B.13e）应与一般定理分开。详见卷宗。*等级*：**[已证-纸面]** $+$ **[精确验证]**（四实例的比例性与维数见上表；C4 上已有 $\dim S=q-r=1$ 的独立核验）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b13c_factor`：$F\circ(cI-A)=(cI-\Lambda)\circ F$，即上式"$\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$"的抽象版）$+$ **[精确验证]**（6 个显式证书）。
 *等级*：**[已证-纸面]**（三行推导）$+$ **[精确验证]**：C4 的 $q_0=3$ 阶上对 6 个图卡/参数显式构造 $(x,\lambda_0)$
 *等级*：**[已证-纸面]** $+$ **[精确验证 5983/5983]**（`tools/verification/epsilon_zero_characterization.py`；
@@ -359,6 +366,7 @@ N_{\mathcal Z}(\lambda):=T_{\mathcal Z}-\lambda J_{\mathcal Z}.$$
 * **(c)** 一般情形：失败 $\iff\exists\lambda:\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.16/](../proof/B.16/README.md)。
+*专家意见（2026-11-06）*：中间层的正确判据是 $\exists\lambda:\ker N_Z(\lambda)\not\subseteq S$；不能用 $N_Z(\lambda)$ 满列秩。
 *等级*：**[已证-纸面]** $+$ **[精确验证]**（$s=0$ 层：402 个随机可容许 $(\mathcal Z,q)$ 样本上
 *等级*：1、2 **[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b16b_mapsTo`：抽象映射层面，矩阵实例化见 `RowSpace`）；3 **[精确验证]**（有理算术）。
 
@@ -434,6 +442,7 @@ $\nu_\infty:=h-\operatorname{rank}A_1$ 数的是无穷初等因子的**个数**�
 *注*：第 1 条 $s=n-h$ 值得单独记住：它说明"交集维数"与"秩亏损"完全对偶。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.21/](../proof/B.21/README.md)。
+*专家意见（2026-11-06）*：**不需要** $q\ge1$。
 
 
 ---
@@ -467,6 +476,7 @@ $$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_
 且这样的 $\lambda$ **必是 $K_1$ 的特征值**（因 $\det P(\lambda)=\det(\lambda I_q-K_1)$）。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.23/](../proof/B.23/README.md)。
+*专家意见（2026-11-06）*：$\det P=\det(\lambda I_q-K_1)$ 只由块三角性得到；不需要 $K_1$ 可对角化。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree`；差在矩阵实例化与 $\lambda$-依赖运算） $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
 
 
@@ -487,6 +497,7 @@ $$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{s
 4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.24/](../proof/B.24/README.md)。
+*专家意见（2026-11-06）*：$\Phi$ 的良定义只需 $(5a)$，**不需要** $L$ 行满秩。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（把 $\Phi$ 具体算成矩形铅笔 $D-\lambda U$，其极大子式 gcd 有正次数
 
 
@@ -565,6 +576,7 @@ $$(5b)\ \text{失败};\qquad\text{而 } q=n-1 \text{ 可行（B.18b）}\ \Longri
 $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/A.1/](../proof/A.1/README.md)。
+*专家意见（2026-11-06）*：把"商等价"（不需 $\mathcal L$ 行满秩或含 $L_0$）与"下界可达性"分开陈述；$c\ge\max(c_0,1)$ 的**同时可达**不作为本命题的一部分。
 *等级*：**[已证-纸面]** + **[Lean]**（`A0Row.five_a_row_iff`：$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$，即本条的第一步；`A0Row.rank_eq_of_rowSpace_le`：包含 $\Rightarrow$ 秩等式。**差异**：不含再往后的商形式 $\pi(\mathcal V A)\subseteq\pi(\mathcal V)$）。
 **等级**：定义性 $+$ **[Lean]**（`A3sem.finrank_inter_add_finrank_map_mkQ`：$\dim(T\sqcap B)+\dim(T/B)=\dim T$）。
 **等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）$+$ **[Lean]**
@@ -593,7 +605,8 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 **D.1（a）〔原 D.1〕（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/D.1/](../proof/D.1/README.md)。
-**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
+
+**[需额外假设]** —— 商递归的良定义（$\Phi'$ 的商不变性）与空可行族约定（$P=+\infty$）必须显式写出；建议改用"逐可行 $U$"的证明。详见卷宗的专家复核意见。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 **等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
 **等级**：[已证]。
 **等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。
@@ -614,6 +627,7 @@ $$r(\lambda_0):=\dim\pi\big(\mathbb C^n(\lambda_0I-A)\big)=\operatorname{rank}[\
 特别地，若 $\rho>\min_{\lambda}r(\lambda)$，该层**不可行**。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/F.1/](../proof/F.1/README.md)。
+*专家意见（2026-11-06）*：秩屏障只是**必要条件**；无其它定理时不得当充分条件用。
 *Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `RankBarrier.rank_barrier`（陈述级）+ `F1_Matrix` 的四条前置；差异见 [proof/F.1/](../proof/F.1/README.md) 的 `## Lean` 一节。
 **等级**：[已证-纸面] $+$ [精确验证 1484+113] $+$ **[Lean]**（`RankBarrier.rank_barrier_full`：$(5b)$ ⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$，
 **等级**：[已证-纸面]（由 E.1 + F.1）。
@@ -684,6 +698,7 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 *位置*：本文件 B.10；[docs/08_results.md](08_results.md) §4.11.1。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/G.1/](../proof/G.1/README.md)。
+*专家意见（2026-11-06）*：须显式写出：多项式左逆次数界的**定理依据**、复到实的 realification、系数 bit-size 的多项式界。
 
 
 ---
@@ -696,6 +711,7 @@ $$\operatorname{rank}\big[(\lambda I-A)V\mid Z\big]=\dim(V+Z)
 \iff \operatorname{rank}\big[U\mid P(\lambda)\big]=r+t .$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/H.1/](../proof/H.1/README.md)。
+*专家意见（2026-11-06）*：$A(S)\subseteq Z$ 作为**显式假设**保留（虽可由 $(5a)$ 推出）；$[U\mid P(\lambda)]$ 一般不必方阵，方阵性对应 $q=t$。
 **等级**：[已证-纸面] $+$ [精确验证 18 个 $Z$] $+$ **[Lean]**（`QuotientEquivalence.qe_full` = 本条陈述；
 **等级**：[已证-纸面] $+$ 精确验证 $+$ **[Lean]**（`DimArithmetic.r_add_t`、`square_iff`、`m_iff_h`；$\mathbb N$ 无截断前提 `no_truncation`）。归档：[proof/h2_dim_arithmetic/](../proof/h2_dim_arithmetic/README.md)。
 **等级**：[已证-纸面] $+$ [精确验证 40/40] $+$ **[Lean]**（`D0Boundary.d0_forall` = 本条陈述的 $\forall\lambda$ 版；

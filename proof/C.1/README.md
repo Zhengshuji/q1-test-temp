@@ -32,7 +32,7 @@
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
 | 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
 
@@ -41,3 +41,7 @@
 [s_j_family/](../s_j_family/README.md)、[layer_31_theorems/](../layer_31_theorems/README.md)、[layer_program/](../layer_program/README.md)、[rho1_layer/](../rho1_layer/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+闭包论证对 $r\ge2$ 同样成立，不需要标量输出假设。

@@ -88,7 +88,7 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
 | 精确验证 | [精确验证] |
 
@@ -97,3 +97,7 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 [dec_q_existsR/](../dec_q_existsR/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+需显式写出：(i) 多项式左逆次数界的**定理依据**（不能只由 $P$ 次数为 1 推出）；(ii) 复变量到实变量的 **realification** 一步；(iii) 系数 bit-size 的多项式界。

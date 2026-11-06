@@ -70,7 +70,7 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 150/150] |
 
@@ -79,3 +79,7 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 [kron_null_module/](../kron_null_module/README.md)、[t4b_infinite_divisors/](../t4b_infinite_divisors/README.md)、[descriptor_reduction/](../descriptor_reduction/README.md)、[left_index_count/](../left_index_count/README.md)、[toeplitz_criterion/](../toeplitz_criterion/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+证明给出的是**更强**结论：多项式右零模由常值向量生成（不只是每个右指标为 0）；不需要 $(5b)$。

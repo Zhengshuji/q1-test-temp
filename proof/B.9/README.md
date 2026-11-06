@@ -101,7 +101,7 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 56/56] |
 
@@ -110,3 +110,7 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 [h_formula/](../h_formula/README.md)、[h_bound/](../h_bound/README.md)、[l0_reduction/](../l0_reduction/README.md)、[fernando_2gap/](../fernando_2gap/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+真正本质的假设是 $q\ge1$；$L_0\ne0$（配 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$）只是保证 $q\ge1$ 的一种方式。

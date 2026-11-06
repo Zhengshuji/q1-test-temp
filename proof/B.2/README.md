@@ -40,7 +40,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：成立**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 35/35] |
 
@@ -49,3 +49,7 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 [top_layer_observability/](../top_layer_observability/README.md)、[xw_decomposition/](../xw_decomposition/README.md)、[cyclic_vector_criterion/](../cyclic_vector_criterion/README.md)、[controllability_equivalence/](../controllability_equivalence/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（成立）
+
+只对**顶层**（$\rho=d$）成立，不可沿用同一块记号外推到低层；零维/零行的退化情形应单列一段。

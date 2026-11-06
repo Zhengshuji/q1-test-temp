@@ -1,6 +1,8 @@
 # B.13 · 计数判据族
 
 > **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `B.13` 条目（§0.1 归并表）。
+> **状态：有缺口（专家复核）** —— 修订要求见文末的专家复核意见一节。
+> 修订完成前，docs 里该条的等级按"待修"对待。
 
 ## 命题
 
@@ -217,7 +219,7 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 | 维度 | 状态 |
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
-| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| 专家复核 | **已复核：有缺口**（依据 `25_review_checklist-answer.md`）|
 | Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证] |
 
@@ -226,3 +228,7 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 [spectral_locus/](../spectral_locus/README.md)、[eigenvalue_confinement/](../eigenvalue_confinement/README.md)、[incidence_strata/](../incidence_strata/README.md)、[global_incidence/](../global_incidence/README.md)、[observability_chain/](../observability_chain/README.md)、[PCC/](../PCC/README.md)、[type3_second_example/](../type3_second_example/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 专家复核意见（有缺口）
+
+入射构造必须**射影化**：用 $[\alpha:\beta]\in\mathbb P^1$ 与齐次铅笔 $\alpha I-\beta A$（$[z]=[(\alpha I-\beta A)x]$，排除零情形）；去掉开条件后得到的只是**可构造集**，不能直接对投影用"闭簇投影仍闭"；须分别处理闭包 / 可构造集 / 投影 / 纤维维数。单-$\lambda$ 证书（B.13e）是更干净的特例，应与一般入射定理分开。
