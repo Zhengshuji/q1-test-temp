@@ -110,7 +110,7 @@
 
 | B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | **✓ [Lean-conditional]**（`B12_Observability`：`pow_finrank_eq_neg_sum`、`observable_iff_krylov`、`observable_iff_rank_krylov`，Cayley–Hamilton。差异：$\ker[C;CA]$ 归约是纸面） | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
 | G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
-| B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
+| B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ —— **B.13a（入射/纤维/维数估计）已完整纸面证明**（卷宗内）；覆盖定理仍缺。无 Lean | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
 | B.13b | 比例性轨迹余维 $\varepsilon$ 与必要条件 $q-r+\varepsilon\le n-r_1-1$ | [已证-纸面] + 四实例核验 | ✗ | (δ)：同上；四实例的比例性核验是脚本（`attempts/60`）|
 | B.11d | CSS 归约：CSS 下 $\exists(5a)\wedge(5b)\iff\exists(5a)\wedge$计数侧 | [已证-纸面] | **✓ [Lean-conditional]** | `Logic.b11d_css`（逻辑骨架）+ `Logic.typeI_kills`（Type I 的算术内核）；差在 $\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]\le q+r_1$ 的矩阵秩不等式 |
 

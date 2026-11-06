@@ -1,0 +1,14 @@
+命题：B.13a（齐次入射簇）完整证明
+
+- 按专家第二轮的构造写出**齐次入射簇** $\mathfrak I=\{([x],[z],[\alpha:\beta]):z\wedge P_{\alpha,\beta}x=0\}$、
+  基轨迹 $\mathcal B=\{P_{\alpha,\beta}x=0\}$、投影 $\pi:\mathfrak I\to\mathbb P(\mathcal V)\times\mathbb P^1$
+- **引理 1（闭性）**：$\mathfrak I$ 是截面 $\Phi([x],[z],[\alpha:\beta])=z\wedge(\alpha x-\beta Ax)\in\wedge^2E$ 的零点集，
+  对 $x,z$ 分别齐次一次故良定义，零点集闭
+- **引理 2（$\mathcal B$ 外纤维 $\le0$ 维）**：$P_{\alpha,\beta}x\ne0$ 时 $[z]=[Px]$ 唯一，且存在 $\iff Px\in K$
+- **引理 3（$\mathcal B$ 上纤维）**：$P_{\alpha,\beta}x=0$ 时纤维 $=\mathbb P(K)$，维数 $k-1$
+- **定理（维数估计）**：$\dim\mathfrak I\le\max\{v,\ \dim\mathcal B+k-1\}$（分 $\pi^{-1}(\mathcal B)$ 上的 $\mathbb P(K)$-丛
+  与 $\mathcal B$ 外的 $\le0$ 维纤维两块）
+- **推论**：$A$ 在 $V$ 中无特征向量 $\Rightarrow\mathcal B=\varnothing\Rightarrow\dim\mathfrak I\le v$
+- 明确记录：**覆盖定理仍缺**（投影 $\mathfrak I\to\mathbb P(K)$ 的维数比较未写），B.13 整体状态为"部分修复"
+- docs 的 B.13 条目与覆盖表同步更新
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_coverage 0 不一致

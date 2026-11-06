@@ -294,7 +294,7 @@ $$\boxed{\ q-r+\varepsilon\ \le\ n-r_1-1\ }$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.13/](../proof/B.13/README.md)。
 
-**[有缺口]** —— 入射构造须射影化（$[\alpha:\beta]$ 与齐次铅笔 $\alpha I-\beta A$），并区分可构造集 / 其投影 / 纤维维数；单-$\lambda$ 证书（B.13e）应与一般定理分开。详见卷宗。*等级*：**[已证-纸面]** $+$ **[精确验证]**（四实例的比例性与维数见上表；C4 上已有 $\dim S=q-r=1$ 的独立核验）。
+**[部分修复]** —— 入射构造已射影化；**B.13a 已完整证明**：齐次入射簇 $\mathfrak I$ 闭（引理 1）、$\mathcal B$ 外纤维 $\le0$ 维（引理 2）、$\mathcal B$ 上纤维 $=\mathbb P(K)$ 维数 $k-1$（引理 3），由此得 $\dim\mathfrak I\le\max\{v,\ \dim\mathcal B+k-1\}$，以及"$A$ 在 $V$ 中无特征向量 $\Rightarrow\dim\mathfrak I\le v$"。**仍缺**：把维数估计转成"整族不可行覆盖判据"的那一步（投影 $\mathfrak I\to\mathbb P(K)$ 的维数比较）。详见卷宗。*等级*：**[已证-纸面]** $+$ **[精确验证]**（四实例的比例性与维数见上表；C4 上已有 $\dim S=q-r=1$ 的独立核验）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b13c_factor`：$F\circ(cI-A)=(cI-\Lambda)\circ F$，即上式"$\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$"的抽象版）$+$ **[精确验证]**（6 个显式证书）。
 *等级*：**[已证-纸面]**（三行推导）$+$ **[精确验证]**：C4 的 $q_0=3$ 阶上对 6 个图卡/参数显式构造 $(x,\lambda_0)$
 *等级*：**[已证-纸面]** $+$ **[精确验证 5983/5983]**（`tools/verification/epsilon_zero_characterization.py`；

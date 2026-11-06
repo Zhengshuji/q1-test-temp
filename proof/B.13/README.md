@@ -229,6 +229,72 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
+## B.13a：齐次入射簇（完整证明）
+
+**约定**（沿用专家写法，列约定）：$E=\mathbb C^n$、$A:E\to E$ 线性、$V\le E$（$\dim V=v$）为候选行空间、
+$K\le E$（$\dim K=k$）为核空间；$P_{\alpha,\beta}:=\alpha I-\beta A$，$(\alpha,\beta)\ne(0,0)$。
+（本项目用行约定时，把 $A$ 换成 $A^{\mathsf T}$、$V,K$ 换成其对偶即可，几何结论不变。）
+
+### 定义
+
+$$\mathcal D:=\mathbb P(V)\times\mathbb P^1,\qquad
+\mathcal B:=\bigl\{([x],[\alpha:\beta])\in\mathcal D:\ P_{\alpha,\beta}x=0\bigr\},$$
+$$\mathfrak I:=\bigl\{([x],[z],[\alpha:\beta])\in\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1:\ z\wedge P_{\alpha,\beta}x=0\bigr\},$$
+$$\pi:\mathfrak I\longrightarrow\mathcal D,\qquad \pi([x],[z],[\alpha:\beta]):=([x],[\alpha:\beta]).$$
+
+### 引理 1（闭性）
+
+$\mathfrak I$ 是 $\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1$ 中的**闭**子集。
+
+*证明*：考虑截面
+$$\Phi:\mathbb P(V)\times\mathbb P(K)\times\mathbb P^1\longrightarrow \wedge^2 E,\qquad
+\Phi([x],[z],[\alpha:\beta]):=z\wedge(\alpha x-\beta A x).$$
+它对 $x\mapsto cx$、$z\mapsto dz$ 分别齐次一次（$\Phi\mapsto cd\,\Phi$），故 $\Phi$ 在投影空间中良定义。
+"$z\wedge w=0$"$\iff$"$z,w$ 线性相关"$\iff$ 所有的 $2\times2$ 子式为零，是闭条件；故
+$\mathfrak I=\Phi^{-1}(0)$ 闭。$\square$
+
+### 引理 2（$\mathcal B$ 之外的纤维维数 $\le0$）
+
+若 $([x],[\alpha:\beta])\notin\mathcal B$（即 $P_{\alpha,\beta}x\ne0$），则 $\pi^{-1}([x],[\alpha:\beta])$ 至多一个点：
+由 $z\wedge P_{\alpha,\beta}x=0$ 与 $P_{\alpha,\beta}x\ne0$ 得 $[z]=[P_{\alpha,\beta}x]$；且该点存在当且仅当 $P_{\alpha,\beta}x\in K$。
+
+*证明*：两个非零向量楔积为零 $\iff$ 成比例；比例系数唯一确定 $[z]$；$[z]\in\mathbb P(K)$ 要求 $P_{\alpha,\beta}x\in K$。$\square$
+
+### 引理 3（$\mathcal B$ 之上的纤维维数 $=k-1$）
+
+若 $([x],[\alpha:\beta])\in\mathcal B$（即 $P_{\alpha,\beta}x=0$），则楔积条件自动成立，
+$$\pi^{-1}([x],[\alpha:\beta])=\{[x]\}\times\mathbb P(K),$$
+维数 $\dim\mathbb P(K)=k-1$。
+
+*证明*：$P_{\alpha,\beta}x=0$ 时 $z\wedge0=0$ 对一切 $[z]$ 成立。$\square$
+
+### 定理（维数估计）
+
+$$\boxed{\dim\mathfrak I\ \le\ \max\{\,v,\ \dim\mathcal B+k-1\,\}},\qquad v=\dim\mathcal V.$$
+
+*证明*：把 $\mathfrak I$ 分成两块：$\mathfrak I_1:=\pi^{-1}(\mathcal B)$ 与 $\mathfrak I_2:=\pi^{-1}(\mathcal D\setminus\mathcal B)$。
+
+* $\mathfrak I_1$ 是 $\mathcal B$ 上的 $\mathbb P(K)$-丛（引理 3 说明纤维恰是整条 $\mathbb P(K)$，且在 $\mathcal B$ 上平凡），故
+  $\dim\mathfrak I_1=\dim\mathcal B+(k-1)$。
+* $\mathfrak I_2$ 在 $\mathcal D\setminus\mathcal B$ 上的纤维维数 $\le0$（引理 2），故
+  $\dim\mathfrak I_2\le\dim(\mathcal D\setminus\mathcal B)+0\le\dim\mathcal D=v$（因 $\dim\mathcal D=(v-1)+1=v$）。
+* 两者取并：$\dim\mathfrak I\le\max\{\dim\mathfrak I_1,\dim\mathfrak I_2\}$。$\square$
+
+### 推论（无特征向量时的维数）
+
+若 $A$ 在 $V$ 中没有特征向量，则 $\mathcal B=\varnothing$，于是
+$$\dim\mathfrak I\ \le\ v .$$
+
+*证明*：$([x],[\alpha:\beta])\in\mathcal B$ 且 $\beta\ne0$ 时，$\lambda=\alpha/\beta$ 与 $(\lambda I-A)x=0$ 给出 $V$ 中的特征向量；
+$\beta=0$（$\alpha\ne0$）时 $P_{\alpha,0}=\alpha I$ 非奇异，$Px=0$ 迫使 $x=0$，与 $[x]$ 合法矛盾。故 $\mathcal B=\varnothing$。$\square$
+
+### 说明：还不是覆盖定理
+
+上面四条给出**入射簇及其纤维的维数上界**，这正是专家所说的"中间估计"。
+把它变成"整族不可行的覆盖判据"还需一步：对投影 $\mathfrak I\to\mathbb P(K)$ 做维数比较（若 $\dim\mathfrak I<\dim\mathbb P(K)=k-1$，
+则投影不可能满，于是存在未被覆盖的 $[z]$）。**这一步仍未写出**，因此 B.13 整体状态保持"有缺口"，
+但 B.13a 本身（引理 1–3 + 定理 + 推论）已完整。
+
 ## 专家复核意见（第二轮：接受三段策略，但纤维引理必须修正）
 
 **修正 1：无穷远点。** $\beta=0,\alpha\ne0$ 时 $P(\alpha,0)=\alpha I$，故 $[z]=[x]$（原写 $[Ax]$ 是错的）。
