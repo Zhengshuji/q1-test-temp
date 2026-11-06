@@ -1,0 +1,10 @@
+整理：B.4 的 (P) 版 Lean 内核尝试（未通过），障碍已记入卷宗
+
+- 目标陈述：$J\sqcup\operatorname{range}M^*=\top\iff\ker M\cap J^{\perp}=0$（(P) 的行空间形式）
+- 两次编译失败，卡在三处对偶搬运：
+  1. $J\le E^*$ 的零化子须用 `Submodule.dualCoannihilator`（`J.dualAnnihilator` 落在 $E^{**}$）；
+  2. 需 `(range M^*)^⊥ = ker M`（`ker_dualMap_eq_dualAnnihilator_range` 的对偶方向）与 $E^{**}\cong E$ 的搬运；
+  3. 维数计算须在 $E^*$ 内做，避免混用 $E$ 与 $E^{**}$
+- 已删除 WSL 里的失败文件（不留半成品），把障碍与三步修法写进 `proof/B.4/README.md`
+- 因此 B.4 仍记 **L2**（纸面 + 3962/3962 判据核验），不计入完成
+- 门：audit_layout 0、audit_proof_map 0

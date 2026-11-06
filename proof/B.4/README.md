@@ -76,3 +76,18 @@ $$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=
 $\dim(M\top+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$，数学上正确但对应的不是本命题）。
 因此该条**不再算作 B.4 的内核**；按 (P) 重述的 Lean 内核列为待办。
 
+## (P) 版 Lean 内核：已尝试、卡在哪（2026-11-06）
+
+**目标陈述**：设 $E$ 有限维、$J\le E^*$（行空间）、$M=\lambda I-A$，则
+$$J\sqcup\operatorname{range}M^*=\top\iff\ker M\cap J^{\perp}=0 .$$
+这正是 (P)（右特征向量判据）的行空间形式，证明只需零化子恒等式
+$(J+\operatorname{range}M^*)^\perp=J^\perp\cap\ker M$ 与有限维对偶的维数公式。
+
+**卡点**（两次编译后暂停，未提交内核）：
+1. $J\le E^*$ 的零化子要用 `Submodule.dualCoannihilator`（不是 `J.dualAnnihilator`，后者落在 $E^{**}$）；
+2. 需要 `(range M^*)^⊥ = ker M`（Mathlib 里对应 `LinearMap.ker_dualMap_eq_dualAnnihilator_range` 的对偶方向），
+   以及 $E^{**}\cong E$ 的搬运；
+3. 维数计算要在 $E^*$ 里做（`Subspace.finrank_add_finrank_dualAnnihilator_eq`），避免混用 $E$ 与 $E^{**}$。
+
+**结论**：纸面形式（含 3962/3962 的判据核验）成立；Lean 化需要一个小的对偶搬运层，
+列为本条唯一的待办（这也是它目前只能记 **L2** 而不能记 L4 的原因）。
