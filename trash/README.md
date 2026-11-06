@@ -27,6 +27,8 @@
 
 | 2026-11-07 | `c_temp_2026-11.zip`（572 KB）| `C:\Temp`（Windows 临时目录）| **554 个**会话临时文件归档：探针 `.lean`、编译日志 `*.log`/`o*.txt`、`mk_*.py`/`patch_*.py` 生成与补丁脚本、`*.sh` WSL 驱动。这些是各会话"Windows 写 → WSL 编译 → 读回日志"的中间产物；已压成一个 zip 并存此处保留可查性，**C: 盘不再保留松散文件**。约定见下方"2026-11-07 临时文件约定" |
 | 2026-11-07 | `30_report_self_copy.md` | `workspace/for_expert/` | 名为 `30_... - answer.md` 的文件，实际内容与 `30_conventions_and_open_questions.md` **逐字节相同**（MD5 一致，136 行），不含任何专家答复内容；移入以防误当答复归档 |
+| 2026-11-07 | `paper_draft_DEGENERATE_CASES.md` | `workspace/paper_draft/` | 内容已并入 `docs/04_structure.md` §4.5（退化与边界情形）；按"docs 负责项目级整理"的规定移出 workspace |
+| 2026-11-07 | `paper_draft_ARCHITECTURE.md` | `workspace/paper_draft/` | 内容已并入 `docs/05_open_questions.md` 的 Q7（论文架构/投稿条件/研究路线）；同上 |
 
 ## 约定
 
