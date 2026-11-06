@@ -26,6 +26,7 @@
 | 2026-11-02 | `workspace_inventory_README.md` | `workspace/inventory/README.md` | workspace 按"任务/目标"重构后，`inventory/` 的内容已分派：`claims.tsv`/`make_inventory.py` → `tools/hygiene/`，`5b_map.md` → `archive/project_reports/`，`inventory.tsv` → `archive/data/`，`AUDIT_2026-10-27.md` → `archive/process_logs/`；这份索引本身失效 |
 
 | 2026-11-07 | `c_temp_2026-11.zip`（572 KB）| `C:\Temp`（Windows 临时目录）| **554 个**会话临时文件归档：探针 `.lean`、编译日志 `*.log`/`o*.txt`、`mk_*.py`/`patch_*.py` 生成与补丁脚本、`*.sh` WSL 驱动。这些是各会话"Windows 写 → WSL 编译 → 读回日志"的中间产物；已压成一个 zip 并存此处保留可查性，**C: 盘不再保留松散文件**。约定见下方"2026-11-07 临时文件约定" |
+| 2026-11-07 | `30_report_self_copy.md` | `workspace/for_expert/` | 名为 `30_... - answer.md` 的文件，实际内容与 `30_conventions_and_open_questions.md` **逐字节相同**（MD5 一致，136 行），不含任何专家答复内容；移入以防误当答复归档 |
 
 ## 约定
 
