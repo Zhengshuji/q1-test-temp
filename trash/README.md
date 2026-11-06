@@ -22,7 +22,10 @@
 | 2026-10-27 | `verify.py.20261027_191545.bak` | `proof/cyclic_vector_criterion/verify.py` | 自动备份（`backup_before_edit.py`）：重写脚本前留底，可删 |
 | 2026-10-27 | `项目报告_最小阶功能观测器_2026-10-24.docx` | 根目录 | **已被删除，未进回收站**——当时按指令 "D4 docx 直接删了" 执行 `Remove-Item`，无法恢复。内容基于已推翻的 $\dim V+1$，若需要可从 `archive/paper_drafts/FINAL.md` 与 `archive/session_history/` 重建。|
 | 2026-11-01 | `CLAUDE.md`、`README.md`、`STATUS.md`、`audit_layout.py` 的 `.bak` | 各自原位 | 交接归档 + CLAUDE 删除交接协议前的自动备份（`backup_before_edit.py`）；可留可删 |
-| 2026-11-02 | `workspace_inventory_README.md` | `workspace/inventory/README.md` | workspace 按"任务/目标"重构后，`inventory/` 的内容已分派：`claims.tsv`/`make_inventory.py` → `tools/hygiene/`，`5b_map.md` → `archive/project_reports/`，`inventory.tsv` → `archive/data/`，`AUDIT_2026-10-27.md` → `archive/process_logs/`；这份索引本身失效 |
+
+| 2026-11-02 | `workspace_inventory_README.md` | `workspace/inventory/README.md` | workspace 按"任务/目标"重构后，`inventory/` 的内容已分派：`claims.tsv`/`make_inventory.py` → `tools/hygiene/`，`5b_map.md` → `archive/project_reports/`，`inventory.tsv` → `archive/data/`，`AUDIT_2026-10-27.md` → `archive/process_logs/`；这份索引本身失效 |
+
+| 2026-11-07 | `c_temp_2026-11.zip`（572 KB）| `C:\Temp`（Windows 临时目录）| **554 个**会话临时文件归档：探针 `.lean`、编译日志 `*.log`/`o*.txt`、`mk_*.py`/`patch_*.py` 生成与补丁脚本、`*.sh` WSL 驱动。这些是各会话"Windows 写 → WSL 编译 → 读回日志"的中间产物；已压成一个 zip 并存此处保留可查性，**C: 盘不再保留松散文件**。约定见下方"2026-11-07 临时文件约定" |
 
 ## 约定
 
@@ -45,3 +48,12 @@
 `workspace/for_expert/06_state_corrections_and_assessment.md`（用户要求合并后一次提交）|
 | `for_expert_06_corrections_integer_criterion_occlusion.md` | 对外简报（已被取代）| 同上 |
 | `certify_empty_2param_sketch.py` | 未完成的草稿 | 双参数图卡空集证书的骨架（结式路线），二元插值部分未写对；算法已记入 `workspace/augmentation_family/attempts/39_elimination_attempt.md` 的"未做" |
+
+## 2026-11-07 临时文件约定（替代 `C:\Temp`）
+
+跨"Windows 仓库 ↔ WSL Lean 工程"的临时文件一律放 **`workspace/_scratch/`**（见其 README；该目录默认不入 git）：
+
+1. 探针 `.lean` / 驱动 `.sh` / 日志 `.log` / 一次性脚本只放该目录；
+2. 探针若证明有价值，把**结论**写进对应卷宗，探针本身不算成果；
+3. 会话结束清空该目录，仍有用的部分移进 `proof/<条目>/`。
+

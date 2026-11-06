@@ -146,6 +146,8 @@ python tools/hygiene/audit_proof_map.py         # 卷宗 ↔ 索引 ↔ 六节 �
 | PowerShell 吞 Unicode | 公式变形 | 大段文本用 `write` 工具写文件，别用管道 `Set-Content` |
 | 提交信息文件 | 根目录出现非 md | `git commit -F mNNN.txt` 后立刻删除，并单独提交一次"清理" |
 
+**临时文件约定（2026-11-07）**：跨"Windows 仓库 ↔ WSL Lean 工程"的临时文件（探针 `.lean`、驱动 `.sh`、日志 `.log`、一次性脚本）一律放 `workspace/_scratch/`，**不要**用 `C:\Temp`（仓库外、审计看不到、容易积压）。该目录默认不入 git；会话结束清空，仍有价值的结论写进对应卷宗。
+
 **提交信息格式**（根 `CLAUDE.md` §11.3）：`<类型>：<一句话>` + 关键结论（含等级）+ 涉及文件。
 
 ---

@@ -1,0 +1,19 @@
+整理：清理 C:\Temp 临时文件（554 个归档为 zip）、确立 workspace/_scratch/ 约定、手册同步到 WSL
+
+**1. C:\Temp 说明与清理**
+- 这些是 2026-10-28 至 2026-11-06 各会话的**跨边界临时文件**：探针 `.lean`（拷进 WSL 编译）、
+  编译日志 `*.log`/`o*.txt`、`mk_*.py`/`patch_*.py`（生成与补丁脚本）、`*.sh`（WSL 驱动）
+- 它们**不在任何项目文件里被引用**（已 grep 确认），属纯中间产物
+- 已全部压成 `trash/c_temp_2026-11.zip`（572 KB，554 个文件）并在 `trash/README.md` 登记；
+  **C: 盘松散文件已清空**（原 `trash/README.md` 先恢复再追加，未丢失历史记录）
+
+**2. 新约定：`workspace/_scratch/`**
+- 新增 `workspace/_scratch/README.md` + `.gitignore`（忽略除 README 外的一切）
+- 跨"Windows 仓库 ↔ WSL Lean 工程"的临时文件一律放这里，不用 `C:\Temp`；
+  探针有结论就写进卷宗，探针本身不算成果；会话结束清空
+- 该约定写入 `workspace/CLAUDE.md` §4 与 `trash/README.md`
+
+**3. 手册同步到 WSL**
+- `workspace/CLAUDE.md` 的**Lean 工程侧副本**已放到 WSL 的 `~/WorkSpace/lean4/MyProof/CLAUDE.md`：
+  标题改为"（Lean 工程侧副本）"、去掉仓库相对链接（改为仓库内路径的纯文本）、注明"改仓库那份再同步"
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_statements 0、audit_lean_coverage 0 不一致
