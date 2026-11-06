@@ -552,8 +552,9 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 **D.1（a）〔原 D.1〕（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/D.1/](../proof/D.1/README.md)。
+*递归 $({\le})$ 的显式构造*：$\gamma:C\'\to M$（$\widehat\pi\Phi(\gamma c)=c$）、$\beta:U\'\to C\'$（$U\'.\mathrm{mkQ}(\beta u)=U\'.\mathrm{mkQ}(\widehat\pi\Phi(su))$）、**$\sigma:=-\gamma\circ\beta$**，于是 $\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U\'$；三段均为 Lean 定理（`PRec.exists_sigma` 等）。
 
-**[需额外假设 → 下界已复核成立；递归 $(\le)$ 半未闭合]** —— 命题一节已写出 $\Phi$、$\mathcal F$、$P$ 的精确定义与 $\mathcal F=\varnothing\Rightarrow P=+\infty$；纸面证明已补 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$）、逐可行 $U$ 的下界证明、递归两半与空族一致性。详见卷宗的「专家复核意见」一节。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
+**[需额外假设 → 下界已复核成立；递归 $(\le)$ 已补显式 $\sigma$（待复核）]** —— 命题一节已写出 $\Phi$、$\mathcal F$、$P$ 的精确定义与 $\mathcal F=\varnothing\Rightarrow P=+\infty$；纸面证明已补 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$）、逐可行 $U$ 的下界证明、递归两半与空族一致性。详见卷宗的「专家复核意见」一节。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 **等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
 **等级**：[已证]。
 **等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。

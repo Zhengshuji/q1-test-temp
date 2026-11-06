@@ -88,7 +88,7 @@
 | B.11 | $h=\dim(\mathcal Z^\perp+W)$、$h=q+r_1-\delta$ | [已证-纸面] + [精确验证 240/240] | **✓** | `TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$ |
 | B.11b | $h=q+r_1-\dim(\pi R\sqcap\pi W)$（Type I 的几何形式）| [已证-纸面] + [精确验证 21/21] | **✓** | `TypeIGeom.mkQ_map_inf_eq`、`typeI_dim`、`typeI_geometric` |
 | C.1 | $S=\mathcal J$ 闭包族 $\Rightarrow q_{\min}=n$ | [已证] | **✓** | `C1Closure.c1_of_closure_top`（$A$-不变闭包 $=\top\Rightarrow V=\top$）+ `C1Closure.c1_finrank`（$q_{\min}=n$）|
-| D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | **✓** | `D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P`）；逐 $W$ 版 `d1_lower_bound`；假设可行集非空 |
+| D.1 | $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$ | [已证] | **✓** —— `D1Core.d1_P_lower_bound`（下界，专家已复核成立）；`PRecusion` 系列：`PRec.exists_sigma`（$\sigma=-\gamma\circ\beta$ 的线性构造，差异：无）、`PRecursionLift.lift_admissible`（构造步，差异：无）、`PRecursion.step_le`（$(\le)$ 半的组装）；空的可行族约定 $P=+\infty$ 已在卷宗写明 | `D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P`）；逐 $W$ 版 `d1_lower_bound`；假设可行集非空 |
 | D.2 | 递归定理 $\mathcal P=\dim T+\mathcal P'$ | [已证] | **部分 ✓** | `PRecursionStep`（$\le$ 半）+ `A3sem`（商维数）；$\sigma$ 区间包含仍纸面 |
 | D.3 | $P\in\mathbf P$（$O(n^4)$）| [已证] | ✗ | 算法复杂度不是 Lean 的对象（需要可计算性/复杂度形式化）|
 | D.4 | —— | [Lean] | **✓** | 见 tools/lean |

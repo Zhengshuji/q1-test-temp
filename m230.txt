@@ -1,0 +1,11 @@
+命题：D.1 递归 $({\le})$ 半补上 $\sigma$ 的显式定义方程
+
+- 按专家要求，把"存在修正映射"改成三条**定义方程**：
+  * $\gamma$-方程：$\widehat\pi\Phi(\gamma c)=c$，$\gamma:C'\to M$ 线性；
+  * $\beta$-方程：$U'.\mathrm{mkQ}(\beta u)=U'.\mathrm{mkQ}(\widehat\pi\Phi(su))$，$\beta:U'\to C'$ 线性；
+  * $\sigma:=-\gamma\circ\beta$
+- 校正的显式计算：$\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U'$
+- 构造 $U=\operatorname{span}(T\cup\{su+\sigma(u)\})$，$\dim U\le\dim T+\dim U'$，可行性逐项验证 ⟹ $({\le})$ 半
+- 三段均已机器检查：`PRec.exists_sigma`（差异：无）、两次 `exists_lift_of_range_le`、`PRecursionLift.lift_admissible`（差异：无）
+- docs 的 D.1 条目补 σ 方程；覆盖表 D.1 行改注 `PRec` 系列声明
+- 门：audit_layout 0、audit_lean_coverage 32/29/0、audit_proof_map 0

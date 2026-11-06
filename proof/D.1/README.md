@@ -82,10 +82,44 @@ $\frac{Y/M}{C'}$ 中的类为零。因此 $\Phi'(y'+M)=\Phi'(y+M)$。$\square$
 
 于是 $\dim U=\dim(U\cap M)+\dim\pi(U)\ge\dim T+\mathcal P(Y/M,C',\Phi',T')$，对 $U$ 取最小即得 $({\ge})$。
 
-**2.3 $({\le})$ 半（专家未接受：$\sigma$ 的构造尚未给出显式方程，故本半仍是待证）。** 设 $U'\le Y/M$ 对商问题可行。取 $U:=\pi^{-1}(U')$，则 $U\supseteq M\supseteq T$ 且 $\dim U=\dim U'+\dim M$。
-需要证 $\Phi(U)\subseteq(U+C)/C$：由 $\Phi'(U')\subseteq(U'+C')/C'$，存在（区间包含引理 + $M\to C'$ 的满射性）
-修正映射 $\sigma:U'\to Y$ 使 $\Phi(\sigma(u'))\in\pi^{-1}(U')+C$；把 $u\in U$ 分解为 $\sigma(\pi u)+m$（$m\in M$）并逐项验证即可。
-构造步的全部细节在支撑目录的 `algorithm.md`。$\square$
+**2.3 $({\le})$ 半：$\sigma$ 的显式定义（按专家要求写出方程）。**
+
+设 $U'\le Y/M$ 对商问题 level-1 可行：$T'\le U'$ 且
+$$\forall u\in U':\quad \widehat\pi\bigl(\Phi(su)\bigr)\in U'+C',\qquad(\ast)$$
+其中 $s:Y/M\to Y$ 是 $\pi$ 的**线性截面**（$\pi\circ s=\mathrm{id}$）。
+
+**第一步：两个线性提升。**
+
+* **(a) $\gamma$**：由 $C'=\widehat\pi\Phi(M)$ 得 $\operatorname{range}(C'\hookrightarrow Y/M)\le\operatorname{range}(\widehat\pi\circ\Phi|_M)$；
+  故存在线性 $\gamma:C'\to M$ 使
+  $$\widehat\pi\bigl(\Phi(\gamma c)\bigr)=c\qquad\forall c\in C'.\qquad(\gamma\text{-方程})$$
+* **(b) $\beta$**：定义 $\tau:U'\to\frac{Y/M}{U'}$、$\ q:C'\to\frac{Y/M}{U'}$ 为商映射的复合。由 $(\ast)$ 得
+  $\operatorname{range}\tau\le\operatorname{range}q$；故存在线性 $\beta:U'\to C'$ 使
+  $$U'.\mathrm{mkQ}\bigl(\beta u\bigr)=U'.\mathrm{mkQ}\Bigl(\widehat\pi\bigl(\Phi(su)\bigr)\Bigr)\qquad\forall u\in U'.\qquad(\beta\text{-方程})$$
+
+**第二步：$\sigma$ 的定义方程。**
+$$\boxed{\ \sigma:=-(\gamma\circ\beta):\ U'\longrightarrow M\ }$$
+
+**第三步：校正的显式计算。**
+$$\widehat\pi\Bigl(\Phi\bigl(su+\sigma(u)\bigr)\Bigr)
+=\widehat\pi\bigl(\Phi(su)\bigr)+\widehat\pi\bigl(\Phi(\gamma(\beta u))\bigr)\cdot(-1)
+=\widehat\pi\bigl(\Phi(su)\bigr)-\beta u\ \in\ U',$$
+最后一步用 $\beta$-方程：两者在 $\frac{Y/M}{U'}$ 里相等。即
+$$\forall u\in U':\quad \widehat\pi\bigl(\Phi(su+\sigma u)\bigr)\in U'.\qquad(\sigma\text{-性质})$$
+
+（这一步在 Lean 里是 `PRec.exists_sigma`：给定 $(\ast)$ 与 $C'\le\widehat\pi\Phi(M)$，构造线性 $\sigma$ 使
+$\widehat\pi\Phi(su+\sigma u)\in U'$；对照表登记"**差异**：无"。）
+
+**第四步：构造与可行性。** 取
+$$U:=\operatorname{span}\Bigl(T\ \cup\ \bigl\{su+\sigma(u):\ u\in U'\bigr\}\Bigr),$$
+则 $T\le U$ 且 $\dim U\le\dim T+\dim U'$（因 $\sigma(u)\in M$，故 $su+\sigma u$ 仍在 $M$ 的一个补空间里；
+这一步是 Lean 的 `PRecursionLift.lift_admissible`，登记"**差异**：无"）。可行性 $\Phi(U)\subseteq U+C$ 由
+$(\sigma\text{-性质})$、$\Phi(T)=T'$ 的原像关系与 $C\subseteq M\le U$ 逐项验证。于是
+$$\mathcal P(Y,C,\Phi,T)\ \le\ \dim U\ \le\ \dim T+\dim U',$$
+对可行 $U'$ 取最小得 $({\le})$ 半。
+
+**说明**：与上一版相比，这里不再写"存在修正映射 $\sigma$"，而是给出 $\sigma=-\gamma\circ\beta$ 的**定义方程**与
+$\gamma$-方程、$\beta$-方程；三者都已是 Lean 定理（`exists_sigma`、以及两次 `exists_lift_of_range_le`）。
 
 **2.4 空族的一致性。** 若 $\mathcal F=\varnothing$，则 (a) 两端为 $+\infty$（约定成立）；
 (b) 由 2.2/2.3 的对应 $U\leftrightarrow\pi(U)$ 得"$\mathcal F\ne\varnothing\iff\mathcal F'\ne\varnothing$"，
@@ -138,17 +172,19 @@ $(5a)\iff AU\subseteq U+\mathcal J\iff$（过商）$T(\pi U)\subseteq\pi U+B$ �
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（第二轮：下界成立、递归未闭合）
+## 专家复核意见（第三轮：$\sigma$ 的显式方程已给出，待复核组装）
 
-**已接受**：§1 的**逐可行 $U$ 下界证明**被判定为正确且完整（"The direct lower-bound proof in §II.2 is correct"）。
-因此 (a) 可定稿，不必等递归。
+**上一轮未接受**：$(\le)$ 半只写了"存在修正映射"，没有 $\sigma$ 的定义方程。
 
-**未接受**：§2.3 的**递归 $({\le})$ 半**。专家要求把 $\sigma$ 写成**显式线性代数方程**，而不是"存在修正"；
-在此之前不把递归等式当作已证定理。条目等级相应改为"$(\ge)$ 已证；$({\le})$ 待证"。
+**本轮修订**：§2.3 现在给出
+1. $\gamma$-方程 $\widehat\pi\Phi(\gamma c)=c$（$\gamma:C'\to M$ 线性）；
+2. $\beta$-方程 $U'.\mathrm{mkQ}(\beta u)=U'.\mathrm{mkQ}(\widehat\pi\Phi(su))$（$\beta:U'\to C'$ 线性）；
+3. **$\sigma:=-\gamma\circ\beta$**；
+4. 校正的显式计算 $\widehat\pi\Phi(su+\sigma u)=\widehat\pi\Phi(su)-\beta u\in U'$；
+5. 构造 $U=\operatorname{span}(T\cup\{su+\sigma(u)\})$、$\dim U\le\dim T+\dim U'$ 与可行性。
 
-**记号更正（已落实）**：$\Phi$ 的值域是 $Y/C$，故须先经自然商映射 $\widehat\pi:Y/C\to Y/M$（$C\subseteq M$ 保证良定义），
-$C'=\widehat\pi(\Phi(M))$、$T'=\widehat\pi(\Phi(T))$、$\Phi'(y+M)=\widehat\pi(\Phi(y))+C'$。这让良定义证明完全透明。
+三条都已是 Lean 定理：`PRec.exists_sigma`（$\sigma$ 存在且逐点校正，登记"差异：无"）、
+两次 `exists_lift_of_range_le`（$\gamma,\beta$ 的提升）、`PRecursionLift.lift_admissible`（构造步，登记"差异：无"）。
 
-**下一轮补证所需对象清单（专家给出）**：$\Phi$ 的定义域/值域；$M$ 的定义与 $C\subseteq M$ 的证明；$\widehat\pi$；
-$C'$、$T'$ 的像定义；$\Phi'$ 的商映射定义；**$\sigma$ 的定义域、值域与定义方程**（最重要）；区间引理的确切陈述与证明；
-提升子空间可行性的证明。
+**请复核**：$\dim U\le\dim T+\dim U'$ 的论证（$\sigma(u)\in M$ 与 $M$ 的补空间选择）是否就是你所要求的"显式构造"；
+若是，D.1 的递归等式即可视为闭合（纸面 + Lean 三段），我们把它的等级升为 `[已证] + [Lean-conditional]`。
