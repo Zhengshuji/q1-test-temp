@@ -90,3 +90,21 @@ $(J+\operatorname{range}M^*)^\perp=J^\perp\cap\ker M$ 与有限维对偶的维�
 
 **结论**：纸面形式（含 3962/3962 的判据核验）成立；Lean 化需要一个小的对偶搬运层，
 列为本条唯一的待办（这也是它目前只能记 **L2** 而不能记 L4 的原因）。
+
+## (P) 版 Lean：本轮 API 勘查结果（2026-11-07）
+
+按专家的四引理路线逐条勘查 Mathlib 现有 API：
+
+| 引理 | Mathlib 里有什么 | 还缺什么 |
+|---|---|---|
+| L1 和的零化子 | `Submodule.dualCoannihilator`、`Submodule.mem_dualCoannihilator`（$x\in\Phi^{\circ}\iff\forall\varphi\in\Phi,\varphi x=0$）、Galois 连接 `le_dualAnnihilator_iff_le_dualCoannihilator` | 需要 `dualCoannihilator_sup_eq`（和的零化子 = 交）——**未找到**，须自写（`ext` + `simp`，容易）|
+| L2 $\operatorname{Ann}(\operatorname{range}M^\vee)=\ker M$ | （←）方向平凡 | （→）方向需要**对偶分离点**：$y\ne0\Rightarrow\exists\varphi,\varphi y\ne0$。可用 `Module.Dual.evalEquiv`（有限维双对偶同构）导出 |
+| L3 $\operatorname{Ann}(H)=0\iff H=\top$ | 只有 $\operatorname{dualAnnihilator}$ 方向的维数恒等式 `Subspace.finrank_add_finrank_dualAnnihilator_eq` | **缺** $\operatorname{dualCoannihilator}$ 方向的维数恒等式；也**缺**双零化子恒等式 `dualAnnihilator_dualCoannihilator`（已 grep 确认不存在）|
+| L4 合并 | — | 依赖 L1–L3 |
+
+**结论**：L1 可立即写；L2 需要 `Dual.evalEquiv`；L3 需要自建"有限维下 $\operatorname{Ann}(H)=0\iff H=\top$"——
+经由 `Dual.evalEquiv` 把 $H\le E^*$ 送到 $E^*$ 的**双**零化子，再用已有的
+`finrank_add_finrank_dualAnnihilator_eq`。这是**一条可完成的路线**，但需要先把 `evalEquiv` 的 API 摸清，
+预计 1–2 次会话。
+
+因此 B.4 仍记 **M3/F1**，未升级。

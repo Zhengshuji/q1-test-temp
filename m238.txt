@@ -1,0 +1,13 @@
+整理：B.4 的 Lean 化 API 勘查（未完成，路线已定）
+
+- 按专家四引理路线逐条核查 Mathlib：
+  * **有**：`Submodule.dualCoannihilator`、`mem_dualCoannihilator`（$x\\in\\Phi^{\\circ}\\iff\\forall\\varphi\\in\\Phi,\\varphi x=0$）、
+    Galois 连接 `le_dualAnnihilator_iff_le_dualCoannihilator`
+  * **无**（已 grep 确认）：`dualCoannihilator_sup_eq`（和的零化子）、
+    `dualAnnihilator_dualCoannihilator`（双零化子恒等式）、$\\operatorname{dualCoannihilator}$ 方向的维数恒等式
+  * 只有 $\\operatorname{dualAnnihilator}$ 方向有 `Subspace.finrank_add_finrank_dualAnnihilator_eq`
+- 路线（写进卷宗）：L1 自写（`ext`+`simp`）；L2 用 `Module.Dual.evalEquiv` 做对偶分离点；
+  L3 经 `evalEquiv` 把 $H\\le E^*$ 送到双零化子，再用已有的维数恒等式
+- 估算 1–2 次会话；B.4 仍记 **M3/F1**，未升级（不把辅助引理当内核）
+- 本轮两次尝试（含编译）已中止并删除半成品，只在卷宗留勘查结论
+- 门：audit_layout 0、audit_proof_map 0
