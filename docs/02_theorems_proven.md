@@ -144,6 +144,7 @@ $$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.4/](../proof/B.4/README.md)。
 
 *约定*：本项目用**行约定**，故正确形式是**右**特征向量（见卷宗的「约定与核验」一节）；对偶写法（$A^{\mathsf T}$）与铅笔秩降**不等价**——精确核验 3962 例，对偶写法有 117 个反例。`B4FullSpace` 的现有内核编码的是对偶写法，**不再算作本条内核**。**等级**：[已证]。
+*论文写法（专家建议）*：设 $\mathcal V=\mathbb C^n$、$K=\ker[C;CA]$，则全空间铅笔的列秩恒为 $n$ $\iff$$\ker(A-\lambda I)\cap K=\{0\}$ 对一切 $\lambda$，即 $A$ 的右特征向量都不在 $K$ 里。`B4FullSpace` 的原内核作为**独立辅助引理**保留（对偶形式的零化子恒等式），不再计入本条覆盖。
 
 
 ---
@@ -552,7 +553,7 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/D.1/](../proof/D.1/README.md)。
 
-**[需额外假设 → 已按意见补全，待复核]** —— 命题一节已写出 $\Phi$、$\mathcal F$、$P$ 的精确定义与 $\mathcal F=\varnothing\Rightarrow P=+\infty$；纸面证明已补 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$）、逐可行 $U$ 的下界证明、递归两半与空族一致性。详见卷宗的「专家复核意见」一节。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
+**[需额外假设 → 下界已复核成立；递归 $(\le)$ 半未闭合]** —— 命题一节已写出 $\Phi$、$\mathcal F$、$P$ 的精确定义与 $\mathcal F=\varnothing\Rightarrow P=+\infty$；纸面证明已补 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$）、逐可行 $U$ 的下界证明、递归两半与空族一致性。详见卷宗的「专家复核意见」一节。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 **等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
 **等级**：[已证]。
 **等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。

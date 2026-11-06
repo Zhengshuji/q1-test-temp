@@ -229,30 +229,31 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（有缺口 —— 已给出射影化修订与待证三引理，待复核）
+## 专家复核意见（第二轮：接受三段策略，但纤维引理必须修正）
 
-**原缺口（专家指出）**：
-1. $(\lambda I-A)x$ 对 $\lambda$ **仿射**，而 $\lambda$ 被当作 $\mathbb P^1$ 的坐标 ⟹ 在无穷远点无定义；
-2. 去掉开条件（$L_0x\ne0$、$(\alpha I-\beta A)x\ne0$）后得到的只是**可构造集**，不能直接对投影用"闭簇投影仍闭"；
-3. 单-$\lambda$ 证书（B.13e）应与一般入射定理分开。
+**修正 1：无穷远点。** $\beta=0,\alpha\ne0$ 时 $P(\alpha,0)=\alpha I$，故 $[z]=[x]$（原写 $[Ax]$ 是错的）。
 
-**修订 1：齐次化。** 把参数写成 $[\alpha:\beta]\in\mathbb P^1$，关系改为
-$$[z]=[(\alpha I-\beta A)x]\quad(\text{并排除 } z=0),$$
-即入射簇取为
-$$\mathfrak I:=\bigl\{([x],[z],[\alpha:\beta])\in\mathbb P^{n-1}\times\mathbb P^{n-1}\times\mathbb P^1:\ z\wedge(\alpha I-\beta A)x=0,\ z\ne0\bigr\}.$$
-在仿射图 $\beta\ne0$ 上（取 $\beta=1$、$\lambda=\alpha$）它退化为原来那个 $\lambda$-族；在 $\beta=0$ 上给出"无穷远"纤维 $[z]=[Ax]$。这样定义在整条 $\mathbb P^1$ 上一致。
+**修正 2：基轨迹必须分离。** 记 $P_{\alpha,\beta}=\alpha I-\beta A$、
+$$\mathcal B=\bigl\{([x],[\alpha:\beta])\in\mathbb P(\mathcal V)\times\mathbb P^1:\ P_{\alpha,\beta}x=0\bigr\}$$
+（即"$[\alpha:\beta]$ 是 $A$ 在 $\mathcal V$ 中的特征方向"）。入射簇取在 $\mathbb P(\mathcal V)\times\mathbb P(K)\times\mathbb P^1$ 上：
+$$\mathfrak I=\bigl\{([x],[z],[\alpha:\beta]):\ z\wedge P_{\alpha,\beta}x=0\bigr\}.$$
 
-**修订 2：三段式分解（按专家建议）。**
+**修正 3：纤维不是单点。** 分两层：
 
-| 引理 | 陈述（待证） |
+| 层 | 纤维 |
 |---|---|
-| **入射引理** | $\mathfrak I$ 是 $\mathbb P^{n-1}\times\mathbb P^{n-1}\times\mathbb P^1$ 中的**闭**子簇，且 $\dim\mathfrak I=\dim\mathbb P(\mathcal V)+\dim\mathbb P^1$ 的相应上界（需按 $\mathcal V$、$K$ 的维数具体算）|
-| **纤维引理** | 投影 $\pi:\mathfrak I\to\mathbb P(\mathcal V)\times\mathbb P^1$ 的纤维维数上界（对固定 $([x],[\alpha:\beta])$，$[z]$ 至多一个点）|
-| **覆盖引理** | 在**可构造像** $\pi(\mathfrak I)$ 上做维数估计（不用"闭投影"），得到"整族不可行"的充分条件 |
+| A：$([x],[\alpha:\beta])\notin\mathcal B$（$P_{\alpha,\beta}x\ne0$）| 由楔方程唯一确定 $[z]=[P_{\alpha,\beta}x]$；若 $P_{\alpha,\beta}x\notin K$ 则无点 ⟹ 维数 $\le0$ |
+| B：$([x],[\alpha:\beta])\in\mathcal B$（$P_{\alpha,\beta}x=0$）| 楔方程自动成立 ⟹ 纤维是**整个** $\mathbb P(K)$，维数 $k-1$（$k=\dim K$）|
 
-**修订 3：B.13e 独立。** 单-$\lambda$ 证书（$\dim V=\dim K$、$(\lambda_0I-A)V=K$、$V\cap K=0$）是 B.13e 的内容，
-**不并入**一般入射定理；两者在文档里各自成条。
+**修正 4：维数估计的正确形式。** 以 $v=\dim\mathcal V$：
+$$\dim\mathfrak I\ \le\ \max\{\,v,\ \dim\mathcal B+k-1\,\}.$$
+这只是**中间估计**，还不是覆盖定理。
 
-**剩余缺口（诚实记录）**：入射/纤维/覆盖三引理的**证明**尚未完成——这需要把维数计数在齐次版上重做，
-并处理 $z\ne0$ 与 $x\in\mathcal V$ 的开条件。当前状态：**有缺口**（修订方向已定，证明待补）。
+**待证引理 B.13a（专家给定的三段式）**：
+1. $\mathfrak I$ 在 $\mathbb P(\mathcal V)\times\mathbb P(K)\times\mathbb P^1$ 中**闭**；
+2. $\mathcal B$ 之外，投影 $\mathfrak I\to\mathbb P(\mathcal V)\times\mathbb P^1$ 的纤维维数 $\le0$；
+3. $\mathcal B$ 之上，纤维维数 $\le k-1$。
 
+**状态**：三段策略被接受；上面 1–3 的**证明**仍未写出 ⟹ 本条保持"有缺口"，但构造与估计已按专家意见改正。
+
+**下一轮优先级（专家建议）**：先做 **B.13a**（入射构造已足够精确，可独立给一个干净的代数几何证明）。

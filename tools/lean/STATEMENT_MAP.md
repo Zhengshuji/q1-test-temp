@@ -258,7 +258,7 @@
 
 
 
-### B4FullSpace.lean —— B.4（V = C^n 时的 (5b) 判据）
+### B4FullSpace.lean —— 独立辅助引理：对偶形式的零化子恒等式（**不作为 B.4 的覆盖**）
 
 
 

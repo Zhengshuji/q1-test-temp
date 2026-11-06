@@ -18,8 +18,11 @@ $$P(A,B,S):=\begin{cases}\min\{\dim U:\ U\in\mathcal F(A,B,S)\}, & \mathcal F(A,
 $$P(A,B,S)\ \ge\ \dim S+\dim\frac{AS+S+B}{S+B}.$$
 
 **D.1（b）〔原 D.2〕（一步递归）** 记 $M:=T+C$、$\pi:Y\twoheadrightarrow Y/M$、
-$C':=\pi\Phi(M)\le Y/M$、$T':=\pi\Phi(T)$，并定义
-$$\Phi':Y/M\longrightarrow \frac{Y/M}{C'},\qquad \Phi'(y+M):=\Phi(y)+C'\quad(\text{取任一 lift } y).$$
+$C':=\widehat\pi(\Phi(M))\le Y/M$、$T':=\widehat\pi(\Phi(T))$（$\widehat\pi:Y/C\to Y/M$ 为自然商映射），并定义
+注意 $\Phi$ 的值域是 $Y/C$（$C\subseteq M$），故先用**自然商映射** $\widehat\pi:Y/C\to Y/M$（$\widehat\pi(y+C)=y+M$，
+良定义正因 $C\subseteq M$）把像搬到 $Y/M$：
+$$C':=\widehat\pi\bigl(\Phi(M)\bigr),\qquad T':=\widehat\pi\bigl(\Phi(T)\bigr),\qquad
+\Phi'(y+M):=\widehat\pi\bigl(\Phi(y)\bigr)+C'\quad(\text{取任一 lift } y).$$
 则
 1. $\Phi'$ **良定义**：若 $y'-y=m\in M$，则 $\Phi(y')=\Phi(y)+\Phi(m)$，而 $\Phi(m)\in\pi^{-1}(C')$，故在 $C'$ 的商里相同；
 2. $\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T')$，其中 $\mathcal P$ 与 $P$ 同构造成（把 $C$ 取自变量的商）。
@@ -79,7 +82,7 @@ $\frac{Y/M}{C'}$ 中的类为零。因此 $\Phi'(y'+M)=\Phi'(y+M)$。$\square$
 
 于是 $\dim U=\dim(U\cap M)+\dim\pi(U)\ge\dim T+\mathcal P(Y/M,C',\Phi',T')$，对 $U$ 取最小即得 $({\ge})$。
 
-**2.3 $({\le})$ 半。** 设 $U'\le Y/M$ 对商问题可行。取 $U:=\pi^{-1}(U')$，则 $U\supseteq M\supseteq T$ 且 $\dim U=\dim U'+\dim M$。
+**2.3 $({\le})$ 半（专家未接受：$\sigma$ 的构造尚未给出显式方程，故本半仍是待证）。** 设 $U'\le Y/M$ 对商问题可行。取 $U:=\pi^{-1}(U')$，则 $U\supseteq M\supseteq T$ 且 $\dim U=\dim U'+\dim M$。
 需要证 $\Phi(U)\subseteq(U+C)/C$：由 $\Phi'(U')\subseteq(U'+C')/C'$，存在（区间包含引理 + $M\to C'$ 的满射性）
 修正映射 $\sigma:U'\to Y$ 使 $\Phi(\sigma(u'))\in\pi^{-1}(U')+C$；把 $u\in U$ 分解为 $\sigma(\pi u)+m$（$m\in M$）并逐项验证即可。
 构造步的全部细节在支撑目录的 `algorithm.md`。$\square$
@@ -135,14 +138,17 @@ $(5a)\iff AU\subseteq U+\mathcal J\iff$（过商）$T(\pi U)\subseteq\pi U+B$ �
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（需要额外假设 —— 已按意见补全，待复核）
+## 专家复核意见（第二轮：下界成立、递归未闭合）
 
-原意见：$\Phi'$ 的良定义必须显式给出；空可行族须约定 $+\infty$；建议改用"逐可行 $U$"的证明。
+**已接受**：§1 的**逐可行 $U$ 下界证明**被判定为正确且完整（"The direct lower-bound proof in §II.2 is correct"）。
+因此 (a) 可定稿，不必等递归。
 
-本轮修订（2026-11-06）：
-1. 命题一节写出 $\Phi$、$\mathcal F$、$P$ 的精确定义，并约定 $\mathcal F=\varnothing$ 时 $P=+\infty$（明确弃用 "$P=0$"）；
-2. 纸面证明 §2.1 显式证明 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$，不是自同态），并写明 $A(\mathcal J)\not\subseteq\mathcal J$ 的教训；
-3. 下界改为**逐可行 $U$** 的证明（§1），递归给出 $(\ge)$、$(\le)$ 两半与空族一致性（§2.2–2.4）；
-4. 新增 §3 处理 (c)(e)(f)。
+**未接受**：§2.3 的**递归 $({\le})$ 半**。专家要求把 $\sigma$ 写成**显式线性代数方程**，而不是"存在修正"；
+在此之前不把递归等式当作已证定理。条目等级相应改为"$(\ge)$ 已证；$({\le})$ 待证"。
 
-请复核：§2.3 的 $\sigma$ 构造（区间包含一步）是否已足够；$(\le)$ 半仍是纸面。
+**记号更正（已落实）**：$\Phi$ 的值域是 $Y/C$，故须先经自然商映射 $\widehat\pi:Y/C\to Y/M$（$C\subseteq M$ 保证良定义），
+$C'=\widehat\pi(\Phi(M))$、$T'=\widehat\pi(\Phi(T))$、$\Phi'(y+M)=\widehat\pi(\Phi(y))+C'$。这让良定义证明完全透明。
+
+**下一轮补证所需对象清单（专家给出）**：$\Phi$ 的定义域/值域；$M$ 的定义与 $C\subseteq M$ 的证明；$\widehat\pi$；
+$C'$、$T'$ 的像定义；$\Phi'$ 的商映射定义；**$\sigma$ 的定义域、值域与定义方程**（最重要）；区间引理的确切陈述与证明；
+提升子空间可行性的证明。

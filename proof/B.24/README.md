@@ -71,8 +71,10 @@ $\Phi$ 的良定义只需 (5a)，**不需要** $L$ 行满秩；$\Phi(w)=K_1w$ �
 2. 由 B.24，偏算子 $\Phi:W=\mathcal LV\to\mathbb C^q$ 良定义（只需 $(5a)$），且 $\Phi=K_1|_W$（因 $Bx=0$ 对 $x\in V$ 成立）。
 
 因此
-$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne w\in W:\ \Phi(w)=K_1w\in\mathbb C\,w,}$$
-即 **$K_1$ 在 $W$ 里有一个特征向量**。等价地：$\Phi$ 作为 $W$ 上的（部分）算子在 $\mathbb C$ 上有特征值。
+$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne w\in W:\ \Phi(w)\in\mathbb C\,w\ (\text{即 } \mathcal E_\Phi\ne\varnothing),}$$
+其中 $\mathcal E_\Phi:=\{[w]\in\mathbb P(W):\ \Phi(w)\in\mathbb C w\}$；于是
+$$(5b)\iff\mathcal E_\Phi=\varnothing .$$
+注意 $\Phi:W\to\mathbb C^q$ **不是** $W$ 上的自同态，故不能称"$W$ 上的算子"；恰当的措辞是**部分特征向量条件**（partial eigenvector condition）。若引入扩张 $K_1$ 则 $\Phi(w)=K_1w\ (w\in W)$，但结论**不依赖**扩张的选法。
 
 **与商铅笔的关系**：设 $\overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z$。则在 $(5a)$ 下有
 $$(5b)\iff\ker\overline N_{\mathcal Z}(\lambda)=0\ \ \forall\lambda .$$
