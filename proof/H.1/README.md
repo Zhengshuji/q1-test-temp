@@ -47,6 +47,17 @@ $\operatorname{rank}[C;L_0]=p+r_0$ 且 $V$ 无特征向量。
 **等级**：[已证-纸面] $+$ [精确验证 40/40] $+$ **[Lean]**（`D0Boundary.d0_forall` = 本条陈述的 $\forall\lambda$ 版；
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
+| 精确验证 | [精确验证 18 个 $Z$] |
+
 ## 支撑目录
 
 [quotient_equivalence/](../quotient_equivalence/README.md)、[h2_dim_arithmetic/](../h2_dim_arithmetic/README.md)、[d0_boundary/](../d0_boundary/README.md)

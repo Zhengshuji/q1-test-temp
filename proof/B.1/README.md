@@ -25,6 +25,17 @@
 **等级**：[已证] $+$ **[Lean]**（`PencilEquivalence.pencil_rank_forall` = 本条原句；逐 $\lambda$ 版 `pencil_rank_eq`；核心恒等式 `finrank_sup_eq_add_quotient`：$\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$。$\operatorname{rank}$ 用 $\dim$ 行空间写，依据 `AlphaBridge.alpha_matrix_rank_row`）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
+| 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
+
 ## 支撑目录
 
 [pencil_equivalence/](../pencil_equivalence/README.md)

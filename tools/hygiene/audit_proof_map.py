@@ -26,7 +26,7 @@ BASE = os.path.join('tools', 'hygiene', 'proof_dossier_baseline.txt')
 LINK_RE = re.compile(r'\[([A-Za-z0-9_.\-]+)/\]\(')
 MAIN_RE = re.compile(r'^###\s+([A-K]\.\d+[a-z]?)\s+·')
 DOSSIER_RE = re.compile(r'^[A-K]\.\d+[a-z]?$')
-SECTIONS = ['## 命题', '## 纸面证明', '## Lean', '## 精确验证', '## 状态与历史']
+SECTIONS = ['## 命题', '## 纸面证明', '## Lean', '## 精确验证', '## 验证状态', '## 状态与历史']
 
 
 def main():

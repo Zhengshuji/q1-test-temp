@@ -39,8 +39,42 @@ $$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
 *等级*：**[已证-纸面]**（初等；专家 2026-11-05 §Q3 确认此半正确）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | **无 Lean** —— 纯纸面证明（原因见 `## Lean` 一节） |
+| 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
+
 ## 支撑目录
 
 [5a_archive/](../5a_archive/README.md)、[5b_upper_bound/](../5b_upper_bound/README.md)
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
+
+## 附录：铅笔的 Smith 判据（原 docs/02 附录 A）
+
+## J. 固定 $U$ 的谱判据 = 行列式因子（Smith 形）
+
+**命题**：$Q(\lambda)$ 为 $a\times b$ 多项式矩阵，$a\ge b$，$\operatorname{rank}_{\mathbb Q(\lambda)}Q=b$。则
+$$\operatorname{rank}Q(\lambda)=b\quad\forall\lambda\in\mathbb C
+\iff\Delta_b(\lambda):=\gcd\{\text{全部 } b\times b \text{ 极大子式}\}\in\mathbb Q^\times,$$
+且 $\Delta_b=d_1d_2\cdots d_b$（Smith 不变因子之积）。
+
+*证明*：$\operatorname{rank}Q(\lambda_0)<b$ $\iff$ 全部 $b\times b$ 子式在 $\lambda_0$ 为零 $\iff$ $\Delta_b(\lambda_0)=0$；
+$\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b$ 与不变因子的关系是 Smith 标准形的标准性质。$\square$
+
+**等级**：[已证-纸面]；实现与"枚举极大子式"路径在 84 个随机矩阵 + 86 个真实铅笔（R17 $q=3,2$、c282 $q=4$、第二实例 $q=2$，含 $q\ne t$ 的矩形情形）上 **0 不一致**，等级 [精确验证]。
+**位置**：[tools/verification/poly_smith.py](../../tools/verification/poly_smith.py)、[verify_smith.py](../../tools/verification/verify_smith.py)。
+
+**复杂度（只对精确算术模型成立）**：Smith 形可在 $\mathrm{poly}(a,b,\deg)$ 内算出，故**固定 $U$ 时谱判据是多项式时间**。三点限定：
+(i) 需要系数可有效表示（本项目用 $\mathbb Q$，输入即有理数）；
+(ii) 界里含系数增长项；
+(iii) 这**只覆盖固定 $U$**——$\exists U$（Grassmannian 上的搜索）仍未知，那才是 $q1$ 本体。
+引文：Kaltofen–Krishnamoorthy–Saunders (1987) 的并行 Hermite/Smith 算法；Storjohann–Labahn (1997) 的多项式矩阵 Smith 形 Las Vegas 算法。
+
+---

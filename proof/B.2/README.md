@@ -31,6 +31,17 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 **等级**：[已证] $+$ **[Lean-conditional]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` + `exists_left_eigen_of_not_cyclic` = **双向**；`CyclicStructural.b5_five_b_fails_imp_not_cyclic` = **$(5b)$ 秩降 $\Rightarrow$ $v_W$ 不循环**（经 `ProjW` 的桥梁与 `exists_functional_of_rank_drop`））。**双向都已 Lean**：`b5_five_b_fails_imp_not_cyclic`（$(5b)$ 失败 $\Rightarrow$ 不循环）$+$ `b5_converse`（不循环 $\Rightarrow$ 存在 $\lambda$ 使秩降）。"循环"写成 $\operatorname{span}\{T_W^kv_W\}=W$，秩形式由 $\alpha$ 桥翻译）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
+| 精确验证 | [精确验证 35/35] |
+
 ## 支撑目录
 
 [top_layer_observability/](../top_layer_observability/README.md)、[xw_decomposition/](../xw_decomposition/README.md)、[cyclic_vector_criterion/](../cyclic_vector_criterion/README.md)、[controllability_equivalence/](../controllability_equivalence/README.md)

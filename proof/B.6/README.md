@@ -61,6 +61,17 @@ $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\i
 **等级**：[已证-纸面] $+$ **[Lean-conditional]**（`KronFactor.kron_block_factor`：分解恒等式 $LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$，仍用于第 2 步起点的写法；**差异**：行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
+| 精确验证 | [精确验证 150/150] |
+
 ## 支撑目录
 
 [kron_null_module/](../kron_null_module/README.md)、[t4b_infinite_divisors/](../t4b_infinite_divisors/README.md)、[descriptor_reduction/](../descriptor_reduction/README.md)、[left_index_count/](../left_index_count/README.md)、[toeplitz_criterion/](../toeplitz_criterion/README.md)

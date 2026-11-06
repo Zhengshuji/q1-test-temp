@@ -45,6 +45,17 @@ $$h\ge q+r_1\ \Longrightarrow\ (5b)\ \text{失败}.$$
 * `tools/verification/equality_case.py`、`equality_search.py`（等号层扫描）
 * `tools/verification/b22_equality_obstruction.py`（早期实现，太慢已弃用）
 
+
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | 已复核 —— `19_spectral_pair_and_class_I-answer.md`（等号障碍复核） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
+| 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
+
 ## 状态与历史
 
 经专家复核（2026-11-05）：证明正确；标 `[Lean-conditional]` 而非 `[Lean]`，因为矩阵实例化是纸面。

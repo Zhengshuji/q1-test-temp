@@ -89,6 +89,24 @@ $$\boxed{q_{\min}=n-p .}$$
 * `tools/verification/p1_general_r.py`：$p=1$ 时任意 $r$ 的 597/593/589 个候选全部失败
 * `tools/verification/controlled_profile.py`：控制变量族里 $\rho=1$ 例给出 $q_{\min}=4=n-p$
 
+
+
+## WSL 侧内核（同步前仅机器可复核）
+
+下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
+但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
+
+* `B31_32_33.lean`、`B27.lean`（已在 Windows 侧登记）
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | 已复核 —— `20_class_I_theorem-answer.md`、`21_delta_feasibility-answer.md`（终端唯一区 / Class I 定理复核） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
+| 精确验证 | [精确验证 2454/2454] |
+
 ## 状态与历史
 
 经专家复核（2026-11-05）："终端唯一区"建议提为主定理；(a) 分部（原 B.27）单独复核过。

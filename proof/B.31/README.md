@@ -34,6 +34,24 @@ $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$ ✓、$(5b)$ ✓）
 * `tools/verification/two_stage.py`：3400 个可容许候选，几何筛选后 1905，**0 个被筛掉却可行**（等价于本命题无反例）
 * `tools/verification/delta_fixed.py`：按修正后的 $\delta=h-(q+p)$ 分层重扫
 
+
+
+## WSL 侧内核（同步前仅机器可复核）
+
+下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
+但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
+
+* `B31_32_33.lean`（已在 Windows 侧登记）
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | 已复核 —— `21_delta_feasibility-answer.md`（"B.31 is correct"，并可观测性假设逐一确认） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
+| 精确验证 | [精确验证] |
+
 ## 状态与历史
 
 经专家复核（2026-11-05）：正确；$q+p<n$ 在 $\delta=0$ 支是本质的。

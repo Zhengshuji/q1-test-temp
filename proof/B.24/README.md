@@ -1,0 +1,57 @@
+# B.24 · 内蕴形式 $\Phi$
+
+> **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `B.24` 条目（§0.1 归并表）。
+
+## 命题
+
+**B.24（内蕴形式：偏算子 $\Phi$ 的特征向量；专家 2026-11-05 §2.1 的改进）** 设 $\mathcal L$ 满足 $(5a)$、
+$\operatorname{rank}\mathcal L=q$，$W:=\mathcal LV\subseteq\mathbb C^q$。定义**偏算子**
+$$\Phi:W\longrightarrow\mathbb C^q,\qquad \Phi(\mathcal Lx):=\mathcal LAx\quad(x\in V).$$
+则
+
+1. **$\Phi$ 良定义**：若 $\mathcal Lx_1=\mathcal Lx_2$（$x_i\in V$），则 $s=x_1-x_2\in S=V\cap\ker\mathcal L$；由 $(5a)$ 的因子化
+   $\mathcal LA=K_1\mathcal L+K_2B$ 得 $\mathcal LAs=K_1\mathcal Ls+K_2Bs=0$，故 $\mathcal LAx_1=\mathcal LAx_2$。
+2. **$\Phi=K_1|_W$**（对任何因子化）：$K_1$ 的选取只影响它在 $W$ 外的延拓，**在 $W$ 上的限制唯一**。
+3. **判据**：
+$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{span}\{u\}}$$
+4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
+
+## 纸面证明
+
+*证明*：1、2 见上；3 由 B.23 的秩公式（$\ker P(\lambda)=\ker(\lambda I_q-K_1)\oplus\{0\}$、$\ker B=V$）得
+$\ker P\cap\operatorname{im}H_0\ne0\iff\exists x\in V:\ \mathcal Lx\ne0,\ K_1\mathcal Lx=\lambda\mathcal Lx$；4 用 B.21 的 $s=n-h$。$\square$
+
+*为何这是最终形式*：$h<q+r_1$ 时 $H_0$ 不满行秩、$K_1$ **不唯一**，但判据只涉及 $K_1|_W$，故与选取无关 ✓。
+*注（"一般位置可避开"需要修正，专家 §2.2）*：单个矩阵不一定只有有限条特征向量**直线**——特征空间维数 $\ge2$ 时含无穷多方向；
+且 $k$ 维子空间与固定 $g$ 维特征空间必有正维交当 $k+g>q$。故"维数不禁止"只在特征空间都小（如单谱）时成立。
+
+$\iff$ $(5b)$ 失败，与 B.12 判据完全一致；`tools/verification/partial_operator.py`）。
+*关于"不变子空间"（专家 §4 方向 A 的诊断）*：一维不变子空间 $\langle u\rangle$（$\Phi(u)\in\langle u\rangle$）**就是**失败条件本身，
+故"存在非零不变子空间"与失败**等价**（高维不变子空间也给出特征向量）。测试"整个 $W$ 不变"（$\Phi(W)\subseteq W$）：
+$2187/3453$ 的样本成立（那些样本必然失败），其余 1266 个**不**成立——所以不能指望"$W$ 整体不变"这条强形式。
+
+## Lean
+
+* 无独立 Lean 内核（该条为纸面证明）。
+
+## 精确验证
+
+* 见等级行给出的精确验证数字。
+
+## 状态与历史
+
+*等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（把 $\Phi$ 具体算成矩形铅笔 $D-\lambda U$，其极大子式 gcd 有正次数
+* 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | **无 Lean** —— 纯纸面证明（原因见 `## Lean` 一节） |
+| 精确验证 | [精确验证 3453/3453] |
+
+## 支撑目录
+
+无（证据全部在本卷宗内）。

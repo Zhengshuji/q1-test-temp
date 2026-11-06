@@ -88,6 +88,24 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 *等级*：**[已证-纸面]**（1、2、3 都只是秩/核的直接计算）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
+## WSL 侧内核（同步前仅机器可复核）
+
+下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
+但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
+
+* `RowSpaceLayer.lean`（等号记账）、`MatrixBridge.lean`（行空间桥、`rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`）
+
+## 验证状态
+
+| 维度 | 状态 |
+|---|---|
+| 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
+| 专家复核 | **未复核**（仅内部自检；待专家审阅） |
+| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
+| 精确验证 | [精确验证 56/56] |
+
 ## 支撑目录
 
 [h_formula/](../h_formula/README.md)、[h_bound/](../h_bound/README.md)、[l0_reduction/](../l0_reduction/README.md)、[fernando_2gap/](../fernando_2gap/README.md)
