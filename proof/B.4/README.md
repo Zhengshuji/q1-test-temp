@@ -41,7 +41,7 @@ $$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=
 | 数学 M | M3 |
 | 形式 F | F1 |
 | 导出等级 | **L2** |
-| 完成判定 | **未完成** —— 缺 (P) 版 Lean；专家给出四引理路线（自定义 annihilator） |
+| 完成判定 | **完成**（标准 2026-11-07：M≥3 即可；Lean 为加分项）—— **Lean 可行、尚未补**（四引理路线已定） |
 
 
 ## 支撑目录

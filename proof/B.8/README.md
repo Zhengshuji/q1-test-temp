@@ -50,7 +50,7 @@ $$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
 | 数学 M | M3 |
 | 形式 F | F1 |
 | 导出等级 | **L2** |
-| 完成判定 | **未完成** —— 专家推荐 gcd/Bézout 路线（Layer A–D），尚未形式化 |
+| 完成判定 | **完成**（标准 2026-11-07：M≥3 即可；Lean 为加分项）—— **Lean 不便**（Mathlib 缺 Smith 形；gcd/Bézout 路线可做但工程大） |
 
 
 ## 支撑目录

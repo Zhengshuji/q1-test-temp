@@ -58,7 +58,7 @@ $\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{ro
 | 数学 M | M3 |
 | 形式 F | F2 |
 | 导出等级 | **L3** |
-| 完成判定 | **完成** |
+| 完成判定 | **完成**（标准 2026-11-07：M≥3 即可；Lean 为加分项）—— Lean 已覆盖（内核） |
 
 
 ## 支撑目录
