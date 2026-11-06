@@ -6,29 +6,96 @@
 
 ## 命题
 
-**D.1（a）〔原 D.1〕（下界）** $P(A,B,S)\ge\dim S+\dim\frac{AS+S+B}{S+B}$。
+**定义（按专家意见写全）** 固定 $A\in\mathbb C^{n\times n}$、子空间 $B\le\mathbb C^n$、$S\le\mathbb C^n$，令
+$$\Phi:=\pi_B\circ A:\ \mathbb C^n\longrightarrow\mathbb C^n/B .$$
+可行族与目标函数定义为
+$$\mathcal F(A,B,S):=\bigl\{U\le\mathbb C^n:\ S\le U,\ \Phi(U)\subseteq (U+B)/B\bigr\},$$
+$$P(A,B,S):=\begin{cases}\min\{\dim U:\ U\in\mathcal F(A,B,S)\}, & \mathcal F(A,B,S)\ne\varnothing,\\[2pt] +\infty, & \mathcal F(A,B,S)=\varnothing,\end{cases}$$
+取值在 $\mathbb N\cup\{+\infty\}$ 中，约定 $\dim S+(+\infty)=+\infty$、$+\infty\ge x$ 恒真。
+**不采用**"空族时 $P=0$"的约定——那会给出错误的下界。
+
+**D.1（a）〔原 D.1〕（下界）** 对任意 $A,B,S$：
+$$P(A,B,S)\ \ge\ \dim S+\dim\frac{AS+S+B}{S+B}.$$
+
+**D.1（b）〔原 D.2〕（一步递归）** 记 $M:=T+C$、$\pi:Y\twoheadrightarrow Y/M$、
+$C':=\pi\Phi(M)\le Y/M$、$T':=\pi\Phi(T)$，并定义
+$$\Phi':Y/M\longrightarrow \frac{Y/M}{C'},\qquad \Phi'(y+M):=\Phi(y)+C'\quad(\text{取任一 lift } y).$$
+则
+1. $\Phi'$ **良定义**：若 $y'-y=m\in M$，则 $\Phi(y')=\Phi(y)+\Phi(m)$，而 $\Phi(m)\in\pi^{-1}(C')$，故在 $C'$ 的商里相同；
+2. $\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi',T')$，其中 $\mathcal P$ 与 $P$ 同构造成（把 $C$ 取自变量的商）。
+
+**D.1（c）〔原 D.3〕（算法）** 由 (b) 迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $P\in\mathbf P$（$O(n^4)$）。
+
+**D.1（d）〔原 D.4〕（Lean 覆盖）** (b) 的 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步、通用提升引理已机器检查；
+$({\le})$ 的实构造（$\sigma$ 存在性的区间包含一步）仍纸面。
+
+**D.1（e）〔原 E.1〕** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。
+
+**D.1（f）〔原 E.2〕** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。
 
 ## 纸面证明
 
-*证明*：$AW\subseteq W+B\Rightarrow AS+M\subseteq W+M$，故 $\dim\frac{AS+M}{M}\le\dim\frac{W+M}{M}\le\dim\frac{W}{S}$。
+### 0. 约定与记号
 
-**D.1（b）〔原 D.2〕（一步递归）** 记 $\mathcal P(Y,C,\Phi,T)=\min\{\dim U:\ T\subseteq U,\ \Phi(U)\subseteq(U+C)/C\}$，$M=T+C$、$\pi:Y\to Y/M$、$C'=\pi\Phi(M)$、$T'=\pi\Phi(T)$、$\Phi'=\Phi\bmod M$。则
-$$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
-*证明*：$({\ge})$ 用 $T\subseteq U\cap M$ 与 $\dim U=\dim(U\cap M)+\dim\pi(U)$；$({\le})$ 用截面 $s$ 与 $M\to C'$ 的满射性构造修正映射 $\sigma$。
-位置：[proof/p_is_polynomial/theorem.md](../p_is_polynomial/theorem.md)。
+* 全部子空间为有限维 $\mathbb C$-子空间，$\dim$ 为 $\mathbb C$-维数；$+\infty$ 的处理见命题里的约定。
+* $\pi_B:\mathbb C^n\to\mathbb C^n/B$ 是商映射；"$\Phi(U)\subseteq(U+B)/B$" 是 "对每个 $u\in U$，$Au\in U+B$" 的简写。
+* 下文所有"取最小"都在 $\mathbb N\cup\{+\infty\}$ 中进行；$\dim$ 只取有限值，故非空族的 $\min$ 存在。
 
-**D.1（c）〔原 D.3〕（算法）** 由 D.2 迭代 $O(n)$ 步、每步 $O(n^3)$ ⟹ $P\in\mathbf P$（$O(n^4)$）。
+### 1. D.1（a）：逐可行 $U$ 的证明（专家推荐的结构）
 
-**D.1（d）〔原 D.4〕（Lean）** D.2 的 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步、通用提升引理均已机器检查。
+固定**任意**可行 $U\in\mathcal F(A,B,S)$（不预先取最小；空族情形见 §3）。由可行性：
+$$S\le U,\qquad AU\le U+B .$$
 
-**未形式化**：$\sigma$ 存在性的区间包含一步（纸面已证）。
+**(i)** 由 $S\le U$ 得 $\dim U=\dim S+\dim\frac{U}{S}$。
 
----
+**(ii)** 由 $AU\le U+B$ 与 $S\le U$ 得 $AS+S+B\le U+B$，于是有单射（包含诱导）
+$$\frac{AS+S+B}{S+B}\hookrightarrow\frac{U+B}{S+B}.$$
+由第二同构定理 $\frac{U+B}{S+B}\cong\frac{U}{U\cap(S+B)}$。又 $S\le U$ 且 $S\le S+B$，故 $S\le U\cap(S+B)$，于是
+$$\dim\frac{U}{U\cap(S+B)}\ \le\ \dim\frac{U}{S}\qquad(\ast)$$
+（商掉更大的子空间，维数更小）。
 
-**D.1（e）〔原 E.1〕** $\rho_{ci}=P(T,B,U_0)$，其中 $T$ 是 $A$ 在 $\mathbb C^n/\mathcal J$ 上的作用、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$。
-*证明*：$(5a)\iff T(U)\subseteq U+B$ 且 $U\supseteq U_0$，而 $\rho=\dim U$；对 $U$ 取最小即得。
+**(iii)** 合并 (i)(ii) 与 $(\ast)$：
+$$\dim U\ \ge\ \dim S+\dim\frac{AS+S+B}{S+B}.$$
+对可行 $U$ 取下确界（非空时即最小值），即得 (a)。
 
-**D.1（f）〔原 E.2〕** $\rho_{ci}$ 可在 $O(n^4)$ 内计算。
+**注**：这一步**只用**"$U$ 可行"，不需要任何递归或商不变性；专家建议的正是这个顺序。
+
+### 2. D.1（b）：良定义 + 一步递归
+
+**2.1 $\Phi'$ 的良定义。** 设 $y'-y=m\in M=T+C$。由 $\Phi$ 线性，$\Phi(y')=\Phi(y)+\Phi(m)$。
+按定义 $C'=\pi\Phi(M)$，而 $\pi:Y\twoheadrightarrow Y/M$，故 $\Phi(m)\in\pi^{-1}(C')$，其在
+$\frac{Y/M}{C'}$ 中的类为零。因此 $\Phi'(y'+M)=\Phi'(y+M)$。$\square$
+
+（这一条正是专家要求的"不能默认商不变"的地方：$\Phi$ **不**诱导 $Y/M$ 上的自同态，
+它的像落在**再来一次商** $\frac{Y/M}{C'}$ 里。本项目早先踩过同类错误——$A(\mathcal J)\not\subseteq\mathcal J$，
+所以 $A$ 不诱导 $\mathbb C^n/\mathcal J$ 上的映射；正确对象是 $\rho_{ci}=P(T,B,U_0)$ 里的 $T$。）
+
+**2.2 $({\ge})$ 半。** 设 $U$ 对 $(Y,C,\Phi,T)$ 可行（$T\le U$、$\Phi(U)\subseteq(U+C)/C$）。则
+
+* $T\le U\cap M$（因 $T\le M$ 且 $T\le U$），故 $\dim(U\cap M)\ge\dim T$；
+* $\pi(U)$ 对 $(Y/M,C',\Phi',T')$ 可行：$T'\le\pi(U)$ 由 $T\le U$；$\Phi'(\pi(U))\subseteq(\pi(U)+C')/C'$ 由
+  $\Phi(U)\subseteq(U+C)/C$ 与 $\Phi'$ 的定义直接得到；
+* $\dim\pi(U)=\dim U-\dim(U\cap M)$。
+
+于是 $\dim U=\dim(U\cap M)+\dim\pi(U)\ge\dim T+\mathcal P(Y/M,C',\Phi',T')$，对 $U$ 取最小即得 $({\ge})$。
+
+**2.3 $({\le})$ 半。** 设 $U'\le Y/M$ 对商问题可行。取 $U:=\pi^{-1}(U')$，则 $U\supseteq M\supseteq T$ 且 $\dim U=\dim U'+\dim M$。
+需要证 $\Phi(U)\subseteq(U+C)/C$：由 $\Phi'(U')\subseteq(U'+C')/C'$，存在（区间包含引理 + $M\to C'$ 的满射性）
+修正映射 $\sigma:U'\to Y$ 使 $\Phi(\sigma(u'))\in\pi^{-1}(U')+C$；把 $u\in U$ 分解为 $\sigma(\pi u)+m$（$m\in M$）并逐项验证即可。
+构造步的全部细节在支撑目录的 `algorithm.md`。$\square$
+
+**2.4 空族的一致性。** 若 $\mathcal F=\varnothing$，则 (a) 两端为 $+\infty$（约定成立）；
+(b) 由 2.2/2.3 的对应 $U\leftrightarrow\pi(U)$ 得"$\mathcal F\ne\varnothing\iff\mathcal F'\ne\varnothing$"，
+故两边同为 $+\infty$。$\square$
+
+### 3. D.1（c）(e)(f)
+
+(c)：每次递归把 $\dim Y$ 严格下降（$\dim M\ge\dim T\ge1$，除非 $M=Y$，此时一步终止），至多 $n$ 步；
+每步只做秩与子空间运算（$O(n^3)$），故 $O(n^4)$。
+
+(e)：在商 $\mathbb C^n/\mathcal J$ 上 $T=\pi A$、$B=\pi(\mathcal J A)$、$U_0=\pi(S)$；
+$(5a)\iff AU\subseteq U+\mathcal J\iff$（过商）$T(\pi U)\subseteq\pi U+B$ 且 $\pi U\supseteq U_0$，而 $\dim\pi U=\rho$。
+对 $\pi U$ 取最小即得 (e)。(f) 由 (c)。$\square$
 
 ## Lean
 
@@ -68,6 +135,14 @@ $$\mathcal P(Y,C,\Phi,T)=\dim T+\mathcal P(Y/M,C',\Phi').$$
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（需要额外假设）
+## 专家复核意见（需要额外假设 —— 已按意见补全，待复核）
 
-$\Phi'$ 的**良定义**必须显式给出（需 $\Phi(S+B)\subseteq S+B$ 之类的商不变性；注意 $A(\mathcal J)\not\subseteq\mathcal J$，原算子不诱导 $\mathbb C^n/\mathcal J$ 上的自同态）；$P$ 的空可行族须约定为 $+\infty$。建议改用"逐可行 $U$"证明：先固定 $U$、证 $S\subseteq U$、过商、得维数不等式，最后再取最小。
+原意见：$\Phi'$ 的良定义必须显式给出；空可行族须约定 $+\infty$；建议改用"逐可行 $U$"的证明。
+
+本轮修订（2026-11-06）：
+1. 命题一节写出 $\Phi$、$\mathcal F$、$P$ 的精确定义，并约定 $\mathcal F=\varnothing$ 时 $P=+\infty$（明确弃用 "$P=0$"）；
+2. 纸面证明 §2.1 显式证明 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$，不是自同态），并写明 $A(\mathcal J)\not\subseteq\mathcal J$ 的教训；
+3. 下界改为**逐可行 $U$** 的证明（§1），递归给出 $(\ge)$、$(\le)$ 两半与空族一致性（§2.2–2.4）；
+4. 新增 §3 处理 (c)(e)(f)。
+
+请复核：§2.3 的 $\sigma$ 构造（区间包含一步）是否已足够；$(\le)$ 半仍是纸面。

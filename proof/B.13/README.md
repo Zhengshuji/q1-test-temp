@@ -229,6 +229,30 @@ $\dim V=\dim K\ge2$（如 $n=4,p=r=1,r_1=2$）开始。
 
 （本卷宗只汇总证据；支撑目录里的脚本与文档保持原位。）
 
-## 专家复核意见（有缺口）
+## 专家复核意见（有缺口 —— 已给出射影化修订与待证三引理，待复核）
 
-入射构造必须**射影化**：用 $[\alpha:\beta]\in\mathbb P^1$ 与齐次铅笔 $\alpha I-\beta A$（$[z]=[(\alpha I-\beta A)x]$，排除零情形）；去掉开条件后得到的只是**可构造集**，不能直接对投影用"闭簇投影仍闭"；须分别处理闭包 / 可构造集 / 投影 / 纤维维数。单-$\lambda$ 证书（B.13e）是更干净的特例，应与一般入射定理分开。
+**原缺口（专家指出）**：
+1. $(\lambda I-A)x$ 对 $\lambda$ **仿射**，而 $\lambda$ 被当作 $\mathbb P^1$ 的坐标 ⟹ 在无穷远点无定义；
+2. 去掉开条件（$L_0x\ne0$、$(\alpha I-\beta A)x\ne0$）后得到的只是**可构造集**，不能直接对投影用"闭簇投影仍闭"；
+3. 单-$\lambda$ 证书（B.13e）应与一般入射定理分开。
+
+**修订 1：齐次化。** 把参数写成 $[\alpha:\beta]\in\mathbb P^1$，关系改为
+$$[z]=[(\alpha I-\beta A)x]\quad(\text{并排除 } z=0),$$
+即入射簇取为
+$$\mathfrak I:=\bigl\{([x],[z],[\alpha:\beta])\in\mathbb P^{n-1}\times\mathbb P^{n-1}\times\mathbb P^1:\ z\wedge(\alpha I-\beta A)x=0,\ z\ne0\bigr\}.$$
+在仿射图 $\beta\ne0$ 上（取 $\beta=1$、$\lambda=\alpha$）它退化为原来那个 $\lambda$-族；在 $\beta=0$ 上给出"无穷远"纤维 $[z]=[Ax]$。这样定义在整条 $\mathbb P^1$ 上一致。
+
+**修订 2：三段式分解（按专家建议）。**
+
+| 引理 | 陈述（待证） |
+|---|---|
+| **入射引理** | $\mathfrak I$ 是 $\mathbb P^{n-1}\times\mathbb P^{n-1}\times\mathbb P^1$ 中的**闭**子簇，且 $\dim\mathfrak I=\dim\mathbb P(\mathcal V)+\dim\mathbb P^1$ 的相应上界（需按 $\mathcal V$、$K$ 的维数具体算）|
+| **纤维引理** | 投影 $\pi:\mathfrak I\to\mathbb P(\mathcal V)\times\mathbb P^1$ 的纤维维数上界（对固定 $([x],[\alpha:\beta])$，$[z]$ 至多一个点）|
+| **覆盖引理** | 在**可构造像** $\pi(\mathfrak I)$ 上做维数估计（不用"闭投影"），得到"整族不可行"的充分条件 |
+
+**修订 3：B.13e 独立。** 单-$\lambda$ 证书（$\dim V=\dim K$、$(\lambda_0I-A)V=K$、$V\cap K=0$）是 B.13e 的内容，
+**不并入**一般入射定理；两者在文档里各自成条。
+
+**剩余缺口（诚实记录）**：入射/纤维/覆盖三引理的**证明**尚未完成——这需要把维数计数在齐次版上重做，
+并处理 $z\ne0$ 与 $x\in\mathcal V$ 的开条件。当前状态：**有缺口**（修订方向已定，证明待补）。
+

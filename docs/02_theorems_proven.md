@@ -44,15 +44,15 @@
 | B.13f | B.13 · 计数判据族 | （f）|
 | B.14 | B.14 · 投影铅笔满列秩类 | — |
 | B.15 | B.15 · 避免性引理 | — |
-| B.16 | B.16 · 分层判据 | （a）|
 | B.16b | B.16 · 分层判据 | （b）|
-| B.17 | B.17 · 永久核与商铅笔 | — |
+| B.16 | B.17 · 统一商铅笔定理 | （a）|
+| B.17 | B.17 · 统一商铅笔定理 | （b）|
+| B.21 | B.17 · 统一商铅笔定理 | （c）|
 | B.18 | B.18 · $p=r=1$ 的结构 | （a）|
 | B.18b | B.18 · $p=r=1$ 的结构 | （b）|
 | B.18c | B.18 · $p=r=1$ 的结构 | （c）|
 | B.18d | B.18 · $p=r=1$ 的结构 | （d）|
 | B.18e | B.18 · $p=r=1$ 的结构 | （e）|
-| B.21 | B.21 · 右零空间与指标 | — |
 | B.22 | B.22 · 等号障碍（独立引理） | — |
 | B.23 | B.23 · 统一分块因子化 | — |
 | B.24 | B.24 · 内蕴形式 $\Phi$ | — |
@@ -139,10 +139,11 @@
 
 **B.4（$V=\mathbb C^n$ 的可行性判据；2026-11-06 按专家意见更正）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ **$A$ 在 $K=\ker[C;CA]$ 里没有（右）特征向量**，即
 $$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=0 .$$
-*更正说明*：原表述写作"$A^{\mathsf T}$ 没有落在 $K$ 里的特征向量"，与推导不符——使铅笔降秩的是**右**特征向量（$(\lambda I-A)x=0$ 且 $Cx=CAx=0$），不是对偶侧的 $A^{\mathsf T}$ 特征向量。相应的 Lean 陈述（`B4FullSpace.b4_iff_no_eigenvector`）需按本更正复核。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../proof/b4_full_space/README.md)。
+*更正说明*：原表述写作"$A^{\mathsf T}$ 没有落在 $K$ 里的特征向量"，与推导不符——使铅笔降秩的是**右**特征向量（$(\lambda I-A)x=0$ 且 $Cx=CAx=0$），不是对偶侧的 $A^{\mathsf T}$ 特征向量。相应的 Lean 陈述（`B4FullSpace.b4_iff_no_eigenvector`）需按本更正复核。 **等级**：[已证] $+$ **（内核写法待重述）**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../proof/b4_full_space/README.md)。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.4/](../proof/B.4/README.md)。
-**等级**：[已证]。
+
+*约定*：本项目用**行约定**，故正确形式是**右**特征向量（见卷宗的「约定与核验」一节）；对偶写法（$A^{\mathsf T}$）与铅笔秩降**不等价**——精确核验 3962 例，对偶写法有 117 个反例。`B4FullSpace` 的现有内核编码的是对偶写法，**不再算作本条内核**。**等级**：[已证]。
 
 
 ---
@@ -349,30 +350,6 @@ $$\boxed{\ q_{\min}\big((A_1,C_1,L_{0,1})^{\oplus k}\big)=k\,q_{\min}(A_1,C_1,L_
 
 ---
 
-### B.16 · 分层判据
-
-**B.16（a）〔原 B.16〕（按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 的分层判据；专家 2026-11-04 §9 建议的分层纲领的第一步）**
-设 $\mathcal Z\in\mathrm{Gr}(d,K)$ 可容许（$(5a)$ 成立），
-$$S:=V\cap\mathcal Z,\qquad s:=\dim S\ (\in\{0,\dots,\min(d,\dim V)\}),$$
-$$J_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto x+\mathcal Z;\qquad
-T_{\mathcal Z}:V\to X/\mathcal Z,\ x\mapsto Ax+\mathcal Z;\qquad
-N_{\mathcal Z}(\lambda):=T_{\mathcal Z}-\lambda J_{\mathcal Z}.$$
-注意 $\operatorname{rank}(J_{\mathcal Z}|_V)=\dim V-s$，故**按 $s$ 分层 = 按 $\operatorname{rank}(J_{\mathcal Z}|_V)$ 分层**
-（也正是 G.1/G.2 编码里那个 $O(n)$ 项析取的参数）。则
-
-* **(a)** $s=\dim V$（即 $V\subseteq\mathcal Z$）⟹ **谱可行**；
-* **(b)** $s=0$ ⟹ 失败 $\iff\exists\lambda:\operatorname{rank}N_{\mathcal Z}(\lambda)<\dim V$
-  $\iff$ 极大子式 gcd 有正次数（即铅笔有**有限零点**）；
-* **(c)** 一般情形：失败 $\iff\exists\lambda:\ker N_{\mathcal Z}(\lambda)\not\subseteq S$。
-
-*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.16/](../proof/B.16/README.md)。
-*专家意见（2026-11-06）*：中间层的正确判据是 $\exists\lambda:\ker N_Z(\lambda)\not\subseteq S$；不能用 $N_Z(\lambda)$ 满列秩。
-*等级*：**[已证-纸面]** $+$ **[精确验证]**（$s=0$ 层：402 个随机可容许 $(\mathcal Z,q)$ 样本上
-*等级*：1、2 **[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b16b_mapsTo`：抽象映射层面，矩阵实例化见 `RowSpace`）；3 **[精确验证]**（有理算术）。
-
-
----
-
 ### B.17 · 永久核与商铅笔
 
 **B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、
@@ -411,38 +388,6 @@ $$\rho=\dim(V/S)=\dim V-d=q-1,$$
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Dims.b18c_annihilate`：第 1 条）（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`PsiImage.recX_natDegree_and_ne` 等三条） $+$ **[精确验证 300/300]**（伴矩阵实例 $n=4,5,6$ 上，公式刻画与精确 gcd 判据完全一致；
 *等级*：三条均 **[已证-纸面]**；第 3 条的**内核**已 **[Lean-conditional]**（`PsiImage.recX_natDegree_and_ne`、
-
-
----
-
-### B.21 · 右零空间与指标
-
-**B.21（右零空间与指标：$s=n-h$、$\sum_j\eta_j=0$）** 设 $\mathcal L$ 可容许、$S=V\cap\mathcal Z$、$s=\dim S$、
-$h=\operatorname{rank}[\mathcal L;CA;C]$、$Q_{\mathcal L}(\lambda)=[\lambda\mathcal L-\mathcal LA;CA;C]$。则
-
-1. **$s=n-h$**。由对偶：$S=V\cap\mathcal Z=W^\perp\cap\mathcal Z$，故 $S^\perp=W+\mathcal Z^\perp$，于是
-   $s=n-\dim(W+\mathcal Z^\perp)=n-h$。
-2. **右零空间 $=S[\lambda]$**：$Q_{\mathcal L}(\lambda)x(\lambda)=0$（$x\in\mathbb C[\lambda]^n$）$\iff$ $x(\lambda)\in S[\lambda]$。
-   证明：$C$ 块与 $CA$ 块逐系数给 $x_i\in V$；$\mathcal L$ 块用 $\mathcal LAy=\Lambda\mathcal Ly$（$y\in V$）化为
-   $(\lambda I-\Lambda)\mathcal Lx(\lambda)=0$，而 $\lambda I-\Lambda$ 在 $\mathbb C(\lambda)$ 上可逆，故 $\mathcal Lx(\lambda)=0$，
-   即 $x_i\in V\cap\ker\mathcal L=S$。反向：$S[\lambda]$ 显然在右零空间里（用 B.16b 给 $A(S)\subseteq\mathcal Z$）。
-3. **推论**：$Q_{\mathcal L}$ 的右最小指标共 $n-h=s$ 个，且**全部为零次**；于是
-$$\sum_j\eta_j=0 .$$
-
-*意义*：把等号情形的 Kronecker 记账进一步钉死：$\sum\varepsilon=0$（B.9 第 4 步）、$\sum\eta=0$（本条），
-故恒等式 $h=\sum\varepsilon+\sum\eta+d_{\rm fin}+d_\infty$ 在等号时化为
-$$d_{\rm fin}+d_\infty=h=q+r_1 .$$
-于是等号排除定理等价于 $d_\infty<h$（即：铅笔必有非平凡的有限初等因子）。
-**这一点已由 B.22 给出更强结论**：等号时 $d_{\rm fin}=q$、$d_\infty=r_1$，故 $d_\infty=r_1<h=q+r_1$（$q\ge1$）✓。
-*附记（错误路线的记录）*：$d_\infty$ **不能**由 $\operatorname{rank}A_0,\operatorname{rank}A_1,h$ 决定——反例
-$\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}$（$h=2$、$\operatorname{rank}A_1=1$、$\det\equiv1$ 故 $d_\infty=2$）；
-$\nu_\infty:=h-\operatorname{rank}A_1$ 数的是无穷初等因子的**个数**（专家 §Q1.2）。
-
-*等级*：**[已证-纸面]**（1、2、3）；**[精确验证 650/650]**（1 的恒等式）。 $+$ **[Lean-conditional]**（`B21.dim_inf_ker`；差在矩阵翻译）。
-*注*：第 1 条 $s=n-h$ 值得单独记住：它说明"交集维数"与"秩亏损"完全对偶。
-
-*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.21/](../proof/B.21/README.md)。
-*专家意见（2026-11-06）*：**不需要** $q\ge1$。
 
 
 ---
@@ -497,6 +442,7 @@ $$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{s
 4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.24/](../proof/B.24/README.md)。
+*内蕴谱刻画（B.23+B.24）*：$(5b)$ 失败 $\iff$ $\Phi=K_1|_W$ 在 $W$ 上有特征向量；与"商铅笔 $\overline N_{\mathcal Z}(\lambda)$ 逐点单射"是同一障碍的两种写法。详见卷宗。
 *专家意见（2026-11-06）*：$\Phi$ 的良定义只需 $(5a)$，**不需要** $L$ 行满秩。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（把 $\Phi$ 具体算成矩形铅笔 $D-\lambda U$，其极大子式 gcd 有正次数
 
@@ -606,7 +552,7 @@ $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/D.1/](../proof/D.1/README.md)。
 
-**[需额外假设]** —— 商递归的良定义（$\Phi'$ 的商不变性）与空可行族约定（$P=+\infty$）必须显式写出；建议改用"逐可行 $U$"的证明。详见卷宗的专家复核意见。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
+**[需额外假设 → 已按意见补全，待复核]** —— 命题一节已写出 $\Phi$、$\mathcal F$、$P$ 的精确定义与 $\mathcal F=\varnothing\Rightarrow P=+\infty$；纸面证明已补 $\Phi'$ 良定义（像落在 $\frac{Y/M}{C'}$）、逐可行 $U$ 的下界证明、递归两半与空族一致性。详见卷宗的「专家复核意见」一节。**等级**：[已证] $+$ **[Lean]**（`D1Core.d1_P_lower_bound` = 本条陈述（$P$ 的定义 `D1Core.P` 在 `D1Core.lean`）；逐 $W$ 版 `d1_lower_bound`。假设"可行集非空"，空集时 $P=0$ 无意义）。
 **等级**：[已证] $+$ **部分 [Lean]**（D.4 覆盖 $({\ge})$ 半、可行性下降、$\Phi'$ 良定义、截面与构造步；$({\le})$ 的实构造仍纸面）。
 **等级**：[已证]。
 **等级**：[Lean] `PRecursion` / `PRecursionLift` / `PRecursionSigma`（见 [tools/lean/](../tools/lean/README.md)）。

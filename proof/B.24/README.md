@@ -61,3 +61,24 @@ $2187/3453$ 的样本成立（那些样本必然失败），其余 1266 个**不
 ## 专家复核意见（成立）
 
 $\Phi$ 的良定义只需 (5a)，**不需要** $L$ 行满秩；$\Phi(w)=K_1w$ 需要 B.23，但不需要满行秩。
+
+## 内蕴谱刻画（B.23 + B.24 合并视角）
+
+把两条合起来看，失败判据可以写成**只依赖 $(K_1,W)$ 的内蕴形式**：
+
+1. 由 B.23，$Q_{\mathcal L}(\lambda)=P(\lambda)H_0$，其中 $P(\lambda)=\begin{pmatrix}\lambda I_q-K_1&-K_2\\0&I_{r_1}\end{pmatrix}$，
+   且 $\det P(\lambda)=\det(\lambda I_q-K_1)$；
+2. 由 B.24，偏算子 $\Phi:W=\mathcal LV\to\mathbb C^q$ 良定义（只需 $(5a)$），且 $\Phi=K_1|_W$（因 $Bx=0$ 对 $x\in V$ 成立）。
+
+因此
+$$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne w\in W:\ \Phi(w)=K_1w\in\mathbb C\,w,}$$
+即 **$K_1$ 在 $W$ 里有一个特征向量**。等价地：$\Phi$ 作为 $W$ 上的（部分）算子在 $\mathbb C$ 上有特征值。
+
+**与商铅笔的关系**：设 $\overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z$。则在 $(5a)$ 下有
+$$(5b)\iff\ker\overline N_{\mathcal Z}(\lambda)=0\ \ \forall\lambda .$$
+两条路线（$\Phi$ 的特征向量 / 商铅笔的逐点单射）描述的是**同一个障碍**：前者把障碍压到 $q$ 维的 $\mathbb C^q$ 上，
+后者把它留在 $V/S$ 上；二者的等价由 $\Phi=K_1|_W$ 与 B.23 的因子化给出。
+
+**为什么这是更好的形式**：不需要人为引入整空间的扩张 $\Lambda$（B.12 的 $\Lambda$ 只是 $\mathcal LA=\Lambda\mathcal L+\dots$
+的一个解，不唯一），$\Phi$ 与 $W$ 都由 $\mathcal L$ 与 $(C,A)$ 内蕴地决定。
+

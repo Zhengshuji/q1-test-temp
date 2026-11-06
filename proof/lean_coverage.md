@@ -57,7 +57,7 @@
 | B.1 | $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$ | [已证] | **✓** | `PencilEquivalence.pencil_rank_eq` / `pencil_rank_forall`（$+$ `pe_finrank_inter_add`、`finrank_sup_eq_add_quotient` 支撑）|
 | B.2 | $\rho=d$ 时 $(5b)\iff(D_W,T_W)$ 可观测 | [已证] | **✓（内核）** | `B2Block.block_on_J` / `block_on_W` / `block_on_W_compression`：分块形式的**逐点版**（坐标无关）；组装成矩阵接秩条件是 (α)，仍纸面 |
 | B.3 | $\rho=0$ 层的刻画 | [已证] | **✓** | `Rho0Layer.rho_zero_iff`（$\pi_J V=\bot\iff V\le J$）、`five_a_of_le`（$V\le J$ 时 $(5a)\iff AV\le J$）、`five_b_auto` |
-| B.4 | $V=\mathbb C^n$ 的谱判据 | [已证-纸面] | **✓** | `B4FullSpace.b4_iff_no_eigenvector`（陈述）+ `b4_finrank_iff`（对偶维数判据）；存档 `proof/b4_full_space/` |
+| B.4 | $V=\mathbb C^n$ 的谱判据 | [已证-纸面] | ✗ —— 现有 `B4FullSpace` 内核编码的是**对偶写法 (D)**，与铅笔秩降不等价（`b4_convention_test.py`：117 个反例）；按 (P) 重述待办 | `B4FullSpace.b4_iff_no_eigenvector`（陈述）+ `b4_finrank_iff`（对偶维数判据）；存档 `proof/b4_full_space/` |
 | B.5 | 循环向量判据 | [已证] | **✓** | `CyclicVector.isCyclic_iff`、`cyclic_iff_no_left_eigen`、`not_cyclic_of_left_eigen`、`exists_left_eigen_of_not_cyclic`（双向）$+$ `CyclicStructural.b5_five_b_fails_imp_not_cyclic`、`b5_converse` |
 | B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
