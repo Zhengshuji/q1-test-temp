@@ -1,0 +1,14 @@
+命题：B.8 的第三接口（专家第五轮 Q3）——$\Delta_h$ 精确判据 + Bézout 证书
+
+- B.8 卷宗新增"第三接口"一节，四点：
+  1. **精确判据**：$(5b)\iff\Delta_h(\lambda)\in\mathbb C^\times$（B.8 取 $F=\mathbb C$、$h$ 为法秩）；
+     不需要 $\mathcal B=\varnothing$ 之类的额外假设 ⟹ 强于 B.13c（只充分），且不同于 F.1（只必要）
+  2. **与 $d_{\rm fin}=0$ 的等价：待钉死** —— 依赖 Kronecker 记账恒等式的精确形式；
+     项目内 B.8b（$h=\sum_j\varepsilon_j+d_{\rm fin}+d_\infty$）、B.6（$d_\infty=h-\operatorname{rank}\mathcal L$、
+     右指标全零）、专家 §3.1(6) 三处尚未在本文记号下对齐。已写明下一步：用 `poly_smith.py`
+     在随机可容许实例上同时算 $\Delta_h$ 次数与 Smith 不变因子次数来核对
+  3. **Bézout 证书**（专家 §3.5）：$\Delta_h$ 常数 $\iff\exists u_i:\sum u_ip_i=1$，$\deg u_i$ 可多项式界定；
+     这把谱条件变成**有限组系数方程**，比逐图卡秩检验更适合整体 $\exists\mathbb R$ 编码
+  4. **三接口分工表**：F.1 必要（廉价淘汰整层）/ B.13c 充分（几何不可行）/ $\Delta_h$ 精确（固定候选可判 + AVOID 的精确表述）
+- docs 的 B.8 条目同步补一行指针
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_coverage 0 不一致
