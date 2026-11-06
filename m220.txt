@@ -1,0 +1,18 @@
+整理：确立 docs/proof 分工并试点三份"命题卷宗"（B.22 / B.31 / B.32）
+
+**契约（2026-11-06，用户定义）**
+- `docs/` 对**整个项目**（尤其 q1）负责：陈述、结论、等级、论文/note 级整理；条目 = 陈述 + 一句思路 + 等级 + 指针
+- `proof/<条目>/README.md` = 该命题的**卷宗**：纸面证明全文 + Lean（模块/声明/差异）+ 精确验证（脚本/数字）+ 状态与历史
+- 契约写入 `docs/README.md` 与 `proof/README.md`
+
+**试点（3 条，已验证模板可跑）**
+- `proof/B.22/README.md`、`proof/B.31/README.md`、`proof/B.32/README.md`
+- 对应 docs 条目已改为"陈述 + `*证明与验证*：见 proof/<条目>/` + 等级"（证明全文迁入卷宗，逐字保留）
+
+**索引与闸门**
+- `proof/README.md` 重建：30 条主条目 × {卷宗 | 支撑目录} 两列；43 个目录全部登记
+- `tools/hygiene/audit_proof_map.py` 重写为**卷宗闸门**：目录必须登记、必须有"对应 docs"一行、
+  卷宗必须含五个小节（命题/纸面证明/Lean/精确验证/状态与历史）、待建卷宗数不得回退
+- 新增基线 `tools/hygiene/proof_dossier_baseline.txt` = 28（只许下降）
+- 现状：43 目录 / 43 登记 / 3 卷宗 / 待建 28 / 0 问题
+- 门：audit_layout 0、audit_lean_coverage 0 不一致、audit_proof_map 0 问题
