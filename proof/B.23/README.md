@@ -43,6 +43,8 @@ $$(5b)\ \text{失败}\iff\exists\lambda:\ \ker P(\lambda)\cap\operatorname{im}H_
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree`；差在矩阵实例化与 $\lambda$-依赖运算） $+$ **[精确验证 8128/8128]**（因子化、秩一致、行列式一致；
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

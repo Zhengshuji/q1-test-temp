@@ -81,6 +81,8 @@ $$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\q
 
 
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

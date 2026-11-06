@@ -74,10 +74,11 @@ $$\boxed{(p+q)\times(q+\delta-\rho)} .$$
 *证明*：$\dim V=n-r_1$、$\dim S=n-h$（B.21）、$h=q+p+\delta$、$r_1=p+\rho$，相减即得。$\square$
 *意义*：分层的几何参数 $\delta$ **直接就是**约化铅笔的列数偏移——这把"几何筛选"与"谱检验"接在同一条公式上。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 等级行引用的 Lean 声明：`B33.dim_quotient`、`B33.dim_arith`
-* 差在哪里：见等级行括注（内核一般只覆盖代数/维数骨架，矩阵实例化多为纸面）
+* 内核：`RowSpaceLayer.map_sup_le_iff`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -91,12 +92,8 @@ $$\boxed{(p+q)\times(q+\delta-\rho)} .$$
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`B33.dim_quotient` 商维数公式、`B33.dim_arith` 算术）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `RowSpaceLayer.lean`（`map_sup_le_iff`：分裂等价，即分部 (a) 的核心）
 
 ## 验证状态
 

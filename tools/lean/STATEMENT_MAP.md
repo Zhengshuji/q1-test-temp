@@ -767,3 +767,45 @@
   **差异**：矩阵/行空间层面（$h=\operatorname{rank}[\mathcal L;CA;C]$、$S=V\cap\mathcal Z$）的翻译是纸面。
 - B.13f 的代数步（$\mathbb C$ 上首项非零二次多项式必有根）**未单独立内核**：它是 $\mathbb C$ 代数闭性的直接实例
   （`Complex.exists_root` / `IsAlgClosed`），无须另证。
+
+### RowSpaceLayer.lean —— B.9(a)/B.20/B.18(a)/B.28(a) 的子空间内核
+
+- `finrank_sup_lt_of_inf_ne_bot` —— $V\cap W\ne\bot\Rightarrow\dim(V\sqcup W)<\dim V+\dim W$。**对应**：B.9（a）（"$h<q+r_1$"）。**差异**：矩阵/行空间翻译是纸面（由 `rank_eq_finrank_rowSpace` + `rowSpace_fromRows` 完成）。
+- `inf_bot_of_finrank_sup_eq` —— 等号 $\Rightarrow V\cap W=\bot$（上条的逆否）。**对应**：B.9（d）（原 B.20）。**差异**：同上。
+- `finrank_range_prod_le` —— $[C;CA]$ 的秩 $\le 2p$。**对应**：B.18（a）里的 $r_1\le2p$。**差异**：只证维数上界，不涉及具体矩阵。
+- `map_sup_le_iff` —— $V=U\sqcup R$、$\operatorname{row}(AR)\subseteq W$ 时，$U\cdot A\subseteq V+W\iff V\cdot A\subseteq V+W$。**对应**：B.28（a）的分裂等价（亦即 B.26(3) 的核心）。**差异**：行空间 ↔ 子空间的翻译是纸面。
+
+
+### MatrixBridge.lean —— 矩阵乘法与行空间的桥（B.9/B.20 的字面矩阵版）
+
+- `rowMulLin` —— $x\mapsto x\cdot B$ 的线性映射。**对应**：B.1/B.9 等把 $[\lambda L-LA;CA;C]$ 的行空间写成映射像时用。**差异**：工具定义。
+- `rowMulLin_apply` —— 定义展开。**对应**：工具。**差异**：无。
+- `rowMulLin_sub` / `rowMulLin_add` —— 与矩阵加减相容。**对应**：工具（拼铅笔用）。**差异**：无。
+- `rowSpace_mul` —— $\operatorname{rowSpace}(L\cdot M)=(x\mapsto x\cdot M)(\operatorname{rowSpace}L)$。**对应**：B.1/B.9 的矩阵—子空间桥的核心。**差异**：无（这是恒等式本身）。
+- `rank_fromRows_lt_of_inf_ne_bot` —— $\operatorname{rowSpace}L\cap\operatorname{rowSpace}[CA;C]\ne\bot\Rightarrow\operatorname{rank}[L;CA;C]<\operatorname{rank}L+\operatorname{rank}[CA;C]$。**对应**：B.9（a）的**字面矩阵**版。**差异**：陈述里出现的是 `rank`/`fromRows`，与论文写法一致；无剩余差异。
+- `inf_bot_of_rank_fromRows_eq` —— 等号 $\Rightarrow$ 行空间交为零。**对应**：B.9（d）的字面矩阵版。**差异**：无。
+- `rowMulLin_smul` / `rowMulLin_one` —— $x\mapsto x\cdot(cB)=c(x\cdot B)$、$x\mapsto x\cdot 1=x$。**对应**：把 $\operatorname{rowMulLin}(\lambda\cdot1-A)$ 化成 $\lambda\cdot1-\operatorname{rowMulLin}A$ 的前置。**差异**：无。
+
+
+### F1_Matrix.lean —— F.1 矩阵形式的前置
+
+- `mul_pencil` —— $L(\lambda\cdot1-A)=\lambda L-LA$。**对应**：F.1 矩阵版的前置。**差异**：无。
+- `rowSpace_one` —— $\operatorname{rowSpace}1=\top$。**对应**：$\operatorname{rowSpace}M=\operatorname{range}(x\mapsto xM)$ 的前置。**差异**：无。
+- `rowSpace_eq_range` —— $\operatorname{rowSpace}M=\operatorname{range}(x\mapsto xM)$。**对应**：F.1 矩阵版。**差异**：无。
+- `finrank_sup_eq_add_quotient` —— $\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$。**对应**：F.1/B.1 的维数换算。**差异**：无。（F.1 主体的秩不等式尚未拼装，见该文件 TODO。）
+
+
+### B12_Observability.lean —— B.12 的判据（Cayley–Hamilton）
+
+- `krylovMap` / `krylovMap_apply` —— 观测矩阵的算子形式 $x\mapsto(i\mapsto D(T^ix))_{i<\dim}$。**对应**：B.12 的"观测矩阵"对象。**差异**：工具定义 + 展开。
+- `pow_finrank_eq_neg_sum` —— $T^q=-\sum_{i<q}c_iT^i$（特征多项式展开）。**对应**：B.12 的关键一步。**差异**：无。
+- `observable_iff_krylov` —— 可观测 $\iff$ 前 $q$ 步 Krylov 核为零。**对应**：B.12 的第二、三段等价。**差异**：与 $\ker[C;CA]$ 的归约（把 $\mathcal L$ 的铅笔翻成 $(E,\Lambda)$）是纸面。
+- `observable_iff_rank_krylov` —— 可观测 $\iff$ 观测矩阵满秩。**对应**：B.12 的秩形式。**差异**：同上。
+
+
+### B25_Family.lean —— B.25 的二元判据（gcd 与公共根）
+
+- `gcd_eval_eq_zero_of_common_root` —— 公共根 $\Rightarrow\gcd$ 在该点为零。**对应**：B.25 的一支。**差异**：无。
+- `no_common_root_of_gcd_ne_zero` —— 上条的逆否。**对应**：B.25。**差异**：无。
+- `gcd_is_const_of_no_common_root` —— 无公共根 $\Rightarrow\deg\gcd=0$。**对应**：B.25 的另一支。**差异**：无。
+- `no_common_root_iff_gcd_const` —— 无公共根 $\iff\gcd$ 是非零常数。**对应**：B.25 的二元完整判据。**差异**：推广到"极大子式的 gcd"（多子式）与矩阵秩的翻译仍是纸面。

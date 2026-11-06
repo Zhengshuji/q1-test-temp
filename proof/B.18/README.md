@@ -124,10 +124,11 @@ $$w\in\operatorname{im}\psi\iff P_w\ \text{不是非零常数}\qquad(P_w\equiv0\
 $w_2\ne0$ 时 $\deg P_w=n-2$ 全部成立）。
 *位置*：本文件 B.16b、B.18b、B.18c、B.18d；`attempts/84`、`attempts/85`；`tools/verification/class_I_d1.py`。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 等级行引用的 Lean 声明：`Dims.b18c_annihilate`、`PsiImage.recX_natDegree_and_ne`、`PsiImage.recX_natDegree_and_ne`
-* 差在哪里：见等级行括注（内核一般只覆盖代数/维数骨架，矩阵实例化多为纸面）
+* 内核：`RowSpaceLayer.finrank_range_prod_le`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -142,12 +143,8 @@ $w_2\ne0$ 时 $\deg P_w=n-2$ 全部成立）。
 *等级*：三条均 **[已证-纸面]**；第 3 条的**内核**已 **[Lean-conditional]**（`PsiImage.recX_natDegree_and_ne`、
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `RowSpaceLayer.lean`（`finrank_range_prod_le`：$r_1\le2p$）
 
 ## 验证状态
 

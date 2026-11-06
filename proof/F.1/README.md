@@ -28,10 +28,13 @@ $\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{ro
 实践中常取 $\lambda_0=0$ 做快速筛。用途：①过滤层（$\rho>\min_\lambda r$ 的全部不看）；
 ②约束 hardness gadget（必须 $r(\lambda)\ge\rho$ 对所有 $\lambda$）；③§82 反例即 $r(0)=1<3=\rho$。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 等级行引用的 Lean 声明：`RankBarrier.rank_barrier_full`
-* 差在哪里：见等级行括注（内核一般只覆盖代数/维数骨架，矩阵实例化多为纸面）
+**[Lean-conditional]** —— 内核只覆盖代数/维数骨架，矩阵实例化与其余分部为纸面。
+
+* 内核：`RankBarrier.rank_barrier` + `F1_Matrix.mul_pencil`、`rowSpace_one`、`rowSpace_eq_range`、`finrank_sup_eq_add_quotient`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -45,12 +48,8 @@ $\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{ro
 
 
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `F1_Matrix.lean`（前置四条：`mul_pencil`、`rowSpace_one`、`rowSpace_eq_range`、`finrank_sup_eq_add_quotient`；主体待拼装）
 
 ## 验证状态
 
@@ -58,7 +57,7 @@ $\operatorname{rank}[\lambda_0\mathcal L-\mathcal LA;CA;C]=\dim(\operatorname{ro
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
 | 专家复核 | **未复核**（仅内部自检；待专家审阅） |
-| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 1484+113] |
 
 ## 支撑目录

@@ -174,6 +174,7 @@ $$(5b)\iff d_{\rm fin}=0,$$
 $$(5b)\ \Longrightarrow\ h<q+r_1 .$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.9/](../proof/B.9/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `finrank_sup_lt_of_inf_ne_bot`、`inf_bot_of_finrank_sup_eq`（子空间层）+ `MatrixBridge.rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`（字面矩阵层）；差异见 [proof/B.9/](../proof/B.9/README.md) 的 `## Lean` 一节。
 *等级*：$h>q+r_1$ 半 **[已证-纸面]**；$h=q+r_1$ 半 **[已证-纸面]**（由 B.22）。$+$ **[精确验证 56/56]**、**[精确验证 698/698]**、**[精确验证 22877/22877]（等号处全部失败）**。
 *等级*：**[已证-纸面]** + **[Lean]**（`TypeII.typeII_rank_mono`：$\dim J\le\dim(V\sqcup J)$；`TypeII.typeII_vacuous`：$s=q$ 与 $r_1\le h$ 之下 $\neg(s<q+r_1-h)$；`TypeII.typeII_vacuous_geometric`：维数版。**差异**：$h\ge r_1$ 与 $s=q$ 作为假设给入——前者由 `typeII_rank_mono` 提供，后者即 $\operatorname{rank}\mathcal L=q$）$+$ **[精确验证 93/93]**（$k>s$ 的违例 0；`tools/verification/failure_types.py` 的分类计数中 Type II 恒为 0）。
 *等级*：**[已证-纸面]**。
@@ -220,6 +221,7 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
 \iff \operatorname{rank}\bigl[E;E\Lambda;\dots;E\Lambda^{q-1}\bigr]=q .$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.12/](../proof/B.12/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `pow_finrank_eq_neg_sum`、`observable_iff_krylov`、`observable_iff_rank_krylov`（Cayley–Hamilton）；差异见 [proof/B.12/](../proof/B.12/README.md) 的 `## Lean` 一节。
 *等级*：**[已证-纸面]** + **[精确验证 44/44]**（`tools/verification/observability_test.py`：
 
 
@@ -395,6 +397,7 @@ $$\rho=\dim(V/S)=\dim V-d=q-1,$$
 故商铅笔 $\overline N_{\mathcal Z}$ 的尺寸为 $(q+1)\times(q-1)$——形状只由 $q$ 决定；$q=2$ 时为 $3\times1$（单列）。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.18/](../proof/B.18/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `finrank_range_prod_le`（$r_1\le2p$）；差异见 [proof/B.18/](../proof/B.18/README.md) 的 `## Lean` 一节。
 *等级*：**[已证-纸面]** $+$ **[精确验证]**（第 4 条的 $\rho=q-1$ 在 **714/714** 个 $(n,q,\mathcal Z\subseteq V\cap K)$ 样本上成立；
 *等级*：**[已证-纸面]** $+$ **[精确验证 589/589]**（$n=4..8$ 各约 120 个实例，$(5a)$ 与 $(5b)$ 全部成立）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Dims.b18c_annihilate`：第 1 条）（1、2、3 的结构部分）$+$ **[精确验证]**（在一个 $n=6$ 实例上 12 个随机
@@ -502,6 +505,7 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 3. **次数界**：极大子式是次数 $\le k$ 的多项式，故失败判据是"有限个次数 $\le k$ 的多项式有公根"。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.25/](../proof/B.25/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `gcd_eval_eq_zero_of_common_root`、`gcd_is_const_of_no_common_root`、`no_common_root_iff_gcd_const`；差异见 [proof/B.25/](../proof/B.25/README.md) 的 `## Lean` 一节。
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 
 
@@ -521,6 +525,7 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 4. 特别地：若 $cA\in\mathcal V$（即 $h=q+1$），则 $(5a)\iff\mathcal V$ 是 $A$-不变子空间。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.28/](../proof/B.28/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `map_sup_le_iff`（分裂等价，即分部 (a)）；差异见 [proof/B.28/](../proof/B.28/README.md) 的 `## Lean` 一节。
 *等级*：**[已证-纸面]** $+$ **[精确验证 2954/2954]**（`tools/verification/b26_class_I_only_Z.py`：1、2、3 与情形判别全部成立）。
 *等级*：**[已证-纸面]**（专家给出，本项目复核；Class I 的 $p=1$ 特例即 B.26，已 2954/2954 精确验证）。
 *等级*：**[已证-纸面]**（$h=q+p+\delta$ 的推导）+ **[观察]**（"未决=中间层"是问题定位，不是定理）。
@@ -609,6 +614,7 @@ $$r(\lambda_0):=\dim\pi\big(\mathbb C^n(\lambda_0I-A)\big)=\operatorname{rank}[\
 特别地，若 $\rho>\min_{\lambda}r(\lambda)$，该层**不可行**。
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/F.1/](../proof/F.1/README.md)。
+*Lean 内核（2026-11-06 登记）*：**[Lean-conditional]** —— `RankBarrier.rank_barrier`（陈述级）+ `F1_Matrix` 的四条前置；差异见 [proof/F.1/](../proof/F.1/README.md) 的 `## Lean` 一节。
 **等级**：[已证-纸面] $+$ [精确验证 1484+113] $+$ **[Lean]**（`RankBarrier.rank_barrier_full`：$(5b)$ ⟹ $\rho\le\dim\pi_J(\operatorname{range}M)$，
 **等级**：[已证-纸面]（由 E.1 + F.1）。
 

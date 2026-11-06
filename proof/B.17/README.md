@@ -43,6 +43,8 @@ $T_{\mathcal Z}x=Ax+\mathcal Z=0$；故 $N_{\mathcal Z}(\lambda)x=0$。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.permanent_kernel` 永久核、`Criterion.ker_eq_iff` 判据的核形式；差在"诱导映射 $W/S\to W$ 单射"的商空间表述）$+$ **[精确验证]**（**1513/1513** 个随机可容许 $(\mathcal Z,q)$ 样本上"商铅笔单射"与 B.12 可观性判据完全一致，`tools/verification/quotient_pencil.py`）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

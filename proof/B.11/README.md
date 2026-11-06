@@ -85,6 +85,8 @@ $\operatorname{rank}Q_{\mathcal L}(\lambda)\le q+r_1$。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Logic.b11d_css` 逻辑骨架、`Logic.typeI_kills` 算术内核）（初等逻辑 + B.9b + B.12）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

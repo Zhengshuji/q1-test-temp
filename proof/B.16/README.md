@@ -72,6 +72,8 @@ L_0=\begin{pmatrix}1&0&-1&1&0&1\\1&0&1&0&2&1\end{pmatrix},$$
 *等级*：1、2 **[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b16b_mapsTo`：抽象映射层面，矩阵实例化见 `RowSpace`）；3 **[精确验证]**（有理算术）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

@@ -81,6 +81,8 @@ $\operatorname{rank}\mathcal O=q$ ⟹ $(E,\Lambda)$ 可观测 ⟹ 由 B.12 得 $
 
 
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

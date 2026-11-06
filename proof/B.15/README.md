@@ -48,6 +48,8 @@ $(5a)$ 真、B.12 可观性真）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`LemmaA.exists_witness_not_mem` / `_not_mem'`：若 $V\cap K=0$、
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

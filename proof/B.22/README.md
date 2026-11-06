@@ -47,6 +47,8 @@ $$h\ge q+r_1\ \Longrightarrow\ (5b)\ \text{失败}.$$
 
 
 
+
+
 ## 验证状态
 
 | 维度 | 状态 |

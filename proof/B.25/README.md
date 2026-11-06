@@ -24,9 +24,13 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 * $U$ 由 $\mathcal L$（经 $W=\mathcal LV$）决定、$D$ 由 $\Phi=\mathcal L A|_V$ 决定，两者**同源**，耦合显式化；
 * 与 Smith/gcd 工具直接相连：判定只需在 $\mathbb C[\lambda]$ 上算 $D-\lambda U$ 的不变因子。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 无独立 Lean 内核（该条为纸面证明）。
+**[Lean-conditional]** —— 内核只覆盖代数/维数骨架，矩阵实例化与其余分部为纸面。
+
+* 内核：`B25_Family.gcd_eval_eq_zero_of_common_root`、`gcd_is_const_of_no_common_root`、`no_common_root_iff_gcd_const`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -37,12 +41,8 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 *等级*：**[已证-纸面]** $+$ **[精确验证 3453/3453]**（`tools/verification/partial_operator.py`：gcd 有正次数 $\iff$ B.12 判据失败）。
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `B25_Family.lean`（`no_common_root_iff_gcd_const`：二元判据双向；`gcd_eval_eq_zero_of_common_root`）
 
 ## 验证状态
 
@@ -50,7 +50,7 @@ $$(5b)\ \text{失败}\iff\exists\lambda\in\mathbb C:\ \operatorname{rank}(D-\lam
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
 | 专家复核 | 已复核 —— `21_delta_feasibility-answer.md`（中间层证书的秩/零空间/可观测性/gcd 由专家独立复算） |
-| Lean | **无 Lean** —— 纯纸面证明（原因见 `## Lean` 一节） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 3453/3453] |
 
 ## 支撑目录

@@ -62,15 +62,15 @@
 | B.6 | 右最小指标为零（$(5a)\Rightarrow$ 归纳核心）| [已证-纸面] + [精确验证 150/150] | **✓（内核）** | `KronCoeff.kron_coeff_chain_strong`、`kron_coeff_mem_N`；多项式↔系数序列的翻译与 Kronecker 结论仍纸面 |
 | B.7 | 无穷初等因子全是 1 次（descriptor 约化）| [已证-纸面] + [精确验证 151/151] | **✓（内核）** | `KronFactor.kron_block_factor`（$LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$）；局部 Smith 形与 $\mu$-赋值未 Lean 化 |
 | B.19 | 顶层与等号互斥：$V\subseteq\mathcal Z\Rightarrow h<q+r_1$ | [Paper proof] | ✗ | 可 Lean（行空间对偶 + B.11c 的 Type I 判据），【待办】|
-| B.20 | 等号情形的结构记账：常值右零空间 $=S$；$W\cap\mathcal Z^\perp=C$ | [Paper proof] | ✗ | 可 Lean（核/秩的直接计算），【待办】|
+| B.20 | 等号情形的结构记账：常值右零空间 $=S$；$W\cap\mathcal Z^\perp=C$ | [Paper proof] | **✓ [Lean-conditional]**（同上：`inf_bot_of_finrank_sup_eq` / `inf_bot_of_rank_fromRows_eq`。差异：矩阵翻译由 `RowSpace` 桥完成） | 可 Lean（核/秩的直接计算），【待办】|
 | B.21 | 右零空间与指标：$s=n-h$、$\sum_j\eta_j=0$ | [Paper proof] | **✓ [Lean-conditional]**（`B21.dim_inf_ker`：$\dim(\ker f\cap\ker g)=\dim X-\operatorname{rank}(f\times g)$；差在矩阵翻译）|
 | B.8a | Smith 判据：$(5b)\iff d_{\rm fin}=0$ | [Paper proof] | ✗ | 需多项式矩阵 Smith 层（Mathlib 缺）|
 | B.8b | 观测器铅笔的 Kronecker 恒等式 $h=\sum\varepsilon_i+d_{\rm fin}+d_\infty$（右指标全零次，$\sum\eta=0$）| [Paper proof] + 650/650 | ✗ | 需 Smith/Kronecker 层；2026-11-05 按专家 §Q3 更正（原版漏 $d_\infty$）|
 | B.23 | 谱侧统一因子化 $Q=P(\lambda)H_0$；$(5b)$ 失败 $\iff\exists\lambda:\ker P\cap\operatorname{im}H_0\ne0$ | [Paper proof] + 8128/8128 | **✓ [Lean-conditional]**（`WorkA.finrank_range_comp` 秩公式、`B22.det_blockIdentity` 方块行列式、`B22.exists_root_of_pos_natDegree` 正次数有根）| 差在矩阵实例化与 $\lambda$-依赖运算 |
 | B.24 | **B.24'（内蕴形式）**：偏算子 $\Phi:W=\mathcal LV\to\mathbb C^q$，$(5b)$ 失败 $\iff\exists0\ne u\in W:\Phi(u)\in\operatorname{span}\{u\}$；$\Phi=K_1|_W$ 唯一、$\dim W=h-r_1$ | [Paper proof] + **3453/3453** | ✗ | 可 Lean（良定义性 + 矩形铅笔判据），【待办】|
-| B.25 | 矩形铅笔 $D-\lambda U$ 判据：$(5b)$ 失败 $\iff\exists\lambda:\operatorname{rank}(D-\lambda U)<k$ $\iff$ gcd 有正次数 | [Paper proof] + 3453/3453 | ✗ | 可 Lean（核/秩计算），【待办】|
+| B.25 | 矩形铅笔 $D-\lambda U$ 判据：$(5b)$ 失败 $\iff\exists\lambda:\operatorname{rank}(D-\lambda U)<k$ $\iff$ gcd 有正次数 | [Paper proof] + 3453/3453 | **✓ [Lean-conditional]**（`B25_Family`：`gcd_eval_eq_zero_of_common_root`、`gcd_is_const_of_no_common_root`、`no_common_root_iff_gcd_const`。差异：多子式与矩阵秩翻译是纸面） | 可 Lean（核/秩计算），【待办】|
 | B.26 | Class I：$\mathcal V=\mathcal Z^\perp=\operatorname{row}[\mathcal L;c]$、$h=\dim(\mathcal V+\langle cA\rangle)\in\{q+1,q+2\}$、$(5a)\iff\mathcal VA\subseteq\mathcal V+\langle cA\rangle$（$cA\in\mathcal V$ 时即 $\mathcal V$ $A$-不变）| [Paper proof] + 2954/2954 | ✗ | 可 Lean（行空间/维数记账），【待办】|
-| B.28 | 一般 $(p,r)$ 的子空间归约：$\mathcal V=\operatorname{row}[\mathcal L;C]$、$(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$、$h=q+p+r_1-\dim(\mathcal V\cap W_0)$、以及不变子空间排除 $q+p<n\Rightarrow\operatorname{row}(CA)\not\subseteq\mathcal V$ | [Paper proof]（专家给出）| ✗ | 可 Lean（行空间/维数 + 归纳），【待办】|
+| B.28 | 一般 $(p,r)$ 的子空间归约：$\mathcal V=\operatorname{row}[\mathcal L;C]$、$(5a)\iff\mathcal VA\subseteq\mathcal V+W_0$、$h=q+p+r_1-\dim(\mathcal V\cap W_0)$、以及不变子空间排除 $q+p<n\Rightarrow\operatorname{row}(CA)\not\subseteq\mathcal V$ | [Paper proof]（专家给出）| **✓ [Lean-conditional]**（`RowSpaceLayer.map_sup_le_iff`：分裂等价即分部 (a)。差异：其余分部（$\delta$ 记账、Class I 特例）见 `B31_32_33`/`B27`） | 可 Lean（行空间/维数 + 归纳），【待办】|
 | B.28b | 分层参数 $\delta$：$h=q+p+\delta$，等号对应 $\delta=r_1-p$、不变排除 $\delta=0$、未决 $1\le\delta<r_1-p$ | [Paper proof] + [观察] | ✗ | 推导可 Lean；"未决=中间层"是问题定位 |
 | **B.29** | $p=1$、**任意** $r$：$q_{\min}=n-1$（两情形：B.22 或 不变性+可观测性矛盾）| [Paper proof] + 精确验证（597/593/589 全失败）| **✓ [Lean-conditional]**（同 B.27 的 `B27.lean` 内核；差异：行空间实例化与 $r_1=2$ 的界）|
 | B.30 | $\delta$ 三分（**修正后**）：$\delta=\rho$ 绝不可行（B.22）、$\delta=0$ 且 $q+p<n$ 绝不可行（B.28(3)）、$\delta=0$ 且 $q+p=n$ 可行（终阶）、中间层 **1107/1107 可行** | [Paper proof]（边界层）+ [精确验证]（中间层）| ✗ | 边界层可 Lean；中间层"可行"仍是经验 |
@@ -82,7 +82,7 @@
 | B.36 | 控制变量实验：同 $A$、同 $L_0$、只变 $C$ 支撑 ⟹ 剖面 $(2,2)$ 与 $(2,1,1)$ 的 $q_{\min}$ 相同（$\rho$-only）；$\rho=1$ 时 $q_{\min}=n-p$（B.32 独立确认）；$q_{\rm geom}=q_{\rm spec}$（谱延迟 0）| [精确验证]（单族四例）| ✗ | 经验结论 |
 | **B.27** | **Class I 的 $q_{\min}=n-1$（定理）**：$p=r=1$、$(c,A)$ 可观测、$1\le q\le n-2$ ⟹ 任何可容许 $\mathcal L$ 都失败；$q=n-1$ 可行 | [Paper proof] + **2454/2454** | **✓ [Lean-conditional]**（`B27.krylov_le`/`eq_top_of_krylov` 情形 B 的归纳与 $\mathcal V=\top$、`B27.no_caseB` 维数矛盾；情形 A 用 `B22` 的 `exists_root_of_pos_natDegree`）| 差在行空间实例化与"$(5a)\Rightarrow$ 右乘 $A$ 封闭"|
 | B.22 | 等号障碍：$h=q+r_1$, $q\ge1$ ⟹ $(5b)$ 必失败；$d_{\rm fin}=q$、$d_\infty=r_1$ | [Paper proof]（专家证明）| **✓ [Lean-conditional]**（B22.det_blockIdentity + exists_root_of_pos_natDegree）| 差在 $H_0$ 满行秩 ⟹ 秩不变、$K$ 存在性、秩化归三步（纸面 + 精确验证）|
-| B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | ✗ | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
+| B.9 | 必要条件 $h<q+r_1$ | [已证-纸面] + [精确验证 56/56] | **✓ [Lean-conditional]**（`finrank_sup_lt_of_inf_ne_bot`、`inf_bot_of_finrank_sup_eq`；字面矩阵版 `MatrixBridge.rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`。差异：Kronecker 指标那半仍是纸面） | (β)：要用**非零左指标个数** $=q+r_1-h$（Kronecker 指标），Smith/Kronecker 未 Lean 化。**矩阵级前提已 Lean**：`RowSpace.rank_le_rank_fromRows₂`（$r_1\le h$）|
 | B.9b | Type II 是空类（$k\le s$）| [已证-纸面] + [精确验证 93/93] | **✓** | `TypeII.typeII_rank_mono`、`typeII_vacuous`、`typeII_vacuous_geometric`；$h\ge r_1$ 由行堆叠（`finrank_mono`）给出，$s=q$ 作为假设 |
 | B.10 | 谱障碍的定域（$\lambda\notin\operatorname{spec}\Lambda$）| [已证-纸面] + [精确验证 3/3] | ✗ | (β)：要 $\mathbb C[\lambda]$ 上矩阵秩与 $D(\lambda)$ 的可逆性（多项式矩阵层）|
 | B.11 | $h=\dim(\mathcal Z^\perp+W)$、$h=q+r_1-\delta$ | [已证-纸面] + [精确验证 240/240] | **✓** | `TypeIGeom.B11_dim`：$\dim((C\sqcup R)\sqcup W)+(\dim((C\sqcup R)\sqcap W)-\dim C)=\dim R+\dim W$ |
@@ -94,7 +94,7 @@
 | D.4 | —— | [Lean] | **✓** | 见 tools/lean |
 | E.1 | $\rho_{ci}=P(T,B,U_0)$ | [已证] | ✗ | (α)+(ζ) |
 | E.2 | $\rho_{ci}\in O(n^4)$ | 由 D.3 | ✗ | 同上（复杂度）|
-| F.1 | **秩屏障** $\rho\le r(\lambda_0)$ | [已证-纸面] + [精确验证 1484+113] | **✓（内核）** | `RankBarrier.rank_barrier`：$\dim(VM+J)\le j+\dim\pi_J(\text{range}M)$；"$(5b)$ 要求左端 $=j+\rho$"那一步是 (α)，仍纸面 |
+| F.1 | **秩屏障** $\rho\le r(\lambda_0)$ | [已证-纸面] + [精确验证 1484+113] | **✓ [Lean-conditional]**（`RankBarrier.rank_barrier` + `F1_Matrix` 前置四条。差异：F.1 的**字面矩阵**主体尚未拼装，见 `proof/F.1`） | `RankBarrier.rank_barrier`：$\dim(VM+J)\le j+\dim\pi_J(\text{range}M)$；"$(5b)$ 要求左端 $=j+\rho$"那一步是 (α)，仍纸面 |
 | F.2 | $\min_\lambda r<\rho_{ci}\Rightarrow$ 无解 | [已证-纸面] | ✗ | 由 E.1（纸面）+ F.1 的算术；E.1 未 Lean |
 | G.1 | $\mathrm{DEC}(q)\in\exists\mathbb R$ | [已证-纸面] + 精确 + 部分 Lean | **部分 ✓** | (ε)：编码的**规模/次数**不是 Lean 的对象；`CoreLemma`、`ExistsRLemmas` 已覆盖关键引理 |
 | H.1 | 商等价定理 | [已证-纸面] + [精确验证] | **✓** | `QuotientEquivalence.qe_colspace / qe_finrank / qe_well_defined` |
@@ -108,7 +108,7 @@
 | B.10b | 谱失败轨迹在**层内**闭（$\Lambda$ 正则 + 固定 $(\rho,h)$ 层）| [已证-纸面]（紧合性）| ✗ | (δ)：需要 $\mathbb P^1$ 紧合性与层上正则选取的代数几何语言；Mathlib 无 proper morphism/closed-map 的代数几何层 |
 | B.11c | 计数恒等式 $h=s_0+q-\dim(R\cap S)$ 与 Type I 判据 | [已证-纸面] + 精确验证 | **✓ [Lean-conditional]** | `Dims.b11c_modular` + `Dims.b11c_add`（模格恒等式 + 维数相加）；差在 $h,s_0$ 的矩阵实例化 |
 
-| B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | ✗ | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
+| B.12 | 谱条件的可观性归约（$(5b)\iff(E,\Lambda)$ 可观测 $\iff\operatorname{rank}\mathcal O=q$）| [已证-纸面] + [精确验证 44/44] | **✓ [Lean-conditional]**（`B12_Observability`：`pow_finrank_eq_neg_sum`、`observable_iff_krylov`、`observable_iff_rank_krylov`，Cayley–Hamilton。差异：$\ker[C;CA]$ 归约是纸面） | (γ)：需要特征向量/PBH 语言；Mathlib 有代数闭域特征值存在性，但"PBH + 观测性矩阵"这一层未建；【待办】|
 | G.2 | 紧凑可观性编码（$s$ 分层 + 零化子 + 观测性左逆）| [已证-纸面] + [精确验证（2 见证 × 16 约束）] | ✗ | 编码规模不是 Lean 的对象；可 Lean 的部分是 B.12（已列）与维数记账 |
 | B.13 | incidence 维数（已证）+ 覆盖判据（**条件性**，两处未修）| [已证-纸面]（维数）/ [条件性]（覆盖）| ✗ | (δ)：射影维数定理与 incidence variety 未在 Mathlib 建模 |
 | B.13b | 比例性轨迹余维 $\varepsilon$ 与必要条件 $q-r+\varepsilon\le n-r_1-1$ | [已证-纸面] + 四实例核验 | ✗ | (δ)：同上；四实例的比例性核验是脚本（`attempts/60`）|
@@ -126,7 +126,7 @@
 
 | B.17 | 永久核 + 商铅笔判据 | [已证-纸面] + 1513/1513 | **✓ [Lean-conditional]** | `Criterion.permanent_kernel`（永久核）+ `Criterion.ker_eq_iff`（判据的核形式）；差在"诱导映射 $W/S\to W$ 单射"的商空间表述 |
 
-| B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | ✗ | (β)：可 Lean（维数记账），【待办】|
+| B.18 | $p=r=1$ 的结构与降维：$r_1=2$、$s_0\in\{2,3\}$、$\rho=q-1$ | [已证-纸面] + 714/714 | **✓ [Lean-conditional]**（`RowSpaceLayer.finrank_range_prod_le`：$r_1\le2p$。差异：其余维数记账仍是纸面） | (β)：可 Lean（维数记账），【待办】|
 | B.18b | $p=r=1$ 终阶（$q=n-1$，$d=0$）必然可行 | [已证-纸面] + 589/589 | ✗ | (β)：可 Lean（"$\ker c$ 无特征向量" + 秩），【待办】|
 | B.18c | $p=r=1$ 的坏像落在 $\ker c$ 内；$d=1$ 判据 = 像包含 | [已证-纸面] + 229/229 + 240 样本 | **✓ [Lean-conditional]** | `Dims.b18c_annihilate`（第 1 条）；差在 $\operatorname{im}\psi\subseteq\ker c$ 的集合表述与"$z\in\operatorname{im}\psi$"判据 |
 

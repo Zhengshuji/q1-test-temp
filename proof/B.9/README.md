@@ -71,10 +71,13 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 故等号时 $d_{\rm fin}+d_\infty=q+r_1-\sum_j\eta_j$，**失败（$d_{\rm fin}>0$）等价于 $\sum_j\eta_j+d_\infty<q+r_1$**。
 把这个不等式证明出来就是等号排除定理；目前只有精确证据（26\,822 个等号样本全部失败）。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 等级行引用的 Lean 声明：`TypeII.typeII_rank_mono`、`TypeII.typeII_vacuous`、`TypeII.typeII_vacuous_geometric`、`typeII_rank_mono`
-* 差在哪里：见等级行括注（内核一般只覆盖代数/维数骨架，矩阵实例化多为纸面）
+**[Lean-conditional]** —— 内核只覆盖代数/维数骨架，矩阵实例化与其余分部为纸面。
+
+* 内核：`RowSpaceLayer.finrank_sup_lt_of_inf_ne_bot`、`inf_bot_of_finrank_sup_eq`；字面矩阵层 `MatrixBridge.rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -90,12 +93,8 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 
 
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `RowSpaceLayer.lean`（等号记账）、`MatrixBridge.lean`（行空间桥、`rank_fromRows_lt_of_inf_ne_bot`、`inf_bot_of_rank_fromRows_eq`）
 
 ## 验证状态
 
@@ -103,7 +102,7 @@ $$h=\sum_i\varepsilon_i+\sum_j\eta_j+d_{\rm fin}+d_\infty,\qquad
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
 | 专家复核 | **未复核**（仅内部自检；待专家审阅） |
-| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 56/56] |
 
 ## 支撑目录

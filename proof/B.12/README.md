@@ -41,9 +41,13 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
   也不改变 $q1$ 的开放状态；$\Lambda,E,\mathcal L$ 是**耦合的设计变量**，全局搜索仍未解决。
 *位置*：本文件 B.10；专家 2026-11-04 §3；[workspace/for_expert/archive/10_status_and_direction-answer.md](../../workspace/for_expert/archive/10_status_and_direction-answer.md)。
 
-## Lean
+## Lean（2026-11-06 已同步登记）
 
-* 无独立 Lean 内核（该条为纸面证明）。
+**[Lean-conditional]** —— 内核只覆盖代数/维数骨架，矩阵实例化与其余分部为纸面。
+
+* 内核：`B12_Observability.pow_finrank_eq_neg_sum`、`observable_iff_krylov`、`observable_iff_rank_krylov`
+* 均在 `tools/lean/MyProof/` 下，已登记进 `tools/lean/STATEMENT_MAP.md`；WSL 侧 `lake build MyProof` exit=0。
+* 差异：矩阵实例化/行空间翻译与其余分部仍为纸面（详见 `## 状态与历史` 的等级行）。
 
 ## 精确验证
 
@@ -54,12 +58,8 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
 *等级*：**[已证-纸面]** + **[精确验证 44/44]**（`tools/verification/observability_test.py`：
 * 2026-11-06：按 docs/proof 分工契约，从 docs/02 迁入本卷宗（证明逐字保留）。
 
-## WSL 侧内核（同步前仅机器可复核）
 
-下面这些内核已在 WSL 的 Lean 工程里编译通过（`lake build MyProof` exit=0），
-但**尚未同步到 Windows 侧、也未登记进 `STATEMENT_MAP`**，因此 docs 的等级行暂未把它们计入：
 
-* `B12_Observability.lean`（`pow_finrank_eq_neg_sum`、`observable_iff_krylov`、`observable_iff_rank_krylov`，用 Cayley–Hamilton）
 
 ## 验证状态
 
@@ -67,7 +67,7 @@ $$(5b)\iff U\ \text{不含}\ \Lambda\ \text{的非零特征向量}
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
 | 专家复核 | 已复核 —— `19_spectral_pair_and_class_I-answer.md`（可观性归约复核） |
-| Lean | **无 Lean** —— 纯纸面证明（原因见 `## Lean` 一节） |
+| Lean | `[Lean-conditional]` —— 内核覆盖代数/维数骨架，矩阵实例化仍是纸面 |
 | 精确验证 | [精确验证 44/44] |
 
 ## 支撑目录
