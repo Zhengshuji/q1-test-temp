@@ -561,7 +561,8 @@ $$(5b)\ \text{失败};\qquad\text{而 } q=n-1 \text{ 可行（B.18b）}\ \Longri
 $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/A.1/](../proof/A.1/README.md)。
-*专家意见（2026-11-06）*：把"商等价"（不需 $\mathcal L$ 行满秩或含 $L_0$）与"下界可达性"分开陈述；$c\ge\max(c_0,1)$ 的**同时可达**不作为本命题的一部分。
+
+*下界的联合剖面改进*：$q_{\min}=\min_{(\rho,c)\in\mathfrak P}(\rho+c)$，且$q_{\min}\ge\min_\rho\{\rho+c_{\min}(\rho)\}$（$c_{\min}(\rho)=\min\{c:(\rho,c)\in\mathfrak P_{\rm spec}\}$)；由 F.1 可再加 $\rho\le r_*=\min_\lambda r(\lambda)$。加法界仍成立但可能不紧——当"$\rho$ 最小"与"$c$ 最小"不可同时达到时严格弱于剖面界。*专家意见（2026-11-06）*：把"商等价"（不需 $\mathcal L$ 行满秩或含 $L_0$）与"下界可达性"分开陈述；$c\ge\max(c_0,1)$ 的**同时可达**不作为本命题的一部分。
 *等级*：**[已证-纸面]** + **[Lean]**（`A0Row.five_a_row_iff`：$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$，即本条的第一步；`A0Row.rank_eq_of_rowSpace_le`：包含 $\Rightarrow$ 秩等式。**差异**：不含再往后的商形式 $\pi(\mathcal V A)\subseteq\pi(\mathcal V)$）。
 **等级**：定义性 $+$ **[Lean]**（`A3sem.finrank_inter_add_finrank_map_mkQ`：$\dim(T\sqcap B)+\dim(T/B)=\dim T$）。
 **等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）$+$ **[Lean]**
