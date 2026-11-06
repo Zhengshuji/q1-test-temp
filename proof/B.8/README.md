@@ -120,10 +120,13 @@ $d_{\rm fin}$ 形式标为**待核**（下一步：用 `tools/verification/poly_
 $\Delta_h$ 的次数与 Smith 不变因子的次数，核对恒等式）。
 
 
-**核对进展（`tools/verification/kronecker_ledger.py`，结论：未定论）**：首轮在 $n=4$、$q+2p=4$ 的**方阵**铅笔上得到
-$d_{\rm fin}=2$、$d_{\rm inf}=4$，而正则 $4\times4$ 一次铅笔应有 $d_{\rm fin}+d_{\rm inf}=4$——$6\ne4$，
-说明**反转铅笔构造或 Smith 实现约定至少有一处不对**。在用一个已知小例（$\operatorname{diag}(\lambda,1)$ 与 $[\lambda\ 1]$）
-标定两处实现之前，该脚本输出**不能**用于判定 $h=\sum\varepsilon+d_{\rm fin}+d_\infty$ 或 $(5b)\iff d_{\rm fin}=0$。
+**核对进展（结论：未定论，但已定位）**：
+1. 首轮在 $n=4$、$q+2p=4$ 的方阵铅笔上得 $d_{\rm fin}=2$、$d_{\rm inf}=4$，与 $d_{\rm fin}+d_\infty=h=4$ 冲突；
+2. 用已知小例**标定 Smith 实现**（`smith_calibrate.py`）：$\operatorname{diag}(\lambda,1)$ 给 $d_{\rm fin}=1,d_{\rm inf}=1$；
+   $[\lambda\ 1]$ 给 $d_{\rm fin}=0$ —— **实现正确**；
+3. 因此偏差在**反转约定**：对行块次数不一致的铅笔，$\mu Q(1/\mu)$ 型反转**不保持** $d_{\rm fin}+d_\infty=h$；
+   正确做法是**齐次化** $Q(\alpha,\beta)=\alpha Q_1+\beta Q_0$ 并在 $\mathbb P^1$ 上算不变因子。
+在该项完成前，$d_{\rm fin}$ 一侧仍只采用 $\Delta_h$ 形式（B.8 的精确判据）。
 
 ### (iii) Bézout 证书（专家 §3.5，等价于 (i) 但更适合做 $\exists\mathbb R$ 编码）
 

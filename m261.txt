@@ -1,0 +1,12 @@
+实验：Smith 实现标定通过；Kronecker 记账的偏差定位到"反转约定"
+
+- 新增 `tools/verification/smith_calibrate.py`：用两个已知小例标定 Smith 实现
+  * $\operatorname{diag}(\lambda,1)$：不变因子 $\{1,\lambda\}$，$d_{\rm fin}=1$；反转 $\operatorname{diag}(1,\mu)$ 给 $d_{\rm inf}=1$
+  * $[\lambda\ 1]$：不变因子 $\{1\}$，$d_{\rm fin}=0$；反转 $[1\ \mu]$ 给 $d_{\rm inf}=0$
+  * **标定通过**（与教科书值一致）⟹ `poly_smith.smith_invariants` 正确
+- 因此上一轮 $d_{\rm fin}=2$、$d_{\rm inf}=4$（和 $6>h=4$）的偏差**不在 Smith 实现**，
+  而在**反转步骤**：对"行块次数不一致"的铅笔，$\mu Q(1/\mu)$ 型反转**不保持** $d_{\rm fin}+d_\infty=h$；
+  正确做法是用**齐次化** $Q(\alpha,\beta)=\alpha Q_1+\beta Q_0$ 并在 $\mathbb P^1$ 上算不变因子
+- `kronecker_ledger.py` 头与 `proof/B.8/README.md` 的"待核"条同步更新为"已定位：反转约定"；
+  在该项完成前，$d_{\rm fin}$ 一侧仍只采用 $\Delta_h$ 形式（B.8 的精确判据）
+- 门：audit_layout 0、audit_proof_map 0
