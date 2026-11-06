@@ -90,3 +90,19 @@ $$(5b)\iff\ker\overline N_{\mathcal Z}(\lambda)=0\ \ \forall\lambda .$$
 **为什么这是更好的形式**：不需要人为引入整空间的扩张 $\Lambda$（B.12 的 $\Lambda$ 只是 $\mathcal LA=\Lambda\mathcal L+\dots$
 的一个解，不唯一），$\Phi$ 与 $W$ 都由 $\mathcal L$ 与 $(C,A)$ 内蕴地决定。
 
+## 固定候选的多项式判据（专家第四轮 §5.2、§5.4）
+
+设 $\iota:W\hookrightarrow\mathbb C^q$ 为包含，$\Phi:W\to\mathbb C^q$ 线性。则
+$$(5b)\iff\operatorname{rank}(\lambda\iota-\Phi)=\rho\quad\forall\lambda\in\mathbb C
+\iff\gcd\{\text{全部 } \rho\times\rho\text{ 极大子式 of }\lambda\iota-\Phi\}\in\mathbb C^\times .$$
+这是**单参数**矩形铅笔，只需多项式 gcd，不需要特征向量枚举或数值搜索；
+但"$R$ 自由"时 $\Phi=\Phi_R$ 随 $R$ 变化，$\gcd$ 非常数的条件变成**参数化**问题（仍开放）。
+
+## 四等价（专家建议的中央定理形式）
+
+$$(5b)\iff\text{商铅笔逐点满列秩}\iff\nexists\,0\ne w\in W:\Phi(w)\in\mathbb Cw
+\iff\gcd\{\text{极大子式 of }\lambda\iota-\Phi\}\in\mathbb C^\times .$$
+四种视角：原秩形式 / 商铅笔 / 部分特征向量 / 行列式因子。
+
+**注意（专家第四轮 §8.2）**：$\det(\lambda I_q-K_1)$ 只在**满行秩的等号情形**（B.22 的假设 $h=q+r_1$）下直接对应失败；
+一般情形必须用上面的部分特征向量/矩形铅笔判据，不能把该行列式当万能判据。

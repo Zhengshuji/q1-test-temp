@@ -63,9 +63,9 @@ $$h=\sum_i\varepsilon_i+d_{\rm fin}+d_\infty .$$
 
 ## J. 固定 $U$ 的谱判据 = 行列式因子（Smith 形）
 
-**命题**：$Q(\lambda)$ 为 $a\times b$ 多项式矩阵，$a\ge b$，$\operatorname{rank}_{\mathbb Q(\lambda)}Q=b$。则
+**命题**：$Q(\lambda)$ 为 $a\times b$ 多项式矩阵，$a\ge b$，$\operatorname{rank}_{F(\lambda)}Q=b$（$F$ 为任意域，本项目取 $F=\mathbb C$）。则
 $$\operatorname{rank}Q(\lambda)=b\quad\forall\lambda\in\mathbb C
-\iff\Delta_b(\lambda):=\gcd\{\text{全部 } b\times b \text{ 极大子式}\}\in\mathbb Q^\times,$$
+\iff\Delta_b(\lambda):=\gcd\{\text{全部 } b\times b \text{ 极大子式}\}\in F^\times,$$
 且 $\Delta_b=d_1d_2\cdots d_b$（Smith 不变因子之积）。
 
 *证明*：$\operatorname{rank}Q(\lambda_0)<b$ $\iff$ 全部 $b\times b$ 子式在 $\lambda_0$ 为零 $\iff$ $\Delta_b(\lambda_0)=0$；
@@ -75,7 +75,7 @@ $\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b
 **位置**：[tools/verification/poly_smith.py](../../tools/verification/poly_smith.py)、[verify_smith.py](../../tools/verification/verify_smith.py)。
 
 **复杂度（只对精确算术模型成立）**：Smith 形可在 $\mathrm{poly}(a,b,\deg)$ 内算出，故**固定 $U$ 时谱判据是多项式时间**。三点限定：
-(i) 需要系数可有效表示（本项目用 $\mathbb Q$，输入即有理数）；
+(i) 需要系数可有效表示（算法实现用 $\mathbb Q$；**定理本身对任意域成立**，本项目取 $\mathbb C$）；
 (ii) 界里含系数增长项；
 (iii) 这**只覆盖固定 $U$**——$\exists U$（Grassmannian 上的搜索）仍未知，那才是 $q1$ 本体。
 引文：Kaltofen–Krishnamoorthy–Saunders (1987) 的并行 Hermite/Smith 算法；Storjohann–Labahn (1997) 的多项式矩阵 Smith 形 Las Vegas 算法。
@@ -85,3 +85,14 @@ $\mathbb C$ 上非常数多项式必有根 ⟹"无根 $\iff$ 常数"。$\Delta_b
 ## 专家复核意见（成立）
 
 矩形情形要用**正规秩** $h$ 的第 $h$ 个行列式因子 $\Delta_h$（不是任意的第 $b$ 个）；先述 Smith 形再推行列式因子判据。
+
+## 系数域（专家第四轮 §8.1 的更正）
+
+原陈述写 $\Delta_h\in\mathbb Q^\times$，但原问题的输入是 $A,C\in\mathbb C^{\cdot\times\cdot}$。
+正确写法是**对任意域 $F$**（本项目取 $F=\mathbb C$）：
+
+$$\operatorname{rank}Q(\lambda)=h\ \forall\lambda\in\overline F
+\iff\Delta_h(\lambda)=\gcd\{\text{全部 } h\times h\text{ 极大子式}\}\in F^\times,$$
+
+其中"非常数多项式必有根"这一步用 $\overline F$ 的代数闭性（$\mathbb C$ 代数闭）。
+$\mathbb Q^\times$ 只适用于"输入为有理系数"的算法实现场景，不应作为定理的陈述。

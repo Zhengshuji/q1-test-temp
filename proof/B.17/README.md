@@ -7,7 +7,7 @@
 **B.17（永久核与商铅笔判据；专家 2026-11-04 §2.1/§5 给出，本项目核验）** 设 $\mathcal L$ 满足 $(5a)$、
 $\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$、$N_{\mathcal Z}(\lambda)=T_{\mathcal Z}-\lambda J_{\mathcal Z}$。则
 
-1. **永久核**：$S\subseteq\ker N_{\mathcal Z}(\lambda)$ 对**一切** $\lambda$ 成立；
+1. **永久核（两种精确写法，勿混淆）**：① 公共核 $S\subseteq\bigcap_{\lambda\in\mathbb C}\ker N_{\mathcal Z}(\lambda)$（等式需 $(5a)$ + 可容许性，见专家 §2.1）；② 多项式零模 $\ker_{\mathbb C[\lambda]}N_{\mathcal Z}(\lambda)\supseteq S\otimes_{\mathbb C}\mathbb C[\lambda]$。两者是**不同**断言：前者是逐点交，后者是 $\mathbb C[\lambda]$-模；正文分别陈述；
 2. **商判据**：
 $$(5b)\ \text{成立}\iff\ker N_{\mathcal Z}(\lambda)=S\ \ \forall\lambda
 \iff \overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z\ \text{对一切}\ \lambda\ \text{单射};$$

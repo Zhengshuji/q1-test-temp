@@ -1,4 +1,4 @@
-# B.32 · 终端唯一区：$r_1\le p+1\Rightarrow q_{\min}=n-p$
+# B.32 · 终端唯一区：$r_1\le p+1\Rightarrow q_{\min}=n-p$（假设 $(C,A)$ 可观测，故 $n_0=n$）
 
 > **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `B.32` 条目（§0.1 归并表）。
 
