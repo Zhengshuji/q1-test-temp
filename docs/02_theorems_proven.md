@@ -539,7 +539,8 @@ $P_\Phi(\lambda)=\lambda\iota-\Phi$、$\overline N_{\mathcal Z}(\lambda):V/S\to 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.37/](../proof/B.37/README.md)。
 
 *Task 1 的部分结果（等号情形）*：块因子化 $Q=PH$（$P$ 方阵、$H$ 行满秩）下，Cauchy–Binet 给出 $\Delta_Q=\det P$（相差非零常数）；故 $h=q+r_1$ 时$\Delta_{Q_{\mathcal L}}=\det(\lambda I_q-K_1)$——即 B.8 的 $\Delta_h$。一般情形待证。
-**等级**：[已证]（组装：B.1、B.17、B.24、B.8 均已复核；两处识别 (A)(B) 为本轮新写）。
+
+*参数化结构（Task 2 第一步）*：$(5a)$ 的等价形式 $\mathcal LA=\Lambda\mathcal L+G_0C+G_1CA$ 关于 $R$ 与 $(\Lambda,G_0,G_1)$ 分别线性；固定 $R$ 时是仿射线性方程组，故 $\Lambda$、$\Phi_R$ 是 $R$ 的有理函数，可容许集是**构造集**（秩条件）。这与 G.1 的 $\exists\mathbb R$ 编码一致，但构造性不等于可判定性。**等级**：[已证]（组装：B.1、B.17、B.24、B.8 均已复核；两处识别 (A)(B) 为本轮新写）。
 
 ### B.32 · 终端唯一区：$r_1\le p+1\Rightarrow q_{\min}=n-p$
 
