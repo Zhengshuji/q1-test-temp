@@ -9,6 +9,10 @@
 > 以及 `> **对应 docs**：…` 一行。`tools/hygiene/audit_proof_map.py` 会检查这些小节，
 > 并把"尚无卷宗"的条目列为待办（基线见 `tools/hygiene/proof_dossier_baseline.txt`）。
 >
+> **完成度**：29 条主条目中 **23 条完成**（L4 · Lean 字面 8 + L3 · 可接受纸面 + Lean 15），
+> **6 条未完成**（B.4、B.8、B.10、B.13、B.14、B.24）。验收规则见 CLAUDE §4；
+> 未完成条目的确切缺口登记在 [UNFINISHED.md](UNFINISHED.md)。
+
 > 除卷宗外，`proof/` 还保留**支撑目录**（工具、历史归档、实例复现、`refuted/` 反例库），
 > 由对应卷宗链接。
 
