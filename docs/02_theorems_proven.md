@@ -313,6 +313,7 @@ $$\boxed{\ q-r+\varepsilon\ \le\ n-r_1-1\ }$$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.13/](../proof/B.13/README.md)。
 
+*B.13d（Theorem C，专家第六轮 §4）*：固定候选的谱障碍是射影集 $\mathcal E_K=\{[w]\in\mathbb P(W_K):\Phi_K(w)\in\mathbb Cw\}$（齐次二次方程，故为射影代数集），$(5b)\iff\mathcal E_K=\varnothing$。投影 $\pi:\mathbb P(K)\setminus\mathbb P(D)\to\mathbb P(W_K)$、$[v]\mapsto[\mathcal Lv]$ 的**纤维维数 $=d=k-\omega$**（$D=K\cap\ker\mathcal L$）。因此旧覆盖估计**不能**把 $k$ 换成 $\omega$，须重推（族内 $\omega$ 可能跳变，需分层）。
 **[部分修复]** —— 入射构造已射影化；**B.13a 已完整证明**：齐次入射簇 $\mathfrak I$ 闭（引理 1）、$\mathcal B$ 外纤维 $\le0$ 维（引理 2）、$\mathcal B$ 上纤维 $=\mathbb P(K)$ 维数 $k-1$（引理 3），由此得 $\dim\mathfrak I\le\max\{v,\ \dim\mathcal B+k-1\}$，以及"$A$ 在 $V$ 中无特征向量 $\Rightarrow\dim\mathfrak I\le v$"。**仍缺**：把维数估计转成"整族不可行覆盖判据"的那一步（投影 $\mathfrak I\to\mathbb P(K)$ 的维数比较）。详见卷宗。*等级*：**[已证-纸面]** $+$ **[精确验证]**（四实例的比例性与维数见上表；C4 上已有 $\dim S=q-r=1$ 的独立核验）。
 *等级*：**[已证-纸面]** $+$ **[Lean-conditional]**（`Criterion.b13c_factor`：$F\circ(cI-A)=(cI-\Lambda)\circ F$，即上式"$\mathcal L(\lambda x-Ax)=(\lambda I-\Lambda)\mathcal Lx$"的抽象版）$+$ **[精确验证]**（6 个显式证书）。
 *等级*：**[已证-纸面]**（三行推导）$+$ **[精确验证]**：C4 的 $q_0=3$ 阶上对 6 个图卡/参数显式构造 $(x,\lambda_0)$
