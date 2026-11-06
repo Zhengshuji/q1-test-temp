@@ -104,8 +104,9 @@
 ### B.1 · 商铅笔等价
 
 **B.1（商铅笔）** $(5b)\iff\operatorname{rank}Q_{\mathcal V}(\lambda)=\rho\ \forall\lambda$，$Q_{\mathcal V}(\lambda)=\lambda\pi(\mathcal L)-\pi(\mathcal LA)$。
-*证明*：对 $\mathcal J$ 取商，秩条件变成 $\operatorname{rank}(\lambda\pi(\mathcal L)-\pi(\mathcal LA))=\dim\pi(\mathcal V)$。**等级**：[已证] $+$ **[Lean]**（`PencilEquivalence.pencil_rank_forall` = 本条原句；逐 $\lambda$ 版 `pencil_rank_eq`；核心恒等式 `finrank_sup_eq_add_quotient`：$\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$。$\operatorname{rank}$ 用 $\dim$ 行空间写，依据 `AlphaBridge.alpha_matrix_rank_row`）。
-位置：[proof/pencil_equivalence/](../proof/pencil_equivalence/README.md)。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.1/](../proof/B.1/README.md)。
+**等级**：[已证] $+$ **[Lean]**（`PencilEquivalence.pencil_rank_forall` = 本条原句；逐 $\lambda$ 版 `pencil_rank_eq`；核心恒等式 `finrank_sup_eq_add_quotient`：$\dim(W\sqcup J)=\dim J+\dim\pi_J(W)$。$\operatorname{rank}$ 用 $\dim$ 行空间写，依据 `AlphaBridge.alpha_matrix_rank_row`）。
 
 
 ---
@@ -113,13 +114,10 @@
 ### B.2 · 顶层可观测与 PBH
 
 **B.2（a）〔原 B.2〕（顶层）** 若 $\rho=d$，则 $(5b)\iff(D_W^{\mathsf T},T_W)$ **可观测**。
-*证明*：$\rho=d$ 时 $Q_{\mathcal V}(\lambda)=\begin{pmatrix}-D_W^{\mathsf T}\\ \lambda I_d-T_W\end{pmatrix}$；秩恒为 $d$ $\iff$ 不存在 $\ker D_W$ 里的特征向量 $\iff$ PBH $\iff$ 可观测。**等级**：[已证]（**完整证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)）$+$ **[Lean-conditional]**（`PBH.pbh_iff` = 第三步 PBH；`PBH.Observable` = 可观测性定义。**差异**：分块形式已有**逐点版**（`B2Block.block_on_J`/`block_on_W`）；未做的是"组装成矩阵 + 接秩条件"的建模）。
-位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
 
-**B.2（b）〔原 B.5〕（$c_0=1$、$\rho=d$：循环向量判据）** 设 $c_0=1$（$S=\operatorname{span}\{j_0\}\subseteq\mathcal J$），$W$ 为 $\mathcal J$ 的补、$\mathcal V=\operatorname{span}\{j_0\}\oplus W$（此时 $(5a)$ 自动）。记 $T_W$ 为 $A$ 沿 $\mathcal J$ 的压缩、$v_W=\pi_W(j_0A)$。则
-$$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向量}\quad(\operatorname{rank}[v_W;v_WT_W;\dots;v_WT_W^{d-1}]=d).$$
-*证明*：$(5b)$ 失败 $\iff\exists\lambda,\ 0\ne\psi\in\mathcal J^\perp:\ \psi(\lambda\ell-\ell A)=0\ \forall\ell$；由 $j_0\in\mathcal J$ 得 $\psi(j_0)=0$，故 $\psi(j_0A)=0$，而 $\psi|_W$ 是 $T_W$ 的左特征向量 ⟹ 其核是含 $v_W$ 的真不变子空间。**等级**：[已证] $+$ **[Lean-conditional]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` + `exists_left_eigen_of_not_cyclic` = **双向**；`CyclicStructural.b5_five_b_fails_imp_not_cyclic` = **$(5b)$ 秩降 $\Rightarrow$ $v_W$ 不循环**（经 `ProjW` 的桥梁与 `exists_functional_of_rank_drop`））。**双向都已 Lean**：`b5_five_b_fails_imp_not_cyclic`（$(5b)$ 失败 $\Rightarrow$ 不循环）$+$ `b5_converse`（不循环 $\Rightarrow$ 存在 $\lambda$ 使秩降）。"循环"写成 $\operatorname{span}\{T_W^kv_W\}=W$，秩形式由 $\alpha$ 桥翻译）。
-位置：[proof/cyclic_vector_criterion/](../proof/cyclic_vector_criterion/README.md)（[精确验证 35/35]，负侧待构造）。
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.2/](../proof/B.2/README.md)。
+**等级**：[已证]（**完整证明**：[proof/top_layer_observability/theorem.md](../proof/top_layer_observability/theorem.md)）$+$ **[Lean-conditional]**（`PBH.pbh_iff` = 第三步 PBH；`PBH.Observable` = 可观测性定义。**差异**：分块形式已有**逐点版**（`B2Block.block_on_J`/`block_on_W`）；未做的是"组装成矩阵 + 接秩条件"的建模）。
+**等级**：[已证] $+$ **[Lean-conditional]**（`CyclicVector.isCyclic_iff` = 事实 1（循环 $\iff$ 无含 $v$ 的真不变子空间）；`not_cyclic_of_left_eigen` + `exists_left_eigen_of_not_cyclic` = **双向**；`CyclicStructural.b5_five_b_fails_imp_not_cyclic` = **$(5b)$ 秩降 $\Rightarrow$ $v_W$ 不循环**（经 `ProjW` 的桥梁与 `exists_functional_of_rank_drop`））。**双向都已 Lean**：`b5_five_b_fails_imp_not_cyclic`（$(5b)$ 失败 $\Rightarrow$ 不循环）$+$ `b5_converse`（不循环 $\Rightarrow$ 存在 $\lambda$ 使秩降）。"循环"写成 $\operatorname{span}\{T_W^kv_W\}=W$，秩形式由 $\alpha$ 桥翻译）。
 
 ---
 
@@ -129,8 +127,9 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 ### B.3 · $\rho=0$ 层
 
 **B.3（$\rho=0$ 层）** $\rho=0\iff\mathcal V\subseteq\mathcal J$；此时 $(5a)\iff S\subseteq\mathcal J$ 且 $SA\subseteq\mathcal J$，且 $(5b)$ 自动。
-*证明*：$\rho=0\iff$ 商像为零；若 $S,SA\subseteq\mathcal J$ 取 $\mathcal V=S$ 即得 $(5a)$，而 $\lambda\mathcal L-\mathcal LA$ 的行全在 $\mathcal J$ 里，故 $(5b)$ 的秩恒为 $\dim\mathcal J$；反之 $(5a)$ 给 $SA\subseteq\mathcal V A\subseteq\mathcal J$。**等级**：[已证] $+$ **[Lean]**（`Rho0Layer.rho_zero_iff`：$\pi_J V=\bot\iff V\le J$；`Rho0Layer.five_a_of_le`：$V\le J$ 时 $(5a)\iff AV\le J$；`Rho0Layer.five_b_auto`：$V\le J$ 且 $AV\le J$ ⟹ 每个 $\lambda$ 的 $(5b)$ 自动）。
-位置：[proof/rho0_layer/](../proof/rho0_layer/README.md)。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.3/](../proof/B.3/README.md)。
+**等级**：[已证] $+$ **[Lean]**（`Rho0Layer.rho_zero_iff`：$\pi_J V=\bot\iff V\le J$；`Rho0Layer.five_a_of_le`：$V\le J$ 时 $(5a)\iff AV\le J$；`Rho0Layer.five_b_auto`：$V\le J$ 且 $AV\le J$ ⟹ 每个 $\lambda$ 的 $(5b)$ 自动）。
 
 
 ---
@@ -138,8 +137,9 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 ### B.4 · $V=\mathbb C^n$ 的判据
 
 **B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../proof/b4_full_space/README.md)。
-*证明*：$V=\mathbb C^n$ 时 $[\lambda I-A;CA;C]$ 行满秩 $\forall\lambda$；其核为 $\{v:\ v(\lambda I-A)=0,\ vC=vCA=0\}$，非空即得左特征向量在 $K$ 里。**等级**：[已证]。
-位置：[proof/top_layer_observability/](../proof/top_layer_observability/README.md)。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.4/](../proof/B.4/README.md)。
+**等级**：[已证]。
 
 
 ---
@@ -148,42 +148,10 @@ $$\mathcal V\ \text{满足}\ (5b)\iff v_W\ \text{是}\ T_W\ \text{的循环向�
 
 **B.6（a）〔原 B.6〕（右最小指标为零）** 设 $L$ 满足 $(5a)$。则观测器铅笔 $Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的**右最小指标全为 $0$**
 （右零模有常值基）。只用 $(5a)$，不需要 $(5b)$。
-*证明*：[proof/kron_null_module/theorem.md](../proof/kron_null_module/theorem.md)——按 $\lambda$ 的幂展开，最高次系数
-$v_d$ 满足 $Lv_d=CAv_d=Cv_d=0$，由 $(5a')$ 得 $LAv_d=0$，故 $v_d$ 是常值零向量；减去 $\lambda^dv_d$ 后归纳。
-**表述要点（专家 2026-11-04 §1）**：结论应写成"右零模由常值向量在 $\mathbb C[\lambda]$ 上**生成**"：
-取常值零空间的**向量空间基**即得该模的多项式基，故右最小指标全为 0（这一步正是"模是常值零空间的多项式扩张"）。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.6/](../proof/B.6/README.md)。
 **等级**：[已证-纸面] $+$ **[Lean-conditional]**（`KronCoeff.kron_coeff_chain_strong`：系数方程的倒向归纳；`KronCoeff.kron_coeff_mem_N`：系数全在 $N$ 里。**差异**：多项式←→系数序列的翻译、以及"右零模有常值基 ⟹ 右最小指标为 0"的 Kronecker 步骤在纸面，未 Lean 化）$+$ **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
-位置：[proof/kron_null_module/](../proof/kron_null_module/README.md)。
-**注意**：这是一般铅笔理论中"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见 [proof/refuted R18](../proof/refuted/README.md)）的**对照**——
-这里用的是 $Q_L$ 的**分块结构 + $(5a)$**，不是 $(5b)$。
-
-**B.6（b）〔原 B.7〕（无穷初等因子全是 1 次）** 设 $L$ 满足 $(5a)$，$h=\operatorname{rank}[L;CA;C]$。则观测器铅笔
-$Q_L(\lambda)=[\lambda L-LA;CA;C]$ 的无穷初等因子全是 1 次，故 $d_\infty=h-\operatorname{rank}L$。
-配合 B.6 与全局恒等式得 $\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin}$（$d_{\rm fin}$ = 有限初等因子的总次数）；
-**只有再加 $(5b)$（$d_{\rm fin}=0$）才有 $\sum_j\varepsilon_j=\operatorname{rank}L$**。
-**B.7 本身只用 $(5a)$，不需要 $(5b)$。**
-*证明*（**2026-11-04 按专家审阅意见重写**；旧证明"$D(\lambda)$ 在 $\mu=0$ 可逆故不贡献无穷因子"是**错的**——反转后 $D_{\rm rev}(\mu)$ 的下对角块是 $\mu I$，在 $\mu=0$ 奇异）：
-
-反转铅笔 $Q_{\rm rev}(\mu)=\mu Q_L(1/\mu)=[\,\mathcal L-\mu\mathcal LA;\,\mu CA;\,\mu C\,]$。
-
-1. $\mu=0$ 处 $\operatorname{rank}Q_{\rm rev}(0)=\operatorname{rank}[\mathcal L;0;0]=q$（$\mathcal L$ 行满秩）；法秩为 $h$。
-2. 取 $H=[\mathcal L;CA;C]$ 的 $h$ 个线性无关行，**包含 $\mathcal L$ 的全部 $q$ 行**（可做到，因这 $q$ 行无关，
-   可延拓成 $H$ 的行基）；再取 $h$ 列使对应的 $h\times h$ 子式非零。
-   对应的 $Q_{\rm rev}(\mu)$ 的 $h\times h$ 子式为 $\mu^{h-q}(c+O(\mu))$，$c\ne0$：
-   每个被选中的下方行贡献一个 $\mu$，而前 $q$ 行在 $\mu=0$ 处 specialize 为 $\mathcal L$。
-3. 另一方面 $Q_{\rm rev}$ 的**任何** $h\times h$ 子式都被 $\mu^{h-q}$ 整除：只有 $q$ 个顶行，
-   故任意 $h$ 行的选取至少含 $h-q$ 个下方行。
-   ⟹ 第 $h$ 个行列式因子在 $\mu=0$ 的赋值**恰为** $h-q$。
-4. $\mu=0$ 处秩为 $q$ ⟹ 前 $q$ 个局部不变因子是单位；法秩为 $h$ ⟹ 其余 $h-q$ 个非单位，
-   其赋值之和 $=h-q$ ⟹ 每个赋值恰为 $1$。
-
-故无穷初等因子全为 1 次、总次数 $d_\infty=h-q=h-\operatorname{rank}\mathcal L$。$\square$
 **等级**：[已证-纸面] $+$ **[Lean-conditional]**（`KronFactor.kron_block_factor`：分解恒等式 $LA=XL+Y_1CA+Y_2C\Rightarrow\lambda L-LA=(\lambda I-X)L-\dots$，仍用于第 2 步起点的写法；**差异**：行列式因子的 $\mu$-赋值未 Lean 化）$+$ **[精确验证 151/151]**（$n=6,7,8,9,10$，含 43 个不可行；反例 0）。
-位置：[proof/t4b_infinite_divisors/](../proof/t4b_infinite_divisors/README.md)。
-**注意**：$d_\infty$ 必须按反转铅笔不变因子在 $\mu=0$ 的**阶**算，不能用多项式总次数（[proof/refuted R20](../proof/refuted/README.md)）。
-**推论（必要性屏障）**：若 $(5a)+(5b)$ 同时成立，则 $\operatorname{rank}L\le q+2p-h$
-（左指标个数 $q+2p-h$ 非负、和 $=\operatorname{rank}L$）。
-**惩罚**：早先把 $\sum\varepsilon=\operatorname{rank}L$ 写成 $(5a)$ 的推论是错的，已登记 [R21](../proof/refuted/README.md)。
 
 
 ---
@@ -1111,56 +1079,12 @@ $$(5b)\ \text{失败};\qquad\text{而 } q=n-1 \text{ 可行（B.18b）}\ \Longri
 则
 $$(5a)\iff \pi(\mathcal V A)\subseteq\pi(\mathcal V).$$
 
-*证明*：$(5a)\iff\operatorname{row}(\mathcal L A)\subseteq\operatorname{row}\mathcal L+\mathcal J$，两边取 $\pi$。$\square$
-
-**要点（曾两次写错）**：$\pi(xA)$ 在 $X=\mathbb C^n/\mathcal J$ 上**不是良定义的单值映射**，因为 $A(\mathcal J)\not\subseteq\mathcal J$；
-这里的偏差恰好是 $B=\pi(\mathcal J A)$。因此正确说法是：
-
-**与此相关的只有单向蕴含**：令 $\overline T:X/B\to X/B$ 由 $A$ 诱导（良定义，因为 $B=\pi(\mathcal J A)$）、
-$\overline U=(U+B)/B$，则
-
-$$\overline T(\overline U)\subseteq\overline U\iff\pi(\mathcal V A)\subseteq U+B,$$
-
-而 $(5a)$ 是 $\pi(\mathcal V A)\subseteq U$ —— **更强**。于是只有
-$$(5a)\ \Longrightarrow\ \overline T(\overline U)\subseteq\overline U .$$
-**反向不成立**：此点由专家 2026-10-30 指出，但**本项目从未复现其反例**；按专家 2026-11-04 §8 的建议，
-该否定陈述**先从证明链中撤下**，仅作为"待复核的记录"保留（若复现出来再写回）。
-因此本文只使用上面的**单向蕴含**；"枚举 $\overline T$-不变子空间能否替代 $(5a)$"这个问题**保持开放**，
-不作断言。$(5a)$ 依赖 $\mathcal V$ 的提升（在层框架里等价于 $\tau\in\mathcal A$，$\mathcal A$ 仿射）✓ ——
-这一点不依赖上述否定陈述（它来自 $(5a)\iff\pi(\mathcal V A)\subseteq U$ 与 $U$ 只记录 $\pi(\mathcal V)$ 的维数）。
-
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/A.1/](../proof/A.1/README.md)。
 *等级*：**[已证-纸面]** + **[Lean]**（`A0Row.five_a_row_iff`：$\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C]\iff\operatorname{row}(\mathcal LA)\le\operatorname{row}[\mathcal L;CA;C]$，即本条的第一步；`A0Row.rank_eq_of_rowSpace_le`：包含 $\Rightarrow$ 秩等式。**差异**：不含再往后的商形式 $\pi(\mathcal V A)\subseteq\pi(\mathcal V)$）。
-
----
-
-**A.1（b）〔原 A.1〕** 对任何解 $\mathcal L$：$q=\rho+c$，$\rho=\dim\pi(\mathcal V)$、$c=\dim(\mathcal V\cap\mathcal J)$。
-*证明*：$0\to\mathcal V\cap\mathcal J\to\mathcal V\to\pi(\mathcal V)\to0$ 正合。**等级**：定义性 $+$ **[Lean]**（`A3sem.finrank_inter_add_finrank_map_mkQ`：$\dim(T\sqcap B)+\dim(T/B)=\dim T$）。
-
-**A.1（c）〔原 A.2〕** $c\ge\max(c_0,1)$。（**$c_0$ 是项目内下界参数**，与文献 $q_0$ 的恒等式**未证**：$\min(f+g)\ne\min f+\min g$，需证同一配置同时达到两个最小值——专家 2026-11-01 §Q5.5。）
-*证明*：$c\ge c_0$ 因 $S\subseteq\mathcal V$；$c\ge1$ 因若 $c=0$，$A$ 在 $\mathcal V$ 上诱导 $\varphi$，其特征向量 $v$ 给 $(\lambda I-A)v\in\mathcal J$，于是 $\dim((\lambda I-A)\mathcal V+\mathcal J)\le q-1+j<q+j$，与 $(5b)$ 矛盾。
+**等级**：定义性 $+$ **[Lean]**（`A3sem.finrank_inter_add_finrank_map_mkQ`：$\dim(T\sqcap B)+\dim(T/B)=\dim T$）。
 **等级**：[已证]（**完整证明**：[proof/lower_bound/theorem.md](../proof/lower_bound/theorem.md) §3）$+$ **[Lean]**
-（`Eigen.c_pos_of_five_b`：$V\ne0$、$V\cap J=\bot$、$AV\le V\sqcup J$ 与"$(5b)$ 对所有 $\lambda$ 成立"矛盾——
-即 $c\ge1$ 那半；用 `Eigen.exists_eigenvector` 与 `Eigen.finrank_lt_of_eigenvector_mod`。
-$c\ge c_0$ 是 $S\subseteq\mathcal V$ 的定义性事实）。
-
-**A.1（d）〔原 A.3〕（下界）** $q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$。
-*证明*：$q\ge r$；$L_0$ 非解时 $q\ge r+1$；再由 A.1、A.2。**等级**：[已证] $+$ **[Lean]**（维数部分：
-`A3Bound.a3_rows` 给 $q\ge r$；`A3Bound.a3_epsilon` 给 $q\ge r+\varepsilon$（把"$L_0$ 非解"写成 $V_0\ne V$）；
-`A3Bound.a3_rho` 给 $c\ge1\Rightarrow q\ge\rho+1$；`Eigen.c_pos_of_five_b` 从 $(5b)$ 给 $c\ge1$。
-**未覆盖**：$\max(c_0,1)$ 里的 $c_0$——它需要 $S$ 的 $A$-侧最小维数（A.4/$P$ 的语言））。
-**不紧**：[proof/refuted/](../proof/refuted/README.md) R4 给出下界 3、真值 4 的实例（本例 $q_0=4$，**A.4 能补上**）。
-
-**A.1（e）〔原 A.4〕（$q_0$ 下界，比 A.3 紧）** 记 $q_0:=\min\{\dim\mathcal V:\ \operatorname{row}L_0\subseteq\mathcal V,\ (5a)\}$（即条件 $(A)$ 下的最小维数）。则
-$$q_{\min}\ \ge\ q_0\ \ge\ \max\big(r+\varepsilon,\ \rho_{ci}+\max(c_0,1)\big)\quad(\text{后一个不等式见 A.3}).$$
-**$q_0$ 多项式可算**：对生成行 $g=(C_1,\dots,C_p,L_1,\dots,L_r)$ 按 $g_iA^q$（$q$ 递增、同幂次按 $i$）做**全局秩保留**，$\eta_j$ = 第 $j$ 个 $L$-生成行被保留的次数，$q_0=\sum_j\eta_j$。
+**等级**：[已证] $+$ **[Lean]**（维数部分：
 *等级*：**[引用]**（arXiv:2609.33615, §II–III：$q_0=\sum_j\eta_j$ 是 $(A)$ 下的最小维数；本项目复核了它的算法与例子）+ **[精确验证 20/20]**（所有见证 $q_{\text{wit}}\ge q_0$；其中 **6/20 个实例 $q_0$ 比 A.3 更紧**）。
-*位置*：[tools/ledger/c208_q0_lower_bound.py](../tools/ledger/c208_q0_lower_bound.py)、[proof/layer_program/c207_q0_eta.py](../proof/layer_program/c207_q0_eta.py)（外部例子）。
-**注意**：$q_0$ 只用到 $(5a)$，所以它是**无条件**下界；$q_{\min}-q_0$ 才是 $(5b)$ 要付的代价 —— 这与项目的层分解 $\rho+c$ 互补。
-**待核（2026-11-02）**：定义级计算（$(5a)$ 下的精确最小 $\dim\mathcal V$，即"闭包"，见
-[tools/verification/omega_construct.py](../tools/verification/omega_construct.py) 的 `closure`）
-在 $2/12$ 个实例上**严格大于** $\sum_j\eta_j$（$n=7$ seed 1000：$4$ vs $3$；seed 1001：$5$ vs $3$）。
-可能是 c208 的淘汰规则过早，或"最小功能维数"与"最小行数"不是同一量。**未定论**；
-在此之前，$(5a)$ 侧的下界取两者中**较大者**（闭包）。
 
 ---
 

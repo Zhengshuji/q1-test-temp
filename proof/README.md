@@ -16,12 +16,12 @@
 
 | docs 主条目 | 卷宗 | 支撑目录 |
 |---|---|---|
-| A.1 · 维数分解与下界 | **缺**（证明内联于 docs） | [lower_bound/](lower_bound/README.md)、[base_family/](base_family/README.md) |
-| B.1 · 商铅笔等价 | **缺**（证明内联于 docs） | [pencil_equivalence/](pencil_equivalence/README.md) |
-| B.2 · 顶层可观测与 PBH | **缺**（证明内联于 docs） | [top_layer_observability/](top_layer_observability/README.md)、[xw_decomposition/](xw_decomposition/README.md)、[cyclic_vector_criterion/](cyclic_vector_criterion/README.md)、[controllability_equivalence/](controllability_equivalence/README.md) |
-| B.3 · $\rho=0$ 层 | **缺**（证明内联于 docs） | [rho0_layer/](rho0_layer/README.md) |
-| B.4 · $V=\mathbb C^n$ 的判据 | **缺**（证明内联于 docs） | [b4_full_space/](b4_full_space/README.md) |
-| B.6 · 右最小指标与无穷初等因子 | **缺**（证明内联于 docs） | [kron_null_module/](kron_null_module/README.md)、[t4b_infinite_divisors/](t4b_infinite_divisors/README.md)、[descriptor_reduction/](descriptor_reduction/README.md)、[left_index_count/](left_index_count/README.md)、[toeplitz_criterion/](toeplitz_criterion/README.md) |
+| A.1 · 维数分解与下界 | [A.1/](A.1/README.md) | [lower_bound/](lower_bound/README.md)、[base_family/](base_family/README.md) |
+| B.1 · 商铅笔等价 | [B.1/](B.1/README.md) | [pencil_equivalence/](pencil_equivalence/README.md) |
+| B.2 · 顶层可观测与 PBH | [B.2/](B.2/README.md) | [top_layer_observability/](top_layer_observability/README.md)、[xw_decomposition/](xw_decomposition/README.md)、[cyclic_vector_criterion/](cyclic_vector_criterion/README.md)、[controllability_equivalence/](controllability_equivalence/README.md) |
+| B.3 · $\rho=0$ 层 | [B.3/](B.3/README.md) | [rho0_layer/](rho0_layer/README.md) |
+| B.4 · $V=\mathbb C^n$ 的判据 | [B.4/](B.4/README.md) | [b4_full_space/](b4_full_space/README.md) |
+| B.6 · 右最小指标与无穷初等因子 | [B.6/](B.6/README.md) | [kron_null_module/](kron_null_module/README.md)、[t4b_infinite_divisors/](t4b_infinite_divisors/README.md)、[descriptor_reduction/](descriptor_reduction/README.md)、[left_index_count/](left_index_count/README.md)、[toeplitz_criterion/](toeplitz_criterion/README.md) |
 | B.8 · 铅笔的 Smith/Kronecker 结构 | **缺**（证明内联于 docs） | [5a_archive/](5a_archive/README.md)、[5b_upper_bound/](5b_upper_bound/README.md) |
 | B.9 · 边界与等号结构 | **缺**（证明内联于 docs） | [h_formula/](h_formula/README.md)、[h_bound/](h_bound/README.md)、[l0_reduction/](l0_reduction/README.md)、[fernando_2gap/](fernando_2gap/README.md) |
 | B.10 · 谱障碍的定域 | **缺**（证明内联于 docs） | — |
