@@ -1,0 +1,14 @@
+命题：L5 被否证 —— $\mathcal LK\ne\mathcal L(V\cap K)$（专家第五轮第一任务的答案）
+
+- 按专家要求"证或反证 $\mathcal LK=\mathcal L(V\cap K)$"，结论：**等式不成立**
+- **固定反例**（满足 $(5a)$）：$n=4,p=1,q=2$，
+  $A=\begin{pmatrix}0&-1&2&1\\0&0&-1&2\\0&-1&0&2\\2&1&2&-1\end{pmatrix}$、$C=(1,1,-2,2)$、
+  $\mathcal L=\begin{pmatrix}-1&-2&-2&0\\0&-1&-1&1\end{pmatrix}$；
+  实测 $\dim K=2$、$\dim(V\cap K)=1$、$\dim\mathcal LK=2$、$\dim\mathcal L(V\cap K)=1$ ⟹ 不相等
+- **随机扫描**：$n=4,p=1,q=2,r=1$、有理随机、仅取满足 $(5a)$ 者 —— 可容许 382 组，
+  **相等 0 组、不相等 382 组**
+- **证书**：`tools/verification/lk_eq_vik.py`（固定实例 + 三条 assert + 扫描统计；坏输入会打挂）
+- 因此主域确定为 $W_K=\mathcal L\ker[C;CA]$、$\Phi_K(\mathcal Lv)=\mathcal LAv$、$P_K=\lambda\iota_K-\Phi_K$；
+  $W_0=\mathcal L(V\cap K)$ **不能**作为等价实现（专家也已撤回其 $W_0$ 建议）
+- `proof/B.24/README.md` 新增"L5 已被否证"一节；`proof/B.37/README.md` 的四等价与域说明同步改用 $W_K$
+- 门：audit_layout 0、audit_proof_map 0

@@ -4,6 +4,15 @@
 > 本条是**综合**：把 B.1、B.17、B.24、B.8 接到同一条定理上；每一环都是已复核的命题，
 > 本条新增的只有两处识别（见 §"证明"的 (A)(B)）与不变量陈述的合并。
 
+
+## 域修正（专家第五轮 + L5 否证，2026-11-07）
+
+本条的域由 $W=\mathcal LV$ 修正为
+$$W_K=\mathcal L\ker[C;CA],\qquad \Phi_K(\mathcal Lv)=\mathcal LAv\ (v\in\ker[C;CA]),\qquad P_K(\lambda)=\lambda\iota_K-\Phi_K .$$
+理由：核方程不要求 $v\in V$（专家 §7），且 $\mathcal LK=\mathcal L(V\cap K)$ 已被反例否证
+（$\dim K=2,\ \dim(V\cap K)=1,\ \dim\mathcal LK=2$；随机扫描 382/382 不相等，见 B.24 卷宗）。
+L5 的否证意味着 $W_0$ **不能**作为等价实现。
+
 ## 命题
 
 设 $\mathcal L$ 满足 $(5a)$，记
@@ -15,8 +24,9 @@ $$P_\Phi(\lambda):=\lambda\iota-\Phi\in\mathbb C^{q\times\rho},\qquad
 
 1. $(5b)$ 成立；
 2. $\overline N_{\mathcal Z}(\lambda)$ 对每个有限 $\lambda$ **单射**（商铅笔逐点满列秩）；
-3. **不存在非零部分特征向量**：$\nexists\,0\ne w\in W$ 与 $\lambda\in\mathbb C$ 使 $\Phi(w)=\lambda w$；
-4. $P_\Phi(\lambda)$ 的全部 $\rho\times\rho$ 极大子式的 $\gcd$ 是**非零常数**。
+3. **不存在非零部分特征向量**：$\nexists\,0\ne w\in W_K$ 与 $\lambda\in\mathbb C$ 使 $\Phi_K(w)=\lambda w$
+   （$W_K=\mathcal L\ker[C;CA]$，$\Phi_K(\mathcal Lv)=\mathcal LAv$，$v\in K$）；
+4. $P_K(\lambda):=\lambda\iota_K-\Phi_K$ 的全部极大子式（阶 $=\dim W_K$）的 $\gcd$ 是**非零常数**。
 
 此外（核结构，来自 B.17）：
 
