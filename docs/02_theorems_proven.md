@@ -538,6 +538,7 @@ $P_\Phi(\lambda)=\lambda\iota-\Phi$、$\overline N_{\mathcal Z}(\lambda):V/S\to 
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.37/](../proof/B.37/README.md)。
 
+*Task 1 的部分结果（等号情形）*：块因子化 $Q=PH$（$P$ 方阵、$H$ 行满秩）下，Cauchy–Binet 给出 $\Delta_Q=\det P$（相差非零常数）；故 $h=q+r_1$ 时$\Delta_{Q_{\mathcal L}}=\det(\lambda I_q-K_1)$——即 B.8 的 $\Delta_h$。一般情形待证。
 **等级**：[已证]（组装：B.1、B.17、B.24、B.8 均已复核；两处识别 (A)(B) 为本轮新写）。
 
 ### B.32 · 终端唯一区：$r_1\le p+1\Rightarrow q_{\min}=n-p$
