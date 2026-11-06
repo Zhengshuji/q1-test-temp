@@ -6,7 +6,11 @@
 
 ## 命题
 
-**B.4（$V=\mathbb C^n$ 可行性）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ $A^{\mathsf T}$ 没有落在 $K=\ker[C;CA]$ 里的特征向量。 **等级**：[已证] $+$ **[Lean]**（`B4FullSpace.b4_iff_no_eigenvector` = 本条陈述；`B4FullSpace.b4_finrank_iff` = 对偶维数判据 $\dim(ME+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$）。归档：[proof/b4_full_space/](../b4_full_space/README.md)。
+**B.4（$V=\mathbb C^n$ 的可行性判据；按专家意见更正）** $\mathcal V=\mathbb C^n$ 满足 $(5b)$ $\iff$ **$A$ 在 $K=\ker[C;CA]$ 里没有（右）特征向量**，即
+
+$$\nexists\,0\ne x:\quad Cx=0,\quad CAx=0,\quad \exists\lambda:\ (\lambda I-A)x=0 .$$
+
+*更正说明*：原表述用 $A^{\mathsf T}$（对偶写法），与推导不符；见下方「约定与核验」。
 
 ## 纸面证明
 
@@ -15,11 +19,11 @@
 
 ## Lean
 
-* 无独立 Lean 内核（该条为纸面证明）。
+**无 Lean 内核（原内核已撤回）**：`B4FullSpace.b4_iff_no_eigenvector` 证的是**对偶写法 (D)**（$\dim(M\top+J)=n\iff\ker M^{\mathsf T}\cap J^{\perp}=0$），与铅笔秩降不等价（精确核验 3962 例，117 个反例）。它作为**独立辅助引理**保留，但不计入本条覆盖；按 (P) 重述的内核列为待办。
 
 ## 精确验证
 
-* 该条暂无独立精确验证脚本（纸面证明 + 支撑目录）。
+* `b4_convention_test.py`：$n=3$、3962 个随机整数实例上比较 (P) 右特征向量 / (D) 对偶写法 与"铅笔降秩"；**(P) 3962/3962**、**(D) 3845/3962（117 个反例）**。验证的是**判据的取舍**，不是定理本身的证明。
 
 ## 状态与历史
 
@@ -36,8 +40,8 @@
 |---|---|
 | 纸面证明 | 完整（`## 纸面证明` 一节，可直接用于写论文）|
 | 专家复核 | **已复核：有缺口**（依据 `25_review_checklist-answer.md`）|
-| Lean | `[Lean]` —— 声明名见 `## Lean` 一节 |
-| 精确验证 | 无独立精确验证脚本（纸面证明已完整，见 `## 纸面证明`） |
+| Lean | **无** —— 原内核是对偶写法，已撤回（见 `## Lean`）|
+| 精确验证 | `b4_convention_test.py`（3962/3962 支持 (P)；117 个反例否证 (D)）|
 
 ## 支撑目录
 
