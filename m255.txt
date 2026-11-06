@@ -1,0 +1,24 @@
+整理：落实专家第五轮裁决（Q1 定域为 $W_K=\mathcal LK$，Q2–Q7 全部记录）
+
+**专家结论（30 号答复，1243 行，已归档）**
+- **Q1**：主域是 $W_K=\mathcal LK$（不是 $W$，也不是 $W_0$）——核方程不要求 $v\in V$；
+  专家在 §7 明确**撤回**他自己先前的 $W_0$ 结论；无条件陈述是 $W_K=0\Rightarrow(5b)$
+- 留给我们的第一任务：证或反证 $\mathcal L K=\mathcal L(V\cap K)$；在解决前**不要**重跑依赖域的 Lean 定理
+- **Q2**：$(\ast)$ **恰好**等价于 $(5a)$（不需行满秩）；$\Lambda|_{\mathcal LK}$ **唯一**（与选法无关）
+- **Q3**：第三接口 = **有限初等因子 / 行列式因子**：$(5b)\iff d_{\rm fin}=0\iff\Delta_h$ 常数；
+  并给**有界 Bézout 证书** $\sum_i u_i(\lambda)p_i(\lambda;R)=1$（次数可多项式界定）
+- **Q4**：下界改进走**联合剖面** $q_{\min}=\min_{(\rho,c)\in\mathfrak P_{\rm spec}}(\rho+c)$，定义 $c_{\min}(\rho)$；
+  反例说明分开取最小会严格变弱
+- **Q5**：十二种退化情形（新增：$K=0\Rightarrow(5b)$ 自动、$W_0=0$/$V_0=0$、$S=0$、$h=0$、
+  空射影空间、有限 vs 无穷谱参数；并强调 $d_\infty=h-\operatorname{rank}\mathcal L$ 而非 $h-q$）
+- **Q6**：四等价是**结构性谱刻画**，不是新的阶存在性刻画；最强者序：修正后的部分特征向量定理、B.22、B.31、F.1、B.17、G.1
+- **Q7**：先发结构性论文（两篇拆分），不必等复杂度落定；给出投稿前五条硬条件
+
+**已落实**
+- `proof/B.24/README.md`：新增"Q1 定稿（专家第五轮）"一节 —— $W_K$、$\Phi_K$ 的良定义与内在性、
+  判据、$P_K(\lambda)=\lambda\iota_K-\Phi_K$、$\dim W_K=\dim K-\dim(K\cap\ker\mathcal L)$、
+  **待定式** $\mathcal LK=\mathcal L(V\cap K)$、以及专家给的 **Lean 里程碑 L1–L7**
+- `workspace/paper_draft/ARCHITECTURE.md`：追加第五轮路线图（先定域 → 内在偏映射 → 调和两铅笔 →
+  重核行列式因子 → 完成不可行理论 → 复杂度）与投稿五条件、Q3 接口、Q4 剖面
+- 30 号答复归档；README 索引标注裁决
+- 门：audit_layout 0、audit_proof_map 0
