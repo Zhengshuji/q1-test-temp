@@ -1,0 +1,16 @@
+命题：B.17 与 $P_K$ 的系数级比较（专家第六轮 §3 第一步：定义与系数对钉死）
+
+- `proof/B.17/README.md` 新增"与 $P_K$ 的系数级比较"一节，四小节：
+  1. **定义全部显式**：$X=\mathbb C^n$、$\mathcal Z=\ker[C;\mathcal L]$、$S=V\cap\mathcal Z$、
+     $J_{\mathcal Z}$ 商映射、$T_{\mathcal Z}=A(\cdot)+\mathcal Z$、$N_{\mathcal Z}=T_{\mathcal Z}-\lambda J_{\mathcal Z}$、
+     $\overline N_{\mathcal Z}:V/S\to X/\mathcal Z$；坐标形式 $P_{\mathcal Z}(A-\lambda I)V'$（$(n-d)\times\rho_W$）
+  2. **系数对**：$\overline N=N_0+\lambda N_1$ 取 $N_0=P_{\mathcal Z}AV'$、$N_1=-P_{\mathcal Z}V'$；
+     $P_K$ 取 $P_0=-\Phi_K$、$P_1=\iota_K$
+  3. **intertwining 图**：找常数 $a:V/S\to W_K$、$b:X/\mathcal Z\to\mathbb C^q$ 使
+     $b\overline N=P_Ka$，等价于两条常数恒等式 $bN_1=\iota_Ka$、$bN_0=-\Phi_Ka$；
+     给出自然候选 $b:=\bar{\mathcal L}$（良定义因 $\mathcal Z\subseteq\ker\mathcal L$）
+  4. **要解的常数线性系统**：$a,b$ 合成大未知向量，$q\rho_W$ 个方程；有解 ⟹ 存在 intertwining，
+     无解 ⟹ 按专家 §3.3 找"多出的方向"看是否只贡献奇异块/无穷因子
+- 明确限定：即使 intertwining 存在也**不能**直接推"有限初等因子相同"（需核/余核信息）；
+  求解与结论**尚未做**，在此之前不声称两支铅笔等价
+- 门：audit_layout 0、audit_proof_map 0
