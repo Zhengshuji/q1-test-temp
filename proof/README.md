@@ -9,7 +9,7 @@
 > 以及 `> **对应 docs**：…` 一行。`tools/hygiene/audit_proof_map.py` 会检查这些小节，
 > 并把"尚无卷宗"的条目列为待办（基线见 `tools/hygiene/proof_dossier_baseline.txt`）。
 >
-> **完成度**（验收规则 2026-11-07）：**29/29 完成**——数学上均达 M3（专家复核 / 可信来源）；
+> **完成度**（验收规则 2026-11-07）：**30/30 完成**——数学上均达 M3（专家复核 / 可信来源）；
 > 其中 **22 条有 Lean 覆盖**（8 条字面 + 14 条内核），**7 条为可接受纸面**（B.4、B.8、B.10、B.13、B.14、B.24,
 > 以及 D.1 的递归等式——其 Lean 内核 `exists_sigma`/`lift_admissible` 已登记且"无差异"）。
 > 详见 [UNFINISHED.md](UNFINISHED.md)（当前：未完成 0 条）。
@@ -45,7 +45,8 @@
 | B.25 · 矩形铅笔与 gcd 判据 | [B.25/](B.25/README.md) | — |
 | B.28 · 子空间归约与分层参数 | [B.28/](B.28/README.md) | — |
 | B.31 · 可行性的必要条件（独立引理） | [B.31/](B.31/README.md) | [delta1_feasible/](delta1_feasible/README.md) |
-| B.32 · 终端唯一区 | [B.32/](B.32/README.md) | — |
+| B.32 · 终端唯一区 | [B.32/](B.32/README.md) |
+| B.37 · 谱可行性的统一刻画 | [B.37/](B.37/README.md) | B.17、B.24、B.8、B.1（见 `proof/B.35/README.md` 的支撑目录一节）| — |
 | C.1 · 特殊族的精确值 | [C.1/](C.1/README.md) | [s_j_family/](s_j_family/README.md)、[layer_31_theorems/](layer_31_theorems/README.md)、[layer_program/](layer_program/README.md)、[rho1_layer/](rho1_layer/README.md) |
 | D.1 · $P$ 的多项式可解性 | [D.1/](D.1/README.md) | [p_is_polynomial/](p_is_polynomial/README.md) |
 | F.1 · 秩屏障 | [F.1/](F.1/README.md) | [rank_barrier/](rank_barrier/README.md) |

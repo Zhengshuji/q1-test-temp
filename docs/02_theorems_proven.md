@@ -61,6 +61,7 @@
 | B.28 | B.28 · 子空间归约与分层参数 | （b）|
 | B.28b | B.28 · 子空间归约与分层参数 | （c）|
 | B.33 | B.28 · 子空间归约与分层参数 | （d）|
+| B.37 | B.37 · 谱可行性的统一刻画 | — |
 | B.31 | B.31 · 可行性的必要条件（独立引理） | — |
 | B.27 | B.32 · 终端唯一区 | （a）|
 | B.29 | B.32 · 终端唯一区 | （b）|
@@ -520,6 +521,24 @@ $$\boxed{(5b)\ \text{成立}\ \Longrightarrow\ 1\le\delta(\mathcal V)<r_1-p ,}$$
 
 
 ---
+
+### B.37 · 谱可行性的统一刻画（统一定理）
+
+**B.37（四等价）** 设 $\mathcal L$ 满足 $(5a)$，$V=\operatorname{row}[\mathcal L;C]$、$S=V\cap\mathcal Z$、$W=\mathcal LV$、$\rho=\dim W$；
+设 $\Phi:W\to\mathbb C^q$ 为偏映射（B.24）、$\iota:W\hookrightarrow\mathbb C^q$ 为包含，
+$P_\Phi(\lambda)=\lambda\iota-\Phi$、$\overline N_{\mathcal Z}(\lambda):V/S\to X/\mathcal Z$。则以下四条等价：
+
+1. $(5b)$ 成立；
+2. $\overline N_{\mathcal Z}(\lambda)$ 对每个有限 $\lambda$ 单射；
+3. $\nexists\,0\ne w\in W$ 与 $\lambda$ 使 $\Phi(w)=\lambda w$（无部分特征向量）；
+4. $P_\Phi$ 的全部 $\rho\times\rho$ 极大子式的 $\gcd$ 是非零常数。
+
+**核结构**（B.17）：$\bigcap_\lambda\ker\overline N_{\mathcal Z}(\lambda)=S$、$\ker_{\mathbb C[\lambda]}\overline N_{\mathcal Z}(\lambda)=S\otimes\mathbb C[\lambda]$；
+（B.6）$(5a)$ 下 $(5b)\iff d_{\rm fin}=0\iff\sum_j\varepsilon_j=\operatorname{rank}\mathcal L$。
+
+*证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.37/](../proof/B.37/README.md)。
+
+**等级**：[已证]（组装：B.1、B.17、B.24、B.8 均已复核；两处识别 (A)(B) 为本轮新写）。
 
 ### B.32 · 终端唯一区：$r_1\le p+1\Rightarrow q_{\min}=n-p$
 
