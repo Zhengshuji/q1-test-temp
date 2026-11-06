@@ -119,6 +119,12 @@ $$\boxed{(5b)\iff\Delta_h(\lambda)\in\mathbb C^\times}$$
 $d_{\rm fin}$ 形式标为**待核**（下一步：用 `tools/verification/poly_smith.py` 在随机可容许实例上同时算
 $\Delta_h$ 的次数与 Smith 不变因子的次数，核对恒等式）。
 
+
+**核对进展（`tools/verification/kronecker_ledger.py`，结论：未定论）**：首轮在 $n=4$、$q+2p=4$ 的**方阵**铅笔上得到
+$d_{\rm fin}=2$、$d_{\rm inf}=4$，而正则 $4\times4$ 一次铅笔应有 $d_{\rm fin}+d_{\rm inf}=4$——$6\ne4$，
+说明**反转铅笔构造或 Smith 实现约定至少有一处不对**。在用一个已知小例（$\operatorname{diag}(\lambda,1)$ 与 $[\lambda\ 1]$）
+标定两处实现之前，该脚本输出**不能**用于判定 $h=\sum\varepsilon+d_{\rm fin}+d_\infty$ 或 $(5b)\iff d_{\rm fin}=0$。
+
 ### (iii) Bézout 证书（专家 §3.5，等价于 (i) 但更适合做 $\exists\mathbb R$ 编码）
 
 设极大子式为 $p_1(\lambda;R),\dots,p_N(\lambda;R)$。则

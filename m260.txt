@@ -1,0 +1,12 @@
+实验：核对 Kronecker 记账恒等式 —— **未定论**（实现疑点已记录）
+
+- 新增 `tools/verification/kronecker_ledger.py`：对可容许实例同时算
+  $h$（法秩）、$\operatorname{rank}\mathcal L$、$d_{\rm fin}$（Smith 不变因子次数和）、
+  $d_{\rm inf}$（反转铅笔的同一量），并检验三条恒等式
+- **首轮结果不可用**：$n=4$、$q+2p=4$ 的**方阵**铅笔得 $d_{\rm fin}=2$、$d_{\rm inf}=4$，
+  而正则 $4\times4$ 一次铅笔应有 $d_{\rm fin}+d_{\rm inf}=4$ —— $6\ne4$
+  ⟹ **反转铅笔构造或 Smith 实现约定至少有一处不对**；`spectral_gcd` 也未返回 `fail` 键（判据没被调用）
+- 处理：脚本头与 `proof/B.8/README.md` 均标注"**未定论**"，并写明标定办法
+  （先用 $\operatorname{diag}(\lambda,1)$ 与 $[\lambda\ 1]$ 两个已知小例校准两处实现，再回到随机实例）
+- 不把该脚本输出用于判定 $h=\sum\varepsilon+d_{\rm fin}+d_\infty$ 或 $(5b)\iff d_{\rm fin}=0$
+- 门：audit_layout 0、audit_proof_map 0
