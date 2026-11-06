@@ -266,7 +266,7 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 
 ## 8. 会话协议
 
-**开始**：读 `CLAUDE.md` → `README.md` → `STATUS.md` → `ATTEMPTS.md`；不要凭记忆开工。
+**开始**：读 `CLAUDE.md` → `README.md` → `STATUS.md` → `ATTEMPTS.md` → [`workspace/CLAUDE.md`](workspace/CLAUDE.md)（接手须知与避坑清单）；不要凭记忆开工。
 
 **结束**（每次有结论的会话）：
 1. 有证明的 → `proof/<claim>/` + `docs/02` 登记；
