@@ -1,0 +1,19 @@
+整理：B.24 的列约定修正 + 30 号送审件（约定问题与七问）
+
+**1. 约定修正（写入 B.24 卷宗）**
+- 把 $\Phi(x\mathcal L):=x\Lambda$（行约定）改写成列约定：$\Phi(w):=\Lambda w$，$w\in W=\mathcal LV\le\mathbb C^q$
+- 关键恒等式：$v\in V_0=V\cap\ker[C;CA]$ 时 $\Lambda\mathcal Lv=\mathcal LAv-G_0Cv-G_1CAv=\mathcal LAv$
+- 指出：若把 $\Phi$ 定义为 $\Phi(\mathcal Lv):=\mathcal LAv$，良定义性正是 $(5a)$ 的转置形式
+  （$\ker[\mathcal L;CA;C]\subseteq\ker(\mathcal LA)$）；若定义为 $\Phi(w)=\Lambda w$ 则良定义自动，
+  $(5a)$ 只经上述恒等式进入
+- 两种写法在 $W_0$ 上给同一个 $\Phi$；**由此产生待确认问题**：B.24 的域应写 $W$ 还是 $W_0$
+
+**2. 30 号送审件 `workspace/for_expert/30_conventions_and_open_questions.md`（137 行，英文，自包含）**
+- Part I：问题、列约定记号、现状（30 条 / 22 条有 Lean / 四轮复核）、四等价
+- Part II：约定问题（两种读法、恒等式、$(5a)$ 从哪进）+ 两问：
+  Q1 域是 $W$ 还是 $W_0$；Q2 $(\ast)$ 的存有性是否**恰好**等价于 $(5a)$
+- Part III：旧问题的七问（第三接口是否必要且可算、下界能否改进、需交代的退化情形、
+  新颖性评估是否正确、是否带开放问题发表）
+- Part IV：收到答复后的处理方式
+- 29 号报告归档；README 索引更新为 30 号
+- 门：audit_layout 0、audit_proof_map 0
