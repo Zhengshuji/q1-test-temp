@@ -30,6 +30,41 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 
 ---
 
+### 0.1.2 三种表述（DEC / OPT / FIND，2026-11-07 补记）
+
+> 由用户指出：工程上的**原始问题**是**给出 $R$**（一个设计），不是一个数。
+> 此前 `§0.1` 只陈述了 OPT，**漏了 FIND**。
+
+三种表述：
+
+$$\begin{aligned}
+\mathrm{DEC}(q):\quad&\text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists R\in\mathbb C^{(q-r)\times n}\ \text{使 }(5a),(5b);\\
+\mathrm{OPT}:\quad&\text{计算 }q_{\min}=\min\{q:\ \mathrm{DEC}(q)\ \text{为真}\};\\
+\mathrm{FIND}:\quad&\text{在最小阶输出具体 }R\ \text{（并附最小性证书：连 }q_{\min}\text{ 一起给出）}.
+\end{aligned}$$
+
+**等价链**（$q\le n$，故候选只有 $n-r+1$ 个）：
+
+$$\mathrm{FIND}\ \ge\ \mathrm{OPT}\ \equiv\ \mathrm{DEC}.$$
+
+* $\mathrm{DEC}\Rightarrow\mathrm{OPT}$：二分，$\lceil\log_2(n-r+1)\rceil$ 次查询；
+* $\mathrm{OPT}\Rightarrow\mathrm{DEC}$：比较 $q_{\min}\le q$；
+* $\mathrm{FIND}\Rightarrow\mathrm{OPT}$：见证带最小性；
+* **$\mathrm{OPT}\Rightarrow\mathrm{FIND}$ 不自动成立**——它要求判定算法**构造性**地返回层/图卡数据。
+  本项目框架内 Grassmann 判据是构造性的（给出 $S$ $\Rightarrow$ 得 $B_1,B_2$ $\Rightarrow$ 解线性系统得 $R$），故
+  $$\text{在 Grassmann 判据可用的范围内}\quad \mathrm{FIND}\equiv\mathrm{DEC}.$$
+
+**两处真实差别（FIND 独有）**：
+
+1. **输出表示**：DEC 只回答"是/否"；FIND 要输出矩阵，必须声明**输出域**与位长。
+   且"实见证存在"$\not\Rightarrow$"有理见证存在"（见 §0.1.1 的旋转例子）⟹ 输出域不同答案可能不同。
+2. **构造性**：非构造的判定算法不产生见证。
+
+**结论**：$q1$ 的正式陈述应写三行；声称 NP-hardness 时须指明是**哪一版**（复杂度惯例指 $\mathrm{DEC}$）。
+现状：$\mathrm{OPT}$ 版是项目原来的陈述；$\mathrm{FIND}$ 版是用户指出的原始问题，此前未陈述。
+
+---
+
 ## 0.2 两个条件的含义
 
 $(5a)$：$\mathcal V=\operatorname{row}\mathcal L$ 在 $A$ 作用下"模 $\mathcal J$"稳定。
