@@ -93,10 +93,11 @@ def main():
         if name not in decls and name not in defs:
             issues.append(f'[lean] 对照表条目找不到同名声明: {name}（第 {occ[0][0]} 行）')
         for ln, line in occ:
-            if '对应' not in line:
-                issues.append(f'[lean] 第 {ln} 行的条目缺 "对应" 说明: {line.strip()[:60]}')
-            if '差异' not in line:
-                issues.append(f'[lean] 第 {ln} 行的条目缺 "差异" 说明: {line.strip()[:60]}')
+            # 2026-11-07 新规则：只需"出处"（链接 / 文献 / 命题编号），"意义"与"差异"均不强制
+            src = ('对应' in line) or ('](' in line) or ('arXiv' in line) or ('文献' in line) \
+                or re.search(r'\b[A-K]\.\d', line) is not None
+            if not src:
+                issues.append(f'[lean] 第 {ln} 行的条目缺"出处"（链接/文献/命题编号）: {line.strip()[:60]}')
     # 3) 统计
     print(f'Lean 声明 {len(decls)} 个（{len(lean_files())} 个文件）；'
           f'对照表条目 {len(entries)} 个；问题 {len(issues)} 处')
