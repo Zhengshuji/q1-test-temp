@@ -1,0 +1,15 @@
+命题/猜想：$q_{\min}$ 由"秩条件 + 非不变（开条件）"决定（可检验）
+
+- `proof/B.24/README.md` 新增"猜测（可检验）"一节
+- 猜测形式：
+  $$q_{\min}\overset{?}{=}\max\Bigl(q_0,\ \min\{q:\exists R\ \text{使}\ (5a)\ \text{且}\ \operatorname{rank}(\mathcal L|_K)<q\}\Bigr)$$
+- 两个支持观察：
+  1. $\min_R\operatorname{rank}(\mathcal L|_K)=\operatorname{rank}(L_0|_K)$（取 $R\in K^\perp=\operatorname{row}[C;CA]$ 使 $R|_K=0$）
+     ⟹ $L_0|_K\ne0$ 时 $\min\omega=1$ ⟹ $q\ge2$ 时秩条件不阻碍
+  2. Stage 2 实例：$q=2$ 可行，可行集 $=\{r_3=0,\ r_4\ne0\}$（秩条件给超平面、非不变给开条件）
+- **直接推论（强、易测）**：$L_0|_K\ne0$ 且存在满足 $(5a)$ 且秩独立于 $C$ 的 $R$ ⟹ $q_{\min}\le2$；
+  对 $p=1$ 预言 $q_{\min}\le2$，可与 `tools/ledger/c189_ledger.py` 的实例对账
+- 明确风险：$\omega<q$ 只是必要；"非不变是开条件"不保证在 $(5a)$ 约束下可满足（Stage 2 上批 12 组即为反例）；
+  猜测的真正内容是"$(5a)$ 与 $\omega<q$ 的交集非空 ⟹ 存在非不变点"
+- 若对账出反例，猜测即被否证，且反例指示 $(5a)$ 的约束强度
+- 门：audit_layout 0、audit_proof_map 0
