@@ -1,0 +1,16 @@
+命题：按法秩 $h$ 的分层（专家 §6.3 第 3 点的处理）
+
+- `proof/B.8/README.md` 新增"按法秩 $h$ 的分层"一节，三条引理 + 一条推论：
+  * **引理 1**（层是构造集）：$\mathcal S_k=\{\mathcal L:\operatorname{rank}[\mathcal L;CA;C]=k\}$
+    $=\{\operatorname{rank}\le k\}\setminus\{\operatorname{rank}\le k-1\}$，局部闭
+  * **引理 2**（层数多项式）：$h\in\{0,\dots,\min(q+2p,n)\}$，至多 $n+1$ 层
+  * **引理 3**（层上判据固定尺寸）：$\mathcal S_k$ 上判据恰是全部 $k\times k$ 子式的 gcd 常数，
+    共 $\binom{q+2p}{k}\binom{n}{k}$ 个子式、次数 $\le k$；Bézout 编码规模 $(q-r)n+(k+1)\binom{q+2p}{k}\binom{n}{k}$
+  * **推论**：$\mathrm{DEC}(q)=\bigvee_{k=0}^{\min(q+2p,n)}[\mathcal L\in\mathcal S_k\wedge\exists u:\sum u_ip_i^{(k)}=1]$，
+    即"$\le n+1$ 个构造层上的固定尺寸判定"的析取
+- 明确两条限定：
+  1. 这给出 **G.1 的 $\exists\mathbb R$ 上界的另一条模块化证明**（同一结论的两条路径），
+     **不**改进上界；
+  2. **不**给出多项式算法：中间层子式个数仍指数，且每层仍要解实代数存在性问题
+- 记下"下一步的真实问题"：常法秩层上的判定能否化成**秩条件**（若能 ⟹ $q1$ 假；若不能 ⟹ 硬度的来源之一）
+- 门：audit_layout 0、audit_proof_map 0
