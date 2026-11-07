@@ -1,0 +1,32 @@
+整理：落实专家第十六轮 —— (B) 是**三次**不是二次，改用 (B')（降阶铅笔左逆证书）
+
+**专家裁决（42 号答复，508 行，已归档）：中心定理**正确**，但我的复杂度陈述有一处硬错**
+
+**更正：(B) 是三次**
+- $PYP=P$ 中 $P$ 对 $R$ 仿射、$Y$ 对自身系数线性 ⟹ 系数方程含 $R_iR_j(Y_\\ell)_{ab}$ ⟹ **三次**
+- 标量例：$(\\lambda h-a)y(\\lambda h-a)$ 对 $h$ 二次、对 $y$ 线性 ⟹ 总次数 3
+- 我写的"次数 $\\le2$"**错**（定理本身不受影响，但复杂度陈述须改）
+
+**修复：换成降阶铅笔的左逆证书 (B')**
+- 由 (A)：$P=(\\lambda U-G)V$、$V$ 满行秩 ⟹ $\\operatorname{rank}P(\\lambda)=\\operatorname{rank}(\\lambda U-G)$
+- 令 $S:=\\lambda U-G$、**(B')** $X(\\lambda)S(\\lambda)=I_\\omega$、$\\deg X\\le2\\omega-2$、$X_j\\in\\mathbb R^{\\omega\\times q}$
+- $S$ 对 $(U,G)$ 仿射、$X$ 线性 ⟹ **(B') 双线性，次数 $\\le2$** ✓
+
+**更正后的定理（专家定稿形态）**：固定 $\\omega\\ge1$，以下等价
+1. $\\exists$ 实 $R$ 使 $(5a)$、$(5b)$、$\\operatorname{rank}H=\\omega$
+2. $\\exists$ 实 $R,U,V,G,J,Z$ 与 $X$ 使 $H=UV$、$H_A=GV$、$JU=I_\\omega$、$VZ=I_\\omega$、$X(\\lambda)(\\lambda U-G)=I_\\omega$
+
+**三项确认**
+- Q1：$H_A=G_0H$ 与 $G=G_0U$ ✓（记法上 $G_0$ 只用于证明）
+- Q2：法秩 $\\omega$ **由 (A) 单独推出**（$\\det U_{I,:}\\ne0$ 的 $\\omega$ 阶子式给 $\\omega$ 次非零多项式 ⟹ 有实根），**不需 (B)**
+- Q3：**实 gcd 步正确**——共同根实取 $\\lambda-\\alpha$、非实取 $(\\lambda-\\alpha)(\\lambda-\\bar\\alpha)$，都是实非定常公因子；
+  关键是"**公共根**"而非"某个子式的根"
+
+**决策问题命名（专家建议）**
+$$\\mathrm{REAL\\text{-}AUG}(q):\\ \\exists R:\\ (5a)\\wedge(5b);\\qquad
+\\mathrm{REAL\\text{-}AUG}_\\omega(q):\\ \\text{同上并}\\ \\operatorname{rank}H=\\omega$$
+$$\\mathrm{REAL\\text{-}AUG}(q)\\iff\\bigvee_{\\omega=0}^{\\min(q,k)}\\mathrm{REAL\\text{-}AUG}_\\omega(q)$$
+固定 $\\omega$ 的每个分支都是**多项式规模二次方程组** ⟹ $q1$ 的复杂度 = 该析取的判定复杂度
+
+**已落实**：`proof/B.24/README.md` 新增"专家第十六轮"五小节；42 号答复归档
+- 门：audit_layout 0、audit_proof_map 0
