@@ -43,7 +43,7 @@ def main():
     AK = [A * Kc[j] for j in range(len(Kc))]
     print('dim(K + AK) =', sp.Matrix.hstack(*Kc, *AK).rank(), '（< 6 ⟹ 约束区域）')
     L0 = sp.zeros(1, 5)
-    L0[0, 1] = 1
+    L0[0, 3] = 1   # L0 = e4^T（顶部块相容）
     top_H = (L0 * NK)
     top_HA = (L0 * A * NK)
     print('L0 N_K =', top_H.tolist(), ' L0 A N_K =', top_HA.tolist())
