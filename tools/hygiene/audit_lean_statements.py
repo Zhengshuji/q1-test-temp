@@ -22,16 +22,32 @@ ROOT = '.'
 MAP = os.path.join('tools', 'lean', 'STATEMENT_MAP.md')
 DIRS = [os.path.join('tools', 'lean', 'MyProof'), os.path.join('tools', 'lean'),
         os.path.join('proof')]
-DECL_RE = re.compile(r'^(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
-DEF_RE = re.compile(r'^(?:noncomputable\s+)?def\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
+DECL_RE = re.compile(r'^(?:public\s+)?(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
+DEF_RE = re.compile(r'^(?:public\s+)?(?:noncomputable\s+)?def\s+([A-Za-z_][A-Za-z0-9_.\']*)', re.M)
 ENTRY_RE = re.compile(r'^-\s+`([A-Za-z_][A-Za-z0-9_.\']*)`')
 BACKTICK_RE = re.compile(r'`([A-Za-z_][A-Za-z0-9_.\']*)`')
+
+
+EXEMPT = os.path.join('tools', 'lean', 'EXEMPT_AUXILIARY.md')
+
+
+def exempt_files():
+    """从 EXEMPT_AUXILIARY.md 读出被豁免的文件（相对 VCS 的路径片段）。"""
+    if not os.path.exists(EXEMPT):
+        return set()
+    out = set()
+    for ln in io.open(EXEMPT, encoding='utf-8'):
+        m = re.match(r'^\|\s*`([^`]+)`', ln.strip())
+        if m:
+            out.add(m.group(1))
+    return out
 
 
 def lean_files():
     out = []
     for d in DIRS:
-        for pat in ('*.lean', os.path.join('*', '*.lean'), os.path.join('*', 'lean', 'MyProof', '*.lean')):
+        for pat in ('*.lean', os.path.join('*', '*.lean'), os.path.join('*', 'lean', 'MyProof', '*.lean'),
+                    os.path.join('MyProof', '*', '*.lean')):
             for f in glob.glob(os.path.join(d, pat)):
                 out.append(f)
     return sorted(set(out))
@@ -41,10 +57,19 @@ def main():
     issues = []
     decls = {}
     defs = set()
+    ex = exempt_files()
+    for frag in ex:
+        if not os.path.exists(os.path.join('tools', 'lean', 'MyProof', frag)):
+            issues.append(f'[statements] 豁免清单里的文件不存在：{frag}')
+    exempt_decls = set()
     for f in lean_files():
+        rel = os.path.relpath(f, os.path.join('tools', 'lean', 'MyProof'))
+        is_exempt = rel.replace(os.sep, '/') in ex
         s = io.open(f, encoding='utf-8', errors='replace').read()
         for name in DECL_RE.findall(s):
             decls.setdefault(name, []).append(os.path.relpath(f, ROOT).replace('\\', '/'))
+            if is_exempt:
+                exempt_decls.add(name)
         for name in DEF_RE.findall(s):
             defs.add(name)
     if not os.path.exists(MAP):
@@ -59,6 +84,8 @@ def main():
             entries.setdefault(m.group(1), []).append((ln, line))
     # 1) 未登记的声明
     for name, files in sorted(decls.items()):
+        if name in exempt_decls:
+            continue
         if name not in mentioned:
             issues.append(f'[lean] 声明未登记进 STATEMENT_MAP.md: {name}（{files[0]}）')
     # 2) 过时的条目（条目必须是真实存在的 theorem/lemma，或 def —— 定义不必登记，但登记了就要真实存在）

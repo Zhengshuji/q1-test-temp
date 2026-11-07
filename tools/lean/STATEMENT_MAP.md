@@ -827,3 +827,10 @@
 - `l2_factor` —— $\ker(L|_{K})\le\ker(T|_{K})$ ⟹ $T|_K$ 沿 $L|_K$ 因子化：存在 $\Phi:K/\ker(L|_K)\to F$ 使 $\Phi([v])=Tv$。**对应**：L2（$\Phi_K$ 良定义，商形式）。**差异**：与 $\operatorname{range}(L|_K)=W_K$ 的同一化仍用纸面（商 vs 像）。
 - `l3_unique` —— 该 $\Phi$ 唯一。**对应**：L3（与 $\Lambda$ 选法无关）。**差异**：无。
 - `l6_finrank` —— $\dim(LK)=\dim K-\dim\ker(L|_K)$。**对应**：L6（维数公式）。**差异**：无。
+
+### Theorems/Factor.lean —— $(5a)$ 的因子化（L1；命题级）
+
+- `decomp_iff_ker` —— $(\exists\Lambda,G_0,G_1:\ LA=\Lambda L+G_0C+G_1CA)\iff\ker(L,C,CA)\subseteq\ker(LA)$。**对应**：$(5a)$ 的 $\Lambda$-分解形式（B.17 的 $(\ast)$）与专家第五轮里程碑 **L1**。**差异**：无（矩阵实例化由 `alpha_matrix_rank_row` 等在纸面完成）。
+- `ker_tuple_le_of_decomp` / `decomp_of_ker_tuple_le` —— 两个方向（后者用 `exists_comp_eq_of_ker_le`，即专家建议的 factor-and-extend 引理）。**对应**：同上，拆分版。**差异**：无。
+
+> 该文件其余 5 条声明为工具（`tuple`、`inj1/2/3`、`tuple_eq`），按 `tools/lean/EXEMPT_AUXILIARY.md` 文件级豁免，不逐条登记。

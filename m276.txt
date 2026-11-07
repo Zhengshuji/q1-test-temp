@@ -1,0 +1,23 @@
+整理：Lean 登记收口（子目录扫描 + 文件级豁免 + L1 入册）
+
+**问题**：`decomp_iff_ker`（L1，$(5a)\iff\exists\Lambda$ 分解）早已在 WSL 的 `MyProof/Theorems/Factor.lean`
+编译通过，但**不在** STATEMENT_MAP——因为审计只扫 `tools/lean/MyProof/` 顶层，且正则不认 `public` 前缀。
+
+**修法（三处）**
+1. **同步** `MyProof/Theorems/`（16 文件、78 声明）到 `tools/lean/MyProof/Theorems/`（Windows 备份）
+2. **新增 `tools/lean/EXEMPT_AUXILIARY.md`**：辅助内核的**文件级豁免**白名单
+   * 列出 16 个文件 + 各自声明数 + 理由
+   * 规则：豁免文件的声明仍被**收集**（供"条目必须真实存在"检查），但**不要求逐条登记**；
+     若有**命题级**声明必须点名并在 STATEMENT_MAP 单列
+   * 现有唯一命题级声明：`decomp_iff_ker`（$=$ L1）
+3. **`audit_lean_statements.py` 升级**：
+   * 扫两层子目录（`MyProof/*/*.lean`）
+   * 正则支持 `public` 前缀（否则 Element 的 `public theorem` 全被漏掉）
+   * 校验豁免清单里的文件真实存在
+   * 豁免声明参与"条目存在性"检查，但不要求登记
+
+**效果**：声明总数 **222 → 289**（含豁免内 67 条），对照表条目 212，**0 问题**；
+"已证但未登记"的盲区收口，且不必为 78 条工具声明写 78 行文档。
+
+- `proof/B.24/README.md` 记录登记策略与 L1 状态（L1 ✅ 已形式化并已入册）
+- 门：audit_layout 0、audit_proof_map 0、audit_lean_coverage 0 不一致、**audit_lean_statements 0（289 声明 / 95 文件）**
