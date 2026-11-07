@@ -1,0 +1,15 @@
+实验/修复：约束区域探针空集 —— 定位到 **$L_0$ 可使 $\\omega=2$ 层为空**
+
+- 新增 `tools/verification/exp_c_constrained_k3w2.py`：$n=5,p=1,q=3,r=1$（$k=3$、rank$[C;CA]=2$、
+  $\\dim(K+AK)=4<6$ ⟹ **约束区域**）；按 Prop 2 参数化（$B_2e_2=B_1e_3$、$B_2e_3=B_1e_2$）；
+  为避开"随机采样打不中余维 1 层"，**按构造**令 $\\operatorname{rank}H=2$
+- **结果**：3000 次采样，**可容许点 0**
+- **诊断（结构性，非探针错）**：$L_0=e_2^{\\mathsf T}$ 时顶部块 $L_0N_K=(1,0,0)$、$L_0AN_K=(0,1,0)$；
+  要求 $\\operatorname{rank}H=2$ 且 $\\operatorname{row}H_A\\subseteq\\operatorname{row}H$ ⟹ $\\operatorname{row}H=\\operatorname{span}\\{e_1,e_2\\}$
+  ⟹ $H_A$ 各行第三分量为零；但可达性 $B_2e_3=B_1e_2$ 迫使 $B_2$ 第三列 $=B_1$ 第二列 ⟹ 与"第三分量为零"冲突（除 $\\operatorname{rank}H\\le1$）
+  $$\\boxed{\\text{故 }L_0=e_2^{\\mathsf T}\\text{ 时该实例的 }\\omega=2\\text{ 层是空的}}$$
+- **发现**：$\\omega=2$ 层是否非空**依赖 $L_0$**（顶部块必须相容）；$L_0=e_4^{\\mathsf T}$ 时
+  $L_0N_K=(0,0,1)$、$L_0AN_K=(0,0,0)$ ⟹ 相容 ⟹ 层应非空
+- **两条可复用教训**：① 必须先用**顶部块相容性**筛 $L_0$（否则层为空、实验无意义）
+  ② 要让 $\\operatorname{rank}H=\\omega$，须**按构造**而非随机（随机命不中余维 $\\ge1$ 层）
+- 门：audit_layout 0、audit_proof_map 0
