@@ -554,6 +554,50 @@ $$\boxed{\ \mathrm{DEC}(q)\iff\mathrm{RAZE}(q)\ }$$
 3. RAZE 的输入除观测器数据外还带 $(L_0N_K,L_0AN_K)$ 两个顶部块（由数据决定，不是自由参数）——
    这与可实现性引理（含固定行）的像刻画一致 ✓
 
+
+## **更正**：含固定行的像定理（我上一版的条件不够；专家第十三轮）
+
+我写"$\operatorname{im}\Psi_{L_0}=$ 顶部块匹配族 $\iff K\cap AK=0$"——**错**。
+
+**反例（专家给）**：$A=0$、$K\ne\{0\}$。则 $AK=\{0\}$、$K\cap AK=\{0\}$ ✓，但 $AN_K=0$ 秩为 0，
+故 $B_2=RAN_K=0$ 对一切 $R$，像**不可能**是整个匹配族。
+
+**正确条件**：设 $m=q-r$、$T:K\oplus K\to\mathbb C^n$、$T(v,w)=v+Aw$。则
+$$\boxed{\operatorname{im}\Theta=\operatorname{Hom}(K,\mathbb C^m)^2\iff T\ \text{单射}\iff
+\ker(A|_K)=0\ \text{且}\ K\cap AK=0}$$
+*证明*：$T(v,w)=0$ ⟹ $Aw=-v\in K$；若 $A|_K$ 单射且 $K\cap AK=0$ 则 $Aw\in K\cap AK$ 迫使 $Aw=0$，
+再单射给 $w=0$、$v=0$。反向：$Aw=0$（$w\in K$）⟹ $T(0,w)=0$ ⟹ $w=0$；$v=Aw\in K$ ⟹ $T(-v,w)=0$ ⟹ $v=w=0$ ✓
+
+**更强的精确像定理（专家给）**：对**任意** $A,K$，
+$$\boxed{(B_1,B_2)\in\operatorname{im}\Theta\iff \bigl[\,v+Aw=0\ \Rightarrow\ B_1v+B_2w=0\,\bigr]}$$
+即 $\ker T\subseteq\ker B$（$B(v,w):=B_1v+B_2w$）。证明：若 $(B_1,B_2)=\Theta(R)$ 则 $B_1v+B_2w=R(v+Aw)$；
+反之 $\ker T\subseteq\ker B$ 使 $\widetilde R(T(v,w)):=B_1v+B_2w$ 良定义，延拓到 $\mathbb C^n$ 即得 $R$ ✓
+
+**两个量化推论**
+* $\ker T=\{(v,w):v=-Aw\}\cong\{w\in K:\ Aw\in K\}$ ⟹ $\dim\ker T=\dim(K\cap A^{-1}K)$
+  （注意：**不是** $\dim(K\cap AK)$——差别正是 $\ker A\cap K\ne0$ 的可能）；
+* 可达到的像维数：$\boxed{\dim\operatorname{im}\Theta=m\bigl(2k-\dim(K\cap A^{-1}K)\bigr)}$
+
+**"关系数"**：独立相容条件的个数是 $m\dim\ker T=m\dim(K\cap A^{-1}K)$，**不是** $m\dim(K\cap AK)$（专家 §5）。
+
+**这条更正也适用于第九轮的可实现性引理**：那里写"$\Psi$ 满射 $\iff K\cap AK=0$"同样漏了 $\ker(A|_K)=0$。
+本项目的区域应改为
+$$\boxed{\ker(A|_K)=0\ \text{且}\ K\cap AK=0}$$
+（后者需要 $n\ge2k$；前者与 $A$ 的选择有关，第九轮的显式构造 $A:e_1\mapsto e_5,e_2\mapsto e_6$ 在 $K=\langle e_1,e_2\rangle$ 上
+单射 ✓，故那个构造**仍然合格**。）
+
+### 定理 2（RAZE ⟺ DEC）：专家确认**正确**（含 $\omega=0$ 分支）
+
+他还建议：用"选定列因子化"可把证明写得更短（$P_{[:,S]}=\lambda U-G$ 直接给出条件 3 的等价）。
+
+### 复杂度表述：专家要求更谨慎
+
+* $\omega=0$：$(H,H_A)$-空间里的目标是**单点**，但其在 **$R$-空间的原像不必是单点**；
+* $\omega=1$：坏条件对观测器变量确实是**二次**的，但这**不**足以给出该存在性判定问题的多项式算法；
+* 任何多项式时间断言都需**精确的输入模型**与**精确说明判定什么**。
+⟹ 我方原计划"$\omega=0,1$ 是 P"须降级为"具体判定过程的复杂度陈述"，且需先钉输入编码。
+
+## （以下为上一版，条件不够；已被上节更正）
 ## 可实现性**含固定行**的精确版本（专家第九/十轮缺口 ④ 的修复）
 
 **引理（像 = 顶部块匹配）** 设 $M=\begin{bmatrix}L_0\\R\end{bmatrix}$、$L_0\in\mathbb C^{r\times n}$ 固定、
