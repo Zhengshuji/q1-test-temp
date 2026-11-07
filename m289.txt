@@ -1,0 +1,22 @@
+修复：Stage 1 定稿 —— 矩形判据的正确形式（两处方阵/矩形混淆已更正）
+
+**更正 1（图卡按列，不按行）**
+$W_K=\\operatorname{im}H$ 由 $H=\\mathcal L N_K$ 的**列**张成，故图卡应选 $\\omega$ 列
+（$S\\subseteq\\{1..k\\}$、$\\det H_{[:,S]}\\ne0$）；先前"选行"的写法是错的。
+
+**更正 2（卡内判据是 gcd，不是单个行列式）**
+$P_S=\\lambda H_{[:,S]}-H_{A,[:,S]}$ 是 $q\\times\\omega$（通常 $q>\\omega$）**矩形**，
+有 $\\binom{q}{\\omega}$ 个 $\\omega$ 阶子式；条件是**它们的 gcd 为非零常数**（等价：无公共复根）。
+先前"$P_S$ 方阵 ⟹ 只有一个子式 ⟹ 条件退化为 $\\det P_S$ 常数"的说法**错误**——
+它与上一轮撤回的"$\\omega=\\min(q,k)$"命题同源（都是把矩形当方阵）。
+
+**Stage 1 定稿的判据**
+$$(5b)\\iff\\gcd\\{\\text{全部 }\\omega\\text{ 阶子式 of }\\lambda H-H_A\\}\\in\\mathbb C^\\times,\\qquad H=\\mathcal L N_K,\\ H_A=\\mathcal L A N_K$$
+族级 = 按 $\\omega$ 分层 + 层内 $\\binom{k}{\\omega}$ 个列图卡 + 卡内清分母化为线性系统可解性（构造集）。
+
+**机器核对**（`tools/verification/check_rectangular_criterion.py`，与 `consistency_checks` 逐点一致）
+- $R=(-1,-1,-1)$：子式 $\\lambda+1,\\ -\\lambda-2$，gcd $=1$ ⟹ $(5b)$ 成立 ✓
+- $R=(0,0,0)$：子式 $\\lambda+1,\\ 0$，gcd $=\\lambda+1$ ⟹ $(5b)$ 失败 ✓
+
+- `proof/B.24/README.md`：Stage 1 第 4 小节整节替换为"规模记账与两处更正"
+- 门：audit_layout 0、audit_proof_map 0
