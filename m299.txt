@@ -1,0 +1,19 @@
+命题/条件性结论：逐层 RAZE 复杂度初探 —— $\omega=0,1$ 是 P，一般层给单侧随机判定
+
+- `proof/B.24/README.md` 新增该节，五小节：
+  1. **$\omega=0$ 层是 P**：$\operatorname{rank}H=0$ ⟹ $H=0$ 且 $H_A=0$（由 $\ker H\subseteq\ker H_A$）
+     ⟹ 单点层，只需查指定顶部块是否都为零（$O(rk)$）
+  2. **$\omega=1$ 层是 P**：降阶铅笔 $q\times1$，条目为 $q$ 个一次多项式；no-common-root ⟺
+     投影点 $[H_{i,s}:H_{A,i,s}]$ **不全相同**；坏条件是二次齐次方程，可行 ⟺ 某对 $(i,j)$ 的行列式在层上**非恒零**
+     ⟹ 线性代数判定
+  3. **$\omega\ge2$：开放条件 ⟹ 单侧随机判定**：坏集闭 ⟹ 可行 $\iff\mathcal B\subsetneq U$；随机点可行即**证明**层可行
+     （无反假阳性）；需要采样**在层内**（专家 §5.4 的告诫）——用秩参数化 $H=UV^{\mathsf T}$ + 解线性系统得 $R$，
+     在 $K\cap AK=0$ 区域该线性系统对任意目标对可解（可实现性引理）
+  4. **复杂度上界**：$\boxed{\mathrm{DEC}(q)\in\mathrm{RP}}$（复版本；实版本需实点稠密），
+     条件为 ①层可采样 ②$K\cap AK=0$ 或相应区域 ③显式次数界
+     **推论（重要负面结论）**：$q1$ NP-hard $\Longrightarrow$ $\mathrm{NP}\subseteq\mathrm{RP}$ ⟹ **标准假设下 $q1$ 很可能为假**
+     （非 NP-hard）；优化版落在 $\mathrm{FP}^{\mathrm{RP}}$
+     —— 与专家第九轮关于 AZE 的 RP 论证一致，并**推广到降秩层**（RAZE 全层）
+  5. **限定**：结论是条件性的（需次数界、采样正确性、区域假设）；实版本需实点稠密；
+     $\omega=1$ 的 P 依赖"行列式是否在层上恒零"，多分支层须逐支判定；未做显式次数界、采样实现、$\omega=2$ 显式判定
+- 门：audit_layout 0、audit_proof_map 0
