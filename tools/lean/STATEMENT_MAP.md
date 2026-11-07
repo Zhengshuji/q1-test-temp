@@ -835,3 +835,10 @@
 - `ker_tuple_le_of_decomp` / `decomp_of_ker_tuple_le` —— 两个方向（后者用 `exists_comp_eq_of_ker_le`，即专家建议的 factor-and-extend 引理）。**对应**：同上，拆分版。**差异**：无。
 
 > 该文件其余 5 条声明为工具（`tuple`、`inj1/2/3`、`tuple_eq`），按 `tools/lean/EXEMPT_AUXILIARY.md` 文件级豁免，不逐条登记。
+
+### B24L4.lean —— L4：(12) 的集合层（$\ker Q$ 与 $\ker P_K$ 的纤维关系）
+
+- `l4_ker_fiber` —— $\ker(T-\lambda L)\cap K=K\cap L^{-1}(\ker(\Phi-\lambda\,\mathrm{id}))$，条件是 $\Phi(Lv)=Tv$（$v\in K$）。**出处**：B.24 的 (12)（[proof/B.24](../../proof/B.24/README.md)）与专家第六轮 §6.1。**意义**：把"$v$ 是 $Q_{\mathcal L}$ 在 $\lambda$ 处的核向量"精确化为"$Lv$ 是 $\Phi$ 的 $\lambda$-特征向量"，这是 Theorem A 判据的集合层内容。
+- `l4_finrank` —— 两边的 $\dim$ 相等（随集合层）。**出处**：B.24 的 (12)（[proof/B.24](../../proof/B.24/README.md)）。**意义**：维数版的 (12) 的左半。
+
+> 说明：**(12) 的"$\dim\ker Q=\dim D+\dim\ker P_K$"** 中"$+\dim D$"这一步由 $v\mapsto Lv$ 的秩-零化度给出，本模块只形式化了集合层；该加法仍在纸面（B.24 直接证明）。
