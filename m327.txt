@@ -1,0 +1,36 @@
+整理：落实专家第十八轮 —— 可容许轨迹几何 + $\\omega=1$ 精确判据 + 五阶段计划
+
+**专家裁决（44 号答复，1048 行，已归档）**
+
+**1. 正确的对象（我之前错了）**
+- 可容许轨迹 $\\mathcal X_\\omega=\\{\\operatorname{rank}H=\\omega,\\ \\operatorname{rank}[H;H_A]=\\omega\\}$ 是**局部闭行列式簇**，
+  **不是**有限仿射线性片之并
+- **反例**（他给）：$q=k=2,\\omega=1,H=R,H_A=0$ ⟹ $\\mathcal X_1=\\{\\operatorname{rank}R=1\\}$，闭包 $ad-bc=0$ 不可约二次超曲面
+- **维数比较必须逐分量**：$\\dim\\mathcal B_\\omega$ vs $\\dim\\mathcal X_\\omega$（与 $\\dim\\mathscr R$ 比较不够——这正是我失败的原因）
+
+**2. 有用的替代：固定行空间纤维分解**
+- $\\operatorname{Gr}(\\omega,k)\\ni S=\\operatorname{row}H$；固定 $S$ 时 $\\{\\operatorname{row}H\\subseteq S,\\ \\operatorname{row}H_A\\subseteq S\\}$ 对 $R$ **仿射线性**
+  ⟹ **纤维原理**：每个纤维是仿射线性子空间的相对开子集
+- 但 Grassmann 的有限图卡**不能**把整体化成有限仿射片（图卡内方程仍是多项式）
+
+**3. 新结果：$\\omega=1$ 的精确判据（极干净）**
+$$(5b)\\iff\\operatorname{rank}[u\\ g]=2\\iff\\boxed{\\operatorname{rank}[H\\ H_A]=2}$$
+- $q=1$ ⟹ $\\omega=1$ 必不可行
+- $q\\ge2$ ⟹ 需 $u,g$ 线性无关；若可容许约束迫使 $g\\in\\operatorname{span}\\{u\\}$，该纤维**全坏**（12 组的机制）
+- **实用诊断**：$\\omega=1$ 实例只需记录 $\\operatorname{rank}[H\\ H_A]$
+
+**4. 状态表（"已证 vs 猜想"分界）**
+- 已证：环境拉回余维论证不成立 · 可容许轨迹是局部闭行列式簇 · 一般不是有限仿射片之并 ·
+  纤维原理 · 坏集相对闭 · 每分量"全坏或一般可行" · 函数域 gcd 判定分量全坏
+- 有计算支持：12 组不可行由可容许性塌缩造成
+- **未证（含"一般不对"）**：塌缩是唯一机制 · 秩-only 猜想 · 多项式可判 · $\\exists\\mathbb R$-hard · "未找到硬子族 ⟹ 可解"
+
+**5. 五阶段修订计划**
+① 补完可容许轨迹几何（Grassmann 关联簇 + 每图卡方程/纤维维数/可达子集/分量来源）；
+② **逐分量分类谱障碍**（在 $\\mathbb C(X_i)$ 上算 $\\Delta_i$，$\\deg\\Delta_i>0$ ⟹ 全坏）；
+③ **检验秩-only 猜想**（$\\Delta$ 是否由 $\\operatorname{rank}(L_0N_K)$、$\\dim(K\\cap AK)$ 等控制）；
+④ **选择性**恢复硬度搜索（只在找到"真正灵活"的族后）；
+⑤ 形式化与论文
+
+**已落实**：`proof/B.24/README.md` 新增"专家第十八轮"六小节；44 号答复归档
+- 门：audit_layout 0、audit_proof_map 0
