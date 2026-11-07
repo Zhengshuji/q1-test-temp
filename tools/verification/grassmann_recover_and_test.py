@@ -133,10 +133,11 @@ def main():
          [F(0), F(1), F(0), F(0), F(0)],
          [F(0), F(0), F(0), F(0), F(0)],
          [F(0), F(0), F(0), F(1), F(0)]]
-    NK = [[F(1), F(0), F(0)],           # e2
+    # N_K 的**列**是 K 的基（e2,e3,e4）⟹ n×k，行是坐标分量
+    NK = [[F(0), F(0), F(0)],
+          [F(1), F(0), F(0)],           # e2
           [F(0), F(1), F(0)],           # e3
           [F(0), F(0), F(1)],           # e4
-          [F(0), F(0), F(0)],
           [F(0), F(0), F(0)]]
     ANK = [[sum(A[i][t] * NK[t][j] for t in range(n)) for j in range(3)] for i in range(n)]
 
@@ -201,6 +202,8 @@ def main():
             B2.append([F(0)] * 3)
         H = [Erow] + B1
         HA = [list(r) for r in F0rows] + B2
+        while len(HA) < 3:            # 顶部行 (L0 A N_K = 0) 仍是**零行**
+            HA = [[F(0)] * 3] + HA
         print(f'\nsigma = {[str(v) for v in sc]}  ⟹  S 基 = {[[str(v) for v in r] for r in Srows]}')
         print('  B1 =', [[str(v) for v in r] for r in B1], ' B2 =', [[str(v) for v in r] for r in B2])
         print('  rank H =', rank(H), ' rank[H;H_A] =', rank(H + HA))
@@ -226,19 +229,19 @@ def main():
         # 谱判定：P = λH − H_A 的 2 阶子式的精确 gcd
         minors = []
         for rr in itertools.combinations(range(3), 2):
-            # 2x2 det: (λ H_a - HA_a) 的两行两列
-            p = [F(0)] * 3  # 次数 ≤2
-            # 展开 det = (λh11-gh11)(λh22-gh22) - (λh12-gh12)(λh21-gh21)
-            a1, b1 = H[rr[0]][0], HA[rr[0]][0]
-            a2, b2 = H[rr[0]][1], HA[rr[0]][1]
-            c1, d1 = H[rr[1]][0], HA[rr[1]][0]
-            c2, d2 = H[rr[1]][1], HA[rr[1]][1]
-            # (λa1-b1)(λc2-d2) − (λa2-b2)(λc1-d1)
-            p = [F(0)] * 3
-            p[2] = a1 * c2 - a2 * c1
-            p[1] = -(a1 * d2 + b1 * c2) + (a2 * d1 + b2 * c1)
-            p[0] = b1 * d2 - b2 * d1
-            minors.append(ptrim(p))
+            for cc in itertools.combinations(range(3), 2):
+                p = [F(0)] * 3
+                # det_{rr,cc} (λH − H_A) = λ²·det H[rr,cc] − λ·(混合项) + det H_A[rr,cc]
+                h = [[H[i][j] for j in cc] for i in rr]
+                hA = [[HA[i][j] for j in cc] for i in rr]
+                detH = h[0][0] * h[1][1] - h[0][1] * h[1][0]
+                detHA = hA[0][0] * hA[1][1] - hA[0][1] * hA[1][0]
+                mix = (h[0][0] * hA[1][1] + hA[0][0] * h[1][1]
+                       - h[0][1] * hA[1][0] - hA[0][1] * h[1][0])
+                p[2] = detH
+                p[1] = -mix
+                p[0] = detHA
+                minors.append(ptrim(p))
         g = None
         for p in minors:
             if pdeg(p) >= 0:
