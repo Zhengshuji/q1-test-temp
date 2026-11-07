@@ -408,32 +408,28 @@ Bézout 退化为"$1=\det P_S$ 的常数性"——即 $\det P_S$ 为**非零常�
   "$\exists R$ 使 $\det P_S$ 常数"这一具体问题的**判定算法**（这正是 Stage 3/4 的入口）。
 
 
-## 命题（统一并加强专家 $\omega=q$ 的结论）：可行必须 $\omega<\min(q,k)$
+## **撤回**：把专家的 $\omega=q$ 推广成 $\omega=\min(q,k)$ 是**错的**
 
-记 $k=\dim K$、$H=\mathcal L N_K$（$q\times k$）、$\omega=\operatorname{rank}H$、$H_A=\mathcal LA N_K$、$k\ge1$。
+我曾写下"若 $\omega=\min(q,k)$ 则 $(5b)$ 失败"，并给"两情形"证明。**第二种情形（$k<q$，即 $\omega=k$）无效**，
+已被有限检验**否证**。
 
-**命题** 若 $\omega=\min(q,k)$，则 $(5b)$ 失败。
+**错在哪**：$k<q$ 时铅笔 $\lambda H-H_A$ 是 $q\times k$ **矩形**。我用"某个 $k$ 阶子式
+$m_T(\lambda)=\det(\lambda H_T-H_{A,T})$ 在 $\lambda_0$ 为零"去推 $\operatorname{rank}(\lambda_0H-H_A)<k$——
+**不成立**：一个 $k$ 阶子式为零只说明**那个**子式奇异，别的 $k$ 阶子式仍可非零。
+（方阵情形（专家的 $\omega=q$）没问题：方阵 $\det=0$ **等价于**降秩 ✓。）
 
-*证明*（两种情形，各自一步）
-1. **$q\le k$（故 $\omega=q$）**：$P_K(\lambda)=\lambda\iota_K-\Phi_K$ 是 $q\times q$ **方阵**，
-   $\det P_K$ 是 $\lambda$ 的 $q$ 次首一多项式（$\iota_K$ 单射）⟹ 在 $\mathbb C$ 上有根 $\lambda_0$
-   ⟹ 存在 $0\ne w$ 使 $\Phi_K(w)=\lambda_0 w$ ⟹ 障碍 ⟹ 失败。（这正是专家 §4.2 的论证。）
-2. **$k<q$（故 $\omega=k$）**：$H$ 有满列秩 $k$ ⟹ 存在 $k\times k$ 子式 $\det H_T\ne0$。
-   考虑 $k$ 阶子式
-   $$m_T(\lambda):=\det\bigl(\lambda H_T-H_{A,T}\bigr),$$
-   它的 $\lambda^k$ 系数是 $\det H_T\ne0$，故 $\deg m_T=k\ge1$ ⟹ 在 $\mathbb C$ 上有根 $\lambda_0$
-   ⟹ $\operatorname{rank}(\lambda_0H-H_A)<k$ ⟹ 存在 $0\ne c\in\mathbb C^k$ 使 $\lambda_0Hc=H_Ac$；
-   由 $H$ 满列秩得 $w:=Hc\ne0$，于是 $\Phi_K(w)=\lambda_0w$ ⟹ 障碍 ⟹ 失败。$\square$
+**反例**（`tools/verification/check_omega_max_infeasible.py` 报告 8748 个）：
+$$A=\begin{pmatrix}0&1&0\\-1&-1&-1\\-1&-1&-1\end{pmatrix},\quad C=e_1^{\mathsf T},\quad L_0=e_3^{\mathsf T},\quad
+q=2,\quad R=(-1,-1,-1)$$
+$K=\langle e_3\rangle$（$k=1$）、$L_0|_K\ne0$ 故 $r_0=1=k$；按（错误的）命题应不可行，
+但 `consistency_checks` 精确判定 $(5a)$ ✓、$(5b)$ ✓，**可行**。
 
-**推论（$q_{\min}$ 的必要条件）**
-$$(5b)\ \text{成立}\ \Longrightarrow\ \operatorname{rank}(\mathcal L|_K)\ \le\ \min(q,k)-1 .$$
-当 $k\le q$ 时这比专家的 $\omega<q$ **更强**（给出 $\omega\le k-1$）；
-与 Stage 2 的可行实例一致：该例 $k=2$、$q=2$、可行点 $\omega=1<2$ ✓。
+**仍成立的**（专家 §4.2，方阵情形）：$\omega=q>0\ \Longrightarrow\ (5b)$ 失败。
 
-**意义（对 $q1$）**
-* $\operatorname{rank}(\mathcal L|_K)$ 是**可计算的量**（$\mathcal L$ 与 $K$ 都已知）；
-* 这把"$\omega=\min(q,k)$ 的层"整块判为不可行，**不需要**行列式因子或谱计算；
-* 与 B.6/B.8 的层分解结合，可在搜索中**先删掉**这些层——对 $q_{\min}$ 的枚举是实质剪枝。
+**教训**：矩形铅笔的障碍是"**全部** $k$ 阶子式的 gcd 非常数"，**不是**"某一个 $k$ 阶子式有根"。
+这是 §10.1 已记录的"用一个子式/一个左零向量刻画秩降"老坑的变形。
+**规则**：凡从"某个子式"推"降秩"，先写清矩阵是方阵还是矩形。
+
 
 ## 专家第七轮的**结构性推论**：$\omega=q$ 自动不可行（已验证）
 
