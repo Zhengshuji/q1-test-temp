@@ -411,12 +411,24 @@ $$MN_K=H,\qquad MAN_K=H_A ,$$
 **推论**：只要 $k\le n/2$ 且 $K\cap AK=0$，我们的族（$R$ 遍历、$L_0$ 固定）在铅笔对空间里**不是薄截面**，
 而是"**首 $r$ 行固定**"的整个（仿射）空间。
 
-### 2. 为什么 $K\cap AK=0$ 可安排
+### 2. $K\cap AK=0$ 与 $K=\ker[C;CA]$ 可**同时**安排的显式构造（已核验）
 
-$A,C$ 是实例的一部分（归约时可自由选择）。取 $C$ 使 $C|_K=0$；取 $A$ 使 $AK\subseteq\ker C$ 且 $AK\cap K=0$
-（需要 $\dim K+\dim K\le n$，即 $k\le n/2$，且 $\ker C$ 足够大：$\dim\ker C\ge 2k$），
-并使 $[C;CA]$ 的秩为 $n-k$（即 $K$ 恰为 $\ker[C;CA]$）。
-**这些条件可同时满足当 $k\le n/2$ 且 $p\ge$ 足够**；具体构造**未逐条核验**（需一轮纸面 + 小例验证）。
+**必要条件**：$K\subseteq\ker C$ 且 $AK\subseteq\ker C$ 且 $K\cap AK=0$ ⟹ $\dim\ker C\ge 2k$ ⟹
+$$\boxed{\ n-p\ \ge\ 2k\ }\quad(\text{即 }k\le (n-p)/2).$$
+
+**构造（$n=6,p=2,k=2$，$n-p=4=2k$ 的临界情形）**：取 $K=\langle e_1,e_2\rangle$、
+$$C=\begin{pmatrix}0&0&1&0&0&0\\0&0&0&1&0&0\end{pmatrix},\qquad
+A:\ e_1\mapsto e_5,\ e_2\mapsto e_6,\ e_5\mapsto e_3,\ e_6\mapsto e_4,\ e_3,e_4\mapsto0 .$$
+于是 $\ker C=\langle e_1,e_2,e_5,e_6\rangle$、$AK=\langle e_5,e_6\rangle\subseteq\ker C$、
+$K\cap AK=0$、$\operatorname{rank}[C;CA]=4=n-k$，故 $K=\ker[C;CA]$ ✓。
+
+**核验**（`tools/verification/check_realizability.py`，精确有理）：
+$$\operatorname{rank}[C;CA]=4\ ✓,\quad \dim K=2\ ✓,\quad \dim(K\cap AK)=0\ ✓,\quad
+\text{随机目标对可解 } \mathbf{20/20}\ ✓$$
+即对**任意** $(H,H_A)\in(\mathbb Q^{3\times2})^2$，方程组 $MN_K=H$、$MAN_K=H_A$ 都有解。
+
+**结论**：在 $n-p\ge 2k$ 的区域，我们的族确实覆盖"首 $r$ 行固定"的**整个**铅笔对空间
+（不是薄截面）⟹ Stage 4 第二步的条件性归约在该区域**成立**。
 
 ### 3. 于是 $q1$ 的硬度问题**归约到**一个标准问题
 

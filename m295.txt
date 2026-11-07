@@ -1,0 +1,14 @@
+命题：Stage 4 第二步定稿 —— 可实现性构造**已核验**（条件 $n-p\ge2k$）
+
+- **必要条件**：$K\\subseteq\\ker C$、$AK\\subseteq\\ker C$、$K\\cap AK=0$ ⟹ $\\dim\\ker C\\ge2k$ ⟹
+  $$\\boxed{n-p\\ \\ge\\ 2k}\\quad(k\\le (n-p)/2)$$
+- **显式构造（$n=6,p=2,k=2$，临界 $n-p=4=2k$）**：$K=\\langle e_1,e_2\\rangle$、
+  $C$ 的非零列取 $e_3,e_4$ 位置；$A:e_1\\mapsto e_5,\\ e_2\\mapsto e_6,\\ e_5\\mapsto e_3,\\ e_6\\mapsto e_4,\\ e_3,e_4\\mapsto0$
+- **核验**（`tools/verification/check_realizability.py`，精确有理）：
+  $\\operatorname{rank}[C;CA]=4$✓、$\\dim K=2$✓、$\\dim(K\\cap AK)=0$✓、**随机目标对可解 20/20**✓
+  ⟹ 对任意 $(H,H_A)$ 方程组 $MN_K=H$、$MAN_K=H_A$ 有解
+- **结论**：$n-p\\ge2k$ 区域内，我们的族覆盖"首 $r$ 行固定"的**整个**铅笔对空间 ⟹
+  Stage 4 第二步的条件性归约在该区域**成立**；结合"一般仿射铅笔判的硬度 ⟹ $q1$ 的硬度"
+- 同时记录：$p=1$ 时需 $n-1\\ge2k$（比 $k\\le n/2$ 严），Stage 2 的 $n{=}4,k{=}2$ **不**满足
+  ⟹ 该实例不在可归约区域
+- 门：audit_layout 0、audit_proof_map 0
