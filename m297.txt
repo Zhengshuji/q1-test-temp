@@ -1,0 +1,23 @@
+整理：落实专家第九轮裁决（归约未成立·秩层缺口；新恒等式；AZE 泛性质定理；五条文献）
+
+**专家裁决（35 号答复，543 行，已归档）**
+- ✅ **可实现性引理正确**（更干净表述：$\Psi:M\mapsto(MN_K,MAN_K)$ 满射 ⟺ $(v,w)\mapsto v+Aw$ 单射 ⟺ $K\cap AK=0$）
+- ✅ **维度条件 $n-p\ge2k$ 正确**；临界显式构造一致
+- ⚠️ **固定块不止首 $r$ 行**：$H_{1:r}=L_0N_K$ **与** $(H_A)_{1:r}=L_0AN_K$ 都被钉死且由同一 $L_0$ 联系 ⟹ 需显式归约
+- ❌ **决定性缺口：秩层**。AZE 要 $\operatorname{rank}H=k$，观测器允许 $\omega<k$；降秩候选（满足 $\ker H\subseteq\ker H_A$）可让 DEC 为 yes
+  而对应满秩 AZE 为 no ⟹ **硬度不能传递**（假阳性路线）
+  * 三种修复：① 强制满秩（$\operatorname{rank}(L_0N_K)=k$，需 $r\ge k$）② **秩分层 AZE**（$\omega=0..k$ 全纳入，最忠实）
+    ③ 秩排除 gadget（需新构造）
+- 🆕 **新恒等式（专家证明）**：$(5a)\iff\ker H\subseteq\ker H_A$；推论：$H$ 满列秩 ⟹ $(5a)$ 自动成立
+- 🆕 **AZE 泛性质定理**：AZE YES ⟺ $F=\mathbb C(t)$ 上 $\gcd\{k\text{ 阶子式}\}=1$ ⟹ 有解即开稠密；
+  **方阵情形完全解决**：$q=k>0$ ⟹ AZE 恒 NO；$q<k$ ⟹ 也 NO；**非平凡只有 $q>k$**
+- **复杂度现状**：**未找到** AZE 的 NP-hard/$\exists\mathbb R$-hard 结果；且泛性质给出**单侧随机判定** ⟹
+  若属 RP 则"AZE NP-hard"会推出 $\mathrm{NP}\subseteq\mathrm{RP}$ ⟹ **AZE 很可能容易**
+- **五条文献**（Smith 形算法/结构理论，**不可**当作 AZE 的硬度或可解性结论）：Kaltofen–Krishnamoorthy–Saunders；
+  Storjohann–Labahn LAA 1997；Villard JSC 1995；Murota；Giesbrecht–Haraldson–Labahn JSC 2021
+- **四步建议**：① 形式化 AZE 泛性质定理 ② 定其 gcd 检验复杂度（算术/位/随机三模型，勿枚举子式）
+  ③ 修观测器归约（形式化新恒等式；定能否强制满秩；否则用秩分层）④ 最后才谈硬度（实点处才是真困难）
+
+**已落实**：`proof/B.24/README.md` 新增"专家第九轮裁决"七小节（逐条裁决表、秩层缺口与三种修复、新恒等式与证明、
+AZE 泛性质定理与方阵情形、复杂度现状与 RP 论证、五条文献、四步建议）；35 号答复归档；README 索引标注
+- 门：audit_layout 0、audit_proof_map 0
