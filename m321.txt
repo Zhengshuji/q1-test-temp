@@ -1,0 +1,25 @@
+整理：43 号送审件 —— 标准复杂度表述 + 文献 + 临界覆盖层问题
+
+- `workspace/for_expert/43_standard_form_and_literature.md`（120 行，英文，自包含：0 日期/0 路径/0 中文）
+  * Part I：**标准表述**
+    * $\\mathrm{REAL\\text{-}AUG}(q)=\\bigvee_{\\omega=0}^{\\min(q,k)}\\mathrm{REAL\\text{-}AUG}_\\omega(q)$
+    * 每个分支 = 双线性实系统（$H=UV$、$H_A=GV$、$JU=I_\\omega$、$VZ=I_\\omega$、$X(\\lambda)(\\lambda U-G)=I_\\omega$），
+      变量 $(2\\omega-1)\\omega q+O(\\omega^2+qr)$、**每式双线性**
+    * **四方定位表**：线性（P）· **REAL-AUG（未知，$\\in\\exists\\mathbb R$）** · BMI 可行（NP-hard, Toker–Özbay）· QES（$\\exists\\mathbb R$-完全）
+  * Part II：**可判部分与缺口**
+    * 固定 $R$：一元 gcd，多项式时间
+    * 坏集 = **单参数仿射子空间族** $A(\\lambda)=\\{R:L(\\lambda)R=b(\\lambda)\\}$
+    * 维数界 $\\dim\\bigcup_\\lambda A(\\lambda)\\le\\max\\dim A(\\lambda)+1$ ⟹
+      $\\le N-2$ **可行**、$=N$ **不可行**（均多项式时间）
+    * **缺口精确为 $\\max\\dim A(\\lambda)=N-1$ 的临界情形**
+  * Part III：文献（Toker–Özbay ACC 1995；BSS 1998；Schaefer–Cardinal–Miltzow arXiv:2407.18006；
+    Löfberg arXiv:2609.16886；Fernando 两篇）+ **五问**
+    1. 单参数仿射超平面族**覆盖**整个空间，有无已知判据（是否等价于某个有限可算条件，如某 resultant 消失、
+      或 $L(\\lambda)$ 的"常秩族"性质）？
+    2. 若一般情形没有，**本项目这种刚性形状**（$L(\\lambda)$ 由仿射族铅笔的子式构成）是否有？
+    3. 文献请求：**存在性版**的参数化线性可解性（非"对所有 λ"）、**双线性矩阵等式**（非不等式）的复杂度、
+      一维参数化秩判定问题、把**最小阶观测器存在性当判定问题**的控制文献
+    4. 临界情形直接攻，还是改走"从双线性等式问题归约"？（我方倾向后者）
+    5. 有没有我们**按形状检索时漏掉**的观测器文献？
+- 42 号报告归档；README 索引更新
+- 门：audit_layout 0
