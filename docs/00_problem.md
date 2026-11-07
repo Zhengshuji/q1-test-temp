@@ -47,12 +47,14 @@ $$\begin{aligned}
 
 $$\mathrm{FIND}\ \ge\ \mathrm{OPT}\ \equiv\ \mathrm{DEC}.$$
 
-* $\mathrm{DEC}\Rightarrow\mathrm{OPT}$：二分，$\lceil\log_2(n-r+1)\rceil$ 次查询；
+* $\mathrm{DEC}\Rightarrow\mathrm{OPT}$：**逐个扫**全部 $n-r+1$ 个候选 $q$（多项式多个），取最小可行者；
+  **不要**用二分——二分需要"可行性对 $q$ 单调"，而这一点**未证**（专家 2026-11-07 明确指出）；
 * $\mathrm{OPT}\Rightarrow\mathrm{DEC}$：比较 $q_{\min}\le q$；
 * $\mathrm{FIND}\Rightarrow\mathrm{OPT}$：见证带最小性；
 * **$\mathrm{OPT}\Rightarrow\mathrm{FIND}$ 不自动成立**——它要求判定算法**构造性**地返回层/图卡数据。
   本项目框架内 Grassmann 判据是构造性的（给出 $S$ $\Rightarrow$ 得 $B_1,B_2$ $\Rightarrow$ 解线性系统得 $R$），故
   $$\text{在 Grassmann 判据可用的范围内}\quad \mathrm{FIND}\equiv\mathrm{DEC}.$$
+* 必须允许 $q_{\min}=+\infty$（不存在任何可行阶；实例见 `docs/02 F.2` 与本卷宗 `proof/B.24` 的 $n=4$ 全阶障碍）。
 
 **两处真实差别（FIND 独有）**：
 
