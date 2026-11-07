@@ -630,6 +630,68 @@ $$\gcd\ \text{的次数}=2>0\ \Longrightarrow\ \textbf{坏}$$
 * 故 $q_{\min}$ 目前**只知 $\ge3$**，是否 $=3$ 待定。
 
 
+
+
+### 定理的数值核对（一个 $k=\omega$ 实例）
+
+实例：$n=4,p=1,q=3,r=1$、$C=e_1^{\mathsf T}$、$L_0=e_3^{\mathsf T}$、$A$ 使 $Ae_2=e_3,\ Ae_3=e_2$ ⟹ $K=\langle e_2,e_3\rangle$、$k=2$、$\omega=2=k$。
+脚本：`tools/verification/k_equals_omega_check.py`。
+
+**结果**：400 个随机 $R$ 中 $394$ 个满足 $\operatorname{rank}H=2$，其中**好 $0$ / 坏 $394$** ⟹ 好点比例 $0.000$。
+
+**原因（可证）**：$RAN_K$ 是 $RN_K$ 的**列交换**（因 $Ae_2=e_3$、$Ae_3=e_2$），且 $F_0=E\,P$（$P$ 为交换矩阵），故
+$$H_A=H\,P\qquad\Longrightarrow\qquad P(\lambda)=H\bigl(\lambda I-P\bigr),$$
+$P$ 的特征值为 $\pm1$ ⟹ $\lambda=1$ 时 $I-P$ 奇异 ⟹ $\operatorname{rank}P(1)<2$ ⟹ **处处坏** ✓
+
+**与定理一致**：定理预言"好集要么空、要么开稠密"；这里**空**（样本 $0/394$ 正是空的数值表现），
+且 generic gcd 因 $H_A\equiv HP$ 而**非常数** ⟹ $\mathcal B=V$ ⟹ 该层不可行 ✓
+
+**与专家第二十轮的机制完全同源**：第五轮专家早先给过的一般事实是"$Z$ 在 $\operatorname{im}H$ 上有不变线"即障碍；
+这里 $Z=P$ 的特征向量 $v_+=(1,1)$ 给出不变线 ⟹ 障碍成立。
+
+## 定理（$k=\omega$ 的仿射族）：可行性 $\iff$ 非空 + generic gcd 为常数 —— 并给出算法
+
+**设定**：$k=\omega$（即 $\ker H=0$、$H$ 满列秩）。此时 $R$ 跑遍仿射空间 $V=\mathbb C^{m\times n}$，
+$H:V\to\mathbb C^{q\times k}$、$H_A:V\to\mathbb C^{q\times k}$ **仿射线性**。
+记 $m_I(R,\lambda)$（$|I|=k$）为 $P(R,\lambda)=\lambda H(R)-H_A(R)$ 的极大子式，$\mathcal U=\{R:\operatorname{rank}H(R)=k\}$，
+$\mathcal B=\{R\in V:\exists\lambda,\ \text{全部 }m_I(R,\lambda)=0\}$（**坏集**）。
+
+**定理**：设 $\mathcal U\ne\varnothing$。则
+$$\exists R\in\mathcal U\ \text{好}\quad\Longleftrightarrow\quad
+\deg_\lambda\ \gcd_{\mathbb C(V)[\lambda]}\{m_I\}=0 .$$
+且若成立，好集在 $\mathcal U$ 中**非空 Zariski 开稠密**；若不成立，则 $\mathcal B=V$（处处坏）。
+
+**证明**（四步）
+
+1. **$(5a)$ 自动成立**：$\operatorname{rank}H=k$ ⟹ $\ker H=0$ ⟹ $\ker H\subseteq\ker H_A$ ✓；故 $\mathcal U$ 就是秩 $k$ 可容许集。
+
+2. **坏集 $\mathcal B$ 是 Zariski 闭**：$\mathcal B$ 是关联集
+   $\mathcal I=\{(R,\lambda):\ \text{全部 }m_I(R,\lambda)=0\}\subseteq V\times\mathbb A^1$
+   的投影；用齐次化到 $V\times\mathbb P^1$（$[1:0]$ 处由 $\operatorname{rank}H=k$ 排除：$\lambda\to\infty$ 时
+   $P\sim\lambda H$ 的极大子式有非零首项），投影从 $V\times\mathbb P^1$ 出发是**真映射** ⟹ 投影像闭 ✓
+   （与专家核验的闭性定理同型，这里 $k=\omega$ 使"无穷远处"处理更简单）。
+
+3. **generic 判据**：$F:=\mathbb C(V)$。因 $\mathcal B$ 闭，$\mathcal B=V\iff$ 一般点 $R_{\rm gen}$ 落在 $\mathcal B$
+   $\iff$ 在 $\overline F$ 上存在 $\lambda$ 使全部 $m_I(R_{\rm gen},\lambda)=0$ $\iff$
+   $\gcd_{F[\lambda]}\{m_I\}\notin F^\times$ ✓。（代数闭域上"有公共根 $\iff$ gcd 非常数"。）
+
+4. **两端结论**：
+   * 若 $\deg_\lambda\gcd=0$：$\mathcal B\ne V$，故 $V\setminus\mathcal B$ 非空开；又 $\mathcal U$ 非空开（秩 $k$ 是开条件），
+     $V$ 不可约 ⟹ $\mathcal U\cap(V\setminus\mathcal B)\ne\varnothing$ ✓ 且开稠密 ✓
+   * 若 $\deg_\lambda\gcd>0$：$\mathcal B=V$ ⟹ 每个 $R$ 都坏 ⟹ 不可行 ✓
+
+**算法**（因此 $k=\omega$ 时 $\mathrm{DEC}\in\mathbf P$）：
+1. 算 $\operatorname{rank}_{\mathbb C(V)}H$（一般秩；$<k$ ⟹ 不可行）；
+2. 在 $F=\mathbb C(V)$ 上算 $\gcd_\lambda\{m_I\}$（一元 Euclid，系数为有理函数）；
+3. 判 $\deg_\lambda\gcd=0$。
+两步都是有理函数域上的精确线性代数，规模 $O(\binom{q}{k}^2)$ 次一元 Euclid，次数与 $R$-次数 $O(k)$。
+
+**边界情形都吻合**：
+* $q=k$（方阵）：只有一个子式 $=\det(\lambda H-H_A)$，$H$ 可逆 ⟹ 次数 $k>0$ ⟹ $\mathcal B=V$ ⟹ 不可行 ✓（专家定理）；
+* $\omega=0$：单列，条件退化为 $\mathcal B$ 是否满，与既有结论一致。
+
+**与专家的判断一致**：这正是他 §8 Workstream B 与 §10 Theorem C 所要求的"$k=\omega$ 仿射族可解性定理"。
+
 ## 专家第二十一轮（47 号答复）：**撤回 $q_{\min}=2$**、$n=4$ 例强化为**全阶不可行**、策略调整
 
 ### 1. **撤回**（我的第 8 次自我更正，且是最严重的一类）
