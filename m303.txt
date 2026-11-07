@@ -1,0 +1,14 @@
+命题：L7 独立陈述与完整证明（专家优先 1；含 $H_A=ZH$ 因子化）
+
+- `proof/B.24/README.md` 新增"L7 的**独立陈述与完整证明**"一节：
+  * **定理**：$\ker H\subseteq\ker H_A$（即 $(5a)$）时，$P=\lambda H-H_A$ 的法秩为 $\omega=\operatorname{rank}H$，且
+    $(5b)\iff\gcd\{\omega\text{ 阶子式 of }P\}\in\mathbb C^\times\iff\operatorname{rank}P(\lambda_0)=\omega\ \forall\lambda_0$
+  * 情形 (i) $\omega=0$：$H=H_A=0$，$(5b)$ 自动
+  * **证明五步**：① $\ker H\subseteq\ker H_A$ ⟹ **因子化 $H_A=ZH$**；
+    ② $P=(\lambda I-Z)H$；③ $\operatorname{rank}P(\lambda_0)=\omega\iff\ker(\lambda_0I-Z)\cap\operatorname{im}H=0$；
+    ④ 法秩 $=\omega$（取 $\lambda_0$ 避开谱）；⑤ 子式判据 + $\mathbb C$ 代数闭 ⟹ gcd 常数 $\iff$ 无公共根
+  * **与 B.24 判据的一致性**：$Z$ 在 $\operatorname{im}H=W_K$ 上有特征向量 $\iff$ 部分特征向量判据（$\Phi_K=Z|_{\operatorname{im}H}$）
+  * **Lean 状态（诚实）**：暂不形式化——Mathlib 无 Smith 形/多项式矩阵 gcd 基础设施；
+    核心（因子化 + 秩-核关系）可形式化，"gcd 常数 $\iff$ 无公共根"需代数闭 + 多项式根理论，工作量大；
+    按专家建议，**纸面证明先交他审核**
+- 门：audit_layout 0、audit_proof_map 0
