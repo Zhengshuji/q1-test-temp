@@ -842,3 +842,8 @@
 - `l4_finrank` —— 两边的 $\dim$ 相等（随集合层）。**出处**：B.24 的 (12)（[proof/B.24](../../proof/B.24/README.md)）。**意义**：维数版的 (12) 的左半。
 
 > 说明：**(12) 的"$\dim\ker Q=\dim D+\dim\ker P_K$"** 中"$+\dim D$"这一步由 $v\mapsto Lv$ 的秩-零化度给出，本模块只形式化了集合层；该加法仍在纸面（B.24 直接证明）。
+
+### B36FiveA.lean —— 专家恒等式：$(5a)$ 的核形式
+
+- `ker_inf_le_iff_restrict` —— $K\cap\ker L\le\ker T\iff\ker(L|_K)\le\ker(T|_K)$。**出处**：专家第九轮答复 §3 的恒等式 $(5a)\iff\ker H\subseteq\ker H_A$（[proof/B.24](../../proof/B.24/README.md)）。**意义**：把 $(5a)$ 化成"限制映射的核包含"，是 RAZE 归约里把 $(5a)$ 写成 $\ker H\subseteq\ker H_A$ 的依据。
+- `ker_inf_le_of_injective` —— $L|_K$ 单射 ⟹ 中介条件自动成立（即 $H$ 满列秩 ⟹ $(5a)$ 自动）。**出处**：B.24 的 $(5a)$ 恒等式推论（专家第九轮 §3，[proof/B.24](../../proof/B.24/README.md)）。**意义**：说明满秩层上 $(5a)$ 免费。
