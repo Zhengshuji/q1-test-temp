@@ -242,3 +242,31 @@ Sensor Placement"：证明**最优传感器选择**（达到功能可观测性/�
 **专家建议的归约路线（2026-11-01 §2.4）**：
 Stage A 抽出示例的算术编码 → Stage B 用观测器变量复现 → Stage C 证明双向等价。
 优先 **Route A**（直接用观测器子空间变量编码 ETR 算术），把 SOF 论文当灵感而非模板。
+
+## 2026-11-07 增补：与 REAL-AUG 形状匹配的两类已知结果
+
+**1. 双线性矩阵不等式（BMI）的可行性是 NP-hard**
+Toker & Özbay, *On the NP-hardness of solving bilinear matrix inequalities and simultaneous
+stabilization with static output feedback*, American Control Conference 1995.
+（同方向：Blondel & Tsitsiklis 的若干线性控制设计问题的 NP-hardness。）
+本项目相关性：REAL-AUG 的 (A)+(B') 是**双线性等式组**（$H=UV$、$X_jU-X_{j-1}G=0$），
+属 BMI 型可行性的一个特例 ⟹ 若能把一般 BMI 可行性编码进 REAL-AUG，则 $q1$ 的硬度**有来源**。
+
+**2. 二次方程组（QES）的实可解性是 $\exists\mathbb R$-完全**
+Blum–Shub–Smale 1998（$\exists\mathbb R$ 的提出）；Schaefer & Štefankovič；
+Schaefer–Cardinal–Miltzow 的汇编 *The Existential Theory of the Reals as a Complexity Class: A Compendium*
+(arXiv:2407.18006) 收录 QES 的 $\exists\mathbb R$-完全性。
+本项目相关性：REAL-AUG 是**次数 $\le2$** 的实方程组 ⟹ 平凡地 $\in\exists\mathbb R$；
+硬度需**归约**（把 QES 或 BMI 编码进 REAL-AUG）。
+
+**3. 由此得到的形状定位**
+
+| 问题 | 形状 | 已知复杂度 |
+|---|---|---|
+| 线性等式/不等式的实可解性 | 线性 | $\mathbf P$（LP）|
+| **REAL-AUG** | 双线性等式（$H=UV$、$X_jU-X_jG=0$）| **未知**（$\in\exists\mathbb R$）|
+| BMI 可行性 | 双线性矩阵不等式 | **NP-hard**（Toker–Özbay）|
+| QES | 一般二次 | $\exists\mathbb R$-完全 |
+
+⟹ REAL-AUG 落在"线性（易）"与"BMI（NP-hard）/QES（$\exists\mathbb R$-完全）"之间；
+$q1$ 的答案取决于它更靠近哪一端。
