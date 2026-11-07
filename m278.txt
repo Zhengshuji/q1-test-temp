@@ -1,0 +1,14 @@
+命题：L7 —— 修正铅笔 $P_K$ 的行列式因子判据（含规模改进）
+
+- `proof/B.24/README.md` 新增 L7 一节：
+  * **Theorem**：$(5b)\iff\gcd\{\text{全部 }\omega\times\omega\text{ 子式 of }P_K\}\in\mathbb C^\times$
+    （$\omega=\dim W_K$、$P_K(\lambda)=\lambda\iota_K-\Phi_K$）
+  * **证明三步**：① $P_K$ 法秩 $=\omega$（左逆 $J$ 给 $JP_K=\lambda I-J\Phi_K$ 的行列式 $\omega$ 次首一 ⟹ 存在可逆值）；
+    ② 由 (12) $\dim\ker Q_{\mathcal L}=\dim D+\dim\ker P_K$ ⟹ 失败 $\iff\exists\lambda:\operatorname{rank}P_K<\omega$；
+    ③ 套 B.8（$h=\omega$、$F=\mathbb C$）得 gcd 常数
+  * **推论（规模改进）**：子式个数从 $N_Q=\binom{q+2p}{h}\binom{n}{h}$（**乘积**）降为
+    $N_K=\binom{q}{\omega}$（**单个二项式**）⟹ 多项式规模只需 $\min(\omega,q-\omega)=O(1)$，
+    比原判据的两条条件弱得多
+  * **意义**：正确定域的第三个收益——① 不需 Kronecker 记账、② 子式数从乘积降为单二项式、③ 与 T2/T3 兼容
+  * 状态：M3/F1（三者组装，均已证）；限定：$\omega$ 随 $R$ 变，族内须分层；待办：把 $N_K$ 界写进 T2/T3
+- 门：audit_layout 0、audit_proof_map 0
