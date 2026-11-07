@@ -123,6 +123,39 @@ $$\operatorname{nrank}Q_{\mathcal L}=n-\dim D,$$
 **意义**：这条证明**不用** Kronecker 记账恒等式，也不依赖 $W_0$ 或 $V/S$ 的识别，
 应作为 B.24 判据的**主证明**（原来经 $\Phi=K_1|_W$ 的路线保留为第二条路径）。
 
+
+## L1 已存在（WSL 树中，未登记）—— 修正 L1–L7 的状态
+
+查找既有代码时发现：**L1 早已形式化**，在 WSL 树的 `MyProof/Theorems/Factor.lean`（命名空间
+`QProofFactor.Decomp`）。关键声明：
+
+| 声明 | 陈述 |
+|---|---|
+| `decomp_iff_ker` | $\bigl(\exists\Lambda,G_0,G_1:\ L\circ A=\Lambda\circ L+G_0\circ C+G_1\circ(CA)\bigr)\iff\ker(L,C,CA)\subseteq\ker(LA)$ |
+| `ker_tuple_le_of_decomp` | $(\Leftarrow)$ 方向 |
+| `decomp_of_ker_tuple_le` | $(\Rightarrow)$ 方向，用 `exists_comp_eq_of_ker_le`（**正是专家建议的 factor-and-extend 引理**）|
+| `tuple_eq` | $\Theta=\iota_1L+\iota_2C+\iota_3(CA)$ 的拆分 |
+
+**所以 L1 的数学内容是 $(5a)\iff\exists(\Lambda,G_0,G_1)$ 的完整双向证明，已有机器检查。**
+
+**但**：该文件在 `MyProof/Theorems/` 子目录，**不在** `tools/lean/MyProof/` 的登记范围内
+（我们的 `audit_lean_statements.py` 只扫顶层），故 **STATEMENT_MAP 里没有它**。这是登记缺口，不是证明缺口。
+
+**L1–L7 的最新状态**
+
+| 里程碑 | 状态 |
+|---|---|
+| L1 | ✅ **已形式化**（`QProofFactor.Decomp.decomp_iff_ker`），但**未登记** |
+| L2 | ✅ `B37Domain.l2_factor` |
+| L3 | ✅ `B37Domain.l3_unique` |
+| L4 | ⬜ 未做（核 ↔ 部分特征向量，模永久核）|
+| L5 | ❌ **已否证**（$\mathcal LK\ne\mathcal L(V\cap K)$，反例 + 382/382 扫描）|
+| L6 | ✅ `B37Domain.l6_finrank` |
+| L7 | ⬜ 未做（修正铅笔的行列式因子判据）|
+
+**待办**：把 `Theorems/Factor.lean`（及其子目录）纳入 `tools/lean/MyProof/` 的登记范围，
+或在 `audit_lean_statements.py` 里增加子目录扫描——否则同类"已证但未登记"会继续出现。
+
 ## Lean 里程碑 L2/L3/L6 已形式化（`B37Domain.lean`，exit=0）
 
 | 里程碑 | 陈述 | Lean 声明 |

@@ -1,0 +1,14 @@
+整理：发现 L1 早已形式化（WSL 树中未登记）——修正 L1–L7 状态
+
+- 在 WSL 树 `MyProof/Theorems/Factor.lean`（命名空间 `QProofFactor.Decomp`）发现 **L1 的完整双向证明**：
+  * `decomp_iff_ker`：$(\exists\Lambda,G_0,G_1:\ LA=\Lambda L+G_0C+G_1CA)\iff\ker(L,C,CA)\subseteq\ker(LA)$
+  * `ker_tuple_le_of_decomp` / `decomp_of_ker_tuple_le`（后者用 `exists_comp_eq_of_ker_le`
+    —— **正是专家建议的 factor-and-extend 引理**）
+  * `tuple_eq`：$\Theta=\iota_1L+\iota_2C+\iota_3(CA)$ 的拆分
+- **缺口是登记而不是证明**：该文件在 `MyProof/Theorems/` 子目录，不在 `tools/lean/MyProof/` 顶层扫描范围，
+  故 STATEMENT_MAP 里没有它
+- L1–L7 最新状态：L1 ✅（未登记）、L2 ✅、L3 ✅、L5 ❌（已否证）、L6 ✅、L4/L7 ⬜
+- 记入待办：把 `Theorems/` 子目录纳入登记范围（或让 `audit_lean_statements.py` 扫子目录），
+  否则"已证但未登记"会继续出现
+- 写入 `proof/B.24/README.md` 的"L1 已存在（WSL 树中，未登记）"一节
+- 门：audit_layout 0、audit_proof_map 0
