@@ -1,0 +1,11 @@
+命题：次数界（补上 RP 论证的缺口 ③）——用 Bézout 矩阵
+
+- `proof/B.24/README.md` 在"逐层 RAZE"节补第 6 小节：
+  * 由 **T1**（有界次数 Bézout，$D=\\omega-1$）：$\\gcd$ 是单位 $\\iff\\exists u_i$，$\\deg u_i\\le\\omega-1$，$\\sum u_ip_i=1$
+  * 代入并匹配 $\\lambda^0..\\lambda^{2\\omega-2}$ 系数 ⟹ 线性系统 $M(R)u=b$（$u$ 有 $N\\omega$ 未知量、$2\\omega-1$ 条方程）
+  * $M(R)$ 对 $R$ **线性**、$b$ 为常数 ⟹ 坏 $\\iff M u=b$ 不可解 $\\iff$ $[M|b]$ 的全部 $(2\\omega-1)$ 阶子式为零
+  * ⟹ **坏集被次数 $\\le 2\\omega-1$（对 $R$）的多项式切出**；在秩参数化 $(U,V)$ 下总次数 $\\le 2\\omega(2\\omega-1)=O(\\omega^2)$
+  * ⟹ Schwartz–Zippel 给失败概率 $\\le 2\\omega(2\\omega-1)/|\\mathbb S|$ ⟹ $\\omega$ 固定时单侧判定是**多项式次数** ✓ **缺口 ③ 已补**
+- 仍存限定：图卡分母 $\\det H_S\\ne0$ 需局部化处理；秩参数化采样是否覆盖层的不可约分量须逐支检查；
+  $[M|b]$ 极大子式的公共零点集**恰**是坏集（双向）✓
+- 门：audit_layout 0、audit_proof_map 0
