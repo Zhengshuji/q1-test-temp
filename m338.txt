@@ -1,0 +1,25 @@
+整理：落实专家第二十轮 —— **Grassmann 非空判据**（新定理）+ 实验裁决 + 下一步
+
+**专家裁决（46 号答复，1327 行，已归档）**
+
+**1. 新定理：秩 $\\omega$ 可容许性的 Grassmann 判据**（记 $E=\\operatorname{row}(L_0N_K)$、$F_0=\\operatorname{row}(L_0AN_K)$、
+$Z$ 为 $\\ker T$ 的基、$X_S=\\{x\\in S:\\exists y\\in S,\\ xZ_1+yZ_2=0\\}$）：
+$$\\exists R\\ \\text{可容许}\\iff\\exists S\\in\\operatorname{Gr}(\\omega,k):\\ E+F_0\\subseteq S,\\quad E+X_S=S,\\quad \\omega-\\dim E\\le m$$
+必要条件：$(N1)$ $\\dim(E+F_0)\\le\\omega$、$(N2)$ $\\omega-\\dim E\\le m$
+- **这正是 $L_0=e_2^{\\mathsf T}$ 层为空的解释**：$\\dim(E+F_0)=2>1=\\omega$
+
+**2. 实验裁决**
+- **实验 1 的 12 个"全坏"实例**：只能记"**枚举网格上未找到好点**"，**不能**记"轨迹全坏"、更不能断言**坏分量存在**
+  （网格非 Zariski 稠密）；混合实例只证"坏集非空且真"；要证坏分量须**逐分量**三法之一
+- **实验 4**：有效**单侧**存在证据；谱检验应给**精确 Bézout 证书** $\\sum_I u_Im_I=1$，不要浮点求根
+- **结构澄清**：$K\\cap AK=0$ **不够**，须 $\\ker(A|_K)=0$ **且** $K\\cap AK=0$（即 $K\\cap A^{-1}K=0$）；
+  实验 4 的构造满足 ✓
+
+**3. 下一步**：**先实现 Grassmann 判据**（优于盲构造与立即逐分量分解）：
+判空 → 精确取点 → 定分量 → 算 generic gcd
+- 对 $L_0=e_4^{\\mathsf T}$：$k=3,\\omega=2$ ⟹ $\\operatorname{Gr}(2,3)$ 只 2 维 ⟹ 用余向量 $[\\sigma]\\in\\mathbb P^2$ 参数化 $S=\\ker\\sigma$，
+  $E+F_0\\subseteq S$ 变线性方程，再测 $E+X_S=S$
+- 三种结果：① 无 $S$ ⟹ 层空（结构性）② 有 $S$ 但取不到 $R$ ⟹ 数学非空、纯计算 ③ 取到 $R$ ⟹ 算该分量 generic gcd
+
+**已落实**：`proof/B.24/README.md` 新增"专家第二十轮"三小节；46 号答复归档
+- 门：audit_layout 0、audit_proof_map 0
