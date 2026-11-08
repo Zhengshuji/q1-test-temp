@@ -94,7 +94,8 @@
 > **Lean**：内核 1（rank inequality）已过；**内核 2（lifting 秩公式）已过**；**内核 3（显式反例 $J_3(0)$）已过**；
 > **内核 4（块判据核形式 + 秩形式）已过**；**内核 5a（$\operatorname{rank}Q$ 的 span∩range 维数）已过**；
 > **内核 5b（$\operatorname{rank}Q$ 公式）已过**；**内核 4b（铅笔秩因子化 $\operatorname{rank}(fg)=\operatorname{rank}f$）已过**；
-> **内核 4c（分裂引理 $\operatorname{rank}(\lambda U-G)=\operatorname{rank}(\lambda I-A_W,-B)$）已过**（axioms 干净，未入 build graph）。
+> **内核 4c（分裂引理 $\operatorname{rank}(\lambda U-G)=\operatorname{rank}(\lambda I-A_W,-B)$）已过**；
+> **内核 4d（块判据完整秩形式）已过**（axioms 干净，未入 build graph）。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
