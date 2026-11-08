@@ -130,8 +130,18 @@ $$\exists\,0\ne y\in\ker B_\perp,\qquad A_{W_0}y\in\mathbb C y.$$
 
 **原因**：$R N_K$ 只保证 $V=\ker H$，**不保证 $(5a)$**；提升必须同时满足 $\operatorname{row}(RN)\subseteq S$
 与 $\operatorname{row}(RAN)\subseteq S$（即 114 的提升引理的 rowspace 约束），不能只靠 $N_K$ 的左逆。
-**下一步**：用 114 的提升构造（或 `modJ_candidates` 的 $\mathrm{mod}\,J$ 提升）产生满足 $(5a)$ 的 L，
-再在其上检验好性；不能由 V 单独决定 L。
+**第二步尝试**：按 114 增加齐次部分（$R=R_0+$ 零空间）以补满 $\operatorname{rank}[L_0;R]$；仍失败——
+`rank[C;L]=4 != p+q=5`。原因：提升还要求 $\operatorname{rank}[C;L]=p+q$（C 与 L 的行独立），
+而 V/H 构造只控制 $\ker H=V$ 与 $\operatorname{rank}H=\omega$，不控制 C 的交互。
+
+**第三步尝试**：改用 `modJ_candidates` 产生 $(5a)$-可行的 L；但 `lift_rows` 的 q 由闭包维数 $d$ 决定，
+seeds 10/16 的 61 个候选全部 $q\ne3$，seed 21 的候选 0 个通过 $(5a)$——**不是 q=3 的工具**。
+
+**诊断**：$c=2$ 的决策算法需要**固定 $q=\omega+1$** 的专用管线：
+(a) 固定 $V$（2-平面）与 $H$ 的 $\omega$ 行；(b) 解 $R N=H_b$、$R A N=H_{A,b}$ 的线性系统；
+(c) 在解空间中同时满足 $\operatorname{rank}[L_0;R]=q$ **与** $\operatorname{rank}[C;L]=p+q$；
+(d) 再检验好性。现有工具（`modJ_candidates`、`check_candidate`）各自只覆盖一部分，需新写一个固定 q 的模块。
+**下一步**：写 `tools/verification/c2_decision.py`（固定 $q=\omega+1$，按 (a)–(d) 实现），而不是在 scratch 里拼。
 
 ## 进展
 
