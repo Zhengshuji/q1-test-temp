@@ -89,6 +89,18 @@ $q=\omega+1$ 时 $q-\omega=1$：定理 A 只需 $d'_C\ge1$，定理 B 只需 $d'
 **算法含义**：正确管线应把 $H_A$ 写成 $HAN+\Gamma(X)$，先解 $V\subseteq\ker(HAN+\Gamma(X))$ 的线性条件，
 再解秩完成；不能把 $H_A$ 当作自由变量。
 
+## 专家 58 号的更强形式（$\Psi$ / $Z_{m pair}$）
+
+把提升写成单个线性映射 $\Psi:\mathcal X^*/S_C	o K_0^*\oplus K_0^*$、$\Psi(ar g)=(gN,gAN)$；
+其核是 $E'_C$（$d'_C=\dim E'_C$）。对给定的压缩对 $z_1,\dots,z_q$，令
+$$Z_{m pair}:\mathbb C^q\longrightarrow K_0^*\oplus K_0^*,\qquad lpha\longmapsto\sum_ilpha_i z_i.$$
+则存在保持 $L_0$、独立模 $S_C$ 的提升 $\iff$
+$$oxed{d'_C\ge\dim\ker Z_{m pair}}.$$
+在 $(5a)$ 下 $\operatorname{rank}Z_{m pair}=\omega$，故化为 $q-\omega\le d'_C$。
+前提：(i) 每个 $z_i\in\operatorname{im}\Psi$（pair realizability）；(ii) $L_0$ 行独立模 $S_C$。
+这个形式把“先数看不见方向”换成“核维数 + 单射扩张”，比定理 A/B 更严格，且给出构造：
+在 $\ker Z_{m pair}$ 上取单射到 $E'_C$，再在补空间任选提升。
+
 ## 进展
 
 * 定理 A/B 的陈述与证明已写出（按 00 号复核的框架，含固定 $L_0$）。

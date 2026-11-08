@@ -135,6 +135,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=3$ 分量界修正**（[attempts/159](augmentation_family/attempts/159_c3_component_bound_corrected.md)）：$N_3\le\binom{s}{3}+\binom{s}{2}+2s^2+4s+3$（148 作废）；
    **$c=3$ 退化审计**（[attempts/160](augmentation_family/attempts/160_c3_degenerate_audit.md)）：每块空或不可约；159 界无需分段；
    **一般 $c$**（[attempts/161](augmentation_family/attempts/161_general_c_invariant_and_rank_strata.md)）：不变部分 $\sum_{\lambda\vdash c}s^{b(\lambda)}$；非不变部分归约到 $B_{u,v}$ 的分量数（逐 $(u,v)$，非逐 $c$）；
+   **58 号裁决**（[attempts/163](augmentation_family/attempts/163_58_verdict_implementation.md)）：提升/∃R 关闭；$c=2$ 算法与 $c=3$ 界开放；两处分歧待 59 号；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
