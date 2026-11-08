@@ -7,6 +7,10 @@
 >
 > **非空条件（$K_0$ 截断）见 [attempts/126](126_c2_k0_truncation.md)**：
 > 由 $m_0=\dim K_0$、$e_\lambda=\dim(E_\lambda\cap K_0)$、$T_\lambda=(A-\lambda I)|_{K_0}$ 判定。
+>
+> **更正见 [attempts/130](130_general_induction_map_type.md)**：$\mathcal D_3$ 的“含不变线”只覆盖
+> $AW=W$ 的子型；$AW\ne W$ 的幂零链型（反例 $J_4(0)$、$V=\langle e_2,e_3\rangle$）不在 125 里。
+> 一般归纳应用 $W=V\cap A^{-1}V$ 的**线性映射型**。
 
 ## 目标
 

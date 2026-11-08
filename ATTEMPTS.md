@@ -151,6 +151,7 @@
 | WP2-135 | $c=2$ 的判定算法：分量表 + 非空 + 每分量随机点 | [workspace/augmentation_family/attempts/127_c2_algorithm.md](workspace/augmentation_family/attempts/127_c2_algorithm.md) | 完成（M2；一侧算法）| 125 分量 + 126 非空 + 123 模板；分量 $\le\binom{s}{2}+3s+1$；每片随机 $R$ + gcd；无假阳性，假阴性 $\le2^{-T}$ |
 | WP2-136 | $c=3$ 的结构：层与递归 | [workspace/augmentation_family/attempts/128_c3_structure.md](workspace/augmentation_family/attempts/128_c3_structure.md) | 草稿（M2）| $\mathcal D_3$（不变 3-子空间：$1+1+1$/$2+1$/$3$）、$\mathcal D_4$（$\mathcal D_2$ 上的丛）、$\mathcal D_5$（特征线上的 $\mathcal D_4^{(c=2)}$）、$\mathcal D_6$ 开；递归到 $c=2$；分量由模结构控制 |
 | WP2-137 | $c=3$ 的 Jordan 组合与 $K_0$ 截断；模型控制命题 | [workspace/augmentation_family/attempts/129_c3_jordan_truncation.md](workspace/augmentation_family/attempts/129_c3_jordan_truncation.md) | 草稿（M2）| $\mathcal D_3$：$1+1+1$/$2+1$/$3$；$K_0$ 条件（$e_\lambda$、$T_\lambda$、3-链迭代原像）；$\mathcal D_4$ $m_0\ge4$、$\mathcal D_5$ 用 $\bar A$ 的 $c=2$ 条件、$\mathcal D_6$ 维数；**模型控制**：固定 $c$ 分量由 $A$ 的模型控制，与 $k$ 无关 |
+| WP2-138 | 一般 $c$ 的归纳：线性映射型控制（更正 125/128）| [workspace/augmentation_family/attempts/130_general_induction_map_type.md](workspace/augmentation_family/attempts/130_general_induction_map_type.md) | 草稿（M2）| 反例 $J_4(0)$、$V=\langle e_2,e_3\rangle$：$t=1$ 但无不变线；“不变线/不变子空间”只覆盖 $AW=W$ 子型；正确对象 $W=V\cap A^{-1}V$ 与 $A|_V$ 的型；每层 Grassmannian 上的线性条件纤维；固定 $c$ 型有限、分量 $k$-无关 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
