@@ -79,8 +79,10 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 
 1. **$k=\omega+1$ 的投影约束定理**（**最高优先**）：先做 $k=3,\omega=2,q=3$ 的 $\mathbb P^2$ 精确分量分析
    （admissibility、compatibility 矩阵的秩分层、$E+X_S=S$、逐分量 generic determinant divisor），
-   再写 hyperplane-coordinate 下的定理。**进展**：已找到正维 $\mathbb P^1$ 例（[attempts/104](augmentation_family/attempts/104_p2_constrained_locus.md)），
-   一般点由公共 $\lambda_0=0$ 证明全坏；例外点 $\sigma=(1,0,0)$ 与 generic gcd 待做。
+   再写 hyperplane-coordinate 下的定理。**进展**：正维 $\mathbb P^1$ 例
+   （[attempts/104](augmentation_family/attempts/104_p2_constrained_locus.md)）——开层全坏、例外点好（**混合**）；
+   定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）——
+   incidence 分层 + 逐层二分 + generic gcd。剩余：分层参数化、逐层 gcd、例外层回代 $R$。
    **验收**：分量结构与逐分量好坏判定 + 精确验证/符号证书。
 2. **矩形行列式因子引理**（并行技术收口）：KKS 1987 的显式定理是**方阵非奇异**；
    需矩形来源（Storjohann–Labahn rectangular Hermite；Beckermann–Labahn–Villard）或自证归约 + 位复杂度。

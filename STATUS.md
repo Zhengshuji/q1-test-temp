@@ -37,9 +37,10 @@
 > **51 号已答复**：专家建议优先 **$k=\omega+1$ 的投影约束定理**（$k-\omega=1$ 起），硬度推迟；
 > 自由区可能可用 two-compression 结式检验；矩形行列式因子引理需精确文献（KKS 的显式定理是方阵）。
 > 见 [ROADMAP](workspace/ROADMAP.md)。
-> **$\mathbb P^2$ 首例**（2026-11-08）：$k=3,\omega=2,q=3$ 的新实例有**正维（$\mathbb P^1$）可容许轨迹**，
-> 一般点由公共 $\lambda_0=0$ 证明全坏；例外点 $\sigma=(1,0,0)$ 采样全坏未证。
+> **$\mathbb P^2$ 首例**（2026-11-08）：$k=3,\omega=2,q=3$ 的新实例有**正维（$\mathbb P^1$）可容许轨迹**；
+> 开层由公共 $\lambda_0=0$ 全坏，例外点 $\sigma=(1,0,0)$ 有显式好点 ⟹ **混合**（纤维维数跳变）。
 > 见 [attempts/104](workspace/augmentation_family/attempts/104_p2_constrained_locus.md)。
+> **投影约束定理草稿**（attempts/105）：incidence 分层 + 逐层二分 + generic gcd；算法部分未完成。
 >
 > ## 已判定容易 / 已解决的区域
 > * 固定 $R$：一元 gcd；
