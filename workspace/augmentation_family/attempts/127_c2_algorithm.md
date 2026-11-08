@@ -26,12 +26,14 @@
    * $\operatorname{Gr}(2,E_\lambda)$：$e_\lambda\ge2$；
    * $J_\lambda$：$e_\lambda\ge1$ 且 $\operatorname{im}T_\lambda\cap\ker T_\lambda\ne0$；
    * $\mathcal D_3$：$e_\lambda\ge1$ 且 $m_0\ge3$（$m_0=2$ 用特例）；
+   * $\mathcal D_3$ (b) 幂零 2-步（131）：$D=K_0\cap A^{-1}K_0\ne0$ 且 $A|_D$ 非标量；
    * $\mathcal D_4$：维数充分条件（所有 $e_\lambda\le m_0-2$）或 $m_0=2$ 精确。
 3. 对每个非空分量取随机点：
    * 点：$V$ 固定；
    * $\operatorname{Gr}(2,E_\lambda)$：$E_\lambda\cap K_0$ 中的随机 2-平面；
    * $J_\lambda$：随机特征线 $L\subset E_\lambda\cap K_0$，随机 $w\in K_0$ 解 $(A-\lambda I)w\in L\setminus\{0\}$；
    * $\mathcal D_3$：随机 $L$，随机 $w\in K_0\setminus L$ 且 $V/L$ 不是 $\bar A$ 的特征线；
+   * $\mathcal D_3$ (b)：随机 $L\in\mathbb P(D)$ 非特征线，$V=L+AL$；
    * $\mathcal D_4$：随机 $V\in\operatorname{Gr}(2,K_0)$，检查 $\dim(V+AV)=4$（否则重取）。
 4. 对每个 $V$：取 $m$ 行随机 $R$（每行在 $(V+AV)^\perp$ 里），检查
    $\operatorname{rank}H=\omega$、$\operatorname{rank}[L_0;R]=q$；算 $\lambda H-H_A$ 的 $\omega$-子式 gcd；
