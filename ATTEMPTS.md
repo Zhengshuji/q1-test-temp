@@ -195,6 +195,7 @@
 | WP2-179 | G.1 对照专家 00 号 $\exists\mathbb R$ 检查清单 | [workspace/augmentation_family/attempts/157_existsR_checklist_audit.md](workspace/augmentation_family/attempts/157_existsR_checklist_audit.md) | 完成（M2 审计）| 8 项中 6 项已覆盖（有理编码、$O(n^3)$ 变量、比特长、$\omega=0$、无析取、固定 $L_0$），2 项需论文补一句（$\omega$ 分支统一、满行秩由 114 接上）；无数学缺口 |
 | WP2-180 | $c=3$ 的 $S_{2,3}$ 审计：它是开集、不可约 | [workspace/augmentation_family/attempts/158_c3_s23_audit.md](workspace/augmentation_family/attempts/158_c3_s23_audit.md) | 完成（M2）| $S_{2,3}$ 是 $\operatorname{Gr}(2,D)$ 的开子集（补为 $A_0(W)\subseteq W$ 的闭条件），不可约、非空（$A_0$ 非标量）；真正可疑的是**不变层**（$t=3$ Jordan 型、$t=2$ 的 $A(W)\subseteq W$、$t=1$ 的 $A(L)\subseteq L$）；$u=2t$ 层一般开、不可约 |
 | WP2-181 | $c=3$ 分量界修正 | [workspace/augmentation_family/attempts/159_c3_component_bound_corrected.md](workspace/augmentation_family/attempts/159_c3_component_bound_corrected.md) | 完成（M2；148 作废）| 开层（$t=0$、$t=1$ 非不变、$S_{2,3}$）各 $\le1$；不变层：$t=1$ 的 $s$、$t=2$ 的 $\binom{s}{2}+2s$、$t=3$ 的 $\binom{s}{3}+2s(s-1)+3s$；总界 $\binom{s}{3}+\binom{s}{2}+2s^2+4s+3$；链提升退化待核 |
+| WP2-182 | $c=3$ 分量界的退化情形审计 | [workspace/augmentation_family/attempts/160_c3_degenerate_audit.md](workspace/augmentation_family/attempts/160_c3_degenerate_audit.md) | 完成（M2）| 每块 = 射影线性子空间（底）× 仿射空间（纤维），空或不可约；链不可提升/特征空间为零/纤维为空只让块变空；重根不跨块；159 的界无需分段 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
