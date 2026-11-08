@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **161 一般 $c$**：不变部分 $N_{\rm inv}(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}$（每块不可约）；非不变部分归约到 $B_{u,v}=\{U:\dim(U\cap A^{-1}U)=v\}$ 的分量数（与 $c$ 无关，逐 $(u,v)$ 而非逐 $c$）；$B_{u,v}$ 分量数开放。
 > **160 $c=3$ 退化审计**：每块 = 射影线性子空间 × 仿射空间（空或不可约）；链不可提升等退化只让块变空；159 的界无需分段。
 > **159 $c=3$ 分量界修正**：开层各 $\le1$；不变层按 Jordan 型计数；$N_3\le\binom{s}{3}+\binom{s}{2}+2s^2+4s+3$（148 旧界作废；链提升退化待核）。
 > **158 $c=3$ 的 $S_{2,3}$ 审计**：$S_{2,3}$ 是开集（补为 $A_0(W)\subseteq W$ 闭条件），不可约；真正可疑的是不变层（$t=3$ Jordan 型、$t=2$ 的 $A(W)\subseteq W$、$t=1$ 的 $A(L)\subseteq L$）。
