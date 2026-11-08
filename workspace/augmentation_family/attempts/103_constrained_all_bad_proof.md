@@ -91,9 +91,20 @@ $$\boxed{q_{\min}=2}$$
 * [proof/B.32/README.md](../../../proof/B.32/README.md)（B.32(c)：$q_{\min}=n-p$）
 * [proof/B.24/README.md](../../../proof/B.24/README.md)（块判据、专家第二十三轮）
 
+## Lean
+
+* 文件：WSL 树 `MyProof/LayerAllBad.lean`（Windows 备份 `tools/lean/MyProof/LayerAllBad.lean`）。
+* 声明（`STATEMENT_MAP` 已登记）：
+  * `LayerAllBad.rank_le_one_of_rows_zero` —— 3×3 矩阵若每行前两个坐标为 0，则 `Matrix.rank ≤ 1`；
+  * `LayerAllBad.rowForm_rank_le` —— 只有第三列可非零的行形式，秩 ≤1。
+* 验证：`lake build MyProof` **exit=0**（整图，9108 jobs）；单文件 `lake env lean MyProof/LayerAllBad.lean` 也 exit=0。
+* 差异：Lean 只做**秩不等式**；从相容方程/参数化到"$\lambda_0$ 处三行都在 $\operatorname{span}\{E_3\}$"的推导由纸面 +
+  `constrained_all_bad_check.py` 覆盖。故这是 **F2 内核**，不是字面 F3。
+* WSL 侧改动：`scripts/blocks.tsv` 加 `B<TAB>LayerAllBad`、`scripts/in_build.txt` 加 `LayerAllBad`、`bash scripts/gen_blocks.sh`。
+
 ## 状态
 
-* 定理：**[已证-纸面，M2]**；证明是直接的 rank-drop，待专家复核升 M3。
+* 定理：**[已证-纸面，M2]**；**Lean 内核 F2 已完成**（`LayerAllBad.lean`，整图 exit=0）；按 (M,F)→L：M2/F2 → L1，专家复核后 M3/F2 → L3。
 * **$q_{\min}=4$ 已撤回**；正确值 $q_{\min}=2$（$L=[e_4;e_5]$，过七条检查；专家 50 号答复 §4）。
 * 机器核验：$394+396$ 个可容许点全部通过；不构成证明。
 * 与 50 号答复的对应：Priority C 的**层**定理成立；**阶**结论撤回。

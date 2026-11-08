@@ -34,7 +34,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 |---|---|---|---|---|---|
 | A | $k=\omega\in\mathbf{RP}$ | [101](augmentation_family/attempts/101_rp_k_omega.md) | M2 | **纸面 + 专家**：Smith 步要写成"矩形行列式因子"引理（KKS 1987 确定性；SL 1997 仅方阵非奇异/Las Vegas）；Lean **不适用**（复杂度/随机算法）| 高 |
 | B | 自由区 $q=3,\omega=2$ 充要判据 | [102](augmentation_family/attempts/102_free_fibre_criterion.md) | M2 | **纸面 + 专家**：incidence 维数与整行秩已补；把 $\operatorname{rank}L_0=r$、任意 $k\ge2$ 写进陈述；Lean **不便**（generic choice / incidence 维数）| 高 |
-| C | 约束层全坏（$n=5$，$q=3,\omega=2$）| [103](augmentation_family/attempts/103_constrained_all_bad_proof.md) | M2 | **Lean 可行**：$\lambda_0$ 处三行全落进 $\operatorname{span}\{E_3\}$ ⟹ 秩 $\le1$ 的矩阵恒等式；再请专家复核 | 中 |
+| C | 约束层全坏（$n=5$，$q=3,\omega=2$）| [103](augmentation_family/attempts/103_constrained_all_bad_proof.md) | M2 | **Lean 内核已完成**（`LayerAllBad.lean`，整图 exit=0）；再请专家复核 | 中 |
 | D | 同 $S$ 一好一坏（$n=9$）| [100](augmentation_family/attempts/100_q_omega_plus_1_w2.md) | 精确验证 | 作论文例子；专家 49 号已确认"决定性"；Lean 可选（显式矩阵）| 低 |
 | E | 约束例 $q_{\min}$ 更正 | 103 + [50 答复](for_expert/archive/50_rp_free_fibre_and_all_bad-answer.md) | 已撤回 | $q_{\min}=4$ 作废；正确值 **$q_{\min}=2$**（$L=[e_4;e_5]$ 过七条检查）| 已完成 |
 
@@ -44,7 +44,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 
 | 对象 | 可行性 | 目标 |
 |---|---|---|
-| C（约束层全坏） | **高** | 一个小文件：在给定参数化下证明 $\lambda_0H-H_A$ 的三行都在 $\operatorname{span}\{E_3\}$，故 rank $\le1$；若秩 API 太重，退化为"行恒等式 + 精确验证"并注明 |
+| C（约束层全坏） | ✅ 已完成 | `LayerAllBad.lean`：`rank_le_one_of_rows_zero` + `rowForm_rank_le`；整图 `lake build` exit=0 |
 | B.24 块判据内核 | 中 | 补 $(5a)\Rightarrow\ker(\cdot L)\subseteq\ker(\cdot\Lambda)$ 的实例化（B.24 现 F1）|
 | B.24 $q=\omega+1$ 行列式 | 中 | 2×2 行列式判据的内核 |
 | D（同 $S$ 例）| 低价值 | 显式 3×3 矩阵的秩/gcd；专家已确认，不必优先 |
@@ -76,8 +76,8 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 
 1. **修 50 号遗留**（已做大部分）：A 的 Smith 引理写成精确陈述；B 的 $\operatorname{rank}L_0=r$ / 任意 $k$ 写进定理；
    C 的 $q_{\min}$ 撤回已做。**验收**：101/102/103 三份文档自洽，`audit_layout` 0。
-2. **Lean C**：目标一个小文件，`lake build` exit=0；若矩阵/秩 API 成本过高，改为"精确验证 + 纸面"并在 103 写明。
-   **验收**：Lean 文件或"为什么不能"的说明 + 精确验证数字。
+2. **Lean C**：**已做（2026-11-08）**——`MyProof/LayerAllBad.lean`，`lake build MyProof` exit=0，`STATEMENT_MAP` 已登记。
+   **验收**：✅ 整图 exit=0 + 295 声明 / 98 文件 / 218 条目 / 0 问题。
 3. **寄修正/下一封**：A/B 的修正 + C 的撤回 + $q_{\min}=2$ 更正，一页自包含。
    **验收**：一封 `workspace/for_expert/NN_*.md`，无路径无日期，Part I–III。
 4. **约束区一般判据**（从 $k-\omega=1$ 起）：目标 = "公共 $\lambda_0$ 的存在性"或逐分量 gcd 的可判定判据。

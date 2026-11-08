@@ -847,3 +847,8 @@
 
 - `ker_inf_le_iff_restrict` —— $K\cap\ker L\le\ker T\iff\ker(L|_K)\le\ker(T|_K)$。**出处**：专家第九轮答复 §3 的恒等式 $(5a)\iff\ker H\subseteq\ker H_A$（[proof/B.24](../../proof/B.24/README.md)）。**意义**：把 $(5a)$ 化成"限制映射的核包含"，是 RAZE 归约里把 $(5a)$ 写成 $\ker H\subseteq\ker H_A$ 的依据。
 - `ker_inf_le_of_injective` —— $L|_K$ 单射 ⟹ 中介条件自动成立（即 $H$ 满列秩 ⟹ $(5a)$ 自动）。**出处**：B.24 的 $(5a)$ 恒等式推论（专家第九轮 §3，[proof/B.24](../../proof/B.24/README.md)）。**意义**：说明满秩层上 $(5a)$ 免费。
+
+### LayerAllBad.lean —— 约束层全坏（attempts/103）的秩内核
+
+- `rank_le_one_of_rows_zero` —— 3×3 矩阵若每行前两个坐标为 0（即每行都是 $E_3$ 的倍数），则秩 $\le1$。**对应**：attempts/103 的定理——在 $\lambda_0=-1$（$S_1$）或 $+1$（$S_2$）处，$\lambda_0H-H_A$ 的三行全落进 $\operatorname{span}\{E_3\}$，故秩 $\le1<2$，整层全坏。**差异**：只做秩不等式；从相容方程与参数化到行形式的推导由纸面 + `tools/verification/constrained_all_bad_check.py` 覆盖。
+- `rowForm_rank_le` —— 只有第三列可能非零的 3×3 行形式的秩 $\le1$。**对应**：同上，具体行形式（$\lambda_0$ 处的矩阵形状）。**差异**：同上；不涉及具体参数值。
