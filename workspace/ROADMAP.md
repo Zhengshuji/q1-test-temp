@@ -158,6 +158,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$q=4$ 全排除**（[attempts/184](augmentation_family/attempts/184_q4_excluded.md)）：16/21 $q_{\min}\ge5$；
    **16/21 全不可行**（[attempts/185](augmentation_family/attempts/185_seeds_infeasible_all_q.md)）：任意 $q$（项目约定）；
    **61 号裁决**（[attempts/186](augmentation_family/attempts/186_61_verdict_implementation.md)）：约定分层；压缩论证与约定无关；求解器四层；
+   **证书包**（[attempts/187](augmentation_family/attempts/187_certificate_package.md)）：16/21 的精确数据；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
