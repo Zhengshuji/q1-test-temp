@@ -81,6 +81,8 @@
 > 正确对象是 $W=V\cap A^{-1}V$ 与 $A|_V$ 的**线性映射型**；固定 $c$ 型有限，分量 $k$-无关。
 > **$c=2$ 修正**（attempts/131）：$\mathcal D_3$ 分 (a) 不变线 / (b) 幂零 2-步（$V=L+AL$）；
 > (b) 非空 $\iff D=K_0\cap A^{-1}K_0\ne0$ 且 $A|_D$ 非标量；分量界 $\binom{s}{2}+3s+2$。
+> **$c=3$ 修正**（attempts/132）：$\mathcal D_4/\mathcal D_5$ 分不变/非不变两子型；
+> 非不变型由 $W,A(W)$（或 $L,A(L)$）决定；分量界谱+秩型，$k$-无关。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

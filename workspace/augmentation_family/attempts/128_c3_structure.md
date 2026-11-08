@@ -6,6 +6,9 @@
 >
 > **更正见 [attempts/130](130_general_induction_map_type.md)**：$\mathcal D_4$ 的“含不变 2-子空间”只覆盖
 > $AW=W$ 的子型；一般 $W=V\cap A^{-1}V$ 不必不变。正确的归纳用线性映射型。
+>
+> **$\mathcal D_4/\mathcal D_5$ 的两子型（不变 / 非不变）见 [attempts/132](132_c3_d4_d5_subtypes.md)**：
+> 本文件只写了 (a) 不变子空间；非不变型 $AW\ne W$ 由 132 补上。
 
 ## 目标
 
