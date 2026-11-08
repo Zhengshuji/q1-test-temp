@@ -18,7 +18,7 @@ $$\ker\begin{bmatrix}P\\Q\end{bmatrix}\cong\ker[v,Av],$$
 ## 设想与理由
 
 * $P u=0\iff Z_1u\in\operatorname{span}v$；$Q u=0\iff Z_2u\in\operatorname{span}v$。
-* 对 $u\in\ker[P;Q]$，写 $Z_1u=a v$、$Z_2u=b v$（$a,b$ 唯一，$v\ne0$）。
+* 对 $u\in\ker[P;Q]$，写 $Z_1u=a\sigma$、$Z_2u=b\sigma$（$a,b$ 唯一，$\sigma\ne0$）。
 * 关系 $NZ_1+ANZ_2=0$ 给出 $a v+b Av=0$，即 $(a,b)\in\ker[v,Av]$。
 * 反过来，$(a,b)\in\ker[v,Av]$ 给 $(a v,b v)\in\ker T=\operatorname{im}[Z_1;Z_2]$，故存在 $u$。
 * $Z_2$ 单射保证 $\psi$ 单射。
@@ -31,14 +31,14 @@ $$Z_1(u+u')=(a+a')v,\quad Z_2(u+u')=(b+b')v,$$
 标量同理；唯一性由 $v\ne0$。
 
 **引理 2（$\psi$ 落到 $\ker[v,Av]$）**：由 $NZ_1u+ANZ_2u=0$，
-$$0=N(av)+A N(bv)=a\,Nv+b\,A Nv=a v+b Av.$$
+$$0=N(a\sigma)+A N(b\sigma)=a\,N\sigma+b\,A N\sigma=a v+b Av,\qquad v=N\sigma.$$
 （$N$ 线性、$Nv=v$。）故 $[v,Av]\,(a,b)=0$。
 
 **引理 3（$\psi$ 单射）**：若 $\psi(u)=(0,0)$，则 $Z_1u=Z_2u=0$；由 $Z_2$ 单射得 $u=0$。
 
 **引理 4（$\psi$ 满射）**：设 $(a,b)\in\ker[v,Av]$，即 $a v+b Av=0$。则
-$$T(av,bv)=N(av)+A N(bv)=a v+b Av=0,$$
-故 $(av,bv)\in\ker T=\operatorname{im}[Z_1;Z_2]$，存在 $u$ 使 $Z_1u=av$、$Z_2u=bv$；
+$$T(a\sigma,b\sigma)=N(a\sigma)+A N(b\sigma)=a v+b Av=0,$$
+故 $(a\sigma,b\sigma)\in\ker T=\operatorname{im}[Z_1;Z_2]$，存在 $u$ 使 $Z_1u=a\sigma$、$Z_2u=b\sigma$；
 于是 $u\in\ker[P;Q]$ 且 $\psi(u)=(a,b)$。
 
 **定理**：$\psi$ 是线性同构 $\ker[P;Q]\cong\ker[v,Av]$。于是
@@ -73,6 +73,13 @@ $$\operatorname{rank}[P;Q]=\delta-\dim\ker[P;Q]=\delta-2+\operatorname{rank}[v,A
 * [attempts/122](122_invariant_eigenspace_obstruction.md)（Lean 内核 1）
 * [RankQFormula](../lean/RankQFormula.md)（Lean $\operatorname{rank}Q$）
 * [Splitting](../lean/Splitting.md)（Lean 分裂）
+
+## 更正（2026-11-08）
+
+* 系数是 $Z_1u=a\sigma$、$Z_2u=b\sigma$（$\sigma\in W$），不是 $Z_1u=av$（$v\in X$）；
+  关系是 $N(a\sigma)+A N(b\sigma)=a v+b A v$（$v=N\sigma$）。此前正文有类型错写，已改。
+* Lean 化的阻塞点：需要 $e:\operatorname{span}\{\sigma\}\simeq\mathbb C$ 与 $\psi$ 的线性性；
+  系数唯一性引理 `coeff_unique` 正在调试（`mem_span_singleton` 的方向与 `sub_eq_zero` 的 `b=a` 方向）。
 
 ## 状态
 
