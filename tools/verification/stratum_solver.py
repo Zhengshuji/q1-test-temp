@@ -116,7 +116,7 @@ def prepare(A, C, L0):
     return N, k, AN, L0N, L0AN, RD, G, n
 
 
-def planes(WL, k, c, rng, tries=200):
+def planes(WL, k, c, rng, tries=200, mode='random'):
     """Finite rational search of c-planes in W_L (columns of WL are a basis)."""
     d = len(WL[0]) if WL and WL[0] else 0
     if d < c:
@@ -124,6 +124,23 @@ def planes(WL, k, c, rng, tries=200):
     B = [[WL[i][j] for i in range(k)] for j in range(d)]
     if d == c:
         return [[B[j][:] for j in range(c)]]
+    if mode == 'grid':
+        out, seen = [], set()
+        for flat in itertools.product([-1, 0, 1], repeat=d * c):
+            coeff = [[F(flat[j * c + i]) for i in range(c)] for j in range(d)]
+            V = [[sum(coeff[j][i] * B[j][t] for j in range(d)) for t in range(k)] for i in range(c)]
+            R, _ = LQ.rref([r[:] for r in V])
+            R = [r[:] for r in R if any(x != 0 for x in r)]
+            if len(R) != c:
+                continue
+            key = tuple(tuple(x for x in r) for r in R)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(R)
+            if len(out) >= tries:
+                break
+        return out
     out, seen = [], set()
     for _ in range(tries):
         coeff = [[F(rng.randint(-2, 2)) for _ in range(c)] for _ in range(d)]
@@ -141,7 +158,7 @@ def planes(WL, k, c, rng, tries=200):
     return out
 
 
-def solve(A, C, L0, q, omega=None, seed=0):
+def solve(A, C, L0, q, omega=None, seed=0, mode='random'):
     N, k, AN, L0N, L0AN, RD, G, n = prepare(A, C, L0)
     m = len(RD)
     rng = random.Random(seed)
@@ -157,7 +174,7 @@ def solve(A, C, L0, q, omega=None, seed=0):
     last_cert = None
     p0 = LQ.solve([[N[t][j] for t in range(n)] for j in range(k)], [[L0N[j]] for j in range(k)])[0]
     A0 = [sum(F(p0[u]) * F(AN[u][t]) for u in range(n)) for t in range(k)]
-    for V in planes(WL, k, c, rng):
+    for V in planes(WL, k, c, rng, mode=mode):
         # Ann(V): kernel of the c x k matrix V
         Ann = ZG.ker_cols([V[i][:] for i in range(c)])
         acols = [[F(Ann[i][j]) for i in range(k)] for j in range(len(Ann[0]) if Ann and Ann[0] else 0)]
@@ -218,12 +235,34 @@ def solve(A, C, L0, q, omega=None, seed=0):
             last_cert = {'V': V, 'alphas': forced_alphas}
             continue
         # sample free parameters; need the (q-1) x (omega-1) b-matrix to have rank omega-1
-        for trial in range(100):
+        if mode == 'grid':
+            free_dims = [len(sols[i][1]) for i in range(q - 1)]
+            total = sum(free_dims)
+            if total <= 6:
+                trials = list(itertools.product([-1, 0, 1], repeat=total))[:300]
+            else:
+                base = [0] * total
+                trials = [tuple(base)]
+                for i in range(total):
+                    for sgn in (1, -1):
+                        tv = list(base); tv[i] = sgn; trials.append(tuple(tv))
+                for i in range(total):
+                    for j in range(i + 1, total):
+                        for a, b in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                            tv = list(base); tv[i] = a; tv[j] = b; trials.append(tuple(tv))
+        else:
+            trials = list(range(100))
+        for trial in trials:
             coefs = []
+            idx = 0
             for i in range(q - 1):
                 co = [F(x) for x in sols[i][0]]
                 for z in range(len(sols[i][1])):
-                    r = rng.randint(-2, 2)
+                    if mode == 'grid':
+                        r = trial[idx]
+                        idx += 1
+                    else:
+                        r = rng.randint(-2, 2)
                     if r:
                         co = [co[j] + F(r) * F(sols[i][1][z][j]) for j in range(len(co))]
                 coefs.append(co)
@@ -258,7 +297,7 @@ def solve(A, C, L0, q, omega=None, seed=0):
             except AssertionError:
                 continue
             if res['cond'] and res['five_b']:
-                return Lrows, {'omega': omega, 'c': c, 'dimWL': dWL}
+                return Lrows, {'omega': omega, 'c': c, 'dimWL': dWL, 'status': 'feasible'}
     info = {'omega': omega, 'c': c, 'dimWL': dWL, 'status': 'none in search'}
     if last_cert is not None and dWL == c:
         info['infeasible'] = True

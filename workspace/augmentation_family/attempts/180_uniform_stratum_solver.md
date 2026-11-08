@@ -46,6 +46,24 @@ $d>c$ 时随机系数 + RREF 去重）；自由参数（可容许解空间）也
 
 seed10 与 168 的 FOUND 都通过 `check_candidate` 的七条检查；16/21 的 none 与 165/172 的不可行证书一致。
 
+## 确定性模式与状态字段（2026-11-08 补）
+
+`solve(..., mode='random'|'grid')`：
+* `random`（默认）：随机 $V$ 枚举 + 随机自由参数；
+* `grid`：确定性网格——$V$ 的系数矩阵取 $\{-1,0,1\}^{d\times c}$（上限 200），自由参数取“零 + 单坐标 $\pm1$ + 双坐标 $\pm1$”组合。
+
+返回值 `info['status']` 三态：
+* `feasible`：找到见证（$L$ 通过七条检查）；
+* `none in search` + `infeasible: True`（$\dim W_L=c$）：行空间证书；
+* `none in search`（其余）：搜索失败，不是证明。
+
+测试（两种模式）：
+| 实例 | random | grid |
+|---|---|---|
+| seed 10 | FOUND | FOUND |
+| seed 16/21 | none + infeasible 证书 | none + infeasible 证书 |
+| 168（$\dim W_L=3$）| FOUND | FOUND |
+
 ## 不可行证书（2026-11-08 补）
 
 工具现在对每个 $V$、每个底部行先做行空间判据：
