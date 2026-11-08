@@ -86,7 +86,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
-   剩余：分层常值性、分量枚举、一般 $k$、实点。
+   剩余：分量枚举、一般 $k$、实点（分层常值性已由 [attempts/108](augmentation_family/attempts/108_layer_constancy.md) 闭合）。
    **验收**：分量结构与逐分量好坏判定 + 精确验证/符号证书。
 2. **矩形行列式因子引理**（并行技术收口）：**桥接已证**（[attempts/106](augmentation_family/attempts/106_rectangular_determinantal_divisor.md)）：
    若 $UP=[D;0]$ 且 $U$ 幺模，则 $\Delta_k(P)=\det D$（差单位）；矩形 Hermite 的引用**已核对**：
