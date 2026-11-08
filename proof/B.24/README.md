@@ -69,6 +69,61 @@ $2187/3453$ 的样本成立（那些样本必然失败），其余 1266 个**不
 $\Phi$ 的良定义只需 (5a)，**不需要** $L$ 行满秩；$\Phi(w)=K_1w$ 需要 B.23，但不需要满行秩。
 
 
+## 专家第二十二轮（48 号答复，2026-11-08）：块判据被确认 + $k=\omega$ 复杂度降级 + 下一靶子
+
+**来源**：`workspace/for_expert/archive/48_block_criterion_and_status-answer.md`（1028 行）。
+
+### 裁决（对应答复 §13 的表）
+
+* **定理 A**：正确；但算法后果取决于**不可约分量分解 + 分量函数域运算**的复杂度（仍不是多项式算法）。
+* **块判据**：正确，且被专家称为"本轮最重要的新结果"。要求：$(A,B)$ 是 $Z$ 在 $W/W'$ 上的**坐标块**，
+  不是对 $H_A$ 的任意分块；坐标无关形式为 $\text{坏}\iff\exists0\ne w\in W,\ Zw\in\mathbb Cw$；
+  建议把诱导算子记作 $\Phi$（避免与 $Z_1,Z_2$ 冲突）。
+* **$q=\omega$ 恒坏**：正确；**用到了 $\mathbb C$ 代数闭**（$\mathbb R$ 上不成立）。
+* **$q\ge2\omega$ 且 $\ker B=0$**：正确，但只是**充分非必要**；可容许集是**局部闭**而非闭，
+  真正的问题是"可达族里能否出现 $B$ 满列秩"（synthesis problem）。
+* **$\omega=1$**：正确；$\operatorname{rank}[H\ H_A]=2$ 是**谱**判据（横向），与 $(5a)$ 的竖向秩**角色不同**。
+* **$q=\omega+1$**：正确；专家给出更一般的形式（见下）。
+* **$q_{\min}=+\infty$ 例**：正确且完整；一般障碍命题只对**可逆** $\mathcal L$ 成立，非方阵不能直接推出。
+* **$k=\omega$ 的多项式算法**：**需降级**（见下）。
+
+### $k=\omega$ 的复杂度限定（答复 §8.4）
+
+已写的算法要枚举 $\binom{q}{\omega}$ 个极大子式并做函数域 gcd；$\binom{q}{\omega}$ 可随维数指数增长。专家的替换措辞：
+
+> $k=\omega$ admits an exact generic-pencil reduction. For fixed $q,\omega$, the resulting test has a
+> polynomial-time implementation using bounded-degree algebraic computations. A uniform polynomial-time
+> bound for variable $q,\omega$ requires further analysis.
+
+**待核的可能加强（本卷宗自己的标注，不是专家结论）**：取一个一般的有理点 $R_0$（避开有限个真闭集），
+$\lambda H(R_0)-H_A(R_0)$ 的极大子式 gcd 可由 Smith 形/第 $\omega$ 个行列式因子在多项式时间内算出，
+不必枚举子式；由"坏集闭 + 一般点"应能给出 **RP/ZPP** 型判定。缺的是随机特殊化的次数界与 Smith 形的位复杂度记账。
+**未证，待专家确认。**
+
+### $q=\omega+1$ 的一般特征空间定理（答复 §5.1）
+
+$$\text{好}\iff\text{每个特征空间一维，且 }B\text{ 在每条特征线上非零}
+\iff B|_{E_\mu(A)}\ \text{对每个特征值}\ \mu\ \text{单射}.$$
+必要条件：**几何**重数处处为 1（Jordan 块不排除；代数重数无所谓）。$\omega=2$ 的 $\det[w,Aw]\ne0$ 是本定理的特例。
+
+### 下一阶段的靶子（答复 §10–§12）
+
+* 目标定理：$\text{可行}\iff\mathscr R_\omega\cap\mathcal G\ne\varnothing$，其中 $\mathscr R_\omega$ 是可达块对、$\mathcal G$ 是好块对；
+* **下一交付物（专家指定）**：$q=\omega+1,\ \omega=2$ 的完全分类——把可达的 $(A,w)$ 用 Grassmann 纤维表出，
+  判定 $\det[w,Aw]$ 能否非零；
+* 四个实验：**A** 块判据独立核验（$\gcd\{\text{极大子式 of }\binom{A-\lambda I}{B}\}=1$，精确算术）·
+  **B** **同一 $S$ 好坏并存**（专家称"最有信息量"）· **C** $q=\omega+1,\omega=2$ 的四种情形 ·
+  **D** **无固定恒等式的坏分量**（$\deg\gcd>0$ 但无常数 $Z_0$ 使 $H_A\equiv-HZ_0$）；
+* 五阶段：① 形式化块定理（"ready to write"）② $q=\omega+1,\omega=2$ 分类 ③ 兼容纤维 ④ 逐分量算法 ⑤ 再评估硬度。
+  **暂不优先硬度。**
+
+### 本轮的机器检查（验证 ≠ 证明）
+
+`check_block_criterion.py`（纯 `Fraction`，seed $=20261108$，738 例全过）：
+块判据 187/187、$q=\omega$ 恒坏 49/49、$q\ge2\omega$ 且 $\ker B$ 满列秩 75/75、$\omega=1$ 91/91、
+$q=\omega+1$ 特征空间定理 240/240、$n=4$ 实例 $q=4$ 96/96。
+复现：`python proof/B.24/check_block_criterion.py`。
+
 ## 约定修正（列约定，2026-11-07）
 
 原文写 $\Phi(x\mathcal L):=x\Lambda$（行约定）。这里把它改写成**列约定**下无歧义的形式，
@@ -711,6 +766,8 @@ $$\boxed{\exists\ \text{可达对使 }\det\bigl[w,\ Aw\bigr]\ne0\ \ (w\in\ker B,
 ——一个**关于 $(A,B)$ 的开条件**（与可容许性的闭条件相交处正是难点）。
 
 **状态**：本命题**已证**（由块判据一行推出）。"可达对能否满足该行列式条件"未解决。
+专家 48 号答复 §5.1 把它推广为**一般特征空间定理**：好 $\iff$ 每个特征空间一维且 $B$ 在每条特征线上非零
+（等价于 $B|_{E_\mu(A)}$ 对每个特征值单射）；$\omega=2$ 的 $\det[w,Aw]\ne0$ 是该定理的特例。
 
 ## 命题（块判据）：坏 $\iff$ $\exists y\in\ker B$ 使 $Ay\parallel y$ —— 并由此重得 $q=\omega$ 的不可行性
 
@@ -738,9 +795,15 @@ $$\boxed{q\ge2\omega\ \text{且存在可达对使}\ \ker B=0\ \Longrightarrow\ \
 **推论 3（$\omega=1$ 的一致性）**：$\omega=1$ 时 $A=(a)$ 标量、$B\in\mathbb C^{q-1}$；坏 $\iff$ $\exists y\ne0$，
 $By=0$ 且 $Ay\in\mathrm{span}\{y\}$ ⟺ $B=0$ 且（$a$ 任意）⟺ $g\parallel u$ ✓ 与专家的
 $(5b)\iff\operatorname{rank}[H\ H_A]=2$ 完全一致 ✓
+（专家 48 号答复 §4.3：这里用的是**横向**秩 $\operatorname{rank}[H\ H_A]=2$，它是**谱**判据；
+$(5a)$ 用的是**竖向** $\operatorname{rank}\binom{H}{H_A}=\operatorname{rank}H$。两者角色不同，不可混用。）
 
 **状态**：本命题**已证**（一行块分解）；推论 1、3 已证；推论 2 的条件化形式已证，
 "何时可同时满足 $\ker B=0$ 与 $(5a)$" 未解决——这就是 $k>\omega$ 的剩余困难。
+
+专家 48 号答复 §3 确认本判据，并强调：$(A,B)$ 是 $Z$ 在 $W$ 与补空间 $W'$ 上的**坐标块**
+（不是对 $H_A$ 的任意分块）；坏条件本身**坐标无关**：$\exists0\ne w\in W$ 使 $Zw\in\mathbb Cw$；
+建议把诱导算子记作 $\Phi$（避免与 $Z_1,Z_2$ 冲突）——本卷宗正文保留 $Z$，读时注意区分。
 
 ## 定理 A（逐分量二分，专家 Workstream A）：由闭性 + 不可约性直接得到
 
@@ -844,7 +907,7 @@ $$\exists R\in\mathcal U\ \text{好}\quad\Longleftrightarrow\quad
      $V$ 不可约 ⟹ $\mathcal U\cap(V\setminus\mathcal B)\ne\varnothing$ ✓ 且开稠密 ✓
    * 若 $\deg_\lambda\gcd>0$：$\mathcal B=V$ ⟹ 每个 $R$ 都坏 ⟹ 不可行 ✓
 
-**算法**（因此 $k=\omega$ 时 $\mathrm{DEC}\in\mathbf P$）：
+**算法**（**固定 $(q,\omega)$** 有界次数实现；"变动 $(q,\omega)$ 仍 $\mathrm{DEC}\in\mathbf P$"**未证**——专家 48 号答复 §8.4 要求降级，见下方"专家第二十二轮"）：
 1. 算 $\operatorname{rank}_{\mathbb C(V)}H$（一般秩；$<k$ ⟹ 不可行）；
 2. 在 $F=\mathbb C(V)$ 上算 $\gcd_\lambda\{m_I\}$（一元 Euclid，系数为有理函数）；
 3. 判 $\deg_\lambda\gcd=0$。
