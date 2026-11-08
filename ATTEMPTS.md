@@ -205,6 +205,7 @@
 | WP2-189 | $\dim W_L=c+1$ 的存在性判据（$\lambda_0$ 处秩条件）| [workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md](workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md) | 完成（M2）| $\dim W_L=3\iff L_0N$ 是特征向量（$\lambda_0$）；必要条件 $d_C\ge1$、$W_\Gamma\ne0$、$P_1\notin W_\Gamma$；充分条件同；构造化为解线性方程；实例未构造 |
 | WP2-190 | $\dim W_L=3$ 的可行实例（$n=6$）| [workspace/augmentation_family/attempts/168_dimWL3_witness.md](workspace/augmentation_family/attempts/168_dimWL3_witness.md) | 完成（精确验证 1/1）| 构造 $n=6,p=1,k=4,q=3,\dim W_L=3$ 的 $(A,C,L_0,L)$；$L$ 通过七条检查（$\operatorname{rank}[C;L]=4$、(5a)(5b)）；验证 167 判据可实现、166 的枚举分支非空 |
 | WP2-191 | 不变层的不可约性：循环向量参数化（修复 161）| [workspace/augmentation_family/attempts/169_invariant_strata_irreducibility.md](workspace/augmentation_family/attempts/169_invariant_strata_irreducibility.md) | 完成（M2）| $U_\lambda=\{x:T^cx=0,T^{c-1}x\ne0\}$ 开于 $\ker T^c$；$\Phi:x\mapsto\operatorname{span}\{T^jx\}$ 是态射，像 = 单块层，不可约或空；多块取乘积 + 开直和条件；$N_{\rm inv}(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}$ 恢复为分量界 |
+| WP2-192 | $c=3$ 十一层精确清单（Deliverable 3）| [workspace/augmentation_family/attempts/170_c3_strata_table.md](workspace/augmentation_family/attempts/170_c3_strata_table.md) | 完成（M2）| 十一层表：定义、$(t,u)$、Jordan 数据、参数空间、非空、不可约；互斥穷尽证明；不可约性逐层对应 169/158/160 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
