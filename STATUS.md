@@ -34,8 +34,12 @@
 > 但"$q_{\min}=4$"**已撤回**——数据允许 $q=2$ 的增广 $L=[e_4;e_5]$（过七条检查），故 $q_{\min}=2$；
 > 且 $(C,A)$ 不可观测（$U=\langle e_1,e_4,e_5\rangle$ 是 $A$-不变），B.32(c) 不适用。
 > 见 [attempts/103](workspace/augmentation_family/attempts/103_constrained_all_bad_proof.md)。
-> **51 号送审件已写**（A/B 修正 + C 的 Lean 内核 + $q_{\min}=2$ 更正 + 四条路线请求），待寄；
-> 见 [for_expert/51](workspace/for_expert/51_corrections_and_routes_to_q1.md)。
+> **51 号已答复**：专家建议优先 **$k=\omega+1$ 的投影约束定理**（$k-\omega=1$ 起），硬度推迟；
+> 自由区可能可用 two-compression 结式检验；矩形行列式因子引理需精确文献（KKS 的显式定理是方阵）。
+> 见 [ROADMAP](workspace/ROADMAP.md)。
+> **$\mathbb P^2$ 首例**（2026-11-08）：$k=3,\omega=2,q=3$ 的新实例有**正维（$\mathbb P^1$）可容许轨迹**，
+> 一般点由公共 $\lambda_0=0$ 证明全坏；例外点 $\sigma=(1,0,0)$ 采样全坏未证。
+> 见 [attempts/104](workspace/augmentation_family/attempts/104_p2_constrained_locus.md)。
 >
 > ## 已判定容易 / 已解决的区域
 > * 固定 $R$：一元 gcd；

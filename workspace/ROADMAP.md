@@ -59,8 +59,11 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 
 ### 4.3 文献
 
-- **Smith/行列式因子**：Kaltofen–Krishnamoorthy–Saunders 1987（确定性，有理数域）；
-  Storjohann–Labahn 1997（**方阵非奇异、$\mathbb Z[x]$** 的 Las Vegas，不能直接当矩形情形引用）。
+- **Smith/行列式因子**：Kaltofen–Krishnamoorthy–Saunders 1987（确定性，**但显式定理是方阵非奇异**）；
+  Storjohann–Labahn 1997（方阵非奇异/$\mathbb Z[x]$ 的 Las Vegas）；矩形来源：
+  Storjohann–Labahn（rectangular Hermite）、Beckermann–Labahn–Villard 2006。
+- **仿射矩阵空间/奇异性**：Buss–Frandsen–Shallit 1999；Ivanyos–Karpinski–Qiao–Santha 2015；
+  Recht–Fazel–Parrilo 2010（affine rank minimization）——只作**源问题候选**，归约必须保留共享 $R$。
 - **刻画**：Fernando 2026（arXiv:2609.33615 / 2609.37992）；见 [literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](../literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
 
 ### 4.4 只算实验（不计证明）
@@ -72,17 +75,22 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 | `tools/verification/constrained_all_bad_check.py` | 790 点 + $q=2$ 见证 | `python tools/verification/constrained_all_bad_check.py` |
 | `tools/verification/rp_k_omega_check.py` | 39/39 一致 | `python tools/verification/rp_k_omega_check.py` |
 
-## 5. 下一步（按优先级，含验收标准）
+## 5. 下一步（按专家 51 号答复的优先级，含验收标准）
 
-1. **修 50 号遗留**（已做大部分）：A 的 Smith 引理写成精确陈述；B 的 $\operatorname{rank}L_0=r$ / 任意 $k$ 写进定理；
-   C 的 $q_{\min}$ 撤回已做。**验收**：101/102/103 三份文档自洽，`audit_layout` 0。
-2. **Lean C**：**已做（2026-11-08）**——`MyProof/LayerAllBad.lean`，`lake build MyProof` exit=0，`STATEMENT_MAP` 已登记。
-   **验收**：✅ 整图 exit=0 + 295 声明 / 98 文件 / 218 条目 / 0 问题。
-3. **寄修正/下一封**：**51 号已写**（A/B 修正 + C 的 Lean 内核 + $q_{\min}=2$ 更正 + 四条路线请求），待寄。
-   **验收**：一封 `workspace/for_expert/NN_*.md`，无路径无日期，Part I–III。
-4. **约束区一般判据**（从 $k-\omega=1$ 起）：目标 = "公共 $\lambda_0$ 的存在性"或逐分量 gcd 的可判定判据。
-   **验收**：一个判据（充要或充分）+ 一个反例/正例 + 精确验证。
-5. **$q1$**：只有在 4 出结果后才谈硬度/算法。**验收**：纸面/Lean 的归约或算法，不接受采样。
+1. **$k=\omega+1$ 的投影约束定理**（**最高优先**）：先做 $k=3,\omega=2,q=3$ 的 $\mathbb P^2$ 精确分量分析
+   （admissibility、compatibility 矩阵的秩分层、$E+X_S=S$、逐分量 generic determinant divisor），
+   再写 hyperplane-coordinate 下的定理。**进展**：已找到正维 $\mathbb P^1$ 例（[attempts/104](augmentation_family/attempts/104_p2_constrained_locus.md)），
+   一般点由公共 $\lambda_0=0$ 证明全坏；例外点 $\sigma=(1,0,0)$ 与 generic gcd 待做。
+   **验收**：分量结构与逐分量好坏判定 + 精确验证/符号证书。
+2. **矩形行列式因子引理**（并行技术收口）：KKS 1987 的显式定理是**方阵非奇异**；
+   需矩形来源（Storjohann–Labahn rectangular Hermite；Beckermann–Labahn–Villard）或自证归约 + 位复杂度。
+   **验收**：一条精确引理（输入/输出/位长）+ 引用或归约证明；RP 由此无条件。
+3. **论文包**：修正后的 RP + 自由区判据 + 层定理（含 Lean 内核，注明 scope）——等 1/2 稳定后组装。
+   **验收**：一份自包含稿件；不声称 hardness / 完整复杂度分类。
+4. **硬度/等价**（推迟）：自由区先做 **two-compression 结式检验**（$f_i=\det(M_iP_t)$，
+   $\operatorname{Res}_\lambda(f_1,f_2)\not\equiv0$），确认自由区可能可解；等价需保留
+   共享 $R$、full-row-rank、rank-$\omega$、$\forall\lambda$、实/复 五条。
+5. **$q1$**：等 1 出结果后再谈硬度/算法。
 
 ## 6. 验收标准（每条新结果）
 
