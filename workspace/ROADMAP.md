@@ -129,6 +129,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **提升完成定理**（[attempts/151](augmentation_family/attempts/151_lift_completion_theorem.md)）：$q-\omega\le d_C$ 判据；$q=\omega+1$ 只需 $d_C\ge1$；
    **提升完成定理（含固定 $L_0$）**（[attempts/152](augmentation_family/attempts/152_lift_completion_fixed_l0.md)）：定理 A（保持对）$q-\omega\le d'_C$；定理 B（只在 $V$ 上兼容）$q-\omega\le d'_C(V)$；构造 $L=L^{(0)}+G_b$；
    **$c=2$ 分类定理**（[attempts/153](augmentation_family/attempts/153_c2_complete_theorem.md)）：六层互斥且覆盖所有可容许 $V$；143+147+152 合并；给定 $q$ 的判定算法（纸面；未实现）；
+   **$W_L$ 约束与 c=1/2/3 比较**（[attempts/154](augmentation_family/attempts/154_c1_c2_c3_and_induction_failure.md)）：$V\subseteq W_L=\ker[L_0N;L_0AN]$；归纳失败五因；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
