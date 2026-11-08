@@ -2,6 +2,8 @@
 
 > # §0 一页纸现状（2026-11-08 收尾）
 >
+> **整理（2026-11-08）**：证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
+>
 > ## 主线问题
 > **$q1$**：给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足 $(5a),(5b)$；问其判定复杂度是否 NP-hard。
 > 三种表述已分清（`docs/00 §0.1.2`）：$\mathrm{DEC}(q)$ / $\mathrm{OPT}$（算 $q_{\min}$）/ $\mathrm{FIND}$（输出 $R$）；

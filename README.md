@@ -1,6 +1,7 @@
 # 最小增广行数问题（q1）—— 项目入口
 
-> 最后更新：2026-10-27。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)。
+> 最后更新：2026-11-08。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)，
+> 证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 
 ---
 
@@ -32,6 +33,10 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 - **可能独有**（先查文献再声称）：秩屏障 $\rho\le\min_\lambda r(\lambda)$、$\exists\mathbb R$ 框架、$d=4$ 的有限性观察。
 - **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约、**"可控性"刻画**（$\beta(\mathcal H)\subseteq B$ 恒为零）。
 
+> **2026-11-08 最近（M2，未升 M3）**：$k=\omega\in\mathbf{RP}$、自由区 $q=3,\omega=2$ 的充要判据、
+> 约束区一个 $n=5$ 层的全坏定理（其 $q_{\min}=4$ 结论已撤回，正确值 $q_{\min}=2$）。
+> 三件的 Lean / 纸面 / 专家审分工见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
+
 ---
 
 ## 3. 目录
@@ -47,6 +52,7 @@ archive/     按内容归档：attack_A2V0/ handovers/ expert_correspondence/ ga
              proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/
              session_history/ old_scripts/ q1_true_line/ q1_false_line/ data/ methodology/
 workspace/   临时文件 + 两个工作方向
+  ROADMAP.md 证明 / Lean / 专家审的分工与下一步（2026-11-08 整理）
   q1_true/   方向：证 NP-hard（attempts/ 每条路线一篇开发日志）
   q1_false/  方向：证多项式（attempts/ + tests/ 复现脚本）
 ```
@@ -54,6 +60,11 @@ workspace/   临时文件 + 两个工作方向
 ---
 
 ## 4. 两条方向
+
+> **2026-11-08 整理**：下表是**历史方向表**；当前活跃工作集中在
+> [workspace/augmentation_family/](workspace/augmentation_family/)（attempts 100–103）、
+> [workspace/kronecker/](workspace/kronecker/)、[workspace/parametrization/](workspace/parametrization/)。
+> 现状、任务分工与验收标准见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 
 | 方向 | 目标 | 现状 |
 |---|---|---|
@@ -95,6 +106,7 @@ $q1$ 的存在性是在 $\mathbb C$ 上问的（所有判据都按 $\mathbb C$ �
 2. 想查"某条路线试过没有" → [ATTEMPTS.md](ATTEMPTS.md)
 3. 想做数学 → [docs/](docs/00_problem.md) + [proof/](proof/p_is_polynomial/README.md)
 4. 想复现 → 各目录的 `README.md` 里有命令
+5. 想知道"下一步做什么、谁该 Lean、谁该专家审" → [workspace/ROADMAP.md](workspace/ROADMAP.md)
 
 ## 交接
 

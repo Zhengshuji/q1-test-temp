@@ -1,0 +1,110 @@
+# 项目路线图（2026-11-08 整理）
+
+> 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
+> 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
+
+## 0. 一句话
+
+文献（Fernando 2026）已完成**刻画**；唯一开放的是
+
+$$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判定复杂度}}$$
+
+本文件不重复刻画，只整理"复杂度地图"的现状与分工。
+
+## 1. 主线现状
+
+- **上界**：$\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码，G.1）；$k=\omega\in\mathbf{RP}$（M2）；
+  fixed-$(q,\omega)$ 是 $\mathbf P$（有界次数消元）。
+- **下界**：**零**——没有 NP-hard / $\exists\mathbb R$-hard 归约。
+- **战场**：$\omega\ge2$ 且 $k>\omega$。自由区 $q=3,\omega=2$ 已有充要判据（M2）；
+  约束区只有一个 $n=5$ 层定理（M2）；**一般分量描述**与**约束纤维的谱行为**开放。
+- **教训（已写死）**：层 ≠ 阶；"某层全坏"不推出"该阶不可行"。
+  2026-11-07 与 2026-11-08 各踩一次（后者见 attempts/103 的撤回）。
+
+## 2. 已完成（M3，30 份卷宗）
+
+- `docs/02` **30 条主条目**；`proof/` **30 份卷宗**；**22 条有 Lean**（8 字面 + 14 内核）、**8 条可接受纸面**；
+  未完成 **0**（[proof/UNFINISHED.md](../proof/UNFINISHED.md)）。
+- 与 $q1$ 的关系：绝大多数是**结构 / 工具**（块判据、闭性、层分解、计数判据），
+  不是 $q1$ 本身；写作时必须按 `CLAUDE.md §3` 降级为"对接 / 重新发现"。
+
+## 3. 待整理（M2，`workspace/augmentation_family/attempts/`）
+
+| # | 结果 | 位置 | M | 需要什么 | 优先级 |
+|---|---|---|---|---|---|
+| A | $k=\omega\in\mathbf{RP}$ | [101](augmentation_family/attempts/101_rp_k_omega.md) | M2 | **纸面 + 专家**：Smith 步要写成"矩形行列式因子"引理（KKS 1987 确定性；SL 1997 仅方阵非奇异/Las Vegas）；Lean **不适用**（复杂度/随机算法）| 高 |
+| B | 自由区 $q=3,\omega=2$ 充要判据 | [102](augmentation_family/attempts/102_free_fibre_criterion.md) | M2 | **纸面 + 专家**：incidence 维数与整行秩已补；把 $\operatorname{rank}L_0=r$、任意 $k\ge2$ 写进陈述；Lean **不便**（generic choice / incidence 维数）| 高 |
+| C | 约束层全坏（$n=5$，$q=3,\omega=2$）| [103](augmentation_family/attempts/103_constrained_all_bad_proof.md) | M2 | **Lean 可行**：$\lambda_0$ 处三行全落进 $\operatorname{span}\{E_3\}$ ⟹ 秩 $\le1$ 的矩阵恒等式；再请专家复核 | 中 |
+| D | 同 $S$ 一好一坏（$n=9$）| [100](augmentation_family/attempts/100_q_omega_plus_1_w2.md) | 精确验证 | 作论文例子；专家 49 号已确认"决定性"；Lean 可选（显式矩阵）| 低 |
+| E | 约束例 $q_{\min}$ 更正 | 103 + [50 答复](for_expert/archive/50_rp_free_fibre_and_all_bad-answer.md) | 已撤回 | $q_{\min}=4$ 作废；正确值 **$q_{\min}=2$**（$L=[e_4;e_5]$ 过七条检查）| 已完成 |
+
+## 4. Lean / 纸面+专家 / 文献 / 精确验证 的分工
+
+### 4.1 该 Lean（或值得 Lean）
+
+| 对象 | 可行性 | 目标 |
+|---|---|---|
+| C（约束层全坏） | **高** | 一个小文件：在给定参数化下证明 $\lambda_0H-H_A$ 的三行都在 $\operatorname{span}\{E_3\}$，故 rank $\le1$；若秩 API 太重，退化为"行恒等式 + 精确验证"并注明 |
+| B.24 块判据内核 | 中 | 补 $(5a)\Rightarrow\ker(\cdot L)\subseteq\ker(\cdot\Lambda)$ 的实例化（B.24 现 F1）|
+| B.24 $q=\omega+1$ 行列式 | 中 | 2×2 行列式判据的内核 |
+| D（同 $S$ 例）| 低价值 | 显式 3×3 矩阵的秩/gcd；专家已确认，不必优先 |
+
+### 4.2 该纸面 + 专家
+
+| 对象 | 缺什么 | 送审形式 |
+|---|---|---|
+| A（RP）| Smith 引理 + 位长记账 | 一页修正说明（或 51 号）|
+| B（自由区）| incidence/整行秩已补，待复核 | 与 A 合并 |
+| C（层定理）| 纸面已完整，待复核 | 与 A/B 合并 |
+
+### 4.3 文献
+
+- **Smith/行列式因子**：Kaltofen–Krishnamoorthy–Saunders 1987（确定性，有理数域）；
+  Storjohann–Labahn 1997（**方阵非奇异、$\mathbb Z[x]$** 的 Las Vegas，不能直接当矩形情形引用）。
+- **刻画**：Fernando 2026（arXiv:2609.33615 / 2609.37992）；见 [literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](../literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
+
+### 4.4 只算实验（不计证明）
+
+| 工具 | 数字 | 复现 |
+|---|---|---|
+| `proof/B.24/check_block_criterion.py` | 738 例 | `python proof/B.24/check_block_criterion.py` |
+| `tools/verification/free_fibre_criterion_check.py` | 1200 例 | `python tools/verification/free_fibre_criterion_check.py` |
+| `tools/verification/constrained_all_bad_check.py` | 790 点 + $q=2$ 见证 | `python tools/verification/constrained_all_bad_check.py` |
+| `tools/verification/rp_k_omega_check.py` | 39/39 一致 | `python tools/verification/rp_k_omega_check.py` |
+
+## 5. 下一步（按优先级，含验收标准）
+
+1. **修 50 号遗留**（已做大部分）：A 的 Smith 引理写成精确陈述；B 的 $\operatorname{rank}L_0=r$ / 任意 $k$ 写进定理；
+   C 的 $q_{\min}$ 撤回已做。**验收**：101/102/103 三份文档自洽，`audit_layout` 0。
+2. **Lean C**：目标一个小文件，`lake build` exit=0；若矩阵/秩 API 成本过高，改为"精确验证 + 纸面"并在 103 写明。
+   **验收**：Lean 文件或"为什么不能"的说明 + 精确验证数字。
+3. **寄修正/下一封**：A/B 的修正 + C 的撤回 + $q_{\min}=2$ 更正，一页自包含。
+   **验收**：一封 `workspace/for_expert/NN_*.md`，无路径无日期，Part I–III。
+4. **约束区一般判据**（从 $k-\omega=1$ 起）：目标 = "公共 $\lambda_0$ 的存在性"或逐分量 gcd 的可判定判据。
+   **验收**：一个判据（充要或充分）+ 一个反例/正例 + 精确验证。
+5. **$q1$**：只有在 4 出结果后才谈硬度/算法。**验收**：纸面/Lean 的归约或算法，不接受采样。
+
+## 6. 验收标准（每条新结果）
+
+- **命题级**：M≥3（专家/文献复核）+（Lean 可行则已形式化）+（如适用）精确验证；实验永不替代证明。
+- **新增/修改主条目**：更新 `docs/02 §0.1` 别名表、`proof/README.md` 索引、四道门。
+- **状态双维**：卷宗写 `(M?, F?)` 与导出的 L；Lean 内核只能记 `[Lean 内核]` 并写明差在哪。
+- **撤回**：进 `proof/refuted/` 或对应 attempt 的"撤回"节，保留陈述 + 反例 + 证书路径。
+
+## 7. 本次整理修掉的文档不一致
+
+| 位置 | 原问题 | 处理 |
+|---|---|---|
+| `proof/UNFINISHED.md` | 总表说 30/30、0 未完成，但 C 表还写"未完成 1（D.1(b)）"；纸面条数 6 与 30 条主条目对不上 | 改为 8 纸面（含 B.37、D.1）、0 未完成、合计 30；加口径说明 |
+| `docs/02 §0.4` | L2 行写"否（待补 Lean）"，与紧随其后的"L2 也可以是完成"冲突 | 改为"是（M≥3 即可；Lean 为加分项）" |
+| `proof/README.md` | 写"7 条可接受纸面"，漏了 B.37；B.16 与 docs/02 主条目 B.17 的命名未说明 | 改为 8 条（加 B.37）；加 B.16→B.17 的注 |
+| 根 `README.md` | 停留在 2026-10-27，§4 仍把 q1_true/q1_false 当活跃方向 | 更新日期、§2 最近进展、§4 历史表说明、§5 加 ROADMAP |
+| `attempts/103` / `STATUS` / 50 号 Reviewed | $q_{\min}=4$ 是错的 | 撤回；正确 $q_{\min}=2$（$L=[e_4;e_5]$）；写明两条原因（层≠阶；$(C,A)$ 不可观测）|
+
+## 8. 相关文件
+
+- [STATUS.md](../STATUS.md) · [ATTEMPTS.md](../ATTEMPTS.md) · [CLAUDE.md](../CLAUDE.md)
+- [proof/UNFINISHED.md](../proof/UNFINISHED.md) · [proof/README.md](../proof/README.md)
+- [attempts/100](augmentation_family/attempts/100_q_omega_plus_1_w2.md) · [101](augmentation_family/attempts/101_rp_k_omega.md) ·
+  [102](augmentation_family/attempts/102_free_fibre_criterion.md) · [103](augmentation_family/attempts/103_constrained_all_bad_proof.md)
+- [50 号答复](for_expert/archive/50_rp_free_fibre_and_all_bad-answer.md)

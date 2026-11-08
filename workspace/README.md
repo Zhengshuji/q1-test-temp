@@ -2,15 +2,18 @@
 
 > **规则**：一个目标一个目录；每目录必须有 `README.md`。结论不进这里——进 `proof/`（证明）+
 > `docs/02`（登记）；工具进 `tools/`；文献进 `literature/`；历史材料进 `archive/`；无用内容进 `trash/`。
+>
+> **路线图（2026-11-08）**：证明 / Lean / 专家审的分工与下一步见 [ROADMAP.md](ROADMAP.md)。
 
-## 当前任务（只有四个）
+## 当前任务
 
 | 目录 | 目标 | 状态 |
 |---|---|---|
+| [augmentation_family/](augmentation_family/README.md) | 当前主线：块判据、$q=\omega+1,\omega=2$、约束区（attempts 100–103）| **活跃** |
 | [q1_true/](q1_true/README.md) | 证 $q1$ 为真（$\exists\mathbb R$-hard / NP-hard）：候选归约 | 停滞（无候选） |
 | [q1_false/](q1_false/README.md) | 证 $q1$ 为假（$\mathrm{DEC}(q)$ 多项式判定）：算法与判据 | 停滞 |
-| [kronecker/](kronecker/README.md) | 观测器铅笔的 Kronecker 结构（B.6/B.7 的实验、数据、总图）| 本轮完成，待专家回复后决定是否继续 |
-| [for_expert/](for_expert/README.md) | 对外材料：每次一份自包含文档 | [01_problem_progress_requests.md](for_expert/archive/01_problem_progress_requests.md) 待专家回复 |
+| [kronecker/](kronecker/README.md) | 观测器铅笔的 Kronecker 结构（B.6/B.7 的实验、数据、总图）| 历史 |
+| [for_expert/](for_expert/README.md) | 对外材料：每次一份自包含文档 | 50 号已寄、已答复（见其 README）|
 
 ## 主线与缺口（一屏）
 
@@ -19,8 +22,9 @@ $q1$ = 固定阶判定 $\mathrm{DEC}(q)$ 的复杂度：
 $$\mathrm{DEC}(q):\ \text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists\,\mathcal L\ (q\times n,\ \operatorname{row}L_0\subseteq\operatorname{row}\mathcal L)\ \text{使 }(5a)\wedge(5b).$$
 
 * 存在性刻画与 $(5a)$ 的通式/完备族：文献已解决（Fernando 2026 两篇），**不由本项目承担**；
-* 本项目上界：$\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码）；
-* 缺口：复杂度下界（或多项式算法）、G.1 编码规模三项、左指标划分的刻画。
+* 本项目上界：$\mathrm{DEC}(q)\in\exists\mathbb R$（chart-free 编码）；$k=\omega\in\mathbf{RP}$（M2）；
+* 缺口：**一般 $k>\omega$ 的分量描述与约束纤维判据**（$q1$ 的主峰）、复杂度下界（或多项式算法）、
+  G.1 编码规模三项。分工见 [ROADMAP.md](ROADMAP.md)。
 
 详见 [docs/05 Q1](../docs/05_open_questions.md)；$(5b)$ 工作总图在
 [archive/project_reports/5b_map.md](../archive/project_reports/5b_map.md)。

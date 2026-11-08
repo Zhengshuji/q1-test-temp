@@ -10,8 +10,9 @@
 > 并把"尚无卷宗"的条目列为待办（基线见 `tools/hygiene/proof_dossier_baseline.txt`）。
 >
 > **完成度**（验收规则 2026-11-07）：**30/30 完成**——数学上均达 M3（专家复核 / 可信来源）；
-> 其中 **22 条有 Lean 覆盖**（8 条字面 + 14 条内核），**7 条为可接受纸面**（B.4、B.8、B.10、B.13、B.14、B.24,
-> 以及 D.1 的递归等式——其 Lean 内核 `exists_sigma`/`lift_admissible` 已登记且"无差异"）。
+> 其中 **22 条有 Lean 覆盖**（8 条字面 + 14 条内核），**8 条为可接受纸面**
+> （B.4、B.8、B.10、B.13、B.14、B.24、B.37，以及 D.1 的递归等式——其 Lean 内核
+> `exists_sigma`/`lift_admissible` 已登记且"无差异"）。
 > 详见 [UNFINISHED.md](UNFINISHED.md)（当前：未完成 0 条）。
 
 > 除卷宗外，`proof/` 还保留**支撑目录**（工具、历史归档、实例复现、`refuted/` 反例库），
@@ -53,6 +54,9 @@
 | G.1 · 复杂度上界与编码 | [G.1/](G.1/README.md) | [dec_q_existsR/](dec_q_existsR/README.md) |
 | H.1 · 商等价、方阵条件与 $d=0$ 边界 | [H.1/](H.1/README.md) | [quotient_equivalence/](quotient_equivalence/README.md)、[h2_dim_arithmetic/](h2_dim_arithmetic/README.md)、[d0_boundary/](d0_boundary/README.md) |
 | K.1 · 双向量可分解性 | [K.1/](K.1/README.md) | [bivector_r2/](bivector_r2/README.md) |
+
+> 注：旧 B.16（分层判据）与旧 B.17（永久核）在 `docs/02` 中并入主条目 **B.17 · 统一商铅笔定理**
+> （见 `docs/02` §0.1 别名表）；两份卷宗目录名保留，正文引用旧编号仍合法。
 
 ## 反例库
 
