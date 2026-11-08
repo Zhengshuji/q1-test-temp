@@ -38,6 +38,27 @@ $\operatorname{rank}[C;L_0]=p+r$ 保证其已单射。底部行可在 $E_C$ 中�
 $$L=L^{(0)}+\begin{bmatrix}0\\XG\end{bmatrix},$$
 选 $X$ 使完成映射单射。$q=\omega+1$ 时 $\ker\overline H^*$ 一维，只需让该依赖方向的提升在 $E_C$ 中非零。
 
+## 更正：看不见方向未必保持 $H_A$（2026-11-08，数值核实）
+
+专家 57 号 §1.5 说“加 $\operatorname{row}[C;CA]$ 的行不改变 $H_A$”。**这不对**：若
+$g=aC+bCA\in\operatorname{row}[C;CA]$，则 $gN=0$，但
+$$gAN=aCAN+bCA^2N=b\,CA^2N,$$
+因为 $CAN=0$（$N$ 的列在 $K_0=\ker[C;CA]$ 中），而 $CA^2N$ 一般非零。
+在 seeds 10/16/21 上数值核实：$d_C=\operatorname{rank}[C;CA]-\operatorname{rank}C=3$，
+映射 $g\mapsto gAN$ 在看不见空间上的秩为 **1**，故保持 $H_A$ 的自由度只有
+$$d'_C=d_C-\operatorname{rank}(g\mapsto gAN)=2.$$
+
+因此有两个判据：
+* **只做秩完成**（允许改 $H_A$）：$q-\omega\le d_C$；完成后必须重新检验 $(5b)$；
+* **保持压缩对**（推荐，谱性质不变）：$q-\omega\le d'_C$，其中
+$$E'_C=\{g\in\operatorname{row}[C;CA]:\ gN=0,\ gAN=0\}/\operatorname{row}C.$$
+
+构造仍为 $L=L^{(0)}+[0;XG]$，但 $G$ 应取 $E'_C$ 的基（若要保持 $H_A$）；
+$q=\omega+1$ 时只需 $d'_C\ge1$。
+
+**算法含义**：$t=2$（$V$ 不变）时 $\ker H\subseteq\ker H_A$ 自动成立；$t<2$ 时必须用提升的
+off-$K_0$ 分量额外满足 $\ker H\subseteq\ker H_A$，不能只靠 $N_K^+$。
+
 ## 进展
 
 * 正合列、完成判据、构造已写出（按专家 57 号 §1.2–1.6）。

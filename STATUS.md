@@ -14,7 +14,8 @@
 > **一般 $c$ 分量上界**（149，**已按 57 号降级**）：$p(c)n^c$ 只是 Jordan 标签数上界，**不是分量上界**；不变子空间簇可约（Springer 纤维）。
 > **57 号已复核**（2026-11-08）：提升完成判据 $q-\omega\le d_C$（$d_C=\operatorname{rank}[C;CA]-\operatorname{rank}C$，需 $\operatorname{rank}[C;L_0]=p+r$）；压缩铅笔对**所有**可容许 $V$ 下降，块判据统一（145 两分支作为谱判据**撤回**）；$c=3$ 是 **11** 层不是 8 层，其分量界**暂停**；$c=2$ 分量界在写出不可约性证明后可接受（147 即该证明，待复核）；保留稳健秩恒等式；下一步先解提升完成，再完成 $c=2$。
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
-> **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；$\operatorname{rank}[C;L_0]=p+r$ 且 $q-\omega\le d_C$ $\iff$ 存在完成；$q=\omega+1$ 只需 $d_C\ge1$。
+> **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
+> **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
 
 ## 主线问题
 > **$q1$**：给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足 $(5a),(5b)$；问其判定复杂度是否 NP-hard。
