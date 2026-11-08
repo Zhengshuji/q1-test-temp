@@ -56,6 +56,8 @@
 > 正确充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$（已证）；不必要（138）。
 > **$k>3$ 第一步**（attempts/118）：$\operatorname{row}Z_1\cap\operatorname{row}Z_2=0\Rightarrow$ 全坏（任意 $k=\omega+1,d=2$）。
 > **一般情形**（attempts/119）：113 的定理 $k$-无关；逐 $k$ 只是例子；开放是分量/gcd 的复杂度（$q1$）。
+> **Q9 已立**（[docs/05](docs/05_open_questions.md)）：投影约束定理的分量分解复杂度——
+> 分量个数/次数界、族上 gcd、实点；这是 $q1$ 的当前具体内容，不再逐 $k$ 枚举。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
