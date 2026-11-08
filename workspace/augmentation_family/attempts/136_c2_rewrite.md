@@ -57,7 +57,7 @@ $U=V$；纤维是点（$V=W$）。分类由 $A|_V$ 的 Jordan 型：
 * **非平凡 Jordan 块**：$V=\operatorname{span}\{u,T_\lambda u\}$，$T_\lambda u\ne0$、$T_\lambda^2u=0$、
   $u,T_\lambda u\in K_0$；固定特征线 $L$，$u$ 的仿射自由度是
   $$\dim(E_\lambda\cap K_0)-1$$
-  （模 $L$），不是 $\dim E_\lambda$；且并非所有 $L$ 都有链向量。
+  （模 $L$），不是 $\dim E_\lambda$；且并非所有 $L$ 都有链向量——**链提升条件**是 $\ell=\mathbb Cv\subseteq(A-\lambda I)(K_0)$（不能只要求 $\ell\subseteq E_\lambda\cap K_0$）；精确参数化见 [143](143_c2_rigorous_parameterization.md)。
 
 ### 精确非空条件汇总
 
@@ -100,6 +100,7 @@ $U=V$；纤维是点（$V=W$）。分类由 $A|_V$ 的 Jordan 型：
 * [attempts/131](131_c2_d3_nilpotent_subtype.md)（旧版；本文件修正）
 * [attempts/136](136_c2_rewrite.md)（本文件）
 * [attempts/137](137_c3_repair.md)（$c=3$ 重写）
+* [attempts/143](143_c2_rigorous_parameterization.md)（精确参数空间/互斥穷尽/算法）
 
 ## 状态
 

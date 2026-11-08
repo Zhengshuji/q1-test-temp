@@ -119,6 +119,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **内核 5c**（[attempts/140](augmentation_family/attempts/140_hyperplane_rank_identity.md)）：$\ker[P;Q]\cong\ker[v,Av]$，$\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av]$（纸面 + Lean 5c-1–5 全过；$\delta\ge2$ 条件）；
    **优先级 6**（[attempts/141](augmentation_family/attempts/141_polynomial_certificate.md)）：多项式证书 $PYP=P$、$\deg Y\le2\omega-2$（纸面；**Lean 6a 常数矩阵恒等式已过** [CertKernel](augmentation_family/lean/CertKernel.md)）；
    **一般 incidence 定理**（[attempts/142](augmentation_family/attempts/142_general_incidence_theorems.md)）：有限 $(t,u)$ 行列式分层 + 相对 Grassmannian 的开子簇；条件性分量推论；不给出分量数上界（专家 56 号建议的“先证明的两条一般定理”）；
+   **严格 $c=2$**（[attempts/143](augmentation_family/attempts/143_c2_rigorous_parameterization.md)）：六层精确参数空间（链提升、$\operatorname{rank}[v,Av,A^2v]=3$）、互斥穷尽、非空条件、$O(n^3)$ 判定算法（M2；算法未实现）；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
