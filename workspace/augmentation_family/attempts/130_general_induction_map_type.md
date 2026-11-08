@@ -111,6 +111,9 @@ $$\tau(V)=\big(t,\ \dim A(W),\ \dim(A(W)\cap W),\ \operatorname{rank}(A|_W),\
 ## 状态
 
 * 反例：**[已证-纸面]**。
+* **反例 Lean 内核**：`counterexample_t1`、`counterexample_no_invariant_line`
+  （`workspace/augmentation_family/lean/CounterKernel.lean`）编译通过，axioms 干净；
+  用 $J_3(0)$、$V=\langle e_1,e_2\rangle$ 机器检查“$t=1$ 但无不变线”。
 * 型框架：**[草稿，M2]**。
 * 一般归纳命题：**[草稿，M2]**（未逐型证明）。
 * 未做：型分类、分量数显式函数、实例验证。
