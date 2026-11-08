@@ -203,6 +203,7 @@
 | WP2-187 | $c=2$、$q=3$、被迫平面情形：可行性判据与 16/21 不可行 | [workspace/augmentation_family/attempts/165_c2_forced_plane_criterion.md](workspace/augmentation_family/attempts/165_c2_forced_plane_criterion.md) | 完成（M2 + 精确秩计算）| $V=W_L$、$\operatorname{Ann}(V)=\langle h_0,u_1\rangle$；底部行 $h_i=a_ih_0+b_iu_1$；$b_i$ 被可容许方程强制为 0 $\iff$ $e_b\in\mathrm{rowspace}(\mathrm{Des}_i)$；两行都强制 ⇒ $H$ 秩 1 $<\omega$ ⇒ 不可行；seeds 16/21 不可行，seed10 可行（已有见证）|
 | WP2-188 | $c=2$、$q=3$ 的一般可行性算法（$W_L$ 枚举 + $b$-判据 + 搜索）| [workspace/augmentation_family/attempts/166_c2_general_algorithm.md](workspace/augmentation_family/attempts/166_c2_general_algorithm.md) | 完成（M2 + 工具）| 在 $\operatorname{Gr}(2,W_L)$ 上枚举 $V$；对每个 $V$ 判 $b$ 是否强制 0；未被强制 ⇒ 秩 2 $H$ + 空空间搜索 + 七条检查；seeds 10 可行、16/21 不可行；$\dim W_L>2$ 未测 |
 | WP2-189 | $\dim W_L=c+1$ 的存在性判据（$\lambda_0$ 处秩条件）| [workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md](workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md) | 完成（M2）| $\dim W_L=3\iff L_0N$ 是特征向量（$\lambda_0$）；必要条件 $d_C\ge1$、$W_\Gamma\ne0$、$P_1\notin W_\Gamma$；充分条件同；构造化为解线性方程；实例未构造 |
+| WP2-190 | $\dim W_L=3$ 的可行实例（$n=6$）| [workspace/augmentation_family/attempts/168_dimWL3_witness.md](workspace/augmentation_family/attempts/168_dimWL3_witness.md) | 完成（精确验证 1/1）| 构造 $n=6,p=1,k=4,q=3,\dim W_L=3$ 的 $(A,C,L_0,L)$；$L$ 通过七条检查（$\operatorname{rank}[C;L]=4$、(5a)(5b)）；验证 167 判据可实现、166 的枚举分支非空 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

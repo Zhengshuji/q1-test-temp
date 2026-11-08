@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **168 $\dim W_L=3$ 可行实例**：$n=6,p=1,k=4,q=3$，$L$ 通过七条检查（精确验证 1/1）；167 判据可实现，166 枚举分支非空。
 > **167 $\dim W_L=3$ 存在性判据**：$L_0N$ 特征向量（$\lambda_0$）；必要 $d_C\ge1$、$W_\Gamma\ne0$、$P_1\notin W_\Gamma$；构造化为线性方程；实例未构造。
 > **166 $c=2,q=3$ 一般算法**：$W_L$ 枚举 + $b$-强制判据 + 空空间搜索；工具 `c2_q3_algorithm.py`；seeds 10 可行、16/21 不可行；$\dim W_L>2$ 未测。
 > **165 $c=2,q=3$ 被迫平面判据**：$b_i$ 是否被可容许方程强制为 0 的秩判定；**seeds 16/21 的 $q=3$ 不可行**（结构性，非好 locus 稀有），seed10 可行（见证）；一般 $\dim W_L>c$ 待枚举。
