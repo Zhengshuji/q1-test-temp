@@ -52,6 +52,8 @@
 > **$k=3$ 一般线性性已撤回**（attempts/115，专家 53 号反例）；112 表是逐实例数据。
 > **lifting 引理**（attempts/114）：$\operatorname{rank}[L_0;R]=q\iff\operatorname{rank}(\pi R)=m$；存在 $\iff$ 符号秩 $m$；开稠密。
 > **$e>0$ 首例**（attempts/116）：$d=1$ 混合稳健；$d=2$ 全坏仅 $U_0=0$；$U_0\ne0$ 时可好 + lift。
+> **$d=2,e=1$ 判据**（attempts/117）：$V_0Z_2=0$（$\iff U_0Z_1=0$）$\Rightarrow$ 全坏（已证）；
+> $V_0Z_2\ne0\Rightarrow$ 好（3 实例，猜想）；$U_0=0$ 假设加细为 $V_0Z_2=0$。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

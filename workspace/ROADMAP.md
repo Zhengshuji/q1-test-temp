@@ -93,6 +93,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **修正版定理**（[attempts/113](augmentation_family/attempts/113_projective_theorem_corrected.md)）：$\widetilde E_S$、lifted incidence（含 $R$）、determinantal 分层；
    **lifting**（[attempts/114](augmentation_family/attempts/114_lifting_lemma.md)）：符号秩判据；**$k=3$ 秩层**（[attempts/115](augmentation_family/attempts/115_k3_component_decomposition.md)）：一般线性性**撤回**（专家 53 反例），112 表为逐实例数据；
    **$e>0$**（[attempts/116](augmentation_family/attempts/116_k3_e_positive.md)）：$d=1$ 混合稳健；$d=2$ 全坏仅 $U_0=0$；
+   **$d=2,e=1$ 判据**（[attempts/117](augmentation_family/attempts/117_d2_e1_v0z2_criterion.md)）：$V_0Z_2=0\Rightarrow$ 全坏；反方向 3 实例；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
