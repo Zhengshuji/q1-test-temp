@@ -21,6 +21,8 @@ $m=q-r$，$N=N_K$，$M=AN_K$，$E=U_0=L_0N$，$F_0=V_0=L_0AN$，$e=\dim E$。目
 > \operatorname{row}(RN)\subseteq S,\ \operatorname{row}(RAN)\subseteq S,\ 
 > \operatorname{row}(L_0N;RN)=S,\ \operatorname{rank}[L_0;R]=q\}.$$
 > 它等价于 $\operatorname{rank}H=\omega$、$\ker H\subseteq\ker H_A$、$\operatorname{row}H=S$、$\operatorname{rank}[L_0;R]=q$。
+> 块分解要写对：$Z=(A_W;B_\perp)$，$A_W\in\mathbb C^{\omega\times\omega}$、$B_\perp\in\mathbb C^{(q-\omega)\times\omega}$，
+> bad $\iff\exists0\ne y\in\ker B_\perp,\ A_Wy\in\mathbb Cy$。
 > 在压缩层，admissibility 是
 > $$E+F_0\subseteq S,\qquad \widetilde E_S+X_S=\mathbb C^\omega\ 
 > \Big(\iff e+\dim X_S-\dim(\widetilde E_S\cap X_S)=\omega\Big),\qquad m\ge\omega-e.$$

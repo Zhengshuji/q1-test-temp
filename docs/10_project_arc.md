@@ -14,7 +14,7 @@ q1
  └─ 固定 q ── 对 ω 取并（层 ≠ 阶）
       └─ 固定 ω: rank H=ω, ker H ⊆ ker H_A
            ├─ (5a) ←→ LA=ΛL+G0C+G1CA ←→ ker T（自由/约束）
-           ├─ (5b) ←→ 块判据 bad ⇔ ∃y∈ker B, Ay∈Cy
+           ├─ (5b) ←→ 块判据 bad ⇔ ∃y∈ker B_⊥, A_W y∈Cy
            │        ├─ q=ω+1: det[w,Aw]
            │        ├─ k=ω: RP（两组合 + 抽样）
            │        └─ 自由区: 法秩 ρ 的四情形
@@ -75,10 +75,11 @@ $$\ker H\subseteq\ker H_A .$$
 
 $$Z:W=\operatorname{im}H\longrightarrow\mathbb C^q,\qquad Z(Hx)=H_Ax$$
 
-是良定义的。选 $\mathbb C^q=W\oplus W'$，写 $Z=(A;B)$（$B$ 是底下 $\omega$ 行），得到
-**块判据**（[B.24](../proof/B.24/README.md)）：
+是良定义的。选 $\mathbb C^q=W\oplus W'$，写
+$$Z=(A_W;B_\perp),\qquad A_W\in\mathbb C^{\omega\times\omega},\quad B_\perp\in\mathbb C^{(q-\omega)\times\omega},$$
+得到**块判据**（[B.24](../proof/B.24/README.md)）：
 
-$$\boxed{\text{bad}\iff\exists\,0\ne y\in\ker B,\ Ay\in\mathbb C y .}$$
+$$\boxed{\text{bad}\iff\exists\,0\ne y\in\ker B_\perp,\ A_Wy\in\mathbb C y .}$$
 
 用一句话说：**$(5a)$ 是"定义域"条件，$(5b)$ 是"$Z$ 在 $W$ 上没有部分特征向量"**。
 这一步把秩条件、特征值、行列式串成了一条线。
