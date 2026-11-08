@@ -90,6 +90,8 @@
 > **55 裁决**（attempts/134）：精确纤维是 $\operatorname{rank}(V\to K/V)=c-t$（不是 $A(V)\cap V=B$）；
 > 型改用 Kronecker（Jordan 型无定义）；$c=2$ 的 $\mathbb P\times\mathbb P$、链纤维、$\operatorname{rank}[v,Av,A^2v]=3$；
 > $c=3$ 的秩条件；**型控制降为猜想**。下一步：精确纤维 → $c=2$ 重写 → $c=3$ → Kronecker → 论文（型控制标猜想）。
+> **55 Step 1–5 已做**（attempts/135–139）：精确纤维、$c=2$ 重写、$c=3$ 重写、Kronecker 表示、型控制猜想。
+> **Lean**：内核 1（rank inequality）已过；lifting 秩公式 WIP（comap/finrank 类型不匹配）。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
