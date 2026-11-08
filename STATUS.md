@@ -50,6 +50,8 @@
 > **分层表**（attempts/112）：$d=1$ 例外层好 + lift、开层全坏；$d=2$ 可容许层全坏，$\dim X_S=1$ 层被 (4.2) 排除。
 > **投影定理修正版**（attempts/113）：底空间 $\mathbb P((E+F_0)^\perp)$、admissibility (4.2)、总 incidence 空间；
 > 分量分解仍作为算法假设。
+> **lifting 引理**（attempts/114）：$\operatorname{rank}[L_0;R]=q\iff\operatorname{rank}(\pi R)=m$；存在 $\iff$ 符号秩 $m$；开稠密。
+> **$k=3$ 分量分解**（attempts/115）：秩层 $=$ 不可约分量（$e=0$）；112 表 $=$ 分量表。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
