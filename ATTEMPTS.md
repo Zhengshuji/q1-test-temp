@@ -122,6 +122,7 @@
 | WP2-106 | 最窄中间层 $r_1=p+2$（$\rho=2$）：$\delta=1$ 全可行、阶差 $\le2$ | [workspace/augmentation_family/attempts/97_narrow_intermediate.md](workspace/augmentation_family/attempts/97_narrow_intermediate.md) | 完成（统计）| 745 实例：$\delta=2$ 层 0/742（B.22）、$\delta=1$ 层 **745/745 可行**、$q_{\min}-q_0\in\{0,1,2\}$（3/543/199）、**$q_{\min}<n-p$ 745/745**；与 $\rho\le1$ 的 B.32（终端唯一）形成二分 |
 | WP2-107 | 落实专家 §5.3/§8.2：两阶段流程（可靠、省 44%）+ $\Delta$ 剖面与阶差 | [workspace/augmentation_family/attempts/98_two_stage.md](workspace/augmentation_family/attempts/98_two_stage.md) | 完成（实验）| 599 实例、3400 候选：筛后谱检验 1905（**56.0%**）；**筛掉的候选 0 个可行**（B.31 无反例）；$\rho=2$ 时剖面 $(2,2)$ 阶差恒 1（766 例）、$(2,2,1)$ 阶差 1/2（733 例，均 1.50）；修了剖面脚本的堆叠 bug |
 | WP2-108 | $q=\omega+1,\omega=2$：同一 $S$ 一好一坏 + 可达块分类 | [workspace/augmentation_family/attempts/100_q_omega_plus_1_w2.md](workspace/augmentation_family/attempts/100_q_omega_plus_1_w2.md) | 完成（反例 + 判定策略；专家 49 号确认同 $S$ 例）| 自由区 $n=9$：**同一个 $H$（同一个 $S$）**上 good/bad 两见证，两条 $L$ 均过七条检查；约束区 $n=5$：200 个测试点全坏（**猜想**）；点态判据 $\det[w,Aw]=0$（$B\ne0$；$B=0$ 恒坏）；兼容机制分类（非可行性分类）|
+| WP2-109 | $k=\omega$ 的 RP 上界（有理输入）| [workspace/augmentation_family/attempts/101_rp_k_omega.md](workspace/augmentation_family/attempts/101_rp_k_omega.md) | 完成（M2；Smith 步引用）| 定理：$\mathrm{DEC}_{k=\omega}(q)\in\mathbf{RP}$（**非 ZPP**）；引理 4（两个常系数组合）+ 引理 5（结式次数 $\le2k^2$）+ 抽样；机器核验 39/39 一致、不可行 20/20 坏、可行 15/19 好 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
