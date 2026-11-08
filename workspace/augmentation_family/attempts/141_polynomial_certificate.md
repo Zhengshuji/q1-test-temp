@@ -44,6 +44,18 @@
    则对每个 $\lambda$，$P(\lambda)Y(\lambda)P(\lambda)=P(\lambda)$（经典的“子式 Bezout 广义逆”公式）。
 5. 次数：$\deg(b_I\operatorname{adj})\le(\omega-1)+(\omega-1)=2\omega-2$。$\square$
 
+## Bézout 次数引理（专家 56 号给出的精确版本）
+
+设 $p_1,\dots,p_s$ 是 $P$ 的非零 $\omega$-子式，$\gcd(p_1,\dots,p_s)=1$，$d=\deg p_1\le\omega$。
+在商环 $\mathbb C[\lambda]/(p_1)$ 中，$p_2,\dots,p_s$ 生成单位理想，故存在
+$b_2,\dots,b_s$（可取 $\deg b_j<d$）使
+$$\sum_{j=2}^s b_jp_j\equiv1\pmod{p_1}.$$
+于是
+$$b_1=\frac{1-\sum_{j=2}^s b_jp_j}{p_1}$$
+是多项式，且分子次数 $\le(d-1)+d=2d-1$，故 $\deg b_1\le d-1$。所以
+$$\boxed{\deg b_j<d\le\omega}$$
+（这是“多个生成元时次数仍有界”的关键；不能只说“扩展欧几里得给次数界”。）
+
 ## 进展
 
 * 证书的构造（Smith 形 + 子式 Bezout）已写出；次数界 $2\omega-2$ 与专家一致。
@@ -59,7 +71,7 @@
 ## 放弃原因
 
 * Lean 化未做（多项式矩阵、子式、Bezout 的 Mathlib 支持有限）。
-* 次数界的最后 1 次优化（$2\omega-1\to2\omega-2$）只给了论证，未逐项核。
+* 次数界由专家 56 号的 Bézout 引理补全（$\deg b_j<d\le\omega$，$\deg\operatorname{adj}\le\omega-1$，合计 $2\omega-2$）；已逐项写出。
 
 ## 残留价值
 
