@@ -11,7 +11,19 @@
 * `kerEquiv := LinearEquiv.ofBijective (psiK S hrel) ⟨psi_inj, psiK_surj⟩`；
 * `rank_identity`：秩-零化度 + `kerEquiv.finrank_eq` + `finrank (ℂ×ℂ)=2`。
 
-## 失败点（编译错误）
+## 第二轮尝试的新发现（2026-11-08）
+
+* `LinearEquiv.ofBijective` 是给**半线性映射** `M →ₛₗ[σ₁₂] M₂` 用的；直接传 `LinearMap` 会报参数形状错。
+  需要显式给 `σ₁₂ = RingHom.id ℂ`、`σ₂₁ = RingHom.id ℂ` 与两个 `RingHomInvPair` 实例，
+  或改用 `LinearEquiv.mk`（toFun/invFun + 左右逆）。
+* `finrank_prod`（root 名，非 `Module.finrank_prod`）与 `finrank_self` 的 `rw` 在
+  `finrank ℂ (ℂ × ℂ)` 上没找到模式；可能需要 `show`/`change` 或 `Module.finrank_prod` 的命名空间版本。
+  该行的 `synthInstanceFailed` 指向 `[Free ℂ ℂ] [Module.Finite ℂ ℂ]` 的实例搜索。
+* `hle2` 的 `rw [finrank_top, hone]` 同样没匹配。
+* `rfl` 收尾仍报 “No goals to be solved”——说明 `rw [show psi S u = ... , ha, hb]` 已关闭目标，
+  该 `rfl` 应删除。
+
+## 失败点（首轮编译错误）
 
 1. `LinearEquiv.ofBijective` 的参数形状不对（`Application type mismatch`）；
    需查确切签名（可能要求 `LinearMap` 与 `Function.Bijective` 分开传）。
