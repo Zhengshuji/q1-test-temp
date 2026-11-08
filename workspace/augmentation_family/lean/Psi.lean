@@ -7,8 +7,11 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 
 open Module
 
-variable {U W X : Type*} [AddCommGroup U] [Module Complex U]
-  [AddCommGroup W] [Module Complex W] [AddCommGroup X] [Module Complex X]
+lemma finrank_complex_pair : finrank Complex (Complex × Complex) = 2 := by simp
+
+variable {U W X : Type*} [AddCommGroup U] [Module Complex U] [FiniteDimensional Complex U]
+  [AddCommGroup W] [Module Complex W] [FiniteDimensional Complex W]
+  [AddCommGroup X] [Module Complex X] [FiniteDimensional Complex X]
 
 /-- Coefficient uniqueness on the line `span {σ}`. -/
 theorem coeff_unique (σ : W) (hσ : σ ≠ 0) {x : W}
@@ -26,8 +29,9 @@ theorem coeff_unique (σ : W) (hσ : σ ≠ 0) {x : W}
   exact sub_eq_zero.mp hba
 
 /-- The data of the hyperplane rank identity. -/
-structure Setup (U W X : Type*) [AddCommGroup U] [Module Complex U]
-    [AddCommGroup W] [Module Complex W] [AddCommGroup X] [Module Complex X] where
+structure Setup (U W X : Type*) [AddCommGroup U] [Module Complex U] [FiniteDimensional Complex U]
+    [AddCommGroup W] [Module Complex W] [FiniteDimensional Complex W]
+    [AddCommGroup X] [Module Complex X] [FiniteDimensional Complex X] where
   N : W →ₗ[Complex] X
   A : X →ₗ[Complex] X
   Z1 : U →ₗ[Complex] W
@@ -37,8 +41,9 @@ structure Setup (U W X : Type*) [AddCommGroup U] [Module Complex U]
 
 namespace Setup
 
-variable {U W X : Type*} [AddCommGroup U] [Module Complex U]
-  [AddCommGroup W] [Module Complex W] [AddCommGroup X] [Module Complex X]
+variable {U W X : Type*} [AddCommGroup U] [Module Complex U] [FiniteDimensional Complex U]
+  [AddCommGroup W] [Module Complex W] [FiniteDimensional Complex W]
+  [AddCommGroup X] [Module Complex X] [FiniteDimensional Complex X]
 variable (S : Setup U W X)
 
 def q : W →ₗ[Complex] (W ⧸ Submodule.span Complex {S.σ}) := Submodule.mkQ _
@@ -142,5 +147,84 @@ noncomputable def psiK (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0) :
   toFun u := ⟨psi S u, psi_mem S hrel u⟩
   map_add' u w := by apply Subtype.ext; simp [psi]
   map_smul' c u := by apply Subtype.ext; simp [psi]
+
+/-- Surjectivity onto `ker (pairMap)`: every `z` killed by `pairMap` is `psi u`. -/
+lemma psi_surj (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
+    (hkerT : LinearMap.ker (T S) = LinearMap.range (LinearMap.prod S.Z1 S.Z2)) :
+    ∀ z : Complex × Complex, pairMap S z = 0 → ∃ u : K S, psi S u = z := by
+  intro z hz
+  set ca := z.1
+  set cb := z.2
+  have hz' : pairMap S (ca, cb) = 0 := by
+    rwa [show z = (ca, cb) from by ext <;> rfl] at hz
+  have hT0 : T S (ca • S.σ, cb • S.σ) = 0 := by
+    have hcomp : T S (ca • S.σ, cb • S.σ) = ca • (S.N S.σ) + cb • (S.A (S.N S.σ)) := by
+      simp [T, map_smul]
+    rw [hcomp]
+    simpa [pairMap] using hz'
+  have hmem : (ca • S.σ, cb • S.σ) ∈ LinearMap.range (LinearMap.prod S.Z1 S.Z2) := by
+    rw [← hkerT]
+    exact hT0
+  obtain ⟨u0, hu0⟩ := hmem
+  have hZ1 : S.Z1 u0 = ca • S.σ := by
+    have := congrArg Prod.fst hu0
+    simpa [LinearMap.prod_apply] using this
+  have hZ2 : S.Z2 u0 = cb • S.σ := by
+    have := congrArg Prod.snd hu0
+    simpa [LinearMap.prod_apply] using this
+  have hqσ : (q S) S.σ = 0 := by
+    rw [q, Submodule.mkQ_apply]
+    exact (Submodule.Quotient.mk_eq_zero (Submodule.span Complex {S.σ})).mpr
+      (Submodule.subset_span (Set.mem_singleton_iff.mpr rfl))
+  have hP0 : (P S) u0 = 0 := by
+    show (q S) (S.Z1 u0) = 0
+    rw [hZ1, map_smul, hqσ, smul_zero]
+  have hQ0 : (Q S) u0 = 0 := by
+    show (q S) (S.Z2 u0) = 0
+    rw [hZ2, map_smul, hqσ, smul_zero]
+  have hmemK : u0 ∈ K S := by
+    show u0 ∈ LinearMap.ker (LinearMap.prod (P S) (Q S))
+    rw [LinearMap.mem_ker]
+    exact Prod.ext hP0 hQ0
+  let u : K S := ⟨u0, hmemK⟩
+  refine ⟨u, ?_⟩
+  have ha : a S u = ca := by
+    have h : a S u • S.σ = ca • S.σ := by rw [← a_spec S u, hZ1]
+    have hzero : (a S u - ca) • S.σ = 0 := by rw [sub_smul, h, sub_self]
+    have : a S u - ca = 0 := by
+      rcases smul_eq_zero.mp hzero with h' | h'
+      · exact h'
+      · exact absurd h' S.hσ
+    exact sub_eq_zero.mp this
+  have hb : b S u = cb := by
+    have h : b S u • S.σ = cb • S.σ := by rw [← b_spec S u, hZ2]
+    have hzero : (b S u - cb) • S.σ = 0 := by rw [sub_smul, h, sub_self]
+    have : b S u - cb = 0 := by
+      rcases smul_eq_zero.mp hzero with h' | h'
+      · exact h'
+      · exact absurd h' S.hσ
+    exact sub_eq_zero.mp this
+  rw [show psi S u = (a S u, b S u) from rfl, ha, hb]
+
+/-- The range of `psi` is exactly `ker (pairMap)`. -/
+lemma range_psi (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
+    (hkerT : LinearMap.ker (T S) = LinearMap.range (LinearMap.prod S.Z1 S.Z2)) :
+    LinearMap.range (psi S) = LinearMap.ker (pairMap S) := by
+  apply le_antisymm
+  · rintro x ⟨u, rfl⟩
+    exact psi_mem S hrel u
+  · intro z hz
+    obtain ⟨u, hu⟩ := psi_surj S hrel hkerT z hz
+    exact ⟨u, hu⟩
+
+/-- `dim ker (pairMap) = dim K`. -/
+lemma finrank_ker (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
+    (hZ2 : Function.Injective S.Z2)
+    (hkerT : LinearMap.ker (T S) = LinearMap.range (LinearMap.prod S.Z1 S.Z2)) :
+    finrank Complex (LinearMap.ker (pairMap S)) = finrank Complex (K S) := by
+  rw [← range_psi S hrel hkerT]
+  exact LinearMap.finrank_range_of_inj (psi_inj S hZ2)
+
+-- `rank_identity`: 待算术收尾（见 Psi4_WIP.md；其余 5c-4 部件已证）
 
 end Setup

@@ -34,6 +34,17 @@
 * `psi_inj`：`Z2` 单射 ⇒ `psi` 单射；
 * `psiK : K → ker (pairMap)`（核化）。
 
+## 5c-4 已证部分（2026-11-08）
+
+* `psi_surj`：`pairMap z = 0 ⇒ ∃ u, psi u = z`（用 `ker T = range (Z1,Z2)`）；
+* `range_psi`：`range (psi) = ker (pairMap)`（`le_antisymm`：`psi_mem` + `psi_surj`）；
+* `finrank_ker`：`finrank (ker pairMap) = finrank K`（范围相等 + `finrank_range_of_inj`）。
+
+**还差**：`rank_identity` 的算术收尾——`omega` 在
+`rank_prod + finrank K = δ`、`rank(pairMap) + finrank ker = 2`、`finrank K = finrank ker`
+下未能闭合（报 `c+d≥2` 的怪约束）。下一轮改用显式 `Nat` 引理
+（先证 `finrank ker = 2 - rank(pairMap)`，再 `rw`）。
+
 ## 还差一步（5c-4）
 
 1. $\psi$ 落到 $\ker[v,Av]$：由 `coeff_relation` 得 $a(u)N\sigma+b(u)AN\sigma=0$；
