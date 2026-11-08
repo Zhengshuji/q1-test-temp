@@ -8,6 +8,7 @@ Run: python tools/verification/stratum_solver_general.py
 """
 import sys
 import random
+import itertools
 sys.path.insert(0, '.')
 sys.path.insert(0, 'tools/verification')
 sys.path.insert(0, 'tools/exact_linalg')
@@ -67,12 +68,15 @@ def solve_general(A, C, L0, q, omega=None, seed=0, mode='random'):
                 row += [sum(F(Abase[rho0 + j][t]) * F(V[rv][t]) for t in range(k)) for j in range(omega - rho0)]
                 row += [sum(F(G[j][t]) * F(V[rv][t]) for t in range(k)) for j in range(m)]
                 rows.append(row)
-            is_forced = True
-            for z in range(omega - rho0):
-                eb = [F(0)] * (rho0 + (omega - rho0) + m)
-                eb[rho0 + z] = F(1)
-                if LQ.rank(rows + [eb]) > LQ.rank(rows):
-                    is_forced = False
+            if omega == rho0:
+                is_forced = False
+            else:
+                is_forced = True
+                for z in range(omega - rho0):
+                    eb = [F(0)] * (rho0 + (omega - rho0) + m)
+                    eb[rho0 + z] = F(1)
+                    if LQ.rank(rows + [eb]) > LQ.rank(rows):
+                        is_forced = False
             forced.append(is_forced)
             if is_forced:
                 sols.append(None)
@@ -84,21 +88,37 @@ def solve_general(A, C, L0, q, omega=None, seed=0, mode='random'):
                 sols.append(s)
         if not ok or all(forced):
             continue
-        for trial in range(200):
+        free_dims = [len(sols[i][1]) if sols[i] is not None else 0 for i in range(q - r)]
+        total_free = sum(free_dims)
+        if mode == 'grid' and total_free <= 6:
+            trials = list(itertools.product([-1, 0, 1], repeat=total_free))[:400]
+        elif mode == 'grid':
+            trials = [tuple(0 for _ in range(total_free))]
+            for i in range(total_free):
+                for sgn in (1, -1):
+                    tv = [0] * total_free; tv[i] = sgn; trials.append(tuple(tv))
+        else:
+            trials = [None] * 200
+        for trial in trials:
             coefs = []
+            idx = 0
             for i in range(q - r):
                 if sols[i] is None:
                     co = [F(0)] * (omega + m)
                 else:
                     co = [F(x) for x in sols[i][0]]
                     for z in range(len(sols[i][1])):
-                        rv = rng.randint(-2, 2)
+                        if mode == 'grid':
+                            rv = trial[idx]; idx += 1
+                        else:
+                            rv = rng.randint(-2, 2)
                         if rv:
                             co = [co[j] + F(rv) * F(sols[i][1][z][j]) for j in range(len(co))]
                 coefs.append(co)
-            Bmat = [[coefs[i][rho0 + j] for j in range(omega - rho0)] for i in range(q - r)]
-            if LQ.rank(Bmat) != omega - rho0:
-                continue
+            if omega - rho0 > 0:
+                Bmat = [[coefs[i][rho0 + j] for j in range(omega - rho0)] for i in range(q - r)]
+                if LQ.rank(Bmat) != omega - rho0:
+                    continue
             H = [row[:] for row in L0N]
             HA = [row[:] for row in L0AN]
             for co in coefs:
