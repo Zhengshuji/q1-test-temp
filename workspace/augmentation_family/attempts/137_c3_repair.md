@@ -5,6 +5,12 @@
 > 子型 B 需 $A^2v+V$ 与 $Aw+V$ 独立；$t=3$ 按初等因子分类。
 > 状态：**M2（纸面；表已按精确条件重写）**。
 
+## 更正（专家 56 号）
+
+所有商空间用环境状态空间 $\mathcal X$ 的商（$\mathcal X/V$、$\mathcal X/L$、$\mathcal X/U$、$\mathcal X/W$），
+不是 $K_0/\cdot$——除非 $A(K_0)\subseteq K_0$。集合条件（$V=U$、$Ab\notin V$、$Aw\notin V$ 等）不受影响；
+$\operatorname{Gr}(c-\dim U,K_0/U)$ 中的 $K_0/U$ 保留（$V\subseteq K_0$ 是参数空间）。
+
 ## 目标
 
 对 $c=3$、$V\in\operatorname{Gr}(3,K_0)$、$W=V\cap A^{-1}V$、$t=\dim W\in\{0,1,2,3\}$，
@@ -12,7 +18,7 @@
 
 ## 设想与理由
 
-* 135：纤维 $=\operatorname{Gr}(3-\dim U,K_0/U)$ 中满足 $\operatorname{rank}(V\to K/V)=3-t$ 的开子集。
+* 135：纤维 $=\operatorname{Gr}(3-\dim U,K_0/U)$ 中满足 $\operatorname{rank}(V\to \mathcal X/V)=3-t$ 的开子集。
 * $t=0$：秩 3；$t=3$：$V$ 不变（$A|_V$ 自同态，初等因子）。
 * $t=1$：$U=L+AL$，分 $AL\subseteq L$ / $AL\not\subseteq L$。
 * $t=2$：$U=W+A(W)$，$\dim U=2$ 或 $3$；分 $A(W)\subseteq W$ / 不。
@@ -25,14 +31,14 @@ $U=0$；条件是 $\operatorname{rank}\overline A_V=3$，即 $V\cap A^{-1}V=0$�
 
 ### $t=1$：$W=L=\mathbb Cv$，$L\subseteq D$
 
-**子型 A：$AL\subseteq L$**。$U=L$；$V/L$ 是 $K_0/L$ 中的 2-平面，记 $U'=V/L$；精确条件是
+**子型 A：$AL\subseteq L$**。$U=L$；$V/L$ 是 $\mathcal X/L$ 中的 2-平面（$V\subseteq K_0\subseteq\mathcal X$），记 $U'=V/L$；精确条件是
 $$\boxed{U'\cap\bar A^{-1}U'=0}$$
-（等价于 $\bar A_{U'}:U'\to(K_0/L)/U'$ 秩 2）。这是 $\operatorname{Gr}(2,K_0/L)$ 中的开集。
+（等价于 $\bar A_{U'}:U'\to(\mathcal X/L)/U'$ 秩 2）。这是 $\operatorname{Gr}(2,\mathcal X/L)$ 中的开集（限制在 $K_0/L$ 上）。
 注意“$U'$ 不含 $\bar A$-不变线”**太弱**：可以有 $u\in U'$、$\bar Au\in U'$ 但 $u$ 不在不变线上。
 
 **子型 B：$AL\not\subseteq L$**。$U=L+AL$ 是 2 维；$V=U+\langle w\rangle$；精确条件是
-$$\boxed{A^2v+V\ \text{与}\ Aw+V\ \text{在}\ K_0/V\ \text{中线性独立}}$$
-（等价于 $\overline A_V:V/L\to K_0/V$ 秩 2）。这是 $K_0/U$ 的线空间中的开集。
+$$\boxed{A^2v+V\ \text{与}\ Aw+V\ \text{在}\ \mathcal X/V\ \text{中线性独立}}$$
+（等价于 $\overline A_V:V/L\to \mathcal X/V$ 秩 2）。这是 $\mathcal X/U$ 的线空间中的开集。
 “$A^2v\notin V$”只是必要。
 
 ### $t=2$：$W$ 2 维，$U=W+A(W)$
@@ -42,7 +48,7 @@ $$\boxed{A^2v+V\ \text{与}\ Aw+V\ \text{在}\ K_0/V\ \text{中线性独立}}$$
 
 **$\dim U=2$**：$A(W)\subseteq W$（$B\subseteq W$）；$V=W+\langle w\rangle$；精确条件是
 $$Aw\notin V$$
-（$\operatorname{rank}\overline A_V=1$），是 $K_0/W$ 的线空间中的开集。
+（$\operatorname{rank}\overline A_V=1$），是 $\mathcal X/W$ 的线空间中的开集。
 分界是 $A(W)\subseteq W$ vs $A(W)\not\subseteq W$，**不是** $A(W)=W$。
 
 ### $t=3$：不变 3-子空间

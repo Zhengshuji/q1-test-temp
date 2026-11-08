@@ -4,6 +4,12 @@
 > $V\cap A^{-1}V=W$ 的**极大秩**形式。这是后续 $c=2/c=3$ 重写的基础。
 > 状态：**M2（纸面证明；总层分量行为未证）**。
 
+## 更正（专家 56 号）
+
+商空间应为环境状态空间 $\mathcal X/V$（$A$ 在其上有定义），不是 $K_0/V$——除非 $A(K_0)\subseteq K_0$。
+$\Phi_V:V\to\mathcal X/V$、$v\mapsto Av+V$ 恒有定义，$\ker\Phi_V=V\cap A^{-1}V$，故
+$\operatorname{rank}\Phi_V=c-\dim W$；纤维的开性不变。下文已按 $\mathcal X/V$ 改写。
+
 ## 目标
 
 设 $c\ge1$、$V\in\operatorname{Gr}(c,K_0)$、$W=V\cap A^{-1}V$、$t=\dim W$、
@@ -12,14 +18,14 @@ $B=A(W)$、$U=W+B$。证明：
 > **精确纤维定理**：固定 $W$（$W\subseteq D=K_0\cap A^{-1}K_0$、$\dim W=t$、$U=W+A(W)\subseteq K_0$），
 > 映射 $V\mapsto V\cap A^{-1}V$ 在 $W$ 上的纤维是
 > $$\boxed{\mathcal F_W=\big\{V\in\operatorname{Gr}(c,K_0):\ U\subseteq V,\ 
-> \operatorname{rank}(V\to K/V)=c-t\big\},}$$
-> 其中 $V\to K/V$ 由 $A$ 诱导（$v\mapsto Av+V$）。它是
+> \operatorname{rank}(V\to \mathcal X/V)=c-t\big\},}$$
+> 其中 $V\to \mathcal X/V$ 由 $A$ 诱导（$v\mapsto Av+V$）。它是
 > $$\operatorname{Gr}\big(c-\dim U,\ K_0/U\big)$$
 > 的**开子集**（极大秩条件）；非空即不可约。
 
 ## 设想与理由
 
-* $W=V\cap A^{-1}V=\ker(\overline A_V)$，$\overline A_V:V\to K/V$，$\overline A_V(v)=Av+V$。
+* $W=V\cap A^{-1}V=\ker(\overline A_V)$，$\overline A_V:V\to \mathcal X/V$，$\overline A_V(v)=Av+V$。
 * 故 $V\cap A^{-1}V=W\iff\ker\overline A_V=W\iff\operatorname{rank}\overline A_V=c-t$。
 * $U=W+A(W)\subseteq V$ 是必要的：$W\subseteq V$、$A(W)\subseteq V$。
 * 在 $\operatorname{Gr}(c-\dim U,K_0/U)$ 上，$\operatorname{rank}\overline A_V=c-t$ 是**极大秩开条件**。
@@ -53,7 +59,7 @@ $\operatorname{rank}\overline A_V=c-t$ 是“某个 $(c-t)$-子式非零”，�
 
 ## 最终结论
 
-* 纤维 = 开 Grassmannian；条件是 $\operatorname{rank}(V\to K/V)=c-t$。
+* 纤维 = 开 Grassmannian；条件是 $\operatorname{rank}(V\to \mathcal X/V)=c-t$。
 * 这是 $c=2/c=3$ 重写与 Kronecker 表述的基础。
 * 总层的分量行为仍是开放问题（型控制猜想）。
 

@@ -5,6 +5,7 @@
 > **整理（2026-11-08）**：证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 >
 > > **专家 Step 1–6 完成**（2026-11-08）：1 精确纤维（135）；2 $c=2$ 重写（136）；3 $c=3$ 重写（137）；4 Kronecker 表示（138）；5 型控制猜想（139）；6 Lean 优先级 1–5 全过（122、114、130、BlockKernel/BlockIff/Splitting、RankQKernel/RankQFormula/Psi），优先级 6 纸面（141）+ 常数矩阵内核（CertKernel），多项式 Lean 留作未来。Step 7（论文）按用户要求不写。
+> **56 号已复核**（2026-11-08）：纤维商更正为环境 $\mathcal X/V$（135/136/137 已改）；$c=2/c=3$ 降级为结构框架（需精确参数空间）；证书加 Bezout 次数引理；优先谱归约/证书/修正纤维/严格 $c=2$；并行证 **142 的有限 $(t,u)$ 分层 + 相对 Grassmannian**；实点单列；型控制猜想不再作为近期中心。
 
 ## 主线问题
 > **$q1$**：给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足 $(5a),(5b)$；问其判定复杂度是否 NP-hard。

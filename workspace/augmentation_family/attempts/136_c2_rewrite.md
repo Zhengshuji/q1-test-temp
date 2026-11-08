@@ -4,6 +4,11 @@
 > $t=2$ 的参数空间、Jordan 链纤维维数、$t=1$ 子型 B 的非空条件。
 > 状态：**M2（纸面；表已按精确条件重写）**。
 
+## 更正（专家 56 号）
+
+商空间用环境状态空间 $\mathcal X/V$（或 $\mathcal X/W$、$\mathcal X/U$），不是 $K/V$——除非 $A(K_0)\subseteq K_0$。
+下文已改；判据中的集合条件（如 $Aw\notin V$、$A^2v\notin\operatorname{span}\{v,Av\}$）不受影响。
+
 ## 目标
 
 对 $c=2$、$V\in\operatorname{Gr}(2,K_0)$、$W=V\cap A^{-1}V$、$t=\dim W\in\{0,1,2\}$，给出：
@@ -11,7 +16,7 @@
 
 ## 设想与理由
 
-* 135：$\mathcal F_W=\operatorname{Gr}(2-\dim U,K_0/U)$ 中满足 $\operatorname{rank}(V\to K/V)=2-t$ 的开子集。
+* 135：$\mathcal F_W=\operatorname{Gr}(2-\dim U,K_0/U)$ 中满足 $\operatorname{rank}(V\to \mathcal X/V)=2-t$ 的开子集。
 * $t=2$：$W=V$，$U=V$，纤维是点；分类由 $A|_V$ 的 Jordan 型。
 * $t=1$：$W=L$，$U=L+AL$；分 $AL\subseteq L$ 与 $AL\not\subseteq L$。
 * $t=0$：$W=0$，$U=0$，开条件 rank 2。
@@ -34,7 +39,7 @@ $$Ax\notin V=L+\langle x\rangle.$$
 **子型 B：$A(L)\not\subseteq L$**。$AL$ 是 $V$ 中的另一条线，故 $U=L+AL$ 是 2 维；
 $V=U$ 被决定。精确条件是 $\operatorname{rank}\overline A_V=0$（$t=1$、$c-t=1$？注意：
 $c=2$、$t=1$，条件是 $\operatorname{rank}=1$，而 $\dim V=2$、$\ker=W$ 一维；对 $V=U$，
-$\overline A_V:U\to K/U$ 的核应是 $L$，故秩 $=1$（$2-1$）。等价于
+$\overline A_V:U\to \mathcal X/U$ 的核应是 $L$，故秩 $=1$（$2-1$）。等价于
 $$A^2v\notin U=L+AL,$$
 即
 $$\boxed{\operatorname{rank}[v,Av,A^2v]=3.}$$
