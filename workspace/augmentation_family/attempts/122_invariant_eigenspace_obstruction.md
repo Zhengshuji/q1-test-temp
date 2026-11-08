@@ -77,3 +77,7 @@ $$\boxed{\dim\big(K\cap\ker(A-\lambda I)\big)\le k-\omega\qquad\forall\lambda.}$
 * 充分方向：**[已证-纸面，M2]**。
 * 必要条件：**[已证-纸面]**。
 * 充要：**[开放]**；精确判据是 generic gcd。
+* **[Lean 内核-独立编译]**：抽象秩不等式 `rank_lt_of_large_kernel`
+  （`workspace/augmentation_family/lean/RankKernel.lean`）；WSL 独立编译 exit 0；
+  `#print axioms` = `[propext, Classical.choice, Quot.sound]`。未加入 `lake build MyProof`
+  聚合图，故记 `[Lean 内核]` 而非 `[Lean]`。

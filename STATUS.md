@@ -85,6 +85,8 @@
 > 非不变型由 $W,A(W)$（或 $L,A(L)$）决定；分量界谱+秩型，$k$-无关。
 > **型控制定理**（attempts/133，草稿）：$\mathcal D_s$ 分量 $=$ $W$-型层 $X_\tau$ 上的 Grassmannian 丛；
 > $N(c)\le\sum_\tau N(t(\tau))$，有限、$k$-无关。
+> **Lean 内核**（attempts/122）：`rank_lt_of_large_kernel` 独立编译 exit 0，axioms 干净；未入 build graph。
+> **55 号送审件**已写（`workspace/for_expert/55_type_control_and_status.md`，待发送）：结果 + 更正 + 状态表 + 七问。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
