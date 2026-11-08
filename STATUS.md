@@ -26,6 +26,8 @@
 > 约束例的"整族全坏"是**猜想**。详见 [attempts/100](workspace/augmentation_family/attempts/100_q_omega_plus_1_w2.md)。
 > **Priority A（RP）**：$k=\omega$ 的 $\mathbf{RP}$ 上界已写出（**M2**；Smith 位复杂度为引用），
 > 见 [attempts/101](workspace/augmentation_family/attempts/101_rp_k_omega.md)。
+> **Priority B（自由区判据）**：$q=3,\omega=2$ 的充要判据已给出（**M2**；1200 例核验），
+> 只依赖 $(U_0,V_0,m)$ 与固定铅笔法秩 $\rho$，见 [attempts/102](workspace/augmentation_family/attempts/102_free_fibre_criterion.md)。
 >
 > ## 已判定容易 / 已解决的区域
 > * 固定 $R$：一元 gcd；
@@ -45,7 +47,7 @@
 > * 四道门全绿；Lean 293 声明 / 97 文件 / 216 条目。
 >
 > ## 下一步（按专家优先级）
-> 0. **专家 48 号答复指定的下一交付物**：$q=\omega+1,\ \omega=2$ 的完全分类 —— **已做**（结构归约 + 同 $S$ 一好一坏，见 `attempts/100`；专家 49 号确认同 $S$ 例为决定性）。下一步按专家 49 号 §7：**A** $k=\omega$ 的 RP 定理 —— **已写出（M2，Smith 步引用；`attempts/101`）** · **B** 自由区 $q=3,\omega=2$ 的充要判据（依赖 $(S,U_0,V_0,m)$；下一目标）· **C** 约束例"整族全坏"的证明。
+> 0. **专家 48 号答复指定的下一交付物**：$q=\omega+1,\ \omega=2$ 的完全分类 —— **已做**（结构归约 + 同 $S$ 一好一坏，见 `attempts/100`；专家 49 号确认同 $S$ 例为决定性）。下一步按专家 49 号 §7：**A** $k=\omega$ 的 RP 定理 —— **已写出（M2，Smith 步引用；`attempts/101`）** · **B** 自由区 $q=3,\omega=2$ 的充要判据 —— **已写出（M2；`attempts/102`）** · **C** 约束例"整族全坏"的证明（下一目标）。
 > 1. 修 $q=\omega+1$ 的探针（**按构造**压秩到 2，不采样）；
 > 2. 描述可容许轨迹的不可约分量（$k>\omega$）；
 > 3. 只有在找到"同一分量既好又坏"的反例后，才考虑硬度归约。
