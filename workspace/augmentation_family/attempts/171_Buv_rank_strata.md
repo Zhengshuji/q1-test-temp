@@ -66,6 +66,15 @@ $$N(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}
 
 **注意**：这是**压缩几何层**的界；实际 $L$ 的提升还要另加（专家 60 号 §5 的提醒）。
 
+## 精确验证（2026-11-08）
+
+`python tools/verification/buv_chart_check.py` 在 5 组 $(n,k,u)$（共 100 个随机有理 chart）上核对
+$$\operatorname{rank}F_A(X)=u-\dim(U\cap A^{-1}U):$$
+```
+PASS: rank F_A(X) = u - dim(U cap A^-1 U) on 100 random exact charts
+```
+（验证的是 chart 恒等式本身，不是 Bézout 界；Bézout 界仍为引用。）
+
 ## 进展
 
 * $B_{u,v}$ 的不可约性被反例否定；

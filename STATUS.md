@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **171/172 专家建议落实**：$B_{u,v}$ 二次 chart 恒等式精确验证 100/100；forced-plane 证书 3/3（16/21 $\alpha=(-1,0)$ 不可行；10 非强制+见证）。
 > **60 号已复核**（2026-11-08）：forced-plane 判据（齐次）确认；循环向量需补 $T^jx\in K_0$（已修 169）；$c=3$ 表需补 nilpotence 与 (2a) 的 $\dim(U\cap A^{-1}U)=2$，(2a)/(1b) **不自动不可约**；$B_{u,v}$ **不总不可约**（反例），但二次 chart + Bézout 界 $b_{u,v}\le\binom{k}{u}(2(u-v+1))^{u(k-u)}$；一般 $c$ 界 = $\sum s^{b(\lambda)}+\sum b_{u,v}$（压缩层）。
 > **170 $c=3$ 十一层清单**（Deliverable 3）：表格式定义/$(t,u)$/Jordan/参数/非空/不可约；互斥穷尽；可直接送审。
 > **169 不变层不可约性**：循环向量参数化（$T^cx=0,T^{c-1}x\ne0$ 充要），像不可约；$N_{\rm inv}(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}$ **恢复为分量界**（修复 161；专家 59 号两条反对被绕过）。
