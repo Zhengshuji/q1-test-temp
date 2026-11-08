@@ -76,6 +76,18 @@ $$\mathsf P_{\rm full}:\ \operatorname{rank}L=q,\ (5a),(5b).$$
   修复点：当 $\omega=\rho_0$ 时商维为 0，“每个底部行都被强制”是空真，旧代码据此跳过所有 $V$；
   现改为此时不要求非强制，直接解 $(c,g)$ 并（商条件空）继续。
 
+## 提升层（2026-11-08 补）
+
+`stratum_solver_general.py` 增加 `lift_data(A,C,L0,H,HA)`：
+- **可实现性**：每对 $(h_i,h_{A,i})$ 解 $g[N;AN]=(h_i,h_{A,i})$，不可解则该压缩对不可提升；
+- $d'_C=\dim E'_C=(\dim\operatorname{row}[C;CA]-\operatorname{rank}\Gamma)-\operatorname{rank}C$，
+  $\Gamma(g)=gAN$；
+- $\dim\ker Z_{\rm pair}=q-\operatorname{rank}\{(h_i,h_{A,i})\}$；
+- 判据：可实现且 $\dim\ker Z_{\rm pair}\le d'_C$。
+在谱检验之前调用；不满足则跳过该候选。
+
+测试：$r=1$ 回归（10 FOUND、16/21 none）与 $r=2$ 合成实例（FOUND）都通过。
+
 ## 进展
 
 * 约定分层（$\mathsf P_{\rm ind}$/$\mathsf P_{\rm full}$）明确；

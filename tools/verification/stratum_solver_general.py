@@ -20,6 +20,33 @@ from tools.verification.consistency_checks import check_candidate
 from tools.verification.stratum_solver import prepare, planes, gcd_minors
 
 
+
+def lift_data(A, C, L0, H, HA):
+    """Lift layer (expert 61, four-layer architecture).
+
+    Returns realizability of each pair (h_i, hA_i) = (gN, gAN), the dimension
+    d'_C = dim E'_C, and dim ker Z_pair; the pair-preserving criterion is
+    d'_C >= dim ker Z_pair (with all pairs realizable).
+    """
+    N, k, AN, L0N1, L0AN1, RD, G, n = prepare(A, C, L0)
+    q = len(H)
+    # realizability: solve g [N; AN] = (h, hA) for g in C^n
+    Des = [[N[t][j] for t in range(n)] for j in range(k)] + [[AN[t][j] for t in range(n)] for j in range(k)]
+    realizable = True
+    for i in range(q):
+        b = [H[i][j] for j in range(k)] + [HA[i][j] for j in range(k)]
+        if LQ.solve(Des, [[x] for x in b]) is None:
+            realizable = False
+    # d'_C = dim(ker g -> gAN on row[C;CA]) - rank C
+    m = len(RD)
+    Gam = [[sum(F(r[u]) * F(AN[u][t]) for u in range(n)) for t in range(k)] for r in RD]
+    dC = m - LQ.rank(Gam) - LQ.rank([r[:] for r in C])
+    # ker Z_pair: alpha in C^q with sum alpha_i (h_i,hA_i) = 0
+    pairs = [[H[i][j] for j in range(k)] + [HA[i][j] for j in range(k)] for i in range(q)]
+    kz = q - LQ.rank(pairs)
+    return {'realizable': realizable, 'dC': dC, 'kerZ': kz, 'ok': realizable and kz <= dC}
+
+
 def solve_general(A, C, L0, q, omega=None, seed=0, mode='random'):
     N, k, AN, L0N1, L0AN1, RD, G, n = prepare(A, C, L0)
     r = len(L0)
@@ -131,6 +158,9 @@ def solve_general(A, C, L0, q, omega=None, seed=0, mode='random'):
             if LQ.rank(H) != omega:
                 continue
             if any(sum(HA[i][t] * V[j][t] for t in range(k)) != 0 for i in range(q) for j in range(c)):
+                continue
+            ld = lift_data(A, C, L0, H, HA)
+            if not ld['ok']:
                 continue
             P = [[(-HA[i][t], H[i][t]) for t in range(k)] for i in range(q)]
             g = gcd_minors(P, q, k, omega)
