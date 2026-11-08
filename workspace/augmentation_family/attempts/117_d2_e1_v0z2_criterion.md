@@ -1,81 +1,70 @@
-# $d=2,e=1$：全坏的真正条件是 $V_0Z_2=0$（$U_0Z_1=0$）
+# $d=2,e=1$：更正——正确的充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$
 
-> 2026-11-08。解释 116 的边界：753 全坏、1081/1327/1491 好——差别在 $V_0Z_2$。
-> 证明"$V_0Z_2=0\Rightarrow$ 全坏"；反方向（$V_0Z_2\ne0\Rightarrow$ 好）在三个实例上验证，
-> 作为猜想。这把受限全坏定理的 $U_0=0$ 假设**加细**为 $V_0Z_2=0$。
+> 2026-11-08。**更正 117**：原稿断言“$V_0Z_2=0\Rightarrow$ 全坏”，证明里用了
+> “兼容 $y_i\in\ker Z_2$”——这是**错的**。兼容条件是 $y_iZ_2=-x_iZ_1$，一般非零。
+> 正确的充分条件与证明如下。状态：117 的充分方向 **[撤回]**；新充分条件 **[已证-纸面]**。
 
 ## 目标
 
-对 $k=3,q=3,\omega=2,d=2$（故 $\operatorname{rank}Z_2=2$，$\ker Z_2=\operatorname{span}\{\ell\}$ 一维），
-$e=1$，刻画"每个可容许压缩点都坏"的充要条件。
+对 $k=\omega+1$、$q=\omega+1$、$d=2$（故 $\operatorname{rank}Z_2=2$），给出“全坏”的**正确**充分条件。
 
 ## 设想与理由
 
-* 116 的数据：753 的 $V_0=2U_0$ 且 $Z_1=0$，故 $V_0Z_2=0$；它全坏。
-  1081/1327/1491 的 $U_0Z_1\ne0$，故 $V_0Z_2=-U_0Z_1\ne0$；它们有好点。
-* 机制：兼容的 $y$ 满足 $yZ_2=0$，即 $y\in\ker Z_2=\operatorname{span}\{\ell\}$。于是 $H_A$ 的行
-  $V_0,y_1,y_2$ 全在 $\operatorname{span}\{V_0,\ell\}$ 里。
-  若 $V_0Z_2=0$，则 $V_0\in\operatorname{span}\{\ell\}$，所有行在同一线里；
-  $\lambda=0$ 处 $P(0)=-H_A$ 秩 $\le1$，全坏。
-* 若 $V_0Z_2\ne0$，则 $V_0\notin\operatorname{span}\{\ell\}$；$\lambda=0$ 处 $P(0)$ 的顶行 $V_0$
-  与底行（$\in\operatorname{span}\{\ell\}$）独立，秩 2；好点可能出现。
+* 原稿的错误：$V_0Z_2=0$ 只给出 $V_0\in\ker Z_2$，**不**给出 $y_i\in\ker Z_2$。
+  由 $x_iZ_1+y_iZ_2=0$ 得 $y_iZ_2=-x_iZ_1$，一般非零。
+* 正确的对象是
+  $$Y=\{y\in\mathbb C^k:\ yZ_2\in\operatorname{row}Z_1\},$$
+  因为 $V_0Z_2=-U_0Z_1\in\operatorname{row}Z_1$ 且 $y_iZ_2=-x_iZ_1\in\operatorname{row}Z_1$，
+  所以 $V_0$ 与所有兼容 $y_i$ 都在 $Y$ 里。
+* $Y$ 是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2$ 在 $Z_2$ 下的原像，故
+  $$\dim Y=(k-\operatorname{rank}Z_2)+\dim(\operatorname{row}Z_1\cap\operatorname{row}Z_2).$$
+  当 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$ 时，$\dim Y=k-\operatorname{rank}Z_2=(\omega+1)-2=\omega-1$。
 
 ## 做法
 
-**关键恒等式**：由 $NZ_1+ANZ_2=0$ 左乘 $L_0$，得
-$$U_0Z_1+V_0Z_2=0\qquad\Longrightarrow\qquad V_0Z_2=0\iff U_0Z_1=0.$$
+**定理（正确的充分条件）**：设 $k=\omega+1$、$q=\omega+1$、$d=2$、$\operatorname{rank}Z_2=2$。
+若 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$，则每个可容许压缩点都坏。
 
-**命题（充分方向）**：若 $V_0Z_2=0$，则每个可容许压缩点都坏。
+*证明*：$Y$ 如上，$\dim Y=\omega-1$。$H_A$ 的行 $V_0,y_1,\ldots,y_m$ 全在 $Y$ 里，
+故 $\operatorname{rank}H_A\le\omega-1$。在 $\lambda=0$ 处 $P(0)=-H_A$，秩 $<\omega$。$\square$
 
-*证明*：$V_0Z_2=0\Rightarrow V_0\in\ker(\cdot Z_2)=\operatorname{span}\{\ell\}$。
-兼容 $y_iZ_2=0\Rightarrow y_i\in\operatorname{span}\{\ell\}$。故 $H_A$ 的三行全在 $\operatorname{span}\{\ell\}$；
-$\lambda=0$ 处 $P(0)=-H_A$ 秩 $\le1<2$。$\square$
-
-**反方向（三实例验证）**：$V_0Z_2\ne0$ 时，三个实例都有好点并能 lift：
-
-| seed | $V_0Z_2$ | 好坏 |
-|---|---|---|
-| 753 | $(0,0)$ | 全坏（4/4） |
-| 1081 | $(1,0)$ | 好（1/1），lift |
-| 1327 | $(0,1)$ | 好（1/1），lift |
-| 1491 | $(0,-1)$ | 好（1/1），lift |
-
-（与 116 的表一致。）
+**对 753 与 138 的核对**：
+* 753：$Z_1=0$，故 $\operatorname{row}Z_1=0$，交集为 $0$；定理适用，全坏。✓
+* 138：$Z_1\ne0$，$Z_2$ 张成 $\mathbb C^2$，故交集 $=\operatorname{row}Z_1\ne0$；定理**不适用**。
+  但 138 的全坏是用别的 $\lambda_0$（$-1$ 与 $0$）证明的（110），所以“充分条件”不是必要的。
+* 1081/1327/1491：$Z_1\ne0$，交集非零；不适用，且确实有好点。
 
 ## 进展
 
-* 充分方向已证（一行）。
-* 反方向在 3 个实例上验证；没有一般证明。
-* 这把 110 的受限定理（$U_0=0\Rightarrow$ 全坏）加细为 $V_0Z_2=0$：
-  $U_0=0\Rightarrow V_0Z_2=0$；但 753 说明 $U_0\ne0$ 也可能 $V_0Z_2=0$ 而全坏。
+* 原 117 的“$V_0Z_2=0\Rightarrow$ 全坏”**撤回**；反例逻辑：$y_iZ_2=-x_iZ_1\ne0$。
+* 新充分条件（$\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$）已证；753 适用，138 不适用但仍全坏。
+* 这说明“全坏”的机制不止 $\lambda=0$ 一个；138 的 $\lambda_0=-1$ 是另一条。
 
 ## 最终结论
 
-* $d=2,e=1$ 时，**$V_0Z_2=0$（$\iff U_0Z_1=0$）是"全坏"的充分条件**；
-  在三个 $V_0Z_2\ne0$ 的实例上，"好"出现。
-* 猜想（**未证**）：$V_0Z_2\ne0\Rightarrow$ 存在好点。若成立，则全坏的充要条件就是 $V_0Z_2=0$。
-* 这把"$U_0=0$ 全坏"的边界说清楚了：真正起作用的是 $V_0Z_2$，不是 $U_0$ 本身。
+* 正确的充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$（等价于 $\dim Y=\omega-1$）。
+* $V_0Z_2=0$ 只是 $V_0\in\ker Z_2$，不足以保证 $y_i\in\ker Z_2$；117 的证明作废。
+* 全坏不要求这个条件（138 是反例），所以它只是充分条件；充要条件仍开放。
 
 ## 放弃原因
 
-* 反方向没有一般证明；只有三个实例的显式好点 + lift。
-* 只处理 $d=2$（$\operatorname{rank}Z_2=2$）、$k=3,e=1$；$d\ge2$ 但 $\operatorname{rank}Z_2<2$ 的情形未做。
+* 没有给出充要条件；138 说明 $\lambda=0$ 机制不是唯一的。
+* 只处理 $d=2$、$\operatorname{rank}Z_2=2$。
 
 ## 残留价值
 
-* 一个干净的充分条件与一个可检验的猜想；直接解释 116 的边界。
-* 把受限全坏定理的假设从 $U_0=0$ 加细到 $V_0Z_2=0$。
-* 为下一步（证明反方向，或找 $V_0Z_2\ne0$ 但全坏的反例）给出明确目标。
+* 一次明确的撤回与更正，防止“$y_i$ 在左核里”的错误继续传播。
+* 正确的 $Y$ 与原像维数公式，适用于任意 $k=\omega+1$。
+* 为 $k>3$ 提供了一条真正可推广的充分条件。
 
 ## 相关文件
 
-* [attempts/116](116_k3_e_positive.md)（$e=1$ 表）
-* [attempts/110](110_d2_all_bad_example.md)（$U_0=0$ 受限全坏）
-* [attempts/113](113_projective_theorem_corrected.md)（$\widetilde E_S$ 与 lifted incidence）
-* [tools/verification/incidence_table.py](../../../tools/verification/incidence_table.py)
+* [attempts/110](110_d2_all_bad_example.md)（138 的另一个 $\lambda_0$）
+* [attempts/116](116_k3_e_positive.md)（$e=1$ 数据）
+* [attempts/118](118_k_omega_plus_1_d2_attempt.md)（$k>3$ 的推广尝试）
 
 ## 状态
 
-* 充分方向：**[已证-纸面]**。
-* 反方向：**[精确验证 3 实例]**（猜想，未证）。
-* 未做：一般反方向；$\operatorname{rank}Z_2<2$ 的 $d=2$ 情形；$k>3$。
+* 117 的充分方向：**[撤回]**（证明错误）。
+* 新充分条件：**[已证-纸面]**（$\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$）。
+* 充要条件：**[开放]**；138 说明不是必要的。
