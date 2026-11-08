@@ -9,13 +9,16 @@
 
 证明族定理：
 
-> 设 $k=3$、$q=3$、$\omega=2$、$d=1$、$E=0$、$Z_1=0$、$Z_2=e_1$、$V_0=(0,a,b)$、$ab\ne0$。
+> 设 $k=3$、$q=3$、$\omega=2$、$d=1$、$E=0$、$Z_1=0$、$Z_2=e_1$、$V_0=(0,a,b)\ne(0,0)$。
 > 则
 > (i) 可容许轨迹 $=\{\sigma:\sigma\cdot V_0=0\}\cong\mathbb P^1$；
 > (ii) 对 $\sigma\ne(1,0,0)$，纤维中每个可容许点都在 $\lambda_0=0$ 处坏；
-> (iii) 对 $\sigma=(1,0,0)$，纤维含好点：在 $S$-坐标 $(e_2,e_3)$ 取
-> $x_1=e_2,\ x_2=e_2+e_3,\ y_1=y_2=e_2$，则 $2$-子式为 $b(\lambda-1)$、$(b-a)\lambda-b$、$\lambda(\lambda-1)$，gcd $=1$；
-> (iv) 故 $q=3,\omega=2$ 层**混合**。
+> (iii) 对 $\sigma=(1,0,0)$，纤维含好点：
+> * 若 $ab\ne0$：取 $x_1=e_2,\ x_2=e_2+e_3,\ y_1=y_2=e_2$，
+>   $2$-子式为 $b(\lambda-1)$、$(b-a)\lambda-b$、$\lambda(\lambda-1)$，gcd $=1$；
+> * 若 $a=0$ 或 $b=0$：取 $x_1=e_2,\ x_2=e_3,\ y_1=e_3,\ y_2=e_2$，
+>   $2$-子式为 $a+b\lambda$、$-a\lambda-b$、$\lambda^2-1$，gcd $=1$；
+> (iv) 故 $q=3,\omega=2$ 层**混合**（对所有 $V_0\ne0$）。
 
 ## 设想与理由
 
@@ -39,36 +42,41 @@ $$P(0)=-H_A=\begin{pmatrix}-V_0\\-y_1\\-y_2\end{pmatrix}$$
 三行全在 $\langle V_0\rangle$ 里，秩 $\le1<2$。✓
 
 **(iii) 例外点的好点。** $\sigma=(1,0,0)$ 时 $S=\{y_1=0\}=\langle e_2,e_3\rangle$，$V_0=(a,b)$（$S$-坐标）。
-取
-$$H=\begin{pmatrix}0&0\\1&0\\0&1\end{pmatrix},\qquad
-H_A=\begin{pmatrix}a&b\\1&0\\1&0\end{pmatrix}.$$
-$H$ 的行是 $0,e_2,e_2+e_3$（秩 2）；$H_A$ 的行都在 $S=\operatorname{row}H$ 里，故 $\ker H\subseteq\ker H_A$，可容许。
-$P(\lambda)=\lambda H-H_A$ 的行（$S$-坐标）为 $(-a,-b)$、$(\lambda-1,0)$、$(\lambda-1,\lambda)$。三个 $2$-子式：
+
+*情形 A（$ab\ne0$）*：取 $x_1=e_2,\ x_2=e_2+e_3,\ y_1=y_2=e_2$。$H$ 的行是 $0,e_2,e_2+e_3$（秩 2）；
+$H_A$ 的行都在 $S$ 里，故可容许。$P(\lambda)$ 的行（$S$-坐标）为 $(-a,-b)$、$(\lambda-1,0)$、$(\lambda-1,\lambda)$，$2$-子式
 $$b(\lambda-1),\qquad (b-a)\lambda-b,\qquad \lambda(\lambda-1).$$
-$b\ne0$ 时第一个有根 $1$；第二个在 $\lambda=1$ 处为 $-a\ne0$、在 $\lambda=0$ 处为 $-b\ne0$；
-故 gcd $=1$。✓
+$b\ne0$ 时第一个有根 $1$；第二个在 $\lambda=1$ 处为 $-a\ne0$、在 $\lambda=0$ 处为 $-b\ne0$；故 gcd $=1$。
+
+*情形 B（$a=0$ 或 $b=0$）*：取 $x_1=e_2,\ x_2=e_3,\ y_1=e_3,\ y_2=e_2$。$P(\lambda)$ 的行（$S$-坐标）为
+$$(-a,-b),\qquad (\lambda,-1),\qquad (-1,\lambda),$$
+$2$-子式
+$$a+b\lambda,\qquad -a\lambda-b,\qquad \lambda^2-1.$$
+若 $a=0,b\ne0$：为 $b\lambda$、$-b$、$\lambda^2-1$，gcd $=1$（$b$ 是非零常数）。
+若 $b=0,a\ne0$：为 $a$、$-a\lambda$、$\lambda^2-1$，gcd $=1$（$a$ 是非零常数）。
+$(a,b)=(0,0)$ 被 $V_0\ne0$ 排除。✓
 
 **(iv)** 由 (ii)(iii)：开层全坏、例外点好，故混合。✓
 
 ## 进展
 
-* 族定理 (i)–(iv) 已证（纸面，$ab\ne0$）。
+* 族定理 (i)–(iv) 已证（纸面，$V_0\ne0$；含 $ab=0$ 边界，用情形 B）。
 * 三个实例（$V_0=(0,-1,c)$，$c=-4,1,3$）用
   `tools/verification/p2_stratification_check.py` 枚举 $\sigma$ 核对：
   * 分层 $(r_Q,r_{PQ},\dim X_S,E+X_S{=}S)$：开层 $(1,1,2,\text{True})$，例外点 $(0,0,2,\text{True})$；
   * 开层 7/7 采样全坏；例外点 1/1 好；$\dim X_S$ 公式 **0 不匹配**（三实例）。
-* 三个实例的 $V_0$ 都满足 $a=-1\ne0$、$b=c\ne0$，故族定理直接覆盖。
+* 三个实例满足 $ab\ne0$（情形 A）；边界 $ab=0$ 由情形 B 覆盖，实例中未出现。
 
 ## 最终结论
 
-* **族定理成立**：$E=0,Z_1=0,Z_2=e_1,V_0=(0,a,b),ab\ne0$ 时，$q=3,\omega=2$ 层混合；
-  开层全坏（$\lambda_0=0$），例外点好（显式 $H,H_A$，gcd $=1$）。
+* **族定理成立**：$E=0,Z_1=0,Z_2=e_1,V_0=(0,a,b)\ne(0,0)$ 时，$q=3,\omega=2$ 层混合；
+  开层全坏（$\lambda_0=0$），例外点好（$ab\ne0$ 用情形 A，$a=0$ 或 $b=0$ 用情形 B；gcd 均为 $1$）。
 * 这把 104 的单例从"一个例子"提升为"一族例子"，并给 107/108 的投影定理一个**可证明的特例**。
-* 仍未做：$ab=0$ 的边界、$d\ge2$、$k>\omega+1$、实点。
+* 仍未做：$d\ge2$、$k>\omega+1$、Lean、实点。
 
 ## 放弃原因
 
-* 只处理 $ab\ne0$；$a=0$ 或 $b=0$ 需要另选好点（未做）。
+* 只处理 $d=1$；$d\ge2$ 的对应族未做。
 * 没有把族定理写成 Lean（矩阵 3×3、参数 $a,b$；可行但本轮未做）。
 * 程序化验证只覆盖三个实例，不是族定理的机器证明。
 
@@ -87,6 +95,6 @@ $b\ne0$ 时第一个有根 $1$；第二个在 $\lambda=1$ 处为 $-a\ne0$、在 
 
 ## 状态
 
-* 族定理：**[已证-纸面，M2]**（$ab\ne0$）。
+* 族定理：**[已证-纸面，M2]**（$V_0\ne0$；含 $ab=0$ 边界）。
 * 程序化核对：**[精确验证 3 实例]**（分层 + $\dim X_S$ 公式 0 不匹配 + 开层 7/7 坏 + 例外点 1/1 好）。
-* 未做：$ab=0$、$d\ge2$、一般 $k$、Lean、实点。
+* 未做：$d\ge2$、一般 $k$、Lean、实点。

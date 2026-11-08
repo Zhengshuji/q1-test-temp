@@ -83,7 +83,8 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    （admissibility、compatibility 矩阵的秩分层、$E+X_S=S$、逐分量 generic determinant divisor），
    再写 hyperplane-coordinate 下的定理。**进展**：正维 $\mathbb P^1$ 例
    （[attempts/104](augmentation_family/attempts/104_p2_constrained_locus.md)）——开层 gcd $=\lambda t$、例外点好（**混合**）；
-   **族定理**（[attempts/109](augmentation_family/attempts/109_family_theorem_p1_mixed.md)）：$E=0,Z_1=0,Z_2=e_1,V_0=(0,a,b),ab\ne0$ 时同一模式成立；
+   **族定理**（[attempts/109](augmentation_family/attempts/109_family_theorem_p1_mixed.md)）：$E=0,Z_1=0,Z_2=e_1,V_0\ne0$ 时同一模式成立（含 $ab=0$ 边界）；
+   **$d=2$ 首例**（[attempts/110](augmentation_family/attempts/110_d2_all_bad_example.md)）：可容许轨迹两点、整层全坏（$\lambda_0=-1/0$），与 $d=1$ 相反；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
