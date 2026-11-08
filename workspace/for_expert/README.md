@@ -66,3 +66,4 @@
 3. 无日期；
 4. 命名 `NN_<topic>.md`；
 5. 语气中立：只写"已证 / 已精确验证 / 未证 / 未知"，不写引导性判断。
+| **57** | **[57_corrections_bounds_and_algorithm.md](57_corrections_bounds_and_algorithm.md)** | Self-contained, in English (**current; to be sent**). Part II: (1) corrected fibre theorem with ambient $\mathcal X/V$; (2) the six $c=2$ admissible layers with exact parameter spaces; (3) the eight $c=3$ layers; (4) component bounds $\binom{s}{2}+3s+2$ and $\binom{s}{3}+3s^2+6s+1$, and the general invariant bound $p(c)n^c$ with the $t<c$ reduction; (5) the finite $(t,u)$ stratification and relative Grassmannian; (6) the polynomial certificate and the Bézout degree lemma; (7) the Lean kernels; (8) the blocked $c=2$ algorithm (lift construction violating $\operatorname{rank}[C;L]=p+q$). Part III: seven questions — the lift construction, the $t<2$ two-branch good criterion, general-$c$ determinantal irreducibility, references, the next step, formalisation, and the rank identity. |
