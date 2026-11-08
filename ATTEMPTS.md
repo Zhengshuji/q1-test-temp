@@ -227,6 +227,7 @@
 | WP2-211 | $c=1$、$W_L\not\subseteq D$：可容许真空、一般可行 | [workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md](workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md) | 完成（M2）| 188 的构造使每个 $h$ 可容许；秩与铅笔条件是开条件 ⇒ 一般可行；$c=1$ 二分法：$W_L\subseteq D$ 不可行，否则一般可行 |
 | WP2-212 | $c=1$ 的判定流程：已闭合与开放 | [workspace/augmentation_family/attempts/190_c1_decision_tree.md](workspace/augmentation_family/attempts/190_c1_decision_tree.md) | 完成（M2 流程）| 判定树：$W_L,D$、$\dim W_L=1$ 唯一、情形 A（$Av\in K_0$：非特征线/特征线 $\varphi\ne0$ 不可行）、情形 B（真空→铅笔）、提升层；开放 O1（铅笔恒坏判据）、O2（$\dim W_L>1$）、恒零分支 |
 | WP2-213 | O1：$c=1$ 铅笔恒坏的块判据 | [workspace/augmentation_family/attempts/191_c1_pencil_criterion.md](workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) | 完成（M2）| $Z=\binom{A_*}{B_*}$；坏 $\iff$ $A_*$ 的特征向量全在 $\ker B_*$；$B_*=0$（$H_A\in\operatorname{row}H$）⇒ 恒坏（$\det(\lambda I-S)$ 有根）；$B_*\ne0$ 且可对角化 ⇒ 好 |
+| WP2-214 | O1 小算法：块量 + gcd（192）| [workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md](workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md) | 完成（精确验证 1/1）| `c1_pencil_block.py` 算 $A_*,B_*$ 与 $\omega$ 阶子式 gcd；合成例 $B_*=0$、gcd $=-(\lambda-1)^3$；合成族 $B_*=0$ 结构证明 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

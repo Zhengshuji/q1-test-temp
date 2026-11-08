@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **192 O1 小算法**：块量 $A_*,B_*$ + gcd；合成例 $B_*=0$、gcd $-(λ-1)^3$；合成族 $B_*=0$ 结构证明。
 > **191 O1 铅笔判据**：$Z=\binom{A_*}{B_*}$；坏 ⟺ $A_*$ 特征向量全在 $\ker B_*$；$B_*=0$ ⇒ 恒坏；$B_*\ne0$ 可对角化 ⇒ 好。
 > **190 $c=1$ 判定树**：$\dim W_L=1$ 且 $L\subseteq D$ 的不可行分支闭合；开放 O1（铅笔恒坏）、O2（$\dim W_L>1$）、恒零分支。
 > **189 $c=1$ 二分法**：$W_L\subseteq D$ 不可行（182/183）；$W_L\not\subseteq D$ 可容许真空、一般可行（189）。

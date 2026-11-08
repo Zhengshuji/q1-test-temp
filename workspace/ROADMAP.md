@@ -163,6 +163,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=1$ 二分法**（[attempts/189](augmentation_family/attempts/189_c1_outside_D_feasible.md)）：$W_L\subseteq D$ 不可行、否则一般可行；
    **$c=1$ 判定树**（[attempts/190](augmentation_family/attempts/190_c1_decision_tree.md)）：O1/O2 开放；
    **O1 铅笔判据**（[attempts/191](augmentation_family/attempts/191_c1_pencil_criterion.md)）：$B_*=0$ 恒坏；$B_*\ne0$ 一般好；
+   **O1 小算法**（[attempts/192](augmentation_family/attempts/192_c1_pencil_block_algorithm.md)）：块量 + gcd 验证；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
