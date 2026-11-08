@@ -131,6 +131,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=2$ 分类定理**（[attempts/153](augmentation_family/attempts/153_c2_complete_theorem.md)）：六层互斥且覆盖所有可容许 $V$；143+147+152 合并；给定 $q$ 的判定算法（纸面；未实现）；
    **$W_L$ 约束与 c=1/2/3 比较**（[attempts/154](augmentation_family/attempts/154_c1_c2_c3_and_induction_failure.md)）：$V\subseteq W_L=\ker[L_0N;L_0AN]$；归纳失败五因；
    **顶部铅笔约化**（[attempts/155](augmentation_family/attempts/155_c2_top_pencil_obstruction.md)）：$c=2,r=1,q=\omega+1$ 化为 $2\times k$ 铅笔 gcd（变量 $h_1,X$）；
+   **$c=3$ 的 $S_{2,3}$ 审计**（[attempts/158](augmentation_family/attempts/158_c3_s23_audit.md)）：$S_{2,3}$ 开、不可约；可疑的是不变层；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
