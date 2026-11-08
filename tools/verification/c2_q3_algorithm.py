@@ -138,8 +138,28 @@ def try_instance(A, C, L0, N, tag='c2'):
     return None, stats
 
 
+def run_from_data(A, C, L0):
+    N = [r[:] for r in ZG.ker_cols([C[0][:], LQ.mul(C, A)[0]])]
+    return try_instance(A, C, [r[:] for r in L0], N, 'instance')
+
+
 if __name__ == '__main__':
     for seed in (10, 16, 21):
         A, C, L0, k, d, NK, U0, V0, Z1, Z2 = data(seed)
         L, info = try_instance(A, C, [r[:] for r in L0], [r[:] for r in NK], f'seed{seed}')
         print(seed, 'FOUND' if L else 'none', info)
+    # the dim W_L=3 witness instance (attempts/168)
+    n = 6
+    cols = {
+        1: [F(0), F(1), F(0), F(0), F(0), F(0)],
+        2: [F(1), F(0), F(0), F(0), F(0), F(0)],
+        3: [F(0), F(1), F(1), F(0), F(0), F(0)],
+        4: [F(0), F(0), F(0), F(1), F(0), F(0)],
+        5: [F(0), F(0), F(0), F(0), F(1), F(0)],
+        6: [F(0), F(1), F(0), F(0), F(0), F(3)],
+    }
+    A = [[cols[j + 1][i] for j in range(n)] for i in range(n)]
+    C = [[F(1), F(0), F(0), F(0), F(0), F(0)]]
+    L0 = [[F(0), F(0), F(1), F(0), F(0), F(0)]]
+    L, info = run_from_data(A, C, L0)
+    print('dimWL3', 'FOUND' if L else 'none', info)

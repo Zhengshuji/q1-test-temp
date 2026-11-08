@@ -73,7 +73,17 @@ PASS
 * [attempts/166](166_c2_general_algorithm.md)（算法）
 * [tools/verification/c2_dimWL3_witness.py](../../../tools/verification/c2_dimWL3_witness.py)
 
+## 166 算法接入（2026-11-08）
+
+工具 [c2_q3_algorithm.py](../../../tools/verification/c2_q3_algorithm.py) 增加了从 $(A,C,L_0)$ 直接运行的入口
+`run_from_data`，并把本实例加入 `__main__`。运行输出：
+```
+dimWL3 FOUND {'V': 1, 'forced': 0, 'good': 1, 'fail': 0}
+```
+即：在 $\operatorname{Gr}(2,W_L)$ 的枚举中，第一个 $V$ 就通过判据并构造出满足七条检查的 $L$。
+这验证了 166 的“$V$ 不被 forced”分支在真实 $\dim W_L=3$ 实例上可用。
+
 ## 状态
 
 * 实例与见证：**[精确验证 1/1]**。
-* 接入 166：**[未做]**。
+* 接入 166：**[已完成]**（`run_from_data`，输出 `dimWL3 FOUND`）。
