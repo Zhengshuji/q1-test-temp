@@ -75,6 +75,8 @@
 > **$c=2$ 算法**（attempts/127）：分量表 + 非空 + 每分量随机点 + gcd；一侧，假阴性 $\le2^{-T}$。
 > **$c=3$ 结构**（attempts/128）：$\mathcal D_3/\mathcal D_4/\mathcal D_5/\mathcal D_6$ 递归到 $c=2$；
 > 分量由模结构控制，与 $k$ 无关。
+> **$c=3$ Jordan/截断**（attempts/129）：$\mathcal D_3$ 的 $1+1+1$/$2+1$/$3$、$K_0$ 条件（含 3-链迭代原像）；
+> **模型控制命题**（草稿）：固定 $c$ 分量由 $A$ 的模型控制，与 $k$ 无关。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
