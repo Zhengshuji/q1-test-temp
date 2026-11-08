@@ -28,21 +28,24 @@ $$T^{c_i}x_i=0,\qquad T^{c_i-1}x_i\ne0$$
 
 ### 单块
 
-固定 $\lambda$、$c$。令
-$$U_\lambda=\{x\in K_0:\ T^cx=0,\ T^{c-1}x\ne0\},\qquad T=A-\lambda I.$$
-$U_\lambda$ 是线性子空间 $\ker T^c$ 的**开子集**（补是闭条件 $T^{c-1}x=0$），故不可约或空。
+固定 $\lambda$、$m=c$。**专家 60 号的关键修正**：$K_0$ 不必是 $A$-不变的，故 $T^jx$ 可能离开 $K_0$。
+正确的参数空间是
+$$\mathcal K_{\lambda,m}=\{x\in\mathbb C^n:\ T_{\lambda}^mx=0,\ T_{\lambda}^jx\in K_0\ (0\le j<m)\},$$
+$$U_{\lambda,m}=\mathcal K_{\lambda,m}\setminus\ker T_{\lambda}^{m-1}
+=\{x:\ T_{\lambda}^mx=0,\ T_{\lambda}^jx\in K_0\ (0\le j<m),\ T_{\lambda}^{m-1}x\ne0\}.$$
+$\mathcal K_{\lambda,m}$ 是线性子空间（所有条件对 $x$ 线性），$U_{\lambda,m}$ 是其 Zariski 开子集，故不可约或空。
 定义
-$$\Phi:U_\lambda\longrightarrow\operatorname{Gr}(c,K_0),\qquad x\longmapsto\operatorname{span}\{x,Tx,\dots,T^{c-1}x\}.$$
-$\Phi$ 是**态射**（Plücker 坐标是 $x$ 的多项式）。像是单块型 $(c)$ 的不变层 $S_{(c),\lambda}$：
-* 任何这样的 $V$ 有循环向量 $x$（取链最高向量），$x\in U_\lambda$，$\Phi(x)=V$；
-* 反之 $\Phi(x)$ 的型是 $(c)$（上面已证）。
+$$\Phi:U_{\lambda,m}\longrightarrow\operatorname{Gr}(m,K_0),\qquad x\longmapsto\operatorname{span}\{x,T_{\lambda}x,\dots,T_{\lambda}^{m-1}x\}.$$
+$\Phi$ 是态射（Plücker 坐标是 $x$ 的多项式），像是单块型 $(m)$ 的不变层 $S_{(m),\lambda}$：
+* 任何这样的 $V$ 有循环向量 $x$（取链最高向量），$x\in U_{\lambda,m}$，$\Phi(x)=V$；
+* 反之 $\Phi(x)$ 的型是 $(m)$（独立性论证同前；所有链向量在 $K_0$ 中）。
 
 **像是不可约的**（不可约簇在态射下的像不可约）。故 $S_{(c),\lambda}$ 不可约或空。
 
 ### 多块
 
 固定特征值标号的 Jordan 型 $\tau=\{(\lambda_i,c_i)\}_{i=1}^b$，$c=\sum c_i$。令
-$$\Omega=\Big\{(x_1,\dots,x_b)\in\prod_i U_{\lambda_i}:\ \operatorname{rank}\big[T_{\lambda_i}^jx_i\big]_{i,j}=c\Big\}$$
+$$\Omega=\Big\{(x_1,\dots,x_b)\in\prod_i U_{\lambda_i,c_i}:\ \operatorname{rank}\big[T_{\lambda_i}^jx_i\big]_{i,j}=c\Big\}$$
 （第二个条件是“各块张成直和”，是开条件——某个 $c\times c$ 子式非零）。$\Omega$ 是
 不可约乘积的开子集，故不可约。定义
 $$\Phi_\tau(x_1,\dots,x_b)=\bigoplus_i\operatorname{span}\{T_{\lambda_i}^jx_i\}.$$

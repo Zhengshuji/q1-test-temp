@@ -26,10 +26,10 @@ $T_\lambda=A-\lambda I$。
 | 1 | (3a) | 3 | 3 | 三个不同特征值 $\lambda,\mu,\nu$：$V=\ell_\lambda\oplus\ell_\mu\oplus\ell_\nu$ | $\mathbb P(E_\lambda\cap K_0)\times\mathbb P(E_\mu\cap K_0)\times\mathbb P(E_\nu\cap K_0)/S_3$ | 三个交非零 | 不可约（积/有限群商）|
 | 2 | (3b) | 3 | 3 | 单特征值，$1+1+1$：$V\subseteq E_\lambda\cap K_0$ | $\operatorname{Gr}(3,E_\lambda\cap K_0)$ | $\dim(E_\lambda\cap K_0)\ge3$ | 不可约（Grassmannian）|
 | 3 | (3b′) | 3 | 3 | $\lambda$ 的 $1+1$ + $\mu\ne\lambda$ 的 $1$：$V=U_\lambda\oplus\ell_\mu$ | $\operatorname{Gr}(2,E_\lambda\cap K_0)\times\mathbb P(E_\mu\cap K_0)$ | $\dim(E_\lambda\cap K_0)\ge2$、$E_\mu\cap K_0\ne0$ | 不可约 |
-| 4 | (3c) | 3 | 3 | 单特征值，$2+1$：$V=\langle u,T_\lambda u\rangle\oplus\ell_\lambda$，$T_\lambda u\ne0$，$(A-\lambda I)T_\lambda u=0$ | 底：$\{\ell\subseteq E_\lambda\cap K_0:\ell\subseteq T_\lambda(K_0)\}$（射影线性子空间）；纤维：仿射（模 $E_\lambda\cap K_0$）| 链可提升且 $\dim(E_\lambda\cap K_0)\ge1$ | 不可约或空（169）|
+| 4 | (3c) | 3 | 3 | 单特征值，$2+1$：$V=\langle u,T_\lambda u\rangle\oplus\ell_\lambda$，$T_\lambda^2u=0$、$T_\lambda u\ne0$，$\ell_\lambda$ 与链空间独立 | 底：$\{\ell\subseteq E_\lambda\cap K_0:\ell\subseteq T_\lambda(K_0)\}$（射影线性子空间）；纤维：仿射（模 $E_\lambda\cap K_0$）| 链可提升且 $\dim(E_\lambda\cap K_0)\ge1$ | 不可约或空（169）|
 | 5 | (3c′) | 3 | 3 | $\lambda$ 的 $2$ + $\mu\ne\lambda$ 的 $1$ | (3c) 的参数 $\times\mathbb P(E_\mu\cap K_0)$ | 两者非空 | 不可约或空 |
-| 6 | (3d) | 3 | 3 | 单特征值，$3$：$V=\langle u,T_\lambda u,T_\lambda^2u\rangle$，$T_\lambda^2u\ne0$ | 底：$\{\ell_2\subseteq E_\lambda\cap K_0:\ell_2\subseteq T_\lambda(K_0),\ \ell_1\subseteq T_\lambda^2(K_0)\}$；纤维：仿射（两步提升）| 3-链可提升 | 不可约或空（169）|
-| 7 | (2a) | 2 | 3 | $\dim(W+A(W))=3$（$W$ 2 维，含 $c=2$ 的三子型）；$V=W+A(W)$ | $W$ 的 2 维型 $\times\{b\}$（$b$ 为 $A(W)$ 模 $W$ 的生成元）| $\exists W$，$Ab\notin W+A(W)$（与 $b$ 选取无关）| 积空间的开子集，不可约（158 的开性）|
+| 6 | (3d) | 3 | 3 | 单特征值，$3$：$V=\langle u,T_\lambda u,T_\lambda^2u\rangle$，$T_\lambda^3u=0$、$T_\lambda^2u\ne0$ | 底：$\{\ell_2\subseteq E_\lambda\cap K_0:\ell_2\subseteq T_\lambda(K_0),\ \ell_1\subseteq T_\lambda^2(K_0)\}$；纤维：仿射（两步提升）| 3-链可提升 | 不可约或空（169）|
+| 7 | (2a) | 2 | 3 | $U=W+A(W)$、$\dim U=3$、$\dim(U\cap A^{-1}U)=2$（等价 $\operatorname{rank}\varphi_U=1$）；$V=U$ | $W$ 的 2 维型 $\times\{b\}$（$b$ 为 $A(W)$ 模 $W$ 的生成元）| $\exists W$，$Ab\notin W+A(W)$（与 $b$ 选取无关）| 积空间的开子集，不可约（158 的开性）|
 | 8 | (2b) | 2 | 2 | $A(W)\subseteq W$（$W$ 不变 2 维）；$V=W\oplus\langle x\rangle$ | $W$ 的不变 2 维型 $\times\{x\in K_0/W\}$ | $Ax\notin W+\langle x\rangle$ | 底不可约、$x$ 开，不可约 |
 | 9 | (1a) | 1 | 1 | $AL\subseteq L$（$U=L$）；$V=L\oplus U'$，$U'$ 为 $K_0/L$ 的 2-平面 | 不变线 $L$（按 $\lambda$）$\times$ $\operatorname{Gr}(2,K_0/L)$ 的开子集 | $U'\cap\bar A^{-1}U'=0$ | 每 $\lambda$ 一块，不可约 |
 | 10 | (1b) | 1 | 2 | $AL\not\subseteq L$（$U=L+AL$）；$V=U\oplus\langle x\rangle$ | $(L,x)$，$L$ 满足 $AL\not\subseteq L$ | $\operatorname{rank}\Phi_V=2$、$\ker\Phi_V=L$（$Ax,A^2L$ 模 $V$ 独立）| 开子集，不可约 |
@@ -57,6 +57,12 @@ $t=1$：$W=L$ 线，$AL\subseteq V=V$ 的 3 维空间；若 $AL\subseteq L$ 为 
 $U=L+AL$ 2 维，为 (1b)。
 $t=0$：$V\cap A^{-1}V=0$，单层。$\square$
 
+> **专家 60 号修正（2026-11-08）**：
+> (3c)(3c′) 需补 $T_\lambda^2u=0$、$T_\lambda u\ne0$；(3d) 需补 $T_\lambda^3u=0$、$T_\lambda^2u\ne0$；
+> (2a) 仅 $\dim U=3$ 不够，需 $\dim(U\cap A^{-1}U)=2$（等价 $\operatorname{rank}\varphi_U=1$），
+> 它是 $B_{3,2}$ 的开子集，**不自动不可约**；(1b) 的底也是秩层，同样不自动不可约。
+> 非不变层的分量数由 [171](171_Buv_rank_strata.md) 的 $b_{u,v}$ 界控制。
+
 ## 不可约性汇总
 
 * (3a)(3b)(3b′)：(3a) 是射影空间积/有限群商，(3b)(3b′) 是 Grassmannian×射影空间积，均不可约；
@@ -72,7 +78,7 @@ $t=0$：$V\cap A^{-1}V=0$，单层。$\square$
 ## 最终结论
 
 * $c=3$ 的十一层是 $\operatorname{Gr}(3,K_0)$ 的有限分层，穷尽、互斥；
-* 每层不可约或空（不变层用 169，非不变层用 158/160 的方法）；
+* 不变层不可约或空（169，已按 60 号修正）；非不变层的底是秩层，**不自动不可约**，用 171 的 $b_{u,v}$ 界；
 * 159 的界 $\binom{s}{3}+\binom{s}{2}+2s^2+4s+3$ 在基空间层面成立（提升纤维另计）。
 
 ## 放弃原因

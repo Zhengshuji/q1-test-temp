@@ -23,7 +23,7 @@ $H_{A,i}=l_iAN$，$l_i=a_ip_0+b_ip_1+g_i$（$p_0,p_1$ 为 $h_0,u_1$ 的特解）
 $g_i\in\operatorname{row}[C;CA]$，$g_iAN=\sum_j c_{ij}G_j$（$G_j=RD_jAN$）。
 可容许条件 $H_{A,i}|_V=0$ 是 $(a_i,b_i,c_i)$ 的**两个线性方程**（RHS 0）。
 
-**判据**：$b_i$ 被强制为 0 $\iff$ 向量 $e_b=(0,1,0,\dots)$ 在方程矩阵的行空间中
+**判据**（专家 60 号确认：仅对**齐次**方程成立；本处 RHS 为 0，故适用）：$b_i$ 被强制为 0 $\iff$ 向量 $e_b=(0,1,0,\dots)$ 在方程矩阵的行空间中
 $\iff \operatorname{rank}[\mathrm{Des}_i;e_b]=\operatorname{rank}\mathrm{Des}_i$。
 （因为方程 RHS 为 0，$b_i$ 是方程组的线性函数。）
 
