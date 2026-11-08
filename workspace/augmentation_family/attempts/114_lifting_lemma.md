@@ -23,7 +23,7 @@ $$\mathcal R=\{R\in\mathbb C^{m\times n}:\ RN=H_b,\ RM=H_{A,b}\}.$$
 $R_1,\dots,R_s$ 是齐次空间 $\{R:RN=0,RM=0\}$ 的基。令
 $$\pi R(t)=\pi R_0+\sum_{j=1}^s t_j\,\pi R_j .$$
 
-**引理（lifting）**：
+**引理（lifting）**：先设 $\operatorname{rank}L_0=r$（否则没有 lift；这是初始不可行检查），并需 $m\le n-r$（$q\le n$）。
 1. $\operatorname{rank}[L_0;R]=q\iff\operatorname{rank}(\pi R)=m$；
 2. $\mathcal R$ 含满行秩 lift $\iff$ $\pi R(t)$ 在 $\mathbb C(t)$ 上秩为 $m$（等价地，某个 $m$ 阶子式不恒为零）；
 3. 若 (2) 成立，则满行秩 lift 的集合在 $\mathcal R$ 中 Zariski 开稠密。
@@ -36,6 +36,12 @@ $$\pi R(t)=\pi R_0+\sum_{j=1}^s t_j\,\pi R_j .$$
 
 **推论（实用判据）**：只需解一次线性系统得 $R_0$ 与齐次基 $R_j$，再算一个符号矩阵的秩；
 不需要几何分解，也不需要搜索 $R$。
+
+**一般形式（专家 53 号）**：设 $\mathcal A=R_0+\mathcal V\subseteq\mathbb C^{m\times n}$ 是非空仿射子空间，
+$\pi:\mathbb C^n\to\mathbb C^N$ 是固定线性映射。则
+$$\mathcal A_{\rm full}=\{R\in\mathcal A:\operatorname{rank}(\pi R)=m\}$$
+或为空，或是 $\mathcal A$ 的非空 Zariski 开稠密子集；非空 $\iff$ 一般 $\pi R(t)$ 在仿射参数域上秩为 $m$。
+observer lifting 取 $\pi$ 为商 $\mathbb C^n\to\mathbb C^n/\operatorname{row}L_0$ 即可。
 
 ## 进展
 

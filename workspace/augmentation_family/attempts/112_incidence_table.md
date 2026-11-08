@@ -4,6 +4,8 @@
 > **精确 admissibility** $e+\dim X_S-\dim(E\cap X_S)=\omega$（专家 52 号的 (4.2)）列表：
 > 每层的 $(\operatorname{rank}Q,\operatorname{rank}[P;Q],\dim X_S,t)$、是否可容许、纤维好坏、以及好点的
 > full-row-rank lift。工具：`tools/verification/incidence_table.py`。**验证不是证明。**
+> **注意**：本表是逐实例精确数据；其“秩层 = 不可约分量”的一般解释已在
+> [attempts/115](115_k3_component_decomposition.md) 撤回（专家 53 号反例）。
 
 ## 目标
 
@@ -81,4 +83,4 @@
 
 * 分层表：**[精确验证 5 实例]**（小网格 + 采样纤维）。
 * (4.2)：**[已证-纸面]**（专家 52 号；本表核对）。
-* 未做：不可约分量分解、一般 $k$、实点。
+* 未做：不可约分量分解（一般断言已在 115 撤回）、一般 $k$、实点。

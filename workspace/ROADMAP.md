@@ -90,8 +90,8 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$d=2$ 首例**（[attempts/110](augmentation_family/attempts/110_d2_all_bad_example.md)）：可容许轨迹两点、整层全坏（$\lambda_0=-1/0$），与 $d=1$ 相反；
    **$q_{\min}$ 检查**（[attempts/111](augmentation_family/attempts/111_qmin_check_and_d2_scan.md)）：四个实例的 $q_{\min}$ 都是 2（层 $\ne$ 阶）；
    **分层表**（[attempts/112](augmentation_family/attempts/112_incidence_table.md)）：$d=1$ 例外层好 + lift、开层全坏；$d=2$ 可容许层全坏；
-   **修正版定理**（[attempts/113](augmentation_family/attempts/113_projective_theorem_corrected.md)）：底空间 $\mathbb P((E+F_0)^\perp)$、admissibility (4.2)、总 incidence 空间；
-   **lifting**（[attempts/114](augmentation_family/attempts/114_lifting_lemma.md)）：符号秩判据；**$k=3$ 分量**（[attempts/115](augmentation_family/attempts/115_k3_component_decomposition.md)）：秩层 $=$ 不可约分量；
+   **修正版定理**（[attempts/113](augmentation_family/attempts/113_projective_theorem_corrected.md)）：$\widetilde E_S$、lifted incidence（含 $R$）、determinantal 分层；
+   **lifting**（[attempts/114](augmentation_family/attempts/114_lifting_lemma.md)）：符号秩判据；**$k=3$ 秩层**（[attempts/115](augmentation_family/attempts/115_k3_component_decomposition.md)）：一般线性性**撤回**（专家 53 反例），112 表为逐实例数据；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

@@ -1,109 +1,104 @@
-# $k=\omega+1$ 投影约束定理（修正版，按专家 52 号）
+# $k=\omega+1$ 投影约束定理（修正版 v2，按专家 52/53 号）
 
-> 2026-11-08。按专家 52 号的裁决重写 attempts/107：admissibility 用精确等式 (4.2)，
-> 底空间是 $\mathbb P((E+F_0)^\perp)$，genericity 作用在**总 incidence 空间**的不可约分量上。
-> 状态：**M2（纸面草稿）**；分量分解作为算法假设（$k=3$ 的表见 attempts/112）。
+> 2026-11-08。按专家 52/53 号重写：坐标修正 $\widetilde E_S$；**lifted incidence space**（把 $R$ 作为变量）；
+> determinantal 分层（不是"线性/不可约"）；genericity 作用在 lifted 分量的不可约分量上。
+> 状态：**M2（纸面草稿）**；一般分量分解未做。
 
 ## 目标
 
-固定数据 $(A,C,L_0)$，$q=\omega+1$，$k=\omega+1$，$m=q-r$，$E=U_0$，$F_0=V_0$，$e=\dim E$。
-目标是下面的定理（修正版）：
+固定数据 $(A,C,L_0)$，$q=\omega+1$，$k=\omega+1$，$m=q-r$，$N=N_K$，$M=AN_K$，
+$E=U_0=L_0N$，$F_0=V_0=L_0AN$，$e=\dim E$。目标是下面的定理（修正版 v2）：
 
 > **定理**：令 $\mathcal B=\mathbb P((E+F_0)^\perp)=\{[\sigma]:\sigma|_{E+F_0}=0\}$。对 $\sigma\in\mathcal B$，
-> $S=\ker\sigma$，$B$ 为基，$P=B^\top Z_1$，$Q=B^\top Z_2$，$X_S=\{a:aP\in\operatorname{row}Q\}$。
-> 定义**总 incidence 空间**
-> $$\mathcal A=\{(\sigma,(x_i,y_i)_{i=1}^m):\ x_i,y_i\in S,\ x_iZ_1+y_iZ_2=0,\ 
-> \operatorname{rank}H=\omega,\ \ker H\subseteq\ker H_A,\ E+X_S=S,\ m\ge\omega-e,\ 
-> \text{存在满行秩 lift}\}.$$
-> 按 $(\operatorname{rank}Q,\operatorname{rank}[P;Q],t=\dim(E\cap X_S),\operatorname{rank}H)$ 分层。
-> 每个常秩层上，坏集
-> $$\mathcal B_{\mathcal A}=\{(\sigma,x,y):\exists\lambda,\ \operatorname{rank}(\lambda H-H_A)<\omega\}$$
-> 在层中**闭**。每个不可约分量 $X$ 上，要么 $X\subseteq\mathcal B_{\mathcal A}$（全坏），要么
-> $X\setminus\mathcal B_{\mathcal A}$ 非空 Zariski 开稠密（好点开稠密）；由 $\mathbb C(X)$ 上
-> $\omega$-子式的 **generic determinant divisor** $\Delta_X(\lambda)$ 判定：非常数 $\iff$ 全坏；单位 $\iff$ 好点开稠密。
+> $S=\ker\sigma$，$B$ 为基，$P=B^\top Z_1$，$Q=B^\top Z_2$，$X_S=\{a:aP\in\operatorname{row}Q\}$，
+> $$\widetilde E_S=\{a\in\mathbb C^\omega:aB^\top\in E\}.$$
+> 定义**lifted incidence space**
+> $$\mathcal I=\{(\sigma,R):\ \operatorname{row}(L_0N)\subseteq S,\ \operatorname{row}(L_0AN)\subseteq S,\ 
+> \operatorname{row}(RN)\subseteq S,\ \operatorname{row}(RAN)\subseteq S,\ 
+> \operatorname{row}(L_0N;RN)=S,\ \operatorname{rank}[L_0;R]=q\}.$$
+> 它等价于 $\operatorname{rank}H=\omega$、$\ker H\subseteq\ker H_A$、$\operatorname{row}H=S$、$\operatorname{rank}[L_0;R]=q$。
+> 在压缩层，admissibility 是
+> $$E+F_0\subseteq S,\qquad \widetilde E_S+X_S=\mathbb C^\omega\ 
+> \Big(\iff e+\dim X_S-\dim(\widetilde E_S\cap X_S)=\omega\Big),\qquad m\ge\omega-e.$$
+> 按
+> $$\big(\operatorname{rank}Q,\ \operatorname{rank}[P;Q],\ \operatorname{rank}(\varphi_S|_{\widetilde E_S}),\ \operatorname{rank}H\big)$$
+> 分层，其中 $\varphi_S(a)=aP\bmod\operatorname{row}Q$。每个常秩层上，坏集
+> $$\mathcal B_{\mathcal I}=\{(\sigma,R):\exists\lambda,\ \operatorname{rank}(\lambda H-H_A)<\omega\}$$
+> 在层中**闭**。每个不可约分量 $X$ 上，要么全坏，要么好点 Zariski 开稠密；由 $\mathbb C(X)$ 上
+> $\omega$-子式的 generic determinant divisor 判定。
 
 ## 设想与理由
 
-* 专家 52 号：$X_S\not\subseteq E$ **不是** admissibility；精确条件是
-  $$e+\dim X_S-\dim(E\cap X_S)=\omega,$$
-  再加 $E+F_0\subseteq S$ 与 $m\ge\omega-e$。
-* 底空间不是整个 $\mathbb P^{k-1}$，而是 $\mathbb P((E+F_0)^\perp)$：固定行必须落在 $S$ 里。
-* 谱铅笔依赖兼容对 $(x_i,y_i)$，不只依赖 $S$；所以 genericity 必须作用在**总 incidence 空间**上，
-  不能只对底空间 $\sigma$ 施加（$d=1$ 例的纤维维数跳变正是证据）。
-* 全行秩 lift 是独立条件：兼容性只保证 $K$ 与 $AK$ 上的限制一致，不保证 $L=[L_0;R]$ 满行秩。
+* 专家 52 号：$X_S\not\subseteq E$ 不是 admissibility；精确条件是 $\widetilde E_S+X_S=\mathbb C^\omega$。
+* 专家 53 号：$E\subset\mathbb C^k$、$X_S\subset\mathbb C^\omega$ 是**不同空间**；必须经 $\widetilde E_S$ 的坐标表示。
+* 专家 53 号：总 incidence 空间最好**把 $R$ 作为变量**。若只保留压缩对 $(H,H_A)$，lift 条件是投影，
+  只保证 constructible（Chevalley），不必局部闭；保留 $R$ 后 full-row-rank 是开条件，集合局部闭，可直接分解。
+* 专家 53 号：$k=3$ 的"秩层=不可约分量"**不成立**（115 已撤回）；一般框架只能是**determinantal stratification**，
+  不是线性/不可约。
 
 ## 做法
 
 **1. 底空间与 $\dim X_S$。** 由 108 的秩公式，
 $$\dim X_S=\omega-\big(\operatorname{rank}[P;Q]-\operatorname{rank}Q\big).$$
-（证明：$a\mapsto aP\bmod\operatorname{row}Q$ 的像是
-$(\operatorname{row}P+\operatorname{row}Q)/\operatorname{row}Q$，秩-零化度。）
+另外 $\dim(\widetilde E_S\cap X_S)=e-\operatorname{rank}(\varphi_S|_{\widetilde E_S})$。
 
-**2. 精确 admissibility。** $E\subseteq S$ 且 $X_S\subseteq S$，故
-$$\dim(E+X_S)=e+\dim X_S-\dim(E\cap X_S).$$
-于是 $E+X_S=S\iff e+\dim X_S-\dim(E\cap X_S)=\omega$。按 $t=\dim(E\cap X_S)$ 细分；
-$t$ 是秩条件（局部闭），每片上 $e+\dim X_S-t$ 常值。另需 $m\ge\omega-e$（底部 $m$ 行要张成 $S/E$）。
+**2. 坐标修正。** $E\subseteq S$ 时，$\widetilde E_S$ 是 $E$ 在基 $B$ 下的坐标，$\dim\widetilde E_S=e$。
+于是
+$$\widetilde E_S+X_S=\mathbb C^\omega\iff e+\dim X_S-\dim(\widetilde E_S\cap X_S)=\omega.$$
+按 $\operatorname{rank}(\varphi_S|_{\widetilde E_S})$ 细分（秩条件，局部闭），每片上
+$\dim(\widetilde E_S\cap X_S)$ 常值。另需 $m\ge\omega-e$。
 
-**3. 总 incidence 空间。** $\mathcal A$ 的坐标是 $(\sigma,(x_i,y_i))$；$x_i=a_iB^\top$、$y_i=b_iB^\top$，
-兼容 $a_iP+b_iQ=0$ 是线性方程；$\operatorname{rank}H=\omega$、$\ker H\subseteq\ker H_A$ 是多项式条件；
-$E+X_S=S$ 与 $m\ge\omega-e$ 只依赖 $\sigma$；满行秩 lift 是开条件（见 7）。
-把这些条件按秩分层，得到有限个局部闭层（秩只取有限个值）。
+**3. lifted incidence space。** $\mathcal I$ 的坐标是 $(\sigma,R)$；前五个条件是秩/包含条件，
+$\operatorname{rank}[L_0;R]=q$ 是开条件（某个 $q\times q$ 子式非零）。所以 $\mathcal I$ 是**局部闭**的；
+按秩分层后每层局部闭，可分解为不可约分量。
+与压缩对的关系：$(\sigma,R)\mapsto(\sigma,H,H_A)$ 的像是投影，按 Chevalley 只保证 constructible；
+这就是为什么要把 $R$ 保留在空间里。
 
-**4. 闭性。** 固定常秩层 $Z$。把 $\lambda$ 齐次化到 $\mathbb P^1$，考虑
-$$\mathcal W=\{(\sigma,x,y,[\lambda_0:\lambda_1])\in Z\times\mathbb P^1:\ 
-\text{全部 }\omega\text{-子式 of }(\lambda_0H-\lambda_1H_A)\text{ 为零}\}.$$
-$\mathcal W$ 闭。在 $\lambda_1=0$ 处，$\lambda_0H-\lambda_1H_A=\lambda_0H$ 的秩
-$=\operatorname{rank}H=\omega$，故 $\mathcal W$ 不与无穷远纤维相交。投影
-$\pi:\mathcal W\to Z$ 是紧合映射（$\mathbb P^1$ 紧合）的复合，故像 $\mathcal B_{\mathcal A}$ 闭。$\square$
+**4. 闭性。** 固定常秩层 $Z$。把 $\lambda$ 齐次化到 $\mathbb P^1$，坏集是
+$\{(\sigma,R,[\lambda_0:\lambda_1]):\text{全部 }\omega\text{-子式为零}\}$ 的投影；在无穷远处
+$\lambda_0H-\lambda_1H_A=\lambda_0H$ 的秩 $=\operatorname{rank}H=\omega$，故不与无穷远纤维相交；
+投影紧合，像闭。
 
-**5. 二分。** 设 $Z$ 不可约。闭集 $\mathcal B_{\mathcal A}$ 要么 $=Z$，要么是真闭子集；后者补集非空
-Zariski 开稠密。$\square$
-
-**6. 判定。** 在 $\mathbb C(Z)$ 上，$\Delta_Z(\lambda)=\gcd$ 全部 $\omega$-子式；
-$\Delta_Z$ 非常数 $\iff$ 一般点有公共根 $\iff Z\subseteq\mathcal B_{\mathcal A}$；
-$\Delta_Z$ 是单位 $\iff$ 一般点无公共根 $\iff$ 好点开稠密。$\square$
-
-**7. 满行秩 lift。** 给定兼容的 $(H,H_A)$，解线性系统 $RN_K=H[1:]$、$RAN_K=H_A[1:]$ 得 $R$ 的仿射空间；
-$\operatorname{rank}[L_0;R]=q$ 是开条件。需要一条 lifting 引理刻画该仿射空间何时含满行秩的 $R$；
-在本组的 $k=3$ 例子里，112 的表已对好点回代验证（lift=1）。
+**5. 二分与 gcd。** 不可约分量上闭集要么全、要么真闭；真闭的补开稠密。
+在 $\mathbb C(Z)$ 上算 $\omega$-子式的 gcd：非常数 $\iff$ 全坏；单位 $\iff$ 好点开稠密。
 
 ## 进展
 
-* 修正版定理的陈述与五步证明骨架已完成（底空间、$\dim X_S$、精确 admissibility、总 incidence、闭性/二分/gcd、lift）。
-* $k=3,\omega=2,q=3$ 的秩层表（attempts/112）：$d=1$ 例外层好 + lift、开层全坏；$d=2$ 可容许层全坏；
-  $\dim X_S=1$ 层被 (4.2) 正确排除。
-* **未做**：不可约分量分解（本定理把它作为算法假设）；一般 $k$；实点；一般 lifting 引理。
+* 修正版 v2 的陈述与五步骨架已完成：坐标修正、lifted incidence space、determinantal 分层、闭性/二分/gcd。
+* $k=3$ 的实例表（112）保留为**逐实例**的精确数据；其"一般线性性"解释已撤回（见 115）。
+* **未做**：一般分量分解；$e>0$ 的完整处理（已给 rank 指标，但未算分量）；$k>3$；实点。
 
 ## 最终结论
 
-* 修正版定理把专家指出的两个问题都改掉了：
-  (i) admissibility 用 (4.2)，不再用 $X_S\not\subseteq E$；
-  (ii) 底空间是 $\mathbb P((E+F_0)^\perp)$，genericity 作用在总 incidence 空间。
-* 定理的**结构部分**（闭性/二分/gcd）是 B.24 的逐层化；新内容是精确 admissibility 与总 incidence 空间。
-* 定理的**算法部分**仍未完成：不可约分量枚举、每层 generic gcd、一般 lifting。
+* 定理现在是**坐标正确**、**以 lifted incidence space 为中心**、**determinantal 分层**的版本；
+  不再声称 $k=3$ 的一般线性/不可约性。
+* 结构部分（闭性/二分/gcd）仍是 B.24 的逐层化；新内容是坐标修正与 lifted 空间。
+* 算法部分（分量分解、每分量 gcd）仍未完成；112 是逐实例数据，不是一般定理。
 
 ## 放弃原因
 
-* 没有做不可约分量分解；112 的表是秩层表，不是分量表。
-* 没有证一般 lifting 引理；只有 $k=3$ 实例的回代验证。
-* 一般 $k>\omega+1$ 与实点未处理。
+* 没有做一般 determinantal 分量的不可约分解。
+* $e>0$ 只给了秩指标（$\operatorname{rank}(\varphi_S|_{\widetilde E_S})$），没有逐例计算。
+* $k>3$ 与实点未处理。
 
 ## 残留价值
 
-* 一条按专家裁决修正过的、可寄的定理陈述；把 (4.2)、$\mathbb P((E+F_0)^\perp)$、总 incidence 空间写进了正式框架。
-* 与 112 的表配套：$k=3$ 的秩层数据可直接代入。
-* 为论文包的“投影约束定理”一节提供了正确版本。
+* 一条按 52/53 号裁决修正的、可寄的定理陈述；把 $\widetilde E_S$、lifted incidence space、
+  determinantal 分层写进了正式框架。
+* 与 112（逐实例数据）、114（lifting）、115（撤回与反例）配套。
+* 为论文包的“投影约束定理”一节提供正确版本。
 
 ## 相关文件
 
-* [attempts/107](107_projective_constrained_theorem_v2.md)（旧稿；本文件修正其 admissibility 与底空间）
-* [attempts/108](108_layer_constancy.md)（$\dim X_S$ 与 (4.2)）
-* [attempts/112](112_incidence_table.md)（$k=3$ 的秩层表）
-* [attempts/110](110_d2_all_bad_example.md)（$d=2,U_0=0$ 全坏）
+* [attempts/107](107_projective_constrained_theorem_v2.md)（旧稿）
+* [attempts/108](108_layer_constancy.md)（$\dim X_S$ 与 $\widetilde E_S$）
+* [attempts/112](112_incidence_table.md)（$k=3$ 逐实例表）
+* [attempts/114](114_lifting_lemma.md)（lift 引理）
+* [attempts/115](115_k3_component_decomposition.md)（$k=3$ 线性性撤回 + 反例）
 * [proof/B.24/README.md](../../../proof/B.24/README.md)（闭性、定理 A）
 
 ## 状态
 
-* 定理：**[草稿，M2]**；按专家 52 号修正；结构部分依赖 B.24（M3）。
-* 实例：112 的表（$k=3$）。
-* 未做：不可约分量、一般 $k$、实点、一般 lifting。
+* 定理：**[草稿，M2]**；按专家 52/53 号修正；结构部分依赖 B.24（M3）。
+* 实例：112 的表（逐实例）；115 的反例说明一般线性性不成立。
+* 未做：一般分量分解、$e>0$ 逐例、$k>3$、实点。

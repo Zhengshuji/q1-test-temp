@@ -1,81 +1,83 @@
-# $k=3$ 的分量分解：秩层就是不可约分量
+# $k=3$ 的秩层：一般线性性不成立（撤回）
 
-> 2026-11-08。补专家 52 号 §7 的"per irreducible component"要求：对 $k=3$、$e=0$ 的情形，
-> 证明 112 的秩层表**就是**不可约分量表——秩条件都是 $\sigma$ 的线性条件，层是射影子空间或其开集，
-> 因而不可约。状态：**M2（纸面）**；对五个实例逐条核对。
+> 2026-11-08。专家 53 号给出反例，**撤回**"$k=3,e=0$ 时秩层 = 不可约分量"的一般断言。
+> 保留正确的 $\operatorname{rank}Q$ 公式与五个实例的逐实例表；把 stacked rank 改述为 **determinantal**。
+> 状态：一般断言 **[撤回]**；实例表 **[精确验证]**。
 
 ## 目标
 
-对 $k=3$、$q=3$、$\omega=2$、$e=\dim E=0$，证明：112 表中每个秩层
-$(\operatorname{rank}Q,\operatorname{rank}[P;Q],\dim X_S,t=0)$ 是一个不可约分量（或分量之并，需按子空间拆开）。
+1. 记录撤回与反例；
+2. 保留正确的部分（$\operatorname{rank}Q$ 的线性公式、112 的逐实例数据）；
+3. 给出正确的替代陈述（代数性，不是不可约性）。
 
 ## 设想与理由
 
-* $B^\top:\mathbb C^3\to\mathbb C^2$ 的核是 $\operatorname{span}\{\sigma\}$（因为 $S=\ker\sigma$）。
-* 于是
-  $$\operatorname{rank}Q=\operatorname{rank}(B^\top Z_2)=\operatorname{rank}Z_2-\dim(\operatorname{im}Z_2\cap\operatorname{span}\{\sigma\}).$$
-  右边只依赖 $\sigma$ 是否落在固定子空间 $\operatorname{im}Z_2$ 里——这是**线性**条件。
-* 同理 $\operatorname{rank}[P;Q]$ 只依赖 $\operatorname{im}Z_1\cap\operatorname{span}\{\sigma\}$、
-  $\operatorname{im}Z_2\cap\operatorname{span}\{\sigma\}$ 的维数；这些"$\sigma$ 落在某子空间"的条件也是线性的。
-* 线性条件在 $\mathbb P^2$ 上切出射影子空间；子空间不可约，其非空开集也不可约。故每个秩层（若在一个子空间上）
-  是不可约的；若同一秩元组出现在多个不相交子空间上，则该行是并，需要拆开。
+* 旧证明只用了
+  $$\operatorname{rank}Q=\operatorname{rank}Z_2-\dim(\operatorname{im}Z_2\cap\operatorname{span}\{\sigma\})$$
+  的线性性，然后**错误地假设** $\operatorname{rank}[P;Q]$ 也由两个独立的交维数决定。
+* 专家 53 号的反例说明：两个交维数可以恒定，而 stacked rank 跳变——因为两个 $\sigma$ 必须来自**同一个**
+  定义域向量（common preimage），这是特征向量条件，不是线性条件。
 
 ## 做法
 
-**命题**：设 $k=3$、$e=0$。对每个秩元组 $(\operatorname{rank}Q,\operatorname{rank}[P;Q])$，其 locus 是
-$$\{\sigma\in\mathbb P^2:\ \dim(\operatorname{im}Z_i\cap\operatorname{span}\sigma)=s_i\ (i=1,2)\}$$
-的有限布尔组合，其中每个 $s_i$ 条件都是"$\sigma$ 属于/不属于某个固定子空间"。故 locus 是若干射影子空间
-之差；每个非空连通片是射影子空间的开集，不可约。
+**反例（专家 53 号）**：$k=3$，
+$$Z_1=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix},\qquad
+Z_2=\begin{pmatrix}1&0\\0&2\\0&0\end{pmatrix}.$$
+$\operatorname{im}Z_1=\operatorname{im}Z_2=U=\langle e_1,e_2\rangle$。对 $\sigma\in U$，
+$$\dim(\operatorname{im}Z_1\cap\operatorname{span}\sigma)=\dim(\operatorname{im}Z_2\cap\operatorname{span}\sigma)=1$$
+恒成立；但
+$$\operatorname{rank}\begin{bmatrix}P\\Q\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}Z_1\\Z_2\end{bmatrix}
+-\dim\Big(\operatorname{im}\begin{bmatrix}Z_1\\Z_2\end{bmatrix}\cap(\operatorname{span}\sigma\oplus\operatorname{span}\sigma)\Big).$$
+共同原像存在 $\iff$ $T(s_1,s_2)^\top=\mu(s_1,s_2)^\top$，$T=\operatorname{diag}(1,2)$；
+故只在两个特征向量 $[1:0]$、$[0:1]$ 处堆叠秩为 $1$，其余为 $2$。
+所以 rank-$(1,1)$ 层是**两个点**，可约。
 
-*证明*：$\operatorname{rank}Q$ 的公式如上；$\operatorname{rank}[P;Q]$ 由 $S\times S\to\mathbb C^d$ 的核维数决定，
-而核只依赖 $S$ 与 $\operatorname{im}Z_1,\operatorname{im}Z_2$ 的交；这些交的维数只依赖 $\sigma$ 落在哪些固定子空间里。
-固定交维数的 locus 是"$\sigma$ 在子空间 $U$ 中且不在更小子空间 $U'$ 中"的有限交，即射影子空间之差。
-射影子空间不可约，其非空开集不可约。$\square$
+**正确的替代陈述**：
+* $\operatorname{rank}Q$ 层由线性入射条件 $[\sigma]\in\mathbb P(\operatorname{im}Z_2)$ 控制；
+* stacked-rank 层是 $M(\sigma)=\begin{bmatrix}B(\sigma)^\top Z_1\\B(\sigma)^\top Z_2\end{bmatrix}$ 的
+  **determinantal locus**（全部 $(s+1)$-子式为零），是局部闭代数集，但**不必线性、不必不可约**；
+* $e>0$ 时还要加 $\operatorname{rank}(\varphi_S|_{\widetilde E_S})$，因为
+  $\dim(\widetilde E_S\cap X_S)=e-\operatorname{rank}(\varphi_S|_{\widetilde E_S})$；
+* $k>3$ 时 $\operatorname{rank}Q=\operatorname{rank}Z_2-\dim(\operatorname{im}Z_2\cap T)$（$T$ 是 $S$ 的零化子），
+  stacked 部分仍是 coupled 的 degeneracy locus，不是单个 Schubert 条件。
 
-**对五个实例的核对**：
-
-| 实例 | $d$ | $\operatorname{im}Z_2$ 与底空间 | 分量 |
-|---|---|---|---|
-| 179/589/794 | 1 | $\operatorname{im}Z_2=\langle e_1\rangle$；底 $\mathbb P^1$ 含点 $(1,0,0)$ | 开集 $\mathbb P^1\setminus\{pt\}$（$\operatorname{rank}Q=1$，全坏）+ 点（$\operatorname{rank}Q=0$，好） |
-| 138 | 2 | $\operatorname{im}Z_2=\langle e_2,e_3\rangle$ = 底空间 | $\operatorname{rank}Q=1$ 全底；按 $\operatorname{rank}[P;Q]$ 分成开集与点 |
-| 261 | 2 | $\operatorname{im}Z_2=\langle e_1,e_2\rangle$；底 $\mathbb P^2$ | 线 $\mathbb P(\operatorname{im}Z_2)$（$\operatorname{rank}Q=1$，再分 $(1,1)/(1,2)$）+ 开集（$\operatorname{rank}Q=2$） |
-
-这些与 112 的表一致；每个秩元组在一个子空间或其开集上，故 112 的行就是分量。
+**引用**：Bruns–Vetter, *Determinantal Rings*；Fulton, *Intersection Theory* Ch. 14（degeneracy loci / Thom–Porteous）；
+Fulton, *Young Tableaux* Ch. 9–10（Schubert）；Hartshorne II.3.19（Chevalley）。
 
 ## 进展
 
-* 命题与证明已写；五个实例逐条核对。
-* 由此 112 的表可以改称"分量表"（在 $k=3,e=0$ 的范围内）。
-* $d=1$ 开层的 generic gcd $=\lambda t$（104）就是该分量的判定证书；例外点 gcd $=1$。
-* $d=2$ 的分量全坏（110 的命题；261 采样）。
+* 撤回已记录；反例已核对（$T=\operatorname{diag}(1,2)$ 的两个特征向量）。
+* 112 的五个实例表**仍是逐实例精确数据**；每一行可能仍然正确，但旧的一般证明不再成立，
+  需要逐实例直接计算（112 的枚举 + 104 的符号 gcd 就是这种逐例证据）。
+* 正确的通用结论只有：秩层是**局部闭代数集**（determinantal），不是"射影子空间/开集"。
 
 ## 最终结论
 
-* 对 $k=3,e=0$，**秩层 = 不可约分量**；112 的表满足专家 §7 的"per irreducible component"要求。
-* 分量上的好坏由 generic gcd 判定：$d=1$ 开层 $\lambda t$、例外点 $1$；$d=2$ 全坏。
-* 这把 112 从"秩层表"升级为"分量表"，补上了专家 §7 的第 4–7 项。
+* **一般断言撤回**：$k=3,e=0$ 时秩层**不一定**是不可约分量；反例给出可约的 rank-$(1,1)$ 层。
+* 保留：$\operatorname{rank}Q$ 的线性公式、112 的逐实例表、$e>0$ 的秩指标、$k>3$ 的 Schubert 类比。
+* 这条撤回直接影响 113：定理只能是 determinantal stratification，不能声称一般线性/不可约。
 
 ## 放弃原因
 
-* 只处理 $e=0$；$e>0$ 时 $t=\dim(E\cap X_S)$ 的 locus 需要单独的线性性检查（可能仍是线性的，但未证）。
-* 只处理 $k=3$；$k>3$ 时秩条件不再是射影空间的线性条件，需要一般的 determinantal variety 理论。
-* "同一秩元组在多个子空间上"的拆分没有写成算法；五个实例里未出现。
+* 没有一般不可约分解；反例说明它本来就不成立。
+* 112 的表没有逐行重算"不可约性"；只保留了枚举证据。
 
 ## 残留价值
 
-* 一条干净的"秩层 = 分量"命题，适用于 $k=3,e=0$。
-* 112 的表由此成为分量表，可直接用于修正版投影定理（113）的实例化。
-* 给出了 $e>0$ 与 $k>3$ 的明确边界。
+* 一个清晰的反例，说明"两个独立交维数"不足以决定 stacked rank。
+* 正确的 determinantal 框架与引用。
+* 保留了 112 的逐实例数据（作为例子，不是定理）。
 
 ## 相关文件
 
-* [attempts/112](112_incidence_table.md)（秩层表）
-* [attempts/113](113_projective_theorem_corrected.md)（修正版投影定理）
+* [attempts/112](112_incidence_table.md)（逐实例表）
+* [attempts/113](113_projective_theorem_corrected.md)（改为 determinantal stratification）
+* [attempts/114](114_lifting_lemma.md)（lifting）
 * [attempts/104](104_p2_constrained_locus.md)（$d=1$ 的符号 gcd）
-* [attempts/110](110_d2_all_bad_example.md)（$d=2$ 全坏）
 
 ## 状态
 
-* 命题：**[已证-纸面，M2]**（$k=3,e=0$）。
-* 实例核对：**[精确验证 5 实例]**。
-* 未做：$e>0$、$k>3$、多子空间拆分的算法。
+* 一般断言：**[撤回]**（专家 53 号反例）。
+* 逐实例表：**[精确验证 5 实例]**，不是一般定理。
+* 正确框架：determinantal stratification（局部闭代数集）；不可约分量需逐例/一般理论。
