@@ -97,6 +97,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$k>3$ 第一步**（[attempts/118](augmentation_family/attempts/118_k_omega_plus_1_d2_attempt.md)）：交集 $0\Rightarrow$ 全坏（任意 $k=\omega+1,d=2$）；
    **一般情形**（[attempts/119](augmentation_family/attempts/119_general_case_vs_enumeration.md)）：113 的定理 $k$-无关；逐 $k$ 只是例子；开放是分量/gcd 复杂度；
    **Q9**（[docs/05](../docs/05_open_questions.md)）：分量分解复杂度（分量界、族上 gcd、实点）——当前主线，不再逐 $k$；
+   **Q9 第一步**（[attempts/120](augmentation_family/attempts/120_base_component_bound.md)）：$d=2$ 底空间分量 $\le16$；纤维开放；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

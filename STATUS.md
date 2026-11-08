@@ -58,6 +58,7 @@
 > **一般情形**（attempts/119）：113 的定理 $k$-无关；逐 $k$ 只是例子；开放是分量/gcd 的复杂度（$q1$）。
 > **Q9 已立**（[docs/05](docs/05_open_questions.md)）：投影约束定理的分量分解复杂度——
 > 分量个数/次数界、族上 gcd、实点；这是 $q1$ 的当前具体内容，不再逐 $k$ 枚举。
+> **Q9 第一步**（attempts/120）：$k=\omega+1,d=2$ 的底空间分量 $\le16$（与 $k$ 无关）；难点在纤维的 $\operatorname{rank}H$。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
