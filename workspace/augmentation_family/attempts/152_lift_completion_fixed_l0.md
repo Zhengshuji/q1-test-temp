@@ -73,6 +73,22 @@ $$\boxed{q-\omega\le d'_C(V).}$$
 
 $q=\omega+1$ 时 $q-\omega=1$：定理 A 只需 $d'_C\ge1$，定理 B 只需 $d'_C(V)\ge1$。
 
+## 实现中发现的进一步约束（2026-11-08）
+
+在合成实例上跑 v2 算法（ω=q−1、$W_L$ 优先、仿射方程 + 齐次补秩）时发现：
+
+1. **$H_A$ 不是自由的**：对 $H$ 的每一行 $h$，其提升 $r$ 的 $LAN$ 等于 $hAN$ 加上看不见修正
+   $gAN$；而 $g\in\operatorname{row}[C;CA]$ 的修正只落在 $\operatorname{im}\Gamma=\operatorname{span}(CA^2N)$ 方向。
+   因此 $H_A$ 的“强制部分”是 $HAN$，$gAN$ 只能改一个方向。可容许性不仅是 $V\subseteq\ker H_A$，
+   而是 $V\subseteq\ker(HAN+GAN)$，其中 $GAN$ 受限于 $\operatorname{im}\Gamma$。
+2. **顶部行的特征值可造成必坏**：若 $L_0N$ 是 $A$ 的特征向量（$L_0AN=\lambda_0L_0N$），
+   则 $P(\lambda_0)$ 的顶部行消失；若其余压缩行在 $\lambda_0$ 不能补足秩，
+   且看不见方向都在 $\operatorname{row}[C;CA]$ 内（无法提供 $\lambda_0$ 处的新方向），则该 $V$ 必坏。
+   这解释了合成例中 $t=2$、顶部行为特征向量时找不到见证。
+
+**算法含义**：正确管线应把 $H_A$ 写成 $HAN+\Gamma(X)$，先解 $V\subseteq\ker(HAN+\Gamma(X))$ 的线性条件，
+再解秩完成；不能把 $H_A$ 当作自由变量。
+
 ## 进展
 
 * 定理 A/B 的陈述与证明已写出（按 00 号复核的框架，含固定 $L_0$）。
