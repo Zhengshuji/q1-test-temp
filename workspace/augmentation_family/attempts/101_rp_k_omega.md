@@ -78,6 +78,12 @@ $$\deg\Delta_k=0\iff \operatorname{rank}P_0(\lambda)=k\ \ \forall\lambda\in\math
 Storjohann–Labahn 1997 是**方阵非奇异、$\mathbb Z[x]$** 上的 Las Vegas 算法，**不能**直接当作本处矩形情形的引用；
 本项目实现 `tools/verification/poly_smith.py` 只作工具。$\deg\Delta_k\le k$。
 
+**矩形的桥接（attempts/106）**：若 $UP=[D;0]$（$U$ 幺模、$D$ 为 $k\times k$ 三角块），则
+$\Delta_k(P)=\det D$（差一个非零常数）——证明只用 Cauchy–Binet + $k$-子式理想的不变性。
+于是"矩形行列式因子"归约到**矩形 Hermite 形**（Storjohann–Labahn 的矩形预处理；
+Beckermann–Labahn–Villard 的一般标准形），不必把 KKS 的方阵定理硬套到矩形情形。
+仍在核对的是：矩形 Hermite 形的精确位复杂度陈述（若只给 Las Vegas，可并入 RP）。
+
 **定理的证明**：
 
 *（无假阳性）* 若答案为 NO，则 $D=\varnothing$ 或 $D\subseteq\mathcal B$。前者每次抽样秩检验失败；后者每个可容许样本都坏，

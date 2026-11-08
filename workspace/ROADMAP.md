@@ -62,6 +62,8 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 - **Smith/行列式因子**：Kaltofen–Krishnamoorthy–Saunders 1987（确定性，**但显式定理是方阵非奇异**）；
   Storjohann–Labahn 1997（方阵非奇异/$\mathbb Z[x]$ 的 Las Vegas）；矩形来源：
   Storjohann–Labahn（rectangular Hermite）、Beckermann–Labahn–Villard 2006。
+- **矩形行列式因子**：桥接引理（[attempts/106](augmentation_family/attempts/106_rectangular_determinantal_divisor.md)）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
+  矩形 Hermite 来源：Storjohann–Labahn 矩形预处理、Beckermann–Labahn–Villard 2006。
 - **仿射矩阵空间/奇异性**：Buss–Frandsen–Shallit 1999；Ivanyos–Karpinski–Qiao–Santha 2015；
   Recht–Fazel–Parrilo 2010（affine rank minimization）——只作**源问题候选**，归约必须保留共享 $R$。
 - **刻画**：Fernando 2026（arXiv:2609.33615 / 2609.37992）；见 [literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](../literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
@@ -84,9 +86,10 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）——
    incidence 分层 + 逐层二分 + generic gcd。剩余：分层参数化、逐层 gcd、例外层回代 $R$。
    **验收**：分量结构与逐分量好坏判定 + 精确验证/符号证书。
-2. **矩形行列式因子引理**（并行技术收口）：KKS 1987 的显式定理是**方阵非奇异**；
-   需矩形来源（Storjohann–Labahn rectangular Hermite；Beckermann–Labahn–Villard）或自证归约 + 位复杂度。
-   **验收**：一条精确引理（输入/输出/位长）+ 引用或归约证明；RP 由此无条件。
+2. **矩形行列式因子引理**（并行技术收口）：**桥接已证**（[attempts/106](augmentation_family/attempts/106_rectangular_determinantal_divisor.md)）：
+   若 $UP=[D;0]$ 且 $U$ 幺模，则 $\Delta_k(P)=\det D$（差单位）；于是只需**矩形 Hermite 形**
+   （Storjohann–Labahn rectangular；Beckermann–Labahn–Villard），不必套 KKS 的方阵定理。
+   剩：矩形 Hermite 的精确位复杂度引用 + $D$ 的次数/位长界。**验收**：引用核对；RP 由此无条件。
 3. **论文包**：修正后的 RP + 自由区判据 + 层定理（含 Lean 内核，注明 scope）——等 1/2 稳定后组装。
    **验收**：一份自包含稿件；不声称 hardness / 完整复杂度分类。
 4. **硬度/等价**（推迟）：自由区先做 **two-compression 结式检验**（$f_i=\det(M_iP_t)$，
