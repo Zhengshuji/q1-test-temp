@@ -41,9 +41,9 @@
 > 开层符号 gcd $=\lambda t$（$t\ne0$ 即 $\lambda$）全坏；例外点 $\sigma=(1,0,0)$ 有显式好 $R$（七条检查全过）⟹ **混合**（纤维维数跳变）。
 > 见 [attempts/104](workspace/augmentation_family/attempts/104_p2_constrained_locus.md)。
 > **投影约束定理草稿**（attempts/105）：incidence 分层 + 逐层二分 + generic gcd；算法部分未完成。
-> **写实版**（attempts/107）+ **常值性**（attempts/108）+ **族定理**（attempts/109）+ **$d=2$ 首例**（attempts/110）：
-> $d=1$ 族（$V_0\ne0$，含 $ab=0$ 边界）混合；$d=2$ 首例可容许轨迹两点、整层全坏（$\lambda_0=-1$ 与 $0$）；
-> 三实例程序化核对；剩一般 $d=2$/$q=2$/Lean/实点。
+> **写实版**（attempts/107）+ **常值性**（attempts/108）+ **族定理**（attempts/109）+ **$d=2$ 首例**（attempts/110）+ **$q_{\min}$ 检查**（attempts/111）：
+> $d=1$ 族（$V_0\ne0$，含 $ab=0$）混合；$d=2$ 首例两点全坏；
+> $q_{\min}(794)=2$、$q_{\min}(138)=2$；179/589 $\in\{2,3\}$；**层 $\ne$ 阶**。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
