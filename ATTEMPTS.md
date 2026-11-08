@@ -215,6 +215,7 @@
 | WP2-199 | chart $F_A(X)$ 的次数：精确验证 | [workspace/augmentation_family/attempts/177_chart_degree_check.md](workspace/augmentation_family/attempts/177_chart_degree_check.md) | 完成（精确验证 25/25）| $F_A(X)$ 每元素总次数 $\le2$（sympy 符号，5 组 $(m,u)$×5 实例）；与 171 的 chart 恒等式、174 的 Lean 核恒等式互补；Lean chart 未做（分工写明）|
 | WP2-200 | forced-plane 行空间判据的 Lean 内核 | [workspace/augmentation_family/attempts/178_forced_criterion_lean.md](workspace/augmentation_family/attempts/178_forced_criterion_lean.md) | 完成（Lean + M3）| `mem_range_dualMap_iff`：$\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$；axioms 仅标准三条；STATEMENT_MAP §B.26；L4 |
 | WP2-201 | $c=2$ 算法的适用范围与完成度 | [workspace/augmentation_family/attempts/179_c2_scope.md](workspace/augmentation_family/attempts/179_c2_scope.md) | 完成（M2 记录）| 完全：$q=3,\omega=2,\dim W_L=c$（forced-plane，含 Lean/证书）；搜索：$\dim W_L>c$（找到即可行，未找到不定）；未覆盖：$q>3/\omega\ne2$ |
+| WP2-202 | 统一层求解器：一个工具覆盖任意 $(q,\omega,c)$ | [workspace/augmentation_family/attempts/180_uniform_stratum_solver.md](workspace/augmentation_family/attempts/180_uniform_stratum_solver.md) | 完成（工具 + 精确验证 5/5）| `stratum_solver.solve(A,C,L0,q,omega)`：$c=k-\omega$、$W_L$、枚举 $V$、可容许方程、秩 $\omega$、铅笔 gcd、构造 $L$；seed10 与 168 FOUND，16/21（$q=3,4$）none；搜索非完备 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
