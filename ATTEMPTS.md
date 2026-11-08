@@ -234,6 +234,7 @@
 | WP2-218 | ARM(3) 归约的设计与障碍（计划）| [workspace/augmentation_family/attempts/196_ARM3_reduction_plan.md](workspace/augmentation_family/attempts/196_ARM3_reduction_plan.md) | 计划（M0/M1）| 目标：ARM(3)→DEC(q)，$\omega=3$、$c=k-3$ 无界；六条表达力要求；五个障碍（$H$ 无任意仿射约束、$H/H_A$ 同源、谱、提升、变量识别）；最小 gadget 待做 |
 | WP2-219 | 表达力限制：$H$ 的约束是行空间型，不是任意仿射型 | [workspace/augmentation_family/attempts/197_ARM3_expressiveness_limit.md](workspace/augmentation_family/attempts/197_ARM3_expressiveness_limit.md) | 完成（M2 观察）| $(5a)$ 给 $\operatorname{row}H\subseteq\operatorname{Ann}(V)$（子空间型）+ 顶行 + 开条件；$H$ 的底部行在 $\operatorname{Ann}(V)$ 内自由；直接 $X=H$ 的 ARM 归约不成立；四种绕法待研究 |
 | WP2-220 | $V$-chart 路线：约束是二次/incidence 型 | [workspace/augmentation_family/attempts/198_V_chart_expressiveness.md](workspace/augmentation_family/attempts/198_V_chart_expressiveness.md) | 完成（M2 分析）| $A(V)\subseteq V$ 在 chart 中是 $XA_{12}X$ 的二次方程；不变 $V$ 可容许自动、铅笔一般好；非不变 $V$ 是提升的线性条件；自然约束无“$X$ 的线性方程”；建议 incidence 线性化或换 ETR 源 |
+| WP2-221 | incidence 线性化实验：Sylvester 型线性条件，非任意仿射 | [workspace/augmentation_family/attempts/199_incidence_linearization.md](workspace/augmentation_family/attempts/199_incidence_linearization.md) | 完成（M2 分析）| $A_{12}=0$ 时不变性为 $A_{21}+A_{22}X-XA_{11}=0$（线性 Sylvester）；逐元 $(\mu_j-\lambda_i)X_{ij}=-(A_{21})_{ij}$；能固定 entry/差结构线性关系，不能实现任意 $\langle A_i,X\rangle=b_i$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
