@@ -166,6 +166,7 @@
 | WP2-150 | Lean 铅笔秩因子化：$\operatorname{rank}(fg)=\operatorname{rank}f$（$g$ 满射）| [workspace/augmentation_family/lean/PencilRank.md](workspace/augmentation_family/lean/PencilRank.md) | 完成（Lean 内核）| `rank_comp_of_surjective`：$g$ 满射 ⇒ $\operatorname{rank}(f\circ g)=\operatorname{rank}f$；用于 $\lambda H-H_A=(\lambda U-G)V$；axioms 干净；分裂对接未做 |
 | WP2-151 | Lean 分裂引理：$\operatorname{rank}(\lambda U-G)=\operatorname{rank}(\lambda I-A_W,-B)$ | [workspace/augmentation_family/lean/Splitting.md](workspace/augmentation_family/lean/Splitting.md) | 完成（Lean 内核）| `splitting_rank`：$e(Uw)=(w,0)$、$e(Gw)=(A_Ww,Bw)$ ⇒ 铅笔秩等于块映射秩；axioms 干净；完整块判据组合未做 |
 | WP2-152 | Lean 块判据完整秩形式：$\operatorname{rank}(\lambda I-A,-B)<\omega\iff\exists y\ne0$ 特征向量 | [workspace/augmentation_family/lean/BlockIff.md](workspace/augmentation_family/lean/BlockIff.md) | 完成（Lean 内核）| `block_criterion_iff`：秩 $<\omega$ $\iff$ $\exists y\ne0,\ Ay=\lambda y,\ By=0$；配合 4c 得铅笔形式；axioms 干净；$\operatorname{rank}[P;Q]$ 未做 |
+| WP2-153 | 双曲秩恒等式 $\ker[P;Q]\cong\ker[v,Av]$（纸面）| [workspace/augmentation_family/attempts/140_hyperplane_rank_identity.md](workspace/augmentation_family/attempts/140_hyperplane_rank_identity.md) | 完成（M2；Lean 未做）| $\psi(u)=(a,b)$（$Z_1u=av,Z_2u=bv$）；关系 $av+bAv=0$；$Z_2$ 单射 ⇒ 单射；$\ker T=\operatorname{im}[Z_1;Z_2]$ ⇒ 满射；得 $\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av]$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
