@@ -168,6 +168,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **62 号裁决**（[attempts/194](augmentation_family/attempts/194_62_verdict_implementation.md)）：O1 判据更正；硬度 ARM(3)；
    **个别/同时提升**（[attempts/195](augmentation_family/attempts/195_lift_individual_vs_simultaneous.md)）：逐行可同时组装；
    **ARM(3) 归约计划**（[attempts/196](augmentation_family/attempts/196_ARM3_reduction_plan.md)）：表达力引理与障碍；
+   **表达力限制**（[attempts/197](augmentation_family/attempts/197_ARM3_expressiveness_limit.md)）：$H$ 约束是行空间型；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

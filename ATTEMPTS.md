@@ -232,6 +232,7 @@
 | WP2-216 | 专家 62 号裁决落实：O1 判据更正、O2 限定、硬度路线 | [workspace/augmentation_family/attempts/194_62_verdict_implementation.md](workspace/augmentation_family/attempts/194_62_verdict_implementation.md) | 完成（M2 记录）| O1 改为 $\ker(A_*-\lambda I)\cap\ker B_*=\{0\}$（特征空间单射）；可对角化⇒好已删；O2 特征线不必有限、188 个别提升、开性不决定空；硬度首选 ARM(3)，两工作流并行 |
 | WP2-217 | 188 的个别提升可同时组装；全局条件是 $d'_C$ 不等式 | [workspace/augmentation_family/attempts/195_lift_individual_vs_simultaneous.md](workspace/augmentation_family/attempts/195_lift_individual_vs_simultaneous.md) | 完成（M2）| 188 的调整逐行独立、无耦合 ⇒ 可同时组装；全局条件是 152 的 $\dim\ker Z_{\rm pair}\le d'_C$；求解器已实现 |
 | WP2-218 | ARM(3) 归约的设计与障碍（计划）| [workspace/augmentation_family/attempts/196_ARM3_reduction_plan.md](workspace/augmentation_family/attempts/196_ARM3_reduction_plan.md) | 计划（M0/M1）| 目标：ARM(3)→DEC(q)，$\omega=3$、$c=k-3$ 无界；六条表达力要求；五个障碍（$H$ 无任意仿射约束、$H/H_A$ 同源、谱、提升、变量识别）；最小 gadget 待做 |
+| WP2-219 | 表达力限制：$H$ 的约束是行空间型，不是任意仿射型 | [workspace/augmentation_family/attempts/197_ARM3_expressiveness_limit.md](workspace/augmentation_family/attempts/197_ARM3_expressiveness_limit.md) | 完成（M2 观察）| $(5a)$ 给 $\operatorname{row}H\subseteq\operatorname{Ann}(V)$（子空间型）+ 顶行 + 开条件；$H$ 的底部行在 $\operatorname{Ann}(V)$ 内自由；直接 $X=H$ 的 ARM 归约不成立；四种绕法待研究 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
