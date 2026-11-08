@@ -71,6 +71,9 @@ $$P(\lambda)_i=\lambda h_i-h_iAN-\Gamma(g_i),\qquad i=0,1,2.$$
   $$a=(-1,-1),\quad b=(-1,1),\quad \text{修正组合 }(1,0),$$
   构造出的 \(L\) 通过 `check_candidate` 的七条检查（$(5a)$、$(5b)$、秩、域等）——
   **seed10 的 \(q=3\) 可行**（\(c=2\)、\(q=\omega+1\)）。这是算法第一次在真实实例上给出完整见证。
+  见证 \(L\)（第一行 \(L_0\)）：
+  $$L=\begin{bmatrix}0&0&-1&1&0&0&-3\\0&-1&0&0&-1&0&0\\2&-1&2&0&-1&0&0\end{bmatrix},$$
+  可复现脚本：[tools/verification/c2_seed10_witness.py](../../../tools/verification/c2_seed10_witness.py)（`python tools/verification/c2_seed10_witness.py` 输出 PASS）。
 * seed16/21：所测网格内仍无可容许 \(H\)（需要更大网格，或它们 \(q=3\) 不可行，待定）。
 
 ## 进展
