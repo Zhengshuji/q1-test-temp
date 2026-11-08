@@ -187,6 +187,7 @@
 | WP2-171 | 一般 $c$ 的分量上界：不变部分 $p(c)n^c$ + $t<c$ 归约 | [workspace/augmentation_family/attempts/149_general_c_component_bound.md](workspace/augmentation_family/attempts/149_general_c_component_bound.md) | 部分（M2）| $t=c$（$V$ 不变）按 Jordan 型分层，分量 $\le p(c)n^c$（无条件）；$t<c$ 归约到确定性子层 $S_{t,u}$ 的不可约性（$c\ge4$ 开放）；$c\le3$ 由 147/148 全界 |
 | WP2-172 | 统一压缩铅笔下降 + 块判据（专家 57 号更正）| [workspace/augmentation_family/attempts/150_universal_pencil_descent.md](workspace/augmentation_family/attempts/150_universal_pencil_descent.md) | 完成（M2）| $(5a)\Rightarrow\ker H\subseteq\ker H_A$，故 $P$ 在 $V$ 上为零、对**所有**可容许 $V$ 下降为 $[\lambda I-A_*;-B_*]$；块判据 (8) 统一；145 两分支作为谱判据**撤回** |
 | WP2-173 | 精确提升完成定理：$q-\omega\le d_C$ | [workspace/augmentation_family/attempts/151_lift_completion_theorem.md](workspace/augmentation_family/attempts/151_lift_completion_theorem.md) | 完成（M2）| 正合列 $0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；判据：$\operatorname{rank}[C;L_0]=p+r$ 且 $q-\omega\le d_C$；$q=\omega+1$ 时只需 $d_C\ge1$；构造 $L=L^{(0)}+[0;XG]$ |
+| WP2-174 | 精确提升完成定理（含固定 $L_0$）：仿射形式与构造 | [workspace/augmentation_family/attempts/152_lift_completion_fixed_l0.md](workspace/augmentation_family/attempts/152_lift_completion_fixed_l0.md) | 完成（M2）| 定理 A（保持压缩对）：$q-\omega\le d'_C$；定理 B（只在 $V$ 上兼容）：$q-\omega\le d'_C(V)$，$d'_C(V)=\dim\ker\mathcal T_V\ge d'_C$；固定 $L_0$ 显式；构造 $L=L^{(0)}+G_b$、$G_b$ 行 $\in\mathrm{row}[C;CA]$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
