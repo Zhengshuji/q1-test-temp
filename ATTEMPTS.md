@@ -208,6 +208,7 @@
 | WP2-192 | $c=3$ 十一层精确清单（Deliverable 3）| [workspace/augmentation_family/attempts/170_c3_strata_table.md](workspace/augmentation_family/attempts/170_c3_strata_table.md) | 完成（M2）| 十一层表：定义、$(t,u)$、Jordan 数据、参数空间、非空、不可约；互斥穷尽证明；不可约性逐层对应 169/158/160 |
 | WP2-193 | $B_{u,v}$ 秩层：不可约性反例、二次 chart、一致分量界 | [workspace/augmentation_family/attempts/171_Buv_rank_strata.md](workspace/augmentation_family/attempts/171_Buv_rank_strata.md) | 完成（M2；专家 60 号）| $B_{u,v}$ 是丛映射 $\varphi_U(x)=Ax+U$ 的秩层；反例 $A=\operatorname{diag}(0,1)$、$u=v=1$ 给两个点；chart $F_A(X)$（二次）；Bézout 界 $b_{u,v}\le\binom{k}{u}(2(u-v+1))^{u(k-u)}$；一般 $c$ 界 = $\sum s^{b(\lambda)}+\sum b_{u,v}$ |
 | WP2-194 | forced-plane 判据的精确证书（seeds 10/16/21）| [workspace/augmentation_family/attempts/172_forced_certificates.md](workspace/augmentation_family/attempts/172_forced_certificates.md) | 完成（精确验证 3/3）| 每底部行输出 $\alpha$（$e_b=\alpha^{\mathsf T}\mathrm{Des}$，强制 0）或 $x$（$x\in\ker\mathrm{Des}$、$b\ne0$）；16/21 证书 $\alpha=(-1,0)$；10 证书 $x=(0,1,0,0,0)$ |
+| WP2-195 | 压缩层 → 提升层的分量传递（专家 60 号 Priority 4）| [workspace/augmentation_family/attempts/173_lift_component_transfer.md](workspace/augmentation_family/attempts/173_lift_component_transfer.md) | 完成（M2）| 固定压缩对的提升纤维 = 仿射空间的开子集（线性提升 + 开秩条件）⇒ 不可约或空；每个不可约压缩分量贡献至多一个不可约提升分量；$d'_C\ge\ker Z_{\rm pair}$ 只影响非空性 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
