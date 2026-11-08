@@ -78,7 +78,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    C 的 $q_{\min}$ 撤回已做。**验收**：101/102/103 三份文档自洽，`audit_layout` 0。
 2. **Lean C**：**已做（2026-11-08）**——`MyProof/LayerAllBad.lean`，`lake build MyProof` exit=0，`STATEMENT_MAP` 已登记。
    **验收**：✅ 整图 exit=0 + 295 声明 / 98 文件 / 218 条目 / 0 问题。
-3. **寄修正/下一封**：A/B 的修正 + C 的撤回 + $q_{\min}=2$ 更正，一页自包含。
+3. **寄修正/下一封**：**51 号已写**（A/B 修正 + C 的 Lean 内核 + $q_{\min}=2$ 更正 + 四条路线请求），待寄。
    **验收**：一封 `workspace/for_expert/NN_*.md`，无路径无日期，Part I–III。
 4. **约束区一般判据**（从 $k-\omega=1$ 起）：目标 = "公共 $\lambda_0$ 的存在性"或逐分量 gcd 的可判定判据。
    **验收**：一个判据（充要或充分）+ 一个反例/正例 + 精确验证。
