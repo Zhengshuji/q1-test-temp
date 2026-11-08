@@ -83,6 +83,14 @@ $$P(\lambda)_i=\lambda h_i-h_iAN-\Gamma(g_i),\qquad i=0,1,2.$$
   可复现脚本：[tools/verification/c2_seed10_witness.py](../../../tools/verification/c2_seed10_witness.py)（`python tools/verification/c2_seed10_witness.py` 输出 PASS）。
 * seed16/21：所测网格内仍无可容许 \(H\)（需要更大网格，或它们 \(q=3\) 不可行，待定）。
 
+## v8（正确公式）结果（2026-11-08）
+
+按 $H_{A,i}=l_i^{(0)}AN+g_iAN$ 重写（$l_i^{(0)}$ 为 $h_i$ 的特解提升）后：
+* seed10：**再次找到完整见证**（$a=(-1,0)$、$b=(-1,-1)$、修正组合 $(1,0,0)$），通过七条检查；
+  这验证了更正后的公式；
+* seed16/21：网格内 **adm=0**（修正方程在 $V$ 上无解）。说明需要把 $H$ 系数与 $g$ 的**可容许性**
+  作为联合线性系统求解，而不是先枚举 $H$ 再解 $g$。
+
 ## 进展
 
 * 逐行公式 $H_{A,i}=h_iAN+\Gamma(g_i)$、变量清单、判据与构造已写清；
