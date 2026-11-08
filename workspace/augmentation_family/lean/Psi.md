@@ -27,6 +27,13 @@
   用法：`ExistsUnique.unique h (a_spec ...) hcoeff`，不是 `h.unique hcoeff`。
 * `choose_spec` 对 `∃!` 给的是 `p choose ∧ ∀ y, p y → y = choose`，故用 `.choose_spec.1`。
 
+## 已完成（5c-3 续）
+
+* `T`、`pairMap` 的定义；
+* `psi_mem`：`pairMap (psi u) = 0`（用 `coeff_relation` 的关系）；
+* `psi_inj`：`Z2` 单射 ⇒ `psi` 单射；
+* `psiK : K → ker (pairMap)`（核化）。
+
 ## 还差一步（5c-4）
 
 1. $\psi$ 落到 $\ker[v,Av]$：由 `coeff_relation` 得 $a(u)N\sigma+b(u)AN\sigma=0$；

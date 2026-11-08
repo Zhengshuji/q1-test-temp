@@ -102,4 +102,45 @@ noncomputable def bMap : K S →ₗ[Complex] Complex where
 noncomputable def psi : K S →ₗ[Complex] (Complex × Complex) :=
   LinearMap.prod (aMap S) (bMap S)
 
+/-- The pencil map `T(w1,w2) = N w1 + A (N w2)`. -/
+def T : (W × W) →ₗ[Complex] X :=
+  (S.N.comp (LinearMap.fst Complex W W)) + (S.A.comp (S.N.comp (LinearMap.snd Complex W W)))
+
+/-- The quadratic map `(a,b) ↦ a • N σ + b • A (N σ)`. -/
+def pairMap : (Complex × Complex) →ₗ[Complex] X :=
+  (LinearMap.toSpanSingleton Complex X (S.N S.σ)).comp (LinearMap.fst Complex Complex Complex) +
+  (LinearMap.toSpanSingleton Complex X (S.A (S.N S.σ))).comp (LinearMap.snd Complex Complex Complex)
+
+/-- `ψ` lands in `ker (pairMap)`. -/
+lemma psi_mem (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0) (u : K S) :
+    pairMap S (psi S u) = 0 := by
+  have ha := a_spec S u
+  have hb := b_spec S u
+  have hru := LinearMap.congr_fun hrel u.1
+  simp only [LinearMap.add_apply, LinearMap.comp_apply] at hru
+  rw [ha, hb] at hru
+  simp only [map_smul] at hru
+  rw [show psi S u = (a S u, b S u) from rfl]
+  simpa [pairMap] using hru
+
+/-- `ψ` is injective when `Z2` is injective. -/
+lemma psi_inj (hZ2 : Function.Injective S.Z2) : Function.Injective (psi S) := by
+  intro u w h
+  have h1 : a S u = a S w := by
+    have := congrArg Prod.fst h
+    simpa [psi, aMap, bMap, LinearMap.prod_apply] using this
+  have h2 : b S u = b S w := by
+    have := congrArg Prod.snd h
+    simpa [psi, aMap, bMap, LinearMap.prod_apply] using this
+  have hZ : S.Z2 u.1 = S.Z2 w.1 := by
+    rw [b_spec S u, b_spec S w, h2]
+  exact Subtype.ext (hZ2 hZ)
+
+/-- `ψ` as a map into `ker (pairMap)`. -/
+noncomputable def psiK (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0) :
+    K S →ₗ[Complex] LinearMap.ker (pairMap S) where
+  toFun u := ⟨psi S u, psi_mem S hrel u⟩
+  map_add' u w := by apply Subtype.ext; simp [psi]
+  map_smul' c u := by apply Subtype.ext; simp [psi]
+
 end Setup

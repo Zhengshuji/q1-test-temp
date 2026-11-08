@@ -170,6 +170,7 @@
 | WP2-154 | Lean 5c-1：系数唯一性（$\ker[P;Q]\cong\ker[v,Av]$ 的第一步）| [workspace/augmentation_family/lean/CoeffKernel.md](workspace/augmentation_family/lean/CoeffKernel.md) | 完成（Lean 内核）| `coeff_unique`：$\sigma\ne0$、$x\in\operatorname{span}\{\sigma\}$ ⇒ $\exists!a,\ x=a\sigma$；axioms 干净；$\psi$ 的线性/双射未做 |
 | WP2-155 | Lean 5c-2：系数关系 $a\,N\sigma+b\,A N\sigma=0$ | [workspace/augmentation_family/lean/CoeffRel.md](workspace/augmentation_family/lean/CoeffRel.md) | 完成（Lean 内核）| `coeff_relation`：$P u=Q u=0$ ⇒ $\exists a,b$ 使 $Z_1u=a\sigma$、$Z_2u=b\sigma$、$aN\sigma+bAN\sigma=0$；axioms 干净；$\psi$ 线性/双射未做 |
 | WP2-156 | Lean 5c-3：$\psi$ 的线性构造 | [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核）| `Setup.psi = aMap.prod bMap`：$u\mapsto(a(u),b(u))$；线性性由 `coeff_unique` 的唯一性证明；axioms 干净；5c-4（落到 $\ker[v,Av]$/双射/同构）未做 |
+| WP2-157 | Lean 5c-3 续：$\psi$ 落到 $\ker[v,Av]$、单射、核化 | [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核）| `T`/`pairMap` 定义；`psi_mem`：`pairMap (psi u)=0`；`psi_inj`：`Z2` 单射 ⇒ `psi` 单射；`psiK : K → ker (pairMap)`；axioms 干净；**满射/同构未做** |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
