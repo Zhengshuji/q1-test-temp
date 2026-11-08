@@ -4,6 +4,10 @@
 > $\operatorname{Gr}(2,K_0)$，$\rho(V)=\dim(V+AV)\in\{2,3,4\}$；
 > 分量问题化成 $\mathcal D_s=\{V:\rho(V)\le s\}$。本文件给出三层的**结构分类**与分量界。
 > 状态：**M2（纸面草稿）**；$A$-不变子空间的 Jordan 细节与具体实例验证未做完。
+>
+> **更正/补完见 [attempts/125](125_c2_structure_complete.md)**：$\mathcal D_2$ 的 Jordan 情形是丛
+> $J_\lambda$（不是点）；$\mathcal D_3$ 每个特征值一个投影丛（不是“特征线 $\times$ 特征值”的散点）。
+> 本文件保留作第一版结构图。
 
 ## 目标
 

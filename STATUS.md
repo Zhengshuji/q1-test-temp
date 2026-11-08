@@ -67,6 +67,8 @@
 > 完整 DEC 对 $\omega$ 取并。
 > **$c=2$ 首层**（attempts/124）：$\mathcal D_2$（谱）/$\mathcal D_3$（特征线）/$\mathcal D_4$（开）；
 > 分量界只依赖谱；Jordan 多块/实例/gcd 未做。
+> **$c=2$ 结构补完**（attempts/125）：$\mathcal D_2$ 的 Jordan 丛 $J_\lambda$、$\mathcal D_3$ 的投影丛；
+> 分量 $\le\binom{s}{2}+3s+1$；更正 124 的两处过度简化。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

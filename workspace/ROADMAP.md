@@ -103,6 +103,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **超平面算法**（[attempts/123](augmentation_family/attempts/123_hyperplane_algorithm.md)）：分量 $\le\delta+1$，每分量随机点 + gcd；假阴性 $\le2^{-T}$；
    **专家 54 号的顺序**：每分量 gcd → $c=2$ → 实点 → 论文；
    **$c=2$ 首层**（[attempts/124](augmentation_family/attempts/124_c2_degeneracy_loci.md)）：$\mathcal D_2$（谱）/$\mathcal D_3$（特征线）/$\mathcal D_4$（开）；分量界只依赖谱；
+   **$c=2$ 结构补完**（[attempts/125](augmentation_family/attempts/125_c2_structure_complete.md)）：$\mathcal D_2$ 的 $J_\lambda$、$\mathcal D_3$ 的投影丛；分量 $\le\binom{s}{2}+3s+1$；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
