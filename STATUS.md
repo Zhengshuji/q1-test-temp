@@ -83,6 +83,8 @@
 > (b) 非空 $\iff D=K_0\cap A^{-1}K_0\ne0$ 且 $A|_D$ 非标量；分量界 $\binom{s}{2}+3s+2$。
 > **$c=3$ 修正**（attempts/132）：$\mathcal D_4/\mathcal D_5$ 分不变/非不变两子型；
 > 非不变型由 $W,A(W)$（或 $L,A(L)$）决定；分量界谱+秩型，$k$-无关。
+> **型控制定理**（attempts/133，草稿）：$\mathcal D_s$ 分量 $=$ $W$-型层 $X_\tau$ 上的 Grassmannian 丛；
+> $N(c)\le\sum_\tau N(t(\tau))$，有限、$k$-无关。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
