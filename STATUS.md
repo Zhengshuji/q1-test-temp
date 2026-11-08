@@ -4,7 +4,9 @@
 >
 > **整理（2026-11-08）**：证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 >
-> ## 主线问题
+> > **专家 Step 1–6 完成**（2026-11-08）：1 精确纤维（135）；2 $c=2$ 重写（136）；3 $c=3$ 重写（137）；4 Kronecker 表示（138）；5 型控制猜想（139）；6 Lean 优先级 1–5 全过（122、114、130、BlockKernel/BlockIff/Splitting、RankQKernel/RankQFormula/Psi），优先级 6 纸面（141）+ 常数矩阵内核（CertKernel），多项式 Lean 留作未来。Step 7（论文）按用户要求不写。
+
+## 主线问题
 > **$q1$**：给定 $(A,C,L_0)$，求最小 $q$ 使存在 $R$（$\mathcal L=[L_0;R]$，$q$ 行）满足 $(5a),(5b)$；问其判定复杂度是否 NP-hard。
 > 三种表述已分清（`docs/00 §0.1.2`）：$\mathrm{DEC}(q)$ / $\mathrm{OPT}$（算 $q_{\min}$）/ $\mathrm{FIND}$（输出 $R$）；
 > $\mathrm{FIND}\ge\mathrm{OPT}\equiv\mathrm{DEC}$（**逐项扫描**，不用二分——单调性未证）；$\mathrm{FIND}$ 多"输出域与位长"负担。
