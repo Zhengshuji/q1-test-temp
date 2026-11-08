@@ -4,6 +4,9 @@
 > (i) $\mathcal D_2$ 的 Jordan 情形不是“点”，而是以特征线为底、仿射空间为纤维的丛；
 > (ii) $\mathcal D_3$ 的结构是“每个特征值一个投影丛”，不是“特征线 × 特征值”的散点。
 > 状态：**M2（纸面）**。
+>
+> **非空条件（$K_0$ 截断）见 [attempts/126](126_c2_k0_truncation.md)**：
+> 由 $m_0=\dim K_0$、$e_\lambda=\dim(E_\lambda\cap K_0)$、$T_\lambda=(A-\lambda I)|_{K_0}$ 判定。
 
 ## 目标
 

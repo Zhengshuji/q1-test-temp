@@ -69,6 +69,9 @@
 > 分量界只依赖谱；Jordan 多块/实例/gcd 未做。
 > **$c=2$ 结构补完**（attempts/125）：$\mathcal D_2$ 的 Jordan 丛 $J_\lambda$、$\mathcal D_3$ 的投影丛；
 > 分量 $\le\binom{s}{2}+3s+1$；更正 124 的两处过度简化。
+> **$c=2$ 非空**（attempts/126）：$\mathcal D_2$ 点 $e_\lambda,e_\mu\ge1$、$\operatorname{Gr}(2,E_\lambda)$ $e_\lambda\ge2$、
+> $J_\lambda$ $\operatorname{im}T_\lambda\cap\ker T_\lambda\ne0$、$\mathcal D_3$ $m_0\ge3$（或 $m_0=2$ 特例）、
+> $\mathcal D_4$ 维数充分条件；全部线性代数。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
