@@ -63,6 +63,17 @@ $$\mathsf P_{\rm full}:\ \operatorname{rank}L=q,\ (5a),(5b).$$
 - $\exists\mathbb R$ 成员：确认，但要写清 normal rank、实/虚部编码（$(\operatorname{Re}z)^2+(\operatorname{Im}z)^2>0$）；
 - 求解器不建立 RP/BPP；NP 成员/硬度均未定。
 
+## $r>1$ 的实现（2026-11-08 补）
+
+新增 [tools/verification/stratum_solver_general.py](../../../tools/verification/stratum_solver_general.py)：
+把 $(b_{ij})$ 的秩条件换成商空间 $\operatorname{Ann}(V)/\operatorname{row}(L_0N)$ 上的秩 $\omega-\rho_0$
+（$\rho_0=\operatorname{rank}(L_0N)$），并在基 $S_0$（$\rho_0$ 个）与 $u_1..u_{\omega-\rho_0}$ 上参数化底部行。
+
+测试：
+- $r=1$ 回归：seed10 FOUND，16/21 none——与旧工具一致；
+- $r=2$ 合成实例（把 seed10 见证的前两行取作 $L_0$，第三行作底部）：`none`（采样未命中；该实例应可行，
+  说明 $r>1$ 的搜索还需加强或直接代入见证验证）。
+
 ## 进展
 
 * 约定分层（$\mathsf P_{\rm ind}$/$\mathsf P_{\rm full}$）明确；
