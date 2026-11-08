@@ -221,6 +221,7 @@
 | WP2-205 | $c=1$ 层的特征线：显式计算（16/21）| [workspace/augmentation_family/attempts/183_c1_eigenlines.md](workspace/augmentation_family/attempts/183_c1_eigenlines.md) | 完成（M2 计算）| 解 $\det[v,Av]=0$：seed21 得 $a(a-b)=0$（两条有理线 $w_1$、$w_0+w_1$）；seed16 得 $2a^2-2ab+b^2=0$（两条复共轭线 $b/a=1\pm i$）；逐线精确判定待做 |
 | WP2-206 | $q=4$ 的全部四层排除：16/21 的 $q_{\min}\ge5$ | [workspace/augmentation_family/attempts/184_q4_excluded.md](workspace/augmentation_family/attempts/184_q4_excluded.md) | 完成（M2）| $\omega=1$：$\dim W_L=2<3$；$\omega=2$：行空间；$\omega=3$：182+183；$\omega=4$：$\det P$ 为 4 次非零多项式必有根；故 $q=4$ 不可行，$q_{\min}\ge5$；$c=0$ 层恒不可行 |
 | WP2-207 | 16/21 对所有 $q$ 不可行（项目约定下）| [workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md](workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md) | 完成（M2）| 按 $c$：$c\ge3$ 无候选；$c=2$ 行空间；$c=1$ 182/183；$c=0$ 行列式；故任意 $q$ 不可行；注意项目约定含 $\operatorname{rank}[C;L]=p+q$，原始约定可能不同 |
+| WP2-208 | 专家 61 号裁决落实：约定分层、$c=1$ 例外、求解器架构 | [workspace/augmentation_family/attempts/186_61_verdict_implementation.md](workspace/augmentation_family/attempts/186_61_verdict_implementation.md) | 完成（M2 记录）| $\mathsf P_{\rm ind}$/$\mathsf P_{\rm full}$ 分层；$V\subseteq W_L$ 与 $V=W_L$ 与约定无关；压缩论证与约定无关 ⇒ 16/21 全 $q$ 对两问题都可能成立；$c=1$ 恒零分支 $A|_{W_L}=\lambda I$；求解器需 $r>1$ 商秩 $\omega-\rho_0$、提升层、四层架构；$\exists\mathbb R$ 确认 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
