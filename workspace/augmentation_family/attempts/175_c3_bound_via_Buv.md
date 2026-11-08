@@ -29,27 +29,26 @@ Bézout 界（171）：$b_{u,v}\le\binom{k}{u}(2(u-v+1))^{u(k-u)}$（$0\le u-v<\
 
 $c=3$ 的 $(t,u,v)$ 与 $b_{u,v}$：
 
-| $t$ | $u$ | $v$ | $r=u-v$ | $b_{u,v}$ 上界 |
+| $t$ | $u$ | $v=t$ | $r=u-v$ | $b_{u,v}$ 上界 |
 |---|---|---|---|---|
 | 0 | 0 | 0 | 0 | 1（单点）|
 | 1 | 1 | 1 | 0 | $\binom{k}{1}2^{k-1}$ |
-| 1 | 2 | 2 | 0 | $\binom{k}{2}2^{2(k-2)}$ |
 | 1 | 2 | 1 | 1 | $\binom{k}{2}4^{2(k-2)}$ |
 | 2 | 2 | 2 | 0 | $\binom{k}{2}2^{2(k-2)}$ |
-| 2 | 3 | 3 | 0 | $\binom{k}{3}2^{3(k-3)}$ |
 | 2 | 3 | 2 | 1 | $\binom{k}{3}4^{3(k-3)}$ |
 
-（$t=0$ 时 $U=0$、$v=0$；$t=2,u=2$ 是 $W$ 不变的层；$t=2,u=3$ 是 $S_{2,3}$，其底是 $B_{3,2}$。）
+**exact 层只需 $v=t$**（176 §5：$W\subseteq U\cap A^{-1}U\subseteq V\cap A^{-1}V=W$，故 $v=t$），
+所以 $v>t$ 的项不必计入。
 
 ### 汇总
 
 $$\boxed{N_3\le s+s^2+s^3+\binom{k}{1}2^{k-1}
-+\binom{k}{2}\big(2^{2(k-2)}+4^{2(k-2)}\big)
-+\binom{k}{3}\big(2^{3(k-3)}+4^{3(k-3)}\big).}$$
++\binom{k}{2}\big(4^{2(k-2)}+2^{2(k-2)}\big)
++\binom{k}{3}4^{3(k-3)}.}$$
 
-**$k=4$**（seeds 的 $c=3$ 情形）：
-$$N_3\le s+s^2+s^3+32+96+1536+32+256
-=s+s^2+s^3+1953.$$
+**$k=4$**：
+$$N_3\le s+s^2+s^3+32+1536+96+256
+=s+s^2+s^3+1921.$$
 
 ## 进展
 
@@ -59,15 +58,15 @@ $$N_3\le s+s^2+s^3+32+96+1536+32+256
 
 ## 最终结论
 
-* $c=3$ 的严格界：$N_3\le s+s^2+s^3+1953$（$k=4$）；
+* $c=3$ 的严格界：$N_3\le s+s^2+s^3+1921$（$k=4$）；
 * 一般 $k$ 的显式式如上；
 * 159 的紧计数保留为“期望/特殊 $A$ 下可证”的目标，不作一般定理。
 
 ## 放弃原因
 
-* Bézout 界很粗糙（$k=4$ 时 1953）；
+* Bézout 界很粗糙（$k=4$ 时 1921）；
 * 未证每个 $B_{u,v}$ 的实际分量数（一般不可约性为假，见 171 反例）；
-* 未把 incidence → $V$ 的纤维论证写全（专家 §5 的 relative Grassmannian）。
+* incidence 纤维论证见 [176](176_incidence_fibre_argument.md)（已写全；$v=t$ 的收紧也见 176 §5）。
 
 ## 残留价值
 
@@ -79,6 +78,7 @@ $$N_3\le s+s^2+s^3+32+96+1536+32+256
 * [attempts/159](159_c3_component_bound_corrected.md)（期望计数，降级）
 * [attempts/169](169_invariant_strata_irreducibility.md)（不变部分）
 * [attempts/171](171_Buv_rank_strata.md)（Bézout 界）
+* [attempts/176](176_incidence_fibre_argument.md)（incidence 纤维论证）
 * [attempts/170](170_c3_strata_table.md)（十一层）
 
 ## 状态
