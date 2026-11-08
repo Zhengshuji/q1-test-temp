@@ -124,6 +124,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=3$ 严格参数化**（[attempts/146](augmentation_family/attempts/146_c3_rigorous_parameterization.md)）：八子型（$t=3$ 六种 Jordan 型、$t=2$ 的 $\dim U=2/3$、$t=1$ 的 $AL\subseteq L$ 与否、$t=0$），精确参数空间、互斥穷尽、可容许非空（M2）；
    **$c=2$ 分量上界**（[attempts/147](augmentation_family/attempts/147_c2_component_bound.md)）：六层不可约性 → 可容许 locus 分量 $\le\binom{s}{2}+3s+2$；好 locus 同界（M2）；
    **$c=3$ 分量上界**（[attempts/148](augmentation_family/attempts/148_c3_component_bound.md)）：八层不可约性 → 分量 $\le\binom{s}{3}+3s^2+6s+1$；好 locus 同界（M2）；
+   **一般 $c$ 分量上界**（[attempts/149](augmentation_family/attempts/149_general_c_component_bound.md)）：$t=c$ 不变部分 $\le p(c)n^c$（无条件）；$t<c$ 归约到 $S_{t,u}$ 不可约性（$c\ge4$ 开放）；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
