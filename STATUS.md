@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **202 gadget 朴素嵌入**：$q=3,4,5$ 全 none；$\lambda=0$ 处顶部消失、底部 $h_A$ 平行（$B_*=0$）⇒ 不可行；Task C 必需。
 > **201 pair-lift 定理**：$\mathcal L_V=(V+AV)^\perp$，$\dim=n-\dim(V+AV)$；每个 $h\in\operatorname{Ann}(V)$ 可提升；观测器条件整理。
 > **200 乘法 gadget**：$2\times2$ 不变性 $\iff z=xy$ 精确验证；197 更正：$H$ 行不自由，pair-space $\operatorname{im}\Theta$；专家建议 pair-lift 定理优先、再 gadget 实现。
 > **199 incidence 线性化**：$A_{12}=0$ 给 Sylvester 线性条件（逐元 $\mu_j-\lambda_i$ 结构），可固定 entry，但不是任意仿射。
