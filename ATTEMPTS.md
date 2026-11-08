@@ -229,6 +229,7 @@
 | WP2-213 | O1：$c=1$ 铅笔恒坏的块判据 | [workspace/augmentation_family/attempts/191_c1_pencil_criterion.md](workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) | 完成（M2）| $Z=\binom{A_*}{B_*}$；坏 $\iff$ $A_*$ 的特征向量全在 $\ker B_*$；$B_*=0$（$H_A\in\operatorname{row}H$）⇒ 恒坏（$\det(\lambda I-S)$ 有根）；$B_*\ne0$ 且可对角化 ⇒ 好 |
 | WP2-214 | O1 小算法：块量 + gcd（192）| [workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md](workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md) | 完成（精确验证 1/1）| `c1_pencil_block.py` 算 $A_*,B_*$ 与 $\omega$ 阶子式 gcd；合成例 $B_*=0$、gcd $=-(\lambda-1)^3$；合成族 $B_*=0$ 结构证明 |
 | WP2-215 | O2：$\dim W_L>1$ 的消元（内点 + 开集）| [workspace/augmentation_family/attempts/193_c1_O2_reduction.md](workspace/augmentation_family/attempts/193_c1_O2_reduction.md) | 完成（M2 归约）| $\mathbb P(W_L)=\mathbb P(U)$（$L\subseteq D$，182/183 有限处理）$\cup$ 开集（可容许真空，开条件）；外点恒坏判据开放 |
+| WP2-216 | 专家 62 号裁决落实：O1 判据更正、O2 限定、硬度路线 | [workspace/augmentation_family/attempts/194_62_verdict_implementation.md](workspace/augmentation_family/attempts/194_62_verdict_implementation.md) | 完成（M2 记录）| O1 改为 $\ker(A_*-\lambda I)\cap\ker B_*=\{0\}$（特征空间单射）；可对角化⇒好已删；O2 特征线不必有限、188 个别提升、开性不决定空；硬度首选 ARM(3)，两工作流并行 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
