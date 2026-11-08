@@ -95,6 +95,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$e>0$**（[attempts/116](augmentation_family/attempts/116_k3_e_positive.md)）：$d=1$ 混合稳健；$d=2$ 全坏仅 $U_0=0$；
    **$d=2,e=1$ 判据**（[attempts/117](augmentation_family/attempts/117_d2_e1_v0z2_criterion.md)）：**更正**——$V_0Z_2$ 证明撤回；正确充分条件 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$；
    **$k>3$ 第一步**（[attempts/118](augmentation_family/attempts/118_k_omega_plus_1_d2_attempt.md)）：交集 $0\Rightarrow$ 全坏（任意 $k=\omega+1,d=2$）；
+   **一般情形**（[attempts/119](augmentation_family/attempts/119_general_case_vs_enumeration.md)）：113 的定理 $k$-无关；逐 $k$ 只是例子；开放是分量/gcd 复杂度；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
