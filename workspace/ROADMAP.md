@@ -146,6 +146,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$B_{u,v}$ 秩层**（[attempts/171](augmentation_family/attempts/171_Buv_rank_strata.md)）：不总不可约；二次 chart + Bézout 界；一般 $c$ 界形状；
    **forced-plane 证书**（[attempts/172](augmentation_family/attempts/172_forced_certificates.md)）：10/16/21 的短证书；
    **提升层传递**（[attempts/173](augmentation_family/attempts/173_lift_component_transfer.md)）：提升不增加分量数；
+   **$B_{u,v}$ Lean 内核**（[attempts/174](augmentation_family/attempts/174_Buv_lean_kernel.md)）：核/秩恒等式 L4；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

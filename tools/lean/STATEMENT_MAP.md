@@ -852,3 +852,8 @@
 
 - `rank_le_one_of_rows_zero` —— 3×3 矩阵若每行前两个坐标为 0（即每行都是 $E_3$ 的倍数），则秩 $\le1$。**对应**：attempts/103 的定理——在 $\lambda_0=-1$（$S_1$）或 $+1$（$S_2$）处，$\lambda_0H-H_A$ 的三行全落进 $\operatorname{span}\{E_3\}$，故秩 $\le1<2$，整层全坏。**差异**：只做秩不等式；从相容方程与参数化到行形式的推导由纸面 + `tools/verification/constrained_all_bad_check.py` 覆盖。
 - `rowForm_rank_le` —— 只有第三列可能非零的 3×3 行形式的秩 $\le1$。**对应**：同上，具体行形式（$\lambda_0$ 处的矩阵形状）。**差异**：同上；不涉及具体参数值。
+
+## B.26 $B_{u,v}$ 秩恒等式（2026-11-08）
+
+- `ker_mkQ_comp_domRestrict` —— 映射 $U\to E/U$、$x\mapsto Ax+U$ 的核等于 $U\cap A^{-1}U$（作为 $U$ 的子模）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\ker\varphi_U=U\cap A^{-1}U$）。**意义**：$B_{u,v}$ 秩层的核恒等式。
+- `finrank_range_mkQ_comp_domRestrict` —— $\dim\operatorname{range}\varphi=\dim U-\dim(U\cap A^{-1}U)$（有限维）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\operatorname{rank}\varphi_U=u-\dim(U\cap A^{-1}U)$）。**意义**：$B_{u,v}=\{\operatorname{rank}\varphi=u-v\}$ 的维数形式。
