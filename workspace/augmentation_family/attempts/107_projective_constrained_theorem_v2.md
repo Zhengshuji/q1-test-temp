@@ -1,5 +1,8 @@
 # $k=\omega+1$ 投影约束定理：写实版
 
+> **修正版见 [attempts/113](113_projective_theorem_corrected.md)**：admissibility 用 (4.2)，
+> 底空间是 $\mathbb P((E+F_0)^\perp)$，genericity 作用在总 incidence 空间。本文件保留旧稿以记录修正过程。
+>
 > 2026-11-08。把 attempts/105 的骨架写成可检查的定理陈述 + 证明骨架，并以
 > attempts/104 的 $\mathbb P^1$ 例作为实例化。状态：**M2（纸面草稿）**；结构部分依赖 B.24 的闭性/定理 A，
 > 分层与算法部分是新的、未复核。

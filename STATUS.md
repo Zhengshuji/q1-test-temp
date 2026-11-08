@@ -48,6 +48,8 @@
 > $q=2$ 判据更正为 $Z(W)\not\subseteq W$（$U_0=0$ 时 $\alpha\ne0$）；投影定理的 admissibility 改为
 > $e+\dim X_S-\dim(E\cap X_S)=\omega$（$X_S\not\subseteq E$ 不够）；矩形有确定性路线（方阵嵌入 + Kannan 1985）。
 > **分层表**（attempts/112）：$d=1$ 例外层好 + lift、开层全坏；$d=2$ 可容许层全坏，$\dim X_S=1$ 层被 (4.2) 排除。
+> **投影定理修正版**（attempts/113）：底空间 $\mathbb P((E+F_0)^\perp)$、admissibility (4.2)、总 incidence 空间；
+> 分量分解仍作为算法假设。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

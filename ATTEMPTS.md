@@ -134,6 +134,7 @@
 | WP2-118 | $d=2$ 的首个例子：整层全坏 | [workspace/augmentation_family/attempts/110_d2_all_bad_example.md](workspace/augmentation_family/attempts/110_d2_all_bad_example.md) | 完成（M2）| seed 138：$k=3,d=2$；可容许轨迹 $=\{(0,1,0),(0,0,1)\}$；前者在 $\lambda_0=-1$ 全坏，后者在 $\lambda_0=0$ 全坏；与 $d=1$ 的混合相反；**不是阶结论** |
 | WP2-119 | $q_{\min}$ 检查与 $d=2$ 扫描：层 $\ne$ 阶 | [workspace/augmentation_family/attempts/111_qmin_check_and_d2_scan.md](workspace/augmentation_family/attempts/111_qmin_check_and_d2_scan.md) | 完成（M2；精确验证）| $q_{\min}=2$ **对所有四个实例**（179/589/794/138），显式 $R$ 过七条检查；$d=2$：138 全坏（证明）、261 全坏（10 点采样）、302 空；**层 $\ne$ 阶**（179 混合、138 全坏，$q_{\min}$ 都 2） |
 | WP2-120 | 总 incidence 分层表（专家 52 号 §7）| [workspace/augmentation_family/attempts/112_incidence_table.md](workspace/augmentation_family/attempts/112_incidence_table.md) | 完成（精确验证）| 五个实例按 (4.2) 分层：$d=1$ 例外层 $(0,0,2,0)$ 好 + lift，开层 $(1,1,2,0)$ 全坏；$d=2$ 可容许层全坏，$\dim X_S=1$ 层被 (4.2) 排除；工具 `incidence_table.py`；**不是**不可约分量分解 |
+| WP2-121 | $k=\omega+1$ 投影约束定理（修正版，按专家 52 号）| [workspace/augmentation_family/attempts/113_projective_theorem_corrected.md](workspace/augmentation_family/attempts/113_projective_theorem_corrected.md) | 草稿（M2）| 底空间 $\mathbb P((E+F_0)^\perp)$；精确 admissibility $e+\dim X_S-\dim(E\cap X_S)=\omega$ + $m\ge\omega-e$；总 incidence 空间；闭性/二分/generic gcd；分量分解作为算法假设；112 的秩层表配套 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
