@@ -1,5 +1,7 @@
 > **更正（2026-11-08）**：本文件把 $H$ 当成 $\omega\times k$，实际是 $(\omega+1)\times k$；且只给了 $\alpha=0$ 分支。
 > 正确的块形式、完整坏条件（含 $\alpha\ne0$ 仿射分支）见 [145](145_c2_good_locus_corrected.md)。
+> 本文件的特征向量判据**对 $t=2$（$V$ 不变）是正确的**：此时 $P$ 在 $V$ 上为零，降为 $q\times\omega$ 块；
+> 对 $t<2$ 才需要 145 的完整 $(x,\alpha)$ 系统。
 
 # $c=2$ 的好性 locus：块约化与 $\ker B^{\mathsf T}$ 判据（部分）
 

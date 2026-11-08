@@ -72,7 +72,23 @@ $c=2$ 时 $A_{12}$ 是 $\omega\times2$，$\alpha\ne0$ 分支不能忽略。
 * 原 144 的“坏 $\iff A^{\mathsf T}x=\lambda x,\ B^{\mathsf T}x=0$”只对应 $\alpha=0$ 分支；
   **漏了 $\alpha\ne0$ 的仿射分支**。
 
+## 重要澄清：$t=2$ 时 $P$ 在 $V$ 上为零
+
+若 $V$ 不变（$t=2$，即 $A(V)\subseteq V$），则对 $v\in V$：
+$$Hv=0,\qquad H_A v=L A N_K v=L(A v)=0,$$
+因为 $A v\in V$ 而 $L N_K V=H V=0$。故 $P(\lambda)v=0$，$P$ **降到一个 $q\times\omega$ 块**：
+取 $\mathbb C^k=V\oplus W_0$，$P$ 由其在 $W_0$ 上的限制给出
+$$\begin{bmatrix}\lambda I-A\\ B\end{bmatrix}:W_0\to W_0\oplus W',\qquad y\mapsto((\lambda I-A)y,\ By),$$
+其中 $W'=\mathbb C^{q-\omega}$（$q=\omega+1$ 时 1 维）。于是 BlockIff 判据适用：
+$$\text{坏}\iff\exists\,0\ne y\in W_0:\ Ay=\lambda y,\ By=0.$$
+**这正是 144 的判据在 $t=2$ 的正确性**；144 的问题只在把它误用于 $t<2$。
+
+对 $t<2$（$V$ 不不变，$A(V)\not\subseteq V$），$Pv=-H_A v\ne0$，$P$ 不能降为 $q\times\omega$；
+必须用本文件上面的完整 $(x,\alpha)$ 系统。
+
 ## 进展
+
+
 
 * 正确的块形式与完整坏条件已写出；两个分支分离。
 * $\alpha=0$ 分支化为“$\ker C^{\mathsf T}$ 不含 $A^{\mathsf T}$ 特征向量”——可算法化。
