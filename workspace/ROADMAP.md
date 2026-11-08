@@ -152,6 +152,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **行空间判据 Lean**（[attempts/178](augmentation_family/attempts/178_forced_criterion_lean.md)）：$\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$，L4；
    **$c=2$ 算法范围**（[attempts/179](augmentation_family/attempts/179_c2_scope.md)）：forced-plane 完全；$\dim W_L>c$ 搜索；$q>3$ 未覆盖；
    **统一层求解器**（[attempts/180](augmentation_family/attempts/180_uniform_stratum_solver.md)）：一个工具覆盖任意 $(q,\omega,c)$；
+   **复杂性定位**（[attempts/181](augmentation_family/attempts/181_solver_complexity_status.md)）：随机性 ≠ P/NP；工具的 FOUND/infeasible/none 三态；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
