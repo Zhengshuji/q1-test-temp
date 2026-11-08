@@ -41,6 +41,8 @@
 > 开层符号 gcd $=\lambda t$（$t\ne0$ 即 $\lambda$）全坏；例外点 $\sigma=(1,0,0)$ 有显式好 $R$（七条检查全过）⟹ **混合**（纤维维数跳变）。
 > 见 [attempts/104](workspace/augmentation_family/attempts/104_p2_constrained_locus.md)。
 > **投影约束定理草稿**（attempts/105）：incidence 分层 + 逐层二分 + generic gcd；算法部分未完成。
+> **写实版**（attempts/107）：四步骨架 + $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）；
+> 分层常值性、分量枚举、一般 $k$、实点未做。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
