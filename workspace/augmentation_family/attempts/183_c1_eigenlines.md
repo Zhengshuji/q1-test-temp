@@ -47,10 +47,26 @@ w0+w1    max (b,c) rank = 1
 需要 $\operatorname{rank}=2$ 才能有 $\operatorname{rank}H=3$；两条线都只有 1，故 **$\operatorname{rank}H\le2<3$**，
 $L_1,L_2$ 不可行。结合 182 的非特征线引理：**seed 21 的 $q=4,\omega=3$ 完全不可行**。
 
-## seed 16 的复特征线
+## seed 16 的复特征线（已完成）
 
-$b/a=1\pm i$，需在 $\mathbb Q(i)$ 上做同样的秩计算。sympy 原型在 `gauss_jordan_solve`
-的维度上出错（$N^T$ 的 $k\times n$ 与 $u$ 的 $k\times1$），**尚未完成**。
+在 $\mathbb Q(i)$ 上重做（复数用有理数对表示，精确 Gaussian 消元）：
+- $v=w_0+(1+i)w_1$；
+- $Av$ 的 $K_0$ 坐标 $w$ 由 $Nw=Av$ 解出；
+- $\operatorname{Ann}(L)$ 的基 $h_0,u_1,u_2$；
+- $\varphi_j=u_j\cdot w$，计算得 $\varphi=(1,0)\ne0$。
+
+于是可容许条件 $b\cdot\varphi=0$ 给 $b$ 一个**真超平面**（复 1 维），三个底部行的 $(b,c)$ 最大秩为 **1** $<2$，
+故 $\operatorname{rank}H\le2<3$，该复特征线**不可行**；共轭线同理。
+
+## seed 16 / 21 的结论
+
+- 非特征线：182 引理，不可行；
+- 21 的两条有理特征线：秩 1，不可行；
+- 16 的两条复特征线：秩 1，不可行。
+
+所以 **$q=4,\omega=3$ 对两个 seed 都完全不可行**。结合 $q=4,\omega=2$ 也不可行，
+$q=4$ 的 $\omega=2,3$ 两层都被排除；**但 $q=4$ 还有 $\omega=1$（$c=3$）与 $\omega=4$（$c=0$）两层未查**，
+所以尚不能断言 $q=4$ 全部排除。
 
 ## 进展
 
