@@ -115,7 +115,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **55 号 + Lean**（[for_expert/55](for_expert/archive/55_type_control_and_status.md)）：结果 + 状态表 + 七问；Lean 内核 `rank_lt_of_large_kernel` 独立编译；
    **55 裁决**（[attempts/134](augmentation_family/attempts/134_55_corrections_exact_fibre.md)）：精确纤维 $\operatorname{rank}(V\to K/V)=c-t$；Kronecker 替代 Jordan；$c=2/c=3$ 修正；型控制 = 猜想；
    **Step 1–5**（[135](augmentation_family/attempts/135_exact_fibre_theorem.md)–[139](augmentation_family/attempts/139_type_control_conjecture.md)）：精确纤维、$c=2$ 重写、$c=3$ 重写、Kronecker 表示、型控制猜想；
-   **Lean**（[WIP](augmentation_family/lean/LiftKernel_WIP.md)）：rank inequality 已过；lifting 秩公式 WIP；
+   **Lean**（[LiftKernel](augmentation_family/lean/LiftKernel.md)）：rank inequality + lifting 秩公式均已过（axioms 干净；未入 build graph）；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

@@ -77,4 +77,6 @@ observer lifting 取 $\pi$ 为商 $\mathbb C^n\to\mathbb C^n/\operatorname{row}L
 
 * 引理：**[已证-纸面，M2]**。
 * 实例验证：**[精确验证]**（104/112 的好点 $R_0$ 满行秩）。
+* **[Lean 内核-独立编译]**：`rank_prod_eq`（`workspace/augmentation_family/lean/LiftKernel.lean`）编译通过；
+  `#print axioms` = `[propext, Classical.choice, Quot.sound]`。未加入 `lake build MyProof` 聚合图。
 * 未做：符号秩自动判据、一般 $k$ 的组合判据。
