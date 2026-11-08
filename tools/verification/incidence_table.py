@@ -169,5 +169,5 @@ def analyse(seed):
         print('  ', key, ':', v['n'], v['good'], v['bad'], v['lift'])
 
 
-for s in [179, 589, 794, 138, 261]:
+for s in [179, 589, 794, 138, 261, 1163, 753, 1081, 1327, 302, 1491]:
     analyse(s)

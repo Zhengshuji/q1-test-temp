@@ -51,6 +51,7 @@
 > **投影定理修正版**（attempts/113）：$\widetilde E_S$、lifted incidence space（含 $R$）、determinantal 分层；
 > **$k=3$ 一般线性性已撤回**（attempts/115，专家 53 号反例）；112 表是逐实例数据。
 > **lifting 引理**（attempts/114）：$\operatorname{rank}[L_0;R]=q\iff\operatorname{rank}(\pi R)=m$；存在 $\iff$ 符号秩 $m$；开稠密。
+> **$e>0$ 首例**（attempts/116）：$d=1$ 混合稳健；$d=2$ 全坏仅 $U_0=0$；$U_0\ne0$ 时可好 + lift。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

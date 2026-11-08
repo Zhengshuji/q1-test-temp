@@ -137,6 +137,7 @@
 | WP2-121 | $k=\omega+1$ 投影约束定理（修正版 v2，按专家 52/53 号）| [workspace/augmentation_family/attempts/113_projective_theorem_corrected.md](workspace/augmentation_family/attempts/113_projective_theorem_corrected.md) | 草稿（M2）| 坐标修正 $\widetilde E_S$；**lifted incidence space**（含 $R$）；determinantal 分层；闭性/二分/generic gcd；**不再**声称 $k=3$ 一般线性/不可约 |
 | WP2-122 | 满行秩 lifting 引理 | [workspace/augmentation_family/attempts/114_lifting_lemma.md](workspace/augmentation_family/attempts/114_lifting_lemma.md) | 完成（M2）| 设 $\operatorname{rank}L_0=r$；$\operatorname{rank}[L_0;R]=q\iff\operatorname{rank}(\pi R)=m$；存在 $\iff$ 符号秩 $m$；开稠密；可推广到仿射矩阵空间 |
 | WP2-123 | $k=3$ 秩层：一般线性性**撤回** $+$ 反例 | [workspace/augmentation_family/attempts/115_k3_component_decomposition.md](workspace/augmentation_family/attempts/115_k3_component_decomposition.md) | 撤回 | 专家 53 号反例：$Z_1=\operatorname{diag}(1,1,0),Z_2=\operatorname{diag}(1,2,0)$ 时两个交维数恒定而 stacked rank 在两个特征向量处跳变；$\operatorname{rank}Q$ 公式保留；stacked rank 是 determinantal（不必不可约）；112 表保留为**逐实例**数据 |
+| WP2-124 | $k=3,e=1$ 的首批数据：$d=1$ 混合稳健，$d=2$ 全坏仅 $U_0=0$ | [workspace/augmentation_family/attempts/116_k3_e_positive.md](workspace/augmentation_family/attempts/116_k3_e_positive.md) | 完成（精确验证）| $e=1$ 六实例：$d=1$（1163）例外层好 + lift、开层坏；$d=2$（1081/1327/1491）有好点 + lift，753 全坏；受限全坏定理的 $U_0=0$ 假设是必要的；302 无纤维点 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
