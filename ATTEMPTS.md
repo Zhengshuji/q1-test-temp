@@ -175,6 +175,7 @@
 | WP2-159 | Lean 5c-4 主体：满射、范围相等、$\dim\ker=\dim K$ | [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核，除算术收尾）| `psi_surj`（用 $\ker T=\operatorname{im}[Z_1;Z_2]$）；`range_psi = ker (pairMap)`；`finrank_ker`；axioms 干净；`rank_identity` 的 `omega` 算术收尾未做（改为显式 `Nat` 引理） |
 | WP2-160 | Lean 5c-5：秩恒等式（稳健形式 + $\delta\ge2$ 的论文形式）| [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核）| `rank_identity`：$\operatorname{rank}[P;Q]+(2-\operatorname{rank}[v,Av])=\delta$；`rank_identity_sub`：$\delta\ge2$ 时 $\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av]$；axioms 干净；发现$\delta<2$ 时论文形式因自然数减法不成立 |
 | WP2-161 | 多项式证书 $PYP=P$ 的存在性与次数界（纸面）| [workspace/augmentation_family/attempts/141_polynomial_certificate.md](workspace/augmentation_family/attempts/141_polynomial_certificate.md) | 完成（M2；Lean 未做）| Smith 形（$d_i\in\mathbb C^\times$）+ 子式 Bezout 广义逆；$\deg Y\le2\omega-2$；常数矩阵情形 $Y=U(VU)^{-2}V$ 是下一步 Lean 目标 |
+| WP2-162 | Lean 6a：常数矩阵证书恒等式 $P(V_rU_l)P=P$ | [workspace/augmentation_family/lean/CertKernel.md](workspace/augmentation_family/lean/CertKernel.md) | 完成（Lean 内核）| `certificate_const`：$U_lU=I$、$VV_r=I$ ⇒ $(UV)(V_rU_l)(UV)=UV$；axioms 干净；多项式次数界留纸面 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
