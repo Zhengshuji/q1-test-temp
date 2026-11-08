@@ -180,6 +180,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **Lean 内核**（[attempts/206](augmentation_family/attempts/206_lean_pairlift_eigenvector.md)）：pair-lift + 不变特征向量；
    **64 号裁决**（[attempts/207](augmentation_family/attempts/207_64_verdict_implementation.md)）：刚性边界更正；局部泄漏刚性；泄漏 gadget；
    **局部泄漏更正**（[attempts/210](augmentation_family/attempts/210_local_leakage_correction.md)）：铅笔步骤不成立；gadget 未死；
+   **泄漏 gadget 尝试**（[attempts/211](augmentation_family/attempts/211_leakage_gadget_attempt.md)）：谱失败；未完成；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
