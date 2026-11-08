@@ -21,7 +21,7 @@
 
 **记号**：$E=\operatorname{row}(U_0)$、$F_0=\operatorname{row}(V_0)$、$m=3-r$、$\rho=\operatorname{nrank}_{\mathbb C(\lambda)}(\lambda U_0-V_0)$。
 
-**定理（自由区判据）**：$\ker T=0$ 时，$q=3,\omega=2$ 可行 $\iff$
+**定理（自由区判据）**：设 $\ker T=0$、$\operatorname{rank}L_0=r$，$k\ge2$。则 $q=3,\omega=2$ 可行 $\iff$
 
 1. $\dim(E+F_0)\le2$；
 2. $m\ge2-\dim E$；
@@ -50,12 +50,21 @@
   这是关于 $y$ 的一条**真线性条件**（$x\notin L_i$ 时是一条线；$x\in L_i$ 时 $b(\lambda_i)\in L_i\iff y\in L_i$，仍是线），
   有限条线不能覆盖 $\mathbb C^2$，故可取到 $y$；于是所有 $\lambda$ 处秩 2；
 * (b) $m\ge2$：在 $\lambda_0$ 处选两个自由行张成 $S$；$\lambda\ne\lambda_0$ 处固定行已张成 $S$。
-* (c) $m\ge2$：与 (a) 同理，两行中总有一行在 $L(\lambda)$ 之外；在固定行全为 0 的点选两行独立。
+* (c) $m\ge2$：用**incidence 维数**（专家 50 号答复 §2.2）。固定 $\lambda$（$a(\lambda)\ne0$）时，
+  条件 $b_1(\lambda),b_2(\lambda)\in L(\lambda)$ 对每个 $(x_i,y_i)$ 是一条独立线性条件，余维 2；
+  $(x_1,y_1,x_2,y_2)$ 的参数空间维数 8，$\lambda$ 再加 1 维，故 incidence 簇维数 $\le7<8$，投影不能填满。
+  在 $a(\lambda_0)=0$ 的有限个 $\lambda_0$ 处，另加 $b_1(\lambda_0),b_2(\lambda_0)$ 线性无关（非空开条件）。
+  再与 $\operatorname{rank}H=2$ 的开条件相交，即得非空开集。
 * (d) $m=3$：显式见证（$k=2$）
   $$H=\begin{pmatrix}1&1\\-1&2\\-1&-1\end{pmatrix},\qquad
   H_A=\begin{pmatrix}-1&-1\\-2&0\\1&2\end{pmatrix},$$
   三个 2-子式为 $3\lambda^2+\lambda-2$、$-\lambda-1$、$3\lambda^2+2\lambda-4$，gcd $=1$（在 $\lambda=-1$ 处第二个为 0，
   但第一、三个分别为 $0$ 与 $-3$，无公根）。$k>2$ 时把该例嵌入一个 2-平面并把其余坐标补 0 即可。
+
+**整行秩的处理**（专家 50 号答复 §2.3）：设 $\operatorname{rank}L_0=r$。$\Psi(\ell)=(\ell N_K,\ell AN_K)$ 把顶行映入
+$S\times S$（4 维），像维数 $\le r$，故商空间维数 $\ge4-r=m+1$。于是可选 $m$ 个底部对，使其像模顶行像线性无关；
+它们对应的行提升模 $\operatorname{span}L_0$ 也无关，故 $\operatorname{rank}L=3$。独立性是开条件，与谱好条件
+（也是开条件）在不可约参数空间里相交非空。
 
 ## 进展
 
@@ -76,8 +85,8 @@
 
 ## 放弃原因
 
-* 本轮**没有失败**，但停在 **M2**：充分性里"有限条线不能覆盖 $\mathbb C^2$"的一般选择论证是标准的，
-  但没有逐字写成引理；此外 $\rho$ 的计算在工具里用有限个 $\lambda$ 取最大秩，论文里应改成 Smith 形/法秩的精确算法。
+* 定理停在 **M2**：incidence 论证与整行秩已按 50 号答复补上；仍需把 $\operatorname{rank}L_0=r$ 与
+  对任意 $k\ge2$ 的陈述写进论文，并请专家复核。
 * 约束区（$\ker T\ne0$）没有做：那里 $y$ 被线性约束，判据会依赖 $\mathcal C_S$ 的几何，是下一个问题。
 
 ## 残留价值
@@ -95,8 +104,16 @@
 * [proof/B.24/README.md](../../../proof/B.24/README.md)（块判据、$q=\omega+1$ 判据、专家第二十三轮）
 * [workspace/for_expert/archive/49_same_S_and_q_omega_plus_1-answer.md](../../for_expert/archive/49_same_S_and_q_omega_plus_1-answer.md)（专家 §7 Priority B）
 
+## 专家复核（50 号答复，§2）
+
+* **法秩 $\rho$ 是正确的不变量**；四情形分类被评价为"mathematically well motivated and appear complete"；
+* **case (c) 需 incidence 维数论证**（$\lambda$ 连续，不能只说"有限条线"）——已补（见上）；
+* **整行秩**：需显式设 $\operatorname{rank}L_0=r$，并用商维数 $4-r=m+1$ 一次论证——已补；
+* **对任意 $k\ge2$** 成立（谱计算全在 2 维 $S$ 内；case (d) 的见证可嵌入任意 2-平面）——定理已改述；
+* 1200 例仍只是实验，不是证明。
+
 ## 状态
 
-* 定理：**[已证-纸面，M2]**；充分性的"一般选择"引理待写成正式引理；$\rho$ 的精确计算待换成 Smith 形。
+* 定理：**[已证-纸面，M2]**；incidence 论证、整行秩、任意 $k\ge2$ 已按 50 号答复补上；$\rho$ 的精确计算仍待换成 Smith 形。
 * 机器核验：**1200/1200 一致**；不构成证明。
-* 与专家 49 号答复的对应：Priority B 的"自由区充要判据"已给出；他建议允许依赖 $S$，这里证明不需要（$\rho$ 吸收了）。
+* 与专家 50 号答复的对应：四项修正（$\rho$ 不变量、case (c) incidence、整行秩、任意 $k$）已落实。

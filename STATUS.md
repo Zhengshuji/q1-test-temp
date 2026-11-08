@@ -28,8 +28,10 @@
 > 见 [attempts/101](workspace/augmentation_family/attempts/101_rp_k_omega.md)。
 > **Priority B（自由区判据）**：$q=3,\omega=2$ 的充要判据已给出（**M2**；1200 例核验），
 > 只依赖 $(U_0,V_0,m)$ 与固定铅笔法秩 $\rho$，见 [attempts/102](workspace/augmentation_family/attempts/102_free_fibre_criterion.md)。
-> **Priority C（约束例）**：$n=5$ 实例的 $q=3,\omega=2$ 层**全坏已证**（公共 $\lambda_0$ 掉秩；790 点核验），
-> 拼接 B.32(c) 得 $q_{\min}=4$，见 [attempts/103](workspace/augmentation_family/attempts/103_constrained_all_bad_proof.md)。
+> **Priority C（约束例）**：$n=5$ 实例的 $q=3,\omega=2$ 层**全坏已证**（公共 $\lambda_0$ 掉秩；790 点核验）；
+> 但"$q_{\min}=4$"**已撤回**——数据允许 $q=2$ 的增广 $L=[e_4;e_5]$（过七条检查），故 $q_{\min}=2$；
+> 且 $(C,A)$ 不可观测（$U=\langle e_1,e_4,e_5\rangle$ 是 $A$-不变），B.32(c) 不适用。
+> 见 [attempts/103](workspace/augmentation_family/attempts/103_constrained_all_bad_proof.md)。
 >
 > ## 已判定容易 / 已解决的区域
 > * 固定 $R$：一元 gcd；
@@ -50,7 +52,7 @@
 > * 四道门全绿；Lean 293 声明 / 97 文件 / 216 条目。
 >
 > ## 下一步（按专家优先级）
-> 0. **专家 48 号答复指定的下一交付物**：$q=\omega+1,\ \omega=2$ 的完全分类 —— **已做**（结构归约 + 同 $S$ 一好一坏，见 `attempts/100`；专家 49 号确认同 $S$ 例为决定性）。下一步按专家 49 号 §7：**A** $k=\omega$ 的 RP 定理 —— **已写出（M2，Smith 步引用；`attempts/101`）** · **B** 自由区 $q=3,\omega=2$ 的充要判据 —— **已写出（M2；`attempts/102`）** · **C** 约束例"整族全坏" —— **已证（M2；`attempts/103`）**。下一步：约束区的一般判据（公共 $\lambda_0$ 的存在性），或把 A/B/C 合并寄 50 号送审件。
+> 0. **专家 48 号答复指定的下一交付物**：$q=\omega+1,\ \omega=2$ 的完全分类 —— **已做**（结构归约 + 同 $S$ 一好一坏，见 `attempts/100`；专家 49 号确认同 $S$ 例为决定性）。下一步按专家 49 号 §7：**A** $k=\omega$ 的 RP 定理 —— **已写出（M2，Smith 步引用；`attempts/101`）** · **B** 自由区 $q=3,\omega=2$ 的充要判据 —— **已写出（M2；`attempts/102`）** · **C** 约束例：**层全坏已证**（M2；`attempts/103`），但"$q_{\min}=4$"**已撤回**（数据允许 $q=2$，故 $q_{\min}=2$）。50 号已寄、已答复；下一步：按 50 号答复修完 A/B/C（已做），再做约束区一般判据或寄修正说明。
 > 1. 修 $q=\omega+1$ 的探针（**按构造**压秩到 2，不采样）；
 > 2. 描述可容许轨迹的不可约分量（$k>\omega$）；
 > 3. 只有在找到"同一分量既好又坏"的反例后，才考虑硬度归约。

@@ -44,12 +44,14 @@ return NO
 **引理 3（逐分量二分）**：$D$ 不可约 + $\mathcal B$ 闭 $\Rightarrow$ $D\subseteq\mathcal B$ 或 $D\setminus\mathcal B$ 非空开稠密（B.24 定理 A）。
 
 **引理 4（两个常系数组合，gcd 为 1）**：设 $m_1,\dots,m_N\in\mathbb Q(R)[\lambda]$ 的 gcd 为 1。
-令 $V_0=\operatorname{span}_{\mathbb Q}\{m_i\}$。对每个不可约 $p\in\mathbb Q(R)[\lambda]$，$V_p=\{f\in V_0:p\mid f\}$
-是**真**子空间（因某个 $m_i$ 不被 $p$ 整除）。$\mathbb Q$ 无限，有限个真子空间不能覆盖 $V_0\times V_0$，
-故存在常系数有理组合 $f,g$ 使 $\gcd(f,g)=1$。
+令 $V_0=\operatorname{span}_{\mathbb Q}\{m_i\}$。则存在常系数有理组合 $f,g\in V_0$ 使 $\gcd(f,g)=1$。
 
-*证明*：若 $f,g$ 有公因子，则存在不可约 $p$ 同时整除 $f,g$，即 $(f,g)\in V_p\times V_p$。
-取 $(f,g)$ 在并集之外即可。$\square$
+*证明*（按专家 50 号答复 §1.2 修复；原版对**所有**不可约 $p$ 取并集，而 $p$ 有无限多个，
+不能直接用"有限并集不能覆盖"）：取任一非零 $f\in V_0$。若 $f$ 是非零常数，取 $g=1$ 即可。
+否则 $f$ 在 $\mathbb Q(R)[\lambda]$ 中只有**有限**个不可约因子 $p_1,\dots,p_s$。对每个 $p_j$，
+$V_{p_j}=\{h\in V_0:p_j\mid h\}$ 是**真**子空间（因 gcd 为 1，某个 $m_i$ 不被 $p_j$ 整除）。
+$\mathbb Q$ 无限，有限个真子空间不能覆盖 $V_0$；取 $g\in V_0\setminus\bigcup_j V_{p_j}$，
+则 $f$ 的任何不可约因子都不整除 $g$，故 $\gcd(f,g)=1$。$\square$
 
 **引理 5（结式次数界）**：$k$ 阶子式在 $\lambda$ 与 $R$ 中的总次数都 $\le k$，故 $f,g$ 作为 $\lambda$ 的多项式，
 系数是 $R$ 的 $\le k$ 次多项式；$\operatorname{Res}_\lambda(f,g)$ 是 $\le2k$ 阶行列式，总次数 $\le 2k^2$。
@@ -62,11 +64,19 @@ $$E:=\mathcal B\cup\{\operatorname{rank}H<k\}\cup\{\operatorname{rank}L<q\}\subs
 **引理 7（抽样）**：取 $N=2(2k^2+k+q)$，每个 $R$ 元素独立均匀取自 $\{1,\dots,N\}$，则
 $$\Pr[R_0\in E]\le \frac{\deg P}{N}\le \frac12 .$$
 
-**引理 8（Smith 步）**：在 $R_0$ 处，$P_0(\lambda)=\lambda H(R_0)-H_A(R_0)$ 是 $q\times k$、元素次数 $\le1$ 的
+**引理 8（Smith 步，精确陈述）**：在 $R_0$ 处，$P_0(\lambda)=\lambda H(R_0)-H_A(R_0)$ 是 $q\times k$、元素次数 $\le1$ 的
 $\mathbb Q[\lambda]$ 矩阵；其 $k$ 阶行列式因子 $\Delta_k$ 等于全部 $k$ 阶子式的 gcd，且
 $$\deg\Delta_k=0\iff \operatorname{rank}P_0(\lambda)=k\ \ \forall\lambda\in\mathbb C.$$
-$\Delta_k$ 可由 Smith 形在**多项式位复杂度**内算出（Kaltofen–Krishnamoorthy–Saunders 1987；
-Storjohann–Labahn 1997；本项目实现 `tools/verification/poly_smith.py`）。$\deg\Delta_k\le k$。
+
+**要引用的精确结论**（专家 50 号答复 §5 Q1 建议单列成引理）：
+> 给定 $P(\lambda)\in\mathbb Q[\lambda]^{q\times k}$、次数 $\le1$、列法秩 $k$，其 $k$ 阶行列式因子可在
+> **确定性多项式位复杂度**（关于 $q,k$ 与系数位长）内算出。
+> 这由矩形 Smith/Hermite 形算法给出；若引用的定理只对**方阵非奇异**陈述，则先做矩形→方阵的归约
+> （或清分母、补成方阵），并说明归约只乘一个非零有理常数。
+
+**引用分工**：Kaltofen–Krishnamoorthy–Saunders 1987 给**确定性**多项式时间 Smith 形（有理数域）；
+Storjohann–Labahn 1997 是**方阵非奇异、$\mathbb Z[x]$** 上的 Las Vegas 算法，**不能**直接当作本处矩形情形的引用；
+本项目实现 `tools/verification/poly_smith.py` 只作工具。$\deg\Delta_k\le k$。
 
 **定理的证明**：
 
@@ -96,13 +106,11 @@ $D\setminus\mathcal B$ 的概率 $\ge1/2$；$T$ 次独立重复后失败概率 $
 * 目标定理成立（模引理 8 的引用）：**$\mathrm{DEC}_{k=\omega}(q)\in\mathbf{RP}$**。
 * **不是 ZPP**：重复抽样直到命中在 NO 实例上不终止；单侧错误不自动给出互补算法。
 * fixed-$(q,\omega)$ 的"多项式"陈述**更强地保留**（有界次数消元），RP 是变量维数下的上界。
-* 与专家的 49 号答复一致：他要求的四项（有理输入模型、例外集次数界、有限网格、Smith 位复杂度）
-  已逐项落实；第 4 项是引用，需在论文中写明所引定理的精确陈述与输入/输出规模。
+* 与专家 49/50 号答复一致：四项要求已落实；第 4 项（Smith）按 50 号建议单列成引理；引理 4 已修复。
 
 ## 放弃原因
 
-* 本轮**没有失败**，但定理停在 **M2**：Smith 形位复杂度的引用未逐字核对（KKS/SL 的假设、输入模型、
-  是否直接给"行列式因子"还是只给 Smith 形），这一条需专家或文献复核后才能升 M3。
+* 定理停在 **M2**：Smith 步需按 50 号答复写成"矩形行列式因子"的精确引理并给出归约；引理 4 已修复。
 * 未给出 **去随机化**（P 版本）：需要确定性的例外集避开或代数算法，本轮不做。
 
 ## 残留价值
@@ -119,8 +127,18 @@ $D\setminus\mathcal B$ 的概率 $\ge1/2$；$T$ 次独立重复后失败概率 $
 * [proof/B.24/README.md](../../../proof/B.24/README.md)（闭性定理、定理 A、专家第二十二/二十三论）
 * [workspace/for_expert/archive/49_same_S_and_q_omega_plus_1-answer.md](../../for_expert/archive/49_same_S_and_q_omega_plus_1-answer.md)（专家 §1/§7）
 
+## 专家复核（50 号答复，§1）
+
+* **结构论证成立**：$D$ 开、$\mathcal B$ 闭、二分、有理采样、Schwartz–Zippel 都被确认；不是 ZPP。
+* **引理 4 原证明有 gap**（对无限多个不可约 $p$ 取并集），已按专家给的"先取 $f$、只用它的有限个因子"修复（见上）。
+* **结式次数界**：$\le2k^2$ 有效，但要用 $f,g$ 的**实际** $\lambda$-次数（不是子式的上界）。
+* **Smith 步**：KKS 1987 是确定性多项式时间（有理数域）；SL 1997 是方阵非奇异/$\mathbb Z[x]$ 的 Las Vegas，不能直接引用；
+  应把"矩形、次数 $\le1$、列法秩 $k$ 的行列式因子"单列成一条引理并给出归约。
+* **位长记账**：还要算 $N_K$、$H(R_0),H_A(R_0)$、采样整数（$\le N$）与行列式因子的系数位长；$q$ 一元编码保证维数多项式有界。
+* 结论：补上 Smith 引理后 RP 可无条件；fixed-$(q,\omega)$ 的 P 陈述保留。
+
 ## 状态
 
-* 定理：**[已证-纸面，M2]**；Smith 形位复杂度为**引用**；待专家复核升 M3。
+* 定理：**[已证-纸面，M2]**；引理 4 已按专家 §1.2 修复；Smith 步待写成精确引理（KKS 确定性；SL 仅方阵非奇异）；待文献核对升 M3。
 * 机器核验：判据实现与单侧性 **39/39 一致**；不构成定理的机器证明。
-* 与 49 号答复的对应：Q1 的 RP 路线**已落实为定理**（专家原话："RP is plausible and supportable"）。
+* 与 49/50 号答复的对应：RP 路线被确认"structurally sound"；剩余是 Smith 引理与位长记账。

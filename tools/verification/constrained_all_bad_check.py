@@ -63,6 +63,28 @@ def build_point(kind, a, b, d, a2, b2, d2):
     return H, HA
 
 
+def check_q2_witness():
+    """q=2 的显式增广 L=[e4;e5] 过七条检查；q=1 失败。"""
+    import importlib.util as iu
+    spec = iu.spec_from_file_location('CC', os.path.join(_HERE, 'consistency_checks.py'))
+    CC = iu.module_from_spec(spec)
+    spec.loader.exec_module(CC)
+    n = 5
+    C = [[F(1) if j == 0 else F(0) for j in range(n)]]
+    A = [[F(0)] * n for _ in range(n)]
+    A[0][4] = F(1)   # 行 1 = e5^T
+    A[2][1] = F(1)   # 列 2 = e3
+    A[1][2] = F(1)   # 列 3 = e2
+    A[4][3] = F(1)   # 列 4 = e5
+    L0 = [[F(0), F(0), F(0), F(1), F(0)]]   # e4^T
+    L2 = [L0[0][:], [F(0), F(0), F(0), F(0), F(1)]]
+    r2 = CC.check_candidate(A, C, L0, L2, tag='q=2 witness', verbose=False)
+    assert r2['five_b'] is True, 'q=2 witness should satisfy (5b)'
+    r1 = CC.check_candidate(A, C, L0, [L0[0][:]], tag='q=1', verbose=False)
+    assert r1['five_b'] is False, 'q=1 should fail (5b)'
+    print('  q=2 witness L=[e4;e5] passes the seven checks; q=1 fails => q_min=2')
+
+
 def main():
     rng = random.Random(20261108)
     print('=== 约束区 n=5, q=3, omega=2：整族全坏 ===')
@@ -81,7 +103,9 @@ def main():
             tested += 1
         print(f'  {kind}: 在 lambda={lam0} 处 rank(lam H - H_A) <= 1  '
               f'（{tested} 个可容许点全部通过）')
+    check_q2_witness()
     print('⟹ 两个 S 的整个 q=3, omega=2 层全坏（证明见 attempts/103）')
+    print('   但实例的 q_min=2（q=2 的 omega=1 层可行），"q_min=4" 已撤回')
 
 
 if __name__ == '__main__':
