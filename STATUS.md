@@ -44,6 +44,9 @@
 > **写实版**（attempts/107）+ **常值性**（attempts/108）+ **族定理**（attempts/109）+ **$d=2$ 首例**（attempts/110）+ **$q_{\min}$ 检查**（attempts/111）：
 > $d=1$ 族（$V_0\ne0$，含 $ab=0$）混合；$d=2$ 首例两点全坏；
 > $q_{\min}=2$ **对所有四个实例**（179/589/794/138）；**层 $\ne$ 阶**（混合/全坏都 $q_{\min}=2$）。
+> **专家 52 号**：$d=1$ 在压缩层面正确（补 full-row-rank lifting）；$d=2,U_0=0$ 有一般全坏命题；
+> $q=2$ 判据更正为 $Z(W)\not\subseteq W$（$U_0=0$ 时 $\alpha\ne0$）；投影定理的 admissibility 改为
+> $e+\dim X_S-\dim(E\cap X_S)=\omega$（$X_S\not\subseteq E$ 不够）；矩形有确定性路线（方阵嵌入 + Kannan 1985）。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

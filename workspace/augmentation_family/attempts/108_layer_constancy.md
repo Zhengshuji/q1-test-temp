@@ -34,20 +34,25 @@ $$=\dim(\operatorname{row}P+\operatorname{row}Q)-\dim\operatorname{row}Q
 这两个秩都是 $\sigma$ 的确定性秩条件（$P,Q$ 的元素是 $\sigma$ 的多项式），故每层是局部闭的；
 秩只取有限个值，故分层有限。
 
-**引理 2（$E+X_S$ 的维数）**：在可容许层上 $E\subseteq S$，且 $X_S\subseteq S$。
-若 $X_S=S$，则 $E+X_S=S$。否则 $E+X_S=S\iff X_S\not\subseteq E$；后者是闭条件
-$X_S\subseteq E$ 的补，故是开条件。在 $X_S\not\subseteq E$ 的细分上，
+**引理 2（$E+X_S$ 的精确条件）**：在可容许层上 $E\subseteq S$，$X_S\subseteq S$。则
 $$\dim(E+X_S)=e+\dim X_S-\dim(E\cap X_S),\qquad e=\dim E .$$
-对 $e=1$（例如 $r=1$），$E\cap X_S=0$，故 $\dim(E+X_S)=1+\dim X_S$ 常值。
-对 $e>1$，再按 $\dim(E\cap X_S)\in\{0,\dots,e\}$ 细分（秩条件，有限），每片上常值。
+故
+$$E+X_S=S\iff e+\dim X_S-\dim(E\cap X_S)=\omega .$$
+注意“$X_S\not\subseteq E$”只说明 $E+X_S$ 严格大于 $E$，一般**不**等于 $S$
+（例：$S=\mathbb C^3$、$E=\langle e_1\rangle$、$X_S=\langle e_2\rangle$）；它只在 $e=\omega-1$
+（或 $\dim X_S=\omega$）时充分。正确做法是按 $t=\dim(E\cap X_S)$ 细分；$t$ 是秩条件（局部闭），
+每片上 $e+\dim X_S-t$ 常值，再检查是否等于 $\omega$。另外需要 $m\ge\omega-e$
+（$m=q-r$ 行底部行要张成 $S/E$）。
 
 **定理（分层常值性）**：按
-$$\big(\operatorname{rank}Q,\ \operatorname{rank}[P;Q],\ [X_S\subseteq E],\ \dim(E\cap X_S)\big)$$
+$$\big(\operatorname{rank}Q,\ \operatorname{rank}[P;Q],\ \dim(E\cap X_S)\big)$$
 细分后，每片上 $\dim X_S$、$\dim(E+X_S)$ 常值；细分仍是有限个局部闭层。
 
 ## 进展
 
 * 引理 1、推论 1、引理 2 已证（线性代数，无未证假设）。
+* **专家 52 号更正**：原稿把 $E+X_S=S$ 当成 $X_S\not\subseteq E$ 的补；当 $e<\omega-1$ 时这是错的。
+  已改为精确等式 $e+\dim X_S-\dim(E\cap X_S)=\omega$，并按 $t=\dim(E\cap X_S)$ 细分；另加 $m\ge\omega-e$。
 * **应用（attempts/104）**：$p=0$、$Q=B^\top e_1$；开层 $q\ne0$ 时 $\operatorname{rank}Q=1$，
   $\operatorname{rank}[P;Q]=1$，故 $\dim X_S=2-(1-1)=2$；点 $q=0$ 时两个秩都是 $0$，故
   $\dim X_S=2-(0-0)=2$。$E=0$ 故 $E+X_S=S$。与 104 的显式计算一致。

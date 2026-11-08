@@ -70,6 +70,13 @@ $p=0$；$q=B^\top e_1$。$q=0\iff e_1\in\operatorname{span}\sigma\iff\sigma=(1,0
 * 点 $\sigma=(1,0,0)$（$q=0$）：gcd $=1$ ⟹ **好点**（显式 $R$ 过七条检查）。
 这与定理的二分完全一致：开层不可约、坏集闭且 $=$ 全层；点是零维分量、好点开稠密（整点）。
 
+**7. 更正（专家 52 号）。** 原稿把 $E+X_S=S$ 说成“$X_S\subseteq E$ 的补”；当 $e<\omega-1$ 时这是错的。
+精确条件是
+$$E+F_0\subseteq S,\qquad e+\dim X_S-\dim(E\cap X_S)=\omega,\qquad \omega-e\le m=q-r .$$
+射影底空间是 $\mathbb P((E+F_0)^\perp)$，不是整个 $\mathbb P^{k-1}$。并且 genericity 定理必须应用在
+**总 incidence 空间**（$S$ + 兼容对 + 张成条件 + full-row-rank）的不可约分量上，不能只对底空间 $\sigma$ 施加；
+$d=1$ 例的纤维维数跳变正说明底空间不足以决定好坏。
+
 ## 进展
 
 * 定理陈述与证明骨架已写实（分层、闭性、二分、gcd 四步）。
@@ -111,6 +118,7 @@ $p=0$；$q=B^\top e_1$。$q=0\iff e_1\in\operatorname{span}\sigma\iff\sigma=(1,0
 
 ## 状态
 
-* 定理：**[草稿，M2]**；结构部分依赖 B.24 闭性/定理 A（M3）；分层常值性见 [attempts/108](108_layer_constancy.md)。
+* 定理：**[草稿，M2]**；结构部分依赖 B.24 闭性/定理 A（M3）；分层常值性见 [attempts/108](108_layer_constancy.md)；
+  **admissibility 已按专家 52 号改为 (4.2)**（$e+\dim X_S-\dim(E\cap X_S)=\omega$），并加 $E+F_0\subseteq S$、$\omega-e\le m$。
 * 实例：attempts/104（开层符号 gcd $\lambda t$；例外点显式好 $R$）。
-* 下一步：$k=3$ 的分层写成程序验证；分量枚举；一般 $k$ 与实点。
+* 下一步：建**总 incidence 空间**（$S$ + 兼容对 + 张成 + full-row-rank）的不可约分量；$k=3$ 的分层写成程序验证；一般 $k$。

@@ -37,8 +37,19 @@ $U$ 幺模 ⟹ 两边 $k$-子式生成的理想相同（相差单位）。而 $[
 **与 RP 的关系**：RP 证明只需 $\deg\Delta_k=0$ 的判定；由引理，这等于 $\det D\in\mathbb Q^\times$。
 矩形 Hermite 形有 **Las Vegas** 算法（Storjohann–Labahn, ISSAC 1995, pp. 119–125, Zbl 0914.65044）：
 把 $m\times n$（$m>n$）的矩形 Hermite 形归约到 $(n+1)\times n$ 的同类型计算，
-主代价与 $m\times n$ 多项式矩阵的无分数高斯消元同阶。Las Vegas 可并入 RP（RP + Las Vegas = RP），
+主代价与 $m\times n$ 多项式矩阵的无分数高斯消元同阶。Las Vegas 可并入 RP（见下），
 所以 RP 定理不依赖 KKS 的"方阵非奇异"确定性定理。
+
+**确定性路线（专家 52 号补充）。** 取 $P$ 的一个非奇异 $k\times k$ 行子块 $P_1$，令
+$$\widehat P=\begin{pmatrix}P_1&0\\P_2&I_{q-k}\end{pmatrix}\quad(q\times q\ \text{非奇异}).$$
+$\widehat P$ 的方阵 Hermite 形的前 $k$ 列就是 $P$ 的矩形 Hermite 形。Kannan 1985 给方阵非奇异多项式矩阵的
+**确定性多项式时间** Hermite 形；故矩形行列式因子也有确定性路线（比 SL95 慢，但不随机）。
+
+**位长界。** 次数 $\le1$、输入位长 $L$ 时，矩形 Hermite 形的系数位长
+$\operatorname{bitsize}(D)=\widetilde O(k^2L)$；清分母 $\eta$ 使 $\Delta_k(\eta P)=\eta^k\Delta_k(P)$，对 monic 归一无害。
+
+**RP + Las Vegas 的显式截断。** 用 Las Vegas 的期望时间界 $T$，取截断 $2T$；超时则拒绝。子程序不返回错结果，
+故只增加假阴性；整体仍是 RP（外层抽样仍随机，不是 ZPP）。若采用确定性路线，则不需要这条截断。
 
 ## 进展
 
@@ -77,5 +88,7 @@ $U$ 幺模 ⟹ 两边 $k$-子式生成的理想相同（相差单位）。而 $[
 ## 状态
 
 * 桥接引理：**[已证-纸面]**（Cauchy–Binet + 理想不变性）。
-* 引用：**已核对（摘要级）**：SL95 是 Las Vegas、矩形、代价同无分数高斯消元；Zbl 0914.65044。
-* 与专家 51 号 §8.3 的对应：caveat 的**数学与引用**两部分都已回应；剩精确位长公式。
+* 引用：SL95 矩形 Las Vegas（Zbl 0914.65044）；**另有确定性路线**（方阵嵌入 + Kannan 1985），
+  故 RP 步不必依赖随机化。
+* 位长：$\operatorname{bitsize}(D)=\widetilde O(k^2L)$（次数 $\le1$）。
+* 与专家 51/52 号的对应：caveat 已闭合；两条路线都写。

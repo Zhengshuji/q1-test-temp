@@ -53,6 +53,23 @@ $$\det(e_1,\lambda x_i-y_i)=\lambda a_{i2},\qquad
 \det(\lambda x_i-y_i,\lambda x_j-y_j)=\lambda^2(a_{i1}a_{j2}-a_{i2}a_{j1}).$$
 故 $\lambda=0$ 是公共根，秩 $\le1$。✓
 
+## 专家 52 号的更强命题（$U_0=0$ 的一般 $d=2$ 全坏）
+
+> **命题**：设 $k=3,\omega=2,q=3,d=2$、$U_0=0$。则每个可容许压缩点都坏。
+
+*证明骨架*（专家 52 号）：
+1. $\ker T\to$ 第二坐标的投影单射，故 $\operatorname{rank}Z_2=2$；取 $0\ne\ell$ 使 $\ell Z_2=0$（左核 1 维）。
+2. $V_0Z_2=-U_0Z_1=0$，故 $V_0\in\ker(\cdot Z_2)=\operatorname{span}\{\ell\}$。
+3. 若 $V_0=0$：$H=[0;X]$、$H_A=[0;Y]$，$X$ 满秩 2；方阵 pencil $\lambda X-Y$ 的行列式次数 2，有根；
+   根处 $3\times3$ pencil 秩 $\le1$。
+4. 若 $V_0\ne0$：$V_0=\alpha\ell$，$\ell\in S$；选 $\bar A$ 使 $\bar A Z_2=-Z_1$；兼容
+   $y-x\bar A\in\operatorname{span}\{\ell\}$；因 $\ell\in S$，兼容 $y\in S\iff x\bar A\in S$；
+   可容许 $\Rightarrow S\bar A\subseteq S$；$S/\operatorname{span}\{\ell\}$（1 维）上的诱导算子有特征值 $\mu$；
+   则 $\mu x_i-y_i\in\operatorname{span}\{\ell\}$，顶行 $-V_0\in\operatorname{span}\{\ell\}$，
+   故 $\operatorname{rank}(\mu H-H_A)\le1$。
+
+*限定*：不能去掉 $U_0=0$；$U_0\ne0$ 时 $V_0Z_2=0$ 未必成立。
+
 ## 进展
 
 * 可容许轨迹与两个点的整层全坏都已证。
@@ -62,12 +79,14 @@ $$\det(e_1,\lambda x_i-y_i)=\lambda a_{i2},\qquad
 ## 最终结论
 
 * $d=2$ 的第一例是**整层全坏**：可容许轨迹两个点，分别有公共 $\lambda_0=-1$ 和 $0$。
+* **专家 52 号的命题**把它提升为：$k=3,\omega=2,q=3,d=2,U_0=0$ 时**每个**可容许压缩点都坏；
+  本文件的枚举是透明插图。$U_0\ne0$ 不在命题范围内。
 * 这说明 $d$ 的大小改变现象：$d=1$ 有例外好点，$d=2$ 没有（至少此例）。
 * **不是阶结论**：只是 $q=3,\omega=2$ 的层；$q=2$ 的 $\omega=1$ 层仍可能可行。
 
 ## 放弃原因
 
-* 只做了一个 $d=2$ 实例；没有一般的 $d=2$ 族定理。
+* 一般 $U_0\ne0$ 的 $d=2$ 情形未处理；专家命题不覆盖 $U_0\ne0$。
 * 没有检查 $q=2$ / $\omega=1$，不能声称 $q_{\min}$。
 * 没有把"两点全坏"写成 Lean。
 
@@ -87,5 +106,6 @@ $$\det(e_1,\lambda x_i-y_i)=\lambda a_{i2},\qquad
 ## 状态
 
 * 实例分析：**[已证-纸面]**（两个点全坏，公共 $\lambda_0$）。
+* **专家命题**（$U_0=0$ 的一般 $d=2$ 全坏）：**[已证-纸面，专家 52 号]**；$U_0\ne0$ 不覆盖。
 * 程序化核对：**[精确验证 1 实例]**（两点的纤维采样均 bad）。
-* 未做：一般 $d=2$ 族、$q=2$、Lean、实点。
+* 未做：$U_0\ne0$、Lean、实点。

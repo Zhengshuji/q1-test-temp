@@ -77,7 +77,10 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
 | `tools/verification/constrained_all_bad_check.py` | 790 点 + $q=2$ 见证 | `python tools/verification/constrained_all_bad_check.py` |
 | `tools/verification/rp_k_omega_check.py` | 39/39 一致 | `python tools/verification/rp_k_omega_check.py` |
 
-## 5. 下一步（按专家 51 号答复的优先级，含验收标准）
+## 5. 下一步（按专家 52 号答复的顺序）
+
+> **专家 52 号的顺序**：精确 $q=2$ 判据（已完成）→ 受限 $d=2,U_0=0$ 全坏定理（已完成，见 110）
+> → **修正的 $k=\omega+1$ 投影定理**（下一步）→ 论文包。
 
 1. **$k=\omega+1$ 的投影约束定理**（**最高优先**）：先做 $k=3,\omega=2,q=3$ 的 $\mathbb P^2$ 精确分量分析
    （admissibility、compatibility 矩阵的秩分层、$E+X_S=S$、逐分量 generic determinant divisor），
