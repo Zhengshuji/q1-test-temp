@@ -217,6 +217,7 @@
 | WP2-201 | $c=2$ 算法的适用范围与完成度 | [workspace/augmentation_family/attempts/179_c2_scope.md](workspace/augmentation_family/attempts/179_c2_scope.md) | 完成（M2 记录）| 完全：$q=3,\omega=2,\dim W_L=c$（forced-plane，含 Lean/证书）；搜索：$\dim W_L>c$（找到即可行，未找到不定）；未覆盖：$q>3/\omega\ne2$ |
 | WP2-202 | 统一层求解器：一个工具覆盖任意 $(q,\omega,c)$ | [workspace/augmentation_family/attempts/180_uniform_stratum_solver.md](workspace/augmentation_family/attempts/180_uniform_stratum_solver.md) | 完成（工具 + 精确验证 5/5）| `stratum_solver.solve(A,C,L0,q,omega)`：$c=k-\omega$、$W_L$、枚举 $V$、可容许方程、秩 $\omega$、铅笔 gcd、构造 $L$；seed10 与 168 FOUND，16/21（$q=3,4$）none；搜索非完备 |
 | WP2-203 | 求解器的复杂性定位：随机性 ≠ P/NP | [workspace/augmentation_family/attempts/181_solver_complexity_status.md](workspace/augmentation_family/attempts/181_solver_complexity_status.md) | 完成（M2 记录）| P/NP 分类判定问题；工具非多项式，不能归入 RP/BPP/ZPP；FOUND/infeasible 是证明，none 不是；$\mathrm{DEC}(q)\in\exists\mathbb R$，硬度未定 |
+| WP2-204 | $c=1,q=4,\omega=3$ 的结构性不可行引理（非特征线）| [workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md](workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md) | 部分（M2）| $W_L\subseteq D$ 时，$v$ 非特征线 $\Rightarrow$ $h_i\cdot w=0$ 的真超平面（2 维）$\Rightarrow$ $\operatorname{rank}H\le2<3$ 不可行；16/21 的 $W_L\subseteq D$ 与网格无特征线已精确验证；复特征线（≤2）待查 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
