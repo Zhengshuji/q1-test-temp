@@ -100,6 +100,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **Q9 第一步**（[attempts/120](augmentation_family/attempts/120_base_component_bound.md)）：$d=2$ 底空间分量 $\le16$；纤维开放；
    **超平面已解**（[attempts/121](augmentation_family/attempts/121_hyperplane_vector_bundle.md)）：$k=\omega+1$ 时 $\le\delta+1$ 分量（$\delta=2$ 时 $\le3$），每分量向量丛；
    **不变障碍**（[attempts/122](augmentation_family/attempts/122_invariant_eigenspace_obstruction.md)）：$\dim(K\cap\ker A)>k-\omega\Rightarrow$ 全坏；
+   **超平面算法**（[attempts/123](augmentation_family/attempts/123_hyperplane_algorithm.md)）：分量 $\le\delta+1$，每分量随机点 + gcd；假阴性 $\le2^{-T}$；
    **专家 54 号的顺序**：每分量 gcd → $c=2$ → 实点 → 论文；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——

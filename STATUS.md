@@ -63,6 +63,8 @@
 > 每分量是向量丛；一般余维 $c>1$ 的新几何是 $\{V\in\operatorname{Gr}(c,K_0):\dim(V+AV)\le s\}$，$c=2$ 下一步。
 > **不变障碍**（attempts/122）：$\dim(K\cap\ker A)>k-\omega\Rightarrow$ 全坏；
 > 必要 $\dim(K\cap\ker(A-\lambda I))\le k-\omega$ 对所有 $\lambda$。
+> **超平面判定算法**（attempts/123）：分量 $\le\delta+1$，每分量随机点 + gcd；一侧算法，假阴性 $\le2^{-T}$；
+> 完整 DEC 对 $\omega$ 取并。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
