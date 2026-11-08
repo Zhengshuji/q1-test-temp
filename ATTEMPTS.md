@@ -218,6 +218,7 @@
 | WP2-202 | 统一层求解器：一个工具覆盖任意 $(q,\omega,c)$ | [workspace/augmentation_family/attempts/180_uniform_stratum_solver.md](workspace/augmentation_family/attempts/180_uniform_stratum_solver.md) | 完成（工具 + 精确验证 5/5）| `stratum_solver.solve(A,C,L0,q,omega)`：$c=k-\omega$、$W_L$、枚举 $V$、可容许方程、秩 $\omega$、铅笔 gcd、构造 $L$；seed10 与 168 FOUND，16/21（$q=3,4$）none；搜索非完备 |
 | WP2-203 | 求解器的复杂性定位：随机性 ≠ P/NP | [workspace/augmentation_family/attempts/181_solver_complexity_status.md](workspace/augmentation_family/attempts/181_solver_complexity_status.md) | 完成（M2 记录）| P/NP 分类判定问题；工具非多项式，不能归入 RP/BPP/ZPP；FOUND/infeasible 是证明，none 不是；$\mathrm{DEC}(q)\in\exists\mathbb R$，硬度未定 |
 | WP2-204 | $c=1,q=4,\omega=3$ 的结构性不可行引理（非特征线）| [workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md](workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md) | 部分（M2）| $W_L\subseteq D$ 时，$v$ 非特征线 $\Rightarrow$ $h_i\cdot w=0$ 的真超平面（2 维）$\Rightarrow$ $\operatorname{rank}H\le2<3$ 不可行；16/21 的 $W_L\subseteq D$ 与网格无特征线已精确验证；复特征线（≤2）待查 |
+| WP2-205 | $c=1$ 层的特征线：显式计算（16/21）| [workspace/augmentation_family/attempts/183_c1_eigenlines.md](workspace/augmentation_family/attempts/183_c1_eigenlines.md) | 完成（M2 计算）| 解 $\det[v,Av]=0$：seed21 得 $a(a-b)=0$（两条有理线 $w_1$、$w_0+w_1$）；seed16 得 $2a^2-2ab+b^2=0$（两条复共轭线 $b/a=1\pm i$）；逐线精确判定待做 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

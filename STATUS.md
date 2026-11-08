@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **183 特征线**：seed21 两条有理线（$w_1$、$w_0+w_1$）；seed16 两条复共轭线（$b/a=1\pm i$）；逐线精确判定待做。
 > **182 $c=1$ 不可行引理**：$W_L\subseteq D$ 时非特征线 $V$ 有 $\operatorname{rank}H\le2<3$（不可行）；16/21 验证 $W_L\subseteq D$、网格无特征线；复特征线待查。
 > **181 求解器复杂性定位**：随机性 ≠ P/NP；工具非多项式，不属 RP/BPP；FOUND/infeasible 有证明，none 没有；$\mathrm{DEC}(q)\in\exists\mathbb R$，硬度未定。
 > **180 统一层求解器**：`stratum_solver.solve(A,C,L0,q,omega)` 覆盖任意 $(q,\omega,c)$；seed10/168 FOUND，16/21（$q=3,4$）none；搜索非完备。
