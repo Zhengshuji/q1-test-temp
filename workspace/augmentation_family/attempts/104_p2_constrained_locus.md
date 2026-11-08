@@ -69,10 +69,18 @@ L=\binom{L_0}{R}.$$
 $\operatorname{rank}[C;L]=5$、$\dim\ker=2$、$CZ=LZ=0$、$(5a)$ 成立、$h=6=$ 法秩、
 gcd/Toeplitz 一致（$(5b)$ 成立）、域 $=\mathbb Q$。故这个好点是**完见证**（不只是抽象 $(H,H_A)$）。
 
+**7. 开层的 generic gcd（符号证书）。** 在开层取 $\sigma=(1,t,-t/4)$（$t\ne0$），$S=\ker\sigma$ 的基为
+$b_1=(-t,1,0)$、$b_2=(t/4,0,1)$；$V_0=(0,-1,-4)$，兼容方向 $n_q=(t/4,t)$。令
+$x_i=a_iB$、$y_i=s_i\,n_qB$，在 $\mathbb Q(t,a_1,a_2,s_1,s_2)[\lambda]$ 上算三个 $2$-子式的 gcd：
+$$\gcd\{2\text{-子式}\}=\lambda\,t .$$
+$t\ne0$ 时这是 $\lambda$（差单位），即**公共根恰为 $\lambda=0$**，没有其它公共根。
+这把"公共 $\lambda_0=0$"从逐点论证升级为**整层的 gcd 证书**：开层每一点都坏，且坏根就是 $0$。
+（计算：`workspace/_scratch/p2_generic_gcd.py`，sympy 符号 gcd；另用 8 组随机有理参数复核，gcd 均为 $\lambda$。）
+
 ## 最终结论
 
 * 这个 $k=3,\omega=2,q=3$ 实例的 $\mathbb P^1$ 可容许轨迹是**混合**的：
-  * 开层（$\sigma\ne(1,0,0)$）：由公共 $\lambda_0=0$ 证明全坏；
+  * 开层（$\sigma\ne(1,0,0)$）：**整层 gcd $=\lambda$**（符号证书；$t\ne0$ 时 $\lambda t$ 即 $\lambda$），全坏；
   * 例外点（$\sigma=(1,0,0)$）：显式好点（gcd $=1$），并回代出显式 $R$（七条检查全过）。
 * **纤维维数在例外点跳变**：一般点 $y$ 被限制在 $\langle V_0\rangle$（1 维），例外点 $y$ 在 $S$ 中 2 维自由。
   这正是专家 51 号答复强调的"**按 compatibility 秩分层**"：Grassmannian 参数 $\sigma$ 本身不足以决定好坏，
@@ -103,6 +111,6 @@ gcd/Toeplitz 一致（$(5b)$ 成立）、域 $=\mathbb Q$。故这个好点是**
 
 ## 状态
 
-* 开层：**[已证-纸面]**（$\lambda_0=0$ 的秩掉落，适用于 $\sigma\ne(1,0,0)$）。
+* 开层：**[已证-纸面 + 符号 gcd 证书]**（gcd $=\lambda t$；$t\ne0$ 时即 $\lambda$）。
 * 例外点：**[已证-纸面 + 精确验证 + 完见证]**（显式 $H,H_A$，gcd $=1$；显式 $R$ 过七条检查）。
 * 层结论：$\mathbb P^1$ 是**混合**的；**不是阶结论**。
