@@ -37,6 +37,21 @@ $$\alpha=2,\quad\beta=-2,\quad\gamma=1:\qquad 2a^2-2ab+b^2=0,\qquad \Delta=-4.$$
 $$\frac{b}{a}=1\pm i.$$
 即 $L_\pm=\mathbb C(w_0+(1\pm i)w_1)$，不是有理线；有理算术工具无法直接枚举。
 
+## seed 21 的特征线检验（2026-11-08）
+
+在 $L_1=\mathbb Cw_1$ 与 $L_2=\mathbb C(w_0+w_1)$ 上，精确计算可容许解空间投影到 $(b,c)$ 的最大秩：
+```
+w1       max (b,c) rank = 1
+w0+w1    max (b,c) rank = 1
+```
+需要 $\operatorname{rank}=2$ 才能有 $\operatorname{rank}H=3$；两条线都只有 1，故 **$\operatorname{rank}H\le2<3$**，
+$L_1,L_2$ 不可行。结合 182 的非特征线引理：**seed 21 的 $q=4,\omega=3$ 完全不可行**。
+
+## seed 16 的复特征线
+
+$b/a=1\pm i$，需在 $\mathbb Q(i)$ 上做同样的秩计算。sympy 原型在 `gauss_jordan_solve`
+的维度上出错（$N^T$ 的 $k\times n$ 与 $u$ 的 $k\times1$），**尚未完成**。
+
 ## 进展
 
 * 特征线从“≤2 条”变成**显式**：21 两条有理线，16 两条复共轭线；
