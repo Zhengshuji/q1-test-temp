@@ -358,6 +358,15 @@ $\deg Y\le2\omega-2$（专家 54 号 §5.5）。
   $$\mathcal D_s=\{V\in\operatorname{Gr}(c,K_0):\ \dim(V+AV)\le s\};$$
 - 最低层 $\dim(V+AV)=c\iff AV\subseteq V$（$A$-不变子空间）；中间层是 $V\cap A^{-1}V$ 的维数条件；
 - $c=2$ 是第一个受控情形（$\rho$ 从 2 到 4；最低层 $=A$-不变的 2-子空间）。
+- **精确纤维**（attempts/134，专家 55）：$W=V\cap A^{-1}V$、$U=W+A(W)$，纤维
+  $$\mathcal F_W=\{V\in\operatorname{Gr}(c,K_0):\ U\subseteq V,\ \operatorname{rank}(V\to K/V)=c-\dim W\},$$
+  是 $\operatorname{Gr}(c-\dim U,\ K_0/U)$ 的**开子集**（极大秩条件）；不是 $A(V)\cap V=A(W)$。
+- **型**：$A|_W$ 不是自同态，Jordan 型无定义；正确的是 Kronecker 型 of
+  $(\iota|_W,A|_W):W\rightrightarrows W+A(W)$，环境 pair
+  $(\iota,A_0):D\rightrightarrows K_0$，$D=K_0\cap A^{-1}K_0$（Berger–Trunk–Winkler 2016；
+  Berger–Trenn 2012）。子空间簇是 quiver Grassmannian/incidence 问题（Caldero–Reineke 2008）。
+- **型控制是猜想**（不是定理）：固定 $c$ 时，$(W,V)$ 的 incidence 簇有有限局部闭层，
+  几何由受限 pair 的 Kronecker 型与环境嵌入数据控制；$N(c)$ 的统一界与 $k$-无关性未证。
 
 ### 已知 / 开放
 

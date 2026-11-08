@@ -86,7 +86,10 @@
 > **型控制定理**（attempts/133，草稿）：$\mathcal D_s$ 分量 $=$ $W$-型层 $X_\tau$ 上的 Grassmannian 丛；
 > $N(c)\le\sum_\tau N(t(\tau))$，有限、$k$-无关。
 > **Lean 内核**（attempts/122）：`rank_lt_of_large_kernel` 独立编译 exit 0，axioms 干净；未入 build graph。
-> **55 号送审件**已写（`workspace/for_expert/55_type_control_and_status.md`，待发送）：结果 + 更正 + 状态表 + 七问。
+> **55 号已送审并归档**（答复在 `workspace/for_expert/archive/`；`55_type_control_and_status`）。
+> **55 裁决**（attempts/134）：精确纤维是 $\operatorname{rank}(V\to K/V)=c-t$（不是 $A(V)\cap V=B$）；
+> 型改用 Kronecker（Jordan 型无定义）；$c=2$ 的 $\mathbb P\times\mathbb P$、链纤维、$\operatorname{rank}[v,Av,A^2v]=3$；
+> $c=3$ 的秩条件；**型控制降为猜想**。下一步：精确纤维 → $c=2$ 重写 → $c=3$ → Kronecker → 论文（型控制标猜想）。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

@@ -1,5 +1,10 @@
 # 一般 $c$ 的型控制定理（归纳的精确陈述）
 
+> **55 号裁决（专家）：本文件降级为猜想，见 [attempts/134](134_55_corrections_exact_fibre.md)**。
+> 三处修正：(i) 精确纤维条件是 $\operatorname{rank}(V\to K/V)=c-t$，**不是** $A(V)\cap V=B$；
+> (ii) $A|_W$ 不是自同态，Jordan 型无定义，应改用 Kronecker 型 of $(\iota|_W,A|_W)$；
+> (iii) $N(c)\le\sum_\tau N(t(\tau))$ 不成立；$X_\tau$ 不自动是低层同一问题。
+>
 > 2026-11-08。把 130 的“线性映射型控制”写成精确的归纳命题：
 > 固定 $c$，$\mathcal D_s$ 的每个分量都是“$t\le c$ 的 $W$-型层”上的 Grassmannian 丛；
 > $W$-型层本身是同一问题在 $t$ 层的实例，故对 $c$ 归纳。状态：**M2（纸面草稿）**。

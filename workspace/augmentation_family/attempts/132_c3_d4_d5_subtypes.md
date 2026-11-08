@@ -1,5 +1,11 @@
 # $c=3$ 修正：$\mathcal D_4/\mathcal D_5$ 的“不变 / 非不变”两子型
 
+> **55 号更正见 [attempts/134](134_55_corrections_exact_fibre.md)**（专家裁决）：
+> 不变的含义是 $A(W)\subseteq W$（含奇异），不是 $A(W)=W$；
+> $t=2$ 的 $V=U=W+A(W)$ 还需 $\operatorname{rank}\overline A_V=1$（例如 $Ab\notin V$），本文件漏了；
+> $t=1$ 子型 A 需 $U\cap\bar A^{-1}U=0$（本文件的“不含 $\bar A$-不变线”太弱）；
+> 子型 B 需 $A^2v+V$ 与 $Aw+V$ 在 $K_0/V$ 中独立（本文件的 $A^2v\notin V$ 只是必要）。
+>
 > 2026-11-08。128/129 把 $\mathcal D_4$ 说成“含不变 2-子空间”、$\mathcal D_5$ 说成“含不变线”，
 > 这和 125 的 $\mathcal D_3$ 是同一个过度简化。按 131 的模板，$c=3$ 也要分
 > $AW=W$（不变）与 $AW\ne W$（非不变）两子型。状态：**M2（纸面草稿）**。

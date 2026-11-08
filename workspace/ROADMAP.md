@@ -112,7 +112,8 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=2$ 修正**（[attempts/131](augmentation_family/attempts/131_c2_d3_nilpotent_subtype.md)）：$\mathcal D_3$ 分不变线/幂零 2-步；分量界 $\binom{s}{2}+3s+2$；
    **$c=3$ 修正**（[attempts/132](augmentation_family/attempts/132_c3_d4_d5_subtypes.md)）：$\mathcal D_4/\mathcal D_5$ 分不变/非不变；非不变型由 $W,A(W)$ 决定；
    **型控制定理**（[attempts/133](augmentation_family/attempts/133_type_control_theorem.md)）：分量 $=$ $W$-型层上的 Grassmannian 丛；$N(c)$ 有限、$k$-无关；
-   **55 号 + Lean**（[for_expert/55](../workspace/for_expert/55_type_control_and_status.md)）：结果 + 状态表 + 七问；Lean 内核 `rank_lt_of_large_kernel` 独立编译；
+   **55 号 + Lean**（[for_expert/55](for_expert/archive/55_type_control_and_status.md)）：结果 + 状态表 + 七问；Lean 内核 `rank_lt_of_large_kernel` 独立编译；
+   **55 裁决**（[attempts/134](augmentation_family/attempts/134_55_corrections_exact_fibre.md)）：精确纤维 $\operatorname{rank}(V\to K/V)=c-t$；Kronecker 替代 Jordan；$c=2/c=3$ 修正；型控制 = 猜想；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

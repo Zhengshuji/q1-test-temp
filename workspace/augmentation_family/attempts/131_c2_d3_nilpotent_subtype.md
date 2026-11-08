@@ -1,5 +1,12 @@
 # $c=2$ 分类修正：$\mathcal D_3$ 的幂零子型
 
+> **55 号更正见 [attempts/134](134_55_corrections_exact_fibre.md)**（专家裁决）：
+> $t=2$ 不同特征值的参数空间是 $\mathbb P(E_\lambda\cap K_0)\times\mathbb P(E_\mu\cap K_0)$，不是点；
+> Jordan 链的仿射自由度是 $\dim(E_\lambda\cap K_0)-1$，不是 $\dim E_\lambda$；
+> 不变的含义是 $A(W)\subseteq W$（含 $A(L)=0$），不是 $A(W)=W$；
+> $t=1$ 子型 B 的精确条件是 $\operatorname{rank}[v,Av,A^2v]=3$，本文件的非空条件
+> “$D\ne0$ 且 $A|_D$ 非标量”**被幂零 $J_2$ 反例推翻**。
+>
 > 2026-11-08。130 的反例说明 125 的“$\mathcal D_3$ = 含不变线”漏了 $AW\ne W$ 的子型。
 > 本文件把 $c=2$ 的 $\mathcal D_3$ 分成 (a) 不变线、(b) 幂零 2-步，并修正非空条件与分量界。
 > 状态：**M2（纸面）**。
