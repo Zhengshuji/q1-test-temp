@@ -98,6 +98,9 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **一般情形**（[attempts/119](augmentation_family/attempts/119_general_case_vs_enumeration.md)）：113 的定理 $k$-无关；逐 $k$ 只是例子；开放是分量/gcd 复杂度；
    **Q9**（[docs/05](../docs/05_open_questions.md)）：分量分解复杂度（分量界、族上 gcd、实点）——当前主线，不再逐 $k$；
    **Q9 第一步**（[attempts/120](augmentation_family/attempts/120_base_component_bound.md)）：$d=2$ 底空间分量 $\le16$；纤维开放；
+   **超平面已解**（[attempts/121](augmentation_family/attempts/121_hyperplane_vector_bundle.md)）：$k=\omega+1$ 时 $\le\delta+1$ 分量（$\delta=2$ 时 $\le3$），每分量向量丛；
+   **不变障碍**（[attempts/122](augmentation_family/attempts/122_invariant_eigenspace_obstruction.md)）：$\dim(K\cap\ker A)>k-\omega\Rightarrow$ 全坏；
+   **专家 54 号的顺序**：每分量 gcd → $c=2$ → 实点 → 论文；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

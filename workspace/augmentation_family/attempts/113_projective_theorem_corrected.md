@@ -1,13 +1,17 @@
 # $k=\omega+1$ 投影约束定理（修正版 v2，按专家 52/53 号）
 
+> **适用范围（专家 54 号）**：本文件的射影参数化 $S=\ker\sigma$、$\sigma\in\mathbb P^{k-1}$ 要求
+> $\dim S=k-1=\omega$，即 **$\omega=k-1$（超平面情形）**。一般 $\omega$ 的底空间是
+> $\operatorname{Gr}(\omega,k)$，见专家 54 号 §5.3 与 attempt 121 的对照。
+>
 > 2026-11-08。按专家 52/53 号重写：坐标修正 $\widetilde E_S$；**lifted incidence space**（把 $R$ 作为变量）；
-> determinantal 分层（不是"线性/不可约"）；genericity 作用在 lifted 分量的不可约分量上。
-> 状态：**M2（纸面草稿）**；一般分量分解未做。
+> determinantal 分层；genericity 作用在 lifted 分量的不可约分量上。
+> 状态：**M2（纸面草稿）**；超平面情形的分量数见 121（$\le\delta+1$）。
 
 ## 目标
 
-固定数据 $(A,C,L_0)$，$q=\omega+1$，$k=\omega+1$，$m=q-r$，$N=N_K$，$M=AN_K$，
-$E=U_0=L_0N$，$F_0=V_0=L_0AN$，$e=\dim E$。目标是下面的定理（修正版 v2）：
+固定数据 $(A,C,L_0)$，$q=\omega+1$，$k=\omega+1$（故 $\omega=k-1$，$S=\ker\sigma$ 是超平面），
+$m=q-r$，$N=N_K$，$M=AN_K$，$E=U_0=L_0N$，$F_0=V_0=L_0AN$，$e=\dim E$。目标是下面的定理（修正版 v2）：
 
 > **定理**：令 $\mathcal B=\mathbb P((E+F_0)^\perp)=\{[\sigma]:\sigma|_{E+F_0}=0\}$。对 $\sigma\in\mathcal B$，
 > $S=\ker\sigma$，$B$ 为基，$P=B^\top Z_1$，$Q=B^\top Z_2$，$X_S=\{a:aP\in\operatorname{row}Q\}$，

@@ -34,6 +34,19 @@
   但 138 的全坏是用别的 $\lambda_0$（$-1$ 与 $0$）证明的（110），所以“充分条件”不是必要的。
 * 1081/1327/1491：$Z_1\ne0$，交集非零；不适用，且确实有好点。
 
+## 专家 54 号的简化与不变形式
+
+* 因 $\operatorname{rank}Z_2=\delta$ 且 $Z_2$ 有 $\delta$ 列，$\operatorname{row}Z_2=\mathbb C^\delta$，故
+  $$\operatorname{row}Z_1\cap\operatorname{row}Z_2=\operatorname{row}Z_1;$$
+  原条件 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$ 等价于 $Z_1=0$。
+* 更不变的形式：$\dim Y=k-\dim(K\cap\ker A)$（$Y$ 的原像解释），于是
+  $$\boxed{\dim(K\cap\ker A)>k-\omega\ \Longrightarrow\ \text{所有可容许点在}\ \lambda=0\ \text{处坏}.}$$
+  对 $k=\omega+1$：$\dim(K\cap\ker A)\ge2$。
+* 直接证明：若 $v\in K\cap\ker A$，则 $Av=0$；$H_A=LAN$ 的每一行都湮灭 $v$，故
+  $\operatorname{rank}H_A\le k-\dim(K\cap\ker A)<\omega$。
+* 对好候选的**必要**条件（专家 4.7）：
+  $$\dim\big(K\cap\ker(A-\lambda I)\big)\le k-\omega\qquad\forall\lambda.$$
+
 ## 进展
 
 * 原 117 的“$V_0Z_2=0\Rightarrow$ 全坏”**撤回**；反例逻辑：$y_iZ_2=-x_iZ_1\ne0$。

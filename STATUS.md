@@ -59,6 +59,10 @@
 > **Q9 已立**（[docs/05](docs/05_open_questions.md)）：投影约束定理的分量分解复杂度——
 > 分量个数/次数界、族上 gcd、实点；这是 $q1$ 的当前具体内容，不再逐 $k$ 枚举。
 > **Q9 第一步**（attempts/120）：$k=\omega+1,d=2$ 的底空间分量 $\le16$（与 $k$ 无关）；难点在纤维的 $\operatorname{rank}H$。
+> **超平面情形已解**（attempts/121，专家 54 号）：$k=\omega+1$ 时分量 $\le\delta+1$（$\delta=2$ 时 $\le3$），
+> 每分量是向量丛；一般余维 $c>1$ 的新几何是 $\{V\in\operatorname{Gr}(c,K_0):\dim(V+AV)\le s\}$，$c=2$ 下一步。
+> **不变障碍**（attempts/122）：$\dim(K\cap\ker A)>k-\omega\Rightarrow$ 全坏；
+> 必要 $\dim(K\cap\ker(A-\lambda I))\le k-\omega$ 对所有 $\lambda$。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >

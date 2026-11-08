@@ -323,46 +323,46 @@ $P_\Phi(\lambda)=\lambda\iota-\Phi$。则以下等价：
 
 ---
 
-## Q9 · 投影约束定理：分量分解的复杂度（2026-11-08 新增）
+## Q9 · 投影约束定理：三个问题与超平面解（2026-11-08 更新）
 
-> 这是把 $q1$ 从“存在性”推进到“复杂度”的当前主线。**不要再逐 $k$ 枚举**：
-> 一般定理已对任意 $k,\omega,q$ 成立（[attempts/113](../workspace/augmentation_family/attempts/113_projective_theorem_corrected.md)），
-> 剩下的是**分量分解与 gcd 的复杂度**。
+> 专家 54 号：把“分量分解”拆成三个问题；超平面情形已有结构解（$\le\delta+1$ 分量），
+> 一般余维才是新的几何。
 
-### 结构定理（已写，M2）
+### 三个问题
 
-lifted incidence space
-$$\mathcal I=\{(\sigma,R):\ \operatorname{row}(L_0N)\subseteq S,\ \operatorname{row}(L_0AN)\subseteq S,\ 
-\operatorname{row}(RN)\subseteq S,\ \operatorname{row}(RAN)\subseteq S,\ 
-\operatorname{row}(L_0N;RN)=S,\ \operatorname{rank}[L_0;R]=q\}$$
-是局部闭代数集；按
-$$\big(\operatorname{rank}Q,\ \operatorname{rank}[P;Q],\ \operatorname{rank}(\varphi_S|_{\widetilde E_S}),\ \operatorname{rank}H\big)$$
-分成有限个 determinantal 层。每个不可约分量上，坏集
-$\{(\sigma,R):\exists\lambda,\operatorname{rank}(\lambda H-H_A)<\omega\}$ 闭；
-要么全坏、要么好点 Zariski 开稠密；由 $\mathbb C(X)$ 上的 generic gcd 判定。
+| # | 问题 | 数学任务 | 备注 |
+|---|---|---|---|
+| **A** | Synthesis decision | 是否存在好的满行秩 $R$？ | 真正的 yes/no；**不需要**分量枚举 |
+| **B** | Generic classification | 哪些不可约分量一般好/坏？ | 解释几何与例外点 |
+| **C** | Component enumeration | 全部分量及其方程？ | 更强，但 A 不必需 |
 
-### 开放问题
+A 已有 $\exists\mathbb R$ 上界：多项式广义逆证书 $P(\lambda)Y(\lambda)P(\lambda)=P(\lambda)$，
+$\deg Y\le2\omega-2$（专家 54 号 §5.5）。
 
-1. **分量个数/次数界**：给定 $k,\omega,q$，各 rank 层的不可约分量个数、定义方程的次数，
-   是否有关于 $k,\omega,q$ 的多项式界？（$k=3$ 的表是点/线/开集；$k=4$ 可能更复杂。）
-2. **generic gcd 的复杂度**：在每个分量的函数域上算 $\omega$-子式的 gcd（行列式因子），
-   是否有关于输入位长与 $k,\omega,q$ 的多项式算法？（固定 $R$ 的版本已由矩形 Hermite 处理；
-   这里是**族上**的符号计算。）
-3. **实点**：复数分量上的 Zariski 开好集是否含实点？需要实代数几何的额外假设。
-4. **判定形状**：分量分解 + gcd 若多项式 ⟹ $q1$ = 假；若某个分量上的坏条件等价于二次/$\exists\mathbb R$ 型可行性 ⟹ $q1$ hard。
+### 超平面情形（$c=k-\omega=1$）：结构上已解
 
-### 已知
+- 底空间 $\mathbb P(K_0)$；约束 $Rv=0,\ RAv=0$；$\rho(v)=\operatorname{rank}[v,Av]\in\{1,2\}$；
+- $\rho=1\iff v$ 是 $A$ 的特征向量；$\mathcal B_1=\bigcup_\lambda\mathbb P(K_0\cap\ker(A-\lambda I))$；
+- lifted incidence 的非空不可约分量 $\le\delta+1$（$\delta=\dim\ker T$），$\delta=2$ 时至多 3；
+- 每分量是向量丛的开子集；$\operatorname{rank}[P;Q]=\delta-2+\rho(v)$；
+  $\operatorname{rank}Q=\delta-1$（$v\in D_A$）或 $\delta$（$v\notin D_A$）。
 
-* $k=3$ 的逐实例表（[attempts/112](../workspace/augmentation_family/attempts/112_incidence_table.md)）：
-  $d=1$ 混合、$d=2$ 全坏；$e=1$ 的边界（116/117）。
-* $k>3$ 的充分全坏定理（[attempts/118](../workspace/augmentation_family/attempts/118_k_omega_plus_1_d2_attempt.md)）：
-  $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0\Rightarrow$ 全坏（任意 $k=\omega+1$）。
-* $q=2$ 分类（111/专家 52）：$\omega=0$ 好、$\omega=1$ iff $Z(W)\not\subseteq W$、$\omega=2$ 坏。
-* lifting 引理（[attempts/114](../workspace/augmentation_family/attempts/114_lifting_lemma.md)）：符号秩判据。
-* 文献：Bruns–Vetter《Determinantal Rings》；Fulton《Intersection Theory》Ch. 14；Fulton《Young Tableaux》Ch. 9–10。
+见 [attempts/121](../workspace/augmentation_family/attempts/121_hyperplane_vector_bundle.md)。每分量的 generic gcd 仍是下一步，
+但分量数与纤维结构已经清楚。
 
-### 与 $q1$ 的关系
+### 一般余维（$c>1$）：新的几何
 
-$q1=\exists\Theta$ 的复杂度 $=$ $\mathrm{DEC}(q)$ 的复杂度。投影约束定理把 $\mathrm{DEC}(q)$ 归约为
-“lifted incidence 的分量分解 + 每分量 gcd + 实点”。这是 $q1$ 的**结构性归约**，不是算法；
-Q9 的三项（分量界、gcd 复杂度、实点）是 $q1$ 的当前具体内容。
+- 用零化子 $V\subseteq K$（$\dim V=c$），底空间 $\operatorname{Gr}(c,K_0)$；
+- 约束 $RV=0,\ RAV=0$；$\rho(V)=\dim(V+AV)$；
+- 分量问题是 Grassmannian degeneracy locus
+  $$\mathcal D_s=\{V\in\operatorname{Gr}(c,K_0):\ \dim(V+AV)\le s\};$$
+- 最低层 $\dim(V+AV)=c\iff AV\subseteq V$（$A$-不变子空间）；中间层是 $V\cap A^{-1}V$ 的维数条件；
+- $c=2$ 是第一个受控情形（$\rho$ 从 2 到 4；最低层 $=A$-不变的 2-子空间）。
+
+### 已知 / 开放
+
+* **超平面**：$\le\delta+1$ 分量（已证）；每分量 gcd 待算；实点按分量处理。
+* **$c>1$**：$\mathcal D_s$ 的分量/次数界、复杂度、实点均开放；专家建议先 $c=2$，不要先做硬度。
+* **硬度**：没有保持共享 $R$ 结构的归约；暂不做。
+* 相关：determinantal rings（Bruns–Vetter）、degeneracy loci（Fulton Ch.14）、
+  invariant-subspace varieties / quiver Grassmannians（Caldero–Reineke 2008）。

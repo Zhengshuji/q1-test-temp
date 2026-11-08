@@ -3,6 +3,10 @@
 > 2026-11-08。转入 $k>3$（专家 53 号 Priority 2）。朴素推广（“兼容 $y$ 在 $\ker Z_2$ 里”）是**错的**
 > （$y_iZ_2=-x_iZ_1\ne0$）；正确的充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$，
 > 证明对**任意** $k=\omega+1$ 成立。状态：**M2（纸面）**；充分不必要。
+>
+> **更强的形式见 [attempts/122](122_invariant_eigenspace_obstruction.md)**：
+> $\dim(K\cap\ker A)>k-\omega\Rightarrow$ 全坏（任意 $k,\omega$）；本文件的
+> $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$ 是其特例（$Z_1=0$）。
 
 ## 目标
 

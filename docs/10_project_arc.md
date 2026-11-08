@@ -204,26 +204,37 @@ $$\operatorname{rank}[L_0;R]=r+\operatorname{rank}(\pi R),\qquad
 
 ---
 
-## 7. 当前前沿：$Q9$
+## 6.5 超平面情形：向量丛分解（专家 54 号）
 
-一般定理把 $q1$ 归约成（[docs/05 Q9](05_open_questions.md)）：
+$k=\omega+1$ 时，底空间是 $\mathbb P(K_0)$；对 $v=N\sigma^\top$，$R$ 的约束是**线性**的
+$$Rv=0,\qquad RAv=0.$$
+单行约束的秩是 $\rho(v)=\operatorname{rank}[v,Av]\in\{1,2\}$；$\rho=1\iff v$ 是 $A$ 的特征向量。
+特征向量 locus 是
+$$\mathcal B_1=\bigcup_{\lambda\in\operatorname{spec}(A)}\mathbb P\big(K_0\cap\ker(A-\lambda I)\big),$$
+非特征开集 $\mathcal B_2=\mathbb P(K_0)\setminus\mathcal B_1$ 不可约。在常 $\rho$ 的片上，$R$ 的解空间是
+向量丛；$\operatorname{rank}H=\omega$ 与 $\operatorname{rank}[L_0;R]=q$ 是开条件。故
+$$\boxed{\#\{\text{lifted components}\}\le\delta+1,\qquad \delta=\dim\ker T,}$$
+$\delta=2$ 时至多 3（不是 16）。另有
+$$\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av],\qquad
+\operatorname{rank}Q=\delta-1\ (v\in D_A)\ \text{或}\ \delta\ (v\notin D_A).$$
+见 [attempts/121](../workspace/augmentation_family/attempts/121_hyperplane_vector_bundle.md)。
 
-1. 把每个秩层分解成不可约分量；
-2. 在每个分量上算 generic determinant divisor；
-3. 实点问题。
+## 7. 当前前沿：$Q9$ 的三个问题
 
-**不是"再算一个 $k$"**：$k$ 只改变矩阵尺寸与 $\operatorname{Gr}(\omega,k)$ 的维数，不改变结构。
-已知的第一小步（[attempts/120](../workspace/augmentation_family/attempts/120_base_component_bound.md)）：
-$k=\omega+1$、$d=2$ 时底空间秩层分量 $\le16$（$\operatorname{rank}Q$ 线性、$\operatorname{rank}[P;Q]$ 二次），
-与 $k$ 无关；**纤维**的 $\operatorname{rank}H=\omega$ 才是难点。
+专家 54 号把“分量分解”拆成：
 
-判定形状：
+- **A Synthesis decision**：是否存在好的满行秩 $R$？（真正的 yes/no；**不需要**分量枚举）
+- **B Generic classification**：哪些分量一般好/坏？
+- **C Component enumeration**：全部分量及其方程？
 
-- 分量分解 + gcd **多项式** $\Longrightarrow$ $q1$ = 假；
-- 某分量上的坏条件等价于二次/$\exists\mathbb R$ 型可行性 $\Longrightarrow$ $q1$ hard。
+超平面情形（$c=1$）已有结构解（§6.5）：$\le\delta+1$ 分量、每分量是向量丛；剩下的是每分量 gcd 与实点。
+一般余维（$c=k-\omega>1$）的新几何是
+$$\mathcal D_s=\{V\in\operatorname{Gr}(c,K_0):\ \dim(V+AV)\le s\},$$
+最低层 $AV\subseteq V$（$A$-不变子空间）；$c=2$ 是第一个受控情形。
+A 另有 $\exists\mathbb R$ 上界：多项式广义逆证书 $P(\lambda)Y(\lambda)P(\lambda)=P(\lambda)$，
+$\deg Y\le2\omega-2$。
 
----
-
+见 [docs/05 Q9](05_open_questions.md)。
 ## 8. 几次"错"如何改变了框架
 
 | 错误 | 更正 | 影响了什么 |
