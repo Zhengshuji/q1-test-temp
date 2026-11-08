@@ -176,6 +176,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **gadget 朴素嵌入**（[attempts/202](augmentation_family/attempts/202_gadget_naive_embedding.md)）：谱障碍；
    **不变性定理**（[attempts/203](augmentation_family/attempts/203_invariance_theorem.md)）：$A(K_0)\subseteq K_0$ ⇒ $V$ 不变；
    **谱 gadget 条件**（[attempts/204](augmentation_family/attempts/204_spectral_gadget_conditions.md)）：必要条件与扫描；
+   **否定定理**（[attempts/205](augmentation_family/attempts/205_AinvK0_impossible.md)）：$A(K_0)\subseteq K_0$ ⇒ 不可行；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
