@@ -173,6 +173,7 @@
 | WP2-157 | Lean 5c-3 续：$\psi$ 落到 $\ker[v,Av]$、单射、核化 | [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核）| `T`/`pairMap` 定义；`psi_mem`：`pairMap (psi u)=0`；`psi_inj`：`Z2` 单射 ⇒ `psi` 单射；`psiK : K → ker (pairMap)`；axioms 干净；**满射/同构未做** |
 | WP2-158 | Lean 5c-4 满射与同构（WIP）| [workspace/augmentation_family/lean/Psi4_WIP.md](workspace/augmentation_family/lean/Psi4_WIP.md) | WIP（首轮未过）| 草稿：`psiK_surj`、`kerEquiv`、`rank_identity`；阻塞：`LinearEquiv.ofBijective` 参数、`finrank (ℂ×ℂ)=2` 实例、`omega` 缺 $d\le2$、`ext` 后多余 `rfl` |
 | WP2-159 | Lean 5c-4 主体：满射、范围相等、$\dim\ker=\dim K$ | [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核，除算术收尾）| `psi_surj`（用 $\ker T=\operatorname{im}[Z_1;Z_2]$）；`range_psi = ker (pairMap)`；`finrank_ker`；axioms 干净；`rank_identity` 的 `omega` 算术收尾未做（改为显式 `Nat` 引理） |
+| WP2-160 | Lean 5c-5：秩恒等式（稳健形式 + $\delta\ge2$ 的论文形式）| [workspace/augmentation_family/lean/Psi.md](workspace/augmentation_family/lean/Psi.md) | 完成（Lean 内核）| `rank_identity`：$\operatorname{rank}[P;Q]+(2-\operatorname{rank}[v,Av])=\delta$；`rank_identity_sub`：$\delta\ge2$ 时 $\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av]$；axioms 干净；发现$\delta<2$ 时论文形式因自然数减法不成立 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

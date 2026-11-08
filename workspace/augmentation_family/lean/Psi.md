@@ -40,10 +40,13 @@
 * `range_psi`：`range (psi) = ker (pairMap)`（`le_antisymm`：`psi_mem` + `psi_surj`）；
 * `finrank_ker`：`finrank (ker pairMap) = finrank K`（范围相等 + `finrank_range_of_inj`）。
 
-**还差**：`rank_identity` 的算术收尾——`omega` 在
-`rank_prod + finrank K = δ`、`rank(pairMap) + finrank ker = 2`、`finrank K = finrank ker`
-下未能闭合（报 `c+d≥2` 的怪约束）。下一轮改用显式 `Nat` 引理
-（先证 `finrank ker = 2 - rank(pairMap)`，再 `rw`）。
+**算术收尾已完成**（2026-11-08）：
+
+* `rank_identity`（稳健形式）：`rank [P;Q] + (2 - rank [v,Av]) = δ`；
+* `rank_identity_sub`（论文形式，需 `δ ≥ 2`）：`rank [P;Q] = δ - 2 + rank [v,Av]`。
+
+**注意**：论文形式 `δ - 2 + rank` 在 `δ < 2` 时因自然数减法回绕而不成立；稳健形式
+`rank + (2 - rank) = δ` 无此问题。这是本轮发现的一个**公式适用条件**（δ ≥ 2）。
 
 ## 还差一步（5c-4）
 

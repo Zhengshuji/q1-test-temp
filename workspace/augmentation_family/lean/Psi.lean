@@ -225,6 +225,33 @@ lemma finrank_ker (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
   rw [← range_psi S hrel hkerT]
   exact LinearMap.finrank_range_of_inj (psi_inj S hZ2)
 
--- `rank_identity`: 待算术收尾（见 Psi4_WIP.md；其余 5c-4 部件已证）
+/-- The rank identity (robust form): `rank [P;Q] + (2 - rank [v,Av]) = δ`. -/
+theorem rank_identity (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
+    (hZ2 : Function.Injective S.Z2)
+    (hkerT : LinearMap.ker (T S) = LinearMap.range (LinearMap.prod S.Z1 S.Z2)) :
+    finrank Complex (LinearMap.range (LinearMap.prod (P S) (Q S))) +
+      (2 - finrank Complex (LinearMap.range (pairMap S))) = finrank Complex U := by
+  have hrank := LinearMap.finrank_range_add_finrank_ker (LinearMap.prod (P S) (Q S))
+  have hK : LinearMap.ker (LinearMap.prod (P S) (Q S)) = K S := rfl
+  rw [hK] at hrank
+  have hdim := finrank_ker S hrel hZ2 hkerT
+  rw [← hdim] at hrank
+  have hpair := LinearMap.finrank_range_add_finrank_ker (pairMap S)
+  rw [finrank_complex_pair] at hpair
+  omega
+
+/-- The paper form `rank [P;Q] = δ - 2 + rank [v,Av]`, under `δ ≥ 2`. -/
+theorem rank_identity_sub (hrel : S.N.comp S.Z1 + S.A.comp (S.N.comp S.Z2) = 0)
+    (hZ2 : Function.Injective S.Z2)
+    (hkerT : LinearMap.ker (T S) = LinearMap.range (LinearMap.prod S.Z1 S.Z2))
+    (hδ : 2 ≤ finrank Complex U) :
+    finrank Complex (LinearMap.range (LinearMap.prod (P S) (Q S))) =
+      finrank Complex U - 2 + finrank Complex (LinearMap.range (pairMap S)) := by
+  have h := rank_identity S hrel hZ2 hkerT
+  have hpair := LinearMap.finrank_range_add_finrank_ker (pairMap S)
+  rw [finrank_complex_pair] at hpair
+  have hd : finrank Complex (LinearMap.range (pairMap S)) ≤ 2 := by omega
+  omega
+
 
 end Setup
