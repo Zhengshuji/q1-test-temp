@@ -11,6 +11,9 @@
 > **更正见 [attempts/130](130_general_induction_map_type.md)**：$\mathcal D_3$ 的“含不变线”只覆盖
 > $AW=W$ 的子型；$AW\ne W$ 的幂零链型（反例 $J_4(0)$、$V=\langle e_2,e_3\rangle$）不在 125 里。
 > 一般归纳应用 $W=V\cap A^{-1}V$ 的**线性映射型**。
+>
+> **$\mathcal D_3$ 的正确两子型见 [attempts/131](131_c2_d3_nilpotent_subtype.md)**：(a) $AW=W$（不变线丛）、
+> (b) $AW\ne W$（$V=L+AL$，幂零 2-步）。125 只含 (a)。
 
 ## 目标
 

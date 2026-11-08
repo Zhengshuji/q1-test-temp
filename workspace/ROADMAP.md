@@ -109,6 +109,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=3$ 结构**（[attempts/128](augmentation_family/attempts/128_c3_structure.md)）：$\mathcal D_3/\mathcal D_4/\mathcal D_5/\mathcal D_6$ 递归到 $c=2$；
    **$c=3$ Jordan/截断**（[attempts/129](augmentation_family/attempts/129_c3_jordan_truncation.md)）：$1+1+1$/$2+1$/$3$、$K_0$ 条件、模型控制命题；
    **一般归纳**（[attempts/130](augmentation_family/attempts/130_general_induction_map_type.md)）：线性映射型控制（更正“不变子空间”说法）；固定 $c$ 型有限；
+   **$c=2$ 修正**（[attempts/131](augmentation_family/attempts/131_c2_d3_nilpotent_subtype.md)）：$\mathcal D_3$ 分不变线/幂零 2-步；分量界 $\binom{s}{2}+3s+2$；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

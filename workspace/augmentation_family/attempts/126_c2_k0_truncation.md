@@ -3,6 +3,9 @@
 > 2026-11-08。125 给了 $c=2$ 的分量分类；本文件补上“哪些分量真的存在”的**精确非空条件**。
 > 设 $m_0=\dim K_0$、$e_\lambda=\dim(E_\lambda\cap K_0)$、$T_\lambda=(A-\lambda I)|_{K_0}:K_0\to K$。
 > 状态：**M2（纸面）**。
+>
+> **$\mathcal D_3$ 的非空条件要按 [attempts/131](131_c2_d3_nilpotent_subtype.md) 的两子型分开**：
+> 本文件只覆盖 (a) 不变线；子型 (b) 需要 $D=K_0\cap A^{-1}K_0\ne0$ 且 $A|_D$ 非标量。
 
 ## 目标
 
