@@ -137,6 +137,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **一般 $c$**（[attempts/161](augmentation_family/attempts/161_general_c_invariant_and_rank_strata.md)）：不变部分 $\sum_{\lambda\vdash c}s^{b(\lambda)}$；非不变部分归约到 $B_{u,v}$ 的分量数（逐 $(u,v)$，非逐 $c$）；
    **58 号裁决**（[attempts/163](augmentation_family/attempts/163_58_verdict_implementation.md)）：提升/∃R 关闭；$c=2$ 算法与 $c=3$ 界开放；两处分歧待 59 号；
    **59 号裁决**（[attempts/164](augmentation_family/attempts/164_59_verdict_implementation.md)）：$W_L$ 正确、$V$ 被迫；$S_{2,3}$ 开（$U\subseteq V$ 维度引理）；不变界降级；$c=2$ 判据 $\det[b;bA_*]\ne0$；
+   **$c=2$ 被迫平面判据**（[attempts/165](augmentation_family/attempts/165_c2_forced_plane_criterion.md)）：$b_i$ 强制 0 的秩判定；16/21 $q=3$ 不可行、10 可行；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

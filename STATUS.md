@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **165 $c=2,q=3$ 被迫平面判据**：$b_i$ 是否被可容许方程强制为 0 的秩判定；**seeds 16/21 的 $q=3$ 不可行**（结构性，非好 locus 稀有），seed10 可行（见证）；一般 $\dim W_L>c$ 待枚举。
 > **59 号已复核**（2026-11-08）：$W_L$ 正确、$V$ 被迫；$S_{2,3}$ 在 $c=3,t=2$ 自动满足维度假设（$U\subseteq V$），开/不可约；不变部分分量界**未证**（正确底 $\mathbb P(\ker T\cap T^{c-1}(K_0))$，商映射未控）；$q=3,\omega=2$ 判据 $\det[b;bA_*]\ne0$；$\exists\mathbb R$ 证书 sound；下一步：$W_L$ 引理 → $c=2$ 符号判据 → 提升 → $\exists\mathbb R$。
 > **58 号已复核**（2026-11-08）：提升更强形式 $d'_C\ge\dim\ker Z_{\rm pair}$ 确认；$\exists\mathbb R$ 直接原铅笔证书（$\deg Y\le2s-2$）；$c=2$ 架构正确、算法未证；$c=3$ 界暂停；$p(c)n^c$ 非分量界。**两处分歧**：$W_L$ 未答；$S_{2,3}$ 专家称 rank-exact、我们证为开集（158）；待 59 号裁定。
 > **161 一般 $c$**：不变部分 $N_{\rm inv}(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}$（每块不可约）；非不变部分归约到 $B_{u,v}=\{U:\dim(U\cap A^{-1}U)=v\}$ 的分量数（与 $c$ 无关，逐 $(u,v)$ 而非逐 $c$）；$B_{u,v}$ 分量数开放。
