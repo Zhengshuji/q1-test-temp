@@ -120,7 +120,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **优先级 6**（[attempts/141](augmentation_family/attempts/141_polynomial_certificate.md)）：多项式证书 $PYP=P$、$\deg Y\le2\omega-2$（纸面；**Lean 6a 常数矩阵恒等式已过** [CertKernel](augmentation_family/lean/CertKernel.md)）；
    **一般 incidence 定理**（[attempts/142](augmentation_family/attempts/142_general_incidence_theorems.md)）：有限 $(t,u)$ 行列式分层 + 相对 Grassmannian 的开子簇；条件性分量推论；不给出分量数上界（专家 56 号建议的“先证明的两条一般定理”）；
    **严格 $c=2$**（[attempts/143](augmentation_family/attempts/143_c2_rigorous_parameterization.md)）：六层精确参数空间（链提升、$\operatorname{rank}[v,Av,A^2v]=3$）、互斥穷尽、非空条件、$O(n^3)$ 判定算法（M2；算法未实现）；
-   **$c=2$ 好性**（[attempts/144](augmentation_family/attempts/144_c2_good_locus.md)）：块约化 + $\ker B^{\mathsf T}$ 判据（坏 $\iff\exists x,\ A^{\mathsf T}x=\lambda x,\ B^{\mathsf T}x=0$）；提升依赖是核心难点（部分，M2）；
+   **$c=2$ 好性**（[attempts/144](augmentation_family/attempts/144_c2_good_locus.md) → **更正 [145](augmentation_family/attempts/145_c2_good_locus_corrected.md)**）：正确块形式 + 完整坏条件（$\alpha=0$ 特征向量分支 + $\alpha\ne0$ 仿射分支）；$(2a)$ 提升判定未做（部分，M2）；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
