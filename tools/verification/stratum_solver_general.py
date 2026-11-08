@@ -54,6 +54,31 @@ def solve_general(A, C, L0, q, omega=None, seed=0, mode='random'):
     L0AN = [[sum(F(L0[i][u]) * F(AN[u][t]) for u in range(n)) for t in range(k)] for i in range(r)]
     rho0 = LQ.rank([row[:] for row in L0N])
     m = len(RD)
+    if omega == 0:
+        # V = K0, H = 0: every row of L must lie in row[C;CA] = K0^perp.
+        RD0 = LQ.rowspace([r[:] for r in C] + [r[:] for r in LQ.mul(C, A)])
+        L0N = [[sum(F(L0[i][u]) * F(N[u][t]) for u in range(n)) for t in range(k)] for i in range(r)]
+        if any(x != 0 for row in L0N for x in row):
+            return None, {'status': 'omega=0 but L0N != 0', 'omega': 0}
+        # start with L0 rows, add rows from RD0 keeping independence mod C
+        Lrows = [L0[i][:] for i in range(r)]
+        for g in RD0:
+            if LQ.rank([x[:] for x in C] + Lrows) == LQ.rank([x[:] for x in C]) + len(Lrows):
+                if len(Lrows) == q:
+                    break
+                Lrows.append(g[:])
+        if len(Lrows) != q:
+            return None, {'status': 'omega=0: not enough independent rows in row[C;CA]', 'omega': 0}
+        if LQ.rank([x[:] for x in C] + Lrows) != LQ.rank([x[:] for x in C]) + q:
+            return None, {'status': 'omega=0: rank[C;L] != rank C + q', 'omega': 0}
+        try:
+            res = check_candidate(A, C, L0, Lrows, tag='omega0', verbose=False)
+        except AssertionError:
+            return None, {'status': 'omega=0: check failed', 'omega': 0}
+        if res['cond'] and res['five_b']:
+            return Lrows, {'status': 'feasible', 'omega': 0, 'c': k}
+        return None, {'status': 'omega=0: checks failed', 'omega': 0}
+
     rng = random.Random(seed)
     if omega is None:
         omega = q - r

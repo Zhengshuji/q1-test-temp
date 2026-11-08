@@ -23,8 +23,8 @@ $$\operatorname{row}H\subseteq\operatorname{Ann}(V+AV)
 
 ### 专家 64 号的强化（2026-11-09）
 
-局部版本更强：只需 $A(V)\subseteq K_0$（不需要 $A(K_0)\subseteq K_0$）且 $\omega>0$，就有 $A(V)\subseteq V$；
-进而铅笔秩降。故可行正秩观测器必须 $A(V)\not\subseteq K_0$（真正的泄漏）。详见 [207](207_64_verdict_implementation.md)。
+局部版本：只需 $A(V)\subseteq K_0$（不需要 $A(K_0)\subseteq K_0$）且 $\omega>0$，就有 $A(V)\subseteq V$。
+**但“进而铅笔秩降”不成立**（需要全局 $A(K_0)\subseteq K_0$）；seed 10 是反例（$A(V)\subseteq K_0$ 且可行）。详见 [210](210_local_leakage_correction.md)。
 
 ## 推论
 
