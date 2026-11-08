@@ -1,0 +1,75 @@
+# $c=1$、$W_L\not\subseteq D$：可容许条件真空，$c=1$ 层**一般可行**
+
+> 2026-11-08。188 证明 $Av\notin K_0$ 时每个 $h\in\operatorname{Ann}(v)$ 都有可容许提升。
+> 本文件把它推到底：此时 $c=1$ 层的可容许条件对 $H$ 的行**没有任何限制**，
+> 可行性只剩秩与铅笔条件；铅笔好性是开条件，故**一般可行**。状态：**M2（纸面）**。
+
+## 目标
+
+给出 $c=1$、$W_L\not\subseteq D$ 时的可行性结论：可容许条件真空，铅笔好性开稠密。
+
+## 设想与理由
+
+188 的构造：对任意 $h$，用 $g_0$ 把提升调成 $l\cdot Av=0$。因此：
+- 每个 $h\in\operatorname{Ann}(v)$ 都可作为 $H$ 的一行（配上某个可容许提升）；
+- 于是 $\operatorname{rank}H=\omega$ 只受“底部行要张满 $\operatorname{Ann}(V)/\operatorname{row}(H_0)$”的约束；
+- 铅笔条件 $\operatorname{rank}(\lambda H-H_A)=\omega\ \forall\lambda$ 是子式 gcd 常数，是**开条件**（在 $H$ 的行与提升的自由参数上）。
+
+## 做法
+
+固定 $V=L=\mathbb Cv\subseteq W_L$，$Av\notin K_0$。
+
+1. **可容许行**：由 188，$\{h\in\operatorname{Ann}(v)\}$ 中每个 $h$ 都有可容许提升。故 $H$ 的行可在
+   $\operatorname{Ann}(v)$ 中任意选（只要秩条件）。
+2. **秩条件**：$\operatorname{rank}H=\omega$。因 $\operatorname{Ann}(v)$ 是 $\omega$ 维、顶行 $H_0$ 秩 $\rho_0$，
+   只需底部行在 $\operatorname{Ann}(v)/\operatorname{row}(H_0)$ 中的投影秩 $\omega-\rho_0$；这是开条件。
+3. **铅笔条件**：$P(\lambda)=\lambda H-H_A$ 的 $\omega$ 阶子式 gcd 常数。在 $H$ 的行与提升的自由参数上，
+   坏 locus 是“存在公共根”，是**真闭子集**（除非结构上恒坏）；故补集非空开。
+4. **结论**：步骤 2、3 都是开条件，交非空 ⇒ **存在**可容许的 $(H,H_A)$；
+   再经提升层（$d'_C\ge\dim\ker Z_{\rm pair}$）得 $L$。
+
+**注意**：这是“一般可行”，不是“所有 $W_L\not\subseteq D$ 的实例都可行”——
+某些特殊实例可能铅笔恒坏（例如 $\lambda H-H_A$ 的秩恒 $<\omega$），需要具体检查。
+
+## 与 182 的对照
+
+| 情形 | 可容许条件 | 结论 |
+|---|---|---|
+| $W_L\subseteq D$（$Av\in K_0$）| 强制 $h\cdot w=0$（超平面）| **不可行**（182/183）|
+| $W_L\not\subseteq D$（$Av\notin K_0$）| 真空（188）| **一般可行**（本文件）|
+
+所以 $c=1$ 层的二分法：$W_L\subseteq D$ 是唯一的结构性障碍；否则一般可行。
+
+## 进展
+
+* $c=1$ 层的二分法完成（$W_L\subseteq D$ 不可行；否则一般可行）；
+* 182 的“不可行”与 188 的“真空”互补；
+* 给出了 $W_L\not\subseteq D$ 时构造 $L$ 的路线（开条件 + 提升层）。
+
+## 最终结论
+
+* $c=1$、$W_L\not\subseteq D$：可容许条件真空，秩与铅笔条件开稠密，**一般可行**；
+* 特殊实例可能铅笔恒坏，需具体检查；
+* $W_L\subseteq D$ 是 $c=1$ 层唯一的系统性不可行机制。
+
+## 放弃原因
+
+* 未给出“铅笔恒坏”的显式判据；
+* 未构造 $W_L\not\subseteq D$ 的具体实例做数值验证（$c=1$ 需要 $r\ge2$，构造较繁）；
+* 未 Lean 化。
+
+## 残留价值
+
+* $c=1$ 层的完整图景；
+* 为固定 $c$ 的算法提供“$W_L$ 检查 + 开条件搜索”的模板。
+
+## 相关文件
+
+* [attempts/182](182_c1_infeasibility_lemma.md)（$W_L\subseteq D$ 不可行）
+* [attempts/188](188_c1_outside_D.md)（真空构造）
+* [attempts/186](186_61_verdict_implementation.md)（专家 61 号的推广建议）
+
+## 状态
+
+* 二分法：**[已证-纸面，M2]**。
+* 铅笔恒坏的判据 / 具体实例：**[未做]**。

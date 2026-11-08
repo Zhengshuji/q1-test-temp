@@ -224,6 +224,7 @@
 | WP2-208 | 专家 61 号裁决落实：约定分层、$c=1$ 例外、求解器架构 | [workspace/augmentation_family/attempts/186_61_verdict_implementation.md](workspace/augmentation_family/attempts/186_61_verdict_implementation.md) | 完成（M2 记录）| $\mathsf P_{\rm ind}$/$\mathsf P_{\rm full}$ 分层；$V\subseteq W_L$ 与 $V=W_L$ 与约定无关；压缩论证与约定无关 ⇒ 16/21 全 $q$ 对两问题都可能成立；$c=1$ 恒零分支 $A|_{W_L}=\lambda I$；求解器需 $r>1$ 商秩 $\omega-\rho_0$、提升层、四层架构；$\exists\mathbb R$ 确认 |
 | WP2-209 | 不可行证书包：seeds 16/21 | [workspace/augmentation_family/attempts/187_certificate_package.md](workspace/augmentation_family/attempts/187_certificate_package.md) | 完成（精确验证）| `infeasibility_certificate.py` 输出 $K_0,N$、$W_L$ 基、$W_L\subseteq D$ 的 $w$、$c=2$ 的 $\mathrm{Des}/\alpha$、$c=1$ 的二次式与 $\varphi$；生成 certificates/seed16.md、seed21.md |
 | WP2-210 | $c=1$ 引理在 $W_L\not\subseteq D$ 时的边界：机制失效 | [workspace/augmentation_family/attempts/188_c1_outside_D.md](workspace/augmentation_family/attempts/188_c1_outside_D.md) | 完成（M2）| 若 $Av\notin K_0$，取 $g_0\in\operatorname{row}[C;CA]$ 使 $g_0\cdot Av\ne0$，则每个 $h\in\operatorname{Ann}(v)$ 都可调成可容许提升；超平面机制失效；$W_L\subseteq D$ 是本质假设 |
+| WP2-211 | $c=1$、$W_L\not\subseteq D$：可容许真空、一般可行 | [workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md](workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md) | 完成（M2）| 188 的构造使每个 $h$ 可容许；秩与铅笔条件是开条件 ⇒ 一般可行；$c=1$ 二分法：$W_L\subseteq D$ 不可行，否则一般可行 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

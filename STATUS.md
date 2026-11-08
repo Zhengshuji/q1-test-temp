@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **189 $c=1$ 二分法**：$W_L\subseteq D$ 不可行（182/183）；$W_L\not\subseteq D$ 可容许真空、一般可行（189）。
 > **188 $W_L\not\subseteq D$ 边界**：$Av\notin K_0$ 时用 $g_0$ 可把任意 $h$ 调成可容许提升，182 的超平面机制失效；$W_L\subseteq D$ 是本质假设。
 > **187 证书包**：16/21 的 $K_0,N$、$W_L$、$W_L\subseteq D$、$c=2$ 的 $\mathrm{Des}/\alpha$、$c=1$ 特征线与 $\varphi$ 已自动生成（精确有理）；证书在 certificates/。
 > **61 号已复核**（2026-11-08）：$c=0$/$c=1$ 确认；$c=2$ 在约定下有效；全 $q$ 结论按 $\mathsf P_{\rm ind}/\mathsf P_{\rm full}$ 分层，但压缩论证与约定无关（可能对两者都成立）；$c=1$ 恒零分支 $A|_{W_L}=\lambda I$；求解器需 $r>1$ 商秩、提升层；$\exists\mathbb R$ 确认。
