@@ -72,6 +72,9 @@
 > **$c=2$ 非空**（attempts/126）：$\mathcal D_2$ 点 $e_\lambda,e_\mu\ge1$、$\operatorname{Gr}(2,E_\lambda)$ $e_\lambda\ge2$、
 > $J_\lambda$ $\operatorname{im}T_\lambda\cap\ker T_\lambda\ne0$、$\mathcal D_3$ $m_0\ge3$（或 $m_0=2$ 特例）、
 > $\mathcal D_4$ 维数充分条件；全部线性代数。
+> **$c=2$ 算法**（attempts/127）：分量表 + 非空 + 每分量随机点 + gcd；一侧，假阴性 $\le2^{-T}$。
+> **$c=3$ 结构**（attempts/128）：$\mathcal D_3/\mathcal D_4/\mathcal D_5/\mathcal D_6$ 递归到 $c=2$；
+> 分量由模结构控制，与 $k$ 无关。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
 > SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
