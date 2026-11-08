@@ -225,6 +225,7 @@
 | WP2-209 | 不可行证书包：seeds 16/21 | [workspace/augmentation_family/attempts/187_certificate_package.md](workspace/augmentation_family/attempts/187_certificate_package.md) | 完成（精确验证）| `infeasibility_certificate.py` 输出 $K_0,N$、$W_L$ 基、$W_L\subseteq D$ 的 $w$、$c=2$ 的 $\mathrm{Des}/\alpha$、$c=1$ 的二次式与 $\varphi$；生成 certificates/seed16.md、seed21.md |
 | WP2-210 | $c=1$ 引理在 $W_L\not\subseteq D$ 时的边界：机制失效 | [workspace/augmentation_family/attempts/188_c1_outside_D.md](workspace/augmentation_family/attempts/188_c1_outside_D.md) | 完成（M2）| 若 $Av\notin K_0$，取 $g_0\in\operatorname{row}[C;CA]$ 使 $g_0\cdot Av\ne0$，则每个 $h\in\operatorname{Ann}(v)$ 都可调成可容许提升；超平面机制失效；$W_L\subseteq D$ 是本质假设 |
 | WP2-211 | $c=1$、$W_L\not\subseteq D$：可容许真空、一般可行 | [workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md](workspace/augmentation_family/attempts/189_c1_outside_D_feasible.md) | 完成（M2）| 188 的构造使每个 $h$ 可容许；秩与铅笔条件是开条件 ⇒ 一般可行；$c=1$ 二分法：$W_L\subseteq D$ 不可行，否则一般可行 |
+| WP2-212 | $c=1$ 的判定流程：已闭合与开放 | [workspace/augmentation_family/attempts/190_c1_decision_tree.md](workspace/augmentation_family/attempts/190_c1_decision_tree.md) | 完成（M2 流程）| 判定树：$W_L,D$、$\dim W_L=1$ 唯一、情形 A（$Av\in K_0$：非特征线/特征线 $\varphi\ne0$ 不可行）、情形 B（真空→铅笔）、提升层；开放 O1（铅笔恒坏判据）、O2（$\dim W_L>1$）、恒零分支 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
