@@ -1,0 +1,46 @@
+# Lean 内核 5c-3：$\psi$ 的线性构造（已通过）
+
+> 2026-11-08。$\ker[P;Q]\cong\ker[v,Av]$ 的 Lean 化第三步：把系数 $a(u),b(u)$ 组装成线性映射
+> $$\psi:\ker(P,Q)\to\mathbb C^2,\qquad u\mapsto(a(u),b(u)),$$
+> 其中 $Z_1u=a(u)\sigma$、$Z_2u=b(u)\sigma$。
+> 状态：**[Lean 内核-独立编译]**（未加入 `lake build MyProof` 聚合图）。
+
+## 内容
+
+* `Setup`：数据 $N,A,Z_1,Z_2,\sigma\ne0$；
+* `Setup.q`、`Setup.P`、`Setup.Q`、`Setup.K`；
+* `Setup.mem_span_Z1/Z2`：由 $P u=0$（或 $Q u=0$）得 $Z_1u\in\operatorname{span}\{\sigma\}$；
+* `Setup.a`、`Setup.b`：用 `coeff_unique` 的 `choose`；
+* `Setup.aMap`、`Setup.bMap`：线性性由 **唯一性** 证明
+  （$Z_1(u+w)=(a(u)+a(w))\sigma$，故 $a(u+w)=a(u)+a(w)$；标量同理）；
+* `Setup.psi := aMap.prod bMap`。
+
+## 验证
+
+* WSL：`lake env lean MyProof/Psi2Check.lean` — 无 error；
+* `#print axioms Setup.psi` = `[propext, Classical.choice, Quot.sound]`，**无 sorryAx**。
+
+## 关键修正
+
+* `ExistsUnique.unique` 的类型是
+  `(∃! x, p x) → ∀ {y₁ y₂}, p y₁ → p y₂ → y₁ = y₂`；
+  用法：`ExistsUnique.unique h (a_spec ...) hcoeff`，不是 `h.unique hcoeff`。
+* `choose_spec` 对 `∃!` 给的是 `p choose ∧ ∀ y, p y → y = choose`，故用 `.choose_spec.1`。
+
+## 还差一步（5c-4）
+
+1. $\psi$ 落到 $\ker[v,Av]$：由 `coeff_relation` 得 $a(u)N\sigma+b(u)AN\sigma=0$；
+2. 单射：$\psi(u)=0\Rightarrow Z_2u=0\Rightarrow u=0$（$Z_2$ 单射）；
+3. 满射：$(a,b)\in\ker[v,Av]\Rightarrow(a\sigma,b\sigma)\in\ker T=\operatorname{im}[Z_1;Z_2]$；
+4. 用 `LinearEquiv.ofBijective` 组装同构，接 $\operatorname{rank}[P;Q]$。
+
+## 相关文件
+
+* [CoeffRel](CoeffRel.md)（5c-2）
+* [CoeffKernel](CoeffKernel.md)（5c-1）
+* [attempts/140](../attempts/140_hyperplane_rank_identity.md)
+
+## 状态
+
+* **[Lean 内核-独立编译]**；axioms 干净；未入 build graph。
+* 5c-4（落到 $\ker[v,Av]$/双射/同构）：**[未做]**。
