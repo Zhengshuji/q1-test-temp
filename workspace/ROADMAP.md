@@ -171,6 +171,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **表达力限制**（[attempts/197](augmentation_family/attempts/197_ARM3_expressiveness_limit.md)）：$H$ 约束是行空间型；
    **$V$-chart 表达力**（[attempts/198](augmentation_family/attempts/198_V_chart_expressiveness.md)）：二次/incidence；
    **incidence 线性化**（[attempts/199](augmentation_family/attempts/199_incidence_linearization.md)）：Sylvester 型，非任意仿射；
+   **乘法 gadget**（[attempts/200](augmentation_family/attempts/200_multiplication_gadget.md)）：$z=xy$ 验证；pair-space 更正；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

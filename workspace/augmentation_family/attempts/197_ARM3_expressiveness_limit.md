@@ -18,7 +18,13 @@ $$\ker H\subseteq\ker H_A\iff \operatorname{row}H\subseteq\operatorname{Ann}(V),
 
 ## 做法
 
-### 1. 自由的部分
+### 1. 自由的部分（**已更正，见 200**）
+
+> **更正（专家 63 号）**：$H$ 与 $H_A$ 由同一个提升 $l$ 耦合，所以“底部行在 $\operatorname{Ann}(V)$ 内自由”**过强**。
+> 正确表述是 pair-space 约束：$(h_i,h_{A,i})=(l_iN,l_iAN)=\Theta(l_i)$ 属于固定子空间
+> $\mathcal P_{A,C}=\operatorname{im}\Theta$，且 $l_i\in\mathcal L_V=\{l:lN|_V=0,lAN|_V=0\}$。
+> 本节下面的“自由”只在忽略 $H_A$ 时成立。
+
 
 固定 $V$（$\dim V=c$）后，$H$ 的行可在 $\operatorname{Ann}(V)$（$\omega$ 维）中**任意**选取，
 只需 $\operatorname{rank}H=\omega$（开条件）与顶行固定。因此：

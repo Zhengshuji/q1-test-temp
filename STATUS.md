@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **200 乘法 gadget**：$2\times2$ 不变性 $\iff z=xy$ 精确验证；197 更正：$H$ 行不自由，pair-space $\operatorname{im}\Theta$；专家建议 pair-lift 定理优先、再 gadget 实现。
 > **199 incidence 线性化**：$A_{12}=0$ 给 Sylvester 线性条件（逐元 $\mu_j-\lambda_i$ 结构），可固定 entry，但不是任意仿射。
 > **198 $V$-chart 表达力**：$A(V)\subseteq V$ 是二次方程；观测器自然约束为行空间/二次/开型，无直接的 $X$ 线性方程；建议 incidence 线性化或 ETR。
 > **197 表达力限制**：$H$ 的约束是行空间型（$\operatorname{row}H\subseteq\operatorname{Ann}(V)$），不是任意仿射型；直接 $X=H$ 的 ARM 归约不成立。
