@@ -857,3 +857,4 @@
 
 - `ker_mkQ_comp_domRestrict` —— 映射 $U\to E/U$、$x\mapsto Ax+U$ 的核等于 $U\cap A^{-1}U$（作为 $U$ 的子模）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\ker\varphi_U=U\cap A^{-1}U$）。**意义**：$B_{u,v}$ 秩层的核恒等式。
 - `finrank_range_mkQ_comp_domRestrict` —— $\dim\operatorname{range}\varphi=\dim U-\dim(U\cap A^{-1}U)$（有限维）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\operatorname{rank}\varphi_U=u-\dim(U\cap A^{-1}U)$）。**意义**：$B_{u,v}=\{\operatorname{rank}\varphi=u-v\}$ 的维数形式。
+- `mem_range_dualMap_iff` —— $\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$（行空间判据）。**出处**：[attempts/165](../../workspace/augmentation_family/attempts/165_c2_forced_plane_criterion.md)、[attempts/172](../../workspace/augmentation_family/attempts/172_forced_certificates.md) 与专家 60 号 §1.1。**意义**：forced-plane 判据“$e_b\in\operatorname{rowspace}(\mathrm{Des})$”的 Lean 根据。

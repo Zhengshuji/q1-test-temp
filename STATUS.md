@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **178 行空间判据 Lean**：`mem_range_dualMap_iff` 编译通过（axioms 标准三条；L4）；forced 证书有形式化根据。
 > **177 chart 次数**：$F_A(X)$ 元素总次数 $\le2$ 符号验证 25/25（Lean chart 未做，分工写明）。
 > **175/176 $c=3$ 严格界**：exact 层 $v=t$；$N_3\le s+s^2+s^3+1921$（$k=4$，Bézout 粗糙界）；incidence 纤维论证见 176；159 紧计数降级为期望。
 > **174 $B_{u,v}$ Lean 内核**：$\ker\varphi_U=U\cap A^{-1}U$ 与 $\dim\operatorname{range}\varphi=u-\dim$ 已 Lean 化（axioms 仅标准三条；STATEMENT_MAP §B.26；L4）。

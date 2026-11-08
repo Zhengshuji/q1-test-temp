@@ -149,6 +149,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$B_{u,v}$ Lean 内核**（[attempts/174](augmentation_family/attempts/174_Buv_lean_kernel.md)）：核/秩恒等式 L4；
    **$c=3$ 严格界**（[attempts/175](augmentation_family/attempts/175_c3_bound_via_Buv.md)、[176](augmentation_family/attempts/176_incidence_fibre_argument.md)）：$s+s^2+s^3+1921$（$k=4$，$v=t$）；
    **chart 次数**（[attempts/177](augmentation_family/attempts/177_chart_degree_check.md)）：$F_A(X)$ 二次性验证 25/25；
+   **行空间判据 Lean**（[attempts/178](augmentation_family/attempts/178_forced_criterion_lean.md)）：$\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$，L4；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

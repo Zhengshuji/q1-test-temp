@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -40,5 +41,14 @@ theorem finrank_range_mkQ_comp_domRestrict
     (Submodule.comapSubtypeEquivOfLe hle).finrank_eq
   omega
 
+/-- Row-space criterion: a functional vanishes on `ker f` iff it is in the range of the dual map. -/
+theorem mem_range_dualMap_iff {K V W : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (f : V →ₗ[K] W) (φ : Module.Dual K V) :
+    φ ∈ LinearMap.range f.dualMap ↔ ∀ x : V, f x = 0 → φ x = 0 := by
+  rw [LinearMap.range_dualMap_eq_dualAnnihilator_ker, Submodule.mem_dualAnnihilator]
+  simp [LinearMap.mem_ker]
+
 #print axioms ker_mkQ_comp_domRestrict
 #print axioms finrank_range_mkQ_comp_domRestrict
+#print axioms mem_range_dualMap_iff

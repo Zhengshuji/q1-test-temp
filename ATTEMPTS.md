@@ -213,6 +213,7 @@
 | WP2-197 | $c=3$ 分量界：不变 + $B_{u,v}$ Bézout 显式界 | [workspace/augmentation_family/attempts/175_c3_bound_via_Buv.md](workspace/augmentation_family/attempts/175_c3_bound_via_Buv.md) | 完成（M2）| exact 层 $v=t$（176）；$N_3\le s+s^2+s^3+\binom{k}{1}2^{k-1}+\binom{k}{2}(4^{2(k-2)}+2^{2(k-2)})+\binom{k}{3}4^{3(k-3)}$；$k=4$ 时 $s+s^2+s^3+1921$；159 紧计数降级为期望 |
 | WP2-198 | incidence 纤维论证：$B_{u,v}$ 分量 → exact 层 | [workspace/augmentation_family/attempts/176_incidence_fibre_argument.md](workspace/augmentation_family/attempts/176_incidence_fibre_argument.md) | 完成（M2）| enlarged incidence：底 $B_{u,v}$、$W$-纤维 $\operatorname{Gr}(t,v)$（开条件 $U=W+A(W)$）、$V$-纤维 $\operatorname{Gr}(c-u,K_0/U)$；每个 $B_{u,v}$ 分量至多贡献一个 exact 分量；exact 层 $v=t$ |
 | WP2-199 | chart $F_A(X)$ 的次数：精确验证 | [workspace/augmentation_family/attempts/177_chart_degree_check.md](workspace/augmentation_family/attempts/177_chart_degree_check.md) | 完成（精确验证 25/25）| $F_A(X)$ 每元素总次数 $\le2$（sympy 符号，5 组 $(m,u)$×5 实例）；与 171 的 chart 恒等式、174 的 Lean 核恒等式互补；Lean chart 未做（分工写明）|
+| WP2-200 | forced-plane 行空间判据的 Lean 内核 | [workspace/augmentation_family/attempts/178_forced_criterion_lean.md](workspace/augmentation_family/attempts/178_forced_criterion_lean.md) | 完成（Lean + M3）| `mem_range_dualMap_iff`：$\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$；axioms 仅标准三条；STATEMENT_MAP §B.26；L4 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
