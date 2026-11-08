@@ -204,6 +204,7 @@
 | WP2-188 | $c=2$、$q=3$ 的一般可行性算法（$W_L$ 枚举 + $b$-判据 + 搜索）| [workspace/augmentation_family/attempts/166_c2_general_algorithm.md](workspace/augmentation_family/attempts/166_c2_general_algorithm.md) | 完成（M2 + 工具）| 在 $\operatorname{Gr}(2,W_L)$ 上枚举 $V$；对每个 $V$ 判 $b$ 是否强制 0；未被强制 ⇒ 秩 2 $H$ + 空空间搜索 + 七条检查；seeds 10 可行、16/21 不可行；$\dim W_L>2$ 未测 |
 | WP2-189 | $\dim W_L=c+1$ 的存在性判据（$\lambda_0$ 处秩条件）| [workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md](workspace/augmentation_family/attempts/167_dimWL3_existence_criterion.md) | 完成（M2）| $\dim W_L=3\iff L_0N$ 是特征向量（$\lambda_0$）；必要条件 $d_C\ge1$、$W_\Gamma\ne0$、$P_1\notin W_\Gamma$；充分条件同；构造化为解线性方程；实例未构造 |
 | WP2-190 | $\dim W_L=3$ 的可行实例（$n=6$）| [workspace/augmentation_family/attempts/168_dimWL3_witness.md](workspace/augmentation_family/attempts/168_dimWL3_witness.md) | 完成（精确验证 1/1）| 构造 $n=6,p=1,k=4,q=3,\dim W_L=3$ 的 $(A,C,L_0,L)$；$L$ 通过七条检查（$\operatorname{rank}[C;L]=4$、(5a)(5b)）；验证 167 判据可实现、166 的枚举分支非空 |
+| WP2-191 | 不变层的不可约性：循环向量参数化（修复 161）| [workspace/augmentation_family/attempts/169_invariant_strata_irreducibility.md](workspace/augmentation_family/attempts/169_invariant_strata_irreducibility.md) | 完成（M2）| $U_\lambda=\{x:T^cx=0,T^{c-1}x\ne0\}$ 开于 $\ker T^c$；$\Phi:x\mapsto\operatorname{span}\{T^jx\}$ 是态射，像 = 单块层，不可约或空；多块取乘积 + 开直和条件；$N_{\rm inv}(c)\le\sum_{\lambda\vdash c}s^{b(\lambda)}$ 恢复为分量界 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）

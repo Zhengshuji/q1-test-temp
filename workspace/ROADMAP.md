@@ -141,6 +141,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **$c=2$ 一般算法**（[attempts/166](augmentation_family/attempts/166_c2_general_algorithm.md)）：$W_L$ 枚举 + $b$-判据 + 搜索，工具 `tools/verification/c2_q3_algorithm.py`；
    **$\dim W_L=3$ 判据**（[attempts/167](augmentation_family/attempts/167_dimWL3_existence_criterion.md)）：$\lambda_0$ 处 $P_1\notin W_\Gamma$；构造化为线性方程；
    **$\dim W_L=3$ 见证**（[attempts/168](augmentation_family/attempts/168_dimWL3_witness.md)）：$n=6$ 实例，七条检查通过；
+   **不变层不可约性**（[attempts/169](augmentation_family/attempts/169_invariant_strata_irreducibility.md)）：循环向量参数化修复 161；$N_{\rm inv}(c)$ 恢复为分量界；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
