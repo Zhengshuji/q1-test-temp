@@ -154,6 +154,7 @@ def solve(A, C, L0, q, omega=None, seed=0):
     dWL = len(WL[0]) if WL and WL[0] else 0
     if dWL < c:
         return None, f'dim W_L={dWL} < c={c}'
+    last_cert = None
     p0 = LQ.solve([[N[t][j] for t in range(n)] for j in range(k)], [[L0N[j]] for j in range(k)])[0]
     A0 = [sum(F(p0[u]) * F(AN[u][t]) for u in range(n)) for t in range(k)]
     for V in planes(WL, k, c, rng):
@@ -183,6 +184,8 @@ def solve(A, C, L0, q, omega=None, seed=0):
         # Build the (q-1) systems, each with c equations (evaluate on V basis)
         sols = []
         ok = True
+        forced_alphas = []
+        all_forced = True
         for i in range(q - 1):
             rows = []
             for r in range(c):
@@ -192,12 +195,27 @@ def solve(A, C, L0, q, omega=None, seed=0):
                 for j in range(m):
                     row.append(sum(F(G[j][t]) * F(V[r][t]) for t in range(k)))
                 rows.append(row)
-            s = LQ.solve(rows, [[F(0)] for _ in range(c)])
-            if s is None:
-                ok = False
-                break
-            sols.append(s)
+            eb = [F(0), F(1)] + [F(0)] * (omega - 2 + m)
+            r0 = LQ.rank(rows)
+            rb = LQ.rank(rows + [eb])
+            if rb == r0:
+                # b is forced to 0 for every admissible solution: row-space certificate
+                Dt = [[rows[r][j] for r in range(c)] for j in range(len(rows[0]))]
+                s = LQ.solve(Dt, [[x] for x in eb])
+                forced_alphas.append(s[0] if s is not None else None)
+                sols.append(None)
+            else:
+                all_forced = False
+                s = LQ.solve(rows, [[F(0)] for _ in range(c)])
+                if s is None:
+                    ok = False
+                    break
+                sols.append(s)
         if not ok:
+            continue
+        if all_forced:
+            # this V cannot give rank omega; record the certificate and move on
+            last_cert = {'V': V, 'alphas': forced_alphas}
             continue
         # sample free parameters; need the (q-1) x (omega-1) b-matrix to have rank omega-1
         for trial in range(100):
@@ -241,7 +259,11 @@ def solve(A, C, L0, q, omega=None, seed=0):
                 continue
             if res['cond'] and res['five_b']:
                 return Lrows, {'omega': omega, 'c': c, 'dimWL': dWL}
-    return None, {'omega': omega, 'c': c, 'dimWL': dWL, 'status': 'none in search'}
+    info = {'omega': omega, 'c': c, 'dimWL': dWL, 'status': 'none in search'}
+    if last_cert is not None and dWL == c:
+        info['infeasible'] = True
+        info['certificate'] = last_cert
+    return None, info
 
 
 if __name__ == '__main__':

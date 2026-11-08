@@ -46,6 +46,20 @@ $d>c$ 时随机系数 + RREF 去重）；自由参数（可容许解空间）也
 
 seed10 与 168 的 FOUND 都通过 `check_candidate` 的七条检查；16/21 的 none 与 165/172 的不可行证书一致。
 
+## 不可行证书（2026-11-08 补）
+
+工具现在对每个 $V$、每个底部行先做行空间判据：
+$$e_b\in\operatorname{rowspace}(\mathrm{Des}_i)\iff b_i\ \text{被强制为 }0.$$
+若所有底部行都被强制，则 $V$ 不可能给出 $\operatorname{rank}H=\omega$；记录 $\alpha_i$ 证书。
+当 $\dim W_L=c$（$V$ 唯一）且所有行被强制时，返回 `infeasible: True` 与证书。
+
+seeds 16/21（$q=3,\omega=2$）现在输出：
+```
+16 none {'infeasible': True, 'certificate': {'alphas': [(-1,0),(-1,0)]}}
+21 none {'infeasible': True, 'certificate': {'alphas': [(-1,0),(-1,0)]}}
+```
+与 165/172 的证书一致。
+
 ## 进展
 
 * 一个统一入口覆盖任意 $(q,\omega,c)$（不再逐层写脚本）；
@@ -61,7 +75,7 @@ seed10 与 168 的 FOUND 都通过 `check_candidate` 的七条检查；16/21 的
 ## 放弃原因
 
 * 未做 $\operatorname{Gr}(c,W_L)$ 的穷尽枚举（有理参数化 + 消元）；
-* 未把“none”升级为不可行证书；
+* 不可行证书已加（$\dim W_L=c$ 时）；$\dim W_L>c$ 仍只是搜索；
 * 未做性能优化（当前 $q\le4$、$k\le4$ 够用）。
 
 ## 残留价值
