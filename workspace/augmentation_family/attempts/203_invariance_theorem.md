@@ -21,7 +21,12 @@ $$\operatorname{row}H\subseteq\operatorname{Ann}(V+AV)
 \Longrightarrow\ \omega\le\dim\operatorname{Ann}(V+AV)=k-\dim(V+AV).$$
 但 $\omega=k-c=k-\dim V$，故 $\dim(V+AV)\le\dim V$，即 $AV\subseteq V$。$\square$
 
-### 推论
+### 专家 64 号的强化（2026-11-09）
+
+局部版本更强：只需 $A(V)\subseteq K_0$（不需要 $A(K_0)\subseteq K_0$）且 $\omega>0$，就有 $A(V)\subseteq V$；
+进而铅笔秩降。故可行正秩观测器必须 $A(V)\not\subseteq K_0$（真正的泄漏）。详见 [207](207_64_verdict_implementation.md)。
+
+## 推论
 
 - 对 $A(K_0)\subseteq K_0$ 的实例（包括 202 的 gadget 实例），**所有可行 $V$ 都是不变的**；
 - 于是 chart 方程 $A_{21}+A_{22}X-XA_{11}-XA_{12}X=0$ 是**被强制的**，乘法 gadget 的几何部分不需要额外 gadget；
