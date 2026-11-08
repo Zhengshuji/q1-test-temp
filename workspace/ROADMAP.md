@@ -87,9 +87,9 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    incidence 分层 + 逐层二分 + generic gcd。剩余：分层参数化、逐层 gcd、例外层回代 $R$。
    **验收**：分量结构与逐分量好坏判定 + 精确验证/符号证书。
 2. **矩形行列式因子引理**（并行技术收口）：**桥接已证**（[attempts/106](augmentation_family/attempts/106_rectangular_determinantal_divisor.md)）：
-   若 $UP=[D;0]$ 且 $U$ 幺模，则 $\Delta_k(P)=\det D$（差单位）；于是只需**矩形 Hermite 形**
-   （Storjohann–Labahn rectangular；Beckermann–Labahn–Villard），不必套 KKS 的方阵定理。
-   剩：矩形 Hermite 的精确位复杂度引用 + $D$ 的次数/位长界。**验收**：引用核对；RP 由此无条件。
+   若 $UP=[D;0]$ 且 $U$ 幺模，则 $\Delta_k(P)=\det D$（差单位）；矩形 Hermite 的引用**已核对**：
+   Storjohann–Labahn（ISSAC 1995, pp. 119–125；Zbl 0914.65044）是 **Las Vegas**，RP 吸收。
+   剩：$D$ 的次数/位长界（写作细节）。**验收**：位长界；RP 由此无条件。
 3. **论文包**：修正后的 RP + 自由区判据 + 层定理（含 Lean 内核，注明 scope）——等 1/2 稳定后组装。
    **验收**：一份自包含稿件；不声称 hardness / 完整复杂度分类。
 4. **硬度/等价**（推迟）：自由区先做 **two-compression 结式检验**（$f_i=\det(M_iP_t)$，

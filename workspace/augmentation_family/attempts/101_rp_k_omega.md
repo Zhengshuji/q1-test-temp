@@ -1,7 +1,7 @@
 # $k=\omega$ 的 RP 上界（有理输入）
 
 > 2026-11-08。落实专家 49 号答复 §7 的 Priority A。工具：`tools/verification/rp_k_omega_check.py`。
-> 状态：**M2**（纸面证明 + 机器核验判据；Smith 形复杂度为引用；待专家复核升 M3）。
+> 状态：**M2**（纸面证明 + 机器核验判据；矩形 Hermite 引用已核对（SL95 Las Vegas，RP 吸收）；待专家复核升 M3）。
 
 ## 目标
 
@@ -64,25 +64,25 @@ $$E:=\mathcal B\cup\{\operatorname{rank}H<k\}\cup\{\operatorname{rank}L<q\}\subs
 **引理 7（抽样）**：取 $N=2(2k^2+k+q)$，每个 $R$ 元素独立均匀取自 $\{1,\dots,N\}$，则
 $$\Pr[R_0\in E]\le \frac{\deg P}{N}\le \frac12 .$$
 
-**引理 8（Smith 步，精确陈述）**：在 $R_0$ 处，$P_0(\lambda)=\lambda H(R_0)-H_A(R_0)$ 是 $q\times k$、元素次数 $\le1$ 的
+**引理 8（矩形行列式因子，精确陈述）**：在 $R_0$ 处，$P_0(\lambda)=\lambda H(R_0)-H_A(R_0)$ 是 $q\times k$、元素次数 $\le1$ 的
 $\mathbb Q[\lambda]$ 矩阵；其 $k$ 阶行列式因子 $\Delta_k$ 等于全部 $k$ 阶子式的 gcd，且
 $$\deg\Delta_k=0\iff \operatorname{rank}P_0(\lambda)=k\ \ \forall\lambda\in\mathbb C.$$
 
-**要引用的精确结论**（专家 50 号答复 §5 Q1 建议单列成引理）：
-> 给定 $P(\lambda)\in\mathbb Q[\lambda]^{q\times k}$、次数 $\le1$、列法秩 $k$，其 $k$ 阶行列式因子可在
-> **确定性多项式位复杂度**（关于 $q,k$ 与系数位长）内算出。
-> 这由矩形 Smith/Hermite 形算法给出；若引用的定理只对**方阵非奇异**陈述，则先做矩形→方阵的归约
-> （或清分母、补成方阵），并说明归约只乘一个非零有理常数。
+**引理 8 的引用（已核对）**：由 attempts/106 的桥接引理，$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
+矩形 Hermite 形由 Storjohann–Labahn（ISSAC 1995, pp. 119–125；Zbl 0914.65044）的 **Las Vegas** 算法给出：
+$m\times n$（$m>n$）归约到 $(n+1)\times n$，主代价同无分数高斯消元。
+RP 吸收 Las Vegas（RP + Las Vegas = RP），故引理 8 不再依赖 KKS 的方阵定理。
 
-**引用分工**：Kaltofen–Krishnamoorthy–Saunders 1987 给**确定性**多项式时间 Smith 形（有理数域）；
-Storjohann–Labahn 1997 是**方阵非奇异、$\mathbb Z[x]$** 上的 Las Vegas 算法，**不能**直接当作本处矩形情形的引用；
-本项目实现 `tools/verification/poly_smith.py` 只作工具。$\deg\Delta_k\le k$。
+**引用分工（更新）**：KKS 1987 的显式定理是**方阵非奇异**，不再作为矩形引理的主引用；
+主引用改为 SL95（Las Vegas 矩形 Hermite）+ 桥接引理。SL 1997 的 Smith 算法仍是方阵非奇异/$\mathbb Z[x]$，
+只作备选。$\deg\Delta_k\le k$。
 
 **矩形的桥接（attempts/106）**：若 $UP=[D;0]$（$U$ 幺模、$D$ 为 $k\times k$ 三角块），则
 $\Delta_k(P)=\det D$（差一个非零常数）——证明只用 Cauchy–Binet + $k$-子式理想的不变性。
-于是"矩形行列式因子"归约到**矩形 Hermite 形**（Storjohann–Labahn 的矩形预处理；
-Beckermann–Labahn–Villard 的一般标准形），不必把 KKS 的方阵定理硬套到矩形情形。
-仍在核对的是：矩形 Hermite 形的精确位复杂度陈述（若只给 Las Vegas，可并入 RP）。
+于是"矩形行列式因子"归约到**矩形 Hermite 形**，不必把 KKS 的方阵定理硬套到矩形情形。
+矩形 Hermite 的引用已核对：Storjohann–Labahn（ISSAC 1995, pp. 119–125；Zbl 0914.65044）是
+**Las Vegas**，把 $m\times n$（$m>n$）归约到 $(n+1)\times n$，主代价同无分数高斯消元；
+RP 吸收 Las Vegas，故这一步在 RP 意义下闭合。
 
 **定理的证明**：
 
@@ -100,7 +100,7 @@ $D\setminus\mathcal B$ 的概率 $\ge1/2$；$T$ 次独立重复后失败概率 $
 
 ## 进展
 
-* 定理与证明（引理 1–8）已写出；唯一"引用"而非自证的是引理 8 的 **Smith 形位复杂度**（KKS 1987 / SL 1997）。
+* 定理与证明（引理 1–8）已写出；引理 8 现由**桥接引理 + 矩形 Hermite（SL95 Las Vegas）**给出，剩 $D$ 的位长细节。
 * 机器核验（`rp_k_omega_check.py`，精确 `Fraction`）：
   * 可行实例（$n=6,p=2,q=3,k=2$，$K\cap AK=0$）：19 个可容许样本中 **15 好 / 4 坏**（坏样本正是例外集；
     说明单次抽样会以正概率失败，符合 RP 的单侧性）；
@@ -109,14 +109,14 @@ $D\setminus\mathcal B$ 的概率 $\ge1/2$；$T$ 次独立重复后失败概率 $
 
 ## 最终结论
 
-* 目标定理成立（模引理 8 的引用）：**$\mathrm{DEC}_{k=\omega}(q)\in\mathbf{RP}$**。
+* 目标定理成立（引理 8 已闭合到 RP + Las Vegas）：**$\mathrm{DEC}_{k=\omega}(q)\in\mathbf{RP}$**。
 * **不是 ZPP**：重复抽样直到命中在 NO 实例上不终止；单侧错误不自动给出互补算法。
 * fixed-$(q,\omega)$ 的"多项式"陈述**更强地保留**（有界次数消元），RP 是变量维数下的上界。
 * 与专家 49/50 号答复一致：四项要求已落实；第 4 项（Smith）按 50 号建议单列成引理；引理 4 已修复。
 
 ## 放弃原因
 
-* 定理停在 **M2**：Smith 步需按 50 号答复写成"矩形行列式因子"的精确引理并给出归约；引理 4 已修复。
+* 定理停在 **M2**：引理 8 已改为桥接引理 + 矩形 Hermite（SL95 Las Vegas）；剩 $D$ 的位长细节与专家复核。
 * 未给出 **去随机化**（P 版本）：需要确定性的例外集避开或代数算法，本轮不做。
 
 ## 残留价值
@@ -138,13 +138,14 @@ $D\setminus\mathcal B$ 的概率 $\ge1/2$；$T$ 次独立重复后失败概率 $
 * **结构论证成立**：$D$ 开、$\mathcal B$ 闭、二分、有理采样、Schwartz–Zippel 都被确认；不是 ZPP。
 * **引理 4 原证明有 gap**（对无限多个不可约 $p$ 取并集），已按专家给的"先取 $f$、只用它的有限个因子"修复（见上）。
 * **结式次数界**：$\le2k^2$ 有效，但要用 $f,g$ 的**实际** $\lambda$-次数（不是子式的上界）。
-* **Smith 步**：KKS 1987 是确定性多项式时间（有理数域）；SL 1997 是方阵非奇异/$\mathbb Z[x]$ 的 Las Vegas，不能直接引用；
-  应把"矩形、次数 $\le1$、列法秩 $k$ 的行列式因子"单列成一条引理并给出归约。
+* **矩形行列式因子**：KKS 1987 的显式定理是方阵非奇异；SL 1997 也是方阵非奇异/$\mathbb Z[x]$。
+  已改用**桥接引理**（attempts/106：$UP=[D;0]\Rightarrow\Delta_k=\det D$）+ **SL95 的 Las Vegas 矩形 Hermite**
+  （ISSAC 1995, pp. 119–125；Zbl 0914.65044）；RP 吸收 Las Vegas。
 * **位长记账**：还要算 $N_K$、$H(R_0),H_A(R_0)$、采样整数（$\le N$）与行列式因子的系数位长；$q$ 一元编码保证维数多项式有界。
 * 结论：补上 Smith 引理后 RP 可无条件；fixed-$(q,\omega)$ 的 P 陈述保留。
 
 ## 状态
 
-* 定理：**[已证-纸面，M2]**；引理 4 已按专家 §1.2 修复；Smith 步待写成精确引理（KKS 确定性；SL 仅方阵非奇异）；待文献核对升 M3。
+* 定理：**[已证-纸面，M2]**；引理 4 已按专家 §1.2 修复；引理 8 已由桥接引理 + SL95（Las Vegas）闭合；待专家复核升 M3。
 * 机器核验：判据实现与单侧性 **39/39 一致**；不构成定理的机器证明。
 * 与 49/50 号答复的对应：RP 路线被确认"structurally sound"；剩余是 Smith 引理与位长记账。

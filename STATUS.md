@@ -42,7 +42,7 @@
 > 见 [attempts/104](workspace/augmentation_family/attempts/104_p2_constrained_locus.md)。
 > **投影约束定理草稿**（attempts/105）：incidence 分层 + 逐层二分 + generic gcd；算法部分未完成。
 > **矩形行列式因子**：桥接引理已证（attempts/106）$\Delta_k(P)=\det D$（$UP=[D;0]$，$U$ 幺模）；
-> 剩矩形 Hermite 的精确位复杂度引用。
+> SL95 矩形 Hermite 已核对（Las Vegas，RP 吸收）；剩位长细节。
 >
 > ## 已判定容易 / 已解决的区域
 > * 固定 $R$：一元 gcd；
