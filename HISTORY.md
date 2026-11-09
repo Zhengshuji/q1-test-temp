@@ -227,6 +227,8 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 
 **wiring 判据（304）**：若 $AN_j=N_l$，则对所有 $L$，$H_{A,j}=H_l$；这是 copy/wire 原语，但每 wire 使 $\operatorname{rank}[N\ AN]$ 至少降 1。
 
+**port rigidity（309）**：$E_1=\operatorname{span}(e1,e2)$、$E_2=\operatorname{span}(e1,e3)$，若 $W\supseteq E_1$、$\dim W=3$、$W\cap E_2=\operatorname{span}(e1)$，则矛盾；固定局部子空间排除额外行但冻结 $W$，乘法需要移动端口。
+
 **soundness–表达力二分（308）**：$H_0$ 满秩 $k$ ⇒ $\operatorname{rank}H=k$、$\operatorname{im}H$ 固定、$(5a)$ 线性，sound 但无乘法；$H_0$ 不满秩 ⇒ 自由行可升秩，303/80 的 bypass 由此产生。sound + 乘法需要局部子空间交/global incidence。
 
 **soundness 义务（307）**：sound q1 gate 需 C（completeness）、S（所有可行 $R$ 解码）、R（秩层强制）。固定 $H_{A,0}\notin\operatorname{row}H_0$ 可排除 $R=0$，但自由行可跳到满秩使 $(5a)$ 空条件；rank forcing 不足以强制乘法。

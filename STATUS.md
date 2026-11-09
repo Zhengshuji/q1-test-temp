@@ -35,6 +35,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 串联 wiring 障碍：输出/输入同行 | M2 分析 | [305](workspace/augmentation_family/attempts/305_wiring_obstruction.md) |
 | sound gate 三条义务；rank forcing 不足 | M2 分析 | [307](workspace/augmentation_family/attempts/307_soundness_obligations.md) |
 | soundness–表达力二分 | M2 分析 | [308](workspace/augmentation_family/attempts/308_soundness_expressiveness.md) |
+| port rigidity：固定子空间冻结 W | M2 纸面引理 | [309](workspace/augmentation_family/attempts/309_port_rigidity.md) |
 | 混合块：$(5a)$ 强制 $z=xy$，$(5b)$ 自动 | M2 + 精确验证 | [299](workspace/augmentation_family/attempts/299_mixed_gate.md) |
 | 共享 $x$ 的两个乘法关系 | M2 + 精确验证 | [300](workspace/augmentation_family/attempts/300_shared_x_two_outputs.md) |
 | 固定 $x$：固定行线性/自由行见证 | M2 分析 | [301](workspace/augmentation_family/attempts/301_fixed_x_barrier.md) |
