@@ -15,6 +15,8 @@ $$\Phi:W\longrightarrow\mathbb C^q,\qquad \Phi(\mathcal Lx):=\mathcal LAx\quad(x
 3. **判据**：
 $$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{span}\{u\}}$$
 4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
+5. **推论（谱维数上界）**：若 $(5b)$ 成立，则 $\dim W\le q-1$。
+   *证明*：$\Phi:W\to\mathbb C^q$ 有特征值 $\lambda_0$，$E_{\lambda_0}(\Phi)\ne0$；判据 3 给出 $W\cap E_{\lambda_0}=0$，故 $\dim W\le q-1$。$\square$
 
 ## 纸面证明
 

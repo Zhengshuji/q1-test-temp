@@ -462,6 +462,10 @@ $$\Phi:W\longrightarrow\mathbb C^q,\qquad \Phi(\mathcal Lx):=\mathcal LAx\quad(x
 3. **判据**：
 $$\boxed{(5b)\ \text{失败}\iff\exists\,0\ne u\in W:\ \Phi(u)\in\operatorname{span}\{u\}}$$
 4. **维数**：$\dim W=\dim V-s=(n-r_1)-(n-h)=h-r_1$；Class I（$r_1=2$）时 $\dim W=h-2$。
+5. **推论（谱维数上界）**：若 $(5b)$ 成立，则
+   $$\boxed{\dim W\le q-1.}$$
+   *证明*：$\Phi:W\to\mathbb C^q$ 是方阵（在 $W$ 上），在 $\mathbb C$ 上有特征值 $\lambda_0$，
+   $E_{\lambda_0}(\Phi)\ne0$；$(5b)$ 等价于 $W\cap E_{\lambda_0}(\Phi)=0$，故 $\dim W\le q-1$。$\square$
 
 *证明与验证*：纸面证明、Lean 声明与精确验证**统一归档**在 [proof/B.24/](../proof/B.24/README.md)。
 *内蕴谱刻画（B.23+B.24）*：$(5b)$ 失败 $\iff$ $\Phi=K_1|_W$ 在 $W$ 上有特征向量；与"商铅笔 $\overline N_{\mathcal Z}(\lambda)$ 逐点单射"是同一障碍的两种写法。详见卷宗。
