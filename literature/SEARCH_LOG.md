@@ -202,3 +202,18 @@ $\exists\mathbb R$ 证书"。**不得**声称 PBH 判据本身是新结果。
 **结论**：我们的 AVOID = "**带约束的** regular subpencil"：行空间固定为 $V=\ker[C;CA]$、核固定落在
 $K=\ker[C;L_0]$ 内。无约束版由 Kronecker 形多项式可解；受约束版才是我们的问题。
 记录：`workspace/augmentation_family/attempts/74_avoid.md`。
+
+## 2026-11-09 · 读 2026 复杂度论文（ARM/SOF/output feedback）
+
+**查询式/来源**：arXiv 编号直接读取；`arxiv.org/abs/2602.14037`、`/2610.00390`、`/2609.20636`、`/2609.16886`。
+
+| 文献 | 命中/结论 | 入库 |
+|---|---|---|
+| **Majumdar 2026**（2602.14037）| ARM(3) 是 ∃R-完全；rank-forcing gadget（违反 ⇒ 4×4 满秩）、gauge block、composition lemma | `papers_2026/2602.14037.{pdf,txt}`；笔记 `notes/MAJUMDAR_2026_ARM_ER.md` |
+| **Liu 2026**（2610.00390）| SOF 稳定化 ∃R-完全；有效增益维数固定 ⇒ 多项式；单输入族强 NP-hard | PDF/txt 已补；笔记已有 `notes/LIU_2026_SOF_EXISTS_R.md` |
+| **Ahmadi et al. 2026**（2609.20636）| 输出反馈稳定化 NP-hard（非 ∃R-完全）；连续+离散 | `papers_2026/2609.20636.{pdf,txt}`；笔记 `notes/AHMADI_2026_OUTPUT_FEEDBACK.md` |
+| **Löfberg 2026**（2609.16886）| SOF NP-hard（Betweenness）；注意 2609.18844 是无关论文 | 已有 PDF/txt |
+
+**结论**：四篇都不解决 $q1$；ARM(3) 是最接近的硬度源，SOF 次之；观测器侧的障碍仍是 $(LN,LAN)$ 同源耦合 + 谱条件。
+已写入 `docs/07` §10 与 `literature/REFERENCES.md` 第 20–22 条。
+

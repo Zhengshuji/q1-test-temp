@@ -41,6 +41,9 @@
 | 17 | **FOCS 2017**, *Hardness Results for Structured Linear Systems* | **结构型**（0/1）线性系统的硬度总纲 | 待获取 |
 | 18 | **Pequito, Kar, Aguiar** 2014；**Olshevsky** 2013 | 结构型最小输入/传感器选择 NP-hard | `notes/05_相关工作检索.md` 有引 |
 | 19 | **Löfberg**, *Static output-feedback stabilization is NP-hard*, arXiv:2609.16886, 2026 | **SOF1（数值数据）NP-hard**；by-product：仿射多项式族含 Hurwitz 成员 NP-hard | `pdf/Static output-feedback stabilization is NP-hard.pdf`；`txt/lofberg2026_static_output_feedback.txt`；gadget 清单 [notes/LOFBERG_2026_GADGETS.md](notes/LOFBERG_2026_GADGETS.md) |
+| 20 | **Majumdar**, *Affine Rank Minimization is ER Complete*, arXiv:2602.14037, 2026 | **ARM(3) 是 ∃R-完全**；rank-forcing gadget（违反 $z=xy$ ⇒ $4\times4$ 满秩）、gauge block、composition lemma | `papers_2026/2602.14037.{pdf,txt}`；笔记 [notes/MAJUMDAR_2026_ARM_ER.md](notes/MAJUMDAR_2026_ARM_ER.md) |
+| 21 | **Liu**, *Computational complexity of static output feedback stabilization*, arXiv:2610.00390, 2026 | **SOF 稳定化是 ∃R-完全**；有效增益维数 $\kappa$ 固定时多项式可解；单输入族强 NP-hard | `papers_2026/2610.00390.{pdf,txt}`；笔记 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md) |
+| 22 | **Ahmadi, Chaudhry, Narang, Tang**, *Complexity of Output Feedback Stabilization*, arXiv:2609.20636, 2026 | **输出反馈稳定化 NP-hard**（除非 P=NP 无多项式/伪多项式算法；连续+离散）；与 Liu 的 ∃R-完全区分 | `papers_2026/2609.20636.{pdf,txt}`；笔记 [notes/AHMADI_2026_OUTPUT_FEEDBACK.md](notes/AHMADI_2026_OUTPUT_FEEDBACK.md) |
 
 ## E. 待获取
 
