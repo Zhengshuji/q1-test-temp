@@ -63,7 +63,7 @@ H_A(s)=[e_3;\ e_3+3e_6;\ (1+s)e_3+(3+s)e_6]
 \]
 varies. Exact checks give: for \(s=1,2,-1\), \((5a)\) and \((5b)\) hold and \(\operatorname{rank}[C;L]=4=p+q\); for \(s=0\) the pencil is still good but \(\operatorname{rank}[C;L]=3\), so it is excluded by the independence convention.
 
-Thus the lift direction is a working variable channel: the variables need not enter the kernel, and the pencil is uniformly good along the family.
+Thus the lift direction is a working variable channel: the variables need not enter the kernel, and the pencil is uniformly good along the family. However, feasibility along this family is the **open** condition \(s\ne0\), not an equation \(s=xy\); the lift parameter can absorb any value. Therefore the lift channel can adjust independence, but it **cannot force an arithmetic relation**. The arithmetic must enter through the kernel or through a determinantal zero-branch.
 
 ## Part III. Questions
 
@@ -71,7 +71,7 @@ Thus the lift direction is a working variable channel: the variables need not en
 
 **Question 2.** If a variable kernel is possible only for \(\omega\ge4\), what is the minimal architecture? We have in mind \(W=S\oplus V_2\) with \(\dim S=2\) fixed, and a two-step chain \(v_1\mapsto v_2\mapsto g_{\rm out}\) on the variable part; the fixed part must not be \(D\)-invariant, to avoid eigenvalues.
 
-**Question 3 (the bypass, now tested).** The fixed-kernel lift family in II.6 works: the variables enter through \(g\in\operatorname{row}[C;CA]\) with \(gN=0\), \(gAN\ne0\), the kernel is fixed and the pencil is uniformly good. The remaining problem is to **force** the lift parameter \(s\) by an arithmetic relation \(s=xy\), rather than leaving it free (feasibility currently only requires \(s\ne0\)). Can you suggest an architecture where two rows share the same lift parameter, so that the compatibility equations force \(s=xy\)?
+**Question 3 (the bypass, now tested).** The fixed-kernel lift family in II.6 works: the variables enter through \(g\in\operatorname{row}[C;CA]\) with \(gN=0\), \(gAN\ne0\), the kernel is fixed and the pencil is uniformly good. The remaining problem is that the lift parameter is **free**: feasibility is \(s\ne0\), so it cannot force \(s=xy\). The arithmetic must enter the kernel or a determinantal zero-branch. Do you see an architecture where a rank equality (not an open condition) forces the graph parameter to satisfy the multiplication relation?
 
 **Question 4.** If the fixed-\(L_0\) variable-kernel route is impossible, is there a different hardness mechanism (e.g. varying the input rather than \(L\), or encoding in the lift/invisible directions)?
 

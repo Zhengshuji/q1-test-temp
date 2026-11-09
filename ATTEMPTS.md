@@ -259,6 +259,7 @@
 | WP2-243 | 单门实现（八）：$\operatorname{Gr}(2,3)$ 枚举的约定问题 | [workspace/augmentation_family/attempts/223_enumeration_convention_issue.md](workspace/augmentation_family/attempts/223_enumeration_convention_issue.md) | 完成（方法记录）| sympy 枚举 124 平面 0 好点，与 168 见证矛盾；原因：只取两行子式（漏第三行）、sympy 与 `linalg_q` 约定可能不同；枚举无效，需用 `check_candidate` 重做 |
 | WP2-244 | 68 号送审件：单门实现的结构障碍与请求 | [workspace/for_expert/68_single_gate_barriers.md](workspace/for_expert/68_single_gate_barriers.md) | 完成（文档）| 一致谱引理已解；固定 $L_0$ 正规形；$\omega=2,q=3$ 不可能；移位/$A(W)\subseteq S$ 障碍；$t\ne0$ 失败；五问（含固定核 + 变 $D(X)$ 的绕过）|
 | WP2-245 | 单门实现（九）：固定核 + 变量提升方向的可行族 | [workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md](workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md) | 完成（精确验证）| 168 实例上 $L_3(s)=s e_2+e_3+e_6$：核固定、$H_A(s)$ 变；$s=1,2,-1$ 七项全过（$s=0$ 的 $\operatorname{rank}[C;L]=3$ 被约定排除）；变量走提升方向，绕过变量核障碍 |
+| WP2-246 | 单门实现（十）：提升参数不能编码算术（概念更正）| [workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md](workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md) | 完成（M2 更正）| 224 族对 $s\ne0$ 全可行 ⇒ 可行性是开条件，$s$ 可吸收任意值，不能强制 $s=xy$；算术必须进核或行列式零分支；提升层只做辅助 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
