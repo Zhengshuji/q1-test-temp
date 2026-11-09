@@ -35,6 +35,11 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 固定 $\kappa_{\rm obs}$ 的 Gram FPT | M2（待写细）| [277](workspace/augmentation_family/attempts/277_gram_fpt.md)、[278](workspace/augmentation_family/attempts/278_gram_certificate_instance.md) |
 | 固定 $(q,c)$ 的有界维算法 | M2 | 247、261 |
 
+
+> **可靠性说明**：表中的“精确验证/PASS”只表示脚本对**所示矩阵**做了精确秩/gcd 检查，
+> 不是 Lean 证明，也不是一般定理；297/298/299/300 目前是**压缩块**，尚未提升为完整 $A,C,L_0$。
+> 只有 296 是完整观测器实现。
+
 ### 1.1 两个关键公式
 
 提升判据：
