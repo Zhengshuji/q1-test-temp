@@ -5,6 +5,12 @@
 > **q1 仍开放。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、最小阶；开放的是 $\exists\Theta$ 的判定复杂度。
 > **资产盘点/路线**：[workspace/project_management/11](workspace/project_management/11_usable_and_route.md)（可用/不可用清单、现状、路线选项）；73 号送审件请专家定路线。
 >
+> **最新进展（路线 C，2026-11-09）**：
+> - **255 修正**：$\kappa_{\rm obs}\ge rk$ ⇒ 固定 $\kappa_{\rm obs}$ 控制 $k$；248/250 的“$k$ 无界”错误。
+> - **261/262 FPT**：固定 $\kappa_{\rm obs}$ ⇒ Bezout + 实 QE，$f(\kappa)\operatorname{poly}(\mathcal L)$。
+> - **274 固定 $q$**：$(5a)\iff H_A=ZH$；固定 $Z,U=\operatorname{im}H$ 后 $L$ 的条件线性/秩；谱条件化为 $U$ 避开 $E_\lambda(Z)$；$Z,U$ 维数只依赖 $q$ ⇒ 固定 $q$ 时 $q1\in\mathrm{P}$（FPT in $q$）。变量 $q$ 仍开放。
+> - **路线 A/B 障碍**：268（incidence ≠ 仿射方程）；272（逐行 gadget 被行变换不变性排除）；273（行空间不变量与 $H$ 线性性的张力）。
+>
 > **本阶段核心成果**：
 > - **reduced 行列式恒等式**（234）：只取 $lA$ 的 $M$ 上 $\det M=ad-bc$；但完整 $(5a)$ 需要两行 $L_0A,lA$。
 >   补上后该实例 $(5a)\iff b=0,d=0,c\ne0$，而 $(5b)$ 恒失败（$\Delta=c(\lambda^2-\lambda-1)$）⇒ **无可行 $L$**（239/R23）。

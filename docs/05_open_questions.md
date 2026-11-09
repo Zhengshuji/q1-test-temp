@@ -402,3 +402,17 @@ $$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
 **相关**：[attempts/247](../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)、
 [attempts/246](../workspace/augmentation_family/attempts/246_74_verdict.md)。
 
+---
+
+## Q11 · 固定 $q$ 的多项式算法（2026-11-09）
+
+**路线 C**：固定 $q$ 时，把自由变量从 $n$ 维的 $L$ 换成固定维的 $Z\in\mathbb C^{q\times q}$ 与
+$U=\operatorname{im}H\in\operatorname{Gr}(\omega,q)$：
+- $(5a)\iff H_A=ZH$；
+- 固定 $Z,U$ 后，$L$ 的条件是线性方程 $L(AN-ZN)=0$、$(I-P_U)LN=0$ 加秩条件；
+- $(5b)\iff U\cap E_\lambda(Z)=\{0\}\ \forall\lambda$，化为 $Z,U$ 的 gcd 条件；
+- $Z,U$ 的维数只依赖 $q$，$L$ 的存在性用线性代数消去 ⇒ 固定 $q$ 时 $q1\in\mathrm{P}$（FPT in $q$）。
+
+**开放**：变量 $q$；线性消去的显式秩判据；实/复与比特长细节。见
+[attempts/274](../workspace/augmentation_family/attempts/274_fixed_q_polynomial.md)。
+
