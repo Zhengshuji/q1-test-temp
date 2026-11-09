@@ -227,6 +227,8 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 $$(5b)\iff f_1\ne0\ \wedge\ f_2\ne0,$$
 $(5a)(5b)$ 按块分解。这是“非零条件的合取”，仍不是乘法门。
 
+**共享 $x$ 双输出（300）**：$q=4,\omega=2$，两行 $H_{A,2}=(0,y_1,z_1)$、$H_{A,3}=(0,y_2,z_2)$ 同属 $\operatorname{span}(h_1,h_2)$，故 $(5a)\iff z_1=xy_1,z_2=xy_2$；$(5b)$ 由支撑行 $\alpha h_1+\beta h_2$ 保持。变量仍是见证变量。
+
 **混合块（299）**：$q=3,\omega=2$，
 $$H=\begin{bmatrix}1&0&0\\0&1&x\\0&0&0\end{bmatrix},\quad
 H_A=\begin{bmatrix}a&0&0\\0&y&z\\\alpha&\beta&w\end{bmatrix},$$
@@ -248,6 +250,7 @@ $(5a)\iff z=xy,w=\beta x$，$(5b)$ 在门上自动成立。但变量是见证变
 | $2\times1$ 非零 gadget 完整实现 | M2 + 精确验证 | 296 |
 | 非零 gadget 直和（合取）| M2 + 精确验证 | 297 |
 | 混合块 $(5a)$ 强制 $z=xy$ | M2 + 精确验证 | 299 |
+| 共享 $x$ 双输出 | M2 + 精确验证 | 300 |
 | 固定 $\kappa_{\rm obs}$ Gram FPT | M2（待写细）| 277、278 |
 | 固定 $(q,c)$ 有界维 | M2 | 247、261 |
 

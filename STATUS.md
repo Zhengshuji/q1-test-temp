@@ -30,6 +30,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 非零 gadget 直和：$(5b)\iff f_1\ne0\wedge f_2\ne0$ | M2 + 精确验证 | [297](workspace/augmentation_family/attempts/297_direct_sum_gadgets.md) |
 | 共享参数直和：只是复制 | M2 + 精确验证 | [298](workspace/augmentation_family/attempts/298_shared_parameter.md) |
 | 混合块：$(5a)$ 强制 $z=xy$，$(5b)$ 自动 | M2 + 精确验证 | [299](workspace/augmentation_family/attempts/299_mixed_gate.md) |
+| 共享 $x$ 的两个乘法关系 | M2 + 精确验证 | [300](workspace/augmentation_family/attempts/300_shared_x_two_outputs.md) |
 | 固定 $\kappa_{\rm obs}$ 的 Gram FPT | M2（待写细）| [277](workspace/augmentation_family/attempts/277_gram_fpt.md)、[278](workspace/augmentation_family/attempts/278_gram_certificate_instance.md) |
 | 固定 $(q,c)$ 的有界维算法 | M2 | 247、261 |
 
@@ -57,7 +58,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 - 296 只给“$f\ne0$”；乘法还需要“$z=xy$”的等式，由 $(5a)$ 提供。
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
-- 已完成直和（297）与混合块（299）：非零可合取；$(5a)$ 可强制 $z=xy$，但变量仍是见证变量。
+- 已完成直和（297）、混合块（299）、共享 $x$ 双输出（300）；等式关系可共享 $x$，但变量仍是见证变量。
 - 下一步：把变量接到输入/共享，避免“自由见证吸收”。
 - 状态：探索；没有归约，也没有 no-go。
 
