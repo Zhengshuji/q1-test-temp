@@ -1,7 +1,7 @@
 # 10 · 项目是怎么走到这里的：三次换坐标与一条归约链
 
-> 本文不是日志，而是**结构叙事**：项目如何从"找 $q_{\min}$ 的闭式"走到
-> "把 $q1$ 归约成 Grassmannian 上 lifted incidence 的 determinantal 分量分解"。
+> 本文不是日志，而是**结构叙事**：项目如何从"找 $q_{\min}$ 的闭式"走到三次压缩，
+> 再到文献解决刻画之后的复杂度/gadget 阶段。
 > 关键证明都给了链接；等级沿用项目惯例（M/F 与 `[已证]`/`[Lean]`/`[精确验证]`）。
 > 相关入口：[docs/02](02_theorems_proven.md)、[docs/05 Q9](05_open_questions.md)、[proof/README](../proof/README.md)。
 
@@ -10,23 +10,21 @@
 ## 0. 一页图
 
 ```
-q1
- └─ 固定 q ── 对 ω 取并（层 ≠ 阶）
-      └─ 固定 ω: rank H=ω, ker H ⊆ ker H_A
-           ├─ (5a) ←→ LA=ΛL+G0C+G1CA ←→ ker T（自由/约束）
-           ├─ (5b) ←→ 块判据 bad ⇔ ∃y∈ker B_⊥, A_W y∈Cy
-           │        ├─ q=ω+1: det[w,Aw]
-           │        ├─ k=ω: RP（两组合 + 抽样）
-           │        └─ 自由区: 法秩 ρ 的四情形
-           └─ 几何: Gr(ω,k) incidence
-                ├─ 秩层（determinantal，不是线性）
-                ├─ 闭性 + 二分 + generic gcd
-                └─ Q9: 分量分解 + 族上 gcd + 实点
+q1（∃Θ 的判定复杂度）
+ └─ 固定 q/ω：rank H=ω，ker H ⊆ ker H_A
+      ├─ (5a)：行空间包含 / 行列式门
+      ├─ (5b)：块判据 / 特征空间单射
+      ├─ 低 c：c=0, 1, 2 的分类；一般 c 的分量界
+      └─ 2026-11 前沿：
+           ├─ 一致谱（过滤链 + 单位子式）
+           ├─ 条件乘法门 det = ad − bc
+           └─ anchored 固定枢轴门（开放）
 ```
 
+
 **一句话**：项目的主线不是"算更多的例子"，而是**三次压缩**——把 $R$ 压成 $(H,H_A)$，
-把 $(H,H_A)$ 压成 $W$ 上的 $Z$，把 $S$ 压成 incidence 空间；每压一次，问题少一个自由度，
-最后剩下 $Q9$。
+把 $(H,H_A)$ 压成 $W$ 上的 $Z$，把 $S$ 压成 incidence 空间。文献解决刻画后，
+剩下的不是"再证一遍刻画"，而是 $\exists\Theta$ 的复杂度与可编码性。
 
 ---
 
@@ -103,170 +101,130 @@ $$\mathcal B=\{(\sigma,R):\exists\lambda,\ \operatorname{rank}(\lambda H-H_A)<\o
 
 ---
 
-## 4. 复杂度地图：三个角
+## 4. 复杂度地图（2026-11-09 更新）
 
-在 $(H,H_A,Z)$ 坐标下，问题按三个整数分块：$\omega$、$k$、$q-\omega$。
+### 4.1 文献已经解决的部分
 
-### 4.1 $k=\omega$：RP 上界
+2026-09 的两篇论文（Fernando）给出了**逐阶完整刻画**：存在性、阶谱、每阶充要条件、
+最小阶 = 最小谱可行阶，以及构造。项目不再重证这些；见 [docs/07](07_literature_review.md)。
+唯一还开放的是
+$$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
+即 $q1$。
 
-$k=\omega$ 时 $\ker H=0$，$Z$ 的定义域与值域同维。可以把它化成"两个常系数组合 + 有理抽样"：
+### 4.2 项目保留的复杂度结果
 
-- 两个组合的引理（专家 50 号后修复：先取一个非零 $f$，只用它的有限个不可约因子）；
-- 结式次数 $\le2k^2$；
-- 抽样 + gcd 判定。
-
-得到 $\mathrm{DEC}_{k=\omega}(q)\in\mathbf{RP}$（**不是 ZPP**）。细节与 39/39 机器核验见
-[attempts/101](../workspace/augmentation_family/attempts/101_rp_k_omega.md)；
-矩形行列式因子步用"桥接引理 + 矩形 Hermite"收口（[attempts/106](../workspace/augmentation_family/attempts/106_rectangular_determinantal_divisor.md)）。
-
-### 4.2 $q=\omega+1$：行列式判据
-
-$q=\omega+1$ 时 $B$ 只有一行，$\ker B=\mathbb C w$。$\omega=2$ 时：
-
-$$\text{good}\iff B\ne0\ \text{且}\ \det[w,Aw]\ne0 .$$
-
-这把"坏"化成一个 $2\times2$ 行列式，直接给出同 $S$ 一好一坏
-（[attempts/100](../workspace/augmentation_family/attempts/100_q_omega_plus_1_w2.md)）以及
-$q=\omega+1,\omega=2$ 的结构。后续的 $q=2$ 精确判据（$\omega=1$：good $\iff Z(W)\not\subseteq W$，
-$U_0=0$ 时 $\alpha\ne0$）也在这一支上（[attempts/111](../workspace/augmentation_family/attempts/111_qmin_check_and_d2_scan.md)）。
-
-### 4.3 自由区：$\ker T=0$
-
-令 $T(v,w)=v+Aw$。$\ker T=0$ 时兼容纤维就是 $S\times S$，问题退化成"固定铅笔的法秩 $\rho$ 与比例类型"：
-
-$$\dim(E+F_0)\le2,\quad m\ge2-\dim E,\quad \rho=2/1/0\ \text{四情形}.$$
-
-证明（incidence 维数 + 整行秩）与 1200 例核验见
-[attempts/102](../workspace/augmentation_family/attempts/102_free_fibre_criterion.md)。
-
-### 4.4 约束区：$\ker T\ne0$
-
-约束区纤维被 $xZ_1+yZ_2=0$ 切掉一块。$n=5$、$q=3,\omega=2$ 的例子整层全坏
-（[attempts/103](../workspace/augmentation_family/attempts/103_constrained_all_bad_proof.md)）。
-但这里踩了一次大坑：**层全坏 ≠ 阶不可行**；该实例的 $q_{\min}=2$，不是 4（见 §8）。
-
----
-
-## 5. 第三次压缩：$S\mapsto$ incidence 空间
-
-约束区逼出了几何视角。固定 $\omega$ 后，$S=\operatorname{row}H$ 是 $\operatorname{Gr}(\omega,k)$ 上的点；
-$Z$ 依赖的不是 $S$ 本身，而是**纤维里的具体兼容对**。
-
-### 5.1 纤维维数会跳变
-
-$d=1$ 的 $\mathbb P^1$ 例子（[attempts/104](../workspace/augmentation_family/attempts/104_p2_constrained_locus.md)）：
-$E=0$、$Z_1=0$、$Z_2=e_1$、$V_0=(0,a,b)\ne0$。可容许轨迹是 $\mathbb P^1$；
-
-- 开层（$\operatorname{rank}Q=1$）：$\lambda_0=0$ 处全坏（符号 gcd $=\lambda t$）；
-- 例外点（$\operatorname{rank}Q=0$）：显式好点，gcd $=1$，并回代出满行秩 $R$。
-
-**结论**：纤维维数在例外点跳变，所以不能只对底空间 $\sigma$ 用 genericity；必须把
-$S$、兼容对、张成条件、满行秩一起放进**总 incidence 空间**。
-
-### 5.2 从单例到族
-
-同一个 $\mathbb P^1$ 结构对 $V_0=(0,a,b)\ne0$ 都成立，且 $ab=0$ 边界用另一个构造覆盖
-（[attempts/109](../workspace/augmentation_family/attempts/109_family_theorem_p1_mixed.md)）：
-$d=1$ 是**混合**的——开层全坏、例外点好。
-
-### 5.3 $d=2$ 与 $e>0$ 的边界
-
-- $d=2,U_0=0$：$k=3$ 的 138 两点全坏（[attempts/110](../workspace/augmentation_family/attempts/110_d2_all_bad_example.md)）；
-- $e=1$：$d=1$ 仍混合；$d=2$ 出现好点（[attempts/116](../workspace/augmentation_family/attempts/116_k3_e_positive.md)）；
-- 正确的充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$（任意 $k=\omega+1$，$d=2$），
-  证明只用 $\dim\ker Z_2=\omega-1$（[attempts/118](../workspace/augmentation_family/attempts/118_k_omega_plus_1_d2_attempt.md)）。
-
-### 5.4 满行秩不是自动的
-
-兼容性只管 $K$ 与 $AK$ 上的限制，不保证 $L=[L_0;R]$ 满行秩。lifting 引理
-（[attempts/114](../workspace/augmentation_family/attempts/114_lifting_lemma.md)）：
-
-$$\operatorname{rank}[L_0;R]=r+\operatorname{rank}(\pi R),\qquad
-\text{存在 lift}\iff \pi R(t)\ \text{的符号秩}=m,$$
-
-存在时 Zariski 开稠密。这把"压缩层面的定理"与"原问题"接上了。
-
----
-
-## 6. 一般定理：determinantal stratification
-
-把 §5 的东西对**任意** $k,\omega,q$ 写出来（[attempts/113](../workspace/augmentation_family/attempts/113_projective_theorem_corrected.md)）：
-
-- 坐标修正：$\widetilde E_S=\{a:aB^\top\in E\}$，admissibility 是
-  $$E+F_0\subseteq S,\qquad \widetilde E_S+X_S=\mathbb C^\omega,\qquad m\ge\omega-e;$$
-- **lifted incidence space**（含 $R$）局部闭；
-- 按 $(\operatorname{rank}Q,\operatorname{rank}[P;Q],\operatorname{rank}(\varphi_S|_{\widetilde E_S}),\operatorname{rank}H)$
-  分成有限个 determinantal 层；
-- 每层每分量上坏集闭、二分、generic gcd。
-
-**注意**：这不是"线性/不可约"的定理。$k=3$ 的线性性断言已被反例推翻
-（$Z_1=\operatorname{diag}(1,1,0)$、$Z_2=\operatorname{diag}(1,2,0)$；stacked rank 在两个特征向量处跳变），
-正确框架是 determinantal（[attempts/115](../workspace/augmentation_family/attempts/115_k3_component_decomposition.md)）。
-
----
-
-## 6.5 超平面情形：向量丛分解（专家 54 号）
-
-$k=\omega+1$ 时，底空间是 $\mathbb P(K_0)$；对 $v=N\sigma^\top$，$R$ 的约束是**线性**的
-$$Rv=0,\qquad RAv=0.$$
-单行约束的秩是 $\rho(v)=\operatorname{rank}[v,Av]\in\{1,2\}$；$\rho=1\iff v$ 是 $A$ 的特征向量。
-特征向量 locus 是
-$$\mathcal B_1=\bigcup_{\lambda\in\operatorname{spec}(A)}\mathbb P\big(K_0\cap\ker(A-\lambda I)\big),$$
-非特征开集 $\mathcal B_2=\mathbb P(K_0)\setminus\mathcal B_1$ 不可约。在常 $\rho$ 的片上，$R$ 的解空间是
-向量丛；$\operatorname{rank}H=\omega$ 与 $\operatorname{rank}[L_0;R]=q$ 是开条件。故
-$$\boxed{\#\{\text{lifted components}\}\le\delta+1,\qquad \delta=\dim\ker T,}$$
-$\delta=2$ 时至多 3（不是 16）。另有
-$$\operatorname{rank}[P;Q]=\delta-2+\operatorname{rank}[v,Av],\qquad
-\operatorname{rank}Q=\delta-1\ (v\in D_A)\ \text{或}\ \delta\ (v\notin D_A).$$
-见 [attempts/121](../workspace/augmentation_family/attempts/121_hyperplane_vector_bundle.md)。
-
-## 7. 当前前沿：$Q9$ 的三个问题
-
-专家 54 号把“分量分解”拆成：
-
-- **A Synthesis decision**：是否存在好的满行秩 $R$？（真正的 yes/no；**不需要**分量枚举）
-- **B Generic classification**：哪些分量一般好/坏？
-- **C Component enumeration**：全部分量及其方程？
-
-超平面情形（$c=1$）已有结构解（§6.5）：$\le\delta+1$ 分量、每分量是向量丛；剩下的是每分量 gcd 与实点。
-一般余维（$c=k-\omega>1$）的新几何是
-$$\mathcal D_s=\{V\in\operatorname{Gr}(c,K_0):\ \dim(V+AV)\le s\},$$
-最低层 $AV\subseteq V$（$A$-不变子空间）；$c=2$ 是第一个受控情形。
-A 另有 $\exists\mathbb R$ 上界：多项式广义逆证书 $P(\lambda)Y(\lambda)P(\lambda)=P(\lambda)$，
-$\deg Y\le2\omega-2$。
-
-见 [docs/05 Q9](05_open_questions.md)。
-## 8. 几次"错"如何改变了框架
-
-| 错误 | 更正 | 影响了什么 |
+| 结果 | 状态 | 位置 |
 |---|---|---|
-| $q_{\min}=4$（n=5 约束例）| $q_{\min}=2$（$L=[e_4;e_5]$ 过七条）| **层 ≠ 阶**：$q_{\min}$ 必须对 $\omega$ 取并 |
-| $X_S\not\subseteq E$ 当 admissibility | $\widetilde E_S+X_S=\mathbb C^\omega$ | 坐标空间要写对；$E\subset\mathbb C^k$、$X_S\subset\mathbb C^\omega$ |
-| $k=3$ 秩层都线性/不可约 | determinantal，可约（反例）| 一般框架只能是 stratification，不是线性 |
-| $V_0Z_2=0\Rightarrow$ 全坏 | $y_iZ_2=-x_iZ_1$；原像 $Y$，充分条件是 $\operatorname{row}Z_1\cap\operatorname{row}Z_2=0$ | 兼容关系不能想当然；边界要写清 |
-| 所有 $d=2$ 全坏 | 仅 $U_0=0$ 或 $V_0Z_2=0$；$e=1$ 可好 | 受限定理的假设是本质的 |
+| $\mathrm{DEC}(q)\in\exists\mathbb R$（原铅笔证书）| M3 | [proof/dec_q_existsR](../proof/dec_q_existsR/README.md) |
+| $k=\omega$ 的 RP 上界（条件性）| M2 | [attempts/101](../workspace/augmentation_family/attempts/101_rp_k_omega.md) |
+| 块判据（坏 $\iff$ 部分特征向量）| M3 | [B.24](../proof/B.24/README.md)、[attempts/191](../workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) |
 
-这些更正不是"打补丁"，而是把一般定理的边界往外推：每一次都把"特殊情形的直觉"换成了
-"一般情形的条件"。
+旧的“三个角”（$k=\omega$ 的 RP、$q=\omega+1$ 的行列式、自由区/约束区）仍是工具，
+但已不是当前前沿：$q=\omega+1$ 的行列式判据被 191 的**特征空间单射**判据统一，
+自由区/约束区的结论见 [attempts/102](../workspace/augmentation_family/attempts/102_free_fibre_criterion.md)、
+[attempts/103](../workspace/augmentation_family/attempts/103_constrained_all_bad_proof.md)（历史）。
 
 ---
 
-## 9. 当前状态与阅读顺序
+## 5. 低 $c$ 分类：结构基础
+
+固定 $\omega$ 后的第一层结构是 $c=k-\omega=\dim\ker H$：
+
+- **$c=0$ 不可能**：$H$ 方阵可逆时 $\det P$ 是非常数多项式，必有根（[attempts/186](../workspace/augmentation_family/attempts/186_61_verdict_implementation.md)）。
+- **$c=1$ 二分**：$W_L\subseteq D$ 时超平面引理 + 特征线给出不可行（[182](../workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md)/[183](../workspace/augmentation_family/attempts/183_c1_eigenlines.md)）；
+  $W_L\not\subseteq D$ 时可容许真空（[188](../workspace/augmentation_family/attempts/188_c1_outside_D.md)），
+  但铅笔可结构性地坏；外点的空/非空仍开放（[193](../workspace/augmentation_family/attempts/193_c1_O2_reduction.md)）。
+- **$c=2$ 的 forced-plane 判据**：逐行 $b_i$ 被 forced 0 $\iff$ $e_b\in\operatorname{rowspace}(\mathrm{Des}_i)$；
+  两个测试实例 16/21 在 $\mathsf P_{\mathrm{ind}}$ 下**全 $q$ 不可行**（[184](../workspace/augmentation_family/attempts/184_q4_excluded.md)、
+  [185](../workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md)）。
+- **求解器**：四层（几何 / 压缩行 / 提升 / 谱），精确证书，三态输出（[180](../workspace/augmentation_family/attempts/180_uniform_stratum_solver.md)）。
+- **一般 $c$ 的分量界**：不变部分用循环向量（[149](../workspace/augmentation_family/attempts/149_general_c_component_bound.md)），
+  非不变部分归到 $B_{u,v}$ 的 Bézout 界（[171](../workspace/augmentation_family/attempts/171_Buv_rank_strata.md)）；
+  $c=3$ 的严格化见 [157](../workspace/augmentation_family/attempts/157_existsR_checklist_audit.md)–[159](../workspace/augmentation_family/attempts/159_c3_component_bound_corrected.md)。
+
+这一层的结论是**可计算的/结构性的**：低 $c$ 的几何可以精确描述；它不直接给 $q1$ 的复杂度，
+但为 gadget 设计提供了“哪些核/提升可行”的约束。
+
+---
+
+## 6. 刚性与 gadget 阶段（2026-11）
+
+文献解决刻画之后，项目的主线转向**硬度/表达力**：
+
+### 6.1 铅笔判据与小算法
+
+- O1 块判据：坏 $\iff$ $A_*$ 的某个特征向量被 $B_*$ 吞掉；正确表述是
+  $\ker(A_*-\lambda I)\cap\ker B_*=\{0\}\ \forall\lambda$（[191](../workspace/augmentation_family/attempts/191_c1_pencil_criterion.md)，
+  专家 62 号更正了“可对角化 $\Rightarrow$ 好”的错误）；
+- 固定候选上的 gcd/块算法（[192](../workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md)）。
+
+### 6.2 刚性
+
+- **全局刚性**：$A(K_0)\subseteq K_0$ 且 $\omega>0$ $\Rightarrow$ 不可行
+  （[203](../workspace/augmentation_family/attempts/203_invariance_theorem.md)、[205](../workspace/augmentation_family/attempts/205_AinvK0_impossible.md)）；
+- **局部泄漏**：$A(V)\subseteq K_0$ 只迫使 $A(V)\subseteq V$，**不**导致铅笔坏；
+  seed 10 是反例（[210](../workspace/augmentation_family/attempts/210_local_leakage_correction.md)）；
+- 217 的“$\omega=2,q=3$ 不可能”已被专家 10 维族推翻（[228](../workspace/augmentation_family/attempts/228_68_69_verdict.md)、
+  [R22](../proof/refuted/README.md)）：固定 $L_0$ 的变量核可以存在。
+
+### 6.3 一致谱与提升
+
+- 过滤链 + **单位子式**：$\operatorname{rank}P_X(\lambda)=\omega$ 对所有 $X,\lambda$
+  （[215](../workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md)）；
+- 固定核 + 提升方向的可行族（[224](../workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md)），
+  但提升参数是开条件，不能编码算术（[225](../workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md)）。
+
+### 6.4 显式乘法门
+
+- $n=5,p=1,q=2$ 的实例：$\det M=ad-bc$，即 $(5a)\iff ad=bc$（在 $(c,d)\ne(0,0)$ 上）；
+  chart $l=(1,x,y,z,0)$ 上就是 $z=xy$。但 $(5b)$ **不自动**，且 $a=0$ 边界有真见证
+  （[234](../workspace/augmentation_family/attempts/234_explicit_gate.md)、[237](../workspace/augmentation_family/attempts/237_71_verdict.md)）。
+- 这是目前最强的“$(5a)$ 能编码双线性关系”的证据，但还不是 sound 归约。
+
+---
+
+## 7. 当前前沿（2026-11-09）
+
+1. **anchored 固定枢轴门**：需要 $\det\begin{bmatrix}1&x\\y&z\end{bmatrix}=z-xy$，
+   其中 $1$ 由输入固定、$\operatorname{rank}M_0$ 恒定、$(5b)$ 用单位子式守卫；
+   本地尝试（$L_0=e_1+e_3$ 恒定秩、对角 $A$、500 例搜索）都失败
+   （[238](../workspace/augmentation_family/attempts/238_anchored_pivot_attempts.md)），已向专家发 72 号请求。
+2. **soundness/completeness**：所有可行 $L$ 都要解码；$(0,0,1,1,0)$ 边界见证说明
+   “强迫 $\operatorname{rank}H=2$”不够。
+3. **谱守卫与门的组合**：guard 不能把 $(5a)$ 的行空间饱和。
+4. **$q1$ 仍开放**：没有硬度归约，也没有多项式算法；$\exists\mathbb R$ 上界是目前的“位置”结果。
+
+---
+
+## 8. 更正表（更新到 2026-11-09）
+
+| 旧说法 | 更正 | 影响 |
+|---|---|---|
+| $q_{\min}=4$（$n=5$ 约束例）| $q_{\min}=2$ | 层 $\ne$ 阶；$q_{\min}$ 要对 $\omega$ 取并 |
+| “可对角化 $\Rightarrow$ 铅笔好” | 特征空间单射判据 | 191 的错误；非对角化分支删除 |
+| 局部泄漏 $\Rightarrow$ 不可行 | 只给 $A(V)\subseteq V$；seed 10 反例 | 210；不变子空间 gadget 未死 |
+| 65/213 的“模板不一致” | 模板成立（$LAN$ 行列作用混淆） | 214 |
+| $\omega=2,q=3$ 不可能 | 专家 10 维族，所有 $t$ 可行 | 217 撤回（R22） |
+| no-drop 不能编码秩一 | 234 的 $\det=ad-bc$ 显式门 | 233 猜想被否证 |
+| 234 的 $(5b)$ 自动 | 两个反例 + 精确参数条件 | 237 |
+
+---
+
+## 9. 状态与阅读顺序
 
 | 层 | 状态 | 位置 |
 |---|---|---|
-| 刻画（存在性、阶谱）| 文献已解决（Fernando 2026）| [docs/07](07_literature_review.md) |
-| $(5a)$ 的分解/核形式 | M3 | [B.17](../proof/B.17/README.md) |
-| 块判据、闭性、定理 A | M3 | [B.24](../proof/B.24/README.md) |
-| gcd/行列式因子 | M3 | [B.8](../proof/B.8/README.md) |
-| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | [G.1](../proof/dec_q_existsR/README.md) |
-| $k=\omega\in\mathbf{RP}$ | M2（条件性）| [attempts/101](../workspace/augmentation_family/attempts/101_rp_k_omega.md) |
-| 自由区判据 | M2 | [attempts/102](../workspace/augmentation_family/attempts/102_free_fibre_criterion.md) |
-| $d=1$ 族（混合）| M2 | [attempts/109](../workspace/augmentation_family/attempts/109_family_theorem_p1_mixed.md) |
-| 受限 $d=2$ 全坏 | M2（论文）| [attempts/110](../workspace/augmentation_family/attempts/110_d2_all_bad_example.md) |
-| 一般投影定理 | M2（草稿）| [attempts/113](../workspace/augmentation_family/attempts/113_projective_theorem_corrected.md) |
-| lifting | M2 | [attempts/114](../workspace/augmentation_family/attempts/114_lifting_lemma.md) |
-| $Q9$（分量/gcd/实点）| 开放 | [docs/05 Q9](05_open_questions.md) |
+| 刻画（存在性、阶谱）| 文献已解决 | [docs/07](07_literature_review.md) |
+| 块判据/闭性/定理 A | M3 | [B.24](../proof/B.24/README.md) |
+| $\exists\mathbb R$ 上界 | M3 | [proof/dec_q_existsR](../proof/dec_q_existsR/README.md) |
+| 低 $c$ 分类 | M2 | [182](../workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md)–[185](../workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md) |
+| 全局/局部刚性 | M2/M3 | [205](../workspace/augmentation_family/attempts/205_AinvK0_impossible.md)、[210](../workspace/augmentation_family/attempts/210_local_leakage_correction.md) |
+| 一致谱引理 | M2 | [215](../workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md) |
+| 条件乘法门 | M2（条件）| [234](../workspace/augmentation_family/attempts/234_explicit_gate.md)、[237](../workspace/augmentation_family/attempts/237_71_verdict.md) |
+| anchored 门 | 开放 | [72](../workspace/for_expert/72_conditional_gate_anchored_request.md) |
+| $q1$ | 开放 | [docs/05](05_open_questions.md) |
 
-**建议阅读顺序**：先读本文 §0–§3（理解三次压缩），再读 B.24（块判据/闭性/定理 A）与 B.8（gcd），
-然后按兴趣进入 §4 的四个角（101/102/103/100），最后读 §5–§7（几何、一般定理、Q9）。
+**建议阅读顺序**：先读 §0–§3（三次压缩），再读 B.24 与 $\exists\mathbb R$ 证书；
+然后读 §5（低 $c$ 结构）与 §6（刚性/gadget）；最后读 §7 与 72 号（当前前沿）。
+旧的 §4 三角、§5 incidence 细节、§6 一般分层、§6.5 向量丛是历史工具，
+需要时再按 [attempts/](../workspace/augmentation_family/attempts/) 目录检索。
