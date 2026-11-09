@@ -193,6 +193,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **168 族符号判据**（[attempts/222](augmentation_family/attempts/222_168_family_symbolic.md)）：只有 $t=0$；
    **提升参数不能编码**（[attempts/225](augmentation_family/attempts/225_lift_params_cannot_encode.md)）：算术须进核或行列式；
    **坐标平面**（[attempts/226](augmentation_family/attempts/226_coordinate_planes.md)）：只有 $V_{45}$；
+   **Gr(2,3) 搜索**（[attempts/227](augmentation_family/attempts/227_gr23_systematic_search.md)）：18 平面唯一好核；
    **枚举约定问题**（[attempts/223](augmentation_family/attempts/223_enumeration_convention_issue.md)）：需用 `check_candidate` 重做；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——

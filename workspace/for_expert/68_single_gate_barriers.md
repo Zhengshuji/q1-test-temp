@@ -43,7 +43,7 @@ With \(q=3\), \(H\) has rows \(h_0,g,h_0+g\). \(H_A=DH\) forces \(h_{A,0}\in\ope
 
 - Perturbing the six-dimensional template (\(e_2^*\mapsto e_2^*+t e_3^*\)) is feasible only at \(t=0\); \(t=\pm1,2\) fail \((5b)\).
 - On the feasible \(\dim W_L=3\) instance, the natural family \(V_t=\operatorname{span}\{e_4,e_5+t e_6\}\) is feasible only at \(t=0\) (exact and symbolic for that family).
-- A full \(\operatorname{Gr}(2,3)\) enumeration is not yet conclusive: an early sympy enumeration gave no good point, but it used only two-row minors and a possibly different matrix convention; it must be redone with the project's exact checks.
+- A systematic search of \(\operatorname{Gr}(2,3)\) on the \(\dim W_L=3\) instance (18 planes: 10 structured, 8 random; all row combinations with coefficients in \(\{-1,0,1\}\), exact checks) finds exactly one good plane, \(V_{45}=\operatorname{span}\{e_4,e_5\}\). The good kernel appears isolated, not open.
 
 
 ### II.6 A working fixed-kernel family (the bypass of Question 3)
