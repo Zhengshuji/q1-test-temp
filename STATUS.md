@@ -51,7 +51,7 @@
 > **258 撤回**：$P$ 为 $3\times5$，极大子式是 $3\times3$；正确 gcd $=\lambda(\lambda-1)(\lambda-2)$，$(5b)$ 失败。258 的“偏移可行”结论撤回；该实例其实是零偏移（$A[5][1..4]=0$）。
 >
 > **259 真偏移**：$A[5][1]\ne0$，20k 随机 + 3k 结构化，0 个 $(5a)(5b)$ 共存；偏移线仍不救门（未证不可能）。
-> **260 FPT 骨架**：固定 $\kappa_{\rm obs}$ ⇒ Bezout + 实 QE，变量/次数 $f(\kappa)$ ⇒ FPT（模标准界）。
+> **260/261 FPT**：固定 $\kappa_{\rm obs}$ ⇒ Bezout + 实 QE，变量/次数 $f(\kappa)$ ⇒ FPT（模标准界）；261 补 $(5a)\iff\operatorname{rank}[H_A;H]=\operatorname{rank}H$、$\omega$ 分支与次数界。
 >
 > **下一步**：偏移维数/位置的结构分类；或把 260 写成正式定理（补 QE 常数与实点细节）。
 >

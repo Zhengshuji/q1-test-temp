@@ -395,7 +395,7 @@ $$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
 2. 固定 $\kappa_{\rm obs}$ 是否足以给出 XP/FPT？**255 修正**：$N$ 满列秩 ⇒
    $\operatorname{rank}[N,AN]\ge k$ ⇒ $\kappa_{\rm obs}\ge rk$，所以固定 $\kappa_{\rm obs}$ **控制** $k$、$r$、$q$、
    子式个数与 249 证书的尺寸。249 的 $QPR=I$ 在固定 $\kappa_{\rm obs}$ 下是有限维系统；
-   **260** 给出绕开 $Q,R$ 次数界的 Bezout + QE 路线：$\deg g_i\le\omega$，变量/次数只依赖 $\kappa_{\rm obs}$ ⇒ 固定 $\kappa_{\rm obs}$ 时 FPT（模标准实 QE 界）。
+   **260/261** 给出绕开 $Q,R$ 次数界的 Bezout + QE 路线：$\deg g_i\le\omega$，变量/次数只依赖 $\kappa_{\rm obs}$ ⇒ 固定 $\kappa_{\rm obs}$ 时 FPT（模标准实 QE 界）。
 3. 实点 vs 复点、比特长、量词消去的实际复杂度。
 4. 与 Liu 的 $\kappa$ 的精确对应：观测器的 $\mathcal N_{\rm obs}$ 是否就是“不影响 $(H,H_A)$ 的方向”。
 
