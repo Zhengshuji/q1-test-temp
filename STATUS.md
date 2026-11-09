@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **231 通道更正**：$(5a)$ 无秩增对门块秩单调，不能强制 $z=xy$；$(5b)$ 的 $(\omega-1)$ guard + 2 gate 块给出 $\operatorname{rank}P=(\omega-1)+\operatorname{rank}G$，秩 $\omega$ ⇔ $z=xy$。
 > **230 比例型门**：商空间比例给出 $z=xy$ 但带 $y^2=yz=0$（$l$ 的 $R$-分量错配）；比例型不可行，需 Schur 枢轴。
 > **229 (5a) 门种子**：找到 $xy-z$ 子式，但 $q=2$ 下无法隔离（另有额外子式）；下一步 Schur 枢轴。
 > **228 68/69 裁决**：$n=10$ 族对所有 $t$ 可行（PASS）⇒ 217 撤回（R22）；$\omega\ge4$ 假；224 的 $s=0$ 铅笔坏；227 唯一好平面是实例特有；自由见证非定理；下一里程碑：$(5a)$ 行列式门。

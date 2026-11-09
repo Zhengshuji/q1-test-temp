@@ -266,6 +266,7 @@
 | WP2-250 | 专家 68/69 号裁决落实：撤回 217，接受 10 维族，转向 (5a) 门 | [workspace/augmentation_family/attempts/228_68_69_verdict.md](workspace/augmentation_family/attempts/228_68_69_verdict.md) | 完成（M3 + 精确复核）| $n=10,p=3,q=3$ 族对所有 $t$ 可行（`c228_omega2_family.py` PASS）⇒ 217 撤回（R22）；$\omega\ge4$ 假；224 的 $s=0$ 铅笔坏；227 唯一好平面是实例特有；自由见证非定理；下一里程碑：把 $\det[1\ x;y\ z]$ 门放进 $(5a)$ |
 | WP2-251 | (5a) 门（一）：找到 $xy-z$ 子式种子，但未隔离 | [workspace/augmentation_family/attempts/229_gate_seed.md](workspace/augmentation_family/attempts/229_gate_seed.md) | 进行中（精确搜索）| $q=2,n=5,l=(1,x,y,z,0)$：找到 $A$ 使 $4\times4$ 子式含 $xy-z$，但另有 $-2xy+x-yz$、$x^2-2xz-z^2$；搜索 1300 个 $A$ 无可使理想恰为 $\langle z-xy\rangle$；需 Schur 枢轴 |
 | WP2-252 | (5a) 门（二）：比例型门的额外子式 $y^2,yz$ | [workspace/augmentation_family/attempts/230_proportionality_gate.md](workspace/augmentation_family/attempts/230_proportionality_gate.md) | 完成（精确计算，负结果）| 商空间比例 $lA\parallel l$ 给出 $z=xy$，但 $l$ 的 $R$-分量导致额外 $y^2=yz=0$；比例型门不可行；下一：Schur 枢轴 + 行列式 |
+| WP2-253 | (5a) 门（三）：$(5a)$ 不能强制秩一，$(5b)$ 可以（通道更正）| [workspace/augmentation_family/attempts/231_gate_channel_5b.md](workspace/augmentation_family/attempts/231_gate_channel_5b.md) | 完成（M2 论证）| $(5a)$ 的无秩增对门块秩单调：满秩自动通过、秩一才可能失败 ⇒ 只能强制 $z\ne xy$；$(5b)$ 用 $(\omega-1)$ guard + 2 gate，$\operatorname{rank}P=(\omega-1)+\operatorname{rank}G$，秩 $\omega$ ⇔ $\operatorname{rank}G=1$ ⇔ $z=xy$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
