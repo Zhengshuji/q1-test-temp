@@ -247,6 +247,7 @@
 | WP2-231 | 泄漏 gadget 的构造尝试（$c=2$）| [workspace/augmentation_family/attempts/211_leakage_gadget_attempt.md](workspace/augmentation_family/attempts/211_leakage_gadget_attempt.md) | 未完成（构造 + 负结果）| $A(K_0)\not\subseteq K_0$ + $V$ 不变 + $A(V)\subseteq K_0$ 条件自洽（seed10）；把乘法 gadget 放 $K_0$ 上加泄漏块在 $\lambda=0$ 处 $lA$ 秩 1 ⇒ 谱失败；随机 40 例 0 FOUND |
 | WP2-232 | 评估：`新建 文本文档.md`（信息论 + PBH/Hankel）| [workspace/augmentation_family/attempts/212_assessment_information_essay.md](workspace/augmentation_family/attempts/212_assessment_information_essay.md) | 完成（M1 评估）| PBH 商空间重述正确但等价于压缩铅笔；信息论部分无概率空间/信息维数定义、可实现性未证；Hankel 分解是断言；结论：直接帮助有限，不采用，PBH 表述可作备选 |
 | WP2-233 | 专家 65 号裁决落实：更正确认、全局定理加强、模板不一致 | [workspace/augmentation_family/attempts/213_65_verdict_implementation.md](workspace/augmentation_family/attempts/213_65_verdict_implementation.md) | 完成（M3 + 模板待更正）| 210 更正被确认；全局定理加强为 $\omega>0$（仅 $\omega=0$ 例外）；$q>\omega$ 与 $\Delta$ 判据采纳；6 维模板的 $H_A$ 与所列 $A,L$ 不一致（$\gcd=\lambda^2$，`five_b=False`），两种链修正均失败，需专家更正 |
+| WP2-234 | 66 号裁决：模板成立，$LAN$ 行/列作用混淆已更正 | [workspace/augmentation_family/attempts/214_66_verdict_template_valid.md](workspace/augmentation_family/attempts/214_66_verdict_template_valid.md) | 完成（L1+L2 精确验证）| 正确的 $A$（列作用）给出 $H_A=(e_2,0,e_1+e_2)$，$P$ 子式 $\lambda^2,\lambda^2-1,-\lambda(\lambda-1)$，$\gcd=1$；七检查全过；$q=3>\omega=2$；647 的否定撤回；下一步 uniformity（67 号） |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
