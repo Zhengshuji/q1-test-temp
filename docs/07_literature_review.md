@@ -270,3 +270,76 @@ Schaefer–Cardinal–Miltzow 的汇编 *The Existential Theory of the Reals as 
 
 ⟹ REAL-AUG 落在"线性（易）"与"BMI（NP-hard）/QES（$\exists\mathbb R$-完全）"之间；
 $q1$ 的答案取决于它更靠近哪一端。
+
+---
+
+## 10. 2026-11-09 读后更新：ARM(3)、SOF、output feedback
+
+> 本轮读了 arXiv 全文（PDF/文本已入库 `literature/papers_2026/`），要点如下。
+> 四篇都**不解决** $q1$；它们提供的是硬度源与结构对照。
+
+### 10.1 Majumdar 2026：ARM(3) 是 $\exists\mathbb R$-完全
+
+**arXiv:2602.14037**，*Affine Rank Minimization is ER Complete*。
+
+- 问题 ARM(k)：给定有理 $A_\ell\in\mathbb Q^{m\times n}$、$b_\ell$，问是否存在实 $X$ 使
+  $\langle A_\ell,X\rangle=b_\ell$ 且 $\operatorname{rank}X\le k$；
+- **ARM(k) ∈ ∃R**（常数大小因子见证 $X=UV$）；
+- **ARM(k) 是 ∃R-完全的**，且 **ARM(3) 已完全**；
+- 归约：ETR → 算术电路（gate-equality normal form）→ 每个门量放进 $X$ 的指定条目；
+  加法/复制/取负用线性约束，乘法用**常数大小 rank-forcing gadget**；
+- 关键机制：违反 $z=xy$ 会迫使某个 $4\times4$ 子矩阵满秩，与 $\operatorname{rank}X\le3$ 矛盾；
+  可行时给出显式 rank-3 完成；
+- **gauge block**：固定一个满秩 $3\times3$ 子块，消除 rank-3 分解的基变换歧义，使解码良定义；
+- **composition lemma**：gadget 可嵌入而不产生非预期耦合，保持多项式规模/比特长。
+
+**与本项目的关系**：这是最接近的代数源（仿射约束 + 单一全局秩约束）。
+障碍仍是：观测器的 $H=LN$、$H_A=LAN$ 同源耦合，以及谱条件；ARM 的 $X$ 是自由的，
+观测器的压缩对不是。
+
+### 10.2 Liu 2026：SOF 稳定化是 $\exists\mathbb R$-完全
+
+**arXiv:2610.00390**，*Computational complexity of static output feedback stabilization*。
+
+- 有理 plant 的 SOF 稳定化是 **∃R-完全**（含可控可观测、双输入、整数数据）；
+- **有效增益维数** $\kappa$：决定特征多项式所需的最小增益线性组合数；
+  $\kappa$ 固定时，判定与有理增益构造都是**多项式时间**；
+- 另有一族最小单输入整数 plant 上**强 NP-hard**，可行增益可取 $\{-1,1\}$，且有统一扰动裕度。
+
+**与本项目的关系**：$\exists\mathbb R$-完全的直接先例；但它的条件是 **Hurwitz**（根在左半平面），
+不是“所有 $\lambda$ 的铅笔满秩”。不过“固定有效维数 ⇒ 多项式”与本项目的“固定 $c$”思路可对照。
+
+### 10.3 Ahmadi–Chaudhry–Narang–Tang 2026：output feedback stabilization 是 NP-hard
+
+**arXiv:2609.20636**，*Complexity of Output Feedback Stabilization*。
+
+- 除非 P=NP，输出反馈稳定化没有多项式（甚至伪多项式）算法；连续/离散都成立；
+- 还给出“稳定但无法用标准表示多项式时间写出控制器”的族；
+- 这是 **NP-hard**（不是 ∃R-完全），与 Liu 的 ∃R-完全结论是不同模型/不同陈述，不能混用。
+
+### 10.4 Löfberg 2026：SOF 稳定化 NP-hard
+
+**arXiv:2609.16886**，*Static output-feedback stabilization is NP-hard*。
+
+- 从 Betweenness 多项式归约到单输入多输出 SOF；$D=6(m+n)$；
+- 技术：通用三次式的 Routh 行列式 $\Delta=Nuv-1$ 编码“$x_b$ 在 $x_a,x_c$ 之间”；
+  频率分离把多个条件聚成一个仿射多项式；
+- 副产品：仿射参数化有理多项式族是否含 Hurwitz 成员是 NP-hard。
+
+（注意：arXiv:2609.18844 是无关的 figure-reconstruction 论文；SOF 的编号是 **2609.16886**。）
+
+### 10.5 Fernando 2026：刻画已解决，无复杂度声明
+
+两篇（2609.33615、2609.37992）给出阶谱、逐阶充要、图卡/零空间表示、gcd 判据与构造；
+**没有**讨论 $\exists\Theta$ 的判定复杂度。因此 $q1$ 仍是开放问题。
+
+### 10.6 对项目的直接含义
+
+1. **硬度源排序**：ARM(3) 第一，SOF 第二，一般算术电路第三；
+2. **观测器侧的核心障碍**：把 ARM 的自由 $X$ 换成同源耦合对 $(LN,LAN)$，同时保持谱条件；
+3. **可借鉴的技术**：rank-forcing gadget（违反性 ⇒ 满秩子式）、gauge block（解码良定义）、
+   composition lemma（门组合）；
+4. **可解性对照**：Liu 的“固定有效增益维数 ⇒ 多项式”与本项目“固定 $c$”是同一类现象，
+   值得作为 Theorem A 的模板；
+5. **判断不变**：$q1$ 仍开放，最可能“固定 $c$ 可解、整体困难”。
+

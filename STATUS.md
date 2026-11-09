@@ -3,7 +3,7 @@
 > # §0 当前状态（2026-11-09）
 >
 > **q1 仍开放。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、最小阶；开放的是 $\exists\Theta$ 的判定复杂度。
-> **资产盘点/路线**：[docs/11](docs/11_usable_and_route.md)（可用/不可用清单、现状、路线选项）；73 号送审件请专家定路线。
+> **资产盘点/路线**：[workspace/project_management/11](workspace/project_management/11_usable_and_route.md)（可用/不可用清单、现状、路线选项）；73 号送审件请专家定路线。
 >
 > **本阶段核心成果**：
 > - **reduced 行列式恒等式**（234）：只取 $lA$ 的 $M$ 上 $\det M=ad-bc$；但完整 $(5a)$ 需要两行 $L_0A,lA$。
@@ -21,7 +21,7 @@
 >
 > **240 $q=2$ 结构**：$u\ne0$ 时完整 $(5a)$ 线性（234 失败原因）；$u=0$ 时 $(5a)\iff\det[S;l;lA]=0$（二次型）；需 rank4 才能归一化为 $z=xy$。
 >
-> **73 号裁决**：A（rank-4 门）+ C（固定 $c$）并行，D（结构论文）现在开始，B（ARM(3)）并行；rank-4 需 signature (2,2)+边界+完整 $L_0A$+组合定理；固定 $c$ 为主优先级；最可能“中间/参数化”。详见 [241](workspace/augmentation_family/attempts/241_73_verdict.md)、[docs/11](docs/11_usable_and_route.md)。
+> **73 号裁决**：A（rank-4 门）+ C（固定 $c$）并行，D（结构论文）现在开始，B（ARM(3)）并行；rank-4 需 signature (2,2)+边界+完整 $L_0A$+组合定理；固定 $c$ 为主优先级；最可能“中间/参数化”。详见 [241](workspace/augmentation_family/attempts/241_73_verdict.md)、[workspace/project_management/11](workspace/project_management/11_usable_and_route.md)。
 >
 > **下一步**：专家选定的单一实验——刻画 $u=0$ 时 $D(l)=\det[S;l;lA]$ 的 rank/signature/射影边界（$xy-zw$ 是否可实现）。
 >

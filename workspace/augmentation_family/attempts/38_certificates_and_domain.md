@@ -68,7 +68,7 @@ q=3: FEASIBLE —— 见证（80 次抽样内找到）
 3. **§8.6 已接线**：回归测试里两个基准候选都跑七条检查；
 4. **仍缺（诚实）**：**真正精确的图卡分析**（对 $\\dim\\operatorname{Gr}\\ge2$ 用消元替代网格）没有实现——
    需要 Gröbner/三角分解，本仓库无 CAS。现阶段的做法是"没有证书就标 `UNKNOWN`"，
-   并**撤回**此前由网格得出的"0 命中 ⟹ 无解"式表述（见 [09_work_inventory](../../../docs/09_work_inventory.md) F 组）。
+   并**撤回**此前由网格得出的"0 命中 ⟹ 无解"式表述（见 [09_work_inventory](../../../workspace/project_management/09_work_inventory.md) F 组）。
 
 ## 放弃原因
 

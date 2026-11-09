@@ -17,23 +17,23 @@ $q1$ 仍开放。文献（Fernando 2026）已解决刻画、存在性、阶谱�
 
 | 结果 | 等级 | 位置 | 用途 |
 |---|---|---|---|
-| 刻画/阶谱（文献）| M4（外部）| [docs/07](07_literature_review.md) | 不再重证；$q1$ 只剩复杂度 |
-| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | [proof/dec_q_existsR](../proof/dec_q_existsR/README.md) | 上界定位 |
-| 块判据（坏 $\iff$ 部分特征向量）| M3 | [B.24](../proof/B.24/README.md) | 所有低 $c$ 分析的基础 |
-| 闭性 + generic gcd | M3 | [B.24](../proof/B.24/README.md)、[B.8](../proof/B.8/README.md) | 分量/好点判定 |
-| $c=0$ 不可能 | M2/M3 | [attempts/186](../workspace/augmentation_family/attempts/186_61_verdict_implementation.md) | 低 $c$ 分类 |
-| $c=1$：$W_L\subseteq D$ 不可行 | M2 | [182](../workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md)、[183](../workspace/augmentation_family/attempts/183_c1_eigenlines.md) | 低 $c$ 分类 |
-| $c=1$：$W_L\not\subseteq D$ 可容许真空 | M2 | [188](../workspace/augmentation_family/attempts/188_c1_outside_D.md) | 外点仍需 O2 |
-| $c=2$ forced-plane；16/21 全 $q$ 不可行（$\mathsf P_{\rm ind}$）| M2 | [184](../workspace/augmentation_family/attempts/184_q4_excluded.md)、[185](../workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md) | 低 $c$ 分类 |
-| 四层求解器 | M2 | [180](../workspace/augmentation_family/attempts/180_uniform_stratum_solver.md) | 实例判定 |
-| 一般 $c$ 分量界（不变 + $B_{u,v}$）| M2 | [149](../workspace/augmentation_family/attempts/149_general_c_component_bound.md)、[171](../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) | 结构 |
-| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ 不可行 | M2 | [205](../workspace/augmentation_family/attempts/205_AinvK0_impossible.md) | 排除整条 gadget 路线 |
-| 局部泄漏：只给 $A(V)\subseteq V$ | M2/M3 | [210](../workspace/augmentation_family/attempts/210_local_leakage_correction.md) | seed 10 反例 |
-| 10 维变量核族 | M2（精确验证）| [228](../workspace/augmentation_family/attempts/228_68_69_verdict.md)、`c228` | 变量核存在 |
-| 一致谱引理（单位子式）| M2 | [215](../workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md) | $(5b)$ 的 uniform 证书 |
-| 固定核 + 提升方向族 | M2 | [224](../workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md) | 但参数是开条件（225）|
-| $q=2$ 完整 $(5a)$ 二分：$u\ne0$ 线性、$u=0$ 行列式 | M2 | [240](../workspace/augmentation_family/attempts/240_full_5a_q2_structure.md) | 当前门设计的正确起点 |
-| Lean 内核（pair-lift、不变子空间特征向量、B.4 等）| L4/L3 | [tools/lean/STATEMENT_MAP.md](../tools/lean/STATEMENT_MAP.md) | 已验证的内核 |
+| 刻画/阶谱（文献）| M4（外部）| [docs/07](../../docs/07_literature_review.md) | 不再重证；$q1$ 只剩复杂度 |
+| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | [proof/dec_q_existsR](../../proof/dec_q_existsR/README.md) | 上界定位 |
+| 块判据（坏 $\iff$ 部分特征向量）| M3 | [B.24](../../proof/B.24/README.md) | 所有低 $c$ 分析的基础 |
+| 闭性 + generic gcd | M3 | [B.24](../../proof/B.24/README.md)、[B.8](../../proof/B.8/README.md) | 分量/好点判定 |
+| $c=0$ 不可能 | M2/M3 | [attempts/186](../../workspace/augmentation_family/attempts/186_61_verdict_implementation.md) | 低 $c$ 分类 |
+| $c=1$：$W_L\subseteq D$ 不可行 | M2 | [182](../../workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md)、[183](../../workspace/augmentation_family/attempts/183_c1_eigenlines.md) | 低 $c$ 分类 |
+| $c=1$：$W_L\not\subseteq D$ 可容许真空 | M2 | [188](../../workspace/augmentation_family/attempts/188_c1_outside_D.md) | 外点仍需 O2 |
+| $c=2$ forced-plane；16/21 全 $q$ 不可行（$\mathsf P_{\rm ind}$）| M2 | [184](../../workspace/augmentation_family/attempts/184_q4_excluded.md)、[185](../../workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md) | 低 $c$ 分类 |
+| 四层求解器 | M2 | [180](../../workspace/augmentation_family/attempts/180_uniform_stratum_solver.md) | 实例判定 |
+| 一般 $c$ 分量界（不变 + $B_{u,v}$）| M2 | [149](../../workspace/augmentation_family/attempts/149_general_c_component_bound.md)、[171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) | 结构 |
+| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ 不可行 | M2 | [205](../../workspace/augmentation_family/attempts/205_AinvK0_impossible.md) | 排除整条 gadget 路线 |
+| 局部泄漏：只给 $A(V)\subseteq V$ | M2/M3 | [210](../../workspace/augmentation_family/attempts/210_local_leakage_correction.md) | seed 10 反例 |
+| 10 维变量核族 | M2（精确验证）| [228](../../workspace/augmentation_family/attempts/228_68_69_verdict.md)、`c228` | 变量核存在 |
+| 一致谱引理（单位子式）| M2 | [215](../../workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md) | $(5b)$ 的 uniform 证书 |
+| 固定核 + 提升方向族 | M2 | [224](../../workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md) | 但参数是开条件（225）|
+| $q=2$ 完整 $(5a)$ 二分：$u\ne0$ 线性、$u=0$ 行列式 | M2 | [240](../../workspace/augmentation_family/attempts/240_full_5a_q2_structure.md) | 当前门设计的正确起点 |
+| Lean 内核（pair-lift、不变子空间特征向量、B.4 等）| L4/L3 | [tools/lean/STATEMENT_MAP.md](../../tools/lean/STATEMENT_MAP.md) | 已验证的内核 |
 
 ---
 
@@ -41,14 +41,14 @@ $q1$ 仍开放。文献（Fernando 2026）已解决刻画、存在性、阶谱�
 
 | 结论 | 状态 | 原因 | 记录 |
 |---|---|---|---|
-| $\omega=2,q=3$ 固定 $L_0$ 变量核不可能（217）| **撤回** | 专家 10 维族反例 | [R22](../proof/refuted/README.md)、[228](../workspace/augmentation_family/attempts/228_68_69_verdict.md) |
-| reduced $\det M=ad-bc$ 是观测器门（234/237/71）| **撤回** | 漏 $L_0A$ 行；完整 $(5a)$ 下实例无可行 $L$ | [R23](../proof/refuted/README.md)、[239](../workspace/augmentation_family/attempts/239_72_missing_L0A.md) |
+| $\omega=2,q=3$ 固定 $L_0$ 变量核不可能（217）| **撤回** | 专家 10 维族反例 | [R22](../../proof/refuted/README.md)、[228](../../workspace/augmentation_family/attempts/228_68_69_verdict.md) |
+| reduced $\det M=ad-bc$ 是观测器门（234/237/71）| **撤回** | 漏 $L_0A$ 行；完整 $(5a)$ 下实例无可行 $L$ | [R23](../../proof/refuted/README.md)、[239](../../workspace/augmentation_family/attempts/239_72_missing_L0A.md) |
 | 边界见证 $(0,0,1,1,0)$ | **撤回** | 完整 $(5a)$ 下秩 5≠4 | 239 |
-| no-drop 不能编码秩一（233）| **未决**（不是被推翻）| 234 的否证无效 | [233](../workspace/augmentation_family/attempts/233_no_drop_obstruction.md) 顶部注 |
+| no-drop 不能编码秩一（233）| **未决**（不是被推翻）| 234 的否证无效 | [233](../../workspace/augmentation_family/attempts/233_no_drop_obstruction.md) 顶部注 |
 | $q_{\min}=4$（$n=5$ 约束例）| 撤回 | $q_{\min}=2$；层≠阶 | §1 历史 |
-| “可对角化 $\Rightarrow$ 铅笔好” | 更正 | 特征空间单射 | [191](../workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) |
+| “可对角化 $\Rightarrow$ 铅笔好” | 更正 | 特征空间单射 | [191](../../workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) |
 | 局部泄漏 $\Rightarrow$ 不可行 | 更正 | 只给 $A(V)\subseteq V$；seed 10 | 210 |
-| 65/213 “模板不一致” | 更正（模板成立）| $LAN$ 列/行作用混淆 | [214](../workspace/augmentation_family/attempts/214_66_verdict_template_valid.md) |
+| 65/213 “模板不一致” | 更正（模板成立）| $LAN$ 列/行作用混淆 | [214](../../workspace/augmentation_family/attempts/214_66_verdict_template_valid.md) |
 
 ---
 
@@ -126,7 +126,9 @@ B（ARM/static output feedback 归约）并行调查。不要单押 rank-4 门�
 **归约源排序**：ARM(3) 最接近；static output feedback 次之；一般算术电路/oriented matroid/polynomial matrix completion 再次。
 
 **被忽略方向**：可行集的代数几何（维数/分量/奇异/generic/universality）、描述复杂度（NP？更小的类？）、
-实 vs 复、$\mathsf P_{m ind}$ vs $\mathsf P_{m full}$、decision vs synthesis。
+实 vs 复、$\mathsf P_{
+m ind}$ vs $\mathsf P_{
+m full}$、decision vs synthesis。
 
 **判断**：最可能“中间/参数化”（固定 $c$ 可解、整体困难）；不排除 ∃R-完全。
 三种情景：A ∃R-完全；B FPT 但整体难；C 更小代数类。

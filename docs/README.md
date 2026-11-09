@@ -13,16 +13,20 @@
 | 文件 | 内容 | 等级 |
 |---|---|---|
 | [00_problem.md](00_problem.md) | 问题、$(5a)/(5b)$、已确认的等价形式、与文献的对应 | 定义 / 已证 |
-| [01_notation.md](01_notation.md) | 全部记号 | 定义 |
+| [01_notation.md](01_notation.md) | 全部记号 + 术语表（原 06_glossary 已合并） | 定义 |
 | [02_theorems_proven.md](02_theorems_proven.md) | 已证命题索引（含证明与等级） | 已证 / Lean |
-| [03_theorems_cited.md](03_theorems_cited.md) | 引用的文献定理（7 条） | 引用 |
+| [03_theorems_cited.md](03_theorems_cited.md) | 引用的文献定理 | 引用 |
 | [04_structure.md](04_structure.md) | 主分解、算术侧（$P$）、已证的层结论、与 $q1$ 的关系 | 已证 |
-| [05_open_questions.md](05_open_questions.md) | 9 个开放问题（Q1 主问题；Q9 当前主线） | 开放 |
-| [06_glossary.md](06_glossary.md) | 术语表 | 定义 |
-| [08_results.md](08_results.md) | **结果汇总**（按叙述组织：两个机制 + 精确判据 + 反例 + 不作声称）| 已证 / 验证 / 引用 |
-| [09_work_inventory.md](09_work_inventory.md) | **工作清单**（做过什么、成功/失败、别再重复）| 索引 |
-| [10_project_arc.md](10_project_arc.md) | **项目叙事**：三次换坐标、归约链、关键证明指针、错误与更正 | 叙事 / 索引 |
+| [05_open_questions.md](05_open_questions.md) | 开放问题（Q1 主问题；后续主线） | 开放 |
+| [07_literature_review.md](07_literature_review.md) | 研究进展综述（文献面；不含本项目新结论） | 文献 |
+| [08_results.md](08_results.md) | 结果汇总（按叙述组织；只收仍成立的陈述） | 已证 / 验证 / 引用 |
 
+**docs/ 的定位**：只放**可靠成果**（定义、已证命题、引用定理、开放问题、文献综述），
+合起来就是论文骨架；按文件分块只是为了相对独立地维护。
+
+**不在本目录的**：管理/总览文档在 `workspace/project_management/`（工作清单 09、项目叙事 10、
+资产盘点/路线 11）；经验数据、被推翻命题、尝试记录、Python 复核分别见
+`workspace/`、`proof/refuted/`、`workspace/*/attempts/`、`proof/<claim>/verify.py`。
 **不在本目录的**：经验数据（在 `workspace/q1_false/notes_data_shapes.md`）、
 被推翻的命题（在 `proof/refuted/`）、尝试记录（在 `workspace/*/attempts/`）、
 Python 复核（在 `proof/<claim>/verify.py`）。

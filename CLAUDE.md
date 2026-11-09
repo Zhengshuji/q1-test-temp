@@ -141,7 +141,7 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 ## 5. 文档规范
 
 ### 5.1 `docs/`（严谨内容）
-`00_problem` 问题与等价形式 · `01_notation` 记号 · `02_theorems_proven` 已证命题 · `03_theorems_cited` 引用定理 · `04_structure` 结构 · `05_open_questions` 开放问题 · `06_glossary` 术语 · `07_literature_review` **文献综述**（文献面进展，按用户要求放这里；不含本项目新结论）。
+`00_problem` 问题与等价形式 · `01_notation` 记号 + 术语表 · `02_theorems_proven` 已证命题 · `03_theorems_cited` 引用定理 · `04_structure` 结构 · `05_open_questions` 开放问题 · `07_literature_review` **文献综述** · `08_results` 结果汇总。管理/总览文档在 `workspace/project_management/`。
 每条命题：**陈述 → 证明（或指针）→ 等级 → 位置**。经验数据、python 复核、未证等价**都不放这里**。
 
 ### 5.2 `proof/<claim>/`

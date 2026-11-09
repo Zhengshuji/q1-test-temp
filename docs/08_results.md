@@ -226,5 +226,5 @@ $$\mathscr I=\{([x],[z],\lambda):x\in V,\ z\in K,\ (\lambda I-A)x\in\operatornam
 
 * 命题索引：[02_theorems_proven.md](02_theorems_proven.md)；引用定理：[03_theorems_cited.md](03_theorems_cited.md)
 * 开放问题：[05_open_questions.md](05_open_questions.md)
-* 工作清单（做过什么、别再重复）：[09_work_inventory.md](09_work_inventory.md)
+* 工作清单（做过什么、别再重复）：[09_work_inventory.md](../workspace/project_management/09_work_inventory.md)
 * 对外短 note 草稿：`workspace/paper_draft/00_note_draft.md`

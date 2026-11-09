@@ -115,7 +115,7 @@ C5 存在实/复可行性重合的结构条件。
 ## 相关文件
 
 * [73 答复](../../for_expert/archive/73_inventory_and_route-answer.md)
-* [docs/11](../../../docs/11_usable_and_route.md)
+* [docs/11](../../../workspace/project_management/11_usable_and_route.md)
 * [attempts/240](240_full_5a_q2_structure.md)
 
 ## 状态
