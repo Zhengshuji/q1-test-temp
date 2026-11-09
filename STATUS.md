@@ -1,3 +1,5 @@
+> **项目叙事文档**：[workspace/project_management/10_project_arc.md](workspace/project_management/10_project_arc.md)（定期维护；含论文框架与成果/撤回表）。
+>
 # 项目现状（一页纸）
 
 > # §0 当前状态（2026-11-09）
