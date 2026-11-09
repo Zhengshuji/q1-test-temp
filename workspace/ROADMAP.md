@@ -186,6 +186,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **67 号裁决**（[attempts/215](augmentation_family/attempts/215_67_verdict_uniform_spectral.md)）：一致谱=过滤链+单位子式；剩余实现；
    **单门正规形**（[attempts/216](augmentation_family/attempts/216_single_gate_normal_form.md)）：$H=C_0[h_0;g(X)]$；
    **单门下界**（[attempts/217](augmentation_family/attempts/217_single_gate_q_lower_bound.md)）：$q\ge\omega+2$；
+   **$\omega=3$ 架构**（[attempts/218](augmentation_family/attempts/218_single_gate_omega3_architecture.md)）：移位 $A$ 失败；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。
