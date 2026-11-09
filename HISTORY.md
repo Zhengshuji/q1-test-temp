@@ -229,6 +229,8 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 
 **移动端口（310）**：$W\ni v_x=e2+x e3$ ⇒ $e3\in W$；固定 $E_2\subset\operatorname{span}(e1,e3)$ 被 $W$ 包含（交二维），带外方向则交线固定；移动端口需 $E_2$ 依赖 $x$，固定数据给不出。
 
+**82 号裁决（314）**：两条算法均获认可；固定 $q$ 用 $G=FX$（变量 $2q\omega$，次数 1）；FPT 补 $r=0$ 的 polynomial left-inverse 分支；硬度暂停局部 gate。
+
 **固定 $\kappa_{\rm obs}$ FPT 骨架（313）**：压缩参数化 $\kappa=rd_0$；Gram $(5a)$；Bezout 次数；$B^{\mathsf T}Bx=e_0$ 索引；Cauchy–Binet；变量 $\kappa+2\omega+1$，$q$ 只进多项式。c313 精确验证索引。
 
 **固定 $q$ 骨架（312）**：$H=XB$、$B_J=I$、$H_A=FXB$；自由行 $D$-约束对 $B$ 线性；秩一致性消去 $B$；$(5b)$ 只依赖 $F,X$；变量 $O(q^2)$，固定 $q\in P$（XP，$L^{O(q^2)}$）。c311/c312 精确验证。

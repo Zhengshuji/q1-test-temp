@@ -42,7 +42,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 固定 $x$：固定行线性/自由行见证 | M2 分析 | [301](workspace/augmentation_family/attempts/301_fixed_x_barrier.md) |
 | 固定 $\kappa_{\rm obs}$ 的 Gram FPT | M2（待写细）| [277](workspace/augmentation_family/attempts/277_gram_fpt.md)、[278](workspace/augmentation_family/attempts/278_gram_certificate_instance.md) |
 | 固定 $(q,c)$ 的有界维算法 | M2 | 247、261 |
-| **固定 $q$ 多项式算法**：$H=XB$ + 秩一致性 | M2 骨架 + 精确验证 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md) |
+| **固定 $q$ 多项式算法**：$H=XB$ + 秩一致性 | M2 骨架 + 精确验证（82 认可，$G=FX$）| [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md) |
 
 
 > **可靠性说明**：表中的“精确验证/PASS”只表示脚本对**所示矩阵**做了精确秩/gcd 检查，
@@ -108,7 +108,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
-0. **82 号送审件**：[workspace/for_expert/82_two_algorithms.md](workspace/for_expert/82_two_algorithms.md)（两条算法，七问）。
+0. **82 号送审件**：[workspace/for_expert/archive/82_two_algorithms.md](workspace/for_expert/archive/82_two_algorithms.md)（两条算法，七问）。
 
 > **81 号裁决（路线）**：主线 = 固定 $\kappa_{\rm obs}$ FPT；第二 = 固定 $q$ 的 $H=XB$ + 秩一致性算法；硬度退为次要的全局 $\mathcal T$-约束方向。
 

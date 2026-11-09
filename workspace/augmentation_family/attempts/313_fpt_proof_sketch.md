@@ -1,3 +1,5 @@
+> **314 补（82 号）**：$r=0$ 需单独处理（$\kappa_{\rm obs}=0$ 但 $q,k,\omega$ 可任意大）：直接判 $(5a)$，再用 $Q(\lambda)=\lambda X-G$ 的 polynomial left inverse 判 $(5b)$；$k=0$、$\omega=0$ 同样直接判。
+
 # 固定 $\\kappa_{\\rm obs}$ 的 FPT：完整引理链
 
 > 2026-11-10。81 号把 Gram 证书定为最强算法主线。本文件把它写成与 312 平行的引理链：
