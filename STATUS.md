@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **221 变量核族**：168 实例上 $V_t=\operatorname{span}\{e_4,e_5+t e_6\}$ 只有 $t=0$ 可行；猜想“可行核离散”（未证）。
 > **220 模板扰动**：第二行 $e_2^*+t e_3^*$；$t=0$ 可行，$t=\pm1,2$ 时 $(5b)$ 失败；变量核在模板附近脆弱。
 > **219 零列障碍**：$A(W)\subseteq S$ ⇒ $D$ 的 $v$ 列 0（$\lambda=0$ 掉秩）；$h_A(v)$ 含 $v$ ⇒ 特征值；变量需 2 步链 ⇒ 候选 $\omega\ge4$。
 > **218 $\omega=3$ 架构**：$n=7,p=1,k=5,q=4$；移位 $A$ 下 $h_A(v)\in R$ 强制 $v$ 固定 ⇒ 需 $A$ 在变量商空间上非平凡。
