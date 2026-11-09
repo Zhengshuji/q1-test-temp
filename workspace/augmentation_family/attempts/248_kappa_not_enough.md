@@ -78,6 +78,7 @@ docs/05 Q10 已把这一点列为开放问题。
 * [attempts/247](247_fixed_qc_tractable.md)
 * [attempts/246](246_74_verdict.md)
 * [docs/05 Q10](../../../docs/05_open_questions.md)
+* `tools/verification/c248_kappa_check.py`（90 个随机实例 PASS）
 
 ## 状态
 
