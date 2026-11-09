@@ -190,6 +190,7 @@ $$\boxed{q1:\ \exists\Theta\ (\text{图卡}\times\text{半代数})\ \text{的判
    **零列障碍**（[attempts/219](augmentation_family/attempts/219_single_gate_zero_column.md)）：候选 $\omega\ge4$；
    **模板扰动**（[attempts/220](augmentation_family/attempts/220_template_perturbation_failure.md)）：$t\ne0$ 失败；
    **变量核族**（[attempts/221](augmentation_family/attempts/221_variable_kernel_family_test.md)）：离散性猜想；
+   **168 族符号判据**（[attempts/222](augmentation_family/attempts/222_168_family_symbolic.md)）：只有 $t=0$；
    定理骨架（[attempts/105](augmentation_family/attempts/105_projective_constrained_theorem.md)）；
    **写实版**（[attempts/107](augmentation_family/attempts/107_projective_constrained_theorem_v2.md)）——
    四步（分层 / 闭性 / 二分 / gcd）+ $k=3,\omega=2,q=3$ 显式分层（$q\ne0$ / $q=0,p\ne0$ / $q=0,p=0$）。

@@ -255,6 +255,7 @@
 | WP2-239 | 单门实现（四）：$A(W)\subseteq S$ 的零列障碍；候选 $\omega\ge4$ | [workspace/augmentation_family/attempts/219_single_gate_zero_column.md](workspace/augmentation_family/attempts/219_single_gate_zero_column.md) | 进行中（M2 障碍）| $h_A(v)\in S$ ⇒ $D$ 的 $v$ 列为 0 ⇒ $\lambda=0$ 掉秩；$h_A(v)$ 含 $v$ ⇒ 特征值；变量部分需 ≥2 步链 ⇒ 候选 $\omega\ge4$ |
 | WP2-240 | 单门实现（五）：模板单参数变形在 $t\ne0$ 处失败 | [workspace/augmentation_family/attempts/220_template_perturbation_failure.md](workspace/augmentation_family/attempts/220_template_perturbation_failure.md) | 完成（精确验证 4 点）| 第二行 $e_2^*+t e_3^*$：$t=0$ 可行；$t=\pm1,2$ 时 $(5a)$ 成立、$(5b)$ 失败；变量核在模板附近脆弱 |
 | WP2-241 | 单门实现（六）：$\dim W_L=3$ 的变量核族也脆弱 | [workspace/augmentation_family/attempts/221_variable_kernel_family_test.md](workspace/augmentation_family/attempts/221_variable_kernel_family_test.md) | 完成（精确验证 4 点）| 168 实例上 $V_t=\operatorname{span}\{e_4,e_5+t e_6\}$：$t=0$ 可行，$t=\pm1,2$ 失败（法秩 5 ≠ 4）；求解器采样未见连续族；猜想“可行核离散” |
+| WP2-242 | 单门实现（七）：168 实例 $V_t$ 族的符号判据（只有 $t=0$）| [workspace/augmentation_family/attempts/222_168_family_symbolic.md](workspace/augmentation_family/attempts/222_168_family_symbolic.md) | 完成（符号 + sympy）| $\mathcal L_{V_t}=\operatorname{span}\{e_1,e_3,-2e_2-t e_5+e_6\}$；子式 $-t(\lambda-1)^2,(\lambda-1)(\lambda-3),0$；$t\ne0$ 时 $\gcd=\lambda-1$（坏），$t=0$ 时 $\gcd=1$；该族上可行集为孤立点 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
