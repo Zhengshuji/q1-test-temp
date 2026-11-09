@@ -252,6 +252,7 @@
 | WP2-236 | 单门实现（一）：固定 $L_0$ 的正规形 $H=C_0[h_0;g(X)]$ | [workspace/augmentation_family/attempts/216_single_gate_normal_form.md](workspace/augmentation_family/attempts/216_single_gate_normal_form.md) | 进行中（M2 结构）| 专家图卡 $H=[I\ -X]$ 与固定 $L_0$ 冲突；正规形 $H=C_0[h_0;g(X)]$：像固定、首行固定、变量在 $g(X)$；实现层待解 $l_iAN=D H_i$，$z=xy$ 未编码 |
 | WP2-237 | 单门实现（二）：$q=\omega+1$ 不足，需 $q\ge\omega+2$ | [workspace/augmentation_family/attempts/217_single_gate_q_lower_bound.md](workspace/augmentation_family/attempts/217_single_gate_q_lower_bound.md) | 完成（M2 否定）| 固定 $h_0$、变量 $g(X)$：$h_{A,0}\in\cap_X\operatorname{span}\{h_0,g(X)\}=\operatorname{span}\{h_0\}$ ⇒ $h_{A,0}=\lambda_0h_0$ ⇒ $P(\lambda_0)$ 首行 0 ⇒ 不可行；故 $q\ge\omega+2=4$ |
 | WP2-238 | 单门实现（三）：$\omega=3,q=4$ 架构；移位 $A$ 的失败 | [workspace/augmentation_family/attempts/218_single_gate_omega3_architecture.md](workspace/augmentation_family/attempts/218_single_gate_omega3_architecture.md) | 进行中（M2）| $n=7,p=1,k=5,\omega=3,q=4$；$A$ 移位链，$h_A(v)=s e_1+\alpha e_4+\beta e_5$；$h_A(v)\in\operatorname{span}\{e_1,e_2,v\}$ 强制 $v$ 固定 ⇒ 移位 $A$ 不行；需 $A$ 在变量商空间上非平凡 |
+| WP2-239 | 单门实现（四）：$A(W)\subseteq S$ 的零列障碍；候选 $\omega\ge4$ | [workspace/augmentation_family/attempts/219_single_gate_zero_column.md](workspace/augmentation_family/attempts/219_single_gate_zero_column.md) | 进行中（M2 障碍）| $h_A(v)\in S$ ⇒ $D$ 的 $v$ 列为 0 ⇒ $\lambda=0$ 掉秩；$h_A(v)$ 含 $v$ ⇒ 特征值；变量部分需 ≥2 步链 ⇒ 候选 $\omega\ge4$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
