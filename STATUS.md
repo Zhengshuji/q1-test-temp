@@ -108,6 +108,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
+0. **82 号送审件**：[workspace/for_expert/82_two_algorithms.md](workspace/for_expert/82_two_algorithms.md)（两条算法，七问）。
+
 > **81 号裁决（路线）**：主线 = 固定 $\kappa_{\rm obs}$ FPT；第二 = 固定 $q$ 的 $H=XB$ + 秩一致性算法；硬度退为次要的全局 $\mathcal T$-约束方向。
 
 0. **81 号送审件**：[workspace/for_expert/archive/81_wiring_and_routes.md](workspace/for_expert/archive/81_wiring_and_routes.md)（wiring 障碍 + 其他路线，七问）。
