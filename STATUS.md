@@ -27,8 +27,8 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 低 $c$ 分类与四层求解器 | M2/M3 | 180–185 |
 | 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | [288](workspace/augmentation_family/attempts/288_lift_rank_bound.md) |
 | **$2\times1$ 非零 gadget 完整实现**：$(5b)\iff f\ne0$ | M2 + 精确验证 | [296](workspace/augmentation_family/attempts/296_nonzero_gadget_observer.md) |
-| **完整乘法门**：$(5a)\iff z=xy$，$(5b)\iff\beta\ne0$ | M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
-| **输入非零门**：$(5b)\iff x\ne0$ | M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
+| 乘法门：full-observer realization，**非 sound** | M3 + 精确验证（soundness 反例）| [306](workspace/augmentation_family/attempts/306_80_soundness_correction.md) |
+| **输入非零门**：$(5b)\iff x\ne0$（sound）| M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
 | 非零 gadget 直和：$(5b)\iff f_1\ne0\wedge f_2\ne0$ | M2 + 精确验证 | [297](workspace/augmentation_family/attempts/297_direct_sum_gadgets.md) |
 | 共享参数直和：只是复制 | M2 + 精确验证 | [298](workspace/augmentation_family/attempts/298_shared_parameter.md) |
 | wiring 判据：$AN_j=N_l$ ⇒ $H_{A,j}=H_l$ | M2 + 精确验证 | [304](workspace/augmentation_family/attempts/304_wiring_column_overlap.md) |
@@ -69,7 +69,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 - 296 只给“$f\ne0$”；乘法还需要“$z=xy$”的等式，由 $(5a)$ 提供。
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
 - 已完成直和（297）、混合块（299）、共享 $x$ 双输出（300）；等式关系可共享 $x$，但变量仍是见证变量。
-- 303：79 号给出完整乘法门与输入非零门；$3k$ 通用提升；块对角直和**不 sound**（交叉 $R$）。
+- 306：303 乘法门只是 realization，不是 sound gadget（$R=0$ 反例）；296/303C sound；297/299/300 需 soundness。
+- 80 号：wiring 不是行复制问题；射影线 + 全局 incidence realization 是方向。
 - 剩余：全局 wiring/equality。304 给出列重合判据；305 发现串联障碍：输出 $z$ 与输入 $y$ 同行，复制整行会破坏乘法；需 copy/format gadget。
 - 状态：探索；没有归约，也没有 no-go。
 
@@ -102,7 +103,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
-0. **80 号送审件**：[workspace/for_expert/80_wiring_copy_gadget.md](workspace/for_expert/80_wiring_copy_gadget.md)（wiring/copy gadget，五问）。
+0. **80 号送审件**：[workspace/for_expert/archive/80_wiring_copy_gadget.md](workspace/for_expert/archive/80_wiring_copy_gadget.md)（wiring/copy gadget，五问）。
 
 0. **79 号已发出/待发**：见 [workspace/for_expert/archive/79_gadget_composition.md](workspace/for_expert/archive/79_gadget_composition.md)。
 
