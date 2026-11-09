@@ -134,6 +134,28 @@ $\\square$
 * 两个可复用的 Gram 引理；
 * 明确 $q$ 只进多项式计算。
 
+## 补充：复数据、$\omega=0$、比特复杂度
+
+**复数据**：把 $\mathbb C$ 变量拆成实/虚部；Gram 用 Hermitian $H^*H$；$x$ 拆实/虚。
+若只要求实 $L$，这一步必要；若允许复 $L$，可直接对 Hermitian 形式做实 QE。
+
+**$\omega=0$**：$\operatorname{rank}H=0$ ⇒ $H=0$；$(5a)$ 给 $H_A=0$；$(5b)$ 对 $P=0$ 自动。
+所以条件是线性方程 $LN=0$、$LAN=0$，可直接线性判定。
+
+**比特复杂度骨架**：
+- $K(\lambda,\mu)$ 的每项是 $\omega\times\omega$ 多项式矩阵的行列式，次数 $\le2\omega$；
+  无分式消元计算，每个 $\operatorname{poly}(\omega)$ 次算术；
+- $K$ 有 $\binom{k}{\omega}\le2^{\kappa}$ 项，$P$ 条目来自 $q$ 行，计算量
+  $$f(\kappa_{\rm obs})\operatorname{poly}(q,\mathcal L);$$
+- $B^{\mathsf T}B$ 的条目是 $K$ 的系数，规模 $2\omega$；
+- 系数在 $\mathbb Q$ 上精确，比特长 $\operatorname{poly}(\mathcal L,f(\kappa))$；
+- 实 QE 的标准比特复杂度给最终 FPT（显式常数未写）。
+
+**实例支持**：`c278_gram_certificate.py` 在 244 上精确验证 $e_0\in\operatorname{row}B$、
+$B^{\mathsf T}Bx=e_0$、Cauchy–Binet、$e_2(G_H)=55>0$、$e_3(G_S)=0$，以及扰动后 $e_3>0$。
+
+**与 261/262 的关系**：本节修复了 261/262 中 $q$ 不受控的漏洞；261/262 只保留为固定 $(q,c)$ 版本。
+
 ## 相关文件
 
 * [attempts/276](276_77_audit_corrections.md)
