@@ -107,6 +107,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
+0. **81 号送审件**：[workspace/for_expert/81_wiring_and_routes.md](workspace/for_expert/81_wiring_and_routes.md)（wiring 障碍 + 其他路线，七问）。
+
 0. **80 号送审件**：[workspace/for_expert/archive/80_wiring_copy_gadget.md](workspace/for_expert/archive/80_wiring_copy_gadget.md)（wiring/copy gadget，五问）。
 
 0. **79 号已发出/待发**：见 [workspace/for_expert/archive/79_gadget_composition.md](workspace/for_expert/archive/79_gadget_composition.md)。
