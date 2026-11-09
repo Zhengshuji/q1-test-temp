@@ -375,3 +375,27 @@ $\deg Y\le2\omega-2$（专家 54 号 §5.5）。
 * **硬度**：没有保持共享 $R$ 结构的归约；暂不做。
 * 相关：determinantal rings（Bruns–Vetter）、degeneracy loci（Fulton Ch.14）、
   invariant-subspace varieties / quiver Grassmannians（Caldero–Reineke 2008）。
+
+---
+
+## Q10 · 固定 $(q,c)$ 与有效观测器维数（2026-11-09）
+
+**来源**：专家 74 号建议把 Liu 的“有效增益维数”类比到观测器，得到
+$$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
+
+**已得（M2 纸面，attempts/247）**：
+- 谱判据给出 $\omega\le q-1$，故 $k=\omega+c\le q-1+c$；
+- 固定 $(q,c)$ 时 $k$ 有界，压缩矩阵 $H,H_A$ 尺寸有界；
+- 自由行只通过 $RN,RAN$ 进入，$\kappa_{\rm obs}\le2rk$ 也有界；
+- 因此固定 $(q,c)$ 的可行性可化为常数维实代数问题，用实量词消去在多项式时间判定（理论算法）。
+
+**开放**：
+1. 固定 $c$ **单独**不够：244 的 $c=1,\kappa_{\rm obs}=10$；228 的 $c=2,\kappa_{\rm obs}=14$，且 $k$ 随 $n$ 增长。
+   需要 $q$ 或 $\kappa_{\rm obs}$ 作为额外参数。
+2. 固定 $\kappa_{\rm obs}$ 是否足以给出 XP？极大子式个数/公式规模可能随 $k$ 增长，需要结构化证书（Bezout/subresultant）。
+3. 实点 vs 复点、比特长、量词消去的实际复杂度。
+4. 与 Liu 的 $\kappa$ 的精确对应：观测器的 $\mathcal N_{\rm obs}$ 是否就是“不影响 $(H,H_A)$ 的方向”。
+
+**相关**：[attempts/247](../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)、
+[attempts/246](../workspace/augmentation_family/attempts/246_74_verdict.md)。
+

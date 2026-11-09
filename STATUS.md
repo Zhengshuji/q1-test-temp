@@ -27,7 +27,9 @@
 >
 > **74 号裁决（M3）**：$q=2$ 单行门确认关闭（但行列式构造不一般性关闭）；$(5b)\iff\operatorname{im}H\cap E_\lambda(F)=0$，必要 $\omega\le q-1$；$\kappa_{\rm obs}=r\operatorname{rank}[N,AN]$；固定 $c$ 不固定 $\kappa_{\rm obs}$（244:10, 228:14）。
 >
-> **下一步**：Experiment A（$\kappa_{\rm obs}$ 的精确归约/XP 定理）；结构论文立即开始；硬度侧优先 Liu 系数编码 + ARM gauge，耦合二平面并行。
+> **247 Experiment A**：$\omega\le q-1$ ⇒ $k\le q-1+c$；固定 $(q,c)$ 时压缩尺寸有界、$\kappa_{\rm obs}\le2rk$ 有界 ⇒ 常数维实代数，理论多项式；固定 $c$ 单独不够。
+>
+> **下一步**：固定 $\kappa_{\rm obs}$ 的 XP/结构化证书；$q=3$ 耦合二平面；Liu 系数编码；docs/05 Q10 已登记。
 >
 > ---
 > ## 历史记录（截至 2026-11-08；部分结论已被 210/214/228/237 更正）
