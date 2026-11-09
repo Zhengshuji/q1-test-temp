@@ -64,7 +64,7 @@ The \(a=0\) branches satisfy \((5a)(5b)\) but do not decode to \(z=xy\). For exa
 
 ## Part V-bis. What we tried for the branch
 
-- An anchored search for \(\det=d-bc\) (fixed \(1\)) over 600 random \(A\) found no example.
+- An anchored search for \(\det=d-bc\) (fixed \(1\)) over 600 random \(A\) (and 500 more with varied \(L_0,C\)) found no example.
 - Forcing \(a\ne0\) by \(p=3\) with \(\operatorname{rank}[C;L]=p+q\): in \(n=5\), this makes \([L;CA;C]\) full rank, so \((5a)\) becomes automatic and the gate disappears.
 - Hence the branch needs a larger dimension or a different anchor.
 

@@ -272,6 +272,7 @@
 | WP2-256 | (5a) 门（六）：显式乘法门 $\det=ad-bc$，$(5b)$ 自动 | [workspace/augmentation_family/attempts/234_explicit_gate.md](workspace/augmentation_family/attempts/234_explicit_gate.md) | 完成（精确验证 + 分支问题）| $n=5,p=1,q=2$、$C=e_5$、$L_0=e_1$、$L=[e_1;l]$；$\det M=ad-bc$，$(5a)\iff ad=bc$；chart $l=(1,x,y,z,0)$ 给 $z=xy$；$(5b)$ 的 gcd $=1$（对所有 $L$）；但 $a=0$ 分支是伪见证，soundness 未解决 |
 | WP2-257 | 71 号送审件：显式 (5a) 门与分支问题 | [workspace/for_expert/71_explicit_gate_branches.md](workspace/for_expert/71_explicit_gate_branches.md) | 完成（文档）| 报告显式门 $\det=ad-bc$、$(5b)$ 自动；$a=0$ 分支是伪见证；四问（锚定/第二固定行/消除分支/单门 soundness）|
 | WP2-258 | (5a) 门（七）：锚定搜索失败与分支消除的结构限制 | [workspace/augmentation_family/attempts/235_anchor_branch_search.md](workspace/augmentation_family/attempts/235_anchor_branch_search.md) | 完成（负结果）| 600 个 $A$ 无 $\det=d-bc$；$p=3$ 的 $\operatorname{rank}[C;L]=p+q$ 使 $[L;CA;C]$ 满秩、$(5a)$ 自动、门消失；需 $n\ge6$ 或新锚定 |
+| WP2-259 | (5a) 门（八）：500 例变化锚定搜索无果；$n=6$ 方案 | [workspace/augmentation_family/attempts/236_anchor_search_n6_plan.md](workspace/augmentation_family/attempts/236_anchor_search_n6_plan.md) | 完成（负结果 + 计划）| $L_0,C$ 变化 500 个 $A$ 仍无 $\det=d-bc$；$n=5$ 的 $p\le2$ 不强迫 $a$、$p=3$ 门消失；$n=6,p=3$ 可让补维只剩 $e_1$，待新搜索 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
