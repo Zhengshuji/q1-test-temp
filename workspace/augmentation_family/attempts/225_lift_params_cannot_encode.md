@@ -67,7 +67,7 @@ $H$ 固定、$H_A(s)$ 随 $s$ 变；对每个 $s\ne0$，存在 $D(s)$ 使 $H_A(s
 
 * [attempts/224](224_fixed_kernel_lift_family.md)
 * [attempts/216](216_single_gate_normal_form.md)–[222](222_168_family_symbolic.md)
-* [for_expert/68](../../for_expert/68_single_gate_barriers.md)（Q3 需相应修正）
+* [for_expert/68](../../for_expert/archive/68_single_gate_barriers.md)（Q3 需相应修正）
 
 ## 状态
 

@@ -258,3 +258,16 @@ $$\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}.$$
    一条**谱可行性的必要条件**。
 
 ---
+
+---
+
+## R22 · "$\omega=2$、$q=3$、固定 $L_0$ 时变量核不可能"（**错误**）
+
+**陈述**：若 $L_0$ 固定、$\omega=2$、$q=3$，则不存在变量核的可行族（attempt 217）。
+**推翻**：专家 68/69 答复给出 $n=10$、$p=3$、$q=3$ 的显式族
+$L(t)=[e_1;\ e_2+t e_3+e_8;\ e_1+e_2+t e_3+e_8+e_9+t e_{10}]$，
+固定 $A,C,L_0$，核 $V_t=\operatorname{span}\{-t e_2+e_3,\ e_4\}$ 随 $t$ 变，
+且对所有 $t$ 满足 $(5a)(5b)$ 与 $\mathsf P_{\rm ind}$。
+**证书**：[tools/verification/c228_omega2_family.py](../../tools/verification/c228_omega2_family.py)（精确有理，$t=0,1,2,-1,3$ 全过）。
+**崩点**：$h_{A,0}$ 为零行并不使 $3\times k$ 的秩 $2$ 铅笔掉秩——其余两行可以独立。
+**历史**：[attempts/217](../../workspace/augmentation_family/attempts/217_single_gate_q_lower_bound.md)、[attempts/228](../../workspace/augmentation_family/attempts/228_68_69_verdict.md)。
