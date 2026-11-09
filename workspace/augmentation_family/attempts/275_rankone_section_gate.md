@@ -1,3 +1,6 @@
+> **77 号审计更正**：$\det\pi(Y)=0$ 只给 $\operatorname{rank}H\le3$；要 rank 恰好 3 需 $\pi(Y)\ne0$。
+> chart $r_{11}=1$ 上非零自动；无限制等价应写 $\det=0$ 且 $\pi(Y)\ne0$。
+
 # rank-one 截面的落地门：$(5b)$ 的 $\\operatorname{rank}H=3$ 给出 $2\\times2$ 行列式
 
 > 2026-11-09。按 76 号建议研究 $\\mathcal V\\cap\\{\\operatorname{rank}\\le1\\}$。

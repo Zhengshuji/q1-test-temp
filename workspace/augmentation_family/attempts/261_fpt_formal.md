@@ -1,3 +1,6 @@
+> **77 号审计更正**：本证明没有控制 $q=r_0+r$（$r_0$ 可增长），$s=\binom{q}{\omega}\binom{k}{\omega}$ 随 $q$ 增长。
+> 固定 $\kappa_{\rm obs}$ 的 FPT 改由 [277](277_gram_fpt.md) 的 Gram 证书（变量 $\kappa+2\omega$）证明；本文只保留为固定 $(q,c)$ 版本。
+
 # 固定 $\\kappa_{\\rm obs}$ 的 FPT 定理（正式版）
 
 > 2026-11-09。把 260 的骨架写成正式定理，补上 $(5a)$ 的秩分支、$(5b)$ 的 Bezout 次数界、
