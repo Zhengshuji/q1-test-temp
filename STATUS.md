@@ -33,6 +33,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 共享参数直和：只是复制 | M2 + 精确验证 | [298](workspace/augmentation_family/attempts/298_shared_parameter.md) |
 | wiring 判据：$AN_j=N_l$ ⇒ $H_{A,j}=H_l$ | M2 + 精确验证 | [304](workspace/augmentation_family/attempts/304_wiring_column_overlap.md) |
 | 串联 wiring 障碍：输出/输入同行 | M2 分析 | [305](workspace/augmentation_family/attempts/305_wiring_obstruction.md) |
+| sound gate 三条义务；rank forcing 不足 | M2 分析 | [307](workspace/augmentation_family/attempts/307_soundness_obligations.md) |
 | 混合块：$(5a)$ 强制 $z=xy$，$(5b)$ 自动 | M2 + 精确验证 | [299](workspace/augmentation_family/attempts/299_mixed_gate.md) |
 | 共享 $x$ 的两个乘法关系 | M2 + 精确验证 | [300](workspace/augmentation_family/attempts/300_shared_x_two_outputs.md) |
 | 固定 $x$：固定行线性/自由行见证 | M2 分析 | [301](workspace/augmentation_family/attempts/301_fixed_x_barrier.md) |
@@ -70,7 +71,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
 - 已完成直和（297）、混合块（299）、共享 $x$ 双输出（300）；等式关系可共享 $x$，但变量仍是见证变量。
 - 306：303 乘法门只是 realization，不是 sound gadget（$R=0$ 反例）；296/303C sound；297/299/300 需 soundness。
-- 80 号：wiring 不是行复制问题；射影线 + 全局 incidence realization 是方向。
+- 306/307：303 乘法门缺 soundness；rank forcing 只能排除 $R=0$，不能强制解码；需 global incidence realization（C/S/R 三条义务）。
 - 剩余：全局 wiring/equality。304 给出列重合判据；305 发现串联障碍：输出 $z$ 与输入 $y$ 同行，复制整行会破坏乘法；需 copy/format gadget。
 - 状态：探索；没有归约，也没有 no-go。
 

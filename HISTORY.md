@@ -227,6 +227,8 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 
 **wiring 判据（304）**：若 $AN_j=N_l$，则对所有 $L$，$H_{A,j}=H_l$；这是 copy/wire 原语，但每 wire 使 $\operatorname{rank}[N\ AN]$ 至少降 1。
 
+**soundness 义务（307）**：sound q1 gate 需 C（completeness）、S（所有可行 $R$ 解码）、R（秩层强制）。固定 $H_{A,0}\notin\operatorname{row}H_0$ 可排除 $R=0$，但自由行可跳到满秩使 $(5a)$ 空条件；rank forcing 不足以强制乘法。
+
 **80 号审计（306）**：303 的乘法门只是 full-observer realization，不是 sound q1 gadget——$R=0$ 时 $(5a)(5b)$ 仍成立但不约束 $z=xy$。296 与 303 的输入非零门仍 sound；297 直和、299/300 压缩块需 soundness 分析。80 号给出跨行 shift 与射影线构造，但双门串联仍只在压缩层成立。
 
 **79 号裁决（303）**：$3k$ 维通用提升使 $[N\ AN]$ 行满秩 $2k$，任意压缩对可提升；完整乘法门 $(5a)\iff z=xy$、$(5b)\iff\beta\ne0$；输入非零门 $(5b)\iff x\ne0$。但块对角 $A,C$ 不强制 $R$ 块对角，297 的直和合取只对压缩矩阵成立；剩余目标是 wiring/equality。
