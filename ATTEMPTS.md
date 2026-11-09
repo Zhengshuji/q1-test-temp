@@ -257,6 +257,7 @@
 | WP2-241 | 单门实现（六）：$\dim W_L=3$ 的变量核族也脆弱 | [workspace/augmentation_family/attempts/221_variable_kernel_family_test.md](workspace/augmentation_family/attempts/221_variable_kernel_family_test.md) | 完成（精确验证 4 点）| 168 实例上 $V_t=\operatorname{span}\{e_4,e_5+t e_6\}$：$t=0$ 可行，$t=\pm1,2$ 失败（法秩 5 ≠ 4）；求解器采样未见连续族；猜想“可行核离散” |
 | WP2-242 | 单门实现（七）：168 实例 $V_t$ 族的符号判据（只有 $t=0$）| [workspace/augmentation_family/attempts/222_168_family_symbolic.md](workspace/augmentation_family/attempts/222_168_family_symbolic.md) | 完成（符号 + sympy）| $\mathcal L_{V_t}=\operatorname{span}\{e_1,e_3,-2e_2-t e_5+e_6\}$；子式 $-t(\lambda-1)^2,(\lambda-1)(\lambda-3),0$；$t\ne0$ 时 $\gcd=\lambda-1$（坏），$t=0$ 时 $\gcd=1$；该族上可行集为孤立点 |
 | WP2-243 | 单门实现（八）：$\operatorname{Gr}(2,3)$ 枚举的约定问题 | [workspace/augmentation_family/attempts/223_enumeration_convention_issue.md](workspace/augmentation_family/attempts/223_enumeration_convention_issue.md) | 完成（方法记录）| sympy 枚举 124 平面 0 好点，与 168 见证矛盾；原因：只取两行子式（漏第三行）、sympy 与 `linalg_q` 约定可能不同；枚举无效，需用 `check_candidate` 重做 |
+| WP2-244 | 68 号送审件：单门实现的结构障碍与请求 | [workspace/for_expert/68_single_gate_barriers.md](workspace/for_expert/68_single_gate_barriers.md) | 完成（文档）| 一致谱引理已解；固定 $L_0$ 正规形；$\omega=2,q=3$ 不可能；移位/$A(W)\subseteq S$ 障碍；$t\ne0$ 失败；五问（含固定核 + 变 $D(X)$ 的绕过）|
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
