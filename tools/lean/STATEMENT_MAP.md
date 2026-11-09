@@ -863,3 +863,16 @@
 
 - `pairLift_annihilator` —— $(V+AV)^\perp=V^\perp\cap(AV)^\perp$（即 $\mathcal L_V=(V+AV)^\perp$）。**出处**：[attempts/201](../../workspace/augmentation_family/attempts/201_pair_lift_theorem.md)。**意义**：pair-lift 定理的 Lean 内核。
 - `invariant_subspace_has_eigenvector` —— 代数闭域上有限维空间里，非零不变子空间含特征向量。**出处**：[attempts/205](../../workspace/augmentation_family/attempts/205_AinvK0_impossible.md)。**意义**：205 否定定理的关键一步。
+
+## B.24 谱维数上界（2026-11-09）
+
+- `pairMap` —— 配对映射 $x\mapsto(fx,gx)$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md) 与 74 号答复的 $\kappa_{\rm obs}$ 定义。**意义**：$\Delta R\mapsto(\Delta RN,\Delta RAN)$ 的抽象形式。
+- `pairMap_apply` —— `pairMap f g x = (f x, g x)`（定义展开）。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `ker_pairMap` —— $\ker(\text{pairMap }f g)=\ker f\cap\ker g$。**出处**：[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)；[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)。**意义**：不可见子空间 $\ker N\cap\ker(AN)$。
+- `finrank_ker_add_finrank_range` —— 秩-零化度加性形式。**出处**：标准线性代数；[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_eq_finrank_sub_finrank_range` —— 秩-零化度减法形式。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_pairMap` —— 配对映射的核维数 $=\dim E-\operatorname{rank}$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)、[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)。**意义**：每行核维数 $n-\operatorname{rank}[N,AN]$ 的 Lean 内核。
+- `finrank_ker_pairMap_add_finrank_range` —— 配对映射的加性秩-零化度。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_inf_add_finrank_range_pairMap` —— $\dim(\ker f\cap\ker g)+\operatorname{rank}(\text{pairMap})= \dim E$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `kappaObs` —— 定义 $\kappa_{\rm obs}=r\operatorname{rank}[N,AN]$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `kappaObs_def` / `kappaObs_eq_row_count` —— 定义展开。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。

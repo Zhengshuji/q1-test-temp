@@ -80,6 +80,9 @@ docs/05 Q10 已把这一点列为开放问题。
 * [docs/05 Q10](../../../docs/05_open_questions.md)
 * `tools/verification/c248_kappa_check.py`（90 个随机实例 PASS）
 
+
+**Lean 内核**：`tools/lean/MyProof/KappaObs.lean`（`finrank_ker_pairMap` 等，pairMap 的秩-零化度；`lake env lean` EXIT 0，axioms 仅 propext/choice/quot）。矩阵实例与“$r$ 行相乘”由纸面 + `c248_kappa_check.py`（90 例）覆盖。
+
 ## 状态
 
 * 修正：**[M2 纸面]**。

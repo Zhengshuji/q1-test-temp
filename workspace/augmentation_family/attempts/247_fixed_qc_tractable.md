@@ -85,6 +85,9 @@ $$\\operatorname{rank}\\begin{bmatrix}H_{A,0}+Y\\\\H_0+X\\end{bmatrix}=\\operato
 * `tools/verification/c247_fixed_qc.py`
 * [docs/05 Q9](../../../docs/05_open_questions.md)
 
+
+**Lean 内核**：`tools/lean/MyProof/KappaObs.lean`（`finrank_ker_pairMap` 等，pairMap 的秩-零化度；`lake env lean` EXIT 0，axioms 仅 propext/choice/quot）。矩阵实例与“$r$ 行相乘”由纸面 + `c248_kappa_check.py`（90 例）覆盖。
+
 ## 状态
 
 * 定理：**[M2 纸面]**。
