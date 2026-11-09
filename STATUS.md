@@ -102,6 +102,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
+0. **80 号送审件**：[workspace/for_expert/80_wiring_copy_gadget.md](workspace/for_expert/80_wiring_copy_gadget.md)（wiring/copy gadget，五问）。
+
 0. **79 号已发出/待发**：见 [workspace/for_expert/archive/79_gadget_composition.md](workspace/for_expert/archive/79_gadget_composition.md)。
 
 1. **写 277 的完整引理链**（1–2 轮），目标：固定 $\kappa_{\rm obs}$ 的 FPT 达到 M3。
