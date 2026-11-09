@@ -23,9 +23,9 @@
 >
 > **73 号裁决**：A（rank-4 门）+ C（固定 $c$）并行，D（结构论文）现在开始，B（ARM(3)）并行；rank-4 需 signature (2,2)+边界+完整 $L_0A$+组合定理；固定 $c$ 为主优先级；最可能“中间/参数化”。详见 [241](workspace/augmentation_family/attempts/241_73_verdict.md)、[workspace/project_management/11](workspace/project_management/11_usable_and_route.md)。
 >
-> **242 $n=5$ 不可能**：$u=0$ 时 $D$ 只依赖 3 变量 ⇒ rank≤3，$xy-zw$ 在 $n=5,q=2$ 不可能；最小 $n=6$，但 $(5a)$ 变成 $2\times3$ 秩一（三方程），候选 $D_{12}=l_1l_6-l_2l_3$ 的第三方程待处理。
+> **245 $q=2$ 门不可能（M2）**：$u=0$ 时 $\omega=2$ ⇒ $(5b)$ 必失败；$\omega\le1$ ⇒ $x=0$ 门平凡；$u\ne0$ ⇒ 线性。因此 $q=2$ 不能编码乘法。$q=3$ 能救 $(5b)$，但单行门被自由行吸收（244）。
 >
-> **下一步**：$n=6$ 的 $2\times3$ 秩一构造（第三方程自动/一致），再接 $(5b)$ 守卫与 soundness。
+> **下一步**：$q\ge3$ 的耦合门（让 $x_2$ 被 $x_1$ 强制），或 ARM(3) gauge/rank-forcing 架构；否则转固定 $c$ 与结构论文。
 >
 > ---
 > ## 历史记录（截至 2026-11-08；部分结论已被 210/214/228/237 更正）
