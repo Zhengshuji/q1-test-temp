@@ -1,3 +1,7 @@
+> **已修正（255/专家 75 号）**：$N$ 满列秩 ⇒ $\operatorname{rank}[N,AN]\ge k$ ⇒ $\kappa_{\rm obs}\ge rk$，
+> 所以固定 $\kappa_{\rm obs}$ **确实**控制 $k$。本文“$k$ 无界、κ_obs 不控制 k”的结论错误；
+> 正确版本见 [255](255_kappa_correction.md)。
+
 # $\\kappa_{\\rm obs}$ 单独是否足够？—— 行数有界但列数无界的障碍
 
 > 2026-11-09。对 247 的补充与修正：固定 $\\kappa_{\\rm obs}$ 确实把**自由参数**压到常数维，
