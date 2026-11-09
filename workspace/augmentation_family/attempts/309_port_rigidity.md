@@ -1,3 +1,6 @@
+> **311 更正（81 号）**：本引理只是**条件性**结果：当 $E_1\cap E_2$ 已是一条固定线、且 $\dim W$ 最小时成立。
+> 固定子空间一般**可以**有移动端口：$E_1=\operatorname{span}(e1,e2)$、$E_2=\operatorname{span}(e4,e5)$、$W_t=\operatorname{span}(e1,e2,e3,e4+t e5)$ 给 $W_t\cap E_2=\operatorname{span}(e4+t e5)$。
+
 # port rigidity：固定局部子空间会冻结 $W$，与乘法所需的变量行冲突
 
 > 2026-11-10。308 说 sound 与乘法表达力冲突。本文件给出一个具体的局部 incidence 引理，

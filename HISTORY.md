@@ -229,6 +229,8 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 
 **移动端口（310）**：$W\ni v_x=e2+x e3$ ⇒ $e3\in W$；固定 $E_2\subset\operatorname{span}(e1,e3)$ 被 $W$ 包含（交二维），带外方向则交线固定；移动端口需 $E_2$ 依赖 $x$，固定数据给不出。
 
+**81 号裁决（311）**：port rigidity 只是条件性 no-go（固定子空间可有移动端口）；303C 的正确量词是 $\exists R\iff x\ne0$；固定 $q$ 有新算法 $H=XB$ + 秩一致性消去；路线优先 FPT，固定 $q$ 第二，硬度次要。
+
 **port rigidity（309）**：$E_1=\operatorname{span}(e1,e2)$、$E_2=\operatorname{span}(e1,e3)$，若 $W\supseteq E_1$、$\dim W=3$、$W\cap E_2=\operatorname{span}(e1)$，则矛盾；固定局部子空间排除额外行但冻结 $W$，乘法需要移动端口。
 
 **soundness–表达力二分（308）**：$H_0$ 满秩 $k$ ⇒ $\operatorname{rank}H=k$、$\operatorname{im}H$ 固定、$(5a)$ 线性，sound 但无乘法；$H_0$ 不满秩 ⇒ 自由行可升秩，303/80 的 bypass 由此产生。sound + 乘法需要局部子空间交/global incidence。

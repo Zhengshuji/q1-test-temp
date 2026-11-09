@@ -1,3 +1,5 @@
+> **311 更正**：303C 的正确量词是 $\exists R:\ (5a)\wedge(5b)\iff x\ne0$；对**固定** $R$，$(5b)\iff xv\ne0$（$v=0$ 时失败）。
+
 > **306 更正**：303 B 只是 full-observer realization，不是 sound q1 gadget：$R=0$ 时 $(5a)(5b)$ 仍成立但不约束 $z=xy$。
 > 296 与 303 C 仍是 sound；303 B/297/299/300 需 soundness 分析。
 
