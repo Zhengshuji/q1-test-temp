@@ -31,6 +31,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | **输入非零门**：$(5b)\iff x\ne0$ | M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
 | 非零 gadget 直和：$(5b)\iff f_1\ne0\wedge f_2\ne0$ | M2 + 精确验证 | [297](workspace/augmentation_family/attempts/297_direct_sum_gadgets.md) |
 | 共享参数直和：只是复制 | M2 + 精确验证 | [298](workspace/augmentation_family/attempts/298_shared_parameter.md) |
+| wiring 判据：$AN_j=N_l$ ⇒ $H_{A,j}=H_l$ | M2 + 精确验证 | [304](workspace/augmentation_family/attempts/304_wiring_column_overlap.md) |
 | 混合块：$(5a)$ 强制 $z=xy$，$(5b)$ 自动 | M2 + 精确验证 | [299](workspace/augmentation_family/attempts/299_mixed_gate.md) |
 | 共享 $x$ 的两个乘法关系 | M2 + 精确验证 | [300](workspace/augmentation_family/attempts/300_shared_x_two_outputs.md) |
 | 固定 $x$：固定行线性/自由行见证 | M2 分析 | [301](workspace/augmentation_family/attempts/301_fixed_x_barrier.md) |
@@ -68,7 +69,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
 - 已完成直和（297）、混合块（299）、共享 $x$ 双输出（300）；等式关系可共享 $x$，但变量仍是见证变量。
 - 303：79 号给出完整乘法门与输入非零门；$3k$ 通用提升；块对角直和**不 sound**（交叉 $R$）。
-- 剩余：全局 wiring/equality。
+- 剩余：全局 wiring/equality。304 给出列重合判据，代价是提升秩每 wire 损失 1。
 - 状态：探索；没有归约，也没有 no-go。
 
 ### 方向 3（结构，低优先）：修补或替换 282 的 $\omega\le r$
