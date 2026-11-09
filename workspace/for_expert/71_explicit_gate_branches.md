@@ -62,6 +62,12 @@ The \(a=0\) branches satisfy \((5a)(5b)\) but do not decode to \(z=xy\). For exa
 
 **Question 4.** If the branches can be removed, does this one-gate instance give a sound reduction for one multiplication, and is the next step variable sharing/circuit composition?
 
+## Part V-bis. What we tried for the branch
+
+- An anchored search for \(\det=d-bc\) (fixed \(1\)) over 600 random \(A\) found no example.
+- Forcing \(a\ne0\) by \(p=3\) with \(\operatorname{rank}[C;L]=p+q\): in \(n=5\), this makes \([L;CA;C]\) full rank, so \((5a)\) becomes automatic and the gate disappears.
+- Hence the branch needs a larger dimension or a different anchor.
+
 ## Part VI. What is verified
 
 - \(\det M=ad-bc\): exact symbolic computation.
