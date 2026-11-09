@@ -66,7 +66,7 @@ $$\det M\in\{\pm(d-bc),\ \pm(e-bc),\ \pm(d-ac),\ \pm(e-ac)\}.$$
 
 * [attempts/234](234_explicit_gate.md)
 * [attempts/233](233_no_drop_obstruction.md)
-* [for_expert/71](../../for_expert/71_explicit_gate_branches.md)
+* [for_expert/71](../../for_expert/archive/71_explicit_gate_branches.md)
 
 ## 状态
 

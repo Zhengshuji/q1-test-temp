@@ -60,7 +60,7 @@ $C\in\{e_5,e_4,e_4+e_5,e_3+e_5\}$，随机 500 个 $A$，
 ## 相关文件
 
 * [attempts/234](234_explicit_gate.md)、[235](235_anchor_branch_search.md)
-* [for_expert/71](../../for_expert/71_explicit_gate_branches.md)
+* [for_expert/71](../../for_expert/archive/71_explicit_gate_branches.md)
 
 ## 状态
 
