@@ -394,7 +394,8 @@ $$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
    需要 $q$ 或 $\kappa_{\rm obs}$ 作为额外参数。
 2. 固定 $\kappa_{\rm obs}$ 是否足以给出 XP？**248 的结论：不自动**——$q,\omega$ 有界但 $k$ 可随 $n$ 增长。
    **249** 给出紧凑证书 $(5b)\iff\exists Q,R:QPR=I_\omega$（$\omega^2$ 个方程，无子式枚举），
-   固定 $(q,c)$ 足够；但 $R$ 是 $k\times\omega$，固定 $\kappa_{\rm obs}$ 时仍无界，需消去 $R$。
+   固定 $(q,c)$ 足够；但 $R$ 是 $k\times\omega$，固定 $\kappa_{\rm obs}$ 时仍无界。
+   **250**：消去 $R$ 等价于 $QP$ 的 $\omega$-子式单位理想，仍有 $\binom{k}{\omega}$ 个子式，不能一般消去。
 3. 实点 vs 复点、比特长、量词消去的实际复杂度。
 4. 与 Liu 的 $\kappa$ 的精确对应：观测器的 $\mathcal N_{\rm obs}$ 是否就是“不影响 $(H,H_A)$ 的方向”。
 
