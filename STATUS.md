@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **71 号送审件**：显式 (5a) 门 $\det=ad-bc$、$(5b)$ 自动；$a=0$ 分支伪见证；请专家给锚定/去分支方案。
 > **234 显式门**：$n=5,p=1,q=2$ 找到 $(5a)\iff ad=bc$（$\det M$），chart 上即 $z=xy$；$(5b)$ 的 gcd $=1$ 自动；但 $a=0$ 分支是伪见证，soundness 未解决；233 的 no-drop 猜想被否证。
 > **233 no-drop 障碍**：$(5a)/(5b)$ 是 no-drop（满秩自动、掉秩才可能失败），门是掉秩，方向相反；结构低秩只给线性条件；70 号请专家裁决。
 > **232 Schur 枢轴**：直接块在 $(5a)/(5b)$ 都偏向满秩，$z=xy$ 是掉秩条件；须用固定枢轴把总秩钉低，再让 Schur 残差秩一。
