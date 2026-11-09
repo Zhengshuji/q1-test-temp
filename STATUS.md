@@ -27,6 +27,8 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 低 $c$ 分类与四层求解器 | M2/M3 | 180–185 |
 | 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | [288](workspace/augmentation_family/attempts/288_lift_rank_bound.md) |
 | **$2\times1$ 非零 gadget 完整实现**：$(5b)\iff f\ne0$ | M2 + 精确验证 | [296](workspace/augmentation_family/attempts/296_nonzero_gadget_observer.md) |
+| **完整乘法门**：$(5a)\iff z=xy$，$(5b)\iff\beta\ne0$ | M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
+| **输入非零门**：$(5b)\iff x\ne0$ | M3 + 精确验证 | [303](workspace/augmentation_family/attempts/303_79_verdict_lifts.md) |
 | 非零 gadget 直和：$(5b)\iff f_1\ne0\wedge f_2\ne0$ | M2 + 精确验证 | [297](workspace/augmentation_family/attempts/297_direct_sum_gadgets.md) |
 | 共享参数直和：只是复制 | M2 + 精确验证 | [298](workspace/augmentation_family/attempts/298_shared_parameter.md) |
 | 混合块：$(5a)$ 强制 $z=xy$，$(5b)$ 自动 | M2 + 精确验证 | [299](workspace/augmentation_family/attempts/299_mixed_gate.md) |
@@ -65,8 +67,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 - 296 只给“$f\ne0$”；乘法还需要“$z=xy$”的等式，由 $(5a)$ 提供。
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
 - 已完成直和（297）、混合块（299）、共享 $x$ 双输出（300）；等式关系可共享 $x$，但变量仍是见证变量。
-- 301/302：$H$ 层固定 $x$ 只能线性；简单 $N(A)$ 输入构造退化（302）。
-- **待问专家**：299/300 的见证变量乘法对 ETR 归约是否足够？输入 $x$ 的谱切换是否可行？多块 $F$ 一致性？
+- 303：79 号给出完整乘法门与输入非零门；$3k$ 通用提升；块对角直和**不 sound**（交叉 $R$）。
+- 剩余：全局 wiring/equality。
 - 状态：探索；没有归约，也没有 no-go。
 
 ### 方向 3（结构，低优先）：修补或替换 282 的 $\omega\le r$
@@ -98,7 +100,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
-0. **79 号已发出/待发**：见 [workspace/for_expert/79_gadget_composition.md](workspace/for_expert/79_gadget_composition.md)。
+0. **79 号已发出/待发**：见 [workspace/for_expert/archive/79_gadget_composition.md](workspace/for_expert/archive/79_gadget_composition.md)。
 
 1. **写 277 的完整引理链**（1–2 轮），目标：固定 $\kappa_{\rm obs}$ 的 FPT 达到 M3。
 2. **做 296 的双块/多块组合**，看能否把非零条件与等式约束拼成 $z=xy$；
