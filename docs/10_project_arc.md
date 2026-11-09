@@ -174,19 +174,23 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
 - 固定核 + 提升方向的可行族（[224](../workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md)），
   但提升参数是开条件，不能编码算术（[225](../workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md)）。
 
-### 6.4 显式乘法门
+### 6.4 乘法门的尝试与撤回
 
-- $n=5,p=1,q=2$ 的实例：$\det M=ad-bc$，即 $(5a)\iff ad=bc$（在 $(c,d)\ne(0,0)$ 上）；
-  chart $l=(1,x,y,z,0)$ 上就是 $z=xy$。但 $(5b)$ **不自动**，且 $a=0$ 边界有真见证
-  （[234](../workspace/augmentation_family/attempts/234_explicit_gate.md)、[237](../workspace/augmentation_family/attempts/237_71_verdict.md)）。
-- 这是目前最强的“$(5a)$ 能编码双线性关系”的证据，但还不是 sound 归约。
+- **reduced 行列式恒等式**：只取 $lA$ 的矩阵 $M=[lA;L_0;l;CA;C]$ 上 $\det M=ad-bc$
+  （[234](../workspace/augmentation_family/attempts/234_explicit_gate.md)）。
+- **但完整 $(5a)$ 需要两行** $L_0A$ 与 $lA$；补上 $L_0A$ 后，该实例
+  $(5a)\iff b=0,\ d=0,\ c\ne0$，而 $(5b)$ 的极大子式
+  $\Delta=c(\lambda^2-\lambda-1)$ 恒有复根 ⇒ **该实例没有可行 $L$**
+  （[239](../workspace/augmentation_family/attempts/239_72_missing_L0A.md)、[R23](../proof/refuted/README.md)）。
+- 所以“条件门/边界见证”结论作废；正确的目标是：从**完整 6 行** $(5a)$ 出发，
+  做恒定 $\operatorname{rank}M_0$ + 两行包含 + Schur 残差。
 
 ---
 
 ## 7. 当前前沿（2026-11-09）
 
 1. **anchored 固定枢轴门**：需要 $\det\begin{bmatrix}1&x\\y&z\end{bmatrix}=z-xy$，
-   其中 $1$ 由输入固定、$\operatorname{rank}M_0$ 恒定、$(5b)$ 用单位子式守卫；
+   且两行 $L_0A,lA$ 都在 $\operatorname{row}M_0$ 中；其中 $1$ 由输入固定、$\operatorname{rank}M_0$ 恒定、$(5b)$ 用单位子式守卫；
    本地尝试（$L_0=e_1+e_3$ 恒定秩、对角 $A$、500 例搜索）都失败
    （[238](../workspace/augmentation_family/attempts/238_anchored_pivot_attempts.md)），已向专家发 72 号请求。
 2. **soundness/completeness**：所有可行 $L$ 都要解码；$(0,0,1,1,0)$ 边界见证说明
@@ -207,6 +211,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
 | $\omega=2,q=3$ 不可能 | 专家 10 维族，所有 $t$ 可行 | 217 撤回（R22） |
 | no-drop 不能编码秩一 | 234 的 $\det=ad-bc$ 显式门 | 233 猜想被否证 |
 | 234 的 $(5b)$ 自动 | 两个反例 + 精确参数条件 | 237 |
+| reduced $\det M=ad-bc$ 是观测器门 | 漏 $L_0A$；补上后实例无可行 $L$ | 239、R23 |
 
 ---
 
@@ -221,7 +226,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
 | 全局/局部刚性 | M2/M3 | [205](../workspace/augmentation_family/attempts/205_AinvK0_impossible.md)、[210](../workspace/augmentation_family/attempts/210_local_leakage_correction.md) |
 | 一致谱引理 | M2 | [215](../workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md) |
 | 条件乘法门 | M2（条件）| [234](../workspace/augmentation_family/attempts/234_explicit_gate.md)、[237](../workspace/augmentation_family/attempts/237_71_verdict.md) |
-| anchored 门 | 开放 | [72](../workspace/for_expert/72_conditional_gate_anchored_request.md) |
+| anchored 门 | 开放 | [72](../workspace/for_expert/archive/72_conditional_gate_anchored_request.md) |
 | $q1$ | 开放 | [docs/05](05_open_questions.md) |
 
 **建议阅读顺序**：先读 §0–§3（三次压缩），再读 B.24 与 $\exists\mathbb R$ 证书；

@@ -271,3 +271,15 @@ $L(t)=[e_1;\ e_2+t e_3+e_8;\ e_1+e_2+t e_3+e_8+e_9+t e_{10}]$，
 **证书**：[tools/verification/c228_omega2_family.py](../../tools/verification/c228_omega2_family.py)（精确有理，$t=0,1,2,-1,3$ 全过）。
 **崩点**：$h_{A,0}$ 为零行并不使 $3\times k$ 的秩 $2$ 铅笔掉秩——其余两行可以独立。
 **历史**：[attempts/217](../../workspace/augmentation_family/attempts/217_single_gate_q_lower_bound.md)、[attempts/228](../../workspace/augmentation_family/attempts/228_68_69_verdict.md)。
+
+---
+
+## R23 · "只用 $lA$ 的 reduced determinant $\det M=ad-bc$ 是观测器门"（**错误**）
+
+**陈述**：$n=5$、$q=2$ 的实例中，$\det[lA;L_0;l;CA;C]=ad-bc$ 给出 $(5a)$ 的充要条件（attempt 234/237）。
+**推翻**：$(5a)$ 的 $LA$ 含**两行** $L_0A$ 与 $lA$；漏掉 $L_0A$ 后条件变弱。补上后
+$(5a)\iff b=0,\ d=0,\ c\ne0$，而在这条轨迹上 $(5b)$ 的极大子式
+$\Delta=c(\lambda^2-\lambda-1)$ 恒有复根 ⇒ 该实例**没有可行 $L$**。
+**证书**：[tools/verification/c239_missing_L0A.py](../../tools/verification/c239_missing_L0A.py)（精确有理；$(1,0,1,0,0)$ 满足 $(5a)$ 但 $(5b)$ 失败；$(0,0,1,1,0)$ 等不满足完整 $(5a)$）。
+**崩点**：漏行 $L_0A$；reduced determinant 只测 $lA\in\operatorname{row}M_0$。
+**历史**：[attempts/234](../../workspace/augmentation_family/attempts/234_explicit_gate.md)、[attempts/239](../../workspace/augmentation_family/attempts/239_72_missing_L0A.md)。
