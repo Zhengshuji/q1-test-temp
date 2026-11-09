@@ -1,6 +1,7 @@
 > **更正（专家 64 号）**：本定理只对 $0<\omega<k$（即 $0<c<k$）成立；$c>0$ 还包含 $\omega=0$（$c=k$），
 > 该边界**可行**（反例见 [207](207_64_verdict_implementation.md)）。正确表述：
-> $A(K_0)\subseteq K_0$、$0<\omega<k$ ⇒ 不可行。更强的局部版本见 207（$A(V)\subseteq K_0$ 即可）。
+> $A(K_0)\subseteq K_0$、$\omega>0$ ⇒ 不可行（专家 65 号进一步：$c=0$ 也可，唯一例外是 $\omega=0$）。
+> 局部版本 $A(V)\subseteq K_0$ 的铅笔步骤**不成立**（见 210）。
 
 # Task C 的否定结论：$A(K_0)\subseteq K_0$ 时 $c>0$ 恒不可行
 

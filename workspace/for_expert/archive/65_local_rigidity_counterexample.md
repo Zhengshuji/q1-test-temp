@@ -30,7 +30,7 @@ L=\begin{bmatrix}
 2&-1&2&0&-1&0&0
 \end{bmatrix}
 \]
-satisfies \(\operatorname{rank}[C;L]=4=p+q\), \((5a)\) and \((5b)\) (verified by the seven consistency checks).
+satisfies \(\operatorname{rank}[C;L]=5=p+q\), \((5a)\) and \((5b)\) (verified by the seven consistency checks).
 
 The compressed data:
 \[

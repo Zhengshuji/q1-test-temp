@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **213 65 号裁决**：210 更正被确认（M3）；全局定理加强到 $\omega>0$；$q>\omega$、$\Delta$ 判据采纳；专家 6 维模板与自身 $A,L$ 不一致（$\gcd=\lambda^2$），待更正。
 > **212 信息论文稿评估**：PBH 商空间重述正确但等价于压缩铅笔；信息论部分不严谨；Hankel 分解未证；不采用。
 > **211 泄漏 gadget 尝试**：条件自洽但显式构造在 $\lambda=0$ 处谱失败；随机 40 例 0 FOUND；未完成。
 > **208–210**：pair-lift 纤维定理；$c=1$ 泄漏分支；**210 更正**：专家 64 号的局部泄漏“铅笔秩降”不成立（seed10 反例），不变子空间 gadget 未死（需 $A(K_0)\not\subseteq K_0$ 且 $A(V)\subseteq K_0$）。$\omega=0$ 分支已进求解器（反例 FOUND）。
