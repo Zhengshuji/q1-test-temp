@@ -1,3 +1,6 @@
+> **294 撤回**：本文件的 $H=fH_0$ 使 $\operatorname{rank}H$ 随 $f$ 变（$f=0$ 时 rank 0）。
+> $(5b)$ 的前提是固定 $\omega$，所以“$f=0$ 时 rank 降”不是 $(5b)$ 失败；本文件不是 $(5b)\iff f\ne0$ gadget。
+
 # 非零 gadget（压缩层）：$\\gcd=f$，但“同一个 $f$”需要实现
 
 > 2026-11-09。路线 B 的第一个子 gadget：在压缩层构造 $P(\\lambda)$，使
