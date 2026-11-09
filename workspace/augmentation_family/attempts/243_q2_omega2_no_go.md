@@ -89,7 +89,7 @@ $\\omega=1$ 是唯一例外：此时第一行消失后，第二行仍可给 rank
 
 * [attempts/242](242_rank4_n5_impossible.md)
 * [73 答复](../../for_expert/archive/73_inventory_and_route-answer.md)
-* `tools/verification/c243_q2_no_go.py`（子代理核验中）
+* `tools/verification/c243_q2_no_go.py`（已跑，PASS：signature (2,2)，P(alpha) rank 1）
 
 ## 状态
 
