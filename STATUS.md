@@ -23,7 +23,9 @@
 >
 > **73 号裁决**：A（rank-4 门）+ C（固定 $c$）并行，D（结构论文）现在开始，B（ARM(3)）并行；rank-4 需 signature (2,2)+边界+完整 $L_0A$+组合定理；固定 $c$ 为主优先级；最可能“中间/参数化”。详见 [241](workspace/augmentation_family/attempts/241_73_verdict.md)、[workspace/project_management/11](workspace/project_management/11_usable_and_route.md)。
 >
-> **下一步**：专家选定的单一实验——刻画 $u=0$ 时 $D(l)=\det[S;l;lA]$ 的 rank/signature/射影边界（$xy-zw$ 是否可实现）。
+> **242 $n=5$ 不可能**：$u=0$ 时 $D$ 只依赖 3 变量 ⇒ rank≤3，$xy-zw$ 在 $n=5,q=2$ 不可能；最小 $n=6$，但 $(5a)$ 变成 $2\times3$ 秩一（三方程），候选 $D_{12}=l_1l_6-l_2l_3$ 的第三方程待处理。
+>
+> **下一步**：$n=6$ 的 $2\times3$ 秩一构造（第三方程自动/一致），再接 $(5b)$ 守卫与 soundness。
 >
 > ---
 > ## 历史记录（截至 2026-11-08；部分结论已被 210/214/228/237 更正）
