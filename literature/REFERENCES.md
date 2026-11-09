@@ -44,6 +44,7 @@
 | 20 | **Majumdar**, *Affine Rank Minimization is ER Complete*, arXiv:2602.14037, 2026 | **ARM(3) 是 ∃R-完全**；rank-forcing gadget（违反 $z=xy$ ⇒ $4\times4$ 满秩）、gauge block、composition lemma | `papers_2026/2602.14037.{pdf,txt}`；笔记 [notes/MAJUMDAR_2026_ARM_ER.md](notes/MAJUMDAR_2026_ARM_ER.md) |
 | 21 | **Liu**, *Computational complexity of static output feedback stabilization*, arXiv:2610.00390, 2026 | **SOF 稳定化是 ∃R-完全**；有效增益维数 $\kappa$ 固定时多项式可解；单输入族强 NP-hard | `papers_2026/2610.00390.{pdf,txt}`；笔记 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md) |
 | 22 | **Ahmadi, Chaudhry, Narang, Tang**, *Complexity of Output Feedback Stabilization*, arXiv:2609.20636, 2026 | **输出反馈稳定化 NP-hard**（除非 P=NP 无多项式/伪多项式算法；连续+离散）；与 Liu 的 ∃R-完全区分 | `papers_2026/2609.20636.{pdf,txt}`；笔记 [notes/AHMADI_2026_OUTPUT_FEEDBACK.md](notes/AHMADI_2026_OUTPUT_FEEDBACK.md) |
+| 23 | **Barkai, Shames**, *On the NP-Hardness of Unconstrained Static Output Feedback Stabilization*, arXiv:2609.38728, 2026 | 从 Subset Sum 归约 ⇒ 无约束 SOF **NP-hard**；频率分离 + Rouché + 增益有界/modulus margin | `papers_2026/2609.38728.{pdf,txt}`；笔记 [notes/BARKAI_2026_SOF_NP_HARD.md](notes/BARKAI_2026_SOF_NP_HARD.md) |
 
 ## E. 待获取
 

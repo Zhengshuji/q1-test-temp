@@ -343,3 +343,16 @@ $q1$ 的答案取决于它更靠近哪一端。
    值得作为 Theorem A 的模板；
 5. **判断不变**：$q1$ 仍开放，最可能“固定 $c$ 可解、整体困难”。
 
+### 10.7 Barkai–Shames 2026：无约束 SOF 的 NP-hardness
+
+**arXiv:2609.38728**，*On the NP-Hardness of Unconstrained Static Output Feedback Stabilization*。
+
+- 从 **Subset Sum** 多项式归约到无约束 SOF 稳定化 ⇒ NP-hard；
+- 一个输入、$N$ 个输出、$10N+3$ 状态；每个输出含带通标量原型（稳定增益在 1、2 附近），
+  共享求和块强制 $\sum_i a_i k_i$ 落在窄区间；
+- 频率分离（带通变换）+ Rouché 根计数，把解耦回路与耦合 plant 的稳定性严格连接；
+- 构造给出**每个稳定增益的显式界**与 modulus margin，plant 数据多项式编码。
+
+**与本项目的关系**：NP-hard（弱于 Liu 的 ∃R-complete）；但“增益有界 + 频率分离 + 近似离散选择”
+对处理 spurious witness 与全 $\lambda$ 谱条件有技术参考价值。不能替代 ARM(3)/SOF 的完全性来源。
+

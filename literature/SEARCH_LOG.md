@@ -217,3 +217,12 @@ $K=\ker[C;L_0]$ 内。无约束版由 Kronecker 形多项式可解；受约束�
 **结论**：四篇都不解决 $q1$；ARM(3) 是最接近的硬度源，SOF 次之；观测器侧的障碍仍是 $(LN,LAN)$ 同源耦合 + 谱条件。
 已写入 `docs/07` §10 与 `literature/REFERENCES.md` 第 20–22 条。
 
+## 2026-11-09 · 补读 SOF NP-hard（Barkai–Shames）
+
+**来源**：arXiv:2609.38728（PDF/txt 已入库）。
+
+- 结论：从 Subset Sum 归约到无约束 SOF 稳定化 ⇒ **NP-hard**（弱于 Liu 的 ∃R-complete）；
+- 技术：频率分离（带通变换）+ Rouché 根计数 + 增益有界/modulus margin；
+- 用途：spurious witness 的界、全频条件的根计数、近似离散选择；不能替代 ARM(3)/SOF 完全性。
+- 已写入 `docs/07` §10.7、`REFERENCES` 第 23 条。
+
