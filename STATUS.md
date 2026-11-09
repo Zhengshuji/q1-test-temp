@@ -18,6 +18,8 @@
 >
 > **验证**：`tools/verification/c228_omega2_family.py`、`c237_gate_audit.py` 均 PASS；五道门全绿。
 >
+> **240 $q=2$ 结构**：$u\ne0$ 时完整 $(5a)$ 线性（234 失败原因）；$u=0$ 时 $(5a)\iff\det[S;l;lA]=0$（二次型）；需 rank4 才能归一化为 $z=xy$。
+>
 > **下一步**：72 号已向专家请求 anchored 块（固定 $1$、恒定 $\operatorname{rank}M_0$、uniform 谱守卫）；本地继续 $n\ge6$ 搜索。
 >
 > ---
