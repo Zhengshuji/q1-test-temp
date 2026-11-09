@@ -262,6 +262,7 @@
 | WP2-246 | 单门实现（十）：提升参数不能编码算术（概念更正）| [workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md](workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md) | 完成（M2 更正）| 224 族对 $s\ne0$ 全可行 ⇒ 可行性是开条件，$s$ 可吸收任意值，不能强制 $s=xy$；算术必须进核或行列式零分支；提升层只做辅助 |
 | WP2-247 | 单门实现（十一）：三个坐标平面只有 $V_{45}$ 好 | [workspace/augmentation_family/attempts/226_coordinate_planes.md](workspace/augmentation_family/attempts/226_coordinate_planes.md) | 完成（精确验证 3 点）| $V_{45}$ 通过；$V_{46},V_{56}$ 在自然提升下法秩 5≠4；好核稀有，支持离散性（未穷尽 $L$ 组合）|
 | WP2-248 | 单门实现（十二）：$\operatorname{Gr}(2,3)$ 系统搜索——唯一好平面 | [workspace/augmentation_family/attempts/227_gr23_systematic_search.md](workspace/augmentation_family/attempts/227_gr23_systematic_search.md) | 完成（精确搜索 18 平面）| 18 个平面（10 结构化 + 8 随机）、全行组合（系数 $-1,0,1$）：只有 $V_{45}$ 好；好核孤立/非开，支持离散性 |
+| WP2-249 | 69 号送审件：自由见证障碍 | [workspace/for_expert/69_free_witness_obstruction.md](workspace/for_expert/69_free_witness_obstruction.md) | 完成（文档）| 观察者可行性是可构造集；参数要么自由（开、可吸收）要么孤立（核）；都不能强制 $z=xy$；问这是否为定理/缺的输入决定参数 |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
