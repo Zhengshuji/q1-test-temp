@@ -93,6 +93,8 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 ## 4. 下一步（按优先级）
 
+0. **79 号已发出/待发**：见 [workspace/for_expert/79_gadget_composition.md](workspace/for_expert/79_gadget_composition.md)。
+
 1. **写 277 的完整引理链**（1–2 轮），目标：固定 $\kappa_{\rm obs}$ 的 FPT 达到 M3。
 2. **做 296 的双块/多块组合**，看能否把非零条件与等式约束拼成 $z=xy$；
    先做 $q=3,4$ 的最小组合，不做大搜索。
