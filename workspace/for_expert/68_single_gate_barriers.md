@@ -45,13 +45,33 @@ With \(q=3\), \(H\) has rows \(h_0,g,h_0+g\). \(H_A=DH\) forces \(h_{A,0}\in\ope
 - On the feasible \(\dim W_L=3\) instance, the natural family \(V_t=\operatorname{span}\{e_4,e_5+t e_6\}\) is feasible only at \(t=0\) (exact and symbolic for that family).
 - A full \(\operatorname{Gr}(2,3)\) enumeration is not yet conclusive: an early sympy enumeration gave no good point, but it used only two-row minors and a possibly different matrix convention; it must be redone with the project's exact checks.
 
+
+### II.6 A working fixed-kernel family (the bypass of Question 3)
+
+On the feasible \(\dim W_L=3\) instance, take the fixed compressed rows
+\[
+H=[e_3;\ e_3+e_6;\ e_3+e_6]
+\]
+and the family
+\[
+L_3(s)=s e_2+e_3+e_6,\qquad L(s)=[e_3;\ e_3+e_6;\ L_3(s)].
+\]
+Since \(e_2N=0\) and \(e_2AN=e_3+e_6
+e0\), the kernel is fixed while
+\[
+H_A(s)=[e_3;\ e_3+3e_6;\ (1+s)e_3+(3+s)e_6]
+\]
+varies. Exact checks give: for \(s=1,2,-1\), \((5a)\) and \((5b)\) hold and \(\operatorname{rank}[C;L]=4=p+q\); for \(s=0\) the pencil is still good but \(\operatorname{rank}[C;L]=3\), so it is excluded by the independence convention.
+
+Thus the lift direction is a working variable channel: the variables need not enter the kernel, and the pencil is uniformly good along the family.
+
 ## Part III. Questions
 
 **Question 1.** Is a variable-kernel family with fixed \(L_0\) possible at all? The obstructions above suggest that the fixed first row and the fixed \(h_{A,0}\) force either a parallel fixed direction (eigenvalue) or a fixed variable direction (no variation). Is there a general reason, or a construction we have missed?
 
 **Question 2.** If a variable kernel is possible only for \(\omega\ge4\), what is the minimal architecture? We have in mind \(W=S\oplus V_2\) with \(\dim S=2\) fixed, and a two-step chain \(v_1\mapsto v_2\mapsto g_{\rm out}\) on the variable part; the fixed part must not be \(D\)-invariant, to avoid eigenvalues.
 
-**Question 3 (a possible bypass).** Must the arithmetic variables enter through the kernel \(V(X)\)? If the kernel is fixed and the variables enter the spectral map \(D(X)\) (filtration-preserving, with variable lower-order coefficients), then \(H\) is fixed, \(H_A=D(X)H\) varies, the pencil is uniformly good, and the variables enter the lift equations \(l_i(X)N=h_i\), \(l_i(X)AN=D(X)h_i\). Could this give a one-gate gadget without a variable kernel? This seems to avoid all the obstructions above, but we do not see how the arithmetic relation is forced.
+**Question 3 (the bypass, now tested).** The fixed-kernel lift family in II.6 works: the variables enter through \(g\in\operatorname{row}[C;CA]\) with \(gN=0\), \(gAN\ne0\), the kernel is fixed and the pencil is uniformly good. The remaining problem is to **force** the lift parameter \(s\) by an arithmetic relation \(s=xy\), rather than leaving it free (feasibility currently only requires \(s\ne0\)). Can you suggest an architecture where two rows share the same lift parameter, so that the compatibility equations force \(s=xy\)?
 
 **Question 4.** If the fixed-\(L_0\) variable-kernel route is impossible, is there a different hardness mechanism (e.g. varying the input rather than \(L\), or encoding in the lift/invisible directions)?
 

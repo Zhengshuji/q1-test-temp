@@ -16,6 +16,7 @@
 > **统一块判据**（150）：$(5a)\Rightarrow\ker H\subseteq\ker H_A$，$P$ 在 $V$ 上为零、下降为 $[\lambda I-A_*;-B_*]$；谱判据就是块判据 (8)。
 > **提升完成定理**（151）：$0\to E_C\to\mathcal X^*/\mathrm{row}C\to K_0^*\to0$；秩完成判据 $q-\omega\le d_C$（$q=\omega+1$ 只需 $d_C\ge1$）。
 > **151 更正**（数值核实）：看不见方向未必保持 $H_A$——$gAN=b\,CA^2N\ne0$；保持压缩对的自由度是 $d'_C=d_C-\operatorname{rank}(g\mapsto gAN)$（seeds 10/16/21：$d_C=3$、$d'_C=2$）；保持 $H_A$ 的构造应用 $E'_C$ 的基。
+> **224 固定核提升族**：$L_3(s)=s e_2+e_3+e_6$；核固定、$H_A(s)$ 变；$s\ne0$ 全部通过；变量可走提升方向，绕过变量核障碍；下一步强制 $s=xy$。
 > **223 枚举约定问题**：sympy 的 $\operatorname{Gr}(2,3)$ 枚举 0 好点与 168 见证矛盾；只取两行子式/约定不同 ⇒ 枚举无效，需用 `check_candidate` 重做。
 > **222 168 族符号判据**：$V_t$ 族只有 $t=0$ 可行（$t\ne0$ 时 $\gcd=\lambda-1$）；可行集在该族上孤立。
 > **221 变量核族**：168 实例上 $V_t=\operatorname{span}\{e_4,e_5+t e_6\}$ 只有 $t=0$ 可行；猜想“可行核离散”（未证）。
