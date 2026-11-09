@@ -392,8 +392,9 @@ $$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
 **开放**：
 1. 固定 $c$ **单独**不够：244 的 $c=1,\kappa_{\rm obs}=10$；228 的 $c=2,\kappa_{\rm obs}=14$，且 $k$ 随 $n$ 增长。
    需要 $q$ 或 $\kappa_{\rm obs}$ 作为额外参数。
-2. 固定 $\kappa_{\rm obs}$ 是否足以给出 XP？**248 的结论：不自动**——$q,\omega$ 有界但 $k$ 可随 $n$ 增长，
-   秩条件需要 $\binom{k}{\omega+1}$ 个子式；需要紧凑的行空间/Bezout 证书，或把 $k$ 纳入参数。
+2. 固定 $\kappa_{\rm obs}$ 是否足以给出 XP？**248 的结论：不自动**——$q,\omega$ 有界但 $k$ 可随 $n$ 增长。
+   **249** 给出紧凑证书 $(5b)\iff\exists Q,R:QPR=I_\omega$（$\omega^2$ 个方程，无子式枚举），
+   固定 $(q,c)$ 足够；但 $R$ 是 $k\times\omega$，固定 $\kappa_{\rm obs}$ 时仍无界，需消去 $R$。
 3. 实点 vs 复点、比特长、量词消去的实际复杂度。
 4. 与 Liu 的 $\kappa$ 的精确对应：观测器的 $\mathcal N_{\rm obs}$ 是否就是“不影响 $(H,H_A)$ 的方向”。
 
