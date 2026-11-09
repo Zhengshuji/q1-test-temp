@@ -227,6 +227,11 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 $$(5b)\iff f_1\ne0\ \wedge\ f_2\ne0,$$
 $(5a)(5b)$ 按块分解。这是“非零条件的合取”，仍不是乘法门。
 
+**混合块（299）**：$q=3,\omega=2$，
+$$H=\begin{bmatrix}1&0&0\\0&1&x\\0&0&0\end{bmatrix},\quad
+H_A=\begin{bmatrix}a&0&0\\0&y&z\\\alpha&\beta&w\end{bmatrix},$$
+$(5a)\iff z=xy,w=\beta x$，$(5b)$ 在门上自动成立。但变量是见证变量，不是输入固定的变量；这是“条件关系”块，不是硬度门。
+
 ---
 
 ## 8. 当前成果清单（按可靠性）
@@ -242,6 +247,7 @@ $(5a)(5b)$ 按块分解。这是“非零条件的合取”，仍不是乘法门
 | 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | 288 |
 | $2\times1$ 非零 gadget 完整实现 | M2 + 精确验证 | 296 |
 | 非零 gadget 直和（合取）| M2 + 精确验证 | 297 |
+| 混合块 $(5a)$ 强制 $z=xy$ | M2 + 精确验证 | 299 |
 | 固定 $\kappa_{\rm obs}$ Gram FPT | M2（待写细）| 277、278 |
 | 固定 $(q,c)$ 有界维 | M2 | 247、261 |
 
