@@ -267,6 +267,7 @@
 | WP2-251 | (5a) 门（一）：找到 $xy-z$ 子式种子，但未隔离 | [workspace/augmentation_family/attempts/229_gate_seed.md](workspace/augmentation_family/attempts/229_gate_seed.md) | 进行中（精确搜索）| $q=2,n=5,l=(1,x,y,z,0)$：找到 $A$ 使 $4\times4$ 子式含 $xy-z$，但另有 $-2xy+x-yz$、$x^2-2xz-z^2$；搜索 1300 个 $A$ 无可使理想恰为 $\langle z-xy\rangle$；需 Schur 枢轴 |
 | WP2-252 | (5a) 门（二）：比例型门的额外子式 $y^2,yz$ | [workspace/augmentation_family/attempts/230_proportionality_gate.md](workspace/augmentation_family/attempts/230_proportionality_gate.md) | 完成（精确计算，负结果）| 商空间比例 $lA\parallel l$ 给出 $z=xy$，但 $l$ 的 $R$-分量导致额外 $y^2=yz=0$；比例型门不可行；下一：Schur 枢轴 + 行列式 |
 | WP2-253 | (5a) 门（三）：$(5a)$ 不能强制秩一，$(5b)$ 可以（通道更正）| [workspace/augmentation_family/attempts/231_gate_channel_5b.md](workspace/augmentation_family/attempts/231_gate_channel_5b.md) | 完成（M2 论证）| $(5a)$ 的无秩增对门块秩单调：满秩自动通过、秩一才可能失败 ⇒ 只能强制 $z\ne xy$；$(5b)$ 用 $(\omega-1)$ guard + 2 gate，$\operatorname{rank}P=(\omega-1)+\operatorname{rank}G$，秩 $\omega$ ⇔ $\operatorname{rank}G=1$ ⇔ $z=xy$ |
+| WP2-254 | (5b) 门（四）：秩单调性障碍与 Schur 枢轴 | [workspace/augmentation_family/attempts/232_schur_pivot.md](workspace/augmentation_family/attempts/232_schur_pivot.md) | 完成（M2 论证）| 直接块在 $(5a)/(5b)$ 都偏向满秩（$z\ne xy$）；$z=xy$ 是掉秩条件，方向相反；出路：固定枢轴 $I_s$ 把总秩钉在 $s+1$，Schur 残差 $G-VU$ 的秩一 ⇔ $\det=0$ ⇔ $z=xy$ |
 | — | 五分支合并 | [archive/workspace_notes/项目梳理_2026-11-01.md](archive/workspace_notes/项目梳理_2026-11-01.md) | — | 过去把 $(S)$-可行当成 $\mathrm{DEC}(q)$-可行 |
 
 ### 2026-11-01 第二轮（专家复核后）
