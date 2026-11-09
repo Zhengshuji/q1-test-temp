@@ -27,6 +27,7 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度}.$$
 | 低 $c$ 分类与四层求解器 | M2/M3 | 180–185 |
 | 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | [288](workspace/augmentation_family/attempts/288_lift_rank_bound.md) |
 | **$2\times1$ 非零 gadget 完整实现**：$(5b)\iff f\ne0$ | M2 + 精确验证 | [296](workspace/augmentation_family/attempts/296_nonzero_gadget_observer.md) |
+| 非零 gadget 直和：$(5b)\iff f_1\ne0\wedge f_2\ne0$ | M2 + 精确验证 | [297](workspace/augmentation_family/attempts/297_direct_sum_gadgets.md) |
 | 固定 $\kappa_{\rm obs}$ 的 Gram FPT | M2（待写细）| [277](workspace/augmentation_family/attempts/277_gram_fpt.md)、[278](workspace/augmentation_family/attempts/278_gram_certificate_instance.md) |
 | 固定 $(q,c)$ 的有界维算法 | M2 | 247、261 |
 
@@ -54,6 +55,7 @@ P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},\quad (5b)\iff f\ne0.$$
 
 - 296 只给“$f\ne0$”；乘法还需要“$z=xy$”的等式，由 $(5a)$ 提供。
 - 下一步：多块 296 + 一个等式约束，看能否得到 $z=xy$ 且保持逐行可提升。
+- 已完成直和（297）：多个非零条件可合取；下一步是共享变量/等式混合。
 - 状态：探索；没有归约，也没有 no-go。
 
 ### 方向 3（结构，低优先）：修补或替换 282 的 $\omega\le r$
