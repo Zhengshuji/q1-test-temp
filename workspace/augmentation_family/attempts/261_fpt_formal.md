@@ -44,9 +44,9 @@ $[H_A;H]$ 是 $2q\\times k$，子式个数 $\\binom{2q}{\\omega+1}\\le2^{2q}=f(\
 设 $f_1,\\dots,f_s$ 是 $P(\\lambda)=\\lambda H-H_A$ 的全部 $\\omega$-子式（$s=\\binom{k}{\\omega}\\le2^k$）。
 $$(5b)\\iff\\gcd(f_1,\\dots,f_s)=1
 \\iff\\exists g_1,\\dots,g_s\\in\\mathbb C[\\lambda]:\\ \\sum_i g_i f_i=1.$$
-$\\deg f_i\\le\\omega$；标准 Bezout 界给 $\\deg g_i\\le\\omega$。
+$\\deg f_i\\le\\omega$；由 [262](262_bezout_qe_dependencies.md) 的引理 B1，可取 $\\deg g_i\\le(s-1)\\omega$。
 把 $g_i$ 的系数作为未知量，方程 $\\sum g_i f_i=1$ 按 $\\lambda$ 的系数比较，
-得到 $\\le2\\omega+1$ 个多项式方程，变量数 $\\le s(\\omega+1)=f(\\kappa)$。
+得到 $\\le2\\omega+1$ 个多项式方程，变量数 $\\le s((s-1)\\omega+1)=f(\\kappa)$。
 
 ## 定理（固定 $\\kappa_{\\rm obs}$ 的 FPT）
 

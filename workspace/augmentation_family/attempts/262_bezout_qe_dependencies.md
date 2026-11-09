@@ -21,17 +21,20 @@
 ### 引理 B1（有效 Bezout 界）
 
 设 $f_1,\\dots,f_s\\in K[x]$（$K$ 为域），$\\deg f_i\\le d$，且 $\\gcd(f_1,\\dots,f_s)=1$。
-则存在 $g_1,\\dots,g_s\\in K[x]$ 与只依赖 $s,d$ 的界 $D(s,d)$，使
-$$\\sum_i g_i f_i=1,\\qquad \\deg g_i\\le D(s,d).$$
+则存在 $g_1,\\dots,g_s\\in K[x]$ ，使
+$$\\sum_i g_i f_i=1,\\qquad \\boxed{\\deg g_i\\le (s-1)d.}$$
 
-*证明思路*：对 $s$ 归纳。$s=2$ 用扩展 Euclid，$\\deg g_1<\\deg f_2$、$\\deg g_2<\\deg f_1$。
-$s>2$ 时令 $h=\\gcd(f_1,\\dots,f_{s-1})$，用归纳假设得 $\\sum_{i<s}a_i f_i=h$ 与 $u h+v f_s=1$；
-把 $u a_i$ 对 $f_s$ 做带余除法，把余式作为 $g_i$，并把商吸收进 $g_s$；
-最后用 $g_i\\mapsto g_i+h_i f_s,\\ g_s\\mapsto g_s-\\sum h_i f_i$ 消去 $g_s$ 的高次项。
-每一步次数增长只依赖 $s,d$，故存在 $D(s,d)$（粗略地可做成 $D\\le(s d)^{O(s)}$ 型）。
-本项目只需存在性；$s\\le2^k$、$d\\le\\omega$，故 $D=D(\\kappa_{\\rm obs})$。$\\square$
+*证明*：对 $s$ 归纳。
+- $s=1$：$f_1$ 是单位，取 $g_1=1/f_1$，次数 0。
+- $s=2$：扩展 Euclid 给 $g_1f_1+g_2f_2=1$，$\deg g_1<\deg f_2\le d$、$\deg g_2<\deg f_1\le d$。
+- $s>2$：令 $h=\gcd(f_1,\dots,f_{s-1})$。对 $f_i'=f_i/h$（$i<s$）用归纳假设，
+  得 $\sum_{i<s}a_i f_i'=1$，$\deg a_i\le(s-2)d$；故 $\sum a_i f_i=h$。
+  又 $\gcd(h,f_s)=1$，扩展 Euclid 给 $u h+v f_s=1$，$\deg u<\deg f_s\le d$、$\deg v<\deg h\le d$。
+  取 $g_i=u a_i$（$i<s$）、$g_s=v$，则
+  $$\sum_{i<s}(u a_i)f_i+v f_s=u h+v f_s=1,$$
+  且 $\deg g_i\le d+(s-2)d=(s-1)d$、$\deg g_s\le d\le(s-1)d$。$\square$
 
-**注**：不需要 $D$ 的具体形式；即使是指数级，固定 $\\kappa_{\\rm obs}$ 时仍是常数。
+**注**：$s\\le2^k$、$d=\\omega$，故 $D=(s-1)\\omega\\le\\kappa_{\\rm obs}2^{\\kappa_{\\rm obs}}$，只依赖 $\\kappa_{\\rm obs}$。
 
 ### 引理 QE1（固定维数实 QE）
 
@@ -60,7 +63,7 @@ $$(s d)^{O(m)}\\operatorname{poly}(\\mathcal L)=f(\\kappa_{\\rm obs})\\operatorn
 
 ## 放弃原因
 
-* 未给 $D(s,d)$ 的显式公式；
+* $D(s,d)=(s-1)d$ 已给显式形式；
 * 未复述 BPR 证明；
 * 未处理实点/复点编码细节。
 
