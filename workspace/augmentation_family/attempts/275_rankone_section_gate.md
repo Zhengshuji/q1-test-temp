@@ -1,3 +1,6 @@
+> **282 更正**：$q=4,r_0=2,\omega=3$ 已被必要条件 $\omega\le r=q-r_0$ 排除（$r=2<3$）。
+> 本文件的压缩门只能作为形式例子；Route A 需 $q\ge5$ 或 $r_0$ 更小。
+
 > **77 号审计更正**：$\det\pi(Y)=0$ 只给 $\operatorname{rank}H\le3$；要 rank 恰好 3 需 $\pi(Y)\ne0$。
 > chart $r_{11}=1$ 上非零自动；无限制等价应写 $\det=0$ 且 $\pi(Y)\ne0$。
 
