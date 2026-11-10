@@ -55,5 +55,6 @@ Axiom audit:
 | `c314_G_form.py` | \(G=FX\), \(H_A=GB\), rank identity | PASS |
 | `c315_r0_left_inverse.py` | r=0 rectangular adjugate: \(SQ=I\), \(\deg S\le2\omega-2\) on 300 random pencils | PASS |
 | `c316_gram_certificate_random.py` | Gram certificate: 491 coprime families have \(e_0\in\operatorname{row}B\); 9 common-root families do not | PASS |
+| `c317_cauchy_binet_random.py` | 200 random pencils: Cauchy–Binet and shifted index \((B^{\mathsf T}B)_{t,t'}=\sum_j S_{t-j,t'-j}\) | PASS |
 
 The scripts are in `tools/verification/`; their PASS records are finite evidence only.

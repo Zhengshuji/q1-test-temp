@@ -727,5 +727,7 @@ The r=0 rectangular-adjugate construction is checked on 300 random full-row-rank
 linear pencils by `tools/verification/c315_r0_left_inverse.py`; the Gram
 certificate (including negative controls with a common root) is checked on 500
 random polynomial families by
-`tools/verification/c316_gram_certificate_random.py`. These are finite exact
+`tools/verification/c316_gram_certificate_random.py`; Cauchy–Binet and the
+shifted index are checked on 200 random pencils by
+`tools/verification/c317_cauchy_binet_random.py`. These are finite exact
 checks, not proofs.
