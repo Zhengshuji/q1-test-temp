@@ -13,7 +13,7 @@
 | 步 | 内容 | 依赖 | 状态 |
 |---|---|---|---|
 | 0 | **矩阵压缩恒等式 $(\ast)$**：`finrank (range (f.prod g)) = finrank (range f) + finrank (map g (ker f))` | 无 | ✅ **已完成**（`Q1Paper/RankIdentity.lean`，`finrank_range_prod`，公理仅 `propext/choice/Quot.sound`，`lake build` 9067 jobs 通过） |
-| 1 | **G2**：$s$ 个多项式的有界次数 Bézout。**不要**对 gcd 归纳（次数会膨胀）；走"两个一般线性组合：$F=\sum a_if_i$ 取非零，$G=\sum b_if_i$ 避开 $F$ 的有限根集（有限个真超平面覆盖不了 $K^s$），再用两多项式 Bézout，$g_i=Ua_i+Vb_i$，$\deg g_i<\omega$" | 已形式化的 `bezout_of_gcd_eq_one` | 进行中。**已完成**：① 超平面规避（`HyperplaneAvoid.lean`）；② 非零组合 + 根集有限（`BezoutDeg.lean`）；③ **无公共根 ⟹ Bézout 关系**（`isCoprime_of_no_common_root`，代数闭域；绕开 gcd 归一化：gcd 是非零常数 ⟹ 单位 ⟹ 乘其逆即得 1；用的是 `EuclideanDomain.gcd_eq_gcd_ab`）。**余下**：④ 次数界（把 $u$ 对 $G$ 取余并同步调 $v$，Mathlib 无现成版本）；⑤ 拼装 $g_i=Ua_i+Vb_i$ 并承接 $\deg g_i<\omega$ |
+| 1 | **G2**：$s$ 个多项式的有界次数 Bézout。**不要**对 gcd 归纳（次数会膨胀）；走"两个一般线性组合：$F=\sum a_if_i$ 取非零，$G=\sum b_if_i$ 避开 $F$ 的有限根集（有限个真超平面覆盖不了 $K^s$），再用两多项式 Bézout，$g_i=Ua_i+Vb_i$，$\deg g_i<\omega$" | 已形式化的 `bezout_of_gcd_eq_one` | 进行中。**已完成**：① 超平面规避（`HyperplaneAvoid.lean`）；② 非零组合 + 根集有限；③ 无公共根 ⟹ Bézout 关系（`isCoprime_of_no_common_root`，绕开 gcd 归一化）；④ **次数界**（`exists_bezout_deg_lt`：把 $u_0$ 对 $G$ 取余得 $u$，$v=v_0+qF$，再证 $v$ 的次数界；常数情形单独处理）。**余下**：⑤ 拼装 $g_i=Ua_i+Vb_i$（先把根集转成有限个线性泛函、调用超平面引理取 $b$，再合成） |
 | 2 | **G3a**：矩形左逆。**不要**定义 `RectangularAdjugate`；令 $Q_I=E_IQ$、$S_I=\operatorname{adj}(Q_I)E_I$，用方阵 `Matrix.adjugate_mul` 推 $S_IQ=f_II_\omega$，再乘 Bézout 系数合并 | 第 1 步 | 中 |
 | 3 | **G3b**：多项式左逆 ↔ 系数线性系统 $(\ast\ast)$，双向；$\omega=1$ 单独处理（无中间方程）；实系数由复解取实部 | 第 2 步 | 中 |
 | 4 | **G1**：矩形 Cauchy–Binet。先移植外部 Lean 4.30 成果 `ClassicalGaps.cauchy_binet_det`（据称未进 Mathlib），核对许可证与 Lean 4.35 兼容性；走 Leibniz 展开路线（4 个子引理：展开、非单射项相消、按像集分组、合并） | 独立 | 中 |
