@@ -741,18 +741,25 @@ separate polynomial-matrix obligation recorded in Section 8. The cases
 
 ## Appendix B. Real-algebraic certificate
 
-For fixed \(q\), the condition \((5b)\) is the full-column-rank condition on the
-polynomial pencil \(Q(\lambda)=\lambda X-G\), a \(q\times\omega\) matrix.
-It is equivalent to the existence of a polynomial left inverse
+For fixed \(q\), \((5b)\) is the condition that the \(q\times\omega\) pencil
+\[
+Q(\lambda)=\lambda X-G
+\]
+has rank \(\omega\) for every \(\lambda\in\mathbb C\). This is stronger than
+having rank \(\omega\) over the fraction field \(\mathbb C(\lambda)\): for
+example \(Q(\lambda)=\binom{\lambda}{\lambda}\) has fraction-field rank one
+but drops rank at \(\lambda=0\).
+
+By the univariate Quillen–Suslin/Bezout argument, \(Q\) has rank \(\omega\)
+at every \(\lambda\) iff its maximal minors generate the unit ideal in
+\(\mathbb C[\lambda]\), equivalently iff there is a polynomial left inverse
 \[
 S(\lambda)Q(\lambda)=I_\omega.
 \]
-The degree bound is \(2\omega-2\), not \(\omega-1\). Indeed, for each
-\(\omega\)-element row set \(I\subseteq\{1,\dots,q\}\), let
-\(Q_I\) be the corresponding \(\omega\times\omega\) submatrix and let
-\(f_I=\det Q_I\). If \(Q\) has rank \(\omega\) over
-\(\mathbb C[\lambda]\), the maximal minors \(f_I\) have gcd one. Lemma D1
-gives \(g_I\) with \(\deg g_I<\omega\) and
+The degree bound is \(2\omega-2\). For each \(\omega\)-element row set \(I\),
+let \(Q_I\) be the corresponding \(\omega\times\omega\) submatrix and
+\(f_I=\det Q_I\). If \(Q\) has rank \(\omega\) at every \(\lambda\), the
+\(f_I\) have gcd one. Lemma D1 gives \(g_I\) with \(\deg g_I<\omega\) and
 \(\sum_I g_I f_I=1\). Let \(S_I\) be the \(\omega\times q\) matrix whose
 \(I\)-columns are \(\operatorname{adj}(Q_I)\) and whose other columns are
 zero. Then
@@ -760,14 +767,46 @@ zero. Then
 S_I Q=f_I I_\omega,
 \]
 so \(S=\sum_I g_I S_I\) satisfies \(SQ=I_\omega\). Since
-\(\deg\operatorname{adj}(Q_I)\le\omega-1\) and
-\(\deg g_I<\omega\), we get \(\deg S\le2\omega-2\). The coefficients
-of \(S\) are the unknowns; the identity is linear in them and
-has \(O(\omega^2q)=O(q^3)\) entries. Complex variables are encoded by real and
-imaginary parts, and the degree bound follows from the standard right-inverse
-criterion for polynomial matrices [Noferini–Van Dooren 2023]. Degenerate strata
-\(\dim(Z\cap\mathcal V)=s\) are handled by the finite disjunction over
-\(s=0,\dots,q\) used in the compact encoding. This proves
+\(\deg\operatorname{adj}(Q_I)\le\omega-1\) and \(\deg g_I<\omega\),
+\(\deg S\le2\omega-2\).
+
+For the \(\exists\mathbb R\) encoding we do not enumerate the minors. For each
+\(\omega=0,\dots,\min(q,k)\), introduce
+\[
+X\in\mathbb R^{q\times\omega},\quad
+B\in\mathbb R^{\omega\times k},\quad
+G\in\mathbb R^{q\times\omega},\quad
+U\in\mathbb R^{\omega\times q},\quad
+V\in\mathbb R^{k\times\omega},
+\]
+and the coefficients of \(S(\lambda)=\sum_{j=0}^{2\omega-2}S_j\lambda^j\),
+where \(S_j\in\mathbb R^{\omega\times q}\). Impose
+\[
+H=XB,\qquad H_A=GB,\qquad UX=I_\omega,\qquad BV=I_\omega,
+\]
+and the polynomial identity
+\[
+S(\lambda)(\lambda X-G)=I_\omega.
+\]
+The last identity is linear in the coefficients \(S_j\). The rank conditions
+\(UX=I_\omega\) and \(BV=I_\omega\) are polynomial equations; \(BV=I_\omega\)
+makes \(B\) full row rank, hence
+\[
+\operatorname{rank}P(\lambda)=\operatorname{rank}((\lambda X-G)B)
+=\operatorname{rank}(\lambda X-G)=\omega
+\]
+for all \(\lambda\). Also \(H_A=GB=(GU)XB=FH\) with \(F=GU\), so
+\((5a)\) holds. Conversely, a feasible pair \((H,H_A)\) admits
+\(X,B,U,V\) by rank factorization and \(S\) by the left-inverse construction.
+
+The \(\omega=0\) case is handled by \(H=H_A=0\). The number of variables is
+\[
+O(q\omega+\omega k+q\omega+\omega q+k\omega+(2\omega-1)\omega q)
+=O(n^3),
+\]
+the number of equations is polynomial, and the degrees are bounded by
+\(2\omega-2\le2n\). The disjunction over \(\omega\) has at most \(n+1\)
+branches. Hence the encoding has polynomial size. This proves
 \(q1\in\exists\mathbb R\).
 
 ## Appendix C. Verification record
