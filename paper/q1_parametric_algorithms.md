@@ -34,10 +34,10 @@ algebraic geometry; polynomial matrix; fixed-parameter tractability.
 
 ### 1.1 The problem
 
-Let \(A\in\mathbb C^{n\times n}\), \(C\in\mathbb C^{p\times n}\), and
-\(L_0\in\mathbb C^{r_0\times n}\) be given. For an integer \(q\ge r_0\), let
+Let \(A\in\mathbb R^{n\times n}\), \(C\in\mathbb R^{p\times n}\), and
+\(L_0\in\mathbb R^{r_0\times n}\) be given. For an integer \(q\ge r_0\), let
 \[
-L=\begin{bmatrix}L_0\\ R\end{bmatrix}\in\mathbb C^{q\times n}
+L=\begin{bmatrix}L_0\\ R\end{bmatrix}\in\mathbb R^{q\times n}
 \]
 and impose
 \[
@@ -86,9 +86,17 @@ classification. Hardness and gadget constructions are outside the scope of this 
 
 ### 2.1 Input, output, and complexity conventions
 
-The input \(A,C,L_0\) has rational entries encoded in binary; \(\mathcal L\) denotes the
-total bit length. The decision problem is over \(\mathbb C\); the real-algebraic encoding
-uses the standard realification of complex variables. \(q\le n\) throughout.
+The input \(A,C,L_0\) has rational entries encoded in binary; \(\mathcal L\) denotes
+the total bit length. We use the real observer-design convention:
+\[
+A,C,L_0\in\mathbb Q,\qquad L=[L_0;R]\in\mathbb R^{q\times n},\qquad
+\lambda\in\mathbb C.
+\]
+Ranks are computed over \(\mathbb C\) (for real matrices this agrees with the rank
+over \(\mathbb R\)). The spectral variable \(\lambda\) remains complex. If one allows a
+complex \(R\), realification doubles the free coordinates and replaces every transpose
+by the conjugate transpose; the FPT statement is unchanged because
+\(f(2\kappa_{\rm obs})=\widetilde f(\kappa_{\rm obs})\). \(q\le n\) throughout.
 
 ### 2.2 Observer compression
 
@@ -96,21 +104,21 @@ Let
 \[
 K_0=\ker\begin{bmatrix}C\\ CA\end{bmatrix},\qquad k=\dim K_0,
 \]
-and let \(N\in\mathbb C^{n\times k}\) be a basis. Define
+and let \(N\in\mathbb R^{n\times k}\) be a basis. Define
 \[
-H=LN\in\mathbb C^{q\times k},\qquad H_A=LAN\in\mathbb C^{q\times k},\qquad
+H=LN\in\mathbb R^{q\times k},\qquad H_A=LAN\in\mathbb R^{q\times k},\qquad
 \omega=\operatorname{rank}H.
 \]
 
 ### 2.3 The free-row space
 
-For a free row \(r_i\in\mathbb C^{1\times n}\),
+For a free row \(r_i\in\mathbb R^{1\times n}\),
 \[
 (H_i,(H_A)_i)=r_i[N\ AN].
 \]
 Hence all free row pairs lie in
 \[
-\mathcal T=\operatorname{row}[N\ AN]\subseteq\mathbb C^{2k},
+\mathcal T=\operatorname{row}[N\ AN]\subseteq\mathbb R^{2k},
 \qquad d_0=\dim\mathcal T=\operatorname{rank}[N\ AN].
 \]
 
@@ -130,7 +138,7 @@ pencil \(P(\lambda)\), its \(\omega\times\omega\) minors are the maximal minors 
 \operatorname{row}H_A\subseteq\operatorname{row}H.
 \]
 
-(ii) If \((5a)\) holds, there exists \(F\in\mathbb C^{q\times q}\) such that
+(ii) If \((5a)\) holds, there exists \(F\in\mathbb R^{q\times q}\) such that
 \[
 H_A=FH.
 \]
@@ -193,7 +201,7 @@ the matrix-level \(\mathcal T\) identification with \(\operatorname{row}[N\ AN]\
 Let \(\omega>0\). For a rank-\(\omega\) matrix \(H\), choose a pivot set
 \(J\subseteq[k]\), \(|J|=\omega\), such that
 \[
-X=H_{:,J}\in\mathbb C^{q\times\omega}
+X=H_{:,J}\in\mathbb R^{q\times\omega}
 \]
 has full column rank. Then
 \[
@@ -208,7 +216,7 @@ if \(X\) has a left inverse, then \(H_A=F(XB)\) for some \(F\) iff
 
 If \(H_A=FH\), put
 \[
-G=FX\in\mathbb C^{q\times\omega}.
+G=FX\in\mathbb R^{q\times\omega}.
 \]
 Then
 \[
@@ -497,7 +505,7 @@ gcd is a nonzero constant. This proves Lemma A(iii); Lemma A(iv) follows at
 
 ### A.2 Lemma B: free-row parametrization
 
-For a free row \(r_i\in\mathbb C^{1\times n}\),
+For a free row \(r_i\in\mathbb R^{1\times n}\),
 \[
 (H_i,(H_A)_i)=r_i[N\ AN].
 \]
