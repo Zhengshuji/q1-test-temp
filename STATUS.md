@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft；84 号修实约定/Renegar/A.1/Appendix B，85 号关闭 $r=0$，318 冻结审计补齐 $\exists\mathbb R$ 编码的数据约束与全部计数）。**八条冻结检查已全部闭合，状态 M2**；到 M3 只差一次专家独立复核。冻结清单见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（**定稿·送审版**：三定理 + 两推论，Theorem 1 固定 $q$、Theorem 2 固定 $\kappa_{\rm obs}$、Theorem 3 $\exists\mathbb R$；84/85/318/319 四轮修补；八条冻结检查全部闭合，M2）。随论文的**残余风险说明**见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)；到 M3 只差一次专家独立复核。冻结清单见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
 
 ---
 
