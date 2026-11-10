@@ -17,8 +17,9 @@ decision problem is in deterministic polynomial time, with a coarse bound
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
 \]
 where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
-the problem is fixed-parameter tractable with bound
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). We also record
+the problem is fixed-parameter tractable in the real-RAM model with bound
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\); the bit-model version uses
+Renegar's bound in the form \((sD)^{O(N)}\operatorname{poly}(B)\). We also record
 \(q1\in\exists\mathbb R\) and the combined bound
 \[
 T\le \min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
@@ -361,11 +362,11 @@ The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
 
 ## 8. Theorem 3: fixed effective dimension
 
-**Theorem 3.** For rational input, \(q1\) is decidable in
+**Theorem 3 (real-RAM).** For rational input, \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
-bit operations, where
+arithmetic operations, where
 \[
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN]
 \]
@@ -397,6 +398,10 @@ which is not FPT in the bit model.
 
 The case \(r=0\) is decided separately by a polynomial left-inverse test for
 \(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
+
+**Corollary 3b (bit model).** If Renegar's bound is available in the form
+\((sD)^{O(N)}\operatorname{poly}(B)\), then the same algorithm decides \(q1\)
+in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
 
 *Lean status.* The left-inverse/injectivity core and the zero-free-row
 parameter count are verified in `Q1Paper.FPT`
