@@ -87,4 +87,39 @@ theorem natDegree_adjRowInverse_le {q ω : ℕ} (hω : 1 ≤ ω)
         omega
     _ = ω - 1 := by omega
 
+/-- The assembled rectangular left inverse has degrees at most 2ω - 2. -/
+theorem exists_leftInverse_linear {q ω : ℕ} (hω : 1 ≤ ω)
+    (Q : Matrix (Fin q) (Fin ω) K[X]) (hlin : ∀ i j, (Q i j).natDegree ≤ 1)
+    (hminor : ∀ α : K, ∃ e : Fin ω ↪ Fin q, (minors Q e).eval α ≠ 0) :
+    ∃ S : Matrix (Fin ω) (Fin q) K[X],
+      S * Q = 1 ∧ ∀ i j, (S i j).natDegree ≤ 2 * ω - 2 := by
+  classical
+  have hdeg : ∀ e : Fin ω ↪ Fin q, (minors Q e).natDegree ≤ ω := by
+    intro e
+    have := natDegree_det_le (Q.submatrix (e : Fin ω → Fin q) id) 1
+      (fun i j => hlin (e i) j)
+    simpa [minors] using this
+  obtain ⟨g, hbez, hgdeg⟩ :=
+    exists_bezout_family (f := fun e : Fin ω ↪ Fin q => minors Q e) hω hdeg hminor
+  refine ⟨∑ e, g e • adjRowInverse (e : Fin ω → Fin q) Q,
+    leftInverse_of_bezout (Q := Q) hbez, ?_⟩
+  intro i j
+  rw [Matrix.sum_apply]
+  refine le_trans
+    (Polynomial.natDegree_sum_le (Finset.univ : Finset (Fin ω ↪ Fin q)) _) ?_
+  refine Finset.sup_le ?_
+  intro e _
+  have h1 : (g e).natDegree ≤ ω - 1 := by
+    have hlt := hgdeg e
+    omega
+  have h2 : (adjRowInverse (e : Fin ω → Fin q) Q i j).natDegree ≤ ω - 1 :=
+    natDegree_adjRowInverse_le hω Q hlin (e : Fin ω → Fin q) i j
+  calc (((g e) • adjRowInverse (e : Fin ω → Fin q) Q) i j).natDegree
+      = (g e * adjRowInverse (e : Fin ω → Fin q) Q i j).natDegree := by
+        rw [Matrix.smul_apply, smul_eq_mul]
+    _ ≤ (g e).natDegree + (adjRowInverse (e : Fin ω → Fin q) Q i j).natDegree :=
+        Polynomial.natDegree_mul_le
+    _ ≤ (ω - 1) + (ω - 1) := Nat.add_le_add h1 h2
+    _ = 2 * ω - 2 := by omega
+
 end Q1Paper
