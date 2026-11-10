@@ -17,9 +17,9 @@ decision problem is in deterministic polynomial time, with a coarse bound
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
 \]
 where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
-the problem is fixed-parameter tractable in the real-RAM model with bound
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\); the bit-model version uses
-Renegar's bound in the form \((sD)^{O(N)}\operatorname{poly}(B)\). We also record
+the problem is fixed-parameter tractable, for \(r\ge1\), with bound
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
+We also record
 \(q1\in\exists\mathbb R\) and the combined bound
 \[
 T\le \min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
@@ -436,8 +436,7 @@ the full r=0 polynomial test and the bit-complexity bound are paper-level.
 \(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
 See Appendix B.
 
-**Theorem 4 (real-RAM; bit model under Corollary 3b).** The decision time
-satisfies
+**Theorem 4.** For \(r\ge1\), the decision time in the bit model satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
@@ -703,16 +702,18 @@ preprocessing costs \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
 
 The real-feasibility problem has
 \[
-N=\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs})
+N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})
 \]
 variables, at most \(2\omega+O(1)=f(\kappa_{\rm obs})\) equations, degree at
 most \(\kappa_{\rm obs}+1\), and coefficient bit length
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). Renegar's bound gives
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). Renegar's Part II
+bound \(B(\log B)(\log\log B)(sD)^{O(N)}\) gives
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
-bit operations under the `poly(B)` form of Corollary 3b. The case \(r=0\) is decided separately by the polynomial
-left-inverse test; \(k=0\) and \(\omega=0\) are direct.
+bit operations. The case \(r=0\) is not covered by this counting; it is the
+separate polynomial-matrix obligation recorded in Section 8. The cases
+\(k=0\) and \(\omega=0\) are direct.
 
 ## Appendix B. Real-algebraic certificate
 
