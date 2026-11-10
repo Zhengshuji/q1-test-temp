@@ -178,8 +178,9 @@ the rank-nullity theorem for \(r_i\mapsto(r_iN,r_iAN)\), whose image is \(\mathc
 Since \(N\) has full column rank, its columns are independent in \([N\ AN]\), hence
 \(k\le d_0\); and \(d_0\le rd_0=\kappa_{\rm obs}\) for \(r\ge1\).
 
-*Lean status.* The abstract rank-nullity core is verified in `Q1Paper.Basic`
-(`finrank_range_pairMap`); the matrix-level \(\mathcal T\) statement is planned.
+*Lean status.* The free-pair space and dimension count are verified in `Q1Paper.FreeRows`
+(`freePairSpace`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace`);
+the matrix-level \(\mathcal T\) identification with \(\operatorname{row}[N\ AN]\) is paper-level.
 
 ## 5. Lemma C: rank factorization and consistency
 
@@ -435,6 +436,7 @@ See `paper/verification_log.md`.
 Lean declarations currently covering the algebraic kernel:
 
 - `Q1Paper.ker_compressed_iff` (Lemma A compression criterion);
+- `Q1Paper.mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` (Lemma B free-pair space);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`

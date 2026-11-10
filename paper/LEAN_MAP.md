@@ -16,6 +16,9 @@
 | Lemma B (common kernel) | `Q1Paper.ker_pairMap` | `Basic.lean` | Lean | literal |
 | Lemma B (rank-nullity) | `Q1Paper.finrank_range_pairMap` | `Basic.lean` | Lean | literal |
 | Lemma B (common-kernel form) | `Q1Paper.finrank_range_pairMap_common` | `Basic.lean` | Lean | literal, common-kernel form |
+| Lemma B (free-pair space) | `Q1Paper.mem_freePairSpace_iff` | `FreeRows.lean` | Lean | literal |
+| Lemma B (dimension count) | `Q1Paper.finrank_freePairSpace_add_ker` | `FreeRows.lean` | Lean | literal |
+| Lemma B (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | Lean | literal |
 
 Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from `MyProof`):
 
@@ -33,7 +36,7 @@ depend only on `propext`, `Classical.choice`, `Quot.sound`.
 | Paper item | Planned Lean module | Expected coverage | Known gap |
 |---|---|---|---|
 | Lemma A | `Compression.lean` | `ker_compressed_iff`: compressed kernel inclusion ↔ `ker L ⊓ K0 ≤ ker(LA) ⊓ K0` | full pencil-gcd and matrix bridge still paper/planned |
-| Lemma B | `FreeRows.lean` | \(\mathcal T\), \(d_0\), \(\kappa_{\rm obs}\) | matrix row-space infrastructure |
+| Lemma B | `FreeRows.lean` | `freePairSpace`, `mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` | matrix row-space infrastructure |
 | Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
 | Lemma D | `SpectralCertificate.lean` | Bezout, Gram certificate, shifted index | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
 | Lemma E | `FixedOrder.lean` | reduction equivalence | real-feasibility step not Lean |

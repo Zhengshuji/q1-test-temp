@@ -37,6 +37,9 @@ Status values:
 | `Q1Paper.finrank_range_pairMap` | rank-nullity for the pair map | allowed only |
 | `Q1Paper.finrank_range_pairMap_common` | common-kernel form | allowed only |
 | `Q1Paper.ker_compressed_iff` | compressed kernel inclusion criterion | allowed only |
+| `Q1Paper.mem_freePairSpace_iff` | membership in free-pair space | allowed only |
+| `Q1Paper.finrank_freePairSpace_add_ker` | dimension count | allowed only |
+| `Q1Paper.kappaObs_eq_mul_freePairSpace` | effective dimension | allowed only |
 | `b24_factor` | quotient factorization | allowed only |
 | `b24_factor_unique` | uniqueness of the quotient factor | allowed only |
 | `KappaObs.kappaObs_eq_row_count` | effective dimension | allowed only |
