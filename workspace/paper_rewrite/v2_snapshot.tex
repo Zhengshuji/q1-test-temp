@@ -589,6 +589,7 @@ $D\gets$ rational matrix with $\ker D=\operatorname{row}[N\ AN]$
 \mathcal L^{O(q^2)}
 \]
 bit operations.
+\end{thm}
 
 \emph{Algorithm.} Enumerate $\omega=0,\ldots,q$ and the pivot sets $J\subseteq\{1,\dots,k\}$, $|J|=\omega$. For each chart, form the existential real formula $\Phi_{\omega,J}(X,G,x)$ with the following constraints:
 
@@ -684,7 +685,7 @@ $\kappa_{\rm obs}\gets rd_0$
 \end{algorithmic}
 \end{algorithm}
 
-\textbf{Theorem 2 (bit model).} For rational input and every $r\ge0$, $q1$ is decidable in
+\begin{thm}[2] For rational input and every $r\ge0$, $q1$ is decidable in
 
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
@@ -734,13 +735,14 @@ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 bit operations. This makes the bit-model statement unconditional, subject to the coefficient-size estimate in Section~\ref{sec:fpt}.
 
 \begin{cor}[1] The same algorithm uses $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ arithmetic operations.
+\end{cor}
 
 \subsection{The zero-free-row case: an exact polynomial-time pencil test}\label{sec:zero}
 When $r=0$ there are no free rows: $L=L_0$ is fixed and $\kappa_{\rm obs}=0$. Only two conditions remain, and both are decidable without any parameter-dependent search. $\eqref{eq:5a}$ is a constant-rank test on $H=L_0N$, $H_A=L_0AN$. $\eqref{eq:5b}$ is the constancy of the rank of the degree-one pencil $\lambda X-G$.
 
 We first isolate the pencil statement.
 
-\textbf{Lemma 6 (degree-one pencil test).} Let $X,G\in\mathbb Q^{q\times\omega}$ with $q\ge\omega\ge1$, and put $Q(\lambda)=\lambda X-G$. The following are equivalent:
+\begin{lem}[6] Let $X,G\in\mathbb Q^{q\times\omega}$ with $q\ge\omega\ge1$, and put $Q(\lambda)=\lambda X-G$. The following are equivalent:
 
 \begin{enumerate}
 \item $\operatorname{rank}Q(\lambda)=\omega$ for every $\lambda\in\mathbb C$;
@@ -756,7 +758,7 @@ S_{2\omega-2}X&=0 .
 \end{aligned}
 \end{equation}
 \end{enumerate}
-\end{cor}
+\end{lem}
 \emph{Proof.}
 
 \emph{(1)$\Leftrightarrow$(2).} $Q$ is $q\times\omega$, so $\operatorname{rank}Q(\lambda)<\omega$ holds exactly when every maximal minor vanishes at $\lambda$.
@@ -785,6 +787,7 @@ All coefficients are entries of $X$, $G$, or $0,\pm1$. Clearing the denominators
 which is $2\omega-2$ for $d=1$. Degree bounds for polynomial-matrix left inverses are studied classically \cite{fab90}; the bound above is the elementary adjugate--B\'ezout one, and only the case $d=1$ is used in this paper. The general bound may be useful if the observer model is extended. (For $d=0$ the pencil is constant and the statement is the obvious rank test.)
 
 \begin{prop}[1] Let $r=0$, so $L=L_0$. Feasibility of $\eqref{eq:5a}\wedge\eqref{eq:5b}$ is decidable in $\operatorname{poly}(n,\mathcal L)$ bit operations.
+\end{prop}
 
 \emph{Algorithm.} Compute $N$ (a basis of $\ker[C;CA]$), $H=L_0N$, $H_A=L_0AN$.
 
@@ -861,16 +864,16 @@ The Kronecker form is not used by the algorithm. The reading recorded in Section
 
 
 \section{Membership in the existential theory of the reals}\label{sec:existsr}
-\textbf{Theorem 3.} For every fixed $q$, $\mathrm{DEC}(q)\in\exists\mathbb R$. Consequently the threshold problem $\mathrm{MINDEC}(Q)$ is in $\exists\mathbb R$ for every $Q$.
+\begin{thm}[3] For every fixed $q$, $\mathrm{DEC}(q)\in\exists\mathbb R$. Consequently the threshold problem $\mathrm{MINDEC}(Q)$ is in $\exists\mathbb R$ for every $Q$.
 
-\end{prop}
+\end{thm}
 \emph{Proof.} By Appendix~\ref{app:encoding}: the encoding is a finite disjunction over $\omega=0,\dots,\min(q,k)$, each branch a polynomial-size system with the data constraints \eqref{eq:B1}--\eqref{eq:B2}, and its solutions correspond exactly to feasible $L$. For $\mathrm{MINDEC}(Q)$ take the finite disjunction over $q=r_0,\dots,Q$. $\square$
 
 \begin{cor}[2] For every $r\ge0$, the decision time in the bit model satisfies $T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}$.
+\end{cor}
 
 For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by Proposition 1.
 
-\end{cor}
 \emph{Proof.} Theorem 1 gives the first bound for fixed $q$; Theorem 2 the second. Both algorithms decide the same language, so one may run either. $\square$
 
 
