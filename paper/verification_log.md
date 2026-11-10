@@ -36,6 +36,8 @@ Axiom audit:
 'Q1Paper.injective_of_leftInverse' depends on axioms: [propext, Quot.sound]
 'Q1Paper.finrank_le_of_leftInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.kappaObs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.finrank_domain_le_freePairSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.freePairDim_le_kappaObs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'b24_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'b24_factor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaObs.kappaObs_eq_row_count' depends on axioms: [propext, Classical.choice, Quot.sound]

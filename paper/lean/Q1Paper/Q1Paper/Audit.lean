@@ -15,8 +15,10 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.injective_of_leftInverse
 #print axioms Q1Paper.finrank_le_of_leftInverse
 #print axioms Q1Paper.kappaObs_zero
+#print axioms Q1Paper.freePairDim_le_kappaObs
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
+#print axioms Q1Paper.finrank_domain_le_freePairSpace
 #print axioms Q1Paper.finrank_freePairSpace_add_ker
 #print axioms Q1Paper.kappaObs_eq_mul_freePairSpace
 #print axioms Q1Paper.exists_solution_iff_mem_range
@@ -29,8 +31,10 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.injective_of_leftInverse
 #print axioms Q1Paper.finrank_le_of_leftInverse
 #print axioms Q1Paper.kappaObs_zero
+#print axioms Q1Paper.freePairDim_le_kappaObs
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
+#print axioms Q1Paper.finrank_domain_le_freePairSpace
 #print axioms Q1Paper.finrank_freePairSpace_add_ker
 #print axioms Q1Paper.kappaObs_eq_mul_freePairSpace
 #print axioms Q1Paper.exists_solution_iff_mem_range

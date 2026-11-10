@@ -46,6 +46,8 @@ Status values:
 | `Q1Paper.sum_sq_eq_zero_iff` | real sum of squares | allowed only |
 | `Q1Paper.G_form_iff` | G=FX substitution | allowed only |
 | `Q1Paper.injective_of_leftInverse` | left inverse => injective | allowed only |
+| `Q1Paper.finrank_domain_le_freePairSpace` | k ≤ d0 | allowed only |
+| `Q1Paper.freePairDim_le_kappaObs` | d0 ≤ κ | allowed only |
 | `Q1Paper.finrank_le_of_leftInverse` | dimension bound | allowed only |
 | `Q1Paper.kappaObs_zero` | r=0 parameter count | allowed only |
 | `b24_factor` | quotient factorization | allowed only |

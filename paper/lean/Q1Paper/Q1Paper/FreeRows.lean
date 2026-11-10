@@ -5,6 +5,7 @@ Lemma B, algebraic core: the space of free compressed row pairs is the
 range of the pair map, and its dimension is the rank of [N; AN].
 -/
 
+import Q1Paper.Basic
 import Q1Paper.Legacy.KappaObs
 
 set_option linter.unusedSectionVars false
@@ -44,5 +45,19 @@ theorem finrank_freePairSpace_add_ker (f g : E →ₗ[K] F) :
 theorem kappaObs_eq_mul_freePairSpace (r : ℕ) (f g : E →ₗ[K] F) :
     KappaObs.kappaObs r f g = r * finrank K (freePairSpace f g) :=
   rfl
+
+
+/-- If `f` is injective (for example `f = N` with `N` a basis), then the
+state dimension is at most the free-pair dimension. -/
+theorem finrank_domain_le_freePairSpace (f g : E →ₗ[K] F)
+    (hf : Function.Injective f) :
+    finrank K E ≤ finrank K (freePairSpace f g) := by
+  have hker : LinearMap.ker f = ⊥ := (LinearMap.ker_eq_bot).mpr hf
+  have h := finrank_range_pairMap f g
+  rw [ker_pairMap, hker, bot_inf_eq, finrank_bot, Nat.sub_zero] at h
+  rw [freePairSpace]
+  rw [← h]
+  exact le_rfl
+
 
 end Q1Paper

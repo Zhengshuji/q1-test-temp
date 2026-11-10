@@ -18,6 +18,7 @@
 | Lemma B (common-kernel form) | `Q1Paper.finrank_range_pairMap_common` | `Basic.lean` | Lean | literal, common-kernel form |
 | Lemma B (free-pair space) | `Q1Paper.mem_freePairSpace_iff` | `FreeRows.lean` | Lean | literal |
 | Lemma B (dimension count) | `Q1Paper.finrank_freePairSpace_add_ker` | `FreeRows.lean` | Lean | literal |
+| Lemma B (k ≤ d0) | `Q1Paper.finrank_domain_le_freePairSpace` | `FreeRows.lean` | Lean | literal for injective f |
 | Lemma B (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | Lean | literal |
 | Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
@@ -25,6 +26,7 @@
 | Lemma F (left inverse => injective) | `Q1Paper.injective_of_leftInverse` | `FPT.lean` | Lean | literal |
 | Lemma F (dimension bound) | `Q1Paper.finrank_le_of_leftInverse` | `FPT.lean` | Lean | literal |
 | Lemma F (r=0 parameter) | `Q1Paper.kappaObs_zero` | `FPT.lean` | Lean | literal |
+| Lemma F (d0 ≤ κ) | `Q1Paper.freePairDim_le_kappaObs` | `FPT.lean` | Lean | literal, r≥1 |
 | Lemma D (two-polynomial Bezout) | `Q1Paper.bezout_of_gcd_eq_one` | `SpectralCertificate.lean` | Lean | literal for Euclidean gcd one |
 | Lemma D (Gram positivity) | `Q1Paper.sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | Lean | literal |
 

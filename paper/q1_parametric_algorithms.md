@@ -628,7 +628,8 @@ handled separately in polynomial time.
 
 #### Fixed \(\kappa_{\rm obs}\)
 
-Assume \(r\ge1\), so \(k\le d_0\le\kappa_{\rm obs}\). The Gram matrices
+Assume \(r\ge1\), so \(k\le d_0\le\kappa_{\rm obs}\); both inequalities are Lean-verified
+(`finrank_domain_le_freePairSpace`, `freePairDim_le_kappaObs`). The Gram matrices
 \(G_H=H^{\mathsf T}H\) and \(G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A\) are
 \(k\times k\), hence of size at most \(\kappa_{\rm obs}\). Their elementary
 symmetric polynomials \(e_j\) for \(j\le\omega+1\le\kappa_{\rm obs}+1\) can

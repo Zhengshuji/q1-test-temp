@@ -5,7 +5,7 @@ Lemma F, first algebraic ingredients: the r = 0 left-inverse branch
 (an injective pencil) and the zero-free-row parameter count.
 -/
 
-import Q1Paper.Legacy.KappaObs
+import Q1Paper.FreeRows
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 open Module LinearMap
@@ -41,5 +41,14 @@ theorem finrank_le_of_leftInverse [FiniteDimensional K W]
 theorem kappaObs_zero (f g : W →ₗ[K] F) :
     KappaObs.kappaObs 0 f g = 0 := by
   simp [KappaObs.kappaObs]
+
+
+/-- For at least one free row, the free-pair dimension is bounded by the
+effective parameter. -/
+theorem freePairDim_le_kappaObs (r : ℕ) (hr : 1 ≤ r) (f g : W →ₗ[K] F) :
+    finrank K (freePairSpace f g) ≤ KappaObs.kappaObs r f g := by
+  rw [KappaObs.kappaObs]
+  exact Nat.le_mul_of_pos_left _ hr
+
 
 end Q1Paper
