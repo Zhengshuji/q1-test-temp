@@ -134,7 +134,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 |---|---|
 | 项目脉络/论文框架 | [HISTORY.md](HISTORY.md) |
 | 尝试总表 | [ATTEMPTS.md](ATTEMPTS.md) |
-| 当前送审件 | [85](workspace/for_expert/archive/85_r0_exact_kronecker-answer.md) |
+| 最近送审/裁决 | [85 送审](workspace/for_expert/archive/85_r0_exact_kronecker.md) + [答复](workspace/for_expert/archive/85_r0_exact_kronecker-answer.md) |
 | 可靠命题 | [docs/02](docs/02_theorems_proven.md) |
 | 文献综述 | [docs/07](docs/07_literature_review.md) |
 | 开放问题 | [docs/05](docs/05_open_questions.md) |

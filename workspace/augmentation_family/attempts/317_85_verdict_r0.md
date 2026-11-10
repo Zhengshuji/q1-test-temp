@@ -127,7 +127,7 @@ $Q(\lambda)=1$ 是正则铅笔、带一个无穷初等因子，但它在每个�
 ## 相关文件
 
 * [85 答复](../../for_expert/archive/85_r0_exact_kronecker-answer.md)（已归档）
-* [85 送审件](../../for_expert/85_r0_exact_kronecker.md)
+* [85 送审件](../../for_expert/archive/85_r0_exact_kronecker.md)（已归档）
 * [论文](../../../paper/q1_parametric_algorithms.md) §8、§8.1、§9、§10.1、A.5、A.5.1、附录 C
 * [c318](../../../tools/verification/c318_r0_linear_system.py)
 * [CLAIMS](../../../paper/CLAIMS.md) · [FREEZE_CHECKLIST](../../../paper/FREEZE_CHECKLIST.md) · [LEAN_MAP](../../../paper/LEAN_MAP.md)
