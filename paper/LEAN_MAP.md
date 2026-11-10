@@ -38,8 +38,8 @@ Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from 
 | Lemma A(ii), uniqueness | `b24_factor_unique` | `Legacy/B24Phi.lean` | literal |
 | Lemma B, effective dimension | `KappaObs.kappaObs_eq_row_count` | `Legacy/KappaObs.lean` | literal |
 
-Axiom audit (2026-11-10): the four `Q1Paper` declarations and the three reused declarations
-depend only on `propext`, `Classical.choice`, `Quot.sound`.
+Axiom audit (2026-11-10): every declaration listed above depends only on
+`propext`, `Classical.choice`, `Quot.sound`; no `sorryAx` or custom axiom occurs.
 
 ## Planned modules and gaps
 
@@ -49,9 +49,9 @@ depend only on `propext`, `Classical.choice`, `Quot.sound`.
 | Lemma B | `FreeRows.lean` | `freePairSpace`, `mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` | matrix row-space infrastructure |
 | Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
 | Lemma D | `SpectralCertificate.lean` | two-polynomial Bezout from Euclidean gcd; Gram certificate/shifted index still paper-level | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
-| Lemma E | `FixedOrder.lean` | reduction equivalence | real-feasibility step not Lean |
+| Lemma E | `FixedOrder.lean` | `G=FX` substitution | full reduction equivalence and real-feasibility step not Lean |
 | Lemma F | `FPT.lean` | `injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero`; full reduction equivalence still paper-level | bit complexity and QE not Lean |
-| Theorem 1 | `ExistsR.lean` | left-inverse certificate → injectivity | complex-to-real encoding not Lean |
+| Theorem 1 | — | paper only | `ExistsR.lean` is not implemented; the direct encoding is paper-level |
 | Theorems 2–4 | — | paper only | Renegar/QE bounds and runtime |
 
 ## Rule
