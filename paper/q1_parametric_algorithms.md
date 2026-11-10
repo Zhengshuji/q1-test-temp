@@ -575,13 +575,24 @@ two-polynomial core verified in `Q1Paper.bezout_of_gcd_eq_one`; the degree
 bookkeeping is paper-level.
 
 **Gram certificate.** Let \(f_i\) be the maximal minors of
-\(P(\lambda)\). Let \(B\) have rows indexed by \((i,j)\), \(0\le j<\omega\),
+\(P(\lambda)\), indexed by \(i=(I,J)\); each has degree at most
+\(\omega\). Let \(B\) have rows indexed by \((i,j)\), \(0\le j<\omega\),
 columns indexed by \(t=0,\dots,2\omega-1\), and entries
 \[
 B_{(i,j),t}=c_{i,t-j},
 \]
-where \(c_{i,a}\) is the coefficient of \(\lambda^a\) in \(f_i\). The rows
-of \(B\) are the coefficient vectors of \(\lambda^j f_i\). Therefore
+where \(c_{i,a}\) is the coefficient of \(\lambda^a\) in \(f_i\) and
+\(c_{i,a}=0\) outside \(0\le a\le\omega\). Thus the number of rows is
+\(\omega\binom{k}{\omega}\) and the number of columns is \(2\omega\).
+The row indexed by \((i,j)\) is the coefficient vector of
+\(\lambda^j f_i\), whose degree is at most
+\(j+\deg f_i\le2\omega-1\). Consequently
+\[
+\operatorname{row}B
+=\left\{\text{coefficient vector of }\sum_i g_i f_i:
+\deg g_i<\omega\right\}.
+\]
+Therefore
 \[
 e_0\in\operatorname{row}B
 \iff
