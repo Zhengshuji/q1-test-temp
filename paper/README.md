@@ -16,7 +16,7 @@ Proposition 3c (the 85 review's linear-system test).
 | File | Purpose |
 |---|---|
 | `current/q1_parametric_algorithms.tex` | the paper — **source of record** (IEEEtran, `journal` option) |
-| `current/q1_parametric_algorithms.pdf` | compiled PDF (11 pages), compiled in place |
+| `current/q1_parametric_algorithms.pdf` | compiled PDF (12 pages), compiled in place |
 | `q1_parametric_algorithms.md` | retired: a pointer stub only, kept so that old links resolve |
 | `REVISION_PLAN.md` | 重排与仓库建设计划（9 节骨架、Literature Review、公式规则、仓库结构） |
 | `REVIEW_NOTES.md` | companion note: residual risks, ranked, with the three questions to the reader |
