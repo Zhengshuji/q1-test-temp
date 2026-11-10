@@ -109,7 +109,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ## 5. 论文与 Lean
 
-- 论文：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/q1_parametric_algorithms.pdf)；
+- 论文：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/q1_parametric_algorithms.pdf)（12 页；`pdflatex` 就地编译）；
 - 论文台账：[paper/CLAIMS.md](paper/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
 - Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>

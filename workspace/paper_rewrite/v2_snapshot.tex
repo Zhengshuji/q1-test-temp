@@ -1,4 +1,4 @@
-﻿\documentclass[journal]{IEEEtran}
+\documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{amsthm}
 \usepackage{booktabs,array}
@@ -894,7 +894,7 @@ $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]\le 2rn$ can be quadratic in $n$; w
 
 \begin{enumerate}
 \item \emph{The reduction is where the work is.} Building the formula needs no enumeration of the $\binom q\omega\binom k\omega$ maximal minors (Cauchy--Binet, Section~\ref{sec:cb}), no enumeration of the $r_0$ fixed rows, and no chart over $\operatorname{Gr}(\omega,k)$; the construction cost is $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, which is what separates the result from the trivial statement "$q1$ is a $\kappa_{\rm obs}$-variable real problem".
-\item \emph{The parameter is bounded on infinite families.} Take $p=n-1$, $C=[I_{n-1}\ 0]$, and $A$ whose last column lies in $\ker C$ (so that the last column of $CA$ vanishes). Then $\ker[C;CA]=\operatorname{span}\{e_n\}$, hence $k=1$, and $d_0=\operatorname{rank}[N\ AN]\le2$; with one free row, $\kappa_{\rm obs}\le2$ while $n$ is unbounded. On this family Theorem 2 gives $\operatorname{poly}(\mathcal L)$ time with no $n$-dependence in the exponent (checked for $n=4,\dots,8$ by \texttt{c319}).
+\item \emph{The parameter is bounded on infinite families.} Take $p=n-1$, $C=[I_{n-1}\ 0]$, and $A$ whose last column lies in $\ker C$ (so that the last column of $CA$ vanishes). Then $\ker[C;CA]=\operatorname{span}\{e_n\}$, hence $k=1$, and $d_0=\operatorname{rank}[N\ AN]\le2$; with one free row, $\kappa_{\rm obs}\le2$ while $n$ is unbounded. On this family Theorem 2 gives $\operatorname{poly}(\mathcal L)$ time with no $n$-dependence in the exponent (checked for $n=4,\dots,8$ by exact computation).
 \end{enumerate}
 Whether $\kappa_{\rm obs}$ is optimal is open, and three levels of further reduction are worth separating.
 
@@ -1033,23 +1033,23 @@ the number of equations is polynomial, and the degrees are bounded by $2\omega-2
   (arXiv:2307.08923.)
 \bibitem{lof26} J. L\"{o}fberg. Static output-feedback stabilization is
   NP-hard. arXiv:2609.16886, 2026 (preprint).
-  TODO: no journal or conference version is recorded in the source notes.
+%   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{liu26} Z. Liu. Computational complexity of static output feedback
   stabilization. arXiv:2610.00390, 2026 (preprint).
-  TODO: no journal or conference version is recorded in the source notes.
+%   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{bar26} G. Barkai, I. Shames. On the NP-hardness of unconstrained
   static output feedback stabilization. arXiv:2609.38728, 2026 (preprint).
-  TODO: no journal or conference version is recorded in the source notes.
+%   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{maj26} A. Majumdar. Affine rank minimization is
   $\exists\mathbb{R}$ complete. arXiv:2602.14037, 2026 (preprint).
-  TODO: no journal or conference version is recorded in the source notes.
+%   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{dod08} M. Dodig. Matrix pencils completion problems.
   \emph{Linear Algebra Appl.}, vol. 428, pp. 259--304, 2008.
-  TODO: issue number and DOI are not recorded in the source notes.
+%   TODO: issue number and DOI are not recorded in the source notes.
 \bibitem{bpr06} S. Basu, R. Pollack, M.-F. Roy. \emph{Algorithms in Real
   Algebraic Geometry}, 2nd ed. Berlin, Germany: Springer, 2006,
   Algorithms and Computation in Mathematics, vol. 10.
-  TODO: the DOI was not recorded in the source notes; the edition and
-  series volume should be checked against the publisher's record.
+%   TODO: the DOI was not recorded in the source notes; the edition and
+%   series volume should be checked against the publisher's record.
 \end{thebibliography}
 \end{document}
