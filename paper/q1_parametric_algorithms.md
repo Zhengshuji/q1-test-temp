@@ -598,31 +598,62 @@ Cauchy–Binet theorem.
 
 ### A.5 Complexity estimates
 
+We use the standard bit model: the input has rational entries of total bit
+length \(\mathcal L\), and \(n,p,q\le n\le\mathcal L\). Renegar's
+real-feasibility bound is singly exponential in the number \(N\) of variables
+and polynomial in the number of polynomials, their degree \(D\), and their
+coefficient bit length \(B\); we write it schematically as
+\((sD)^{O(N)}\operatorname{poly}(B)\).
+
+#### Fixed \(q\)
+
 For fixed \(q\), the algorithm enumerates at most \((q+1)k^q\) pivot charts.
-In each chart it quantifies \(O(q^2)\) real variables (the entries of
-\(X,G\) and the rank-consistency variable \(b\)). The constraints are
-polynomials of degree \(O(k)\) in these variables, and the number of
-monomials is at most \(k^{O(q^2)}\). A singly exponential real-feasibility
-bound (Renegar) therefore gives
+In one chart the quantified variables are the entries of \(X,G\), and the
+spectral certificate:
+\[
+N=q\omega+q\omega+2\omega=O(q^2).
+\]
+The constraints are the rank-consistency disjunction and the Gram/spectral
+certificates. Their number is \(O(k)\), their degree is \(O(k)\), and their
+coefficients have bit length \(\operatorname{poly}(n,\mathcal L)\).
+The number of monomials in \(N=O(q^2)\) variables of degree \(O(k)\) is at
+most \(k^{O(q^2)}\). Since \(q\) is fixed, \(k^{O(q^2)}\le n^{O(q^2)}\le
+\mathcal L^{O(q^2)}\), and the chart enumeration contributes another
+\(k^q\le n^q\le\mathcal L^q\) factor. Renegar's bound therefore gives
 \[
 \mathcal L^{O(q^2)}
 \]
 bit operations. The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are
-handled separately in constant or linear time.
+handled separately in polynomial time.
 
-For fixed \(\kappa_{\rm obs}\), the free rows contribute exactly
-\(\kappa_{\rm obs}\) real coordinates. The Gram matrices
-\(G_H=H^{\mathsf T}H\), \(G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A\) have
-entries that are sums of at most \(q\) products, and the \(2\omega\)-Gram
-certificate adds \(2\omega\) variables. Thus the real-feasibility problem has
+#### Fixed \(\kappa_{\rm obs}\)
+
+Assume \(r\ge1\), so \(k\le d_0\le\kappa_{\rm obs}\). The Gram matrices
+\(G_H=H^{\mathsf T}H\) and \(G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A\) are
+\(k\times k\), hence of size at most \(\kappa_{\rm obs}\). Their elementary
+symmetric polynomials \(e_j\) for \(j\le\omega+1\le\kappa_{\rm obs}+1\) can
+be evaluated by determinant expansion in \(k^{O(j)}=f(\kappa_{\rm obs})\)
+operations.
+
+The matrix \(B^{\mathsf T}B\) is computed from the Cauchy–Binet kernel
+\(K(\lambda,\mu)\). The sum has at most
+\(\binom{k}{\omega}\le2^{\kappa_{\rm obs}}\) terms, each an \(\omega\times
+\omega\) determinant; all coefficients are rational of bit length
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). Thus the
+preprocessing costs \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+
+The real-feasibility problem has
 \[
-\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs})
+N=\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs})
 \]
-variables. All rational preprocessing (bases, pivots, Cauchy–Binet data)
-takes polynomial time in \(\mathcal L\); the coefficient bit length is
-bounded by \(\operatorname{poly}(\mathcal L)\) times a function of
-\(\kappa_{\rm obs}\). Renegar's bound then gives
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+variables, at most \(2\omega+O(1)=f(\kappa_{\rm obs})\) equations, degree at
+most \(\kappa_{\rm obs}+1\), and coefficient bit length
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). Renegar's bound gives
+\[
+f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
+\]
+bit operations. The case \(r=0\) is decided separately by the polynomial
+left-inverse test; \(k=0\) and \(\omega=0\) are direct.
 
 ## Appendix B. Real-algebraic certificate
 
