@@ -399,7 +399,7 @@ which is not FPT in the bit model.
 The case \(r=0\) is decided separately by a polynomial left-inverse test for
 \(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
 
-**Corollary 3b (bit model).** If Renegar's bound is available in the form
+**Corollary 3b (bit model).** If Renegar's bound [Renegar 1992] is available in the form
 \((sD)^{O(N)}\operatorname{poly}(B)\), then the same algorithm decides \(q1\)
 in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
 
@@ -614,7 +614,7 @@ Cauchy–Binet theorem.
 
 We use the standard bit model: the input has rational entries of total bit
 length \(\mathcal L\), and \(n,p,q\le n\le\mathcal L\). Renegar's
-real-feasibility bound is singly exponential in the number \(N\) of variables
+real-feasibility bound [Renegar 1992] is singly exponential in the number \(N\) of variables
 and polynomial in the number of polynomials, their degree \(D\), and their
 coefficient bit length \(B\); we write it schematically as
 \((sD)^{O(N)}\operatorname{poly}(B)\). The `poly(B)` dependence is the form
@@ -698,7 +698,7 @@ so \(S=\sum_I g_I S_I\) satisfies \(SQ=I_\omega\). Since
 of \(S\) are the unknowns; the identity is linear in them and
 has \(O(\omega^2q)=O(q^3)\) entries. Complex variables are encoded by real and
 imaginary parts, and the degree bound follows from the standard right-inverse
-criterion for polynomial matrices (Noferini–Van Dooren). Degenerate strata
+criterion for polynomial matrices [Noferini–Van Dooren 2023]. Degenerate strata
 \(\dim(Z\cap\mathcal V)=s\) are handled by the finite disjunction over
 \(s=0,\dots,q\) used in the compact encoding. This proves
 \(q1\in\exists\mathbb R\).
@@ -706,6 +706,12 @@ criterion for polynomial matrices (Noferini–Van Dooren). Degenerate strata
 ## Appendix C. Verification record
 
 See `paper/verification_log.md`.
+
+**Reproducibility.** The Lean sources are mirrored under `paper/lean/Q1Paper/`;
+the WSL build command is `bash scripts/check.sh`. The exact Python checks are
+under `tools/verification/` and are summarized in `paper/verification_log.md`.
+These checks are finite evidence; they are not proofs and do not replace the
+paper arguments or the Lean kernel.
 
 Lean declarations currently covering the algebraic kernel:
 
