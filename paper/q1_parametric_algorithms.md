@@ -592,14 +592,25 @@ By the Bezout lemma, the right-hand side is equivalent to \((5b)\). For real
 further equivalent to the linear system
 \(B^{\mathsf T}Bx=e_0\).
 
-**Cauchy–Binet.** For
+**Cauchy–Binet.** We use the rectangular identity
+\[
+\det(AC)=\sum_{|J|=\omega}\det(A_{:,J})\det(C_{J,:}),
+\qquad A\in\mathbb R^{\omega\times k},\ C\in\mathbb R^{k\times\omega}.
+\]
+For each column set \(J\), apply it to
+\(A=P(\lambda)_{:,J}^{\mathsf T}\) and \(C=P(\mu)_{:,J}\); the sum over
+row sets \(I\) gives
+\[
+\det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right)
+=\sum_{|I|=\omega}
+f_{I,J}(\lambda)f_{I,J}(\mu).
+\]
+Summing over \(J\),
 \[
 K(\lambda,\mu)=\sum_{|J|=\omega}
-\det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right),
-\]
-Cauchy–Binet gives
-\[
-K(\lambda,\mu)=\sum_i f_i(\lambda)f_i(\mu).
+\det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right)
+=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu)
+=\sum_i f_i(\lambda)f_i(\mu).
 \]
 If \(S_{a,b}\) is the coefficient of \(\lambda^a\mu^b\) in \(K\), then
 \[
