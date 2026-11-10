@@ -370,11 +370,11 @@ The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
 
 ## 8. Theorem 3: fixed effective dimension
 
-**Theorem 3 (real-RAM).** For rational input, \(q1\) is decidable in
+**Theorem 3 (bit model).** For rational input and \(r\ge1\), \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
-arithmetic operations, where
+bit operations, where
 \[
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN]
 \]
@@ -391,25 +391,37 @@ G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,
 Encode \((5b)\) by the \(2\omega\)-variable certificate of Lemma D. Compute \(B^{\mathsf T}B\)
 from \(K(\lambda,\mu)\) by Cauchy–Binet. The quantified variables are
 \[
-\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs}),
+N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})
 \]
-and all coefficients are computable in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\)
-time. A singly exponential real-feasibility bound gives the FPT statement.
+(the discrete choice of \(\omega\) is a finite disjunction, not an existential real
+variable). The number of polynomials, their degree, and their coefficient bit
+length are all \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
 
-**Model note.** In the real-RAM model the displayed bound counts arithmetic
-operations. In the bit model we use Renegar's bound in the form
-\((sD)^{O(N)}\operatorname{poly}(B)\); this is the exact point recorded in
-`paper/COMPLEXITY_AUDIT.md`. If only \(B^{O(N)}\) is available, the bit-model
-statement weakens to
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)^{O(\kappa_{\rm obs})}\),
-which is not FPT in the bit model.
+Renegar's Part II bit bound has the form
+\[
+B(\log B)(\log\log B)(sD)^{O(N)}
+\]
+for integer-coefficient input, where \(N,s,D,B\) are the variable count, the
+number of polynomials, the maximum degree, and the maximum coefficient bit
+length. Substituting the bounds above gives
+\[
+f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
+\]
+bit operations. This makes the bit-model statement unconditional, subject to
+the coefficient-size estimate in Appendix A.5.
 
-The case \(r=0\) is decided separately by a polynomial left-inverse test for
-\(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
+**Corollary 3a (real-RAM).** The same algorithm uses
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) arithmetic operations.
 
-**Corollary 3b (bit model).** If Renegar's bound [Renegar 1992] is available in the form
-\((sD)^{O(N)}\operatorname{poly}(B)\), then the same algorithm decides \(q1\)
-in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
+**The \(r=0\) branch.** When \(r=0\), there are no free rows and
+\(\kappa_{\rm obs}=0\). The instance is fixed by \(L_0\), and \((5a)\) is a rank
+check. For \((5b)\), one must decide whether the maximal minors of
+\(Q(\lambda)=\lambda X-G\) generate the unit ideal in \(\mathbb Q[\lambda]\).
+The adjugate construction of Appendix B proves the degree bound \(2\omega-2\)
+but enumerates \(\binom q\omega\) minors, which is not polynomial in \(q\).
+A polynomial-time exact polynomial-matrix test (Smith form, unimodular
+completion, or a direct degree-one pencil algorithm) is still required; the
+paper records this as an explicit obligation rather than claiming it.
 
 *Lean status.* The left-inverse/injectivity core and the zero-free-row
 parameter count are verified in `Q1Paper.FPT`
