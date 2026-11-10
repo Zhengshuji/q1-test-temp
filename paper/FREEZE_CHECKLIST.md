@@ -50,7 +50,7 @@ draft banner is removed.
 2. **Fixed-\(q\) monomial count**: constants and the \(O(q^2)\) exponent; structural count done, constants not audited.
 3. **Gram row-space proof**: independent check of the coefficient-vector identification.
 4. **Cauchy–Binet**: general paper proof; c317 is only finite evidence.
-5. **\(r=0\) polynomial-time test**: open. The adjugate gives degree \(2\omega-2\) but enumerates \(\binom q\omega\) minors; a Smith-form/unimodular algorithm is required.
+5. **\(r=0\) polynomial-time test**: Proposition 3c uses the Kronecker form of a degree-one pencil [Beelen–Van Dooren 1988]. The citation and exact bit cost still need independent audit.
 6. **\(\exists\mathbb R\) encoding**: degree bound \(2\omega-2\) and degeneracy disjunction.
 7. **Theorems 2/3 assumptions**: \(k=0\), \(\omega=0\), \(r=0\), \(q<r_0\).
 8. **Field convention**: resolved in favour of real observer design; complex-\(R\) variant noted.

@@ -80,9 +80,8 @@ for \(r\ge1\).
 
 ## Open audit items
 
-- \(r=0\): polynomial-matrix test for unit ideal; adjugate enumerates
-  \(\binom q\omega\) minors, so a polynomial-time exact algorithm is still
-  required.
+- \(r=0\): Proposition 3c invokes the Kronecker form [Beelen–Van Dooren 1988];
+  the polynomial-time claim and its exact bit cost must be audited against that algorithm.
 - Constants in the monomial count for fixed \(q\).
 - \(k=0\), \(\omega=0\) direct checks.
 - Exact coefficient bounds in items 3–6.
