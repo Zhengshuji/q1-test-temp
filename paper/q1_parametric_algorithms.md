@@ -387,6 +387,14 @@ from \(K(\lambda,\mu)\) by Cauchy–Binet. The quantified variables are
 and all coefficients are computable in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\)
 time. A singly exponential real-feasibility bound gives the FPT statement.
 
+**Model note.** In the real-RAM model the displayed bound counts arithmetic
+operations. In the bit model we use Renegar's bound in the form
+\((sD)^{O(N)}\operatorname{poly}(B)\); this is the exact point recorded in
+`paper/COMPLEXITY_AUDIT.md`. If only \(B^{O(N)}\) is available, the bit-model
+statement weakens to
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)^{O(\kappa_{\rm obs})}\),
+which is not FPT in the bit model.
+
 The case \(r=0\) is decided separately by a polynomial left-inverse test for
 \(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
 
