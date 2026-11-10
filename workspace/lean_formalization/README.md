@@ -10,9 +10,9 @@
 
 ## 顺序（依赖驱动）
 
-| 步 | 内容 | 依赖 | 预计 |
+| 步 | 内容 | 依赖 | 状态 |
 |---|---|---|---|
-| 0 | **矩阵压缩恒等式 $(\ast)$**：$\operatorname{rank}[J;M]=\operatorname{rank}J+\operatorname{rank}(MN_J)$，两个版本（抽象线性映射 / 矩阵+核基） | 无（现有 `ker_compressed_iff` 可直接对接） | 短 |
+| 0 | **矩阵压缩恒等式 $(\ast)$**：`finrank (range (f.prod g)) = finrank (range f) + finrank (map g (ker f))` | 无 | ✅ **已完成**（`Q1Paper/RankIdentity.lean`，`finrank_range_prod`，公理仅 `propext/choice/Quot.sound`，`lake build` 9067 jobs 通过） |
 | 1 | **G2**：$s$ 个多项式的有界次数 Bézout。**不要**对 gcd 归纳（次数会膨胀）；走"两个一般线性组合：$F=\sum a_if_i$ 取非零，$G=\sum b_if_i$ 避开 $F$ 的有限根集（有限个真超平面覆盖不了 $K^s$），再用两多项式 Bézout，$g_i=Ua_i+Vb_i$，$\deg g_i<\omega$" | 已形式化的 `bezout_of_gcd_eq_one` | 中 |
 | 2 | **G3a**：矩形左逆。**不要**定义 `RectangularAdjugate`；令 $Q_I=E_IQ$、$S_I=\operatorname{adj}(Q_I)E_I$，用方阵 `Matrix.adjugate_mul` 推 $S_IQ=f_II_\omega$，再乘 Bézout 系数合并 | 第 1 步 | 中 |
 | 3 | **G3b**：多项式左逆 ↔ 系数线性系统 $(\ast\ast)$，双向；$\omega=1$ 单独处理（无中间方程）；实系数由复解取实部 | 第 2 步 | 中 |
