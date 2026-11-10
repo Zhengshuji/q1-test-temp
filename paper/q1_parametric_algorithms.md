@@ -17,7 +17,7 @@ decision problem is in deterministic polynomial time, with a coarse bound
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
 \]
 where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
-the problem is fixed-parameter tractable, for \(r\ge1\), with bound
+the problem is fixed-parameter tractable with bound
 \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
 We also record
 \(q1\in\exists\mathbb R\) and the combined bound
@@ -370,7 +370,7 @@ The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
 
 ## 8. Theorem 3: fixed effective dimension
 
-**Theorem 3 (bit model).** For rational input and \(r\ge1\), \(q1\) is decidable in
+**Theorem 3 (bit model).** For rational input, \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
@@ -413,15 +413,15 @@ the coefficient-size estimate in Appendix A.5.
 **Corollary 3a (real-RAM).** The same algorithm uses
 \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) arithmetic operations.
 
-**The \(r=0\) branch.** When \(r=0\), there are no free rows and
-\(\kappa_{\rm obs}=0\). The instance is fixed by \(L_0\), and \((5a)\) is a rank
-check. For \((5b)\), one must decide whether the maximal minors of
-\(Q(\lambda)=\lambda X-G\) generate the unit ideal in \(\mathbb Q[\lambda]\).
-The adjugate construction of Appendix B proves the degree bound \(2\omega-2\)
-but enumerates \(\binom q\omega\) minors, which is not polynomial in \(q\).
-A polynomial-time exact polynomial-matrix test (Smith form, unimodular
-completion, or a direct degree-one pencil algorithm) is still required; the
-paper records this as an explicit obligation rather than claiming it.
+**Proposition 3c (\(r=0\)).** When \(r=0\), there are no free rows and
+the instance is fixed by \(L_0\). The \((5a)\) check is a constant-rank test.
+For \((5b)\), \(Q(\lambda)=\lambda X-G\) is a \(q\times\omega\) degree-one
+pencil; it has full column rank for every finite \(\lambda\) iff its
+Kronecker canonical form has neither a right singular block nor a regular
+block. The Kronecker form of a pencil is computable in polynomial time
+[Beelen–Van Dooren 1988]. Hence the \(r=0\) branch is polynomial-time
+decidable, so Theorem 3 covers all \(r\).
+
 
 *Lean status.* The left-inverse/injectivity core and the zero-free-row
 parameter count are verified in `Q1Paper.FPT`
@@ -436,7 +436,7 @@ the full r=0 polynomial test and the bit-complexity bound are paper-level.
 \(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
 See Appendix B.
 
-**Theorem 4.** For \(r\ge1\), the decision time in the bit model satisfies
+**Theorem 4.** The decision time in the bit model satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
@@ -466,6 +466,10 @@ observers from Darouach to Luenberger. arXiv:2609.37992, 2026.
 [Renegar 1992] J. Renegar. On the computational complexity and geometry of the first-order
 theory of the reals. Part II: The general decision problem. *J. Symbolic Comput.*
 13(3):301–327, 1992.
+
+[Beelen–Van Dooren 1988] Th. Beelen, P. Van Dooren. An improved algorithm for the
+computation of Kronecker's canonical form of a singular pencil. *Linear Algebra Appl.*
+105:9–65, 1988.
 
 [Noferini–Van Dooren 2023] V. Noferini, P. Van Dooren. On the stability of polynomial
 eigenvalue problems. *Linear Algebra Appl.* 658, 2023.
