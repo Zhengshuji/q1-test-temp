@@ -18,6 +18,7 @@ Proposition 3c (the 85 review's linear-system test).
 | `q1_parametric_algorithms.tex` | the paper — **source of record** (IEEEtran, `journal` option) |
 | `q1_parametric_algorithms.pdf` | compiled PDF (13 pages) |
 | `q1_parametric_algorithms.md` | retired: a pointer stub only, kept so that old links resolve |
+| `REVISION_PLAN.md` | 重排与仓库建设计划（9 节骨架、Literature Review、公式规则、仓库结构） |
 | `REVIEW_NOTES.md` | companion note: residual risks, ranked, with the three questions to the reader |
 | `CLAIMS.md` | claim ledger: 6 lemmas + 3 theorems + 2 corollaries, status and dependencies |
 | `LEAN_MAP.md` | paper statement ↔ Lean declaration map, with coverage gaps |
