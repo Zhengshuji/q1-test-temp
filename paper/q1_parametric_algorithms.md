@@ -543,15 +543,22 @@ this to \(\Gamma=MM^{\mathsf T}\) and
 
 **Bezout.** Let \(f_1,\dots,f_s\in\mathbb R[\lambda]\) have degree at most
 \(\omega\) and no common complex root. Choose a nonzero real combination
-\(g=\sum a_i f_i\) of minimal degree. For every complex root \(\alpha\) of
-\(g\), the condition \(h(\alpha)=0\) for \(h=\sum b_i f_i\) is a proper real
-linear condition on \(b\), because the \(f_i\) have no common root. Avoiding
-the finite union of these proper subspaces gives \(h=\sum b_i f_i\) with no
-common root with \(g\). Then \(g,h\) are coprime. The Euclidean Bezout
-identity gives \(ug+vh=1\) with \(\deg u<\deg h\le\omega\) and
-\(\deg v<\deg g\le\omega\). Expanding \(u,v\) in the \(f_i\) gives
-multipliers of degree \(<\omega\). This is the two-polynomial core verified
-in `Q1Paper.bezout_of_gcd_eq_one`; the degree bookkeeping is paper-level.
+\(g=\sum a_i f_i\). If \(g\) is constant, then \(g^{-1}a_i\) are constant
+multipliers. Otherwise \(g\) has finitely many complex roots. At every root
+\(\alpha\) of \(g\), not all \(f_i(\alpha)\) vanish, so the condition
+\(h(\alpha)=0\) for \(h=\sum b_i f_i\) is a proper real linear condition on
+\(b\). Avoiding the finite union of these proper subspaces gives
+\(h=\sum b_i f_i\) with no common root with \(g\). Then \(g,h\) are
+coprime. The Euclidean Bezout identity gives \(ug+vh=1\) with
+\(\deg u<\deg h\le\omega\) and \(\deg v<\deg g\le\omega\). Substituting
+the definitions of \(g,h\),
+\[
+1=\sum_i (u a_i+v b_i) f_i,
+\]
+and each multiplier \(u a_i+v b_i\) has degree \(<\omega\), because
+\(a_i,b_i\) are constants and \(\deg u,\deg v<\omega\). This is the
+two-polynomial core verified in `Q1Paper.bezout_of_gcd_eq_one`; the degree
+bookkeeping is paper-level.
 
 **Gram certificate.** Let \(f_i\) be the maximal minors of
 \(P(\lambda)\). Let \(B\) have rows indexed by \((i,j)\), \(0\le j<\omega\),

@@ -15,7 +15,7 @@ Status values:
 | A | Compression and pencil criterion: \(K_0,N,H,H_A\); \((5a)\iff\ker H\subseteq\ker H_A\); \((5b)\iff\gcd\) of \(\omega\)-minors is constant; \(H_A=FH\) | In progress | `Compression.lean` (planned); paper §4 |
 | B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | In progress | `FreeRows.lean` (planned); paper §5 |
 | C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | In progress | `RankConsistency.lean` (planned); paper §6 |
-| D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | In progress | `SpectralCertificate.lean` (planned); paper §7 |
+| D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | Paper (Bezout/degree); Lean core | `SpectralCertificate.lean`; paper §6/Appendix A.4 |
 | E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | In progress | paper §8; `FixedOrder.lean` (planned) |
 | F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | In progress | paper §9; `FPT.lean` (planned) |
 
