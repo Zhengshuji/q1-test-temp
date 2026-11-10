@@ -96,4 +96,25 @@ theorem sum_ite_eq_zero_one {n : ℕ} (j : Fin n) :
   rw [Finset.card_erase_of_mem hmem, Finset.card_univ, Fintype.card_fin]
   omega
 
+/-- Adjugate entries of a matrix with linear entries have degree at most 
+ - 1. -/
+theorem natDegree_adjugate_le {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X])
+    (h : ∀ i j, (M i j).natDegree ≤ 1) (i j : Fin n) :
+    (Matrix.adjugate M i j).natDegree ≤ n - 1 := by
+  classical
+  have hmain : ∀ (N : Matrix (Fin n) (Fin n) K[X]),
+      (∀ a b, (N a b).natDegree ≤ (if a = j then 0 else 1)) → N.det.natDegree ≤ n - 1 := by
+    intro N hN
+    refine le_trans (natDegree_det_le_sum N (fun a => if a = j then 0 else 1) hN) ?_
+    exact le_of_eq (sum_ite_eq_zero_one j)
+  rw [Matrix.adjugate_apply]
+  refine hmain _ ?_
+  intro a b
+  rw [Matrix.updateRow_apply]
+  by_cases ha : a = j
+  · rw [if_pos ha, if_pos ha, Pi.single_apply]
+    split_ifs <;> simp
+  · rw [if_neg ha, if_neg ha]
+    exact h a b
+
 end Q1Paper
