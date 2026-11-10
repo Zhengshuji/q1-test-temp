@@ -377,22 +377,51 @@ time. More precisely, the algorithm described below runs in
 \]
 bit operations.
 
-*Proof strategy.* Enumerate \(\omega=0,\ldots,q\) and the pivot sets \(J\). For each chart:
+*Algorithm.* Enumerate \(\omega=0,\ldots,q\) and the pivot sets
+\(J\subseteq\{1,\dots,k\}\), \(|J|=\omega\). For each chart, form the
+existential real formula \(\Phi_{\omega,J}(X,G,x)\) with the following
+constraints:
 
-1. quantify \(X\in\mathbb R^{q\times\omega}\) and \(G\in\mathbb R^{q\times\omega}\);
-2. impose \(e_\omega(X^{\mathsf T}X)>0\) and
-   \(B_{:,J}=I_\omega\);
-3. impose the rank-consistency formula of Lemma C for \(M(X,G)b=c(X,G)\);
-4. impose the spectral certificate of Lemma D for \(\lambda X-G\);
-5. use a fixed-variable real-feasibility algorithm.
+1. \(X\in\mathbb R^{q\times\omega}\), \(G\in\mathbb R^{q\times\omega}\),
+   \(x\in\mathbb R^{2\omega}\);
+2. \(e_\omega(X^{\mathsf T}X)>0\) (equivalently \(UX=I_\omega\) for an
+   auxiliary \(U\));
+3. the rank-consistency formula of Lemma C for the parametric system
+   \(M(X,G)b=c(X,G)\), with \(B_{:,J}=I_\omega\);
+4. the fixed-row equations \(X_iB=h_i^0\), \(G_iB=g_i^0\) for \(i\le r_0\);
+5. the free-row equations
+   \(D[(X_iB)^{\mathsf T};((GU)_iB)^{\mathsf T}]=0\);
+6. the spectral certificate \(B^{\mathsf T}Bx=e_0\), where \(B\) is built
+   from the maximal minors of \(\lambda X-G\).
 
-The number of variables is \(O(q^2)\); the number of charts is at most
-\((q+1)k^q\); the number of polynomials and their degrees are polynomial in \(k\).
-For fixed \(q\), the monomial count in \(O(q^2)\) variables of degree \(O(k)\) is
-\(k^{O(q^2)}\), polynomial in the input. A singly exponential real-feasibility bound gives
-\(\mathcal L^{O(q^2)}\).
+Run a real-feasibility algorithm on the finite disjunction
+\(\bigvee_{\omega,J}\Phi_{\omega,J}\).
 
-The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
+*Correctness.* Suppose a feasible \(L\) exists. Choose a pivot set \(J\) of
+\(H\) and the factorization \(H=XB\) with \(B_{:,J}=I_\omega\). By Lemma A,
+\(H_A=FH\); put \(G=FX\) and \(U\) a left inverse of \(X\). The fixed and
+free row equations hold by construction of \(H=LN\), \(H_A=LAN\). Lemma C
+gives the rank-consistency condition, and Lemma D gives the spectral
+certificate. Hence the formula is true.
+
+Conversely, suppose \(\Phi_{\omega,J}\) is true. Rank consistency gives
+\(B\) with \(B_{:,J}=I_\omega\); set \(H=XB\), \(H_A=GB\). The fixed-row
+equations identify the first \(r_0\) rows with \(L_0N,L_0AN\); the free-row
+equations put each remaining row pair in \(\mathcal T\), so each has a
+preimage \(r_i\) with \((H_i,(H_A)_i)=r_i[N\ AN]\). Let \(L=[L_0;R]\). Then
+\(H=LN\), \(H_A=LAN\). Since \(G=GU X\) and \(UX=I\), \(H_A=GB=GU XB=FH\)
+with \(F=GU\), so Lemma A gives \((5a)\). The spectral certificate and
+Lemma D give \((5b)\). Thus the formula is equivalent to the existence of a
+feasible \(L\).
+
+*Complexity.* There are at most \((q+1)k^q\) charts. In one chart the
+formula has \(O(q^2)\) variables, \(O(k)\) polynomial predicates, degree
+\(O(k)\), and coefficient bit length \(\operatorname{poly}(n,\mathcal L)\);
+the monomial count is at most \(k^{O(q^2)}\). Renegar's bound therefore
+gives \(\mathcal L^{O(q^2)}\) bit operations, using the coefficient-size
+lemma of Appendix A.5. The cases \(\omega=0\), \(k=0\), \(r=0\), and
+\(q<r_0\) are handled separately; for fixed \(q\) the \(r=0\) check
+enumerates only \(O(n^q)\) minors and is polynomial.
 
 ## 8. Theorem 3: fixed effective dimension
 
