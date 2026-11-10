@@ -56,5 +56,6 @@ Axiom audit:
 | `c315_r0_left_inverse.py` | r=0 rectangular adjugate: \(SQ=I\), \(\deg S\le2\omega-2\) on 300 random pencils | PASS |
 | `c316_gram_certificate_random.py` | Gram certificate: 491 coprime families have \(e_0\in\operatorname{row}B\); 9 common-root families do not | PASS |
 | `c317_cauchy_binet_random.py` | 200 random pencils: Cauchy–Binet and shifted index \((B^{\mathsf T}B)_{t,t'}=\sum_j S_{t-j,t'-j}\) | PASS |
+| `c318_r0_linear_system.py` | 135 random pencils: gcd test ⟺ linear system (R0); counts \((2\omega-1)q\omega\) / \(2\omega^3\); common-root and zero-pencil controls; two thin constructed pencils with minimal degree \(1>0\); 51 end-to-end \(r=0\) instances (29 with \((5a)\)) agree with `spectral_gcd` | PASS |
 
 The scripts are in `tools/verification/`; their PASS records are finite evidence only.

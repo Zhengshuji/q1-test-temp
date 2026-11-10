@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft，84 号审计后已修实约定/Renegar/A.1/Appendix B；$r=0$ 仍开放）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft，84 号审计后已修实约定/Renegar/A.1/Appendix B；**85 号已关闭 $r=0$**：有限线性系统，Prop 3c）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
 
 ---
 
@@ -13,7 +13,7 @@
 开放的是判定复杂度。83 号裁决：$\mathrm P$、$\exists\mathbb R$-完全、参数化中间三种都未被排除。
 
 当前有两个**参数化算法结果**（固定 $q$ 的 XP、固定 $\kappa_{\rm obs}$ 的 FPT），
-都获得专家 82 号审计认可，但仍是 M2 纸面骨架；
+都获专家 82/84/85 号审计；$r=0$ 的边界已由有限线性系统在多项式时间内判定（Prop 3c，c318 PASS）；
 硬度方向没有 sound 乘法门，也没有归约。
 
 ---
@@ -25,7 +25,7 @@
 | 结果 | 等级 | 位置 |
 |---|---|---|
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\kappa_{\rm obs}$：bit-model FPT（$r\ge1$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 仍开放 | 论文 Theorem 3；c313/c278；84 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md) |
+| 固定 $\kappa_{\rm obs}$：bit-model FPT（所有 $r\ge0$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 由 Prop 3c 多项式判定 | 论文 Theorem 3 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
 
 关键公式：
@@ -78,7 +78,8 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 ### 方向 1（主，Phase A）：把两条算法写成完整定理
 
 - 固定 $q$：$H=XB$、$G=FX$、秩一致性消去、谱证书；补枢轴覆盖、$\omega=0$、比特复杂度。
-- 固定 $\kappa_{\rm obs}$：$r=0$ 的精确 Kronecker/Smith 位复杂度、系数高度、Renegar 界的系数审计。
+- 固定 $\kappa_{\rm obs}$：$r\ge1$ 的系数尺寸界（$f(\kappa)\operatorname{poly}(\mathcal L)$ 的常数）、系数高度、Renegar 界的系数审计；
+  $r=0$ 已关闭（85 号：$2\omega-2$ 次数界 ⟹ 有限线性系统，Prop 3c），剩余只是 Hadamard/消元界常数。
 - 显式化 $q1\in\exists\mathbb R$ 的 polynomial left-inverse 证书。
 - 目标：论文四定理（$\exists\mathbb R$ 成员、固定 $q$、固定 $\kappa$、组合上界）。
 
@@ -122,6 +123,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 - `c312`：$H=XB$、$B_J=I$、$H_A=FH$，PASS。
 - `c313`：索引公式、$e_0\in\operatorname{row}B$，PASS。
 - `c314`：$G=FX$、$H_A=GB$、秩恒等式，PASS。
+- `c318`：$r=0$ 线性系统 ⟺ 极大子式 gcd（135 例 + 反例对照 + 薄集构造 + 端到端 29/29），PASS。
 - 四道门全绿。
 
 ---
@@ -132,7 +134,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 |---|---|
 | 项目脉络/论文框架 | [HISTORY.md](HISTORY.md) |
 | 尝试总表 | [ATTEMPTS.md](ATTEMPTS.md) |
-| 当前送审件 | [83](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) |
+| 当前送审件 | [85](workspace/for_expert/archive/85_r0_exact_kronecker-answer.md) |
 | 可靠命题 | [docs/02](docs/02_theorems_proven.md) |
 | 文献综述 | [docs/07](docs/07_literature_review.md) |
 | 开放问题 | [docs/05](docs/05_open_questions.md) |

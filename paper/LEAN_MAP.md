@@ -51,6 +51,7 @@ Axiom audit (2026-11-10): every declaration listed above depends only on
 | Lemma D | `SpectralCertificate.lean` | two-polynomial Bezout from Euclidean gcd; Gram certificate/shifted index still paper-level | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
 | Lemma E | `FixedOrder.lean` | `G=FX` substitution | full reduction equivalence and real-feasibility step not Lean |
 | Lemma F | `FPT.lean` | `injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero`; full reduction equivalence still paper-level | bit complexity and QE not Lean |
+| Lemma G (pencil test, §8.1) | — | paper only | needs polynomial-matrix Bézout over \(\mathbb Q[\lambda]\) (Mathlib has no univariate Bézout object for matrices); the identity \(S(\lambda)Q(\lambda)=I_\omega\) itself is elementary. Exact checks: `c318` |
 | Theorem 1 | — | paper only | `ExistsR.lean` is not implemented; the direct encoding is paper-level |
 | Theorems 2–4 | — | paper only | Renegar/QE bounds and runtime |
 

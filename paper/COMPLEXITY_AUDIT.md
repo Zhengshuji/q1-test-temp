@@ -1,7 +1,9 @@
 # Complexity audit
 
-Status: Renegar's bit bound identified and incorporated; the remaining open item is
-the \(r=0\) polynomial-matrix test and the exact constants in the fixed-\(q\) count.
+Status: Renegar's bit bound identified and incorporated; the zero-free-row (\(r=0\))
+case is closed by the finite linear system of §8.1 (Lemma 8.1/Proposition 3c).
+The remaining open item is the exact constants in the fixed-\(q\) count and the
+coefficient-size estimate for \(r\ge1\).
 
 ## Model
 
@@ -80,8 +82,11 @@ for \(r\ge1\).
 
 ## Open audit items
 
-- \(r=0\): Proposition 3c invokes the Kronecker form [Beelen–Van Dooren 1988];
-  the polynomial-time claim and its exact bit cost must be audited against that algorithm.
+- \(r=0\): **resolved** (§8.1). The spectral condition is decided by the rational
+  linear system (R0) — \((2\omega-1)q\omega\) unknowns, \(2\omega^3\) equations — whose
+  consistency is a fraction-free elimination on an integer system of bit size
+  \(\operatorname{poly}(q,\omega,\mathcal L_0)\); no Kronecker form is computed.
+  Residual: the Hadamard/elimination constants are standard but not audited line by line.
 - Constants in the monomial count for fixed \(q\).
 - \(k=0\), \(\omega=0\) direct checks.
 - Exact coefficient bounds in items 3–6.

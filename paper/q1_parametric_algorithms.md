@@ -17,8 +17,11 @@ decision problem is in deterministic polynomial time, with a coarse bound
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
 \]
 where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
-the problem is fixed-parameter tractable, for \(r\ge1\), with bound
-\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
+the problem is fixed-parameter tractable, with bound
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations, for every
+\(r\ge0\). The zero-free-row case \(r=0\) is in addition decided in deterministic
+polynomial time by a finite rational linear system, so the FPT statement has no
+unhandled parameter value.
 We also record
 \(q1\in\exists\mathbb R\) and the combined bound
 \[
@@ -71,9 +74,18 @@ not settle it; it identifies two structural parameters under which the problem i
    of \(B\), rank-consistency elimination, and a \(2\omega\)-variable spectral certificate.
 3. **Fixed effective dimension.** We give an FPT algorithm parameterized by
    \(\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]\), with bound
-   \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
-4. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\) and
-   the combined bound of Theorems 2 and 3.
+   \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). The bound covers every
+   \(r\ge0\); the boundary value \(r=0\), where the parameter degenerates, is closed
+   separately (item 4).
+4. **The zero-free-row case.** For \(r=0\) the two conditions reduce to a constant-rank
+   test and the constancy of the rank of a degree-one pencil \(\lambda X-G\). We show
+   that the latter is equivalent to the consistency of a finite rational linear system
+   with \(O(q\omega^2)\) unknowns and \(2\omega^3\) equations, derived from the
+   polynomial-left-inverse degree bound \(\deg S\le2\omega-2\). This gives a
+   deterministic exact \(\operatorname{poly}(q,\omega)\) algorithm, with an explicit
+   witness, and removes the only parameter value not covered by item 3.
+5. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\)
+   and the combined bound of Theorems 2 and 3.
 
 The two algorithms control different sources of complexity:
 
@@ -419,13 +431,12 @@ formula has \(O(q^2)\) variables, \(O(k)\) polynomial predicates, degree
 \(O(k)\), and coefficient bit length \(\operatorname{poly}(n,\mathcal L)\);
 the monomial count is at most \(k^{O(q^2)}\). Renegar's bound therefore
 gives \(\mathcal L^{O(q^2)}\) bit operations, using the coefficient-size
-lemma of Appendix A.5. The cases \(\omega=0\), \(k=0\), \(r=0\), and
-\(q<r_0\) are handled separately; for fixed \(q\) the \(r=0\) check
-enumerates only \(O(n^q)\) minors and is polynomial.
+lemma of Appendix A.5. The cases \(\omega=0\), \(k=0\), and \(q<r_0\) are
+handled separately; the \(r=0\) check is the polynomial test of Proposition 3c.
 
 ## 8. Theorem 3: fixed effective dimension
 
-**Theorem 3 (bit model).** For rational input and \(r\ge1\), \(q1\) is decidable in
+**Theorem 3 (bit model).** For rational input and every \(r\ge0\), \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
@@ -433,9 +444,19 @@ bit operations, where
 \[
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN]
 \]
-and \(r\) is the number of free observer rows.
+and \(r\) is the number of free observer rows. For \(r=0\) the bound sharpens to
+\(\operatorname{poly}(\mathcal L)\).
 
-*Algorithm and correctness.* Use Lemma B to parametrize all free rows by
+*Proof.* The two cases are separated, because the free-row parametrization
+degenerates at \(r=0\).
+
+*Case 1: \(r=0\).* There are no free rows, so \(L=L_0\) is fixed and
+\(\kappa_{\rm obs}=0\). Proposition 3c in §8.1 decides \((5a)\) and \((5b)\) for
+this single \(L\) in \(\operatorname{poly}(n,\mathcal L)\) bit operations. This is
+exactly the parameter value \(0\), so the FPT statement has no boundary case left
+open.
+
+*Case 2: \(r\ge1\).* Use Lemma B to parametrize all free rows by
 \(\kappa_{\rm obs}\) real variables \(t\). For each \(\omega=0,\dots,q\),
 form the matrices \(H(t),H_A(t)\), and impose
 \[
@@ -488,22 +509,136 @@ the coefficient-size estimate in Appendix A.5.
 **Corollary 3a (real-RAM).** The same algorithm uses
 \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) arithmetic operations.
 
-**Proposition 3c (\(r=0\)).** When \(r=0\), there are no free rows and
-the instance is fixed by \(L_0\). The \((5a)\) check is a constant-rank test.
-For \((5b)\), \(Q(\lambda)=\lambda X-G\) is a \(q\times\omega\) degree-one
-pencil; it has full column rank for every finite \(\lambda\) iff its
-Kronecker canonical form has neither a right singular block nor a regular
-block. The Kronecker form of a pencil is computable in polynomial time
-[Beelen–Van Dooren 1988]. This reduces \(r=0\) to an exact Kronecker-form computation.
-The standard Kronecker algorithm is polynomial in the pencil dimensions, but
-its exact rational bit cost has not been audited here; we therefore state
-Proposition 3c as a conditional route and keep Theorem 3 for \(r\ge1\).
+### 8.1 The zero-free-row case: an exact polynomial-time pencil test
 
+When \(r=0\) there are no free rows: \(L=L_0\) is fixed and
+\(\kappa_{\rm obs}=0\). Only two conditions remain, and both are decidable
+without any parameter-dependent search. \((5a)\) is a constant-rank test on
+\(H=L_0N\), \(H_A=L_0AN\). \((5b)\) is the constancy of the rank of the
+degree-one pencil \(\lambda X-G\).
 
-*Lean status.* The left-inverse/injectivity core and the zero-free-row
-parameter count are verified in `Q1Paper.FPT`
-(`injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero`);
-the full r=0 polynomial test and the bit-complexity bound are paper-level.
+We first isolate the pencil statement.
+
+**Lemma 8.1 (degree-one pencil test).** Let \(X,G\in\mathbb Q^{q\times\omega}\)
+with \(q\ge\omega\ge1\), and put \(Q(\lambda)=\lambda X-G\). The following are
+equivalent:
+
+1. \(\operatorname{rank}Q(\lambda)=\omega\) for every \(\lambda\in\mathbb C\);
+2. the maximal \(\omega\times\omega\) minors of \(Q\) have no common complex root;
+3. the maximal minors do not all vanish and their gcd in \(\mathbb Q[\lambda]\)
+   is a nonzero constant;
+4. there is \(S(\lambda)\in\mathbb Q[\lambda]^{\omega\times q}\) with
+   \(S(\lambda)Q(\lambda)=I_\omega\) and \(\deg S\le2\omega-2\);
+5. there exist matrices \(S_0,\dots,S_{2\omega-2}\in\mathbb Q^{\omega\times q}\)
+   satisfying the rational linear system
+   \[
+   \tag{R0}
+   -S_0G=I_\omega,\qquad
+   S_{j-1}X-S_jG=0\quad(1\le j\le2\omega-2),\qquad
+   S_{2\omega-2}X=0 .
+   \]
+
+*Proof.* (1)\(\Leftrightarrow\)(2): \(Q\) is \(q\times\omega\), so
+\(\operatorname{rank}Q(\lambda)<\omega\) holds exactly when every maximal minor
+vanishes at \(\lambda\). (2)\(\Leftrightarrow\)(3): the minors have rational
+coefficients and \(\mathbb C\) is algebraically closed, so a common complex root
+exists exactly when the gcd is nonconstant: a nonconstant gcd has a root in
+\(\mathbb C\), and the minimal polynomial of a common root divides the gcd.
+(3)\(\Rightarrow\)(4): this is the adjugate/Bézout construction of Appendix B.
+For each \(\omega\)-element row set \(I\), let \(Q_I=E_IQ\) and
+\(f_I=\det Q_I\); then \(\operatorname{adj}(Q_I)E_IQ=f_II_\omega\), and
+Bézout coefficients with \(\sum_Ig_If_I=1\), \(\deg g_I<\omega\), give
+\(S=\sum_Ig_I\operatorname{adj}(Q_I)E_I\). Since
+\(\deg\operatorname{adj}(Q_I)\le\omega-1\), \(\deg S\le2\omega-2\).
+(4)\(\Rightarrow\)(5): write \(S=\sum_{j=0}^{2\omega-2}S_j\lambda^j\) and
+compare coefficients of \(\lambda^k\) in
+\(S(\lambda)(\lambda X-G)=I_\omega\); the coefficient of \(\lambda^0\) is
+\(-S_0G\), of \(\lambda^k\) (\(1\le k\le2\omega-2\)) is \(S_{k-1}X-S_kG\), and
+of \(\lambda^{2\omega-1}\) is \(S_{2\omega-2}X\). (5)\(\Rightarrow\)(1): evaluating
+the polynomial identity \(S(\lambda)Q(\lambda)=I_\omega\) at any
+\(\lambda_0\in\mathbb C\) exhibits a left inverse of \(Q(\lambda_0)\), so
+\(\operatorname{rank}Q(\lambda_0)=\omega\). \(\square\)
+
+*Size and bit complexity of (R0).* Writing \(d=2\omega-2\), the unknowns are
+the entries of \(d+1=2\omega-1\) matrices of size \(\omega\times q\), i.e.
+\[
+N_{\rm var}=(2\omega-1)q\omega=O(q\omega^2)
+\]
+scalar unknowns; each of the \(d+2=2\omega\) matrix equations contributes
+\(\omega^2\) scalar equations, so
+\[
+N_{\rm eq}=2\omega^3 .
+\]
+All coefficients are entries of \(X\), \(G\), or \(0,\pm1\). Clearing the
+denominators multiplies the system by an integer of bit length \(O(\mathcal L_0)\),
+where \(\mathcal L_0\) is the input length of \((X,G)\), and exact fraction-free
+elimination on the resulting integer system of size
+\(M=O(\omega^3+q\omega^2)\), with entries of bit length \(O(\mathcal L_0)\), runs in
+\(\operatorname{poly}(M,\mathcal L_0)\) bit operations: the intermediate minors
+have bit length \(O(M(\mathcal L_0+\log M))\) by Hadamard's inequality. Hence
+consistency of (R0) is decided in
+\(\operatorname{poly}(q,\omega,\mathcal L_0)\) bit operations.
+
+*Remark on the construction.* The adjugate construction enumerates the
+\(\binom q\omega\) maximal minors, which is exponential in \(q\); it is used
+only to prove the existence of a certificate of degree at most \(2\omega-2\).
+The algorithm never forms this sum: it searches for the coefficients of \(S\)
+directly in (R0), whose size is polynomial. This is the step that turns a
+certificate-size statement into a decision algorithm.
+
+**Proposition 3c (zero-free-row case).** Let \(r=0\), so \(L=L_0\). Feasibility
+of \((5a)\wedge(5b)\) is decidable in \(\operatorname{poly}(n,\mathcal L)\) bit
+operations.
+
+*Algorithm.* Compute \(N\) (a basis of \(\ker[C;CA]\)), \(H=L_0N\),
+\(H_A=L_0AN\).
+
+1. Check \(\operatorname{rank}[H_A;H]=\operatorname{rank}H\); if it fails,
+   reject, since this is \((5a)\) (Lemma A, Appendix A.1).
+2. Put \(\omega=\operatorname{rank}H\). If \(\omega=0\), then \(H=0\) and \((5b)\)
+   reads \(\operatorname{rank}(\lambda H-H_A)=0\) for all \(\lambda\), i.e.
+   \(H_A=0\); accept exactly in that case.
+3. Otherwise take a rank factorization \(H=XB\) with \(X\in\mathbb Q^{q\times\omega}\)
+   of full column rank and \(B\in\mathbb Q^{\omega\times k}\) of full row rank.
+   Step 1 gives \(\operatorname{row}H_A\subseteq\operatorname{row}H\) (Lemma A),
+   hence \(H_A=FH\) for some \(F\); set \(G=FX\), so
+   \(H_A=GB\).
+4. Run the test of Lemma 8.1 on \((X,G)\).
+
+*Correctness.* Since \(B\) is of full row rank,
+\(\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}((\lambda X-G)B)
+=\operatorname{rank}(\lambda X-G)\) for every \(\lambda\), and \((5b)\) is
+\(\operatorname{rank}(\lambda H-H_A)=\omega\) for all \(\lambda\). Lemma 8.1
+therefore decides \((5b)\). Step 1 is \((5a)\), and step 2 is the exact
+\(\omega=0\) reading of the same identity. \(\square\)
+
+*Complexity.* Step 1 is one rank computation; step 3 is a rank factorization
+and an exact linear solve; step 4 is
+\(\operatorname{poly}(q,\omega,\mathcal L_0)\subseteq\operatorname{poly}(n,\mathcal L)\)
+by Lemma 8.1. All steps use rational arithmetic on data of polynomial bit length.
+
+*Kronecker reading (corrected).* The pencil \(Q\) has full column rank at every
+finite complex value if and only if its Kronecker form (in the sense of
+[Beelen–Van Dooren 1988]) contains no right singular block and no finite regular
+elementary-divisor block. Left singular blocks and
+*infinite* regular elementary divisors are permitted: they do not produce a rank
+drop at any finite \(\lambda\). For instance \(Q(\lambda)=1\) has an infinite
+elementary divisor of size one and satisfies the condition, and so does
+\(Q(\lambda)=\operatorname{diag}(1,1+\lambda)\). Equivalently, in the language of
+Appendix B, the condition is that the ideal generated by the maximal minors is
+the unit ideal; only the *finite* spectrum is constrained. (An earlier draft of
+this section asserted that all regular blocks must be absent. That is too strong:
+it would exclude the two examples above.)
+
+*Witness.* If (R0) is consistent, exact elimination returns
+\(S_0,\dots,S_{2\omega-2}\), hence an explicit polynomial left inverse
+\(S(\lambda)\), verifiable by multiplying the two polynomial matrices. The test
+is therefore not merely a yes/no decision.
+
+*Lean status.* The left-inverse/injectivity core of this section is verified in
+`Q1Paper.FPT` (`injective_of_leftInverse`, `finrank_le_of_leftInverse`,
+`kappaObs_zero`). The linear system (R0), its counts, and the bit-complexity
+statement are paper-level; see Appendix C for the exact checks.
 
 ## 9. Theorem 1 and the combined bound
 
@@ -513,10 +648,12 @@ the full r=0 polynomial test and the bit-complexity bound are paper-level.
 \(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
 See Appendix B.
 
-**Theorem 4.** For \(r\ge1\), the decision time in the bit model satisfies
+**Theorem 4.** For every \(r\ge0\), the decision time in the bit model satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
+For \(r=0\) the second bound is \(\operatorname{poly}(\mathcal L)\) by
+Proposition 3c.
 
 ## 10. Discussion and open problems
 
@@ -530,12 +667,14 @@ classification. The paper makes no claim among them.
 
 ### 10.1 Limitations
 
-1. **The \(r=0\) branch.** Theorem 3 is stated for \(r\ge1\). The \(r=0\)
-   case reduces to the full-column-rank condition of the degree-one pencil
-   \(\lambda X-G\). The adjugate construction proves the degree bound
-   \(2\omega-2\), but a polynomial-time exact Kronecker/Smith algorithm with a
-   controlled bit bound is not established here; Appendix A.5.1 records this
-   as an open obligation.
+1. **The \(r=0\) branch: resolved, with a residual audit.** For \(r=0\) the two
+   conditions reduce to a constant-rank test and the constancy of the rank of
+   the degree-one pencil \(\lambda X-G\). §8.1 decides the latter by a finite
+   rational linear system derived from the degree bound \(2\omega-2\); the test
+   is deterministic and exact, with \(\operatorname{poly}(q,\omega)\) unknowns
+   and equations, and it returns an explicit witness. The residual obligation is
+   bookkeeping: the constants in the bit bound of §8.1 have not been audited
+   line by line (they are standard Hadamard/elimination bounds).
 2. **Coefficient bounds.** The coefficient-size lemma in Appendix A.5 is
    paper-level; its constants have not been independently audited.
 3. **Hardness.** The paper contains no hardness reduction. The unrestricted
@@ -856,29 +995,42 @@ bound \(B(\log B)(\log\log B)(sD)^{O(N)}\) gives
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
-bit operations. The case \(r=0\) is not covered by this counting; it is the
-separate polynomial-matrix obligation recorded in Section 8. The cases
+bit operations. The case \(r=0\) is not covered by this counting; it is decided
+separately by Proposition 3c, whose own counting is in §8.1. The cases
 \(k=0\) and \(\omega=0\) are direct.
 
-#### A.5.1 The \(r=0\) branch
+#### A.5.1 The \(r=0\) branch: proof details
 
-When \(r=0\), \(L=L_0\) is fixed, \(\kappa_{\rm obs}=0\), and only the
-spectral condition remains. Write \(Q(\lambda)=\lambda X-G\), a
-\(q\times\omega\) pencil. The condition is
+Lemma 8.1 rests on the adjugate construction for *rectangular* pencils, so we
+spell out why no square assumption enters. For
+\(Q\in\mathbb Q[\lambda]^{q\times\omega}\) and each \(\omega\)-element row set
+\(I\subseteq\{1,\dots,q\}\), let \(E_I\in\mathbb Q^{\omega\times q}\) be the row
+selection and \(Q_I=E_IQ\). Then
 \[
-\operatorname{rank}Q(\lambda)=\omega\quad\forall\lambda\in\mathbb C.
+\operatorname{adj}(Q_I)E_IQ=f_II_\omega,\qquad f_I=\det Q_I,
 \]
-Equivalently, the Kronecker canonical form of \(Q\) has neither a right
-singular block nor a regular block. The adjugate construction of Appendix B
-proves the degree bound \(2\omega-2\), but it enumerates all
-\(\binom q\omega\) maximal minors and therefore does not give a
-polynomial-time test.
+which is the identity used in Appendix B; hence a Bézout relation
+\(\sum_Ig_If_I=1\) with \(\deg g_I<\omega\) yields the polynomial left inverse
+\(S=\sum_Ig_I\operatorname{adj}(Q_I)E_I\). Since
+\(\deg\operatorname{adj}(Q_I)\le\omega-1\), the degree bound \(\deg S\le2\omega-2\)
+holds for \(q\ge\omega\), with no square case assumed. Two points are worth
+recording.
 
-Standard staircase/Kronecker algorithms compute the required structure in
-polynomial time in the pencil dimensions; however, the exact rational bit
-cost of these algorithms is not established in this paper. Consequently
-Theorem 3 is stated for \(r\ge1\), and the extension to \(r=0\) is recorded
-as an explicit open obligation rather than claimed.
+1. *Existence versus algorithm.* The sum defining \(S\) runs over
+   \(\binom q\omega\) row sets and is exponentially large; it is used only to
+   prove that a certificate of degree at most \(2\omega-2\) exists. The algorithm
+   solves the linear system (R0) instead, which has
+   \(O(q\omega^2)\) unknowns and \(2\omega^3\) equations.
+2. *\((5a)\) comes first.* Proposition 3c needs
+   \(\operatorname{row}H_A\subseteq\operatorname{row}H\) in order to produce
+   \(G\) with \(H_A=GB\). If \((5a)\) fails, the instance is infeasible and the
+   spectral question is not asked; the zero-free-row decision is therefore the
+   conjunction of one constant-rank test and one pencil test.
+
+The Kronecker form is not used by the algorithm. The reading recorded in §8.1
+only corrects an earlier statement: infinite regular elementary divisors are
+compatible with the condition, because they do not produce a rank drop at a
+finite \(\lambda\).
 
 ## Appendix B. Real-algebraic certificate
 
@@ -982,5 +1134,9 @@ certificate (including negative controls with a common root) is checked on 500
 random polynomial families by
 `tools/verification/c316_gram_certificate_random.py`; Cauchy–Binet and the
 shifted index are checked on 200 random pencils by
-`tools/verification/c317_cauchy_binet_random.py`. These are finite exact
-checks, not proofs.
+`tools/verification/c317_cauchy_binet_random.py`; and the linear system (R0) of
+Lemma 8.1 is compared with the gcd test on 135 random pencils, on common-root
+controls, on two constructed thin pencils whose minimal certificate degree is
+positive, and end-to-end on 51 zero-free-row instances (29 of them satisfying
+\((5a)\)) by `tools/verification/c318_r0_linear_system.py`. These are finite
+exact checks, not proofs.

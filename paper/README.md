@@ -2,8 +2,11 @@
 
 **Status: draft, not a submission.** The Lean algebraic kernel is green. The 84 review
 fixed the real-observer convention, the Renegar bit bound, the A.1 rank argument, and the
-Appendix B encoding. The \(r=0\) polynomial-matrix branch remains open; see
-`FREEZE_CHECKLIST.md`.
+Appendix B encoding. The 85 review closed the \(r=0\) branch: the degree bound
+\(\deg S\le2\omega-2\) turns the spectral condition into a finite rational linear system,
+so the zero-free-row case is a deterministic polynomial-time test (Proposition 3c, §8.1).
+The remaining obligations are bookkeeping (coefficient-size constants) and the
+verification pass in `FREEZE_CHECKLIST.md`.
 
 ## Files
 
@@ -51,6 +54,8 @@ and failed attempts are archived in `HISTORY.md`, `ATTEMPTS.md`, and
 ## Chinese summary
 
 本文固定两条参数化算法：固定观测器阶 \(q\) 时 \(q1\in\mathrm P\)（XP 型，
-\(\mathcal L^{O(q^2)}\)）；固定 \(\kappa_{\rm obs}\) 时 \(q1\in\mathrm FPT\)。
+\(\mathcal L^{O(q^2)}\)）；固定 \(\kappa_{\rm obs}\) 时 \(q1\in\mathrm FPT\)（对所有 \(r\ge0\)）。
+零自由行（\(r=0\)）由有限有理线性系统（\((2\omega-1)q\omega\) 个未知量、\(2\omega^3\) 个方程）
+在确定性多项式时间内判定，并给出显式见证。
 论文同时给出 \(q1\in\exists\mathbb R\) 与组合上界，不声称解决一般 \(q1\)。
 Lean 工程独立重建，用于验证代数与归约部分；QE/复杂度部分在论文中作纸面证明并引用标准界。
