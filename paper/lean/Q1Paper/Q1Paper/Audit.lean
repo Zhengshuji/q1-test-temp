@@ -4,6 +4,7 @@ import Q1Paper.FreeRows
 import Q1Paper.RankConsistency
 import Q1Paper.SpectralCertificate
 import Q1Paper.FixedOrder
+import Q1Paper.FPT
 import Q1Paper.Legacy
 
 #print axioms Q1Paper.pairMap_apply
@@ -11,6 +12,9 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.finrank_range_pairMap
 #print axioms Q1Paper.finrank_range_pairMap_common
 #print axioms Q1Paper.G_form_iff
+#print axioms Q1Paper.injective_of_leftInverse
+#print axioms Q1Paper.finrank_le_of_leftInverse
+#print axioms Q1Paper.kappaObs_zero
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_freePairSpace_add_ker
@@ -22,6 +26,9 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.sum_sq_eq_zero_iff
 #print axioms b24_factor
 #print axioms Q1Paper.G_form_iff
+#print axioms Q1Paper.injective_of_leftInverse
+#print axioms Q1Paper.finrank_le_of_leftInverse
+#print axioms Q1Paper.kappaObs_zero
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_freePairSpace_add_ker

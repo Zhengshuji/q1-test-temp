@@ -390,6 +390,11 @@ time. A singly exponential real-feasibility bound gives the FPT statement.
 The case \(r=0\) is decided separately by a polynomial left-inverse test for
 \(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
 
+*Lean status.* The left-inverse/injectivity core and the zero-free-row
+parameter count are verified in `Q1Paper.FPT`
+(`injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero`);
+the full r=0 polynomial test and the bit-complexity bound are paper-level.
+
 ## 9. Theorem 1 and the combined bound
 
 **Theorem 1.** \(q1\in\exists\mathbb R\).
@@ -455,6 +460,7 @@ Lean declarations currently covering the algebraic kernel:
 - `Q1Paper.exists_solution_iff_span_le_range`, `exists_solution_iff_range_eq_sup_span` (Lemma C consistency);
 - `Q1Paper.bezout_of_gcd_eq_one`, `Q1Paper.sum_sq_eq_zero_iff` (Lemma D Bezout/positivity core);
 - `Q1Paper.G_form_iff` (Lemma C `G=FX` substitution);
+- `Q1Paper.injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero` (Lemma F r=0 core);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`

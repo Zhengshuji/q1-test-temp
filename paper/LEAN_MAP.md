@@ -22,6 +22,9 @@
 | Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (G=FX substitution) | `Q1Paper.G_form_iff` | `FixedOrder.lean` | Lean | literal, X left-invertible |
+| Lemma F (left inverse => injective) | `Q1Paper.injective_of_leftInverse` | `FPT.lean` | Lean | literal |
+| Lemma F (dimension bound) | `Q1Paper.finrank_le_of_leftInverse` | `FPT.lean` | Lean | literal |
+| Lemma F (r=0 parameter) | `Q1Paper.kappaObs_zero` | `FPT.lean` | Lean | literal |
 | Lemma D (two-polynomial Bezout) | `Q1Paper.bezout_of_gcd_eq_one` | `SpectralCertificate.lean` | Lean | literal for Euclidean gcd one |
 | Lemma D (Gram positivity) | `Q1Paper.sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | Lean | literal |
 
@@ -45,7 +48,7 @@ depend only on `propext`, `Classical.choice`, `Quot.sound`.
 | Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
 | Lemma D | `SpectralCertificate.lean` | two-polynomial Bezout from Euclidean gcd; Gram certificate/shifted index still paper-level | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
 | Lemma E | `FixedOrder.lean` | reduction equivalence | real-feasibility step not Lean |
-| Lemma F | `FPT.lean` | reduction equivalence, \(r=0\) | bit complexity and QE not Lean |
+| Lemma F | `FPT.lean` | `injective_of_leftInverse`, `finrank_le_of_leftInverse`, `kappaObs_zero`; full reduction equivalence still paper-level | bit complexity and QE not Lean |
 | Theorem 1 | `ExistsR.lean` | left-inverse certificate → injectivity | complex-to-real encoding not Lean |
 | Theorems 2–4 | — | paper only | Renegar/QE bounds and runtime |
 

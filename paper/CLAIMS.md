@@ -45,6 +45,9 @@ Status values:
 | `Q1Paper.bezout_of_gcd_eq_one` | two-polynomial Bezout | allowed only |
 | `Q1Paper.sum_sq_eq_zero_iff` | real sum of squares | allowed only |
 | `Q1Paper.G_form_iff` | G=FX substitution | allowed only |
+| `Q1Paper.injective_of_leftInverse` | left inverse => injective | allowed only |
+| `Q1Paper.finrank_le_of_leftInverse` | dimension bound | allowed only |
+| `Q1Paper.kappaObs_zero` | r=0 parameter count | allowed only |
 | `b24_factor` | quotient factorization | allowed only |
 | `b24_factor_unique` | uniqueness of the quotient factor | allowed only |
 | `KappaObs.kappaObs_eq_row_count` | effective dimension | allowed only |
