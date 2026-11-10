@@ -7,6 +7,8 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-10 | `q1_parametric_algorithms.md.20261110_204710.bak` | `paper/q1_parametric_algorithms.md` | 论文改为以 `.tex` 为唯一事实来源；迁入 IEEEtran 版前的 Markdown 全文备份 |
+| 2026-11-10 | `md2tex.py` | `paper/build/md2tex.py` | Markdown→LaTeX 一次性转换器；`.md` 停用后不再需要 |
 | 2026-11-10 | `STATUS.md.20261110_024415.bak` | `STATUS.md` | 重写为“现状+两条算法+尝试方向”精简版；旧的长表/重复项移入备份 |
 | 2026-11-10 | `STATUS.md.20261110_002025.bak` | `STATUS.md` | 重写为“现状+尝试方向”一页纸；旧的长历史正文移入备份（历史内容已在 `HISTORY.md` 重建）|
 | 2026-10-27 | `q1_true/README.md` 的旧正文（约 10 KB，含 **§2 的 20 条死路线清单**）| 根目录 `q1_true/README.md` | **被覆盖（不可恢复）**：重构时用 2 KB 的新方向 README 整体替换，未先备份。教训已写入 CLAUDE.md 纪律 1（任何覆盖前先复制到 `trash/`）。**内容已从下列档案重建**：`archive/handovers/STATUS_2026-10-25.md` §3、`STATUS_2026-10-26.md` §8、`archive/session_history/54_handoff.md`、`archive/attack_A2V0/TECHNICAL_QUESTIONS.md` §5、`OPEN_PROBLEM.md` §2.4、`THE_MISSING_PIECE.md` §3.3 → 新清单见 `archive/attempts_2026-10/q1_true/00_attempts_and_barriers.md` |

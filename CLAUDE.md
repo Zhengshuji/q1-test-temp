@@ -189,6 +189,26 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 5. **语气中立**：只写"已证 / 已精确验证 / 未证 / 未知"；不写"这很有希望""我们建议您……"这类
    引导性判断，不替专家下结论；把判断留白。
 
+### 5.6 `paper/`：论文以 `.tex` 为**唯一**事实来源（2026-11-10 起）
+
+> 起因：论文曾以 Markdown 维护、再转 LaTeX 出 PDF，版式与学术论文差距大，且存在两份要同步的源。
+> 现改为**直接维护 `.tex`**。
+
+1. **唯一来源**：`paper/<name>.tex`。**不再维护同名 `.md`**；旧 `.md` 只留一个指针桩
+   （避免历史链接断掉），内容以 git 历史与 `trash/` 备份为准。
+2. **版式**：`\documentclass[journal]{IEEEtran}`（两栏），对齐
+   [`literature/papers_2026/2307.08923.pdf`](literature/papers_2026/2307.08923.pdf) 的风格：
+   标题 + 作者块 + `abstract` + `IEEEkeywords` + 编号章节 + 编号参考文献。
+   **不要**在正文里放开头的 "Status/草稿" 横幅（状态写进 `paper/README.md`）。
+3. **定理环境**：`amsthm` + 自定义 `plainn` 风格，`\newtheorem*{lem}{Lemma}` 等；
+   论文自身的标签（`Lemma A`、`Lemma D1`、`Theorem 2`、`Proposition 3c`…）作为**可选参数**
+   传入，**不重排编号**——正文到处是 `§8.1`、`A.5.1`、`Lemma D2` 这类引用，重排必然打乱。
+4. **表格**：两栏下用 `table*` + `booktabs`（不用 `longtable`），每张表必须有 `\caption`。
+5. **构建**：`cd paper && pdflatex <name>.tex && pdflatex <name>.tex`（两遍，交叉引用与文献号），
+   或 `latexmk -pdf`。PDF 入库、作为交付物；`.tex` 是源头，PDF 是派生物。
+6. **文献**：正文用 `\cite{key}` + `thebibliography`；arXiv 预印本要在条目里注明 `(preprint)`。
+7. 旧的 `md2tex.py` 已移入 `trash/`，**不要**再引入 Markdown 平行源。
+
 
 ---
 
