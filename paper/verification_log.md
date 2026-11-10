@@ -24,6 +24,9 @@ Axiom audit:
 'Q1Paper.ker_pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.finrank_range_pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.finrank_range_pairMap_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'b24_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'b24_factor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KappaObs.kappaObs_eq_row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Python exact checks

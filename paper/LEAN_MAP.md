@@ -16,8 +16,16 @@
 | Lemma B (rank-nullity) | `Q1Paper.finrank_range_pairMap` | `Basic.lean` | Lean | literal |
 | Lemma B (common-kernel form) | `Q1Paper.finrank_range_pairMap_common` | `Basic.lean` | Lean | literal, common-kernel form |
 
-Axiom audit (2026-11-10): all three declarations depend only on
-`propext`, `Classical.choice`, `Quot.sound`.
+Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from `MyProof`):
+
+| Paper item | Lean declaration | File | Coverage |
+|---|---|---|---|
+| Lemma A(ii), quotient factor | `b24_factor` | `Legacy/B24Phi.lean` | literal |
+| Lemma A(ii), uniqueness | `b24_factor_unique` | `Legacy/B24Phi.lean` | literal |
+| Lemma B, effective dimension | `KappaObs.kappaObs_eq_row_count` | `Legacy/KappaObs.lean` | literal |
+
+Axiom audit (2026-11-10): the four `Q1Paper` declarations and the three reused declarations
+depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Planned modules and gaps
 

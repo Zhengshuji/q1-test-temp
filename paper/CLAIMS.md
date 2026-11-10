@@ -36,5 +36,8 @@ Status values:
 | `Q1Paper.ker_pairMap` | kernel of the pair map = intersection of kernels | allowed only |
 | `Q1Paper.finrank_range_pairMap` | rank-nullity for the pair map | allowed only |
 | `Q1Paper.finrank_range_pairMap_common` | common-kernel form | allowed only |
+| `b24_factor` | quotient factorization | allowed only |
+| `b24_factor_unique` | uniqueness of the quotient factor | allowed only |
+| `KappaObs.kappaObs_eq_row_count` | effective dimension | allowed only |
 
 "Allowed axioms" means `propext`, `Classical.choice`, `Quot.sound`; see `LEAN_MAP.md`.
