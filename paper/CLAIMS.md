@@ -12,9 +12,9 @@ Status values:
 
 | ID | Statement (short) | Status | Proof / Lean |
 |---|---|---|---|
-| A | Compression and pencil criterion: \(K_0,N,H,H_A\); \((5a)\iff\ker H\subseteq\ker H_A\); \((5b)\iff\gcd\) of \(\omega\)-minors is constant; \(H_A=FH\) | In progress | `Compression.lean` (planned); paper §4 |
-| B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | In progress | `FreeRows.lean` (planned); paper §5 |
-| C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | In progress | `RankConsistency.lean` (planned); paper §6 |
+| A | Compression and pencil criterion: \(K_0,N,H,H_A\); \((5a)\iff\operatorname{row}H_A\subseteq\operatorname{row}H\); \((5b)\iff\gcd\) of \(\omega\)-minors is constant; \(H_A=FH\) | Paper + Lean core | `Compression.lean` (`ker_compressed_iff`); `b24_factor`; paper §3/A.1 |
+| B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | Paper + Lean core | `FreeRows.lean` (`freePairSpace`, `finrank_domain_le_freePairSpace`); `FPT.lean` (`freePairDim_le_kappaObs`); paper §4/A.2 |
+| C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | Paper + Lean core | `FixedOrder.lean` (`G_form_iff`); `RankConsistency.lean`; paper §5/A.3 |
 | D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | Paper (Bezout/degree); Lean core | `SpectralCertificate.lean`; paper §6/Appendix A.4 |
 | E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | Paper (conditional on Renegar `poly(B)`) | paper §8/A.5; `FixedOrder.lean`; `COMPLEXITY_AUDIT.md` |
 | F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | Paper (conditional on Renegar `poly(B)`) | paper §9/A.5; `FPT.lean`; `COMPLEXITY_AUDIT.md` |
@@ -23,10 +23,10 @@ Status values:
 
 | ID | Statement (short) | Status | Depends on |
 |---|---|---|---|
-| 1 | \(q1\in\exists\mathbb R\) | Paper (to be written) | Lemma A + polynomial left-inverse certificate |
-| 2 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | In progress | Lemma C + Lemma E + real feasibility |
+| 1 | \(q1\in\exists\mathbb R\) | Paper (Appendix B) | Lemma A + polynomial left-inverse certificate |
+| 2 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | Paper + Lean core | Lemma C + Lemma E + real feasibility |
 | 3 | Fixed \(\kappa_{\rm obs}\): \(q1\in\mathrm FPT\), \(f(\kappa)\operatorname{poly}(\mathcal L)\) | In progress | Lemma B + Lemma D + Lemma F + real feasibility |
-| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\) | In progress | Theorems 2 and 3 |
+| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\) | Paper (real-RAM; bit under Cor 3b) | Theorems 2 and 3 |
 
 ## Lean-only verified so far
 
