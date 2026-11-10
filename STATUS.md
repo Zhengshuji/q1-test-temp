@@ -25,7 +25,7 @@
 | 结果 | 等级 | 位置 |
 |---|---|---|
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\kappa_{\rm obs}$：$q1\in\mathrm{FPT}$，$f(\kappa)\operatorname{poly}(\mathcal L)$ | M2 骨架 + 82 审计 + c313/c278 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md) |
+| 固定 $\kappa_{\rm obs}$：real-RAM FPT，$f(\kappa)\operatorname{poly}(\mathcal L)$；bit model 需 Renegar `poly(B)` | 论文 Theorem 3/Cor 3b；c313/c278；复杂度待核 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[COMPLEXITY_AUDIT](paper/COMPLEXITY_AUDIT.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
 
 关键公式：
