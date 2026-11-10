@@ -195,3 +195,20 @@ q1-functional-observer/            # 建议名；也可 functional-observer-fpt
 
 Phase 0 → 1（仓库先立起来，因为论文要引用它）→ 2 → 3 → 4 → 5。
 Phase 2 与 3 可以并行：结构先搭好，综述文本随后填进去。
+
+---
+
+## 状态记录
+
+### 2026-11-10 — Phase 0/1 已启动
+
+- `gh` 位置：`D:\Program Files\GitHub CLI\gh.exe`（在机器 PATH 里，本会话需用全路径调用）；已登录 `Zhengshuji`（SSH）。
+- 仓库已建（**private**）：<https://github.com/Zhengshuji/q1-functional-observer>
+  - 内容：13 个 Lean 源文件 + `lakefile.toml`（mathlib 改为 `scope`+`rev`）+ `lake-manifest.json`
+    （mathlib 固定到 tag `v4.35.0` 的 commit `56a00585…`）+ `verification/` 10 个脚本
+    （已改成自包含、可独立跑通）+ `paper/`（.tex + PDF）+ README/LICENSE(MIT)/.gitignore + CI。
+  - `verification/` 的 c319 第 4 项（外部例子的负对照）因依赖研究仓库的数据，在仓库版中跳过并在 README 注明。
+- CI：`paper` job 通过（2 分钟）；`lean` job 首轮因缺 `lake-manifest.json` 失败，已补 manifest 并推送，
+  第二轮在跑。若仍失败，需在 WSL 里 `lake update` 生成官方 manifest 再提交。
+- 待办：匿名镜像（审稿期）、Zenodo DOI（接收后）、确认 Lean job 绿。
+
