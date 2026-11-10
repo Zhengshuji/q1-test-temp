@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)；Lean 工程 `paper/lean/Q1Paper/`（WSL 独立构建，Basic 已绿）。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft，84 号审计后已修实约定/Renegar/A.1/Appendix B；$r=0$ 仍开放）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
 
 ---
 
@@ -25,7 +25,7 @@
 | 结果 | 等级 | 位置 |
 |---|---|---|
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\kappa_{\rm obs}$：real-RAM FPT，$f(\kappa)\operatorname{poly}(\mathcal L)$；bit model 需 Renegar `poly(B)` | 论文 Theorem 3/Cor 3b；c313/c278；复杂度待核 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[COMPLEXITY_AUDIT](paper/COMPLEXITY_AUDIT.md) |
+| 固定 $\kappa_{\rm obs}$：bit-model FPT（$r\ge1$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 仍开放 | 论文 Theorem 3；c313/c278；84 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
 
 关键公式：

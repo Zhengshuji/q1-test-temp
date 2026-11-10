@@ -1,7 +1,9 @@
 # Paper build and status
 
-**Status: draft infrastructure, not a submission.** The Lean algebraic kernel is green;
-the paper prose and the remaining Lean modules are being written.
+**Status: draft, not a submission.** The Lean algebraic kernel is green. The 84 review
+fixed the real-observer convention, the Renegar bit bound, the A.1 rank argument, and the
+Appendix B encoding. The \(r=0\) polynomial-matrix branch remains open; see
+`FREEZE_CHECKLIST.md`.
 
 ## Files
 
