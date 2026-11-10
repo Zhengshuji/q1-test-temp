@@ -25,7 +25,7 @@
 | 结果 | 等级 | 位置 |
 |---|---|---|
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\kappa_{\rm obs}$：bit-model FPT（所有 $r\ge0$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 由 Prop 3c 多项式判定 | 论文 Theorem 3 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
+| 固定 $\kappa_{\rm obs}$：bit-model FPT（所有 $r\ge0$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 由 Prop 3c 多项式判定 | 论文 Theorem 2 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
 
 关键公式：
@@ -81,7 +81,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 - 固定 $\kappa_{\rm obs}$：$r\ge1$ 的系数尺寸界（$f(\kappa)\operatorname{poly}(\mathcal L)$ 的常数）、系数高度、Renegar 界的系数审计；
   $r=0$ 已关闭（85 号：$2\omega-2$ 次数界 ⟹ 有限线性系统，Prop 3c），剩余只是 Hadamard/消元界常数。
 - 显式化 $q1\in\exists\mathbb R$ 的 polynomial left-inverse 证书。
-- 目标：论文四定理（$\exists\mathbb R$ 成员、固定 $q$、固定 $\kappa$、组合上界）。
+- 目标：论文三定理 + 两推论（Theorem 1 固定 $q$、Theorem 2 固定 $\kappa_{\rm obs}$、Theorem 3 $\exists\mathbb R$；Corollary 2a real-RAM、Corollary 4 组合上界）。
 
 ### 方向 2（硬度，Phase B）：一个 ARM(3) 翻译实验
 

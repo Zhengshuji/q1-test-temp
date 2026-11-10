@@ -1,6 +1,11 @@
-# Two parameterized algorithms for minimum-order functional observer design
+# Parameterized algorithms for functional observer feasibility
 
-**Draft — proofs are being completed. This file is not yet a submission.**
+### Fixed-order tractability and a structural fixed-parameter bound
+
+**Status: complete draft for external review.** Every statement is proved in the text or
+in the appendices; the items the author does not regard as fully audited are flagged in
+Appendix A.5 and in the accompanying note. The paper contains no hardness claim and does
+not resolve the unrestricted complexity of \(q1\).
 
 ## Abstract
 
@@ -85,7 +90,7 @@ not settle it; it identifies two structural parameters under which the problem i
    deterministic exact \(\operatorname{poly}(q,\omega)\) algorithm, with an explicit
    witness, and removes the only parameter value not covered by item 3.
 5. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\)
-   and the combined bound of Theorems 2 and 3.
+   and the combined bound of Theorems 1 and 2 (Corollary 4).
 
 The two algorithms control different sources of complexity:
 
@@ -106,6 +111,28 @@ We do not claim that \(q1\in\mathrm P\), nor that it is \(\exists\mathbb R\)-com
 any hardness result. The two upper bounds are compatible with all three outcomes: a
 polynomial algorithm, \(\exists\mathbb R\)-completeness, or an intermediate parameterized
 classification. Hardness and gadget constructions are outside the scope of this paper.
+
+### 1.4 Relation to the characterization literature
+
+Fernando [2026a, 2026b] characterizes the minimum-order functional observer: the order
+spectrum \(\Sigma_{FO}\subseteq[q_0,n_0-p]\), per-order necessary and sufficient
+conditions, the minimum \(\nu_{\min}=\min\Sigma_{FO}\), and a construction. The present
+paper takes that characterization as given and asks a different question, namely the
+*computational* cost of deciding feasibility at a prescribed order. Two consequences
+matter for reading what follows.
+
+1. None of the structural statements of [2026a, 2026b] is re-derived here. Conditions
+   \((5a)\), \((5b)\) are used as the definition of feasibility, and the compression of
+   Lemma A is the standard reduction to the restricted pencil; where an ingredient is
+   classical (rank factorization, Gram matrices, univariate Bézout), this is stated at
+   the point of use.
+2. The results are upper bounds. They do not contradict, and are compatible with, any of
+   the three possible outcomes for \(q1\).
+
+The contribution is therefore not a new characterization. It is a reduction that makes
+the decision problem finite-dimensional, together with two parameterized consequences of
+that reduction. This is a self-contained stage report: the ordering question is settled
+in the literature, and the complexity question is not.
 
 ## 2. Setting and notation
 
@@ -419,9 +446,9 @@ Two consequences are used below.
    =\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
    \]
 
-## 7. Theorem 2: fixed observer order
+## 7. Theorem 1: fixed observer order
 
-**Theorem 2.** For every fixed \(q\), \(q1\) is decidable in deterministic polynomial
+**Theorem 1.** For every fixed \(q\), \(q1\) is decidable in deterministic polynomial
 time. More precisely, the algorithm described below runs in
 \[
 \mathcal L^{O(q^2)}
@@ -497,9 +524,9 @@ absorbed. The degenerate cases are listed in §7.1.
 3. *\(q<r_0\)*: rejected by definition, since \(L\) must contain \(L_0\).
 4. *\(r=0\)*: Proposition 3c (§8.1).
 
-## 8. Theorem 3: fixed effective dimension
+## 8. Theorem 2: fixed effective dimension
 
-**Theorem 3 (bit model).** For rational input and every \(r\ge0\), \(q1\) is decidable in
+**Theorem 2 (bit model).** For rational input and every \(r\ge0\), \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
@@ -569,7 +596,7 @@ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 bit operations. This makes the bit-model statement unconditional, subject to
 the coefficient-size estimate in Appendix A.5.
 
-**Corollary 3a (real-RAM).** The same algorithm uses
+**Corollary 2a (real-RAM).** The same algorithm uses
 \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) arithmetic operations.
 
 ### 8.1 The zero-free-row case: an exact polynomial-time pencil test
@@ -703,25 +730,28 @@ is therefore not merely a yes/no decision.
 `kappaObs_zero`). The linear system (R0), its counts, and the bit-complexity
 statement are paper-level; see Appendix C for the exact checks.
 
-## 9. Theorem 1 and the combined bound
+## 9. Theorem 3 and the combined bound
 
-**Theorem 1.** \(q1\in\exists\mathbb R\).
+**Theorem 3.** \(q1\in\exists\mathbb R\).
 
-*Proof strategy.* Use the polynomial left-inverse certificate for the pencil
-\(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
-See Appendix B.
+*Proof.* By Appendix B: the encoding is a finite disjunction over
+\(\omega=0,\dots,\min(q,k)\), each branch a polynomial-size system with the data
+constraints (B.1)–(B.2), and its solutions correspond exactly to feasible \(L\).
 
-**Theorem 4.** For every \(r\ge0\), the decision time in the bit model satisfies
+**Corollary 4 (combined bound).** For every \(r\ge0\), the decision time in the bit
+model satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
-For \(r=0\) the second bound is \(\operatorname{poly}(\mathcal L)\) by
-Proposition 3c.
+For \(r=0\) the second bound is \(\operatorname{poly}(\mathcal L)\) by Proposition 3c.
+
+*Proof.* Theorem 1 gives the first bound for fixed \(q\); Theorem 2 the second.
+Both algorithms decide the same language, so one may run either. \(\square\)
 
 ## 10. Discussion and open problems
 
-The two upper bounds are parameterized: the exponent in Theorem 2 depends on \(q\), and the
-factor in Theorem 3 depends on \(\kappa_{\rm obs}\). Neither parameter is bounded in the
+The two upper bounds are parameterized: the exponent in Theorem 1 depends on \(q\), and the
+factor in Theorem 2 depends on \(\kappa_{\rm obs}\). Neither parameter is bounded in the
 unrestricted problem, so the results do not imply \(q1\in\mathrm P\).
 
 Three outcomes remain compatible with the present results: \(q1\in\mathrm P\);
@@ -742,6 +772,33 @@ classification. The paper makes no claim among them.
    paper-level; its constants have not been independently audited.
 3. **Hardness.** The paper contains no hardness reduction. The unrestricted
    complexity of \(q1\) remains open.
+
+### 10.2 The size of the parameter
+
+\(\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]\le 2rn\) can be quadratic in \(n\); when
+it is, the bound of Theorem 2 is not useful in practice. The theorem is therefore best
+read as a statement about the *reduction*: \(q1\) reduces, in time
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), to a real-feasibility problem
+whose dimension is the number \(rd_0\) of free real coordinates. Two remarks.
+
+1. *The reduction is where the work is.* Building the formula needs no enumeration of
+   the \(\binom q\omega\binom k\omega\) maximal minors (Cauchy–Binet, §6.3), no
+   enumeration of the \(r_0\) fixed rows, and no chart over
+   \(\operatorname{Gr}(\omega,k)\); the construction cost is
+   \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), which is what separates the
+   result from the trivial statement "\(q1\) is a \(\kappa_{\rm obs}\)-variable real
+   problem".
+2. *The parameter is bounded on infinite families.* Take \(p=n-1\),
+   \(C=[I_{n-1}\ 0]\), and \(A\) whose last column lies in \(\ker C\) (so that the last
+   column of \(CA\) vanishes). Then \(\ker[C;CA]=\operatorname{span}\{e_n\}\), hence
+   \(k=1\), and \(d_0=\operatorname{rank}[N\ AN]\le2\); with one free row,
+   \(\kappa_{\rm obs}\le2\) while \(n\) is unbounded. On this family Theorem 2 gives
+   \(\operatorname{poly}(\mathcal L)\) time with no \(n\)-dependence in the exponent
+   (checked for \(n=4,\dots,8\) by `c319`).
+
+Whether \(\kappa_{\rm obs}\) is optimal is open. One may hope to quotient \([N\ AN]\) by
+directions that are invisible to the spectral condition; no lower bound on any
+parameter is known. This is the most natural next question about the bound.
 
 ## References
 

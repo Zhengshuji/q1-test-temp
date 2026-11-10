@@ -1,19 +1,23 @@
 # Paper build and status
 
-**Status: draft, not a submission.** The Lean algebraic kernel is green. The 84 review
-fixed the real-observer convention, the Renegar bit bound, the A.1 rank argument, and the
-Appendix B encoding. The 85 review closed the \(r=0\) branch: the degree bound
-\(\deg S\le2\omega-2\) turns the spectral condition into a finite rational linear system,
-so the zero-free-row case is a deterministic polynomial-time test (Proposition 3c, §8.1).
-The remaining obligations are bookkeeping (coefficient-size constants) and the
-verification pass in `FREEZE_CHECKLIST.md`.
+**Status: complete draft, externally unreviewed.** All statements are proved in the text
+or the appendices; the items not fully audited are the numerical constants flagged in
+Appendix A.5 and `FREEZE_CHECKLIST.md`. The paper is a stage report, not the end of the
+project: it states three theorems (fixed order; fixed effective dimension; membership in
+\(\exists\mathbb R\)) and two corollaries, and makes no hardness claim.
+
+Structure (after the 2026-11-10 renumbering): Theorem 1 = fixed \(q\) (XP), Theorem 2 =
+fixed \(\kappa_{\rm obs}\) (FPT, all \(r\ge0\)), Corollary 2a = real-RAM form,
+Theorem 3 = \(q1\in\exists\mathbb R\), Corollary 4 = combined bound. The \(r=0\) branch is
+Proposition 3c (the 85 review's linear-system test).
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `q1_parametric_algorithms.md` | the paper (Markdown, English) |
-| `CLAIMS.md` | claim ledger: 6 lemmas + 4 theorems, status and dependencies |
+| `REVIEW_NOTES.md` | companion note: residual risks, ranked, with the three questions to the reader |
+| `CLAIMS.md` | claim ledger: 6 lemmas + 3 theorems + 2 corollaries, status and dependencies |
 | `LEAN_MAP.md` | paper statement ↔ Lean declaration map, with coverage gaps |
 | `verification_log.md` | exact scripts and Lean build/axiom outputs |
 | `COMPLEXITY_AUDIT.md` | structural audit of the fixed-\(q\) and FPT bounds; Renegar dependence |

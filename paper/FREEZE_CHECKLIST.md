@@ -7,12 +7,12 @@ draft banner is removed.
 
 | Item | Statement | Assumptions | Proof location | Status |
 |---|---|---|---|---|
-| Theorem 1 | \(q1\in\exists\mathbb R\) | rational input; complex feasibility; fixed/disjunctive rank strata | Appendix B | needs independent proof check |
-| Theorem 2 | fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | \(q\) fixed; rational input; real feasibility | §7, Appendix A.5 | paper; monomial/Renegar constants to check |
-| Theorem 3 | fixed \(\kappa_{\rm obs}\): real-RAM FPT | all \(r\ge0\); rational input | §8, §8.1, Appendix A.5/A.5.1 | paper; real-RAM |
-| Corollary 3b | bit-model FPT | Renegar bound in \((sD)^{O(N)}\operatorname{poly}(B)\) form | §8 | paper |
+| Theorem 3 | \(q1\in\exists\mathbb R\) | rational input; complex feasibility; fixed/disjunctive rank strata | §9, Appendix B | paper; needs independent proof check |
+| Theorem 1 | fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | \(q\) fixed; rational input; real feasibility | §7, Appendix A.5 | paper; monomial/Renegar constants to check |
+| Theorem 2 | fixed \(\kappa_{\rm obs}\): real-RAM FPT and bit model | all \(r\ge0\); rational input | §8, §8.1, Appendix A.5/A.5.1 | paper; real-RAM + Renegar bit bound |
+| Corollary 2a | real-RAM bound for Theorem 2 | as Theorem 2 | §8 | paper |
 | Proposition 3c | zero-free-row: deterministic exact \(\operatorname{poly}\) | \(r=0\); rational input | §8.1, Appendix A.5.1 | paper; exact checks \(c318\) |
-| Theorem 4 | combined bound | as Theorems 2 and 3 | §9 | paper; real-RAM; bit |
+| Corollary 4 | combined bound | as Theorems 1 and 2 | §9 | paper; real-RAM; bit |
 
 ## Lemma inventory
 
@@ -27,16 +27,16 @@ draft banner is removed.
 ## Cross-reference check
 
 - [x] Lemma A → §3, proof A.1 (商空间恒等式).
-- [ ] Lemma B → §4, proof A.2.
-- [ ] Lemma C → §5, proof A.3.
-- [ ] Lemma D → §6, proof A.4.
-- [ ] Lemma G (pencil test) → §8.1, proof A.5.1.
-- [ ] Theorem 2 → §7, Appendix A.5.
-- [ ] Theorem 3 / Cor 3a → §8 (Case 1 cites Prop 3c), Appendix A.5.
-- [ ] Proposition 3c → §8.1, Appendix A.5.1.
-- [ ] Theorem 1 → §9, Appendix B.
-- [ ] Theorem 4 → §9.
-- [ ] Appendix C references `paper/verification_log.md`.
+- [x] Lemma B → §4, proof A.2.
+- [x] Lemma C → §5, proof A.3.
+- [x] Lemma D → §6, proof A.4.
+- [x] Lemma G (pencil test) → §8.1, proof A.5.1.
+- [x] Theorem 1 → §7, Appendix A.5.
+- [x] Theorem 2 / Corollary 2a → §8 (Case 1 cites Prop 3c), Appendix A.5.
+- [x] Proposition 3c → §8.1, Appendix A.5.1.
+- [x] Theorem 3 → §9, Appendix B.
+- [x] Corollary 4 → §9.
+- [x] Appendix C references `paper/verification_log.md`.
 
 ## External references
 

@@ -24,10 +24,11 @@ Status values:
 
 | ID | Statement (short) | Status | Depends on |
 |---|---|---|---|
-| 1 | \(q1\in\exists\mathbb R\) | Paper (Appendix B) | Lemma A + polynomial left-inverse certificate |
-| 2 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | Paper + Lean core | Lemma C + Lemma E + real feasibility |
-| 3 | Fixed \(\kappa_{\rm obs}\): \(q1\in\mathrm FPT\), \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), all \(r\ge0\) | Paper (bit model) | Lemma B + Lemma D + Lemma F + Lemma G |
-| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\), all \(r\ge0\) | Paper (bit model) | Theorems 2 and 3 |
+| 1 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) (Theorem 1) | Paper + Lean core | Lemma C + Lemma E + real feasibility |
+| 2 | Fixed \(\kappa_{\rm obs}\): \(q1\in\mathrm FPT\), \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), all \(r\ge0\) (Theorem 2) | Paper (bit model) | Lemma B + Lemma D + Lemma F + Lemma G |
+| 2a | real-RAM bound for Theorem 2 (Corollary 2a) | Paper | Theorem 2 |
+| 3 | \(q1\in\exists\mathbb R\) (Theorem 3) | Paper (Appendix B) | Lemma A + polynomial left-inverse certificate |
+| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\), all \(r\ge0\) (Corollary 4) | Paper (bit model) | Theorems 1 and 2 |
 
 ## Lean-only verified so far
 

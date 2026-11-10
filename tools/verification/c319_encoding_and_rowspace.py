@@ -218,6 +218,31 @@ def main() -> None:
     print(f"[3] with L0 perturbed, rows {bad} of (B.1) fail while every other "
           f"constraint still holds: (B.1)-(B.2) are necessary")
 
+    # ---- 5. the parameter family of §10.2 ---------------------------------
+    # p = n-1, C = [I_{n-1} 0], last column of A in ker C  =>  k = 1, d0 <= 2
+    for n in range(4, 9):
+        Cm = sp.zeros(n - 1, n)
+        for i in range(n - 1):
+            Cm[i, i] = 1
+        Am = sp.zeros(n, n)
+        for i in range(n):
+            for j in range(n - 1):
+                Am[i, j] = rng.randint(-3, 3)
+        c0 = rng.choice([-2, -1, 1, 2])
+        for i in range(n):
+            Am[i, n - 1] = 0
+        Am[n - 1, n - 1] = c0          # last column = c0 * e_n
+        K0 = Cm.col_join(Cm * Am)
+        assert K0.rank() == n - 1, (n, K0.rank())
+        Nf = kernel_basis(K0)
+        assert Nf.cols == 1
+        M2f = Nf.row_join(Am * Nf)
+        d0f = M2f.rank()
+        assert d0f <= 2
+        assert 1 * d0f <= 2            # kappa_obs = r * d0 with r = 1
+    print("[5] parameter family (p=n-1, C=[I 0], last column of A in ker C): "
+          "n=4..8 give k=1, d0<=2, kappa_obs<=2 while n grows")
+
     # ---- negative control: the "explicit feasible L" of consistency_checks --
     spec = importlib.util.spec_from_file_location(
         "fg", os.path.join(_ROOT, "proof", "fernando_2gap", "verify.py"))
