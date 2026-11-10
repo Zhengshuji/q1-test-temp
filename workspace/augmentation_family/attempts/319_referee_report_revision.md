@@ -64,6 +64,8 @@ Theorem 3 改成"对每个固定 $q$，$\mathrm{DEC}(q)\in\exists\mathbb R$；�
   Theorem 3（$\mathrm{DEC}(q)\in\exists\mathbb R$）、Corollary 4（组合上界），
   Proposition 3c（$r=0$）；
 * 报告本身归档为 [86](../../for_expert/archive/86_referee_report_paper.md)；
+* **注意**：归档文本在 Part V（原创性）处**截断**，最后一句是 "This means the present
+  manuscript must not …"。该段之后的要求（若有）未落实，需补发；
 * 新增 / 改动的验证：本轮无新数学，c318/c319 仍然 PASS（公式改动只涉及 $U$ 的记账，
   与脚本无关）。
 
