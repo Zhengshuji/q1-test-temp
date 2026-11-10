@@ -1,18 +1,20 @@
 /-
 Q1Paper/DegreeBounds.lean
 
-Degree estimates for determinants over `K[X]` (G3b).
+Degree estimates for determinants and adjugates over `K[X]` (G3b).
 
-* an integer cast has degree 0, and so does a power of `-1`;
+* an integer cast, and a power of `-1`, have degree zero;
 * row-graded determinant bound: if row `i` has entries of `natDegree ≤ d i`, then
   `(det M).natDegree ≤ ∑ i, d i`;
 * hence the adjugate entries of a matrix with linear entries have degree `≤ n - 1`
-  (they are determinants of the matrix with one row replaced by a unit vector).
+  (`adjugate_apply` writes them as the determinant of the matrix with one row replaced by
+  a unit vector).
 -/
 
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 open Matrix Polynomial
+open scoped BigOperators
 
 namespace Q1Paper
 
@@ -75,5 +77,23 @@ theorem natDegree_det_le {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X]) (d : ℕ)
     (Matrix.det M).natDegree ≤ n * d := by
   have := natDegree_det_le_sum M (fun _ => d) (fun i j => h i j)
   simpa [Finset.sum_const, smul_eq_mul] using this
+
+/-- The indicator sum: all rows but one contribute `1`. -/
+theorem sum_ite_eq_zero_one {n : ℕ} (j : Fin n) :
+    (∑ a : Fin n, (if a = j then (0 : ℕ) else 1)) = n - 1 := by
+  classical
+  have hmem : j ∈ (Finset.univ : Finset (Fin n)) := Finset.mem_univ j
+  have hsplit := (Finset.sum_erase_add (Finset.univ : Finset (Fin n))
+      (fun a => if a = j then (0 : ℕ) else 1) hmem).symm
+  have herase : (∑ a ∈ (Finset.univ.erase j), (if a = j then (0 : ℕ) else 1))
+      = (Finset.univ.erase j).card := by
+    rw [Finset.sum_congr rfl (g := fun _ => (1 : ℕ)) ?_, Finset.sum_const, smul_eq_mul,
+      mul_one]
+    intro a ha
+    exact if_neg (Finset.mem_erase.mp ha).1
+  rw [hsplit, herase]
+  simp only [reduceIte]
+  rw [Finset.card_erase_of_mem hmem, Finset.card_univ, Fintype.card_fin]
+  omega
 
 end Q1Paper
