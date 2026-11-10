@@ -1,0 +1,433 @@
+# Two parameterized algorithms for minimum-order functional observer design
+
+**Draft — proofs are being completed. This file is not yet a submission.**
+
+## Abstract
+
+For a linear system \((A,C)\) and a fixed row block \(L_0\), the minimum-order functional
+observer problem asks for the smallest \(q\) such that there exists \(L=[L_0;R]\) satisfying
+the two rank conditions \((5a)\) and \((5b)\). The existence and order spectrum of such
+observers are characterized in recent work of Fernando; the decision complexity, denoted
+\(q1\), is open.
+
+We prove two parameterized upper bounds. First, for every fixed observer order \(q\), the
+decision problem is in deterministic polynomial time, with a coarse bound
+\(\mathcal L^{O(q^2)}\), where \(\mathcal L\) is the input bit length. Second, with
+\[
+\kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
+\]
+where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
+the problem is fixed-parameter tractable with bound
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\). We also record
+\(q1\in\exists\mathbb R\) and the combined bound
+\[
+T\le \min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
+\]
+Neither bound resolves the unrestricted complexity of \(q1\); both are parameterized
+statements, and the paper makes no hardness claim.
+
+**Keywords:** functional observer; minimum order; parameterized complexity; real
+algebraic geometry; polynomial matrix; fixed-parameter tractability.
+
+## 1. Introduction
+
+### 1.1 The problem
+
+Let \(A\in\mathbb C^{n\times n}\), \(C\in\mathbb C^{p\times n}\), and
+\(L_0\in\mathbb C^{r_0\times n}\) be given. For an integer \(q\ge r_0\), let
+\[
+L=\begin{bmatrix}L_0\\ R\end{bmatrix}\in\mathbb C^{q\times n}
+\]
+and impose
+\[
+(5a)\quad \operatorname{rank}\begin{bmatrix}LA\\ L\\ CA\\ C\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}L\\ CA\\ C\end{bmatrix},
+\]
+\[
+(5b)\quad \operatorname{rank}\begin{bmatrix}\lambda L-LA\\ CA\\ C\end{bmatrix}
+=\operatorname{rank}\begin{bmatrix}L\\ CA\\ C\end{bmatrix}
+\quad\forall\lambda\in\mathbb C.
+\]
+These are the Fernando--Trinh--Jennings conditions for a \(q\)-order functional observer
+[Fernando et al. 2010]. The decision version \(\mathrm{DEC}(q)\) asks whether such an \(R\)
+exists for a given \(q\); the optimization version asks for the minimum feasible \(q\),
+denoted \(q_{\min}\), and \(q1\) asks for the complexity of this computation.
+
+The characterization problem is settled: Fernando [2026a, 2026b] gives the order spectrum,
+per-order necessary and sufficient conditions, the minimum order, and a construction.
+The complexity of the resulting existential problem remains open. The present paper does
+not settle it; it identifies two structural parameters under which the problem is tractable.
+
+### 1.2 Contributions
+
+1. **Compression and pencil criterion.** We reduce \((5a)(5b)\) to a pair of matrices
+   \(H=LN\), \(H_A=LAN\), with \(N\) a basis of \(\ker[C;CA]\); \((5a)\) becomes a row-space
+   inclusion and \((5b)\) becomes the non-vanishing of the maximal minors of the pencil
+   \(\lambda H-H_A\).
+2. **Fixed observer order.** For every fixed \(q\), we give a polynomial-time decision
+   algorithm, with a bound \(\mathcal L^{O(q^2)}\). The algorithm uses a rank factorization
+   \(H=XB\), the substitution \(G=FX\), a parametric linear system in the remaining entries
+   of \(B\), rank-consistency elimination, and a \(2\omega\)-variable spectral certificate.
+3. **Fixed effective dimension.** We give an FPT algorithm parameterized by
+   \(\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]\), with bound
+   \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+4. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\) and
+   the combined bound of Theorems 2 and 3.
+
+### 1.3 What is not claimed
+
+We do not claim that \(q1\in\mathrm P\), nor that it is \(\exists\mathbb R\)-complete, nor
+any hardness result. The two upper bounds are compatible with all three outcomes: a
+polynomial algorithm, \(\exists\mathbb R\)-completeness, or an intermediate parameterized
+classification. Hardness and gadget constructions are outside the scope of this paper.
+
+## 2. Setting and notation
+
+### 2.1 Input, output, and complexity conventions
+
+The input \(A,C,L_0\) has rational entries encoded in binary; \(\mathcal L\) denotes the
+total bit length. The decision problem is over \(\mathbb C\); the real-algebraic encoding
+uses the standard realification of complex variables. \(q\le n\) throughout.
+
+### 2.2 Observer compression
+
+Let
+\[
+K_0=\ker\begin{bmatrix}C\\ CA\end{bmatrix},\qquad k=\dim K_0,
+\]
+and let \(N\in\mathbb C^{n\times k}\) be a basis. Define
+\[
+H=LN\in\mathbb C^{q\times k},\qquad H_A=LAN\in\mathbb C^{q\times k},\qquad
+\omega=\operatorname{rank}H.
+\]
+
+### 2.3 The free-row space
+
+For a free row \(r_i\in\mathbb C^{1\times n}\),
+\[
+(H_i,(H_A)_i)=r_i[N\ AN].
+\]
+Hence all free row pairs lie in
+\[
+\mathcal T=\operatorname{row}[N\ AN]\subseteq\mathbb C^{2k},
+\qquad d_0=\dim\mathcal T=\operatorname{rank}[N\ AN].
+\]
+
+### 2.4 Rank conventions
+
+For a matrix \(M\), \(\operatorname{rank}M\) is the dimension of its row space. For a
+pencil \(P(\lambda)\), its \(\omega\times\omega\) minors are the maximal minors when
+\(\operatorname{rank}P(\lambda)=\omega\).
+
+## 3. Lemma A: compression and pencil criterion
+
+**Lemma A.** Let \(N\) be a basis of \(K_0\), \(H=LN\), \(H_A=LAN\), and
+\(\omega=\operatorname{rank}H\).
+
+(i) \((5a)\) holds if and only if
+\[
+\operatorname{row}H_A\subseteq\operatorname{row}H.
+\]
+
+(ii) If \((5a)\) holds, there exists \(F\in\mathbb C^{q\times q}\) such that
+\[
+H_A=FH.
+\]
+
+(iii) \((5b)\) holds if and only if the \(\omega\times\omega\) maximal minors of
+\[
+P(\lambda)=\lambda H-H_A
+\]
+have no common complex root; equivalently, their gcd in \(\mathbb C[\lambda]\) is a
+nonzero constant.
+
+(iv) If \((5a)\) and \((5b)\) hold, then
+\[
+\operatorname{rank}H_A=\operatorname{rank}H.
+\]
+
+*Proof.* (i) is the row-space form of the rank equality defining \((5a)\):
+\(\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]\) is equivalent to
+\(LA\subseteq\operatorname{row}[L;CA;C]\). Right multiplication by \(N\) kills \(CA\) and
+\(C\), giving (i). (ii) expresses each row of \(H_A\) as a linear combination of the rows of
+\(H\); collect the coefficients in \(F\). (iii) is the standard maximal-minor criterion for
+a rectangular pencil to have constant rank \(\omega\): a common root of all maximal minors is
+exactly a \(\lambda\) at which the rank drops. (iv) follows from (iii) at \(\lambda=0\):
+\(\operatorname{rank}H_A=\operatorname{rank}H\).
+
+*Status.* Full matrix-level proof and Lean formalization are part of the paper appendix
+(`Compression.lean` planned). The abstract pair-map part is already Lean-verified.
+
+## 4. Lemma B: free-row parametrization
+
+**Lemma B.** With \(\mathcal T=\operatorname{row}[N\ AN]\) and
+\(d_0=\operatorname{rank}[N\ AN]\), every free row pair lies in \(\mathcal T\). Choosing a
+rational basis of \(\mathcal T\), each free row is represented by exactly \(d_0\) real
+coordinates, and all free rows by
+\[
+\kappa_{\rm obs}=r d_0
+\]
+coordinates. Moreover,
+\[
+k\le d_0\le\kappa_{\rm obs}
+\]
+when \(r\ge1\).
+
+*Proof.* The identity \((H_i,(H_A)_i)=r_i[N\ AN]\) gives membership. The dimension count is
+the rank-nullity theorem for \(r_i\mapsto(r_iN,r_iAN)\), whose image is \(\mathcal T\).
+Since \(N\) has full column rank, its columns are independent in \([N\ AN]\), hence
+\(k\le d_0\); and \(d_0\le rd_0=\kappa_{\rm obs}\) for \(r\ge1\).
+
+*Lean status.* The abstract rank-nullity core is verified in `Q1Paper.Basic`
+(`finrank_range_pairMap`); the matrix-level \(\mathcal T\) statement is planned.
+
+## 5. Lemma C: rank factorization and consistency
+
+### 5.1 Pivot factorization
+
+Let \(\omega>0\). For a rank-\(\omega\) matrix \(H\), choose a pivot set
+\(J\subseteq[k]\), \(|J|=\omega\), such that
+\[
+X=H_{:,J}\in\mathbb C^{q\times\omega}
+\]
+has full column rank. Then
+\[
+H=XB,\qquad B\in\mathbb C^{\omega\times k},\qquad B_{:,J}=I_\omega.
+\]
+
+### 5.2 The \(G=FX\) substitution
+
+If \(H_A=FH\), put
+\[
+G=FX\in\mathbb C^{q\times\omega}.
+\]
+Then
+\[
+H_A=GB,\qquad P(\lambda)=(\lambda X-G)B.
+\]
+Conversely, if \(H_A=GB\) and \(X_LX=I_\omega\), then \(F=GX_L\) satisfies \(FH=H_A\).
+
+### 5.3 Parametric linear system
+
+Let \(D\) be a rational matrix with \(\ker D=\mathcal T\). The fixed rows satisfy
+\[
+X_iB=h_i^0,\qquad G_iB=g_i^0,
+\]
+and every free row satisfies
+\[
+D\begin{bmatrix}(X_iB)^{\mathsf T}\\ (G_iB)^{\mathsf T}\end{bmatrix}=0.
+\]
+After substituting \(B_{:,J}=I_\omega\), these equations are linear in the remaining
+entries \(b\) of \(B\):
+\[
+M(X,G)b=c(X,G).
+\]
+
+### 5.4 Rank consistency
+
+**Lemma C.** For real matrices \(M,c\),
+\[
+\exists b:\ Mb=c
+\]
+if and only if
+\[
+\operatorname{rank}(MM^{\mathsf T})
+=\operatorname{rank}(MM^{\mathsf T}+cc^{\mathsf T}).
+\]
+Equivalently, with
+\(\Gamma=MM^{\mathsf T}\), \(\Gamma'=MM^{\mathsf T}+cc^{\mathsf T}\),
+\[
+\bigvee_{t=0}^{d_1}
+\left[e_t(\Gamma)>0\wedge e_{t+1}(\Gamma)=0\wedge e_{t+1}(\Gamma')=0\right],
+\]
+where \(d_1=\min(\text{rows},\text{cols})\) of \(M\) and \(e_j\) is the \(j\)-th elementary
+symmetric polynomial of the eigenvalues.
+
+*Proof.* \(Mb=c\) is consistent iff \(c\in\operatorname{im}M\). Since
+\(\operatorname{im}\Gamma=\operatorname{im}M\) and
+\(\operatorname{im}\Gamma'=\operatorname{im}[M\ c]\), this is equivalent to equality of the
+two ranks. For a positive semidefinite matrix \(\Gamma\), \(e_t(\Gamma)>0\) and
+\(e_{t+1}(\Gamma)=0\) exactly when \(\operatorname{rank}\Gamma=t\); the last condition
+forces \(\operatorname{rank}\Gamma'\le t\), and \(\Gamma'\succeq\Gamma\) gives equality.
+
+### 5.5 Spectral reduction
+
+Because \(B\) has full row rank,
+\[
+\operatorname{rank}P(\lambda)=\operatorname{rank}((\lambda X-G)B)
+=\operatorname{rank}(\lambda X-G).
+\]
+Thus \((5b)\) is equivalent to
+\[
+\operatorname{rank}(\lambda X-G)=\omega\quad\forall\lambda\in\mathbb C.
+\]
+
+## 6. Lemma D: spectral certificate
+
+### 6.1 Bezout degree bound
+
+**Lemma D1.** Let \(f_1,\ldots,f_s\in\mathbb R[\lambda]\) have degree at most \(\omega\)
+and no common complex root. Then there exist real polynomials \(g_i\) with
+\(\deg g_i<\omega\) such that
+\[
+\sum_i g_i f_i=1.
+\]
+
+*Proof.* Choose a nonzero real combination \(g=\sum a_i f_i\). At each complex root
+\(\alpha\) of \(g\), the condition \(h(\alpha)=0\) for \(h=\sum b_i f_i\) is a proper real
+linear condition on \(b\); avoiding the finite union of these proper subspaces gives \(h\)
+with no common root with \(g\). Then \(g,h\) are coprime and the two-polynomial Bezout
+identity gives multipliers of degree less than \(\omega\); expanding gives the claim.
+
+### 6.2 Gram certificate
+
+Let \(f_i\) be the maximal minors of \(P(\lambda)\). Form a matrix \(B\) whose rows are
+indexed by \((i,j)\), \(0\le j<\omega\), and whose columns are indexed by
+\(t=0,\ldots,2\omega-1\), with
+\[
+B_{(i,j),t}=c_{i,t-j},
+\]
+where \(c_{i,a}\) is the coefficient of \(\lambda^a\) in \(f_i\). Then
+\[
+(5b)\iff e_0\in\operatorname{row}B
+\iff\exists x\in\mathbb R^{2\omega}:\ B^{\mathsf T}Bx=e_0,
+\]
+with \(e_0=(1,0,\ldots,0)\).
+
+*Proof.* The rows of \(B\) are the coefficient vectors of \(\lambda^j f_i\). Their row
+space is exactly the set of coefficient vectors of \(\sum g_i f_i\) with
+\(\deg g_i<\omega\). Lemma D1 gives a representation of \(1\) exactly when \((5b)\) holds.
+For real \(B\), \(\operatorname{row}B=\operatorname{im}(B^{\mathsf T}B)\), giving the
+equivalent linear system.
+
+### 6.3 Cauchy–Binet compression
+
+Define
+\[
+K(\lambda,\mu)=\sum_{|J|=\omega}
+\det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right).
+\]
+By Cauchy–Binet,
+\[
+K(\lambda,\mu)=\sum_i f_i(\lambda)f_i(\mu).
+\]
+If \(S_{a,b}\) is the coefficient of \(\lambda^a\mu^b\) in \(K\), then
+\[
+(B^{\mathsf T}B)_{t,t'}=\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
+\]
+Only \(\binom{k}{\omega}\le2^{\kappa_{\rm obs}}\) determinants of order \(\omega\) occur.
+
+## 7. Theorem 2: fixed observer order
+
+**Theorem 2.** For every fixed \(q\), \(q1\) is decidable in deterministic polynomial
+time. More precisely, the algorithm described below runs in
+\[
+\mathcal L^{O(q^2)}
+\]
+bit operations.
+
+*Proof strategy.* Enumerate \(\omega=0,\ldots,q\) and the pivot sets \(J\). For each chart:
+
+1. quantify \(X\in\mathbb R^{q\times\omega}\) and \(G\in\mathbb R^{q\times\omega}\);
+2. impose \(e_\omega(X^{\mathsf T}X)>0\) and
+   \(B_{:,J}=I_\omega\);
+3. impose the rank-consistency formula of Lemma C for \(M(X,G)b=c(X,G)\);
+4. impose the spectral certificate of Lemma D for \(\lambda X-G\);
+5. use a fixed-variable real-feasibility algorithm.
+
+The number of variables is \(O(q^2)\); the number of charts is at most
+\((q+1)k^q\); the number of polynomials and their degrees are polynomial in \(k\).
+For fixed \(q\), the monomial count in \(O(q^2)\) variables of degree \(O(k)\) is
+\(k^{O(q^2)}\), polynomial in the input. A singly exponential real-feasibility bound gives
+\(\mathcal L^{O(q^2)}\).
+
+The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
+
+## 8. Theorem 3: fixed effective dimension
+
+**Theorem 3.** For rational input, \(q1\) is decidable in
+\[
+f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
+\]
+bit operations, where
+\[
+\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]
+\]
+and \(r\) is the number of free observer rows.
+
+*Proof strategy.* Use Lemma B to parametrize all free rows by \(\kappa_{\rm obs}\) real
+variables. Encode \((5a)\) by
+\[
+G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,
+\]
+\[
+(5a)\iff e_\omega(G_H)>0\ \wedge\ e_{\omega+1}(G_S)=0.
+\]
+Encode \((5b)\) by the \(2\omega\)-variable certificate of Lemma D. Compute \(B^{\mathsf T}B\)
+from \(K(\lambda,\mu)\) by Cauchy–Binet. The quantified variables are
+\[
+\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs}),
+\]
+and all coefficients are computable in \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\)
+time. A singly exponential real-feasibility bound gives the FPT statement.
+
+The case \(r=0\) is decided separately by a polynomial left-inverse test for
+\(Q(\lambda)=\lambda X-G\); \(k=0\) and \(\omega=0\) are direct.
+
+## 9. Theorem 1 and the combined bound
+
+**Theorem 1.** \(q1\in\exists\mathbb R\).
+
+*Proof strategy.* Use the polynomial left-inverse certificate for the pencil
+\(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
+See Appendix B.
+
+**Theorem 4.** The decision time satisfies
+\[
+T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
+\]
+
+## 10. Discussion and open problems
+
+The two upper bounds are parameterized: the exponent in Theorem 2 depends on \(q\), and the
+factor in Theorem 3 depends on \(\kappa_{\rm obs}\). Neither parameter is bounded in the
+unrestricted problem, so the results do not imply \(q1\in\mathrm P\).
+
+Three outcomes remain compatible with the present results: \(q1\in\mathrm P\);
+\(q1\) is \(\exists\mathbb R\)-complete; or \(q1\) has an intermediate parameterized
+classification. The paper makes no claim among them.
+
+## References
+
+[Fernando et al. 2010] J. A. Fernando, H. Trinh, L. Jennings. Functional observability and
+the design of minimum order linear functional observers. *IEEE Trans. Automat. Control*
+55(5):1268–1273, 2010.
+
+[Fernando 2026a] J. A. Fernando. A minimum-order functional observer beyond the Darouach
+and Luenberger constructions. arXiv:2609.33615, 2026.
+
+[Fernando 2026b] J. A. Fernando. Complete characterization of minimum-order functional
+observers from Darouach to Luenberger. arXiv:2609.37992, 2026.
+
+[Renegar 1992] J. Renegar. On the computational complexity and geometry of the first-order
+theory of the reals. *J. Symbolic Comput.* 13(3):255–299, 1992.
+
+[Noferini–Van Dooren 2023] V. Noferini, P. Van Dooren. On the stability of polynomial
+eigenvalue problems. *Linear Algebra Appl.* 658, 2023.
+
+## Appendix A. Proof details (to be completed)
+
+A.1. Matrix-to-subspace bridge for Lemma A.
+A.2. Rank-factorization and \(G=FX\) details.
+A.3. Rectangular rank-consistency endpoints.
+A.4. Bezout and Cauchy–Binet details.
+A.5. Bit-complexity estimates.
+
+## Appendix B. Real-algebraic certificate (to be completed)
+
+The left-inverse certificate, complex-to-real encoding, and the \(\exists\mathbb R\)
+membership proof.
+
+## Appendix C. Verification record
+
+See `paper/verification_log.md`.

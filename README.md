@@ -1,6 +1,6 @@
 # 最小增广行数问题（q1）—— 项目入口
 
-> 最后更新：2026-11-10。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，项目脉络见 [HISTORY.md](HISTORY.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)，
+> 最后更新：2026-11-10。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，项目脉络见 [HISTORY.md](HISTORY.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)，阶段论文见 [paper/](paper/README.md)，
 > 证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 
 ---
@@ -53,6 +53,7 @@ archive/     按内容归档：attack_A2V0/ handovers/ expert_correspondence/ ga
              session_history/ old_scripts/ q1_true_line/ q1_false_line/ data/ methodology/
 workspace/   临时文件 + 两个工作方向
 HISTORY.md   项目脉络（怎么走到 q1；已撤回结论、论文叙述框架）
+paper/       阶段论文、Lean 工程、论文台账（只放算法/结构结果）
   ROADMAP.md 证明 / Lean / 专家审的分工与下一步（2026-11-08 整理）
   q1_true/   方向：证 NP-hard（attempts/ 每条路线一篇开发日志）
   q1_false/  方向：证多项式（attempts/ + tests/ 复现脚本）

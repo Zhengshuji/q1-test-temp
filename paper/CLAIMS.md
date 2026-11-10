@@ -1,0 +1,39 @@
+# Claim ledger
+
+Status values:
+
+- **Proved**: complete proof in the paper (or a cited theorem), with no unproved gap.
+- **Lean**: the literal statement is formalized and builds with allowed axioms.
+- **Paper**: proof is written on paper, but not Lean-formalized.
+- **In progress**: statement fixed, proof not complete.
+- **Open**: not proved; cannot appear as a theorem.
+
+## Lemmas
+
+| ID | Statement (short) | Status | Proof / Lean |
+|---|---|---|---|
+| A | Compression and pencil criterion: \(K_0,N,H,H_A\); \((5a)\iff\ker H\subseteq\ker H_A\); \((5b)\iff\gcd\) of \(\omega\)-minors is constant; \(H_A=FH\) | In progress | `Compression.lean` (planned); paper §4 |
+| B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | In progress | `FreeRows.lean` (planned); paper §5 |
+| C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | In progress | `RankConsistency.lean` (planned); paper §6 |
+| D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | In progress | `SpectralCertificate.lean` (planned); paper §7 |
+| E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | In progress | paper §8; `FixedOrder.lean` (planned) |
+| F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | In progress | paper §9; `FPT.lean` (planned) |
+
+## Theorems
+
+| ID | Statement (short) | Status | Depends on |
+|---|---|---|---|
+| 1 | \(q1\in\exists\mathbb R\) | Paper (to be written) | Lemma A + polynomial left-inverse certificate |
+| 2 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | In progress | Lemma C + Lemma E + real feasibility |
+| 3 | Fixed \(\kappa_{\rm obs}\): \(q1\in\mathrm FPT\), \(f(\kappa)\operatorname{poly}(\mathcal L)\) | In progress | Lemma B + Lemma D + Lemma F + real feasibility |
+| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\) | In progress | Theorems 2 and 3 |
+
+## Lean-only verified so far
+
+| Declaration | Statement | Axioms |
+|---|---|---|
+| `Q1Paper.pairMap_apply` | definitional unfolding of the pair map | allowed only |
+| `Q1Paper.ker_pairMap` | kernel of the pair map = intersection of kernels | allowed only |
+| `Q1Paper.finrank_range_pairMap` | rank-nullity for the pair map | allowed only |
+
+"Allowed axioms" means `propext`, `Classical.choice`, `Quot.sound`; see `LEAN_MAP.md`.

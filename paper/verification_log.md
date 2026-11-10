@@ -1,0 +1,39 @@
+# Verification log (exact checks only)
+
+> These are finite/exact checks. They are **not** proofs and do not replace the paper
+> proofs or the Lean kernel. They only confirm the displayed identities on the
+> displayed instances.
+
+## Lean
+
+Command (WSL):
+
+```text
+cd ~/WorkSpace/lean4/Q1Paper
+export PATH="$HOME/.elan/bin:$PATH"
+lake build Q1Paper
+lake env lean Q1Paper/Audit.lean
+```
+
+Result (2026-11-10): build exit 0.
+
+Axiom audit:
+
+```text
+'Q1Paper.pairMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.ker_pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.finrank_range_pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Python exact checks
+
+| Script | Covered identity | Result |
+|---|---|---|
+| `c296_nonzero_gadget_observer.py` | nonzero gadget, \((5b)\iff f\ne0\) | PASS |
+| `c278_gram_certificate.py` | Gram certificate on the 244 pencil | PASS |
+| `c311_rank_consistency.py` | rectangular rank consistency, 200 random systems | PASS |
+| `c312_fixed_q_factor.py` | \(H=XB\), \(B_J=I\), \(H_A=FH\), rank identity | PASS |
+| `c313_gram_indexing.py` | shifted-index formula and \(e_0\in\operatorname{row}B\) | PASS |
+| `c314_G_form.py` | \(G=FX\), \(H_A=GB\), rank identity | PASS |
+
+The scripts are in `tools/verification/`; their PASS records are finite evidence only.

@@ -1,0 +1,10 @@
+name = "Q1Paper"
+version = "0.1.0"
+defaultTargets = ["q1paper"]
+
+[[lean_lib]]
+name = "Q1Paper"
+
+[[require]]
+name = "mathlib"
+path = "../MyProof/.lake/packages/mathlib"

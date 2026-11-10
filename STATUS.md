@@ -3,6 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft）；Lean 工程 `paper/lean/Q1Paper/`（WSL 独立构建，Basic 已绿）。
 
 ---
 
@@ -105,7 +106,15 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ---
 
-## 5. 验证状态
+## 5. 论文与 Lean
+
+- 论文 draft：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)；
+- 论文台账：[paper/CLAIMS.md](paper/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
+- Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
+- 当前 Lean：`Basic.lean` 已编译，3 个声明 axiom audit 仅 `propext/choice/Quot.sound`；
+- 论文只含算法与结构；硬度/gadget 不进入论文。
+
+## 6. 验证状态
 
 - `c296`：完整非零 gadget，PASS。
 - `c278`：244 铅笔 Gram 证书，PASS。
@@ -117,7 +126,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ---
 
-## 6. 资产入口
+## 7. 资产入口
 
 | 内容 | 位置 |
 |---|---|

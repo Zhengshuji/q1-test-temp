@@ -1,0 +1,43 @@
+# Paper ↔ Lean coverage map
+
+## Project
+
+- WSL source: `/home/zsj/WorkSpace/lean4/Q1Paper`
+- Mirror: `paper/lean/Q1Paper/`
+- Toolchain: `leanprover/lean4:v4.35.0`
+- Namespace: `Q1Paper`
+
+## Verified declarations
+
+| Paper item | Lean declaration | File | Status | Coverage |
+|---|---|---|---|---|
+| Lemma B (pair-map rank core) | `Q1Paper.pairMap_apply` | `Basic.lean` | Lean | definition |
+| Lemma B (common kernel) | `Q1Paper.ker_pairMap` | `Basic.lean` | Lean | literal |
+| Lemma B (rank-nullity) | `Q1Paper.finrank_range_pairMap` | `Basic.lean` | Lean | literal |
+
+Axiom audit (2026-11-10): all three declarations depend only on
+`propext`, `Classical.choice`, `Quot.sound`.
+
+## Planned modules and gaps
+
+| Paper item | Planned Lean module | Expected coverage | Known gap |
+|---|---|---|---|
+| Lemma A | `Compression.lean` | compression, row inclusion, pencil gcd | matrix↔subspace bridge; Smith/gcd formalization |
+| Lemma B | `FreeRows.lean` | \(\mathcal T\), \(d_0\), \(\kappa_{\rm obs}\) | matrix row-space infrastructure |
+| Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
+| Lemma D | `SpectralCertificate.lean` | Bezout, Gram certificate, shifted index | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
+| Lemma E | `FixedOrder.lean` | reduction equivalence | real-feasibility step not Lean |
+| Lemma F | `FPT.lean` | reduction equivalence, \(r=0\) | bit complexity and QE not Lean |
+| Theorem 1 | `ExistsR.lean` | left-inverse certificate → injectivity | complex-to-real encoding not Lean |
+| Theorems 2–4 | — | paper only | Renegar/QE bounds and runtime |
+
+## Rule
+
+A paper statement may be labelled `[Lean]` **only** when:
+
+1. its literal statement is a Lean declaration in this table;
+2. `lake build Q1Paper` succeeds;
+3. `#print axioms` shows only the three allowed axioms;
+4. no `sorry`, `admit`, custom `axiom`, or `unsafe` occurs.
+
+Otherwise the paper uses `[Paper]` and gives a complete paper proof or a precise citation.
