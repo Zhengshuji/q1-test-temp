@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .tmp/
 *.bak
+*.aux
+*.log
+*.out
+*.synctex.gz

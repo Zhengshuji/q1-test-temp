@@ -40,10 +40,12 @@ cross-references and the citation numbers.
 
 From 2026-11-10 the `.tex` is the only source; the Markdown file was retired and the
 `build/md2tex.py` converter moved to `trash/` (the migration commit is in the history).
-Typographic conventions: IEEEtran `journal` (two columns), `amsthm` statements with the
-paper's own labels (`Lemma A`, `Lemma D1`, `Theorem 2`, …) kept as optional arguments so
-that the in-text references (§8.1, A.5.1, Lemma D2) do not have to be renumbered; tables
-are `table*` floats with `booktabs` and an explicit `\caption`.
+Typographic conventions: IEEEtran `journal` (two columns), numbered sections (I., II., … and
+A., B., … at the subsection level) with `\label`/`\ref` so that the in-text references read
+"Section VIII-A"; `amsthm` statements keep the paper's own labels (`Lemma A`, `Lemma D1`,
+`Theorem 2`, …) as optional arguments, because the text refers to them by name; tables are
+`table*` floats with `booktabs`, a caption above the tabular, and a `\label`. The author
+block is intentionally empty in this review copy.
 
 ## Lean project
 

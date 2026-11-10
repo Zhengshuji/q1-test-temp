@@ -7,6 +7,7 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-10 | `q1_parametric_algorithms.tex.20261110_210555.bak` | `paper/q1_parametric_algorithms.tex` | 改为 IEEE 罗马数字节号、修表格 caption、改写摘要与措辞前的备份 |
 | 2026-11-10 | `q1_parametric_algorithms.md.20261110_204710.bak` | `paper/q1_parametric_algorithms.md` | 论文改为以 `.tex` 为唯一事实来源；迁入 IEEEtran 版前的 Markdown 全文备份 |
 | 2026-11-10 | `md2tex.py` | `paper/build/md2tex.py` | Markdown→LaTeX 一次性转换器；`.md` 停用后不再需要 |
 | 2026-11-10 | `STATUS.md.20261110_024415.bak` | `STATUS.md` | 重写为“现状+两条算法+尝试方向”精简版；旧的长表/重复项移入备份 |
