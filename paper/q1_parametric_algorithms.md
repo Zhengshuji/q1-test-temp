@@ -724,5 +724,8 @@ Lean declarations currently covering the algebraic kernel:
 The complexity/QE steps are not Lean-formalized; see `LEAN_MAP.md`.
 
 The r=0 rectangular-adjugate construction is checked on 300 random full-row-rank
-linear pencils by `tools/verification/c315_r0_left_inverse.py`; this is finite
-exact verification, not a proof.
+linear pencils by `tools/verification/c315_r0_left_inverse.py`; the Gram
+certificate (including negative controls with a common root) is checked on 500
+random polynomial families by
+`tools/verification/c316_gram_certificate_random.py`. These are finite exact
+checks, not proofs.

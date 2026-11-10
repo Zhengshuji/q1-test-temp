@@ -54,5 +54,6 @@ Axiom audit:
 | `c313_gram_indexing.py` | shifted-index formula and \(e_0\in\operatorname{row}B\) | PASS |
 | `c314_G_form.py` | \(G=FX\), \(H_A=GB\), rank identity | PASS |
 | `c315_r0_left_inverse.py` | r=0 rectangular adjugate: \(SQ=I\), \(\deg S\le2\omega-2\) on 300 random pencils | PASS |
+| `c316_gram_certificate_random.py` | Gram certificate: 491 coprime families have \(e_0\in\operatorname{row}B\); 9 common-root families do not | PASS |
 
 The scripts are in `tools/verification/`; their PASS records are finite evidence only.
