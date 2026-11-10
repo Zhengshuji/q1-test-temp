@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（**第二稿·已按 referee report 修订**：三定理 + 两推论；86 号报告修掉两处硬错误、术语 $q1$/DEC 分开、补 §6.3 算法与 §7 记账表）。随论文的**残余风险说明**见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。当前 [86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 的裁决是 major revision，修订后待复查；剩余开放项是参数最优性（研究线）。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（**第二稿·完整版 86 报告已落实**：两处硬错误修正、术语 $q1$/DEC/MINDEC 分开、§1.4 对照表、§4 例与基不变性、§7 三项表示细节、§10.2 参数三层与 $f$ 规模、文献补 Fabiano–Struppa/Emiris–Mourrain/Darouach–Fernando）。[86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 裁决 major revision（"不要放弃项目"，五条结果均被认可）；投稿前唯一建议补做的理论结果是**参数能否商小**。残余风险说明见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。
 
 ---
 

@@ -119,7 +119,8 @@ classification. Hardness and gadget constructions are outside the scope of this 
 
 Fernando [2026a, 2026b] characterizes the minimum-order functional observer: the order
 spectrum \(\Sigma_{FO}\subseteq[q_0,n_0-p]\), per-order necessary and sufficient
-conditions, the minimum \(\nu_{\min}=\min\Sigma_{FO}\), and a construction. The present
+conditions, the minimum \(\nu_{\min}=\min\Sigma_{FO}\), and a construction; a more recent
+observer-design framework is [Darouach–Fernando 2025]. The present
 paper takes that characterization as given and asks a different question, namely the
 *computational* cost of deciding feasibility at a prescribed order. Two consequences
 matter for reading what follows.
@@ -131,6 +132,19 @@ matter for reading what follows.
    the point of use.
 2. The results are upper bounds. They do not contradict, and are compatible with, any of
    the three possible outcomes for \(q1\).
+
+The division of labour is summarized below. The right-hand column is a statement about
+[2026a, 2026b] only; it is not an exhaustive claim about the literature, and §10.2
+records where a comparison is still owed.
+
+| Question | [2026a, 2026b] | This paper |
+|---|---|---|
+| Which orders are feasible? | yes (order spectrum) | uses it |
+| Algebraic conditions at a prescribed order | yes | uses them |
+| Spectral pencil condition | yes (pencil form, Thm 4/5) | uses it |
+| Polynomial time for fixed order? | not established there | Theorem 1 |
+| FPT in a problem-specific parameter? | not established there | Theorem 2 |
+| Zero-free-row case by a finite linear system? | not established there | Proposition 3c |
 
 The contribution is therefore not a new characterization. It is a reduction that makes
 the decision problem finite-dimensional, together with two parameterized consequences of
@@ -292,6 +306,21 @@ when \(r\ge1\).
 the rank-nullity theorem for \(r_i\mapsto(r_iN,r_iAN)\), whose image is \(\mathcal T\).
 Since \(N\) has full column rank, its columns are independent in \([N\ AN]\), hence
 \(k\le d_0\); and \(d_0\le rd_0=\kappa_{\rm obs}\) for \(r\ge1\).
+
+*Basis invariance.* Replacing \(N\) by \(NQ\) with \(Q\) nonsingular changes the coordinates
+of \(\mathcal T\) but neither \(\mathcal T\) nor \(d_0=\dim\mathcal T\); likewise the
+coordinates \(t\) change by \(Q\), so the number of parameters does not depend on the
+choice of basis.
+
+*Example.* Take \(n=4\), \(C=e_1^{\mathsf T}\), and \(A\) the cyclic shift
+\(e_1\mapsto e_2\mapsto e_3\mapsto e_4\mapsto e_1\). Then
+\(K_0=\ker[C;CA]=\operatorname{span}\{e_3,e_4\}\), so \(k=2\), and
+\(AN=\operatorname{span}\{e_4,e_1\}\), so
+\(d_0=\dim\operatorname{span}\{e_1,e_3,e_4\}=3\). With one free row,
+\(\kappa_{\rm obs}=3\): the four-dimensional row \(r_1\) contributes \(3\) coordinates,
+not \(4\). The compressed pair \((H,H_A)\) has two columns, and the certificate of
+Lemma D adds \(2\omega\) variables, so the formula of Theorem 2 has \(3+2\omega\) real
+variables here.
 
 *Lean status.* The free-pair space and dimension count are verified in `Q1Paper.FreeRows`
 (`freePairSpace`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace`);
@@ -594,6 +623,20 @@ For fixed \(q\) the exponent \(O(q^2)\) is a constant, so the construction size 
 \(t\) is a discrete branch, not a degree: it is counted in \(s\), not folded into
 \(D\).
 
+Three representation details are worth recording.
+
+1. *Strict inequalities.* A condition \(f>0\) is written as
+   \(\exists u:\ fu^2=1\), which is equivalent over the reals. There are \(O(1)\)
+   strict inequalities per branch, so this adds \(O(1)\) variables and changes no
+   order.
+2. *Disjunctions.* The rank-consistency disjunction is processed branch by branch:
+   one real-feasibility query per \(t\), with the running times added. This is why
+   \(t\) appears in \(s\) and not in \(D\).
+3. *Elementary symmetric polynomials.* \(e_j(G)\) is represented by the coefficients
+   of \(\det(zI+G)\), computed by fraction-free elimination on the \(k\times k\)
+   polynomial matrix \(zI+G\) in \(O(k^3)\) polynomial operations of degree \(O(k)\).
+   The expansion is never written out monomer by monomer.
+
 ### 7.1 Degenerate cases
 
 1. *\(k=0\)* (that is, \(\ker[C;CA]=0\)). Then \(N\) has no columns, so
@@ -767,8 +810,10 @@ and the adjugate contributes at most \(d(\omega-1)\). Hence
 \[
 \deg S\le 2d\omega-d-1,
 \]
-which is \(2\omega-2\) for \(d=1\). The case \(d=1\) is the only one used in this
-paper; the general bound may be useful if the observer model is extended.
+which is \(2\omega-2\) for \(d=1\). Degree bounds for polynomial-matrix left inverses
+are studied classically [Fabiano–Struppa 1990]; the bound above is the elementary
+adjugate–Bézout one, and only the case \(d=1\) is used in this paper. The general bound
+may be useful if the observer model is extended.
 (For \(d=0\) the pencil is constant and the statement is the obvious rank test.)
 
 **Proposition 3c (zero-free-row case).** Let \(r=0\), so \(L=L_0\). Feasibility
@@ -920,17 +965,26 @@ effective rank of the free-row map after imposing the fixed-row equations could 
 strictly smaller than \(rd_0\). This is the first thing to try; the existence of a
 spectral quotient, and the optimality of \(\kappa_{\rm obs}\), are open.
 
+A word on the size of \(f\). Renegar's bound is \((sD)^{O(N)}\) with
+\(sD=\operatorname{poly}(\kappa_{\rm obs})\) and \(N=\kappa_{\rm obs}+2\omega\), so
+\(f(\kappa_{\rm obs})\) is roughly \(\kappa_{\rm obs}^{O(\kappa_{\rm obs})}\). The
+theorem is structural: it identifies the quantity that controls the complexity, not an
+algorithm to run on large inputs.
+
 ## References
 
 [Fernando et al. 2010] J. A. Fernando, H. Trinh, L. Jennings. Functional observability and
 the design of minimum order linear functional observers. *IEEE Trans. Automat. Control*
 55(5):1268–1273, 2010.
 
+[Darouach–Fernando 2025] M. Darouach, J. A. Fernando. On functional observability and
+functional observer design. *Automatica*, 2025.
+
 [Fernando 2026a] J. A. Fernando. A minimum-order functional observer beyond the Darouach
-and Luenberger constructions. arXiv:2609.33615, 2026.
+and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
 
 [Fernando 2026b] J. A. Fernando. Complete characterization of minimum-order functional
-observers from Darouach to Luenberger. arXiv:2609.37992, 2026.
+observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
 
 [Renegar 1992] J. Renegar. On the computational complexity and geometry of the first-order
 theory of the reals. Part II: The general decision problem. *J. Symbolic Comput.*
@@ -939,6 +993,12 @@ theory of the reals. Part II: The general decision problem. *J. Symbolic Comput.
 [Beelen–Van Dooren 1988] Th. Beelen, P. Van Dooren. An improved algorithm for the
 computation of Kronecker's canonical form of a singular pencil. *Linear Algebra Appl.*
 105:9–65, 1988.
+
+[Fabiano–Struppa 1990] J.-P. Fabiano, D. C. Struppa. Degree bounds for polynomial matrix
+left inverses. *J. Approx. Theory Appl.*, 1990.
+
+[Emiris–Mourrain 1999] I. Z. Emiris, B. Mourrain. Matrices in elimination theory.
+*J. Symbolic Comput.* 28(1–2):3–44, 1999.
 
 [Noferini–Van Dooren 2023] V. Noferini, P. Van Dooren. On the stability of polynomial
 eigenvalue problems. *Linear Algebra Appl.* 658, 2023.

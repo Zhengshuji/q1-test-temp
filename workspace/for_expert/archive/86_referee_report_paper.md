@@ -1651,4 +1651,422 @@ arXiv+1
 
 In particular, its Theorem 4 gives a nullspace-based pencil characterization, and its Theorem 5 gives a fixed-order existence condition.
 
-This means the present manuscript must not
+This means the present manuscript must not suggest that the reduction to a spectral pencil is itself its principal new theorem.
+
+The computational question is different.
+
+The characterization papers establish when an observer exists. The present paper asks how efficiently the corresponding existence problem can be decided.
+
+That is a legitimate and potentially important research direction.
+
+### 16.2 The most promising original result
+
+I would identify Theorem 2 as the main contribution:
+
+\\[ \boxed{ \mathrm{DEC}(q) \in \mathrm{FPT}(\kappa\_{\rm obs}), \qquad \kappa\_{\rm obs} = (q-r_0)\operatorname{rank}[N\ AN]. } \\]
+
+The reason is that the theorem exploits a problem-specific geometric parameter rather than merely applying general real-algebraic elimination to the original observer variables.
+
+Its strength comes from the combination of:
+
+1. the free-row image-space parametrization;
+2. the low-dimensional Gram representation;
+3. the maximal-minor Bézout certificate;
+4. the Cauchy–Binet aggregation;
+5. the parameterized real-feasibility algorithm.
+
+This is a coherent algorithmic contribution.
+
+The novelty claim becomes considerably stronger if the authors can demonstrate that existing polynomial-matrix algorithms do not already yield the same parameterized reduction.
+
+### 16.3 What I would not claim
+
+I would avoid the following statements:
+
+- A new characterization of minimum-order functional observers.
+- A new general Bézout theorem.
+- A new Cauchy–Binet identity.
+- A polynomial-time algorithm for unrestricted \\(q1\\).
+- An \\(\exists\mathbb R\\)-completeness result.
+
+The manuscript already avoids most of these overclaims. That restraint is good.
+
+### 16.4 What would make the originality claim substantially stronger?
+
+I would add a comparison with the existing literature using the following distinction:
+
+| Question                                                                 | Existing characterization work                        | Present work             |
+| ------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------ |
+| Which observer orders are feasible?                                      | Yes                                                   | Uses existing results    |
+| What are the algebraic conditions?                                       | Yes                                                   | Uses existing conditions |
+| What is the spectral pencil condition?                                   | Yes                                                   | Uses existing condition  |
+| Can fixed-order feasibility be decided in polynomial time?               | Not established by the cited characterization results | Proposed                 |
+| Is there an FPT algorithm in a problem-specific parameter?               | Not established by the cited characterization results | Proposed                 |
+| Can the zero-free-row case be solved by a finite rational linear system? | Not established by the cited characterization results | Proposed                 |
+
+The comparison must be phrased as a statement about the cited works, not as an exhaustive claim about every paper in the literature.
+
+# Part VI. What I would change before submission
+
+## 17. A prioritized correction list
+
+I would divide the revisions into three levels.
+
+## Priority 1 — Mathematical and logical corrections
+
+Required before submission
+
+1. Correct the dimensionally invalid free-row constraint in Theorem 1.
+2. Correct the quantified-variable count or eliminate the auxiliary \\(U\\).
+3. Correct the Kronecker-form example in §8.1.
+4. Separate \\(\mathrm{DEC}(q)\\), \\(\mathrm{MINDEC}(Q)\\), and the optimization problem \\(\mathrm{OPT}\\).
+5. Explicitly handle the \\(\omega=0\\) branch in Theorem 2.
+6. Add the rank-quotient identity directly to Appendix A.1.
+   ## Priority 2 — Proof and complexity improvements
+   Strongly recommended
+7. Expand the polynomial construction and coefficient-size accounting.
+8. Explain the representation of elementary symmetric polynomials.
+9. State how strict inequalities are handled.
+10. State how the rank-consistency disjunction is processed.
+11. Separate the existence proof of the Bézout certificate from its algorithmic construction.
+12. Clarify that the FPT theorem concerns the prescribed-order decision problem unless an optimization parameter is explicitly defined.
+    ## Priority 3 — Novelty and presentation
+    Recommended for a stronger paper
+13. Strengthen the comparison with Fernando's 2026 characterization work.
+14. Reframe Cauchy–Binet as an algorithmic compression.
+15. Make Theorem 2 the central contribution.
+16. Add a precise discussion of parameter invariance and possible quotient reductions.
+17. Include a constructive example illustrating the FPT reduction.
+18. Expand the discussion of practical limitations and the size of \\(f(\kappa\_{\rm obs})\\).
+
+## 18. A particularly important conceptual improvement: distinguish the two algorithms
+
+At present, the paper gives roughly equal structural attention to Theorems 1 and 2.
+
+I would change that.
+
+Theorem 1 is an XP-type result:
+
+\\[ T_1= \mathcal L^{O(q^2)}. \\]
+
+Theorem 2 is an FPT result:
+
+\\[ T_2= f(\kappa\_{\rm obs})\operatorname{poly}(\mathcal L). \\]
+
+They answer different questions.
+
+The first says that the complexity is controlled when the observer order is fixed.
+
+The second says that the complexity is controlled when the effective dimension of the free-row space is fixed.
+
+The second is the more interesting result.
+
+I would organize the paper around this hierarchy:
+
+1. Establish the compression.
+2. Establish the finite spectral certificate.
+3. Derive the FPT algorithm.
+4. Present fixed-order tractability as a complementary consequence.
+5. Present the zero-free-row algorithm as a boundary-case result.
+6. Establish existential-real membership.
+
+This gives the paper a clearer central message.
+
+# Part VII. A research roadmap toward a substantially stronger paper
+
+The current results are promising, but I would not stop at the existing two algorithms.
+
+There are several directions that could lead to a stronger contribution.
+
+## 19. Research direction A: improve the parameter
+
+Highest priority for theoretical advancement
+
+The existing parameter is
+
+\\[ \kappa\_{\rm obs}=rd_0. \\]
+
+The immediate question is whether the factor \\(r\\) can be reduced.
+
+Consider the affine space of all free-row pairs after fixing \\(L_0\\).
+
+The observer feasibility conditions are invariant under certain changes of row coordinates. This suggests that the actual number of degrees of freedom may be smaller than \\(rd_0\\).
+
+I would investigate:
+
+\\[ \kappa\_{\rm eff} = \dim(\text{free-row parameter space}/\text{observer equivalence}). \\]
+
+The main technical challenge is to characterize the equivalence relation algebraically.
+
+A useful first target is not a complete quotient theory. It is a provable reduction in a restricted setting.
+
+For example:
+
+- one free row;
+- a fixed number of fixed rows;
+- a prescribed rank of \\(H\\);
+- a family with special invariant-subspace structure.
+
+If a smaller parameter can be established even for one nontrivial class, it would strengthen the research.
+
+## 20. Research direction B: seek a direct algorithm avoiding general real algebraic geometry
+
+Theorem 2 currently relies on Renegar's algorithm.
+
+This gives a theoretically clean FPT result, but the function \\(f\\) may be enormous.
+
+The spectral condition is a univariate polynomial-matrix condition.
+
+That structure may permit more efficient algorithms.
+
+Possible approaches include:
+
+1. polynomial-matrix gcd algorithms;
+2. subresultant sequences;
+3. structured Bézout matrices;
+4. rank-profile algorithms;
+5. generalized eigenvalue and Kronecker methods;
+6. determinantal representations of the coefficient Gram matrix.
+
+The key is to exploit the special dependence of the pencil on the free-row variables.
+
+A general real-algebraic solver treats the problem as an arbitrary polynomial system. A specialized algorithm could potentially exploit its matrix-pencil structure.
+
+I would consider this the most promising route toward a practically useful algorithm.
+
+## 21. Research direction C: investigate whether the problem is actually in P
+
+The present results do not resolve unrestricted complexity.
+
+There are three possibilities:
+
+\\[ q1\in\mathrm P, \\]
+
+\\[ q1\text{ is }\exists\mathbb R\text{-complete}, \\]
+
+or an intermediate classification.
+
+The current paper does not distinguish them.
+
+A useful intermediate target would be to investigate whether the special pencil structure restricts the existential-real encoding sufficiently to admit a polynomial algorithm.
+
+The relevant distinction is that the paper's polynomial constraints are not arbitrary.
+
+They originate from:
+
+\\[ H=LN,\qquad H_A=LAN, \\]
+
+and the spectral pencil
+
+\\[ \lambda H-H_A. \\]
+
+The two matrices are coupled by the same observer rows.
+
+This coupling may impose additional algebraic structure not present in general existential-real problems.
+
+One possibility is that the spectral condition can be represented through a smaller collection of structured rank conditions.
+
+Another is that the algebraic constraints force the relevant pencil into a class with efficient coprimeness testing.
+
+Neither possibility has been established. Both deserve investigation.
+
+## 22. Research direction D: hardness
+
+I would not attempt an arbitrary \\(\exists\mathbb R\\)-hardness reduction immediately.
+
+A better approach is to study simpler restrictions.
+
+For example:
+
+- one free row;
+- fixed rank \\(\omega=1\\);
+- a prescribed kernel dimension \\(k\\);
+- sparse \\(A\\);
+- special forms of \\(C\\);
+- diagonal or nilpotent \\(A\\).
+
+The objective would be to identify the first setting where the feasibility problem becomes nontrivial.
+
+If a restricted case is polynomial, that may reveal additional structure.
+
+If a restricted case is already hard, it may suggest a route to a general hardness reduction.
+
+The important point is to preserve the special form
+
+\\[ H=LN,\qquad H_A=LAN. \\]
+
+An arbitrary polynomial-pencil hardness construction is not automatically an observer-feasibility hardness construction.
+
+## 23. Research direction E: a more general polynomial-matrix result
+
+The rectangular-pencil argument suggests a possible independent theorem.
+
+For
+
+\\[ Q(\lambda)=Q_0+\lambda Q_1+\cdots+\lambda^d Q_d \\]
+
+with \\(q\ge\omega\\), determine the smallest uniform degree bound for a polynomial left inverse under the condition
+
+\\[ \operatorname{rank}Q(\lambda)=\omega \qquad\forall\lambda\in\mathbb C. \\]
+
+The current argument gives
+
+\\[ \deg S\le2d\omega-d-1. \\]
+
+It may be possible to improve this bound by exploiting dependencies among the maximal minors.
+
+If a better bound is obtained, the resulting finite linear certificate could improve the complexity of the zero-free-row branch and potentially the general algorithm.
+
+# Part VIII. References and literature improvements
+
+## 24. References I recommend retaining or adding
+
+The existing references are relevant, but I would broaden the algebraic and algorithmic background.
+
+| Reference                           | Why it matters                                           |
+| ----------------------------------- | -------------------------------------------------------- |
+| Fernando, Trinh and Jennings (2010) | Original functional-observer rank conditions             |
+| Fernando (2026a, 2026b)             | Recent minimum-order and order-spectrum characterization |
+| Darouach and Fernando (2025)        | More recent functional-observer formulation              |
+| Renegar (1992)                      | Real-algebraic decision complexity                       |
+| Beelen and Van Dooren (1988)        | Kronecker form and singular pencils                      |
+| Fabiano and Struppa (1990)          | Degree bounds for polynomial matrix left inverses        |
+| Emiris and Mourrain (1999)          | Bézoutian and elimination matrix background              |
+| Noferini and Van Dooren (2023)      | Polynomial eigenvalue and pencil background              |
+
+The 2010 functional-observer paper is the foundational reference.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://doi.org\&sz=32)
+
+数字对象标识符+1
+
+
+
+The 2025 Automatica paper by Darouach and Fernando is also worth discussing because it develops a newer functional-observability and observer-design framework.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.sciencedirect.com\&sz=32)
+
+科学直接+1
+
+
+
+For the rectangular-pencil argument, Fabiano and Struppa's work on degree bounds for polynomial matrix left inverses is particularly relevant.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://portal.mardi4nfdi.de\&sz=32)
+
+MaRDI portal+1
+
+
+
+One caution: the 2026 Fernando papers are arXiv preprints in the versions cited here. The manuscript should identify them as preprints unless their publication status has subsequently changed.
+
+I would also add a paragraph explaining why the present complexity results are not already implied by the characterization papers.
+
+That comparison is more important than simply adding more references.
+
+# Part IX. Final referee assessment
+
+## 25. Overall evaluation
+
+Here is my assessment of the current manuscript.
+
+| Criterion                       | Assessment                                    |
+| ------------------------------- | --------------------------------------------- |
+| Research question               | Important and well motivated                  |
+| Structural compression          | Correct                                       |
+| Free-row parametrization        | Strong                                        |
+| Fixed-order algorithm           | Promising, requires formula correction        |
+| FPT algorithm                   | Strongest potential contribution              |
+| Bézout certificate              | Correct and useful                            |
+| Cauchy–Binet aggregation        | Correct, novelty needs qualification          |
+| Zero-free-row algorithm         | Strong mathematical component                 |
+| \\(\exists\mathbb R\\) encoding | Correct for prescribed-order decision         |
+| Complexity analysis             | Plausible, needs fuller accounting            |
+| Originality                     | Promising but requires literature positioning |
+| Presentation                    | Needs substantial revision                    |
+
+## 26. What I believe the paper has actually established
+
+After the audit, I would summarize the mathematical achievements as follows.
+
+Result 1 — Structural reduction.
+
+The observer feasibility conditions can be compressed to
+
+\\[ H=LN,\qquad H_A=LAN, \\]
+
+with
+
+\\[ (5a)\iff \operatorname{row}H_A\subseteq\operatorname{row}H \\]
+
+and
+
+\\[ (5b)\iff \operatorname{rank}(\lambda H-H_A) =\operatorname{rank}H \quad\forall\lambda\in\mathbb C. \\]
+
+Result 2 — Fixed-order tractability.
+
+For prescribed \\(q\\), the problem admits a finite real-algebraic formulation with \\(O(q^2)\\) real variables.
+
+After correcting the fixed-order formula, this supports
+
+\\[ T_1=\mathcal L^{O(q^2)}. \\]
+
+Result 3 — Effective-dimension FPT.
+
+The free rows can be represented using exactly
+
+\\[ \kappa\_{\rm obs} = r\operatorname{rank}[N\ AN] \\]
+
+coordinates.
+
+The Cauchy–Binet aggregation permits construction of the spectral certificate without enumerating all maximal minors.
+
+This supports
+
+\\[ T_2= f(\kappa\_{\rm obs})\operatorname{poly}(\mathcal L). \\]
+
+Result 4 — Zero-free-row polynomial algorithm.
+
+The rectangular pencil condition has a polynomial left inverse of degree at most
+
+\\[ 2\omega-2. \\]
+
+The coefficients can be found by solving a finite rational linear system.
+
+Result 5 — Existential-real membership.
+
+The prescribed-order decision problem admits a polynomial-size existential-real encoding.
+
+These are meaningful results, provided the corrections and complexity details are incorporated.
+
+## 27. My recommendation
+
+# Major revision
+
+The paper has a credible algorithmic research contribution, particularly in Theorem 2, but the current version is not yet ready for external submission.
+
+The most important revision is to repair the fixed-order encoding and the decision-versus-optimization terminology.
+
+The remaining work is largely proof clarification, complexity bookkeeping, and novelty positioning rather than abandoning the mathematical approach.
+
+I would not abandon this project because of the issues identified here. Most are repairable, and the FPT construction has a coherent mathematical foundation.
+
+However, I would not advertise the current draft as fully audited.
+
+## 28. The single most important strategic recommendation
+
+If I were directing this research project, I would make the next version of the paper revolve around the following theorem:
+
+\\[ \boxed{ \begin{gathered} \text{Functional observer feasibility}\\\ \Downarrow\\\ \text{Low-dimensional free-pair parametrization}\\\ \Downarrow\\\ \text{Polynomial-pencil coprimeness}\\\ \Downarrow\\\ \text{Compressed Bézout Gram certificate}\\\ \Downarrow\\\ \text{FPT real-algebraic decision algorithm}. \end{gathered} } \\]
+
+This is the paper's strongest narrative.
+
+The fixed-order result, zero-free-row algorithm, and \\(\exists\mathbb R\\) encoding should support that central argument.
+
+Most importantly, I would pursue one additional theoretical result before submission:
+
+Determine whether the parameter \\(\kappa\_{\rm obs}\\) can be strictly reduced by quotienting out the observer-coordinate symmetries.
+
+A successful result here could turn a sound parameterized-algorithm paper into a substantially more interesting contribution to the computational theory of functional observers.
+
+My final judgment is that the project is worth continuing. The FPT theorem is the part I would invest the most effort in strengthening.
