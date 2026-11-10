@@ -75,6 +75,19 @@ not settle it; it identifies two structural parameters under which the problem i
 4. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\) and
    the combined bound of Theorems 2 and 3.
 
+The two algorithms control different sources of complexity:
+
+| Feature | Fixed \(q\) | Fixed \(\kappa_{\rm obs}\) |
+|---|---|---|
+| Parameter | \(q\) | \(\kappa_{\rm obs}=r\,d_0\) |
+| Main reduction | pivot factorization \(H=XB\) | direct free-row parametrization |
+| Advantage | polynomial time for fixed order | polynomial exponent independent of the parameter |
+| Limitation | exponent depends on \(q\) | relies on real-feasibility bounds |
+| Key structural fact | low-dimensional pencil variables | low-dimensional free-row space |
+
+The second algorithm is the principal contribution; the first is a secondary
+XP-type result.
+
 ### 1.3 What is not claimed
 
 We do not claim that \(q1\in\mathrm P\), nor that it is \(\exists\mathbb R\)-complete, nor
