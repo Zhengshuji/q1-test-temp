@@ -24,12 +24,12 @@ draft banner is removed.
 
 ## Cross-reference check
 
-- [ ] Lemma A → §3, proof A.1.
+- [x] Lemma A → §3, proof A.1 (商空间恒等式).
 - [ ] Lemma B → §4, proof A.2.
 - [ ] Lemma C → §5, proof A.3.
 - [ ] Lemma D → §6, proof A.4.
 - [ ] Theorem 2 → §7, Appendix A.5.
-- [ ] Theorem 3 / Cor 3b → §8, Appendix A.5.
+- [ ] Theorem 3 / Cor 3a → §8, Appendix A.5.
 - [ ] Theorem 1 → §9, Appendix B.
 - [ ] Theorem 4 → §9.
 - [ ] Appendix C references `paper/verification_log.md`.
@@ -41,13 +41,13 @@ draft banner is removed.
 | Fernando–Trinh–Jennings 2010 | §1, observer conditions | bibliographic data |
 | Fernando 2026a (arXiv:2609.33615) | §1 | title/number |
 | Fernando 2026b (arXiv:2609.37992) | §1 | title/number |
-| Renegar 1992 | §7/§8/A.5, Cor 3b | exact volume/pages and bit dependence |
+| Renegar 1992, Part II | §8/A.5 | resolved: JSC 13(3):301–327; bit bound B logB loglogB (sD)^O(N) |
 | Noferini–Van Dooren 2023 | Appendix B | exact title/volume/lemma |
 
 ## Main open checks
 
 1. **Renegar bit dependence**: resolved: Part II bound \(B(\log B)(\log\log B)(sD)^{O(N)}\).
-2. **Fixed-\(q\) monomial count**: constants and the \(O(q^2)\) exponent.
+2. **Fixed-\(q\) monomial count**: constants and the \(O(q^2)\) exponent; structural count done, constants not audited.
 3. **Gram row-space proof**: independent check of the coefficient-vector identification.
 4. **Cauchy–Binet**: general paper proof; c317 is only finite evidence.
 5. **\(r=0\) polynomial-time test**: open. The adjugate gives degree \(2\omega-2\) but enumerates \(\binom q\omega\) minors; a Smith-form/unimodular algorithm is required.
