@@ -78,7 +78,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 ### 方向 1（主，Phase A）：把两条算法写成完整定理
 
 - 固定 $q$：$H=XB$、$G=FX$、秩一致性消去、谱证书；补枢轴覆盖、$\omega=0$、比特复杂度。
-- 固定 $\kappa_{\rm obs}$：补 $r=0$ 左逆分支、系数高度、Renegar 界的具体版本。
+- 固定 $\kappa_{\rm obs}$：$r=0$ 的精确 Kronecker/Smith 位复杂度、系数高度、Renegar 界的系数审计。
 - 显式化 $q1\in\exists\mathbb R$ 的 polynomial left-inverse 证书。
 - 目标：论文四定理（$\exists\mathbb R$ 成员、固定 $q$、固定 $\kappa$、组合上界）。
 
