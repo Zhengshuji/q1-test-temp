@@ -1,23 +1,21 @@
 # Complexity audit
 
-Status: structural audit; numerical constants and the exact Renegar statement are
-still to be checked against the published theorem.
+Status: Renegar's bit bound identified and incorporated; the remaining open item is
+the \(r=0\) polynomial-matrix test and the exact constants in the fixed-\(q\) count.
 
 ## Model
 
 - Input: rational \(A,C,L_0\), total bit length \(\mathcal L\).
 - \(n,p,q\le n\le\mathcal L\).
-- Real-feasibility subroutine: Renegar's bound in the form
+- Real-feasibility subroutine: Renegar's Part II bit bound
   \[
-  (sD)^{O(N)}\operatorname{poly}(B),
+  B(\log B)(\log\log B)(sD)^{O(N)},
   \]
-  where \(N\) is the number of variables, \(s\) the number of polynomials,
+  where \(N\) is the number of real variables, \(s\) the number of polynomials,
   \(D\) the maximum degree, and \(B\) the maximum coefficient bit length.
 
-The `poly(B)` dependence is essential for the FPT statement. If the available
-version has \(B^{O(N)}\), the FPT claim weakens to
-\(f(\kappa)\operatorname{poly}(\mathcal L)^{O(\kappa)}\); this would not be
-FPT in the bit model. The paper should cite the exact theorem before freezing.
+The factor depending exponentially on \(N\) is multiplied only by a polynomial in
+\(\log B\); this is what makes the FPT consequence unconditional in the bit model.
 
 ## Fixed \(q\)
 
@@ -30,7 +28,7 @@ FPT in the bit model. The paper should cite the exact theorem before freezing.
 | coefficient bit length \(B\) | \(\operatorname{poly}(n,\mathcal L)\) | rational preprocessing |
 | monomials | \(k^{O(q^2)}=\mathcal L^{O(q^2)}\) | fixed \(q\) |
 
-Conclusion: \(\mathcal L^{O(q^2)}\), conditional on the stated Renegar form.
+Conclusion: \(\mathcal L^{O(q^2)}\).
 
 ### Fixed-\(q\) count reconciliation
 
@@ -57,15 +55,14 @@ Assume \(r\ge1\), so \(k\le d_0\le\kappa_{\rm obs}\) (Lean:
 |---|---|---|
 | free-row variables | \(\kappa_{\rm obs}\) | Lemma B |
 | certificate variables | \(2\omega\le2\kappa_{\rm obs}\) | Gram certificate |
-| auxiliary \(z\) | \(1\) | \(z e_\omega(G_H)=1\) |
-| total \(N\) | \(\kappa_{\rm obs}+2\omega+1=f(\kappa)\) | |
+| total \(N\) | \(\kappa_{\rm obs}+2\omega=f(\kappa)\) | discrete \(\omega\) is a disjunction |
 | polynomials \(s\) | \(2\omega+O(1)=f(\kappa)\) | \(e_\omega,e_{\omega+1}\), \(B^{\mathsf T}Bx=e_0\) |
 | degree \(D\) | \(\le\kappa_{\rm obs}+1\) | \(e_j\), Cauchy–Binet |
 | coefficient bit length \(B\) | \(f(\kappa)\operatorname{poly}(\mathcal L)\) | Gram/determinant expansion |
 | preprocessing | \(f(\kappa)\operatorname{poly}(\mathcal L)\) | \(k\times k\) Gram, \(\binom{k}{\omega}\le2^{\kappa}\) |
 
-Conclusion: \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), conditional on
-`poly(B)` in Renegar's bound.
+Conclusion: \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations
+for \(r\ge1\).
 
 ## Preprocessing details to check
 
@@ -83,8 +80,9 @@ Conclusion: \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\), conditional 
 
 ## Open audit items
 
-- Exact Renegar theorem number and its bit dependence.
+- \(r=0\): polynomial-matrix test for unit ideal; adjugate enumerates
+  \(\binom q\omega\) minors, so a polynomial-time exact algorithm is still
+  required.
 - Constants in the monomial count for fixed \(q\).
-- \(r=0\) polynomial left-inverse test: degree bound \(2\omega-2\) (expert 83)
-  and its bit cost.
 - \(k=0\), \(\omega=0\) direct checks.
+- Exact coefficient bounds in items 3–6.

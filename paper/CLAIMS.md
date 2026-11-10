@@ -16,8 +16,8 @@ Status values:
 | B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | Paper + Lean core | `FreeRows.lean` (`freePairSpace`, `finrank_domain_le_freePairSpace`); `FPT.lean` (`freePairDim_le_kappaObs`); paper §4/A.2 |
 | C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | Paper + Lean core | `FixedOrder.lean` (`G_form_iff`); `RankConsistency.lean`; paper §5/A.3 |
 | D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | Paper (Bezout/degree); Lean core | `SpectralCertificate.lean`; paper §6/Appendix A.4 |
-| E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | Paper (conditional on Renegar `poly(B)`) | paper §8/A.5; `FixedOrder.lean`; `COMPLEXITY_AUDIT.md` |
-| F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | Paper (conditional on Renegar `poly(B)`) | paper §9/A.5; `FPT.lean`; `COMPLEXITY_AUDIT.md` |
+| E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | Paper (bit model) | paper §7/A.5; `FixedOrder.lean`; `COMPLEXITY_AUDIT.md` |
+| F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | Paper (bit model, r≥1); r=0 open | paper §8/A.5; `FPT.lean`; `COMPLEXITY_AUDIT.md` |
 
 ## Theorems
 
@@ -26,7 +26,7 @@ Status values:
 | 1 | \(q1\in\exists\mathbb R\) | Paper (Appendix B) | Lemma A + polynomial left-inverse certificate |
 | 2 | Fixed \(q\): \(q1\in\mathrm P\), \(\mathcal L^{O(q^2)}\) | Paper + Lean core | Lemma C + Lemma E + real feasibility |
 | 3 | Fixed \(\kappa_{\rm obs}\): \(q1\in\mathrm FPT\), \(f(\kappa)\operatorname{poly}(\mathcal L)\) | In progress | Lemma B + Lemma D + Lemma F + real feasibility |
-| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\) | Paper (real-RAM; bit under Cor 3b) | Theorems 2 and 3 |
+| 4 | \(T\le\min\{\mathcal L^{O(q^2)},f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}\) | Paper (bit model, r≥1) | Theorems 2 and 3 |
 
 ## Lean-only verified so far
 
