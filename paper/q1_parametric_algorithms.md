@@ -464,7 +464,8 @@ and Luenberger constructions. arXiv:2609.33615, 2026.
 observers from Darouach to Luenberger. arXiv:2609.37992, 2026.
 
 [Renegar 1992] J. Renegar. On the computational complexity and geometry of the first-order
-theory of the reals. *J. Symbolic Comput.* 13(3):255–299, 1992.
+theory of the reals. Part II: The general decision problem. *J. Symbolic Comput.*
+13(3):301–327, 1992.
 
 [Noferini–Van Dooren 2023] V. Noferini, P. Van Dooren. On the stability of polynomial
 eigenvalue problems. *Linear Algebra Appl.* 658, 2023.
@@ -483,9 +484,27 @@ holds for the standard bilinear form: a row vector vanishes on \(K_0\) exactly
 when it is a linear combination of the rows of \([C;CA]\).
 
 The rank equality \((5a)\) is equivalent to
-\(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\). Right
-multiplication by the full-column-rank matrix \(N\) preserves rank and kills
-\(CA\) and \(C\), so \((5a)\) implies
+\(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\). To pass to the
+compressed matrices, use the identity
+\[
+\operatorname{rank}\begin{bmatrix}J\\ M\end{bmatrix}
+=\operatorname{rank}J+\operatorname{rank}(MN),
+\qquad N\text{ a basis of }\ker J,
+\]
+which holds because restriction of row functionals to \(\ker J\) has kernel
+\(\operatorname{row}J\). Apply it with \(J=[C;CA]\) and with
+\(M=[LA;L]\). Then
+\[
+\operatorname{rank}[LA;L;CA;C]
+=\operatorname{rank}J+\operatorname{rank}[H_A;H],
+\]
+while
+\[
+\operatorname{rank}[L;CA;C]
+=\operatorname{rank}J+\operatorname{rank}H.
+\]
+Hence \((5a)\) is equivalent to
+\(\operatorname{rank}[H_A;H]=\operatorname{rank}H\), i.e. to
 \(\operatorname{row}H_A\subseteq\operatorname{row}H\).
 
 Conversely, assume \(H_A=FH\). Then
@@ -497,11 +516,16 @@ Hence every row of \(LA-FL\) annihilates \(K_0\), so every such row lies in
 \(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\), which is
 \((5a)\).
 
-For \((5b)\), apply the same argument to the pencil
+For \((5b)\), apply the same identity to the pencil
 \(M(\lambda)=[\lambda L-LA;CA;C]\) and
 \(R=[L;CA;C]\). Since \(N\) is a basis of the common kernel of \(CA,C\),
-the rank of \(M(\lambda)\) equals \(\operatorname{rank}[CA;C]\) plus the rank
-of the restriction of \(\lambda L-LA\) to \(K_0\). Equivalently,
+\[
+\operatorname{rank}M(\lambda)
+=\operatorname{rank}J+\operatorname{rank}(\lambda H-H_A),
+\qquad
+\operatorname{rank}R=\operatorname{rank}J+\operatorname{rank}H.
+\]
+Equivalently,
 \[
 \operatorname{rank}M(\lambda)=\operatorname{rank}R
 \iff
