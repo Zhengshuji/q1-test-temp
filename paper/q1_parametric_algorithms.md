@@ -678,13 +678,15 @@ Cauchy–Binet theorem.
 ### A.5 Complexity estimates
 
 We use the standard bit model: the input has rational entries of total bit
-length \(\mathcal L\), and \(n,p,q\le n\le\mathcal L\). Renegar's
-real-feasibility bound [Renegar 1992] is singly exponential in the number \(N\) of variables
-and polynomial in the number of polynomials, their degree \(D\), and their
-coefficient bit length \(B\); we write it schematically as
-\((sD)^{O(N)}\operatorname{poly}(B)\). The `poly(B)` dependence is the form
-needed below; `paper/COMPLEXITY_AUDIT.md` records this as the point to check
-against the exact published statement.
+length \(\mathcal L\), and \(n,p,q\le n\le\mathcal L\). Renegar's Part II
+bit bound [Renegar 1992] has the form
+\[
+B(\log B)(\log\log B)(sD)^{O(N)},
+\]
+where \(N\) is the number of real variables, \(s\) the number of polynomials,
+\(D\) the maximum degree, and \(B\) the maximum coefficient bit length.
+The exponential factor depends only on \(N\); the coefficient-length
+contribution is polynomial in \(\log B\).
 
 #### Fixed \(q\)
 
