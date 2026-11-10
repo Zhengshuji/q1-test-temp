@@ -40,6 +40,8 @@ Status values:
 | `Q1Paper.mem_freePairSpace_iff` | membership in free-pair space | allowed only |
 | `Q1Paper.finrank_freePairSpace_add_ker` | dimension count | allowed only |
 | `Q1Paper.kappaObs_eq_mul_freePairSpace` | effective dimension | allowed only |
+| `Q1Paper.exists_solution_iff_span_le_range` | consistency via span containment | allowed only |
+| `Q1Paper.exists_solution_iff_range_eq_sup_span` | consistency via range equality | allowed only |
 | `b24_factor` | quotient factorization | allowed only |
 | `b24_factor_unique` | uniqueness of the quotient factor | allowed only |
 | `KappaObs.kappaObs_eq_row_count` | effective dimension | allowed only |

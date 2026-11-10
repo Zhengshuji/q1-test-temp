@@ -1,6 +1,7 @@
 import Q1Paper.Basic
 import Q1Paper.Compression
 import Q1Paper.FreeRows
+import Q1Paper.RankConsistency
 import Q1Paper.Legacy
 
 #print axioms Q1Paper.pairMap_apply
@@ -11,10 +12,16 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_freePairSpace_add_ker
 #print axioms Q1Paper.kappaObs_eq_mul_freePairSpace
+#print axioms Q1Paper.exists_solution_iff_mem_range
+#print axioms Q1Paper.exists_solution_iff_span_le_range
+#print axioms Q1Paper.exists_solution_iff_range_eq_sup_span
 #print axioms b24_factor
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_freePairSpace_add_ker
 #print axioms Q1Paper.kappaObs_eq_mul_freePairSpace
+#print axioms Q1Paper.exists_solution_iff_mem_range
+#print axioms Q1Paper.exists_solution_iff_span_le_range
+#print axioms Q1Paper.exists_solution_iff_range_eq_sup_span
 #print axioms b24_factor_unique
 #print axioms KappaObs.kappaObs_eq_row_count

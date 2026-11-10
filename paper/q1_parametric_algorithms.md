@@ -226,6 +226,11 @@ M(X,G)b=c(X,G).
 
 ### 5.4 Rank consistency
 
+*Lean status.* The subspace form is verified in `Q1Paper.RankConsistency`:
+consistency of `T b = c` is equivalent to
+`span{c} ≤ range T`, equivalently `range T = range T ⊔ span{c}`.
+The matrix Gram/rank identity is paper-level and checked by `c311`.
+
 **Lemma C.** For real matrices \(M,c\),
 \[
 \exists b:\ Mb=c
@@ -437,6 +442,7 @@ Lean declarations currently covering the algebraic kernel:
 
 - `Q1Paper.ker_compressed_iff` (Lemma A compression criterion);
 - `Q1Paper.mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` (Lemma B free-pair space);
+- `Q1Paper.exists_solution_iff_span_le_range`, `exists_solution_iff_range_eq_sup_span` (Lemma C consistency);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`

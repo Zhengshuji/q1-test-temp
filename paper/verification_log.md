@@ -28,6 +28,8 @@ Axiom audit:
 'Q1Paper.mem_freePairSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.finrank_freePairSpace_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.kappaObs_eq_mul_freePairSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.exists_solution_iff_span_le_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.exists_solution_iff_range_eq_sup_span' depends on axioms: [propext, Classical.choice, Quot.sound]
 'b24_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'b24_factor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaObs.kappaObs_eq_row_count' depends on axioms: [propext, Classical.choice, Quot.sound]

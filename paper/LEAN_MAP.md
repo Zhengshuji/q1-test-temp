@@ -19,6 +19,8 @@
 | Lemma B (free-pair space) | `Q1Paper.mem_freePairSpace_iff` | `FreeRows.lean` | Lean | literal |
 | Lemma B (dimension count) | `Q1Paper.finrank_freePairSpace_add_ker` | `FreeRows.lean` | Lean | literal |
 | Lemma B (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | Lean | literal |
+| Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
+| Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
 
 Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from `MyProof`):
 
