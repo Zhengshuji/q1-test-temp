@@ -7,6 +7,7 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-11 | `87_lean_coverage-副本.md` | `workspace/for_expert/` | 移动 87 号文档到 archive 时系统生成的副本，内容与 archive/87_lean_coverage.md 相同 |
 | 2026-11-10 | `v2_test.bak.tex` | `paper/` | v2 行间→嵌入第一轮前的临时备份（内容与 paper_rewrite/v2_snapshot.tex 的前一版相同） |
 | 2026-11-10 | `q1_parametric_algorithms.tex.20261110_210555.bak` | `paper/q1_parametric_algorithms.tex` | 改为 IEEE 罗马数字节号、修表格 caption、改写摘要与措辞前的备份 |
 | 2026-11-10 | `q1_parametric_algorithms.md.20261110_204710.bak` | `paper/q1_parametric_algorithms.md` | 论文改为以 `.tex` 为唯一事实来源；迁入 IEEEtran 版前的 Markdown 全文备份 |
