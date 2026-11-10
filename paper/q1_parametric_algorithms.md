@@ -436,18 +436,203 @@ theory of the reals. *J. Symbolic Comput.* 13(3):255–299, 1992.
 [Noferini–Van Dooren 2023] V. Noferini, P. Van Dooren. On the stability of polynomial
 eigenvalue problems. *Linear Algebra Appl.* 658, 2023.
 
-## Appendix A. Proof details (to be completed)
+## Appendix A. Proof details
 
-A.1. Matrix-to-subspace bridge for Lemma A.
-A.2. Rank-factorization and \(G=FX\) details.
-A.3. Rectangular rank-consistency endpoints.
-A.4. Bezout and Cauchy–Binet details.
-A.5. Bit-complexity estimates.
+### A.1 Matrix-to-subspace bridge for Lemma A
 
-## Appendix B. Real-algebraic certificate (to be completed)
+Let \(K_0=\ker[C;CA]\), let \(N\) be a basis of \(K_0\), and let
+\(H=LN\), \(H_A=LAN\). Write \(\mathcal J=\operatorname{row}[C;CA]\). The
+annihilator identity
+\[
+K_0^{\perp}=\mathcal J
+\]
+holds for the standard bilinear form: a row vector vanishes on \(K_0\) exactly
+when it is a linear combination of the rows of \([C;CA]\).
 
-The left-inverse certificate, complex-to-real encoding, and the \(\exists\mathbb R\)
-membership proof.
+The rank equality \((5a)\) is equivalent to
+\(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\). Right
+multiplication by the full-column-rank matrix \(N\) preserves rank and kills
+\(CA\) and \(C\), so \((5a)\) implies
+\(\operatorname{row}H_A\subseteq\operatorname{row}H\).
+
+Conversely, assume \(H_A=FH\). Then
+\[
+(LA-FL)N=0.
+\]
+Hence every row of \(LA-FL\) annihilates \(K_0\), so every such row lies in
+\(K_0^{\perp}=\mathcal J\subseteq\operatorname{row}[L;CA;C]\). Therefore
+\(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\), which is
+\((5a)\).
+
+For \((5b)\), apply the same argument to the pencil
+\(M(\lambda)=[\lambda L-LA;CA;C]\) and
+\(R=[L;CA;C]\). Since \(N\) is a basis of the common kernel of \(CA,C\),
+the rank of \(M(\lambda)\) equals \(\operatorname{rank}[CA;C]\) plus the rank
+of the restriction of \(\lambda L-LA\) to \(K_0\). Equivalently,
+\[
+\operatorname{rank}M(\lambda)=\operatorname{rank}R
+\iff
+\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H.
+\]
+Thus \((5b)\) is equivalent to the pencil \(P(\lambda)=\lambda H-H_A\)
+having constant rank \(\omega=\operatorname{rank}H\). A rectangular pencil
+has constant rank \(\omega\) on \(\mathbb C\) exactly when its
+\(\omega\times\omega\) maximal minors have no common root, i.e. when their
+gcd is a nonzero constant. This proves Lemma A(iii); Lemma A(iv) follows at
+\(\lambda=0\).
+
+### A.2 Lemma B: free-row parametrization
+
+For a free row \(r_i\in\mathbb C^{1\times n}\),
+\[
+(H_i,(H_A)_i)=r_i[N\ AN].
+\]
+Thus every free row pair lies in
+\(\mathcal T=\operatorname{row}[N\ AN]\). The linear map
+\(r\mapsto r[N\ AN]\) has image \(\mathcal T\), so its rank is
+\(d_0=\dim\mathcal T\). Choosing a basis of \(\mathcal T\), each free row is
+described by exactly \(d_0\) coordinates, and \(r\) free rows by
+\(rd_0=\kappa_{\rm obs}\) coordinates.
+
+Because \(N\) has full column rank, its \(k\) columns are linearly independent
+in the stacked matrix \([N\ AN]\); hence \(k\le d_0\). For \(r\ge1\),
+\(d_0\le rd_0=\kappa_{\rm obs}\).
+
+### A.3 Lemma C: rank factorization and consistency
+
+Let \(\omega>0\) and choose a pivot set \(J\), \(|J|=\omega\), such that
+\(X=H_{:,J}\) has full column rank. Then \(H=XB\) for a unique
+\(B\in\mathbb C^{\omega\times k}\) with \(B_{:,J}=I_\omega\): the columns in
+\(J\) determine the coordinates, and the remaining columns are the
+coordinates of the corresponding columns of \(H\) in the basis \(X\).
+
+If \(H_A=FH\), set \(G=FX\). Then \(H_A=GB\). Conversely, if
+\(H_A=GB\) and \(X_LX=I_\omega\), then \(F=GX_L\) satisfies
+\(FH=GX_LXB=GB=H_A\). This is the algebraic content of the substitution
+\(G=FX\); it is Lean-verified in `Q1Paper.G_form_iff`.
+
+Because \(B\) has full row rank (its columns \(J\) form \(I_\omega\)),
+\[
+\operatorname{rank}P(\lambda)
+=\operatorname{rank}((\lambda X-G)B)
+=\operatorname{rank}(\lambda X-G).
+\]
+
+For the linear system \(Mb=c\), consistency is equivalent to
+\(c\in\operatorname{im}M\). Over the reals,
+\[
+\operatorname{im}M=\operatorname{im}(MM^{\mathsf T}),
+\qquad
+\operatorname{im}[M\ c]=\operatorname{im}(MM^{\mathsf T}+cc^{\mathsf T}).
+\]
+Hence
+\[
+\exists b:\ Mb=c
+\iff
+\operatorname{rank}(MM^{\mathsf T})
+=\operatorname{rank}(MM^{\mathsf T}+cc^{\mathsf T}).
+\]
+For a positive semidefinite matrix \(\Gamma\), the \(t\)-th elementary
+symmetric polynomial satisfies \(e_t(\Gamma)>0\) and
+\(e_{t+1}(\Gamma)=0\) exactly when \(\operatorname{rank}\Gamma=t\). Applying
+this to \(\Gamma=MM^{\mathsf T}\) and
+\(\Gamma'=MM^{\mathsf T}+cc^{\mathsf T}\), and using
+\(\Gamma'\succeq\Gamma\), gives the displayed disjunction in Lemma C.
+
+### A.4 Lemma D: Bezout, Gram certificate, Cauchy–Binet
+
+**Bezout.** Let \(f_1,\dots,f_s\in\mathbb R[\lambda]\) have degree at most
+\(\omega\) and no common complex root. Choose a nonzero real combination
+\(g=\sum a_i f_i\) of minimal degree. For every complex root \(\alpha\) of
+\(g\), the condition \(h(\alpha)=0\) for \(h=\sum b_i f_i\) is a proper real
+linear condition on \(b\), because the \(f_i\) have no common root. Avoiding
+the finite union of these proper subspaces gives \(h=\sum b_i f_i\) with no
+common root with \(g\). Then \(g,h\) are coprime. The Euclidean Bezout
+identity gives \(ug+vh=1\) with \(\deg u<\deg h\le\omega\) and
+\(\deg v<\deg g\le\omega\). Expanding \(u,v\) in the \(f_i\) gives
+multipliers of degree \(<\omega\). This is the two-polynomial core verified
+in `Q1Paper.bezout_of_gcd_eq_one`; the degree bookkeeping is paper-level.
+
+**Gram certificate.** Let \(f_i\) be the maximal minors of
+\(P(\lambda)\). Let \(B\) have rows indexed by \((i,j)\), \(0\le j<\omega\),
+columns indexed by \(t=0,\dots,2\omega-1\), and entries
+\[
+B_{(i,j),t}=c_{i,t-j},
+\]
+where \(c_{i,a}\) is the coefficient of \(\lambda^a\) in \(f_i\). The rows
+of \(B\) are the coefficient vectors of \(\lambda^j f_i\). Therefore
+\[
+e_0\in\operatorname{row}B
+\iff
+\exists g_i,\ \deg g_i<\omega,\ \sum_i g_i f_i=1.
+\]
+By the Bezout lemma, the right-hand side is equivalent to \((5b)\). For real
+\(B\), \(\operatorname{row}B=\operatorname{im}(B^{\mathsf T}B)\), so this is
+further equivalent to the linear system
+\(B^{\mathsf T}Bx=e_0\).
+
+**Cauchy–Binet.** For
+\[
+K(\lambda,\mu)=\sum_{|J|=\omega}
+\det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right),
+\]
+Cauchy–Binet gives
+\[
+K(\lambda,\mu)=\sum_i f_i(\lambda)f_i(\mu).
+\]
+If \(S_{a,b}\) is the coefficient of \(\lambda^a\mu^b\) in \(K\), then
+\[
+(B^{\mathsf T}B)_{t,t'}=\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
+\]
+Only \(\binom{k}{\omega}\le2^{\kappa_{\rm obs}}\) minors of order
+\(\omega\) occur. This is the content of `c313`; the general Cauchy–Binet
+identity is paper-level because Mathlib currently has no rectangular
+Cauchy–Binet theorem.
+
+### A.5 Complexity estimates
+
+For fixed \(q\), the algorithm enumerates at most \((q+1)k^q\) pivot charts.
+In each chart it quantifies \(O(q^2)\) real variables (the entries of
+\(X,G\) and the rank-consistency variable \(b\)). The constraints are
+polynomials of degree \(O(k)\) in these variables, and the number of
+monomials is at most \(k^{O(q^2)}\). A singly exponential real-feasibility
+bound (Renegar) therefore gives
+\[
+\mathcal L^{O(q^2)}
+\]
+bit operations. The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are
+handled separately in constant or linear time.
+
+For fixed \(\kappa_{\rm obs}\), the free rows contribute exactly
+\(\kappa_{\rm obs}\) real coordinates. The Gram matrices
+\(G_H=H^{\mathsf T}H\), \(G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A\) have
+entries that are sums of at most \(q\) products, and the \(2\omega\)-Gram
+certificate adds \(2\omega\) variables. Thus the real-feasibility problem has
+\[
+\kappa_{\rm obs}+2\omega+1=f(\kappa_{\rm obs})
+\]
+variables. All rational preprocessing (bases, pivots, Cauchy–Binet data)
+takes polynomial time in \(\mathcal L\); the coefficient bit length is
+bounded by \(\operatorname{poly}(\mathcal L)\) times a function of
+\(\kappa_{\rm obs}\). Renegar's bound then gives
+\(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+
+## Appendix B. Real-algebraic certificate
+
+For fixed \(q\), the condition \((5b)\) is the full-row-rank condition on the
+polynomial pencil \(Q(\lambda)=\lambda X-G\). It is equivalent to the
+existence of a polynomial left inverse
+\[
+X(\lambda)Q(\lambda)=I_\omega,
+\qquad \deg X\le\omega-1.
+\]
+The coefficients of \(X\) are the unknowns; the identity is linear in them and
+has \(O(\omega^2q)=O(q^3)\) entries. Complex variables are encoded by real and
+imaginary parts, and the degree bound follows from the standard right-inverse
+criterion for polynomial matrices (Noferini–Van Dooren). Degenerate strata
+\(\dim(Z\cap\mathcal V)=s\) are handled by the finite disjunction over
+\(s=0,\dots,q\) used in the compact encoding. This proves
+\(q1\in\exists\mathbb R\).
 
 ## Appendix C. Verification record
 
