@@ -194,15 +194,16 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 > 起因：论文曾以 Markdown 维护、再转 LaTeX 出 PDF，版式与学术论文差距大，且存在两份要同步的源。
 > 现改为**直接维护 `.tex`**。
 
-1. **唯一来源**：`paper/<name>.tex`。**不再维护同名 `.md`**；旧 `.md` 只留一个指针桩
+1. **唯一来源**：`paper/current/<name>.tex`（与 PDF 同目录，`pdflatex` 就地编译；`.aux/.log/.out` 已被 `.gitignore` 覆盖）。**不再维护同名 `.md`**；旧 `.md` 只留一个指针桩
    （避免历史链接断掉），内容以 git 历史与 `trash/` 备份为准。
 2. **版式**：`\documentclass[journal]{IEEEtran}`（两栏），对齐
    [`literature/papers_2026/2307.08923.pdf`](literature/papers_2026/2307.08923.pdf) 的风格：
    标题 + 作者块 + `abstract` + `IEEEkeywords` + 编号章节 + 编号参考文献。
    **不要**在正文里放开头的 "Status/草稿" 横幅（状态写进 `paper/README.md`）。
-3. **定理环境**：`amsthm` + 自定义 `plainn` 风格，`\newtheorem*{lem}{Lemma}` 等；
-   论文自身的标签（`Lemma A`、`Lemma D1`、`Theorem 2`、`Proposition 3c`…）作为**可选参数**
-   传入，**不重排编号**——正文到处是 `§8.1`、`A.5.1`、`Lemma D2` 这类引用，重排必然打乱。
+3. **定理环境**：`amsthm` + 自定义 `plainn` 风格，`\newtheorem*{lem}{Lemma}` 等；编号**写在可选参数里**
+   （`\begin{lem}[3]` → "Lemma 3."），正文一律用数字引用（Lemma 1–6、Theorem 1–3、Proposition 1、
+   Corollary 1–2），与式号 (1)(2)(3) 同一套风格。改编号只改可选参数与正文文字，**不要**把环境改成
+   带计数器的版本（试过一次，`\end` 错位导致嵌套报错）。
 4. **表格**：两栏下用 `table*` + `booktabs`（不用 `longtable`），每张表必须有 `\caption`。
 5. **构建**：`cd paper && pdflatex <name>.tex && pdflatex <name>.tex`（两遍，交叉引用与文献号），
    或 `latexmk -pdf`。PDF 入库、作为交付物；`.tex` 是源头，PDF 是派生物。
