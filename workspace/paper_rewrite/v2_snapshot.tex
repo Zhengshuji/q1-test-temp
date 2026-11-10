@@ -20,10 +20,7 @@
 \maketitle
 
 \begin{abstract}
-We study the computational complexity of deciding whether a prescribed-order functional observer exists for a linear system with rational input data and a fixed observer row block. Building on the existing algebraic characterization of functional-observer feasibility, we develop two parameterized decision algorithms. First, we show that feasibility is decidable in deterministic polynomial time for every fixed observer order $q$, with a bit-complexity bound of $\mathcal L^{O(q^2)}$, where $\mathcal L$ is the input bit length. Second, we establish fixed-parameter tractability with respect to the effective free-row dimension
-\[
-\kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
-\]
+We study the computational complexity of deciding whether a prescribed-order functional observer exists for a linear system with rational input data and a fixed observer row block. Building on the existing algebraic characterization of functional-observer feasibility, we develop two parameterized decision algorithms. First, we show that feasibility is decidable in deterministic polynomial time for every fixed observer order $q$, with a bit-complexity bound of $\mathcal L^{O(q^2)}$, where $\mathcal L$ is the input bit length. Second, we establish fixed-parameter tractability with respect to the effective free-row dimension $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$,
 obtaining a bound $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$; the algorithm combines a direct parameterization of the attainable free-row pairs with a finite algebraic certificate for the spectral rank condition. We also close the boundary case of no free observer rows by an exact polynomial-time test based on polynomial left inverses, and we establish membership of the prescribed-order decision problem, and of its finite threshold version, in the existential theory of the reals. These results are parameterized upper bounds; they do not resolve the unrestricted complexity of functional-observer feasibility.
 \end{abstract}
 
@@ -145,11 +142,8 @@ H=LN\in\mathbb R^{q\times k},\qquad H_A=LAN\in\mathbb R^{q\times k},\qquad
 \omega=\operatorname{rank}H.
 \]
 \subsection{The free-row space}\label{sec:free}
-For a free row $r_i\in\mathbb R^{1\times n}$,
+For a free row $r_i\in\mathbb R^{1\times n}$, $(H_i,(H_A)_i)=r_i[N\ AN]$.
 
-\[
-(H_i,(H_A)_i)=r_i[N\ AN].
-\]
 Hence all free row pairs lie in
 
 \[
@@ -163,16 +157,10 @@ For a matrix $M$, $\operatorname{rank}M$ is the dimension of its row space. For 
 \subsection{The compression and the pencil criterion}\label{sec:compression}
 \begin{lem}[A] Let $N$ be a basis of $K_0$, $H=LN$, $H_A=LAN$, and $\omega=\operatorname{rank}H$.
 
-(i) $\eqref{eq:5a}$ holds if and only if
+(i) $\eqref{eq:5a}$ holds if and only if $\operatorname{row}H_A\subseteq\operatorname{row}H$.
 
-\[
-\operatorname{row}H_A\subseteq\operatorname{row}H.
-\]
-(ii) If $\eqref{eq:5a}$ holds, there exists $F\in\mathbb R^{q\times q}$ such that
+(ii) If $\eqref{eq:5a}$ holds, there exists $F\in\mathbb R^{q\times q}$ such that $H_A=FH$.
 
-\[
-H_A=FH.
-\]
 (iii) $\eqref{eq:5b}$ holds if and only if the $\omega\times\omega$ maximal minors of
 
 \[
@@ -180,11 +168,8 @@ P(\lambda)=\lambda H-H_A
 \]
 have no common complex root; equivalently, their gcd in $\mathbb C[\lambda]$ is a nonzero constant.
 
-(iv) If $\eqref{eq:5a}$ and $\eqref{eq:5b}$ hold, then
+(iv) If $\eqref{eq:5a}$ and $\eqref{eq:5b}$ hold, then $\operatorname{rank}H_A=\operatorname{rank}H$.
 
-\[
-\operatorname{rank}H_A=\operatorname{rank}H.
-\]
 \end{lem}
 \emph{Proof.} (i) is the row-space form of the rank equality defining $\eqref{eq:5a}$: $\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]$ is equivalent to $\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]$. Right multiplication by $N$ kills $CA$ and $C$, so $\operatorname{row}H_A\subseteq\operatorname{row}H$. Conversely, if $H_A=\Lambda H$, then $(LA-\Lambda L)N=0$, so every row of $LA-\Lambda L$ lies in $K_0^{\perp}=\operatorname{row}[C;CA]$, which is contained in $\operatorname{row}[L;CA;C]$; hence $\eqref{eq:5a}$. (ii) expresses each row of $H_A$ as a linear combination of the rows of $H$; collect the coefficients in $F$. (iii) is the standard maximal-minor criterion for a rectangular pencil to have constant rank $\omega$: a common root of all maximal minors is exactly a $\lambda$ at which the rank drops. (iv) follows from (iii) at $\lambda=0$: $\operatorname{rank}H_A=\operatorname{rank}H$.
 
@@ -201,11 +186,8 @@ With $M=[LA;L]$ this gives $\eqref{eq:5a}\iff\operatorname{rank}[H_A;H]=\operato
 \]
 The second identity is what makes the spectral condition a \emph{constant-rank pencil} condition rather than a mere row-space inclusion: a rank equality at every $\lambda$, not an inclusion.
 
-\emph{Interpretation.} Under $\eqref{eq:5a}$ one has $H_A=FH$, hence
+\emph{Interpretation.} Under $\eqref{eq:5a}$ one has $H_A=FH$, hence $\lambda H-H_A=(\lambda I-F)H$.
 
-\[
-\lambda H-H_A=(\lambda I-F)H .
-\]
 So $\eqref{eq:5b}$ reads: at every finite complex $\lambda$, the map $\lambda I-F$ destroys no direction of $\operatorname{row}H$. This is the form in which the condition is used below.
 
 \emph{Status.} The abstract compression criterion is Lean-verified in \texttt{Q1Paper.ker\_\allowbreak{}compressed\_\allowbreak{}iff} (\texttt{Compression.lean}). The matrix-level pencil/gcd bridge remains paper-level and is part of Appendix A.
@@ -239,11 +221,8 @@ while
 \]
 Hence $\eqref{eq:5a}$ is equivalent to $\operatorname{rank}[H_A;H]=\operatorname{rank}H$, i.e. to $\operatorname{row}H_A\subseteq\operatorname{row}H$.
 
-Conversely, assume $H_A=FH$. Then
+Conversely, assume $H_A=FH$. Then $(LA-FL)N=0$.
 
-\[
-(LA-FL)N=0.
-\]
 Hence every row of $LA-FL$ annihilates $K_0$, so every such row lies in $K_0^{\perp}=\mathcal J\subseteq\operatorname{row}[L;CA;C]$. Therefore $\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]$, which is $\eqref{eq:5a}$.
 
 For $\eqref{eq:5b}$, apply the same identity to the pencil $M(\lambda)=[\lambda L-LA;CA;C]$ and $R=[L;CA;C]$. Since $N$ is a basis of the common kernel of $CA,C$,
@@ -287,11 +266,8 @@ when $r\ge1$.
 \emph{Lean status.} The free-pair space and dimension count are verified in \texttt{Q1Paper.FreeRows} (\texttt{freePairSpace}, \texttt{finrank\_\allowbreak{}freePairSpace\_\allowbreak{}add\_\allowbreak{}ker}, \texttt{kappaObs\_\allowbreak{}eq\_\allowbreak{}mul\_\allowbreak{}freePairSpace}); the matrix-level $\mathcal T$ identification with $\operatorname{row}[N\ AN]$ is paper-level.
 
 
-For a free row $r_i\in\mathbb R^{1\times n}$,
+For a free row $r_i\in\mathbb R^{1\times n}$, $(H_i,(H_A)_i)=r_i[N\ AN]$.
 
-\[
-(H_i,(H_A)_i)=r_i[N\ AN].
-\]
 Thus every free row pair lies in $\mathcal T=\operatorname{row}[N\ AN]$. The linear map $r\mapsto r[N\ AN]$ has image $\mathcal T$, so its rank is $d_0=\dim\mathcal T$. Choosing a basis of $\mathcal T$, each free row is described by exactly $d_0$ coordinates, and $r$ free rows by $rd_0=\kappa_{\rm obs}$ coordinates.
 
 Because $N$ has full column rank, its $k$ columns are linearly independent in the stacked matrix $[N\ AN]$; hence $k\le d_0$. For $r\ge1$, $d_0\le rd_0=\kappa_{\rm obs}$.
@@ -305,42 +281,27 @@ Let $\omega>0$. For a rank-$\omega$ matrix $H$, choose a pivot set $J\subseteq[k
 \[
 X=H_{:,J}\in\mathbb R^{q\times\omega}
 \]
-has full column rank. Then
+has full column rank. Then $H=XB,,\  B\in\mathbb C^{\omega\times k},,\  B_{:,J}=I_\omega$.
 
-\[
-H=XB,\qquad B\in\mathbb C^{\omega\times k},\qquad B_{:,J}=I_\omega.
-\]
 \paragraph{The $G=FX$ substitution}\label{sec:gsub}
 \emph{Lean status.} The algebraic substitution is verified in \texttt{Q1Paper.G\_\allowbreak{}form\_\allowbreak{}iff}: if $X$ has a left inverse, then $H_A=F(XB)$ for some $F$ iff $H_A=GB$ for some unconstrained $G$.
 
-If $H_A=FH$, put
+If $H_A=FH$, put $G=FX\in\mathbb R^{q\times\omega}$.
 
-\[
-G=FX\in\mathbb R^{q\times\omega}.
-\]
-Then
+Then $H_A=GB,,\  P(\lambda)=(\lambda X-G)B$.
 
-\[
-H_A=GB,\qquad P(\lambda)=(\lambda X-G)B.
-\]
 Conversely, if $H_A=GB$ and $X_LX=I_\omega$, then $F=GX_L$ satisfies $FH=H_A$.
 
 \paragraph{Parametric linear system}\label{sec:param}
-Let $D$ be a rational matrix with $\ker D=\mathcal T$. The fixed rows satisfy
+Let $D$ be a rational matrix with $\ker D=\mathcal T$. The fixed rows satisfy $X_iB=h_i^0,,\  G_iB=g_i^0$,
 
-\[
-X_iB=h_i^0,\qquad G_iB=g_i^0,
-\]
 and every free row satisfies
 
 \[
 D\begin{bmatrix}(X_iB)^{\mathsf T}\\ (G_iB)^{\mathsf T}\end{bmatrix}=0.
 \]
-After substituting $B_{:,J}=I_\omega$, these equations are linear in the remaining entries $b$ of $B$:
+After substituting $B_{:,J}=I_\omega$, these equations are linear in the remaining entries $b$ of $B$: $M(X,G)b=c(X,G)$.
 
-\[
-M(X,G)b=c(X,G).
-\]
 \paragraph{Rank consistency}\label{sec:rankcons}
 \emph{Lean status.} The subspace form is verified in \texttt{Q1Paper.RankConsistency}: consistency of \texttt{T b = c} is equivalent to \texttt{span\{c\} $\le$ range T}, equivalently \texttt{range T = range T $\sqcup$ span\{c\}}. The matrix Gram/rank identity is paper-level and checked by \texttt{c311}.
 
@@ -373,11 +334,8 @@ Because $B$ has full row rank,
 \operatorname{rank}P(\lambda)=\operatorname{rank}((\lambda X-G)B)
 =\operatorname{rank}(\lambda X-G).
 \]
-Thus $\eqref{eq:5b}$ is equivalent to
+Thus $\eqref{eq:5b}$ is equivalent to $\operatorname{rank}(\lambda X-G)=\omega\quad\forall\lambda\in\mathbb C$.
 
-\[
-\operatorname{rank}(\lambda X-G)=\omega\quad\forall\lambda\in\mathbb C.
-\]
 
 Let $\omega>0$ and choose a pivot set $J$, $|J|=\omega$, such that $X=H_{:,J}$ has full column rank. Then $H=XB$ for a unique $B\in\mathbb C^{\omega\times k}$ with $B_{:,J}=I_\omega$: the columns in $J$ determine the coordinates, and the remaining columns are the coordinates of the corresponding columns of $H$ in the basis $X$.
 
@@ -421,11 +379,8 @@ For a positive semidefinite matrix $\Gamma$, the $t$-th elementary symmetric pol
 \emph{Proof.} Choose a nonzero real combination $g=\sum a_i f_i$. At each complex root $\alpha$ of $g$, the condition $h(\alpha)=0$ for $h=\sum b_i f_i$ is a proper real linear condition on $b$; avoiding the finite union of these proper subspaces gives $h$ with no common root with $g$. Then $g,h$ are coprime and the two-polynomial Bezout identity gives multipliers of degree less than $\omega$; expanding gives the claim.
 
 \paragraph{Gram certificate}\label{sec:gram}
-Let $f_i$ be the maximal minors of $P(\lambda)$. Form a matrix $B$ whose rows are indexed by $(i,j)$, $0\le j<\omega$, and whose columns are indexed by $t=0,\ldots,2\omega-1$, with
+Let $f_i$ be the maximal minors of $P(\lambda)$. Form a matrix $B$ whose rows are indexed by $(i,j)$, $0\le j<\omega$, and whose columns are indexed by $t=0,\ldots,2\omega-1$, with $B_{(i,j),t}=c_{i,t-j}$,
 
-\[
-B_{(i,j),t}=c_{i,t-j},
-\]
 where $c_{i,a}$ is the coefficient of $\lambda^a$ in $f_i$. Then
 
 \[
@@ -512,11 +467,8 @@ The individual ingredients are classical; the contribution lies in their algorit
 \]
 and each multiplier $u a_i+v b_i$ has degree $<\omega$, because $a_i,b_i$ are constants and $\deg u,\deg v<\omega$. This is the two-polynomial core verified in \texttt{Q1Paper.bezout\_\allowbreak{}of\_\allowbreak{}gcd\_\allowbreak{}eq\_\allowbreak{}one}; the degree bookkeeping is paper-level.
 
-\textbf{Gram certificate.} Let $f_i$ be the maximal minors of $P(\lambda)$, indexed by $i=(I,J)$; each has degree at most $\omega$. Let $B$ have rows indexed by $(i,j)$, $0\le j<\omega$, columns indexed by $t=0,\dots,2\omega-1$, and entries
+\textbf{Gram certificate.} Let $f_i$ be the maximal minors of $P(\lambda)$, indexed by $i=(I,J)$; each has degree at most $\omega$. Let $B$ have rows indexed by $(i,j)$, $0\le j<\omega$, columns indexed by $t=0,\dots,2\omega-1$, and entries $B_{(i,j),t}=c_{i,t-j}$,
 
-\[
-B_{(i,j),t}=c_{i,t-j},
-\]
 where $c_{i,a}$ is the coefficient of $\lambda^a$ in $f_i$ and $c_{i,a}=0$ outside $0\le a\le\omega$. Thus the number of rows is $\omega\binom{k}{\omega}$ and the number of columns is $2\omega$. The row indexed by $(i,j)$ is the coefficient vector of $\lambda^j f_i$, whose degree is at most $j+\deg f_i\le2\omega-1$. Consequently
 
 \[
@@ -586,11 +538,8 @@ Run a real-feasibility algorithm on the finite disjunction $\bigvee_{\omega,J}\P
 
 Conversely, suppose $\Phi_{\omega,J}$ is true. Rank consistency gives $B$ with $B_{:,J}=I_\omega$; set $H=XB$, $H_A=GB$. The fixed-row equations identify the first $r_0$ rows with $L_0N,L_0AN$; the free-row equations put each remaining row pair in $\mathcal T$, so each has a preimage $r_i$ with $(H_i,(H_A)_i)=r_i[N\ AN]$. Let $L=[L_0;R]$. Then $H=LN$, $H_A=LAN$. Choose any left inverse $U$ of $X$ (it exists because $e_\omega(X^{\mathsf T}X)>0$); then $G=(GU)X$, so $H_A=GB=(GU)XB=FH$ with $F=GU$, and Lemma A gives $\eqref{eq:5a}$. The spectral certificate and Lemma D give $\eqref{eq:5b}$. Thus the formula is equivalent to the existence of a feasible $L$.
 
-\emph{Complexity.} There are at most $(q+1)k^q$ charts. In one chart the quantified variables are the entries of $X$, $G$ and $x$, so
+\emph{Complexity.} There are at most $(q+1)k^q$ charts. In one chart the quantified variables are the entries of $X$, $G$ and $x$, so $N=2q\omega+2\omega\le2q^2+2q$.
 
-\[
-N=2q\omega+2\omega\le2q^2+2q .
-\]
 The constraints are the rank-consistency disjunction over $t\le\min(\text{rows},\text{cols})$ of $M$ (at most $O(k)$ branches, each with $O(k)$ polynomials of degree $O(k)$), the $2r_0$ fixed-row equations, the free-row equations, and the Gram/spectral certificates (degree $2\omega+1$). Hence $s=O(k^2)$, $D=O(k)\le O(n)$, and all coefficients have bit length $\operatorname{poly}(n,\mathcal L)$ by the coefficient-size lemma of Section~\ref{sec:fpt}. Renegar's Part II bound $B(\log B)(\log\log B)(sD)^{O(N)}$ gives
 
 \[
@@ -653,14 +602,8 @@ and $r$ is the number of free observer rows. For $r=0$ the bound sharpens to $\o
 
 \emph{Case 1: $r=0$.} There are no free rows, so $L=L_0$ is fixed and $\kappa_{\rm obs}=0$. Proposition 3c in Section~\ref{sec:zero} decides $\eqref{eq:5a}$ and $\eqref{eq:5b}$ for this single $L$ in $\operatorname{poly}(n,\mathcal L)$ bit operations. This is exactly the parameter value $0$, so the FPT statement has no boundary case left open.
 
-\emph{Case 2: $r\ge1$.} Use Lemma B to parametrize all free rows by $\kappa_{\rm obs}$ real variables $t$. For each $\omega=0,\dots,q$, form the matrices $H(t),H_A(t)$, and impose
+\emph{Case 2: $r\ge1$.} Use Lemma B to parametrize all free rows by $\kappa_{\rm obs}$ real variables $t$. For each $\omega=0,\dots,q$, form the matrices $H(t),H_A(t)$, and impose $G_H=H^{\mathsf T}H,,\  G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A$, $e_\omega(G_H)>0,,\  e_{\omega+1}(G_S)=0$,
 
-\[
-G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,
-\]
-\[
-e_\omega(G_H)>0,\qquad e_{\omega+1}(G_S)=0,
-\]
 together with the $2\omega$-variable certificate
 
 \[
@@ -720,20 +663,14 @@ We first isolate the pencil statement.
 \[
 N_{\rm var}=(2\omega-1)q\omega=O(q\omega^2)
 \]
-scalar unknowns; each of the $d+2=2\omega$ matrix equations contributes $\omega^2$ scalar equations, so
+scalar unknowns; each of the $d+2=2\omega$ matrix equations contributes $\omega^2$ scalar equations, so $N_{\rm eq}=2\omega^3$.
 
-\[
-N_{\rm eq}=2\omega^3 .
-\]
 All coefficients are entries of $X$, $G$, or $0,\pm1$. Clearing the denominators multiplies the system by an integer of bit length $O(\mathcal L_0)$, where $\mathcal L_0$ is the input length of $(X,G)$, and exact fraction-free elimination on the resulting integer system of size $M=O(\omega^3+q\omega^2)$, with entries of bit length $O(\mathcal L_0)$, runs in $\operatorname{poly}(M,\mathcal L_0)$ bit operations: the intermediate minors have bit length $O(M(\mathcal L_0+\log M))$ by Hadamard's inequality. Hence consistency of \eqref{eq:R0} is decided in $\operatorname{poly}(q,\omega,\mathcal L_0)$ bit operations.
 
 \emph{Remark on the construction.} The adjugate construction enumerates the $\binom q\omega$ maximal minors, which is exponential in $q$; it is used only to prove the existence of a certificate of degree at most $2\omega-2$. The algorithm never forms this sum: it searches for the coefficients of $S$ directly in \eqref{eq:R0}, whose size is polynomial. This is the step that turns a certificate-size statement into a decision algorithm.
 
-\emph{Remark on higher degree.} The same argument applies to pencils of degree $d$: if the entries of $Q$ have degree at most $d$, then every maximal minor has degree at most $d\omega$, B\'ezout gives multipliers with $\deg g_I<d\omega$, and the adjugate contributes at most $d(\omega-1)$. Hence
+\emph{Remark on higher degree.} The same argument applies to pencils of degree $d$: if the entries of $Q$ have degree at most $d$, then every maximal minor has degree at most $d\omega$, B\'ezout gives multipliers with $\deg g_I<d\omega$, and the adjugate contributes at most $d(\omega-1)$. Hence $\deg S\le 2d\omega-d-1$,
 
-\[
-\deg S\le 2d\omega-d-1,
-\]
 which is $2\omega-2$ for $d=1$. Degree bounds for polynomial-matrix left inverses are studied classically \cite{fab90}; the bound above is the elementary adjugate--B\'ezout one, and only the case $d=1$ is used in this paper. The general bound may be useful if the observer model is extended. (For $d=0$ the pencil is constant and the statement is the obvious rank test.)
 
 \begin{prop}[3c] Let $r=0$, so $L=L_0$. Feasibility of $\eqref{eq:5a}\wedge\eqref{eq:5b}$ is decidable in $\operatorname{poly}(n,\mathcal L)$ bit operations.
@@ -757,11 +694,8 @@ which is $2\omega-2$ for $d=1$. Degree bounds for polynomial-matrix left inverse
 \emph{Lean status.} The left-inverse/injectivity core of this section is verified in \texttt{Q1Paper.FPT} (\texttt{injective\_\allowbreak{}of\_\allowbreak{}leftInverse}, \texttt{finrank\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}leftInverse}, \texttt{kappaObs\_\allowbreak{}zero}). The linear system \eqref{eq:R0}, its counts, and the bit-complexity statement are paper-level; see the artifact repository for the exact checks.
 
 
-We use the standard bit model: the input has rational entries of total bit length $\mathcal L$, and $n,p,q\le n\le\mathcal L$. Renegar's Part II bit bound \cite{ren92} has the form
+We use the standard bit model: the input has rational entries of total bit length $\mathcal L$, and $n,p,q\le n\le\mathcal L$. Renegar's Part II bit bound \cite{ren92} has the form $B(\log B)(\log\log B)(sD)^{O(N)}$,
 
-\[
-B(\log B)(\log\log B)(sD)^{O(N)},
-\]
 where $N$ is the number of real variables, $s$ the number of polynomials, $D$ the maximum degree, and $B$ the maximum coefficient bit length. The exponential factor depends only on $N$; the coefficient-length contribution is polynomial in $\log B$.
 
 \textbf{Coefficient-size lemma.} Let the input entries have bit length at most $\mathcal L$, and let $n\le\mathcal L$. Then:
@@ -774,16 +708,10 @@ where $N$ is the number of real variables, $s$ the number of polynomials, $D$ th
 \emph{Proof.} Gaussian elimination on $[C;CA]$ writes $N$ as ratios of minors of the input; Cramer's rule and Hadamard's bound give $\operatorname{poly}(n,\mathcal L)$ bits. The same applies to $D$. Each entry of $H=LN$ is a sum of $n$ products, and each Gram entry is a sum of $q$ such products, so the bit length remains $\operatorname{poly}(n,\mathcal L)$. A maximal minor of $P$ is a determinant of an $\omega\times\omega$ matrix whose entries are linear in the entries of $H,H_A$; Hadamard's bound gives $\operatorname{poly}(n,\mathcal L)$ bits for each coefficient. The matrix $B^{\mathsf T}B$ has at most $2^{\kappa_{\rm obs}}$ determinant terms, and $e_j$ has at most $k^{j}\le\kappa_{\rm obs}^{\kappa_{\rm obs}}$ terms; summing gives $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. $\square$
 
 \paragraph{Fixed $q$}
-For fixed $q$, the algorithm enumerates at most $(q+1)k^q$ pivot charts. In one chart the quantified variables are the entries of $X,G$ and the spectral certificate, so
+For fixed $q$, the algorithm enumerates at most $(q+1)k^q$ pivot charts. In one chart the quantified variables are the entries of $X,G$ and the spectral certificate, so $N=q\omega+q\omega+2\omega=2q\omega+2\omega\le2q^2+2q$.
 
-\[
-N=q\omega+q\omega+2\omega=2q\omega+2\omega\le2q^2+2q .
-\]
-The constraints are the rank-consistency disjunction (at most $O(k)$ branches) and the Gram/spectral certificates; hence $s=O(k^2)$, $D=O(k)\le O(n)$, and the coefficients have bit length $\operatorname{poly}(n,\mathcal L)$ by the coefficient-size lemma above. Renegar's bound $B(\log B)(\log\log B)(sD)^{O(N)}$ therefore gives
+The constraints are the rank-consistency disjunction (at most $O(k)$ branches) and the Gram/spectral certificates; hence $s=O(k^2)$, $D=O(k)\le O(n)$, and the coefficients have bit length $\operatorname{poly}(n,\mathcal L)$ by the coefficient-size lemma above. Renegar's bound $B(\log B)(\log\log B)(sD)^{O(N)}$ therefore gives $(sD)^{O(N)}=\operatorname{poly}(n)^{O(q^2)}=\mathcal L^{O(q^2)}$,
 
-\[
-(sD)^{O(N)}=\operatorname{poly}(n)^{O(q^2)}=\mathcal L^{O(q^2)},
-\]
 since $q$ is fixed, and the chart enumeration contributes the factor $(q+1)k^q\le\mathcal L^{O(q)}$. Hence
 
 \[
@@ -829,11 +757,8 @@ The Kronecker form is not used by the algorithm. The reading recorded in Section
 \end{prop}
 \emph{Proof.} By Appendix~\ref{app:encoding}: the encoding is a finite disjunction over $\omega=0,\dots,\min(q,k)$, each branch a polynomial-size system with the data constraints \eqref{eq:B1}--\eqref{eq:B2}, and its solutions correspond exactly to feasible $L$. For $\mathrm{MINDEC}(Q)$ take the finite disjunction over $q=r_0,\dots,Q$. $\square$
 
-\begin{cor}[4] For every $r\ge0$, the decision time in the bit model satisfies
+\begin{cor}[4] For every $r\ge0$, the decision time in the bit model satisfies $T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}$.
 
-\[
-T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
-\]
 For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by Proposition 3c.
 
 \end{cor}
@@ -880,16 +805,10 @@ Q(\lambda)=\lambda X-G
 \]
 has rank $\omega$ for every $\lambda\in\mathbb C$. This is stronger than having rank $\omega$ over the fraction field $\mathbb C(\lambda)$: for example $Q(\lambda)=\binom{\lambda}{\lambda}$ has fraction-field rank one but drops rank at $\lambda=0$.
 
-By the univariate Quillen--Suslin/Bezout argument, $Q$ has rank $\omega$ at every $\lambda$ iff its maximal minors generate the unit ideal in $\mathbb C[\lambda]$, equivalently iff there is a polynomial left inverse
+By the univariate Quillen--Suslin/Bezout argument, $Q$ has rank $\omega$ at every $\lambda$ iff its maximal minors generate the unit ideal in $\mathbb C[\lambda]$, equivalently iff there is a polynomial left inverse $S(\lambda)Q(\lambda)=I_\omega$.
 
-\[
-S(\lambda)Q(\lambda)=I_\omega.
-\]
-The degree bound is $2\omega-2$. For each $\omega$-element row set $I$, let $Q_I$ be the corresponding $\omega\times\omega$ submatrix and $f_I=\det Q_I$. If $Q$ has rank $\omega$ at every $\lambda$, the $f_I$ have gcd one. Lemma D1 gives $g_I$ with $\deg g_I<\omega$ and $\sum_I g_I f_I=1$. Let $S_I$ be the $\omega\times q$ matrix whose $I$-columns are $\operatorname{adj}(Q_I)$ and whose other columns are zero. Then
+The degree bound is $2\omega-2$. For each $\omega$-element row set $I$, let $Q_I$ be the corresponding $\omega\times\omega$ submatrix and $f_I=\det Q_I$. If $Q$ has rank $\omega$ at every $\lambda$, the $f_I$ have gcd one. Lemma D1 gives $g_I$ with $\deg g_I<\omega$ and $\sum_I g_I f_I=1$. Let $S_I$ be the $\omega\times q$ matrix whose $I$-columns are $\operatorname{adj}(Q_I)$ and whose other columns are zero. Then $S_I Q=f_I I_\omega$,
 
-\[
-S_I Q=f_I I_\omega,
-\]
 so $S=\sum_I g_I S_I$ satisfies $SQ=I_\omega$. Since $\deg\operatorname{adj}(Q_I)\le\omega-1$ and $\deg g_I<\omega$, $\deg S\le2\omega-2$.
 
 For the $\exists\mathbb R$ encoding we do not enumerate the minors. For each $\omega=0,\dots,\min(q,k)$, introduce
@@ -901,16 +820,10 @@ G\in\mathbb R^{q\times\omega},\quad
 U\in\mathbb R^{\omega\times q},\quad
 V\in\mathbb R^{k\times\omega},
 \]
-and the coefficients of $S(\lambda)=\sum_{j=0}^{2\omega-2}S_j\lambda^j$, where $S_j\in\mathbb R^{\omega\times q}$. Impose
+and the coefficients of $S(\lambda)=\sum_{j=0}^{2\omega-2}S_j\lambda^j$, where $S_j\in\mathbb R^{\omega\times q}$. Impose $H=XB,,\  H_A=GB,,\  UX=I_\omega,,\  BV=I_\omega$,
 
-\[
-H=XB,\qquad H_A=GB,\qquad UX=I_\omega,\qquad BV=I_\omega,
-\]
-and the polynomial identity
+and the polynomial identity $S(\lambda)(\lambda X-G)=I_\omega$,
 
-\[
-S(\lambda)(\lambda X-G)=I_\omega,
-\]
 which is linear in the coefficients $S_j$. The rank conditions $UX=I_\omega$ and $BV=I_\omega$ are polynomial equations; $BV=I_\omega$ makes $B$ full row rank, hence
 
 \[
