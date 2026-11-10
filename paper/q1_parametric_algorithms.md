@@ -688,6 +688,31 @@ where \(N\) is the number of real variables, \(s\) the number of polynomials,
 The exponential factor depends only on \(N\); the coefficient-length
 contribution is polynomial in \(\log B\).
 
+**Coefficient-size lemma.** Let the input entries have bit length at most
+\(\mathcal L\), and let \(n\le\mathcal L\). Then:
+
+1. the kernel basis \(N\), the matrix \(D\), and the entries of
+   \(H,H_A,G_H,G_S\) have bit length \(\operatorname{poly}(n,\mathcal L)\);
+2. every maximal minor \(f_i\) of \(P(\lambda)=\lambda H-H_A\), and every
+   coefficient of \(f_i\), has bit length \(\operatorname{poly}(n,\mathcal L)\);
+3. the entries of \(B^{\mathsf T}B\) and of \(e_j(G_H),e_j(G_S)\) for
+   \(j\le\kappa_{\rm obs}+1\) have bit length
+   \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+
+*Proof.* Gaussian elimination on \([C;CA]\) writes \(N\) as ratios of minors
+of the input; Cramer's rule and Hadamard's bound give
+\(\operatorname{poly}(n,\mathcal L)\) bits. The same applies to \(D\).
+Each entry of \(H=LN\) is a sum of \(n\) products, and each Gram entry is a
+sum of \(q\) such products, so the bit length remains
+\(\operatorname{poly}(n,\mathcal L)\). A maximal minor of \(P\) is a
+determinant of an \(\omega\times\omega\) matrix whose entries are linear in
+the entries of \(H,H_A\); Hadamard's bound gives
+\(\operatorname{poly}(n,\mathcal L)\) bits for each coefficient. The matrix
+\(B^{\mathsf T}B\) has at most \(2^{\kappa_{\rm obs}}\) determinant terms,
+and \(e_j\) has at most \(k^{j}\le\kappa_{\rm obs}^{\kappa_{\rm obs}}\)
+terms; summing gives \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+\(\square\)
+
 #### Fixed \(q\)
 
 For fixed \(q\), the algorithm enumerates at most \((q+1)k^q\) pivot charts.
