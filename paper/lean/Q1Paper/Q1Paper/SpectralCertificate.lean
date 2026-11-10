@@ -30,6 +30,22 @@ theorem bezout_of_gcd_eq_one (f g : K[X]) (h : EuclideanDomain.gcd f g = 1) :
             mul_comm (EuclideanDomain.gcdB f g) g]
     _ = 1 := hh.symm
 
+
+/-- A finite sum of real squares vanishes exactly when the vector is zero.
+This is the positivity input behind the Gram/PSD rank criteria. -/
+theorem sum_sq_eq_zero_iff {ι : Type*} [Fintype ι] (v : ι → ℝ) :
+    (∑ i, v i * v i = 0) ↔ v = 0 := by
+  constructor
+  · intro h
+    funext i
+    have hnonneg : ∀ i, 0 ≤ v i * v i := fun i => mul_self_nonneg (v i)
+    have hzero : v i * v i = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hnonneg j)).mp h i (Finset.mem_univ i)
+    exact mul_self_eq_zero.mp hzero
+  · rintro rfl
+    simp
+
+
 end Q1Paper
 
 end

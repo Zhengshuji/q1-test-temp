@@ -449,7 +449,7 @@ Lean declarations currently covering the algebraic kernel:
 - `Q1Paper.ker_compressed_iff` (Lemma A compression criterion);
 - `Q1Paper.mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` (Lemma B free-pair space);
 - `Q1Paper.exists_solution_iff_span_le_range`, `exists_solution_iff_range_eq_sup_span` (Lemma C consistency);
-- `Q1Paper.bezout_of_gcd_eq_one` (Lemma D Bezout core);
+- `Q1Paper.bezout_of_gcd_eq_one`, `Q1Paper.sum_sq_eq_zero_iff` (Lemma D Bezout/positivity core);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`

@@ -43,6 +43,7 @@ Status values:
 | `Q1Paper.exists_solution_iff_span_le_range` | consistency via span containment | allowed only |
 | `Q1Paper.exists_solution_iff_range_eq_sup_span` | consistency via range equality | allowed only |
 | `Q1Paper.bezout_of_gcd_eq_one` | two-polynomial Bezout | allowed only |
+| `Q1Paper.sum_sq_eq_zero_iff` | real sum of squares | allowed only |
 | `b24_factor` | quotient factorization | allowed only |
 | `b24_factor_unique` | uniqueness of the quotient factor | allowed only |
 | `KappaObs.kappaObs_eq_row_count` | effective dimension | allowed only |

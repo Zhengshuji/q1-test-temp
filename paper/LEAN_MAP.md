@@ -22,6 +22,7 @@
 | Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
 | Lemma D (two-polynomial Bezout) | `Q1Paper.bezout_of_gcd_eq_one` | `SpectralCertificate.lean` | Lean | literal for Euclidean gcd one |
+| Lemma D (Gram positivity) | `Q1Paper.sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | Lean | literal |
 
 Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from `MyProof`):
 
