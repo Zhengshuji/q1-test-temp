@@ -1,0 +1,42 @@
+# Lean 形式化路线（按专家回复 87 号文档整理）
+
+> 来源：`workspace/for_expert/archive/87_lean_coverage-reply.md`（专家对五个缺口的逐条评估）。
+> 本文只记录**可执行的顺序与接口**，不重复论证。
+
+## 结论摘要
+
+专家的判断：现有四个抽象核是实质贡献，但主定理尚未 kernel-checked。推荐**不要**追求"全部形式化"，
+而是把证明链上最容易藏错的三座代数桥先做掉，把编码规模与系数增长留在论文里做可审计的外部论证。
+
+## 顺序（依赖驱动）
+
+| 步 | 内容 | 依赖 | 预计 |
+|---|---|---|---|
+| 0 | **矩阵压缩恒等式 $(\ast)$**：$\operatorname{rank}[J;M]=\operatorname{rank}J+\operatorname{rank}(MN_J)$，两个版本（抽象线性映射 / 矩阵+核基） | 无（现有 `ker_compressed_iff` 可直接对接） | 短 |
+| 1 | **G2**：$s$ 个多项式的有界次数 Bézout。**不要**对 gcd 归纳（次数会膨胀）；走"两个一般线性组合：$F=\sum a_if_i$ 取非零，$G=\sum b_if_i$ 避开 $F$ 的有限根集（有限个真超平面覆盖不了 $K^s$），再用两多项式 Bézout，$g_i=Ua_i+Vb_i$，$\deg g_i<\omega$" | 已形式化的 `bezout_of_gcd_eq_one` | 中 |
+| 2 | **G3a**：矩形左逆。**不要**定义 `RectangularAdjugate`；令 $Q_I=E_IQ$、$S_I=\operatorname{adj}(Q_I)E_I$，用方阵 `Matrix.adjugate_mul` 推 $S_IQ=f_II_\omega$，再乘 Bézout 系数合并 | 第 1 步 | 中 |
+| 3 | **G3b**：多项式左逆 ↔ 系数线性系统 $(\ast\ast)$，双向；$\omega=1$ 单独处理（无中间方程）；实系数由复解取实部 | 第 2 步 | 中 |
+| 4 | **G1**：矩形 Cauchy–Binet。先移植外部 Lean 4.30 成果 `ClassicalGaps.cauchy_binet_det`（据称未进 Mathlib），核对许可证与 Lean 4.35 兼容性；走 Leibniz 展开路线（4 个子引理：展开、非单射项相消、按像集分组、合并） | 独立 | 中 |
+| 5 | **G5**：固定 $(\omega,J)$ 分支的正确性定理；再证整个公式多项式大小 | 第 4 步（Gram 引理） | 中高 |
+| — | **G4**：**不形式化**。论文里做 Cramer/Hadamard 的显式审计（清分母、Hadamard 界、项数的对数） | — | 低 |
+
+## 接口约定（专家给的具体建议）
+
+- 矩阵级与抽象级**成对**给出：`rank_stack_eq_rank_add_rank_restriction`（子空间版）与
+  `rank_vstack_eq_rank_add_rank_mul_kernelBasis`（矩阵版）。
+- "存在系数避开有限个真超平面"抽象成**线性代数引理**（无限域上有限个非零线性泛函不能覆盖全空间），
+  不要写成多项式专用。
+- 次数约束用 `natDegree`（零多项式的次数约定要单独处理）；$\omega=0$ 的常数情形单独成引理。
+- 代数闭域上做互素/Bézout，实系数结果由"复解取实部"回到 $\mathbb R$，不要混为一谈。
+- $(\ast)$ 的优先级高于 G1：它是把现有抽象 Lean 结果与论文矩阵表述连起来的必要一环。
+
+## 与论文的接口
+
+论文 §IX 的证据表当前写 `Lean core`；完成第 0–3 步后可升级为
+"Lemma 1（矩阵形式）、Lemma 4、Lemma 5、Proposition 1 的 Lean"，但**不要**写成主定理已 kernel-checked。
+
+## 相关文件
+
+- 提问：`workspace/for_expert/archive/87_lean_coverage.md`
+- 回复：`workspace/for_expert/archive/87_lean_coverage-reply.md`
+- Lean 源码：`paper/lean/Q1Paper/`（镜像）、WSL `~/WorkSpace/lean4/Q1Paper`

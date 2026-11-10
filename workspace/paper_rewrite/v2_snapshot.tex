@@ -796,7 +796,16 @@ The Kronecker form is not used by the algorithm. The reading recorded in Section
 \begin{thm}[3] For every fixed $q$, $\mathrm{DEC}(q)\in\exists\mathbb R$. Consequently the threshold problem $\mathrm{MINDEC}(Q)$ is in $\exists\mathbb R$ for every $Q$.
 
 \end{thm}
-\emph{Proof.} By Appendix~\ref{app:encoding}: the encoding is a finite disjunction over $\omega=0,\dots,\min(q,k)$, each branch a polynomial-size system with the data constraints \eqref{eq:B1}--\eqref{eq:B2}, and its solutions correspond exactly to feasible $L$. For $\mathrm{MINDEC}(Q)$ take the finite disjunction over $q=r_0,\dots,Q$. $\square$
+\emph{Proof.} Appendix~\ref{app:encoding} constructs, for each
+$\omega=0,\dots,\min(q,k)$, an existential formula $\Phi_\omega$ with
+$O(q\omega+\omega k+\omega q+(2\omega-1)\omega q)=O(n^3)$ real variables and $O(n^3)$
+equations of degree at most two, and with no enumeration of column sets. The disjunction
+$\bigvee_\omega\Phi_\omega$ therefore has $O(k)$ branches of polynomial size, is built in
+polynomial time from the input, and its solutions correspond exactly to feasible $L$; this
+is a polynomial-time reduction to the existential theory of the reals, so
+$\mathrm{DEC}(q)\in\exists\mathbb R$. Decidability of the target theory is a separate
+classical result and is not used here. For $\mathrm{MINDEC}(Q)$ take the finite disjunction
+over $q=r_0,\dots,Q$. $\square$
 
 \begin{cor}[2] For every $r\ge0$, the decision time in the bit model satisfies $T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}$.
 \end{cor}

@@ -1,4 +1,4 @@
-# trash/ — 回收站
+﻿# trash/ — 回收站
 
 > **规则**：本项目的原则是"**不删除**"。任何看起来没用的文件，先移到 `trash/`，保留原文件名与一个说明；确认无人引用后再由人手动清理。
 > 移动而不是删除，所以 `trash/` 里的东西随时可以拿回去。
@@ -7,6 +7,7 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-11 | `88_genre_and_proof_detail-副本.md` | `workspace/for_expert/` | 写入 88 号文档时系统生成的同名副本，与 88 完全相同 |
 | 2026-11-11 | `87_lean_coverage-副本.md` | `workspace/for_expert/` | 移动 87 号文档到 archive 时系统生成的副本，内容与 archive/87_lean_coverage.md 相同 |
 | 2026-11-10 | `v2_test.bak.tex` | `paper/` | v2 行间→嵌入第一轮前的临时备份（内容与 paper_rewrite/v2_snapshot.tex 的前一版相同） |
 | 2026-11-10 | `q1_parametric_algorithms.tex.20261110_210555.bak` | `paper/q1_parametric_algorithms.tex` | 改为 IEEE 罗马数字节号、修表格 caption、改写摘要与措辞前的备份 |
