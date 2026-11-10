@@ -32,6 +32,22 @@ FPT in the bit model. The paper should cite the exact theorem before freezing.
 
 Conclusion: \(\mathcal L^{O(q^2)}\), conditional on the stated Renegar form.
 
+### Fixed-\(q\) count reconciliation
+
+- Pivot charts: \(\binom{k}{\omega}\le k^q\le n^q\).
+- Variables: \(X\) has \(q\omega\), \(G\) has \(q\omega\), and the
+  certificate has \(2\omega\); total \(2q\omega+2\omega\le2q^2+2q\).
+- Free-row equations: at most \(r(2k-d_0)\le2qk\) scalar equations before
+  eliminating the unknown entries of \(B\).
+- Rank consistency: \(M\) has \(O(k)\) rows and
+  \(\omega(k-\omega)\le qk\) columns; the disjunction has \(O(k)\) branches.
+- Gram/rank constraints: entries degree \(\le4\), \(e_t\) degree \(4t\),
+  \(t\le q\).
+- Monomials: \(k^{O(q^2)}=n^{O(q^2)}\).
+
+The count is structural; the exact constants in the monomial bound are not
+claimed.
+
 ## Fixed \(\kappa_{\rm obs}\)
 
 Assume \(r\ge1\), so \(k\le d_0\le\kappa_{\rm obs}\) (Lean:
