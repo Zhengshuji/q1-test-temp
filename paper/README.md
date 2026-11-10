@@ -11,6 +11,7 @@ the paper prose and the remaining Lean modules are being written.
 | `CLAIMS.md` | claim ledger: 6 lemmas + 4 theorems, status and dependencies |
 | `LEAN_MAP.md` | paper statement ↔ Lean declaration map, with coverage gaps |
 | `verification_log.md` | exact scripts and Lean build/axiom outputs |
+| `COMPLEXITY_AUDIT.md` | structural audit of the fixed-\(q\) and FPT bounds; Renegar dependence |
 | `lean/Q1Paper/` | mirror of the WSL Lean project |
 
 ## Lean project

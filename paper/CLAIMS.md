@@ -16,8 +16,8 @@ Status values:
 | B | Free-row parametrization: \(\mathcal T=\operatorname{row}[N\ AN]\), \(d_0\), \(\kappa_{\rm obs}=rd_0\), \(k\le d_0\le\kappa_{\rm obs}\) | In progress | `FreeRows.lean` (planned); paper §5 |
 | C | Rank factorization and consistency: \(H=XB\), \(B_J=I\), \(G=FX\), \(H_A=GB\), \(Mb=c\), rectangular rank consistency, spectral reduction | In progress | `RankConsistency.lean` (planned); paper §6 |
 | D | Spectral certificate: Bezout degree bound, \(2\omega\)-Gram certificate, shifted index, Cauchy–Binet | Paper (Bezout/degree); Lean core | `SpectralCertificate.lean`; paper §6/Appendix A.4 |
-| E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | In progress | paper §8; `FixedOrder.lean` (planned) |
-| F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | In progress | paper §9; `FPT.lean` (planned) |
+| E | Fixed-order reduction and \(\mathcal L^{O(q^2)}\) theorem | Paper (conditional on Renegar `poly(B)`) | paper §8/A.5; `FixedOrder.lean`; `COMPLEXITY_AUDIT.md` |
+| F | Fixed-\(\kappa_{\rm obs}\) reduction, \(r=0\) left-inverse branch, FPT theorem | Paper (conditional on Renegar `poly(B)`) | paper §9/A.5; `FPT.lean`; `COMPLEXITY_AUDIT.md` |
 
 ## Theorems
 

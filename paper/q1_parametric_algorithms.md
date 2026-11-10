@@ -603,7 +603,9 @@ length \(\mathcal L\), and \(n,p,q\le n\le\mathcal L\). Renegar's
 real-feasibility bound is singly exponential in the number \(N\) of variables
 and polynomial in the number of polynomials, their degree \(D\), and their
 coefficient bit length \(B\); we write it schematically as
-\((sD)^{O(N)}\operatorname{poly}(B)\).
+\((sD)^{O(N)}\operatorname{poly}(B)\). The `poly(B)` dependence is the form
+needed below; `paper/COMPLEXITY_AUDIT.md` records this as the point to check
+against the exact published statement.
 
 #### Fixed \(q\)
 
