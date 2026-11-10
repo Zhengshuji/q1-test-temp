@@ -35,6 +35,7 @@ Current status:
 - toolchain `leanprover/lean4:v4.35.0`;
 - Mathlib path dependency on the prebuilt copy;
 - `Q1Paper/Basic.lean` compiles;
+- `Q1Paper/Legacy/` reuses `KappaObs` and the B.24 quotient-factor lemmas, rebuilt inside the new project;
 - axiom audit: `propext`, `Classical.choice`, `Quot.sound` only.
 
 ## Scope

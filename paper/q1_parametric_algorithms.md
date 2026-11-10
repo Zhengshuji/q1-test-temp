@@ -431,3 +431,13 @@ membership proof.
 ## Appendix C. Verification record
 
 See `paper/verification_log.md`.
+
+Lean declarations currently covering the algebraic kernel:
+
+- `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
+  `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
+- `b24_factor`, `b24_factor_unique`
+  (reused B.24 quotient-factor lemmas, rebuilt in the new project);
+- `KappaObs.kappaObs_eq_row_count` (reused effective-dimension lemma).
+
+The complexity/QE steps are not Lean-formalized; see `LEAN_MAP.md`.
