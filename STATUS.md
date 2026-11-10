@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（**定稿·送审版**：三定理 + 两推论，Theorem 1 固定 $q$、Theorem 2 固定 $\kappa_{\rm obs}$、Theorem 3 $\exists\mathbb R$；84/85/318/319 四轮修补；八条冻结检查全部闭合，M2）。随论文的**残余风险说明**见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)；到 M3 只差一次专家独立复核。冻结清单见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（**第二稿·已按 referee report 修订**：三定理 + 两推论；86 号报告修掉两处硬错误、术语 $q1$/DEC 分开、补 §6.3 算法与 §7 记账表）。随论文的**残余风险说明**见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。当前 [86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 的裁决是 major revision，修订后待复查；剩余开放项是参数最优性（研究线）。
 
 ---
 

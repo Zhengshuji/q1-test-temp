@@ -5,6 +5,21 @@ feasibility*. It records, claim by claim, where the author is least confident, s
 reader can spend attention where it matters. It is not part of the paper and carries no
 independent claims; the numbering below refers to the paper.
 
+## 0. Status after the referee report
+
+A first referee report was returned on the version that carried this note. Its verdicts
+are folded in here.
+
+| Risk | After review |
+|---|---|
+| 2.1 parameter | \(\kappa_{\rm obs}\) **is** the exact dimension of the free-pair space (natural); **optimality still open** — the three quotient levels of §10.2 are the research line |
+| 2.2 compression | identity is **classical** (exterior-power Gram); the contribution is the compression, and §6.3 now says so |
+| 2.3 fixed-order constants | count confirmed; construction cost now tabulated in §7; coefficient-size constants still paper-level |
+| 2.4 \(r=0\) degree bound | **confirmed correct** for rectangular pencils; general \(d\) form added |
+| 2.5 encoding | **both directions checked** by the referee; presentation split into soundness/completeness |
+| 2.6 Renegar step | acknowledged as needing a fuller account (strict inequalities, disjunctions, bit growth); partly addressed, still the weakest presentation |
+| — | two hard errors found by the referee (the \(\operatorname{diag}(1,1+\lambda)\) example and the \((GU)_iB\) dimension) are fixed in the current version |
+
 ## 1. What the paper claims, and what it does not
 
 | Item | Statement | Status in the paper |

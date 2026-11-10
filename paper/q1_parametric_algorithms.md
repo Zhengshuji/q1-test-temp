@@ -28,7 +28,8 @@ the problem is fixed-parameter tractable, with bound
 polynomial time by a finite rational linear system, so the FPT statement has no
 unhandled parameter value.
 We also record
-\(q1\in\exists\mathbb R\) and the combined bound
+\(\mathrm{DEC}(q)\in\exists\mathbb R\) (hence \(\mathrm{MINDEC}(Q)\in\exists\mathbb R\),
+see §2.1) and the combined bound
 \[
 T\le \min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
@@ -89,7 +90,8 @@ not settle it; it identifies two structural parameters under which the problem i
    polynomial-left-inverse degree bound \(\deg S\le2\omega-2\). This gives a
    deterministic exact \(\operatorname{poly}(q,\omega)\) algorithm, with an explicit
    witness, and removes the only parameter value not covered by item 3.
-5. **Real-algebraic upper bound and combination.** We record \(q1\in\exists\mathbb R\)
+5. **Real-algebraic upper bound and combination.** We record
+   \(\mathrm{DEC}(q)\in\exists\mathbb R\) (hence \(\mathrm{MINDEC}(Q)\in\exists\mathbb R\))
    and the combined bound of Theorems 1 and 2 (Corollary 4).
 
 The two algorithms control different sources of complexity:
@@ -163,6 +165,16 @@ complexity \(q1\) is the complexity of \(\mathrm{OPT}\). We do not use
 monotonicity of \(\mathrm{DEC}(q)\) in \(q\), and we do not claim that
 \(\mathrm{OPT}\) and \(\mathrm{FIND}\) have the same complexity.
 
+All complexity statements below refer to the *decision* problem. Membership in
+\(\exists\mathbb R\) is proved for \(\mathrm{DEC}(q)\) at each fixed \(q\), and
+therefore for the threshold problem
+\[
+\mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{Q}\mathrm{DEC}(q)
+\]
+(a finite disjunction, so the encoding size is additive). Statements of the form
+"\(q1\in\exists\mathbb R\)" are to be read in this sense; \(\mathrm{OPT}\) itself
+is a function problem and is not a language in \(\exists\mathbb R\).
+
 ### 2.2 Observer compression
 
 Let
@@ -231,6 +243,30 @@ linear combination of the rows of \(H\); collect the coefficients in \(F\). (iii
 a rectangular pencil to have constant rank \(\omega\): a common root of all maximal minors is
 exactly a \(\lambda\) at which the rank drops. (iv) follows from (iii) at \(\lambda=0\):
 \(\operatorname{rank}H_A=\operatorname{rank}H\).
+
+Both rank statements have the same one-line justification. Put
+\(B_0=[CA;C]\) and let \(N\) be a basis of \(\ker B_0\); then for every matrix \(M\),
+\[
+\operatorname{rank}\begin{bmatrix}M\\B_0\end{bmatrix}
+=\operatorname{rank}B_0+\operatorname{rank}(MN).
+\]
+With \(M=[LA;L]\) this gives
+\((5a)\iff\operatorname{rank}[H_A;H]=\operatorname{rank}H\), and with
+\(M=\lambda L-LA\) it gives
+\[
+(5b)_\lambda\iff\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H .
+\]
+The second identity is what makes the spectral condition a *constant-rank pencil*
+condition rather than a mere row-space inclusion: a rank equality at every
+\(\lambda\), not an inclusion.
+
+*Interpretation.* Under \((5a)\) one has \(H_A=FH\), hence
+\[
+\lambda H-H_A=(\lambda I-F)H .
+\]
+So \((5b)\) reads: at every finite complex \(\lambda\), the map \(\lambda I-F\) destroys
+no direction of \(\operatorname{row}H\). This is the form in which the condition is used
+below.
 
 *Status.* The abstract compression criterion is Lean-verified in `Q1Paper.ker_compressed_iff`
 (`Compression.lean`). The matrix-level pencil/gcd bridge remains paper-level and is part of Appendix A.
@@ -446,6 +482,33 @@ Two consequences are used below.
    =\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
    \]
 
+*Algorithmic reading.* The identity is classical (an exterior-power Gram identity;
+see e.g. [Emiris–Mourrain 1999] for the Bézoutian/elimination background). What the
+algorithm uses is the compression, and it is worth writing the four steps out:
+
+1. for each column set \(J\subseteq[k]\), \(|J|=\omega\), form the \(\omega\times\omega\)
+   pencil \(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\);
+2. compute its bivariate coefficients (degree at most \(\omega\) in each variable);
+3. sum the coefficients over \(J\);
+4. recover \(B^{\mathsf T}B\) from the shifted identity above.
+
+The cost is \(\binom{k}{\omega}\) determinants of order \(\omega\); the
+\(\binom q\omega\binom k\omega\) minors of \(P\) are never formed, and no hidden
+enumeration replaces them. In particular this is what keeps the certificate matrix
+parameter-sized when \(q\) is large and \(k\) is bounded.
+
+| Classical tool | Role in this paper |
+|---|---|
+| Cauchy–Binet | produces the Gram-kernel identity |
+| compound matrices | explain the maximal-minor structure |
+| Bézout identities | convert spectral feasibility into a finite certificate |
+| polynomial-matrix left inverses | certificate existence and the degree bound |
+| Renegar's bound | the bit-complexity bound |
+
+None of these is new. The claim of the paper is that their combination gives an
+effective parameterized reduction; the compression itself, not Cauchy–Binet, is
+what is specific here.
+
 ## 7. Theorem 1: fixed observer order
 
 **Theorem 1.** For every fixed \(q\), \(q1\) is decidable in deterministic polynomial
@@ -462,13 +525,13 @@ constraints:
 
 1. \(X\in\mathbb R^{q\times\omega}\), \(G\in\mathbb R^{q\times\omega}\),
    \(x\in\mathbb R^{2\omega}\);
-2. \(e_\omega(X^{\mathsf T}X)>0\) (equivalently \(UX=I_\omega\) for an
-   auxiliary \(U\));
+2. \(e_\omega(X^{\mathsf T}X)>0\) (the left inverse \(U\) used in the proof below is
+   not quantified);
 3. the rank-consistency formula of Lemma C for the parametric system
    \(M(X,G)b=c(X,G)\), with \(B_{:,J}=I_\omega\);
 4. the fixed-row equations \(X_iB=h_i^0\), \(G_iB=g_i^0\) for \(i\le r_0\);
 5. the free-row equations
-   \(D[(X_iB)^{\mathsf T};((GU)_iB)^{\mathsf T}]=0\);
+   \(D[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0\);
 6. the spectral certificate \(B^{\mathsf T}Bx=e_0\), where \(B\) is built
    from the maximal minors of \(\lambda X-G\).
 
@@ -487,10 +550,11 @@ Conversely, suppose \(\Phi_{\omega,J}\) is true. Rank consistency gives
 equations identify the first \(r_0\) rows with \(L_0N,L_0AN\); the free-row
 equations put each remaining row pair in \(\mathcal T\), so each has a
 preimage \(r_i\) with \((H_i,(H_A)_i)=r_i[N\ AN]\). Let \(L=[L_0;R]\). Then
-\(H=LN\), \(H_A=LAN\). Since \(G=GU X\) and \(UX=I\), \(H_A=GB=GU XB=FH\)
-with \(F=GU\), so Lemma A gives \((5a)\). The spectral certificate and
-Lemma D give \((5b)\). Thus the formula is equivalent to the existence of a
-feasible \(L\).
+\(H=LN\), \(H_A=LAN\). Choose any left inverse \(U\) of \(X\) (it exists because
+\(e_\omega(X^{\mathsf T}X)>0\)); then \(G=(GU)X\), so
+\(H_A=GB=(GU)XB=FH\) with \(F=GU\), and Lemma A gives \((5a)\). The spectral
+certificate and Lemma D give \((5b)\). Thus the formula is equivalent to the
+existence of a feasible \(L\).
 
 *Complexity.* There are at most \((q+1)k^q\) charts. In one chart the quantified
 variables are the entries of \(X\), \(G\) and \(x\), so
@@ -510,6 +574,23 @@ Appendix A.5. Renegar's Part II bound
 \]
 because \(q\) is fixed; the chart factor \((q+1)k^q\le\mathcal L^{O(q)}\) is
 absorbed. The degenerate cases are listed in §7.1.
+
+The quantities entering the bound are collected here.
+
+| Quantity | Bound |
+|---|---|
+| real variables \(N\) | \(2q\omega+2\omega\le2q^2+2q\) |
+| pivot charts | \((q+1)k^q\) |
+| rank-consistency branches \(t\) | \(O(k)\), one per possible rank |
+| number of sign conditions \(s\) | \(O(k^2)\) |
+| maximum degree \(D\) | \(O(k)\) |
+| coefficient bit length \(B\) | \(\operatorname{poly}(n,\mathcal L)\) |
+| construction size | \(k^{O(q^2)}\operatorname{poly}(\mathcal L)\) |
+
+For fixed \(q\) the exponent \(O(q^2)\) is a constant, so the construction size is
+\(\mathcal L^{O(q^2)}\) and Renegar's bound gives the same order. The rank index
+\(t\) is a discrete branch, not a degree: it is counted in \(s\), not folded into
+\(D\).
 
 ### 7.1 Degenerate cases
 
@@ -561,7 +642,8 @@ B^{\mathsf T}Bx=e_0
 \]
 of Lemma D, where \(B\) is built from the maximal minors of
 \(P(\lambda)=\lambda H(t)-H_A(t)\) and \(B^{\mathsf T}B\) is computed from
-\(K(\lambda,\mu)\) by Cauchy–Binet.
+\(K(\lambda,\mu)\) by Cauchy–Binet. The branch \(\omega=0\) is the one of §7.1:
+there \(H=0\) and \((5b)\) is \(H_A=0\); Lemma D is not applied at \(\omega=0\).
 
 If a feasible \(L=[L_0;R]\) exists, let \(t\) be the coordinates of its free
 rows. Then \(H=LN\), \(H_A=LAN\); the Gram conditions encode \((5a)\)
@@ -676,6 +758,17 @@ The algorithm never forms this sum: it searches for the coefficients of \(S\)
 directly in (R0), whose size is polynomial. This is the step that turns a
 certificate-size statement into a decision algorithm.
 
+*Remark on higher degree.* The same argument applies to pencils of degree \(d\):
+if the entries of \(Q\) have degree at most \(d\), then every maximal minor has
+degree at most \(d\omega\), Bézout gives multipliers with \(\deg g_I<d\omega\),
+and the adjugate contributes at most \(d(\omega-1)\). Hence
+\[
+\deg S\le 2d\omega-d-1,
+\]
+which is \(2\omega-2\) for \(d=1\). The case \(d=1\) is the only one used in this
+paper; the general bound may be useful if the observer model is extended.
+(For \(d=0\) the pencil is constant and the statement is the obvious rank test.)
+
 **Proposition 3c (zero-free-row case).** Let \(r=0\), so \(L=L_0\). Feasibility
 of \((5a)\wedge(5b)\) is decidable in \(\operatorname{poly}(n,\mathcal L)\) bit
 operations.
@@ -713,12 +806,15 @@ finite complex value if and only if its Kronecker form (in the sense of
 elementary-divisor block. Left singular blocks and
 *infinite* regular elementary divisors are permitted: they do not produce a rank
 drop at any finite \(\lambda\). For instance \(Q(\lambda)=1\) has an infinite
-elementary divisor of size one and satisfies the condition, and so does
-\(Q(\lambda)=\operatorname{diag}(1,1+\lambda)\). Equivalently, in the language of
-Appendix B, the condition is that the ideal generated by the maximal minors is
-the unit ideal; only the *finite* spectrum is constrained. (An earlier draft of
-this section asserted that all regular blocks must be absent. That is too strong:
-it would exclude the two examples above.)
+elementary divisor of size one and satisfies the condition; so does
+\(Q(\lambda)=I_2\), and so does the nonconstant pencil
+\(Q(\lambda)=\begin{bmatrix}1&\lambda\\0&1\end{bmatrix}\), whose determinant is
+the constant \(1\). Equivalently, in the language of Appendix B, the condition is
+that the ideal generated by the maximal minors is the unit ideal; only the
+*finite* spectrum is constrained. (An earlier draft of this section asserted that
+all regular blocks must be absent. That is too strong: it would exclude these
+examples; an earlier version also listed \(\operatorname{diag}(1,1+\lambda)\),
+which is wrong, since its determinant \(1+\lambda\) vanishes at \(\lambda=-1\).)
 
 *Witness.* If (R0) is consistent, exact elimination returns
 \(S_0,\dots,S_{2\omega-2}\), hence an explicit polynomial left inverse
@@ -732,11 +828,15 @@ statement are paper-level; see Appendix C for the exact checks.
 
 ## 9. Theorem 3 and the combined bound
 
-**Theorem 3.** \(q1\in\exists\mathbb R\).
+**Theorem 3.** For every fixed \(q\), \(\mathrm{DEC}(q)\in\exists\mathbb R\).
+Consequently the threshold problem \(\mathrm{MINDEC}(Q)\) is in
+\(\exists\mathbb R\) for every \(Q\).
 
 *Proof.* By Appendix B: the encoding is a finite disjunction over
 \(\omega=0,\dots,\min(q,k)\), each branch a polynomial-size system with the data
 constraints (B.1)–(B.2), and its solutions correspond exactly to feasible \(L\).
+For \(\mathrm{MINDEC}(Q)\) take the finite disjunction over
+\(q=r_0,\dots,Q\). \(\square\)
 
 **Corollary 4 (combined bound).** For every \(r\ge0\), the decision time in the bit
 model satisfies
@@ -796,9 +896,27 @@ whose dimension is the number \(rd_0\) of free real coordinates. Two remarks.
    \(\operatorname{poly}(\mathcal L)\) time with no \(n\)-dependence in the exponent
    (checked for \(n=4,\dots,8\) by `c319`).
 
-Whether \(\kappa_{\rm obs}\) is optimal is open. One may hope to quotient \([N\ AN]\) by
-directions that are invisible to the spectral condition; no lower bound on any
-parameter is known. This is the most natural next question about the bound.
+Whether \(\kappa_{\rm obs}\) is optimal is open, and three levels of further reduction
+are worth separating.
+
+1. *The kernel quotient.* \(d_0=\dim\operatorname{im}\Phi\) with
+   \(\Phi(v)=(vN,vAN)\) is already the *exact* dimension of the free-pair space, so no
+   further reduction is possible at this level.
+2. *Observer-row transformations.* The conditions depend on row spaces, hence are
+   invariant under row operations of \(L\). Those preserving \(L_0\) are block
+   lower-triangular, \(T=\begin{bmatrix}I_{r_0}&0\\ U&S\end{bmatrix}\) with \(\det S\ne0\);
+   the free coordinates may therefore contain redundant presentations of the same
+   observer subspace. A quotient by this symmetry could lower the parameter.
+3. *Spectral invisibility.* One may hope to divide by directions that change neither the
+   rank condition nor the finite spectrum. Such a quotient must preserve the interaction
+   between \(H\) and \(H_A\), not only \(\operatorname{rank}H\); a quotient preserving
+   \((5a)\) but changing the spectrum would be invalid.
+
+The cheapest first step is not a spectral quotient but a refined affine-dimension count:
+some free-row directions may already be constrained by the fixed rows \(L_0\), and the
+effective rank of the free-row map after imposing the fixed-row equations could be
+strictly smaller than \(rd_0\). This is the first thing to try; the existence of a
+spectral quotient, and the optimality of \(\kappa_{\rm obs}\), are open.
 
 ## References
 
@@ -1231,19 +1349,29 @@ where \(D\) is a rational matrix with \(\ker D=\mathcal T\). Both are
 polynomial (in fact bilinear) equations. They are not optional: without
 (B.1)–(B.2) the encoding would accept arbitrary pairs \((H,H_A)\).
 
-*Correctness of the encoding.* Suppose the system has a solution. Set
-\(L\) with first \(r_0\) rows \(L_0\) and, for each \(i>r_0\), a preimage
-\(r_i\) with \((X_iB,G_iB)=r_i[N\ AN]\), which exists by (B.2). Then
-\(H=LN\), \(H_A=LAN\) by (B.1)–(B.2), \((5a)\) follows from
-\(H_A=GB=(GU)XB\), and \((5b)\) from
-\(\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}(\lambda X-G)=\omega\)
-for all \(\lambda\). Conversely, a feasible \(L\) supplies \(X,B,U,V\) from a
-rank factorization \(H=XB\) with \(B_{:,J}=I_\omega\), \(G=FX\) with
-\(H_A=FH\) (Lemma A), and \(S\) from the left-inverse construction; then
-(B.1)–(B.2) hold by construction.
+The correctness splits into two independent statements.
+
+*Soundness.* Suppose the system has a solution. Set \(L\) with first \(r_0\) rows
+\(L_0\) and, for each \(i>r_0\), a preimage \(r_i\) with
+\((X_iB,G_iB)=r_i[N\ AN]\), which exists by (B.2). Then \(H=LN\),
+\(H_A=LAN\) by (B.1)–(B.2); \((5a)\) follows from \(H_A=GB=(GU)XB\); and \((5b)\)
+from \(\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}(\lambda X-G)=\omega\)
+for all \(\lambda\), which uses \(BV=I_\omega\) (full row rank of \(B\)) and
+\(S(\lambda)(\lambda X-G)=I_\omega\).
+
+*Completeness.* A feasible \(L\) supplies \(X,B,U,V\) from a rank factorization
+\(H=XB\) with \(B_{:,J}=I_\omega\), \(G=FX\) with \(H_A=FH\) (Lemma A), and \(S\)
+from the left-inverse construction of Appendix B; then (B.1)–(B.2) hold by
+construction and the remaining equations are identities.
+
+The two constraints \(UX=I_\omega\) and \(BV=I_\omega\) are not redundant
+bookkeeping: the first produces the factorization \(H_A=FH\), the second makes
+\(\operatorname{rank}((\lambda X-G)B)=\operatorname{rank}(\lambda X-G)\) hold at
+every \(\lambda\).
 
 The \(\omega=0\) case is handled by \(H=H_A=0\), which (B.1) forces when
-\(L_0N=0\) and rejects otherwise. The number of variables is
+\(L_0N=0\) and rejects otherwise; it is a separate algebraic branch, not a
+degree-negative instance of (R0). The number of variables is
 \[
 O(q\omega+\omega k+q\omega+\omega q+k\omega+(2\omega-1)\omega q)
 =O(n^3),
@@ -1251,7 +1379,8 @@ O(q\omega+\omega k+q\omega+\omega q+k\omega+(2\omega-1)\omega q)
 the number of equations is polynomial, and the degrees are bounded by
 \(2\omega-2\le2n\). The disjunction over \(\omega\) has at most \(n+1\)
 branches. Hence the encoding has polynomial size. This proves
-\(q1\in\exists\mathbb R\).
+\(\mathrm{DEC}(q)\in\exists\mathbb R\) for every fixed \(q\), and hence
+\(\mathrm{MINDEC}(Q)\in\exists\mathbb R\).
 
 ## Appendix C. Verification record
 
