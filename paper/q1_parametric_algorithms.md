@@ -111,6 +111,19 @@ complex \(R\), realification doubles the free coordinates and replaces every tra
 by the conjugate transpose; the FPT statement is unchanged because
 \(f(2\kappa_{\rm obs})=\widetilde f(\kappa_{\rm obs})\). \(q\le n\) throughout.
 
+Formally, the decision language is
+\[
+\mathrm{DEC}(q)=\left\{(A,C,L_0,q):
+\exists R\in\mathbb R^{(q-r_0)\times n}\text{ such that }(5a),(5b)\text{ hold}
+\right\}.
+\]
+The optimization problem \(\mathrm{OPT}\) asks for the least \(q\) with
+\((A,C,L_0,q)\in\mathrm{DEC}(q)\); \(\mathrm{FIND}\) asks for a witness \(R\)
+at the optimum. This paper studies \(\mathrm{DEC}(q)\); the minimum-order
+complexity \(q1\) is the complexity of \(\mathrm{OPT}\). We do not use
+monotonicity of \(\mathrm{DEC}(q)\) in \(q\), and we do not claim that
+\(\mathrm{OPT}\) and \(\mathrm{FIND}\) have the same complexity.
+
 ### 2.2 Observer compression
 
 Let
