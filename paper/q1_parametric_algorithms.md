@@ -416,7 +416,8 @@ the full r=0 polynomial test and the bit-complexity bound are paper-level.
 \(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
 See Appendix B.
 
-**Theorem 4.** The decision time satisfies
+**Theorem 4 (real-RAM; bit model under Corollary 3b).** The decision time
+satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
