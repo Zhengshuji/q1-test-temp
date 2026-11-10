@@ -29,107 +29,151 @@ functional observer; minimum order; parameterized complexity; real algebraic geo
 \end{IEEEkeywords}
 
 \section{Introduction}\label{sec:intro}
-\subsection{The problem}\label{sec:problem}
-Let $A\in\mathbb R^{n\times n}$, $C\in\mathbb R^{p\times n}$, and $L_0\in\mathbb R^{r_0\times n}$ be given. For an integer $q\ge r_0$, let
 
-\[
-L=\begin{bmatrix}L_0\\ R\end{bmatrix}\in\mathbb R^{q\times n}
-\]
-and impose
+Estimating a linear function of the state, rather than the whole state, is often what a
+control loop actually needs. Functional observers do exactly this, and their appeal is
+quantitative: the order of a functional observer can be far below the order of a
+Luenberger observer for the same system, because only the directions that the functional
+sees have to be estimated. The design question is therefore an order question: given the
+system and the functionals to be estimated, what is the smallest number of observer rows
+for which a functional observer exists?
 
-\begin{equation}
-\tag{5a}\label{eq:5a}
+For a linear system with measured output, Fernando, Trinh and Jennings \cite{fer10}
+reduced that question to two rank conditions on the observer matrix. Writing the observer
+rows as a block $L$ that contains the given functional rows $L_0$, the conditions are a
+rank equality for the algebraic part and a rank equality for every complex value of the
+spectral variable. They characterize the feasible rows for a prescribed order, but they do
+not address the cost of deciding whether such rows exist.
+
+The characterization itself has since been completed. A unified algebraic framework is
+given in \cite{dar25}. The two recent works \cite{fer26a,fer26b} determine, order by order,
+which orders are attainable: \cite{fer26a} identifies through functional observability
+indices the minimum dimension permitted by the algebraic condition, the complete family of
+augmentations attaining it, and necessary and sufficient spectral conditions for that
+dimension to be optimal, while \cite{fer26b} characterizes the interval between that
+minimum and the endpoint set by functional observability, using a nullspace representation
+of the algebraic condition and a matrix-pencil form of the spectral one. Neither work
+states a decision procedure with a running-time or bit-complexity bound, and the per-order
+conditions are existential statements over a chart and a parameter. The complexity of
+deciding feasibility at a prescribed order is therefore left open by the characterization
+literature. This paper takes the conditions as given and studies that complexity.
+
+Adjacent design problems are known to be hard, which makes the question natural but does
+not answer it. Choosing a minimal set of sensors that renders a system functionally
+observable, or structurally functionally observable, is NP-hard \cite{zha25}, and
+constrained sensor-placement variants are NP-complete \cite{dey21}. Static output feedback
+with a spectral predicate is NP-hard \cite{lof26,bar26} and, in its real feasibility form,
+$\exists\mathbb R$-complete \cite{liu26}; affine rank minimization is
+$\exists\mathbb R$-complete already at low rank \cite{maj26}. None of these results
+transfers. In sensor placement the quantified object is a subset of the rows of the output
+matrix, so the output matrix is itself a design variable, whereas here it is fixed and the
+design variable is the set of observer rows; the predicates also differ, a condition on the
+spectral abscissa of a closed loop against a constant-rank condition that has to hold for
+every complex value of the spectral variable. A reduction would moreover have to preserve
+the single block of free rows that occurs in both conditions, together with the common
+origin of the compressed matrices, whereas rank-constrained formulations leave every entry
+of the constrained matrix free.
+
+The approach of this paper is to make the decision problem finite-dimensional. Restricting
+row functionals to the common kernel of the output matrix and its product with the system
+matrix removes exactly the directions that those two matrices already account for, and
+turns the two conditions into a row-space inclusion and into the constant rank of a
+pencil. Every free observer row is then determined by its coordinates in the space of
+attainable row pairs, whose dimension is the effective dimension
+$\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$ of the free data, with $r$ the number of
+free rows and $N$ a basis of the common kernel. Two consequences are developed. First, the
+spectral condition is equivalent to the non-vanishing of a finite algebraic certificate,
+and Cauchy--Binet compresses that certificate to a matrix whose size depends on
+$\kappa_{\rm obs}$ rather than on the number of maximal minors. Second, deciding
+feasibility becomes a real-algebraic feasibility problem whose number of variables is
+controlled by either the prescribed order or the effective dimension, which yields the two
+parameterized upper bounds of this paper. The boundary case of no free rows is decided
+separately, by a finite rational linear system obtained from a polynomial left inverse.
+
+\subsection{Contributions and organization}\label{sec:contrib}
+
+The contributions are the following.
+
+\begin{enumerate}
+\item A compression of the two observer conditions to a row-space inclusion and to the
+constant rank of a pencil, together with the identification of the effective dimension
+$\kappa_{\rm obs}$ of the free observer data as the structural parameter of the problem.
+\item A finite algebraic certificate for the spectral condition, and its compression by
+Cauchy--Binet to a matrix of size controlled by $\kappa_{\rm obs}$; no enumeration of
+maximal minors is required.
+\item A decision algorithm for every fixed order, with a bit-complexity bound
+$\mathcal L^{O(q^2)}$ in the input length $\mathcal L$ and the prescribed order $q$.
+\item A decision algorithm that is fixed-parameter tractable in $\kappa_{\rm obs}$, with
+bound $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, together with an exact
+polynomial-time test for the zero-free-row case.
+\item Membership of the prescribed-order decision problem, and of its finite threshold
+version, in the existential theory of the reals.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:prelim} fixes the notation and states
+the decision, optimization and construction problems. Section~\ref{sec:compressed} proves
+the compression, Section~\ref{sec:dimension} identifies the effective dimension, and
+Section~\ref{sec:certificate} develops the certificate. Sections~\ref{sec:fixedq}
+and~\ref{sec:fpt} give the two algorithms, Section~\ref{sec:existsr} records the
+existential-real membership, and Section~\ref{sec:conclusions} concludes.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation and conventions}\label{sec:notation}
+
+The system is $(A,C)$ with $A\in\mathbb Q^{n\times n}$ and $C\in\mathbb Q^{p\times n}$;
+the given functional rows form $L_0\in\mathbb Q^{r_0\times n}$, and $q\ge r_0$ is the
+prescribed observer order. The observer rows are the rows of $L=[L_0;R]$, where
+$R\in\mathbb R^{r\times n}$ collects the $r=q-r_0$ free rows; throughout, $L_0$ is fixed
+data and only $R$ is free. All input data are rational and encoded in binary, and
+$\mathcal L$ denotes the total input bit length; $q\le n$ throughout. A matrix $M$ acts on
+row vectors by $x\mapsto xM$; $\operatorname{rank}M$ is the dimension of its row space and
+$\operatorname{row}M$ that row space; $\ker M$ is the kernel of the map $v\mapsto Mv$. For
+a matrix pencil $P(\lambda)$, its $\omega\times\omega$ minors are the maximal minors when
+$\operatorname{rank}P(\lambda)=\omega$. Ranks are computed over $\mathbb C$, which for real
+matrices agrees with the rank over $\mathbb R$; the spectral variable is complex. If a
+complex observer is allowed, realification doubles the free coordinates and replaces every
+transpose by the conjugate transpose, which changes no bound below.
+
+\subsection{The observer conditions}\label{sec:conditions}
+
+A functional observer of order $q$ is a matrix $L=[L_0;R]\in\mathbb R^{q\times n}$ such
+that
+\begin{equation}\label{eq:5a}
 \operatorname{rank}\begin{bmatrix}LA\\ L\\ CA\\ C\end{bmatrix}
 =\operatorname{rank}\begin{bmatrix}L\\ CA\\ C\end{bmatrix},
 \end{equation}
-\begin{equation}
-\tag{5b}\label{eq:5b}
+\begin{equation}\label{eq:5b}
 \operatorname{rank}\begin{bmatrix}\lambda L-LA\\ CA\\ C\end{bmatrix}
 =\operatorname{rank}\begin{bmatrix}L\\ CA\\ C\end{bmatrix}
-\quad\forall\lambda\in\mathbb C.
+\qquad\text{for every }\lambda\in\mathbb C.
 \end{equation}
-These are the Fernando--Trinh--Jennings conditions for a $q$-order functional observer \cite{fer10}. The decision version $\mathrm{DEC}(q)$ asks whether such an $R$ exists for a given $q$; the optimization version asks for the minimum feasible $q$, denoted $q_{\min}$. The name $q1$ denotes the complexity of the \emph{decision} problem $\mathrm{DEC}$; see Section~\ref{sec:io} for the exact convention.
+These are the Fernando--Trinh--Jennings conditions \cite{fer10} (conditions (5a) and (5b)
+in the notation of that paper). Condition \eqref{eq:5a} is the algebraic one and
+\eqref{eq:5b} is the spectral one; the latter has to hold at every complex value of
+$\lambda$, including the finite spectrum of $A$.
 
-The characterization problem is settled: Fernando \cite{fer26a,fer26b} gives the order spectrum, per-order necessary and sufficient conditions, the minimum order, and a construction. The complexity of the resulting existential problem remains open. The present paper does not settle it; it identifies two structural parameters under which the problem is tractable.
+\subsection{Decision, optimization and construction}\label{sec:problems}
 
-\subsection{Contributions}\label{sec:contrib}
-\begin{enumerate}
-\item \textbf{Compression and pencil criterion.} We reduce \eqref{eq:5a} and \eqref{eq:5b} to a pair of matrices $H=LN$, $H_A=LAN$, with $N$ a basis of $\ker[C;CA]$; $\eqref{eq:5a}$ becomes a row-space inclusion and $\eqref{eq:5b}$ becomes the non-vanishing of the maximal minors of the pencil $\lambda H-H_A$.
-\item \textbf{Fixed observer order.} For every fixed $q$, we give a polynomial-time decision algorithm, with a bound $\mathcal L^{O(q^2)}$. The algorithm uses a rank factorization $H=XB$, the substitution $G=FX$, a parametric linear system in the remaining entries of $B$, rank-consistency elimination, and a $2\omega$-variable spectral certificate.
-\item \textbf{Fixed effective dimension.} We give an FPT algorithm parameterized by $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$, with bound $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. The bound covers every $r\ge0$; the boundary value $r=0$, where the parameter degenerates, is closed separately (item 4).
-\item \textbf{The zero-free-row case.} For $r=0$ the two conditions reduce to a constant-rank test and the constancy of the rank of a degree-one pencil $\lambda X-G$. We show that the latter is equivalent to the consistency of a finite rational linear system with $O(q\omega^2)$ unknowns and $2\omega^3$ equations, derived from the polynomial-left-inverse degree bound $\deg S\le2\omega-2$. This gives a deterministic exact $\operatorname{poly}(q,\omega)$ algorithm, with an explicit witness, and removes the only parameter value not covered by item 3.
-\item \textbf{Real-algebraic upper bound and combination.} We record $\mathrm{DEC}(q)\in\exists\mathbb R$ (hence $\mathrm{MINDEC}(Q)\in\exists\mathbb R$) and the combined bound of Theorems 1 and 2 (Corollary 4).
-\end{enumerate}
-The two algorithms control different sources of complexity:
-
-\begin{table*}[!t]
-\centering
-\caption{The two parameterized algorithms and what each controls.}\label{tab:1}
-\small
-\begin{tabular}{p{0.300\textwidth}p{0.300\textwidth}p{0.300\textwidth}}
-\toprule
-Feature & Fixed $q$ & Fixed $\kappa_{\rm obs}$ \\
-\midrule
-Parameter & $q$ & $\kappa_{\rm obs}=r\,d_0$ \\
-Main reduction & pivot factorization $H=XB$ & direct free-row parametrization \\
-Advantage & polynomial time for fixed order & polynomial exponent independent of the parameter \\
-Limitation & exponent depends on $q$ & relies on real-feasibility bounds \\
-Key structural fact & low-dimensional pencil variables & low-dimensional free-row space \\
-\bottomrule
-\end{tabular}
-\end{table*}
-The first result provides a complementary XP-type upper bound.
-
-\subsection{What is not claimed}\label{sec:notclaim}
-We do not claim that $q1\in\mathrm P$, nor that it is $\exists\mathbb R$-complete, nor any hardness result. The two upper bounds are compatible with all three outcomes: a polynomial algorithm, $\exists\mathbb R$-completeness, or an intermediate parameterized classification. Hardness and gadget constructions are outside the scope of this paper.
-
-\section{Literature Review}\label{sec:lit}
-
-\subsection{Characterization of functional observers.}
-The rank conditions \eqref{eq:5a} and \eqref{eq:5b} used here are stated in \cite{fer10} for a functional observer of prescribed order whose first block of rows is fixed. That statement is a characterization of the feasible row blocks $L=[L_0;R]$; it carries no computational-complexity assertion. A unified treatment is given in \cite{dar25}, which places the earlier conditions in a common algebraic framework; that framework is structural, not computational.
-
-Two recent works sharpen the description to one condition per order. In \cite{fer26a} the functional observability indices $\eta_j$ are introduced, the minimum dimension permitted by the algebraic existence condition is shown to equal $q_0=\sum_j\eta_j$, the complete family of augmentations attaining that dimension is determined, and necessary and sufficient spectral feasibility conditions are given for that dimension to be the minimum achievable order. The same work shows that the construction reduces to the Darouach and Luenberger constructions in special cases and that intermediate orders may exist. In \cite{fer26b} the feasible orders are characterized one by one on the interval between $q_0$ and $n_0-p$, with $n_0$ the rank of the observability matrix, through a nullspace representation in the original state space and through rank and matrix-pencil forms of the algebraic and spectral conditions; the minimum order is the smallest spectrally feasible order in that spectrum.
-
-Neither \cite{fer26a} nor \cite{fer26b} states a decision procedure with a running-time or bit-complexity bound. The per-order conditions are existential statements over a chart and a parameter, and the complexity of deciding feasibility at a prescribed order is left open. The characterization literature therefore supplies the conditions but not their computational cost; the present paper takes the conditions as given and asks for that cost.
-
-\subsection{Complexity of adjacent design problems.}
-Hardness is known for several design problems adjacent to the present one. For sensor placement, \cite{dey21} proves NP-completeness, for every fixed $k>2$, of choosing a minimum sensor set whose structural observability index does not exceed $k$. For functional observability, \cite{zha25} proves NP-hardness of selecting a minimum sensor set that renders $(A,C_S,F)$ functionally or structurally functionally observable, by reduction from set cover, and records that the problem remains NP-hard when $C=I_n$. For static output feedback, \cite{lof26} proves NP-hardness of deciding whether a single-input multi-output system admits a gain $K$ with $A+BKC$ Hurwitz, by reduction from Betweenness, \cite{bar26} proves the same conclusion by reduction from Subset Sum, and \cite{liu26} strengthens it to $\exists\mathbb R$-completeness for rational data, with an exact algorithm exponential only in an effective gain dimension. Affine rank minimization is $\exists\mathbb R$-complete already at rank three \cite{maj26}.
-
-These results do not transfer to the problem studied here. In the sensor-placement problems the quantified object is a subset of the rows of $C$, so $C$ is itself a design variable, whereas here $C$ is fixed and the design variable is the set of observer rows $L$. The predicates differ as well: static output feedback requires a gain that places the spectrum in the open left half-plane, a condition on the spectral abscissa, while the present condition requires a constant rank at every complex $\lambda$, a non-vanishing condition on the maximal minors of a pencil. A reduction would further have to preserve the single block $R$ occurring in both \eqref{eq:5a} and \eqref{eq:5b}, and the common origin of $H=LN$ and $H_A=LAN$; in rank-constrained formulations every entry of the constrained matrix is free. The prescribed-order problem therefore remains open, and the results above delimit where a reduction could be sought.
-
-\subsection{Polynomial-matrix and real-algebraic tools.}
-The tools used below are classical. B\'ezout identities together with degree bounds for polynomial-matrix left inverses \cite{fab90} bound the degree of a left inverse of the pencil $\lambda X-G$, and that bound turns the spectral condition into a finite linear system rather than a quantified statement over $\lambda$. Matrix-pencil and pencil-completion theory \cite{bee88,dod08} supplies the vocabulary of Kronecker invariants and shows that pencil completion is governed by finitely many inequalities on those invariants; it is background only, because the completion variable here is a row subspace rather than an arbitrary pencil. Cauchy--Binet expansion and the Bezoutian formalism of elimination theory \cite{emi99} give the Gram-kernel identity that assembles the certificate matrix from $\binom{k}{\omega}$ determinants of order $\omega$ without enumerating the maximal minors; the terminology of polynomial eigenvalue problems follows \cite{nof23}. Renegar's decision procedure for the first-order theory of the reals \cite{ren92}, with the complexity bounds recorded in \cite{bpr06}, converts each existential formula into a bit bound of the form $B(\log B)(\log\log B)(sD)^{O(N)}$.
-
-None of these ingredients is new. The contribution lies in their combination, which keeps the certificate parameter-sized: the compression to $(H,H_A)$ bounds the variable count by $q$ and $\kappa_{\rm obs}$ rather than by the $n^2$ entries of a general pencil. No novelty is claimed for any tool individually.
-
-\section{The problem and the compression}\label{sec:formulation}
-\subsection{Input, output, and complexity conventions}\label{sec:io}
-The input $A,C,L_0$ has rational entries encoded in binary; $\mathcal L$ denotes the total bit length. We use the real observer-design convention:
-
-\[
-A,C,L_0\in\mathbb Q,\qquad L=[L_0;R]\in\mathbb R^{q\times n},\qquad
-\lambda\in\mathbb C.
-\]
-Ranks are computed over $\mathbb C$ (for real matrices this agrees with the rank over $\mathbb R$). The spectral variable $\lambda$ remains complex. If one allows a complex $R$, realification doubles the free coordinates and replaces every transpose by the conjugate transpose; the FPT statement is unchanged because $f(2\kappa_{\rm obs})=\widetilde f(\kappa_{\rm obs})$. $q\le n$ throughout.
-
-Formally, the decision language is
-
-\[
-\begin{aligned}
-\mathrm{DEC}(q)=\Bigl\{(A,C,L_0,q):\ &\exists R\in\mathbb R^{(q-r_0)\times n}\\[-2pt]
-&\text{such that }\eqref{eq:5a},\eqref{eq:5b}\text{ hold}\Bigr\}.
-\end{aligned}
-\]
-The optimization problem $\mathrm{OPT}$ asks for the least $q$ with $(A,C,L_0,q)\in\mathrm{DEC}(q)$; $\mathrm{FIND}$ asks for a witness $R$ at the optimum. This paper studies the \emph{decision} problem: throughout, $q1$ denotes the complexity of deciding $\mathrm{DEC}$, and $\mathrm{OPT}$, $\mathrm{FIND}$ are function problems that are not addressed here. We do not use monotonicity of $\mathrm{DEC}(q)$ in $q$, and we do not claim that $\mathrm{OPT}$ and $\mathrm{FIND}$ have the same complexity.
-
-All complexity statements below refer to the decision problem. Membership in $\exists\mathbb R$ is proved for $\mathrm{DEC}(q)$ at each fixed $q$, and therefore for the threshold problem
-
-\[
+The three questions associated with \eqref{eq:5a}--\eqref{eq:5b} are different, and this
+paper studies the first. The decision problem $\mathrm{DEC}$ asks, for given
+$(A,C,L_0)$ and $q$, whether some $R$ satisfies \eqref{eq:5a} and \eqref{eq:5b}; a witness
+is not required. The optimization problem $\mathrm{OPT}$ asks for the least such $q$, whose
+value is written $q_{\min}$, and the construction problem $\mathrm{FIND}$ asks for a
+witness $R$ at that order. Throughout, $q1$ denotes the complexity of the \emph{decision}
+problem $\mathrm{DEC}$. The threshold problem
+\begin{equation}\label{eq:mindec}
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{\min(Q,n)}\mathrm{DEC}(q)
-\]
-(a finite disjunction, so the encoding size is additive). Claims of the form "$q1\in\exists\mathbb R$" are to be read in this sense; $\mathrm{OPT}$ itself is a function problem and is not a language in $\exists\mathbb R$.
+\end{equation}
+asks whether some order up to $Q$ is feasible; it is a finite disjunction of decision
+instances. The algorithms below decide $\mathrm{DEC}$, and when they answer affirmatively
+the algebraic certificate they construct contains a witness, but no claim is made here
+about the complexity of $\mathrm{OPT}$ or $\mathrm{FIND}$, and monotonicity of
+$\mathrm{DEC}$ in $q$ is not used.
 
-\subsection{Observer compression}\label{sec:compress}
+\section{The compressed pencil}\label{sec:compressed}
+
+\subsection{The common kernel and the compression}\label{sec:compress}
 Let
 
 \[
@@ -141,18 +185,6 @@ and let $N\in\mathbb R^{n\times k}$ be a basis. Define
 H=LN\in\mathbb R^{q\times k},\qquad H_A=LAN\in\mathbb R^{q\times k},\qquad
 \omega=\operatorname{rank}H.
 \]
-\subsection{The free-row space}\label{sec:free}
-For a free row $r_i\in\mathbb R^{1\times n}$, $(H_i,(H_A)_i)=r_i[N\ AN]$.
-
-Hence all free row pairs lie in
-
-\[
-\mathcal T=\operatorname{row}[N\ AN]\subseteq\mathbb R^{2k},
-\qquad d_0=\dim\mathcal T=\operatorname{rank}[N\ AN].
-\]
-\subsection{Rank conventions}\label{sec:rankconv}
-For a matrix $M$, $\operatorname{rank}M$ is the dimension of its row space. For a pencil $P(\lambda)$, its $\omega\times\omega$ minors are the maximal minors when $\operatorname{rank}P(\lambda)=\omega$.
-
 
 \subsection{The compression and the pencil criterion}\label{sec:compression}
 \begin{lem}[A] Let $N$ be a basis of $K_0$, $H=LN$, $H_A=LAN$, and $\omega=\operatorname{rank}H$.
@@ -242,8 +274,17 @@ Equivalently,
 \]
 Thus $\eqref{eq:5b}$ is equivalent to the pencil $P(\lambda)=\lambda H-H_A$ having constant rank $\omega=\operatorname{rank}H$. A rectangular pencil has constant rank $\omega$ on $\mathbb C$ exactly when its $\omega\times\omega$ maximal minors have no common root, i.e. when their gcd is a nonzero constant. This proves Lemma A(iii); Lemma A(iv) follows at $\lambda=0$.
 
-
 \section{The effective free-row dimension}\label{sec:dimension}
+
+\subsection{The space of attainable row pairs}\label{sec:free}
+For a free row $r_i\in\mathbb R^{1\times n}$, $(H_i,(H_A)_i)=r_i[N\ AN]$.
+
+Hence all free row pairs lie in
+
+\[
+\mathcal T=\operatorname{row}[N\ AN]\subseteq\mathbb R^{2k},
+\qquad d_0=\dim\mathcal T=\operatorname{rank}[N\ AN].
+\]
 \begin{lem}[B] With $\mathcal T=\operatorname{row}[N\ AN]$ and $d_0=\operatorname{rank}[N\ AN]$, every free row pair lies in $\mathcal T$. Choosing a rational basis of $\mathcal T$, each free row is represented by exactly $d_0$ real coordinates, and all free rows by
 
 \[
@@ -271,6 +312,8 @@ For a free row $r_i\in\mathbb R^{1\times n}$, $(H_i,(H_A)_i)=r_i[N\ AN]$.
 Thus every free row pair lies in $\mathcal T=\operatorname{row}[N\ AN]$. The linear map $r\mapsto r[N\ AN]$ has image $\mathcal T$, so its rank is $d_0=\dim\mathcal T$. Choosing a basis of $\mathcal T$, each free row is described by exactly $d_0$ coordinates, and $r$ free rows by $rd_0=\kappa_{\rm obs}$ coordinates.
 
 Because $N$ has full column rank, its $k$ columns are linearly independent in the stacked matrix $[N\ AN]$; hence $k\le d_0$. For $r\ge1$, $d_0\le rd_0=\kappa_{\rm obs}$.
+
+
 
 
 \section{Rank factorization, consistency, and the finite certificate}\label{sec:certificate}
@@ -441,22 +484,7 @@ Two consequences are used below.
 \end{enumerate}
 The cost is $\binom{k}{\omega}$ determinants of order $\omega$; the $\binom q\omega\binom k\omega$ minors of $P$ are never formed, and no hidden enumeration replaces them. In particular this is what keeps the certificate matrix parameter-sized when $q$ is large and $k$ is bounded.
 
-\begin{table*}[!t]
-\centering
-\caption{Classical tools and their role in the construction.}\label{tab:3}
-\small
-\begin{tabular}{p{0.450\textwidth}p{0.450\textwidth}}
-\toprule
-Classical tool & Role in this paper \\
-\midrule
-Cauchy--Binet & produces the Gram-kernel identity \\
-compound matrices & explain the maximal-minor structure \\
-B\'ezout identities & convert spectral feasibility into a finite certificate \\
-polynomial-matrix left inverses & certificate existence and the degree bound \\
-Renegar's bound & the bit-complexity bound \\
-\bottomrule
-\end{tabular}
-\end{table*}
+
 The individual ingredients are classical; the contribution lies in their algorithmic combination, namely the use of the compression to keep the certificate parameter-sized.
 
 
@@ -765,12 +793,13 @@ For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by Proposition 3
 \emph{Proof.} Theorem 1 gives the first bound for fixed $q$; Theorem 2 the second. Both algorithms decide the same language, so one may run either. $\square$
 
 
-\section{Discussion}\label{sec:discussion}
+\section{Conclusions}\label{sec:conclusions}
 The two upper bounds are parameterized: the exponent in Theorem 1 depends on $q$, and the factor in Theorem 2 depends on $\kappa_{\rm obs}$. Neither parameter is bounded in the unrestricted problem, so the results do not imply $q1\in\mathrm P$.
 
 Three outcomes remain compatible with the present results: $q1\in\mathrm P$; $q1$ is $\exists\mathbb R$-complete; or $q1$ has an intermediate parameterized classification. The paper makes no claim among them.
 
-\subsection{Limitations}\label{sec:limits}
+\subsection{Limitations and what is not claimed}\label{sec:limits}
+We do not claim that $q1\in\mathrm P$, nor that it is $\exists\mathbb R$-complete, nor any hardness result. The two upper bounds are compatible with all three outcomes: a polynomial algorithm, $\exists\mathbb R$-completeness, or an intermediate parameterized classification. Hardness and gadget constructions are outside the scope of this paper.
 \begin{enumerate}
 \item \textbf{The $r=0$ branch: resolved, with a residual audit.} For $r=0$ the two conditions reduce to a constant-rank test and the constancy of the rank of the degree-one pencil $\lambda X-G$. Section~\ref{sec:zero} decides the latter by a finite rational linear system derived from the degree bound $2\omega-2$; the test is deterministic and exact, with $\operatorname{poly}(q,\omega)$ unknowns and equations, and it returns an explicit witness. The remaining issue is to complete the explicit bit-complexity audit: the constants in the bit bound of Section~\ref{sec:zero} are standard Hadamard/elimination bounds but have not been checked line by line.
 \item \textbf{Coefficient bounds.} The coefficient-size lemma in Section~\ref{sec:fpt} is paper-level; its constants have not been independently audited.
