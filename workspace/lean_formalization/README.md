@@ -35,8 +35,20 @@
 论文 §IX 的证据表当前写 `Lean core`；完成第 0–3 步后可升级为
 "Lemma 1（矩阵形式）、Lemma 4、Lemma 5、Proposition 1 的 Lean"，但**不要**写成主定理已 kernel-checked。
 
+## 88 号回复的补充（体裁与形式化覆盖）
+
+- **体裁定案**：parameterized algorithms / complexity 论文，控制论只作动机；形式化优先级**不因体裁改变**，
+  但论文呈现方式要改：算法定理按"算法描述 / 正确性 / 运行时间 / 参数依赖"四段写。
+- **新增第 4 个优先项**：**Gram 矩阵的核心像空间与秩性质**（`im(ZᵀZ) = im(Zᵀ)`，由 `ker(ZᵀZ)=ker Z` +
+  正交补得出），这是证书的线性代数基础，可在固定分支形式化里直接复用。
+- **论文措辞**：只能说"若干关键抽象代数组件已用 Lean 4 + Mathlib 形式化、无额外公理"，
+  并明确"矩阵级归约、次数界、系数位长与编码仍在论文中证明，尚未进入形式化"。
+- **bit-size 与 QE**：都不形式化；但论文必须自己把 bit-size 链条写完整（专家列了 8 项）。
+
 ## 相关文件
 
-- 提问：`workspace/for_expert/archive/87_lean_coverage.md`
+- 提问（体裁与证明粒度）：`workspace/for_expert/archive/88_genre_and_proof_detail.md`
+- 回复：`workspace/for_expert/archive/88_genre_and_proof_detail-reply.md`
+- 提问（Lean 覆盖）：`workspace/for_expert/archive/87_lean_coverage.md`
 - 回复：`workspace/for_expert/archive/87_lean_coverage-reply.md`
 - Lean 源码：`paper/lean/Q1Paper/`（镜像）、WSL `~/WorkSpace/lean4/Q1Paper`
