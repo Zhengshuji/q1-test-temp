@@ -1,4 +1,4 @@
-# Display-math audit — `paper/q1_parametric_algorithms.tex`
+# Display-math audit — `paper/current/q1_parametric_algorithms.tex`
 
 Audit of every display-math block in the 984-line IEEEtran manuscript. The `.tex` file was not modified.
 

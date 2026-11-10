@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.tex](paper/q1_parametric_algorithms.tex)（**IEEEtran 两栏版式；`.tex` 为唯一来源，PDF 见 [paper/q1_parametric_algorithms.pdf](paper/q1_parametric_algorithms.pdf)**）。内容为第二稿：完整版 86 报告已落实（两处硬错误修正、术语 $q1$/DEC/MINDEC 分开、§1.4 对照表、§4 例与基不变性、§7 三项表示细节、§10.2 参数三层与 $f$ 规模、文献补 Fabiano–Struppa/Emiris–Mourrain/Darouach–Fernando）。[86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 裁决 major revision（"不要放弃项目"，五条结果均被认可）；投稿前唯一建议补做的理论结果是**参数能否商小**。残余风险说明见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。
+> **论文阶段**：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（**IEEEtran 两栏版式；`.tex` 为唯一来源，PDF 见 [paper/current/q1_parametric_algorithms.pdf](paper/current/q1_parametric_algorithms.pdf)**）。内容为第二稿：完整版 86 报告已落实（两处硬错误修正、术语 $q1$/DEC/MINDEC 分开、§1.4 对照表、§4 例与基不变性、§7 三项表示细节、§10.2 参数三层与 $f$ 规模、文献补 Fabiano–Struppa/Emiris–Mourrain/Darouach–Fernando）。[86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 裁决 major revision（"不要放弃项目"，五条结果均被认可）；投稿前唯一建议补做的理论结果是**参数能否商小**。残余风险说明见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。
 
 ---
 
@@ -109,7 +109,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ## 5. 论文与 Lean
 
-- 论文：[paper/q1_parametric_algorithms.tex](paper/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/q1_parametric_algorithms.pdf)；
+- 论文：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/q1_parametric_algorithms.pdf)；
 - 论文台账：[paper/CLAIMS.md](paper/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
 - Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>

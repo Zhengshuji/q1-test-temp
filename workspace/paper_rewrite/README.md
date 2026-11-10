@@ -1,7 +1,7 @@
 # paper_rewrite — 论文 v2 重组的脚本与快照
 
 > 2026-11-10。这里是 Phase 2（结构重排）的**一次性迁移工具**与当时的产物快照。
-> 正式论文仍是 [paper/q1_parametric_algorithms.tex](../../paper/q1_parametric_algorithms.tex)，
+> 正式论文仍是 [paper/current/q1_parametric_algorithms.tex](../../paper/current/q1_parametric_algorithms.tex)，
 > 本目录的 `v2_snapshot.tex` **不是**事实来源，只在 v2 尚未转正时用于回退与对比。
 
 ## 文件
@@ -31,4 +31,4 @@ cd paper && pdflatex v2_test.tex && pdflatex v2_test.tex
 5. 记号 $B\to R$、证书矩阵 $\to Z$；
 6. §IX 加 Reproducibility 段 + 证据表（替代被删的附录 C）；
 7. 编译 + 逐页目视 + 页数 ≤ 11；
-8. 把 `v2_test.tex` 覆盖到 `paper/q1_parametric_algorithms.tex`，删掉本目录的快照。
+8. 把 `v2_test.tex` 覆盖到 `paper/current/q1_parametric_algorithms.tex`，删掉本目录的快照。
