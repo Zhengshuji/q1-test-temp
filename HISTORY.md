@@ -229,7 +229,7 @@ $$(5a)\ \text{对所有 }f\text{ 成立},\qquad (5b)\iff f\ne0.$$
 
 **移动端口（310）**：$W\ni v_x=e2+x e3$ ⇒ $e3\in W$；固定 $E_2\subset\operatorname{span}(e1,e3)$ 被 $W$ 包含（交二维），带外方向则交线固定；移动端口需 $E_2$ 依赖 $x$，固定数据给不出。
 
-**83 号整理（当前）**：q1 仍开放；两条参数化算法获 82 号认可；硬度侧只有两个 sound gadget；83 号请专家判断 q1 的可能复杂度与路线。
+**83 号裁决（315）**：q1 的 P/∃R-完全/参数化中间三结局均未排除；两条参数化算法均获认可；硬度最佳源 ARM(3)，其次 matroid；参数化下界只做 $q$-W[1]；主线 Phase A 算法论文，Phase B 一个 ARM 翻译实验，Phase C 参数化下界。
 
 **82 号裁决（314）**：两条算法均获认可；固定 $q$ 用 $G=FX$（变量 $2q\omega$，次数 1）；FPT 补 $r=0$ 的 polynomial left-inverse 分支；硬度暂停局部 gate。
 

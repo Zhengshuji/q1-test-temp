@@ -2,14 +2,14 @@
 
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
-> **当前送审件**：[83 号：项目整理与 q1 路线](workspace/for_expert/83_project_consolidation_q1_roadmap.md)。
+> **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
 
 ---
 
 ## 0. 一句话
 
 **$q1$ 仍开放。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、构造；
-开放的是判定复杂度。
+开放的是判定复杂度。83 号裁决：$\mathrm P$、$\exists\mathbb R$-完全、参数化中间三种都未被排除。
 
 当前有两个**参数化算法结果**（固定 $q$ 的 XP、固定 $\kappa_{\rm obs}$ 的 FPT），
 都获得专家 82 号审计认可，但仍是 M2 纸面骨架；
@@ -74,24 +74,25 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ## 3. 当前尝试方向
 
-### 方向 1（主）：把两条算法写成完整定理
+### 方向 1（主，Phase A）：把两条算法写成完整定理
 
 - 固定 $q$：$H=XB$、$G=FX$、秩一致性消去、谱证书；补枢轴覆盖、$\omega=0$、比特复杂度。
 - 固定 $\kappa_{\rm obs}$：补 $r=0$ 左逆分支、系数高度、Renegar 界的具体版本。
-- 状态：M2 → 目标 M3+完整证明。
+- 显式化 $q1\in\exists\mathbb R$ 的 polynomial left-inverse 证书。
+- 目标：论文四定理（$\exists\mathbb R$ 成员、固定 $q$、固定 $\kappa$、组合上界）。
 
-### 方向 2（硬度，次要）：全局约束子空间
+### 方向 2（硬度，Phase B）：一个 ARM(3) 翻译实验
 
 - 暂停局部 row-copy/gate；
-- 考虑全局 $\mathcal T$-约束矩阵铅笔、matroid realization、polynomial-matrix unimodularity；
-- 需要 sound 乘法门或 no-go；
-- 状态：无归约，无 no-go。
+- 读并验证 ARM(3) 的 gauge/composition；
+- 尝试用固定行做 gauge、用 $\mathcal T$ 编码仿射约束；
+- 里程碑是一个翻译引理，不是完整归约。
 
-### 方向 3（参数化分类）：$q$ / $\kappa_{\rm obs}$ 的硬度
+### 方向 3（参数化，Phase C）：只做 $q$ 的 W[1]-hard
 
-- 固定 $q$ 是 XP；问是否 W[1]-hard 或可改进；
-- 固定 $\kappa_{\rm obs}$ 是 FPT；问是否有下界；
-- 这是把 q1 定位为“参数化/中间复杂度”的路线。
+- 固定 $q$ 是 XP；$q$-W[1]-hard 与 XP 相容；
+- $\kappa_{\rm obs}$ 的 W[1]-hard 会与 FPT 冲突，不做；
+- 源：Multicolored Clique，要求 $q=O(t)$、$\kappa_{\rm obs}$ 增长。
 
 ---
 
@@ -122,7 +123,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 |---|---|
 | 项目脉络/论文框架 | [HISTORY.md](HISTORY.md) |
 | 尝试总表 | [ATTEMPTS.md](ATTEMPTS.md) |
-| 当前送审件 | [83](workspace/for_expert/83_project_consolidation_q1_roadmap.md) |
+| 当前送审件 | [83](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) |
 | 可靠命题 | [docs/02](docs/02_theorems_proven.md) |
 | 文献综述 | [docs/07](docs/07_literature_review.md) |
 | 开放问题 | [docs/05](docs/05_open_questions.md) |
