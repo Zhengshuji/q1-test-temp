@@ -14,6 +14,7 @@
 | Lemma B (pair-map rank core) | `Q1Paper.pairMap_apply` | `Basic.lean` | Lean | definition |
 | Lemma B (common kernel) | `Q1Paper.ker_pairMap` | `Basic.lean` | Lean | literal |
 | Lemma B (rank-nullity) | `Q1Paper.finrank_range_pairMap` | `Basic.lean` | Lean | literal |
+| Lemma B (common-kernel form) | `Q1Paper.finrank_range_pairMap_common` | `Basic.lean` | Lean | literal, common-kernel form |
 
 Axiom audit (2026-11-10): all three declarations depend only on
 `propext`, `Classical.choice`, `Quot.sound`.

@@ -35,5 +35,6 @@ Status values:
 | `Q1Paper.pairMap_apply` | definitional unfolding of the pair map | allowed only |
 | `Q1Paper.ker_pairMap` | kernel of the pair map = intersection of kernels | allowed only |
 | `Q1Paper.finrank_range_pairMap` | rank-nullity for the pair map | allowed only |
+| `Q1Paper.finrank_range_pairMap_common` | common-kernel form | allowed only |
 
 "Allowed axioms" means `propext`, `Classical.choice`, `Quot.sound`; see `LEAN_MAP.md`.

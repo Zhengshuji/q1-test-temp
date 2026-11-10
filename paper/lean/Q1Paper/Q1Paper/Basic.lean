@@ -42,4 +42,17 @@ theorem finrank_range_pairMap (f g : E →ₗ[K] F) :
   have h := LinearMap.finrank_range_add_finrank_ker (pairMap f g)
   omega
 
+
+/-- The common kernel of two maps. -/
+def commonKer (f g : E →ₗ[K] F) : Submodule K E :=
+  LinearMap.ker f ⊓ LinearMap.ker g
+
+/-- The common-kernel form of the rank-nullity statement for the pair map. -/
+theorem finrank_range_pairMap_common (f g : E →ₗ[K] F) :
+    finrank K (LinearMap.range (pairMap f g)) =
+      finrank K E - finrank K (commonKer f g) := by
+  rw [show commonKer f g = LinearMap.ker (pairMap f g) by
+    rw [commonKer, ker_pairMap]]
+  exact finrank_range_pairMap f g
+
 end Q1Paper
