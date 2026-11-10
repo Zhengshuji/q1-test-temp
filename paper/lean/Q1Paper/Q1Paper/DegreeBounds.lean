@@ -3,9 +3,11 @@ Q1Paper/DegreeBounds.lean
 
 Degree estimates for determinants over `K[X]` (G3b).
 
-If every entry of an `n × n` matrix has `natDegree ≤ d`, then `(det M).natDegree ≤ n * d`.
-The proof expands the determinant along the first row (`Matrix.det_succ_row_zero`) and
-inducts on `n`, avoiding the permutation sum of the Leibniz formula.
+* an integer cast has degree 0, and so does a power of `-1`;
+* row-graded determinant bound: if row `i` has entries of `natDegree ≤ d i`, then
+  `(det M).natDegree ≤ ∑ i, d i`;
+* hence the adjugate entries of a matrix with linear entries have degree `≤ n - 1`
+  (they are determinants of the matrix with one row replaced by a unit vector).
 -/
 
 import Mathlib.LinearAlgebra.Matrix.Adjugate
@@ -21,19 +23,18 @@ theorem natDegree_intCast_le (c : ℤ) : ((c : K[X])).natDegree ≤ 0 := by
   have h : ((c : K[X])) = C ((c : K)) := by push_cast; rfl
   rw [h, natDegree_C]
 
-/-- A power of `-1` is a unit, hence of degree zero. -/
+/-- A power of `-1` has degree zero. -/
 theorem natDegree_neg_one_pow (j : ℕ) : ((-1 : K[X]) ^ j).natDegree = 0 := by
   have h : (-1 : K[X]) = C (-1 : K) := by
     simpa using (map_neg (C : K →+* K[X]) (1 : K)).symm
   rw [h, ← C_pow, natDegree_C]
 
-/-- Determinant degree bound by row expansion and induction on the size. -/
-theorem natDegree_det_le : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X]) (d : ℕ),
-    (∀ i j, (M i j).natDegree ≤ d) → (Matrix.det M).natDegree ≤ n * d
+/-- Row-graded determinant degree bound, by expansion along the first row. -/
+theorem natDegree_det_le_sum : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X])
+    (d : Fin n → ℕ), (∀ i j, (M i j).natDegree ≤ d i) →
+    (Matrix.det M).natDegree ≤ ∑ i, d i
   | 0, M, d, _ => by
-      have h1 : Matrix.det M = 1 := by
-        ext
-        simp [Matrix.det_fin_zero]
+      have h1 : Matrix.det M = 1 := Matrix.det_fin_zero
       rw [h1, natDegree_one]
       simp
   | n + 1, M, d, h => by
@@ -44,26 +45,35 @@ theorem natDegree_det_le : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X]) (d : 
       intro j _
       have hsign : (((-1 : K[X]) ^ (j : ℕ)).natDegree) ≤ 0 := by
         rw [natDegree_neg_one_pow]
-      have hrow : (M 0 j).natDegree ≤ d := h 0 j
+      have h0 : (M 0 j).natDegree ≤ d 0 := h 0 j
       have hmin : (Matrix.det (M.submatrix Fin.succ (Fin.succAbove j))).natDegree
-          ≤ n * d := by
-        refine natDegree_det_le _ d ?_
+          ≤ ∑ k : Fin n, d k.succ := by
+        refine natDegree_det_le_sum _ _ ?_
         intro i k
         exact h i.succ (Fin.succAbove j k)
+      have hsplit : (∑ i : Fin (n + 1), d i) = d 0 + ∑ k : Fin n, d k.succ :=
+        Fin.sum_univ_succ d
       calc (((-1 : K[X]) ^ (j : ℕ)) * M 0 j
             * Matrix.det (M.submatrix Fin.succ (Fin.succAbove j))).natDegree
           ≤ (((-1 : K[X]) ^ (j : ℕ)).natDegree)
             + ((M 0 j * Matrix.det (M.submatrix Fin.succ (Fin.succAbove j))).natDegree) := by
             rw [mul_assoc]
             exact Polynomial.natDegree_mul_le
-        _ ≤ 0 + (d + n * d) := by
+        _ ≤ 0 + (d 0 + ∑ k : Fin n, d k.succ) := by
             have h2 : (M 0 j * Matrix.det (M.submatrix Fin.succ (Fin.succAbove j))).natDegree
-                ≤ d + n * d := by
+                ≤ d 0 + ∑ k : Fin n, d k.succ := by
               calc _ ≤ (M 0 j).natDegree
                     + (Matrix.det (M.submatrix Fin.succ (Fin.succAbove j))).natDegree :=
                       Polynomial.natDegree_mul_le
-                _ ≤ d + n * d := Nat.add_le_add hrow hmin
+                _ ≤ d 0 + ∑ k : Fin n, d k.succ := Nat.add_le_add h0 hmin
             omega
-        _ = (n + 1) * d := by ring
+        _ = ∑ i, d i := by rw [hsplit]; ring
+
+/-- Determinant degree bound with a uniform degree bound. -/
+theorem natDegree_det_le {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X]) (d : ℕ)
+    (h : ∀ i j, (M i j).natDegree ≤ d) :
+    (Matrix.det M).natDegree ≤ n * d := by
+  have := natDegree_det_le_sum M (fun _ => d) (fun i j => h i j)
+  simpa [Finset.sum_const, smul_eq_mul] using this
 
 end Q1Paper

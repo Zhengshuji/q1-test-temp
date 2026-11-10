@@ -33,6 +33,7 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.exists_leftInverse
 #print axioms Q1Paper.natDegree_intCast_le
 #print axioms Q1Paper.natDegree_det_le
+#print axioms Q1Paper.natDegree_det_le_sum
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_domain_le_freePairSpace
