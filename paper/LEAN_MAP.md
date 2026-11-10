@@ -21,6 +21,7 @@
 | Lemma B (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | Lean | literal |
 | Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
+| Lemma D (two-polynomial Bezout) | `Q1Paper.bezout_of_gcd_eq_one` | `SpectralCertificate.lean` | Lean | literal for Euclidean gcd one |
 
 Reused from the previous Lean tree (rebuilt inside `Q1Paper`, not imported from `MyProof`):
 
@@ -40,7 +41,7 @@ depend only on `propext`, `Classical.choice`, `Quot.sound`.
 | Lemma A | `Compression.lean` | `ker_compressed_iff`: compressed kernel inclusion ↔ `ker L ⊓ K0 ≤ ker(LA) ⊓ K0` | full pencil-gcd and matrix bridge still paper/planned |
 | Lemma B | `FreeRows.lean` | `freePairSpace`, `mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` | matrix row-space infrastructure |
 | Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
-| Lemma D | `SpectralCertificate.lean` | Bezout, Gram certificate, shifted index | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
+| Lemma D | `SpectralCertificate.lean` | two-polynomial Bezout from Euclidean gcd; Gram certificate/shifted index still paper-level | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |
 | Lemma E | `FixedOrder.lean` | reduction equivalence | real-feasibility step not Lean |
 | Lemma F | `FPT.lean` | reduction equivalence, \(r=0\) | bit complexity and QE not Lean |
 | Theorem 1 | `ExistsR.lean` | left-inverse certificate → injectivity | complex-to-real encoding not Lean |
