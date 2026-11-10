@@ -680,20 +680,21 @@ It is equivalent to the existence of a polynomial left inverse
 \[
 S(\lambda)Q(\lambda)=I_\omega.
 \]
-The degree bound is \(2\omega-2\), not \(\omega-1\). Indeed, let
-\(f_{I,J}\) be the maximal minors (choose \(\omega\) rows \(I\); then
-\(Q_{I,J}\) is \(\omega\times\omega\)). If \(Q\) has rank \(\omega\)
-over \(\mathbb C[\lambda]\), the \(f_{I,J}\) have gcd one. Lemma D1 gives
-\(g_{I,J}\) with \(\deg g_{I,J}<\omega\) and
-\(\sum g_{I,J}f_{I,J}=1\). Let \(S_{I,J}\) be the \(\omega\times q\)
-matrix whose \(I\)-columns are \(\operatorname{adj}(Q_{I,J})\) and whose
-other columns are zero. Then
+The degree bound is \(2\omega-2\), not \(\omega-1\). Indeed, for each
+\(\omega\)-element row set \(I\subseteq\{1,\dots,q\}\), let
+\(Q_I\) be the corresponding \(\omega\times\omega\) submatrix and let
+\(f_I=\det Q_I\). If \(Q\) has rank \(\omega\) over
+\(\mathbb C[\lambda]\), the maximal minors \(f_I\) have gcd one. Lemma D1
+gives \(g_I\) with \(\deg g_I<\omega\) and
+\(\sum_I g_I f_I=1\). Let \(S_I\) be the \(\omega\times q\) matrix whose
+\(I\)-columns are \(\operatorname{adj}(Q_I)\) and whose other columns are
+zero. Then
 \[
-S_{I,J}Q=f_{I,J}I_\omega,
+S_I Q=f_I I_\omega,
 \]
-so \(S=\sum g_{I,J}S_{I,J}\) satisfies \(SQ=I_\omega\). Since
-\(\deg\operatorname{adj}(Q_{I,J})\le\omega-1\) and
-\(\deg g_{I,J}<\omega\), we get \(\deg S\le2\omega-2\). The coefficients
+so \(S=\sum_I g_I S_I\) satisfies \(SQ=I_\omega\). Since
+\(\deg\operatorname{adj}(Q_I)\le\omega-1\) and
+\(\deg g_I<\omega\), we get \(\deg S\le2\omega-2\). The coefficients
 of \(S\) are the unknowns; the identity is linear in them and
 has \(O(\omega^2q)=O(q^3)\) entries. Complex variables are encoded by real and
 imaginary parts, and the degree bound follows from the standard right-inverse
