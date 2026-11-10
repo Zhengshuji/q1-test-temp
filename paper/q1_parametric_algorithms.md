@@ -798,6 +798,26 @@ bit operations. The case \(r=0\) is not covered by this counting; it is the
 separate polynomial-matrix obligation recorded in Section 8. The cases
 \(k=0\) and \(\omega=0\) are direct.
 
+#### A.5.1 The \(r=0\) branch
+
+When \(r=0\), \(L=L_0\) is fixed, \(\kappa_{\rm obs}=0\), and only the
+spectral condition remains. Write \(Q(\lambda)=\lambda X-G\), a
+\(q\times\omega\) pencil. The condition is
+\[
+\operatorname{rank}Q(\lambda)=\omega\quad\forall\lambda\in\mathbb C.
+\]
+Equivalently, the Kronecker canonical form of \(Q\) has neither a right
+singular block nor a regular block. The adjugate construction of Appendix B
+proves the degree bound \(2\omega-2\), but it enumerates all
+\(\binom q\omega\) maximal minors and therefore does not give a
+polynomial-time test.
+
+Standard staircase/Kronecker algorithms compute the required structure in
+polynomial time in the pencil dimensions; however, the exact rational bit
+cost of these algorithms is not established in this paper. Consequently
+Theorem 3 is stated for \(r\ge1\), and the extension to \(r=0\) is recorded
+as an explicit open obligation rather than claimed.
+
 ## Appendix B. Real-algebraic certificate
 
 For fixed \(q\), \((5b)\) is the condition that the \(q\times\omega\) pencil
