@@ -11,6 +11,7 @@
 
 | Paper item | Lean declaration | File | Status | Coverage |
 |---|---|---|---|---|
+| Lemma A (compression kernel criterion) | `Q1Paper.ker_compressed_iff` | `Compression.lean` | Lean | literal |
 | Lemma B (pair-map rank core) | `Q1Paper.pairMap_apply` | `Basic.lean` | Lean | definition |
 | Lemma B (common kernel) | `Q1Paper.ker_pairMap` | `Basic.lean` | Lean | literal |
 | Lemma B (rank-nullity) | `Q1Paper.finrank_range_pairMap` | `Basic.lean` | Lean | literal |
@@ -31,7 +32,7 @@ depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
 | Paper item | Planned Lean module | Expected coverage | Known gap |
 |---|---|---|---|
-| Lemma A | `Compression.lean` | compression, row inclusion, pencil gcd | matrix↔subspace bridge; Smith/gcd formalization |
+| Lemma A | `Compression.lean` | `ker_compressed_iff`: compressed kernel inclusion ↔ `ker L ⊓ K0 ≤ ker(LA) ⊓ K0` | full pencil-gcd and matrix bridge still paper/planned |
 | Lemma B | `FreeRows.lean` | \(\mathcal T\), \(d_0\), \(\kappa_{\rm obs}\) | matrix row-space infrastructure |
 | Lemma C | `RankConsistency.lean` | \(G=FX\), \(Mb=c\), rank consistency | rank of rectangular matrices; PSD Gram |
 | Lemma D | `SpectralCertificate.lean` | Bezout, Gram certificate, shifted index | Cauchy–Binet in Mathlib is not available; must be proved or left as paper gap |

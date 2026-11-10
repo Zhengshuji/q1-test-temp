@@ -155,8 +155,8 @@ a rectangular pencil to have constant rank \(\omega\): a common root of all maxi
 exactly a \(\lambda\) at which the rank drops. (iv) follows from (iii) at \(\lambda=0\):
 \(\operatorname{rank}H_A=\operatorname{rank}H\).
 
-*Status.* Full matrix-level proof and Lean formalization are part of the paper appendix
-(`Compression.lean` planned). The abstract pair-map part is already Lean-verified.
+*Status.* The abstract compression criterion is Lean-verified in `Q1Paper.ker_compressed_iff`
+(`Compression.lean`). The matrix-level pencil/gcd bridge remains paper-level and is part of Appendix A.
 
 ## 4. Lemma B: free-row parametrization
 
@@ -434,6 +434,7 @@ See `paper/verification_log.md`.
 
 Lean declarations currently covering the algebraic kernel:
 
+- `Q1Paper.ker_compressed_iff` (Lemma A compression criterion);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`
