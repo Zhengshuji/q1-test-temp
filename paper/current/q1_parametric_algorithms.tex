@@ -757,7 +757,17 @@ S_{2\omega-2}X&=0 .
 \end{equation}
 \end{enumerate}
 \end{cor}
-\emph{Proof.} (1)$\Leftrightarrow$(2): $Q$ is $q\times\omega$, so $\operatorname{rank}Q(\lambda)<\omega$ holds exactly when every maximal minor vanishes at $\lambda$. (2)$\Leftrightarrow$(3): the minors have rational coefficients and $\mathbb C$ is algebraically closed, so a common complex root exists exactly when the gcd is nonconstant: a nonconstant gcd has a root in $\mathbb C$, and the minimal polynomial of a common root divides the gcd. (3)$\Rightarrow$(4): this is the adjugate/B\'ezout construction of Appendix~\ref{app:encoding}. For each $\omega$-element row set $I$, let $Q_I=E_IQ$ and $f_I=\det Q_I$; then $\operatorname{adj}(Q_I)E_IQ=f_II_\omega$, and B\'ezout coefficients with $\sum_Ig_If_I=1$, $\deg g_I<\omega$, give $S=\sum_Ig_I\operatorname{adj}(Q_I)E_I$. Since $\deg\operatorname{adj}(Q_I)\le\omega-1$, $\deg S\le2\omega-2$. (4)$\Rightarrow$(5): write $S=\sum_{j=0}^{2\omega-2}S_j\lambda^j$ and compare coefficients of $\lambda^k$ in $S(\lambda)(\lambda X-G)=I_\omega$; the coefficient of $\lambda^0$ is $-S_0G$, of $\lambda^k$ ($1\le k\le2\omega-2$) is $S_{k-1}X-S_kG$, and of $\lambda^{2\omega-1}$ is $S_{2\omega-2}X$. (5)$\Rightarrow$(1): evaluating the polynomial identity $S(\lambda)Q(\lambda)=I_\omega$ at any $\lambda_0\in\mathbb C$ exhibits a left inverse of $Q(\lambda_0)$, so $\operatorname{rank}Q(\lambda_0)=\omega$. $\square$
+\emph{Proof.}
+
+\emph{(1)$\Leftrightarrow$(2).} $Q$ is $q\times\omega$, so $\operatorname{rank}Q(\lambda)<\omega$ holds exactly when every maximal minor vanishes at $\lambda$.
+
+\emph{(2)$\Leftrightarrow$(3).} the minors have rational coefficients and $\mathbb C$ is algebraically closed, so a common complex root exists exactly when the gcd is nonconstant: a nonconstant gcd has a root in $\mathbb C$, and the minimal polynomial of a common root divides the gcd.
+
+\emph{(3)$\Rightarrow$(4).} this is the adjugate/B\'ezout construction of Appendix~\ref{app:encoding}. For each $\omega$-element row set $I$, let $Q_I=E_IQ$ and $f_I=\det Q_I$; then $\operatorname{adj}(Q_I)E_IQ=f_II_\omega$, and B\'ezout coefficients with $\sum_Ig_If_I=1$, $\deg g_I<\omega$, give $S=\sum_Ig_I\operatorname{adj}(Q_I)E_I$. Since $\deg\operatorname{adj}(Q_I)\le\omega-1$, $\deg S\le2\omega-2$.
+
+\emph{(4)$\Rightarrow$(5).} write $S=\sum_{j=0}^{2\omega-2}S_j\lambda^j$ and compare coefficients of $\lambda^k$ in $S(\lambda)(\lambda X-G)=I_\omega$; the coefficient of $\lambda^0$ is $-S_0G$, of $\lambda^k$ ($1\le k\le2\omega-2$) is $S_{k-1}X-S_kG$, and of $\lambda^{2\omega-1}$ is $S_{2\omega-2}X$.
+
+\emph{(5)$\Rightarrow$(1).} evaluating the polynomial identity $S(\lambda)Q(\lambda)=I_\omega$ at any $\lambda_0\in\mathbb C$ exhibits a left inverse of $Q(\lambda_0)$, so $\operatorname{rank}Q(\lambda_0)=\omega$. $\square$
 
 \emph{Size and bit complexity of \eqref{eq:R0}.} Writing $d=2\omega-2$, the unknowns are the entries of $d+1=2\omega-1$ matrices of size $\omega\times q$, i.e.
 
