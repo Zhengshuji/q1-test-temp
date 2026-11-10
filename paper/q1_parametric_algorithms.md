@@ -359,9 +359,29 @@ with \(e_0=(1,0,\ldots,0)\).
 
 *Proof.* The rows of \(B\) are the coefficient vectors of \(\lambda^j f_i\). Their row
 space is exactly the set of coefficient vectors of \(\sum g_i f_i\) with
-\(\deg g_i<\omega\). Lemma D1 gives a representation of \(1\) exactly when \((5b)\) holds.
+\(\deg g_i<\omega\) (Lemma D2 below). Lemma D1 gives a representation of \(1\) exactly when \((5b)\) holds.
 For real \(B\), \(\operatorname{row}B=\operatorname{im}(B^{\mathsf T}B)\), giving the
 equivalent linear system.
+
+**Lemma D2 (coefficient-vector row space).** Let \(f_1,\dots,f_s\in\mathbb R[\lambda]\)
+have degree at most \(\omega\), let \(c_{i,a}\) be the coefficient of \(\lambda^a\)
+(with \(c_{i,a}=0\) for \(a<0\) or \(a>\omega\)), and let \(B\) be the matrix with
+rows \((i,j)\), \(0\le j<\omega\), columns \(t=0,\dots,2\omega-1\), and
+\(B_{(i,j),t}=c_{i,t-j}\). Then, reading vectors in the basis
+\(1,\lambda,\dots,\lambda^{2\omega-1}\),
+\[
+\operatorname{row}B
+=\Bigl\{\,\text{coefficient vector of }\textstyle\sum_i g_if_i
+\ :\ \deg g_i<\omega\,\Bigr\}.
+\]
+
+*Proof.* Row \((i,j)\) of \(B\) is the coefficient vector of \(\lambda^jf_i\). Hence a
+combination with weights \(y_{i,j}\) is the coefficient vector of
+\(\sum_{i,j}y_{i,j}\lambda^jf_i=\sum_ig_if_i\) with \(g_i=\sum_jy_{i,j}\lambda^j\),
+and \(\deg g_i<\omega\); conversely every \(\sum_ig_if_i\) with
+\(\deg g_i<\omega\) arises this way. Since \(\deg(\lambda^jf_i)\le\omega+j\le2\omega-1\),
+all coefficients fit in the displayed \(2\omega\) columns, and the convention
+\(c_{i,a}=0\) outside \(0\le a\le\omega\) makes the truncation automatic. \(\square\)
 
 ### 6.3 Cauchy–Binet compression
 
@@ -370,15 +390,34 @@ Define
 K(\lambda,\mu)=\sum_{|J|=\omega}
 \det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right).
 \]
-By Cauchy–Binet,
+For each fixed column set \(J\), apply Cauchy–Binet to the \(\omega\times k\)
+matrix \(P(\lambda)_{:,J}^{\mathsf T}\) and the \(k\times\omega\) matrix
+\(P(\mu)_{:,J}\):
 \[
-K(\lambda,\mu)=\sum_i f_i(\lambda)f_i(\mu).
+\det\!\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right)
+=\sum_{|I|=\omega}f_{I,J}(\lambda)f_{I,J}(\mu),
 \]
-If \(S_{a,b}\) is the coefficient of \(\lambda^a\mu^b\) in \(K\), then
+where \(f_{I,J}\) is the minor on rows \(I\) and columns \(J\). Summing over
+\(J\) gives
 \[
-(B^{\mathsf T}B)_{t,t'}=\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
+K(\lambda,\mu)=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu),
 \]
-Only \(\binom{k}{\omega}\le2^{\kappa_{\rm obs}}\) determinants of order \(\omega\) occur.
+the Gram kernel of **all** maximal minors of \(P\).
+
+Two consequences are used below.
+
+1. *Cost.* Computing \(K\) needs only \(\binom{k}{\omega}\le2^{\kappa_{\rm obs}}\)
+   determinants of order \(\omega\), one per column set \(J\); the
+   \(\binom q\omega\binom k\omega\) individual minors are never enumerated.
+2. *Coefficient identity.* Writing \(S_{a,b}\) for the coefficient of
+   \(\lambda^a\mu^b\) in \(K\) and \(c_{i,a}\) for the coefficient of
+   \(\lambda^a\) in \(f_i\), one has \(S_{a,b}=\sum_ic_{i,a}c_{i,b}\), hence, with
+   the row indexing of Lemma D2,
+   \[
+   (B^{\mathsf T}B)_{t,t'}
+   =\sum_{j=0}^{\omega-1}\sum_ic_{i,t-j}c_{i,t'-j}
+   =\sum_{j=0}^{\omega-1}S_{t-j,t'-j}.
+   \]
 
 ## 7. Theorem 2: fixed observer order
 
@@ -426,13 +465,37 @@ with \(F=GU\), so Lemma A gives \((5a)\). The spectral certificate and
 Lemma D give \((5b)\). Thus the formula is equivalent to the existence of a
 feasible \(L\).
 
-*Complexity.* There are at most \((q+1)k^q\) charts. In one chart the
-formula has \(O(q^2)\) variables, \(O(k)\) polynomial predicates, degree
-\(O(k)\), and coefficient bit length \(\operatorname{poly}(n,\mathcal L)\);
-the monomial count is at most \(k^{O(q^2)}\). Renegar's bound therefore
-gives \(\mathcal L^{O(q^2)}\) bit operations, using the coefficient-size
-lemma of Appendix A.5. The cases \(\omega=0\), \(k=0\), and \(q<r_0\) are
-handled separately; the \(r=0\) check is the polynomial test of Proposition 3c.
+*Complexity.* There are at most \((q+1)k^q\) charts. In one chart the quantified
+variables are the entries of \(X\), \(G\) and \(x\), so
+\[
+N=2q\omega+2\omega\le2q^2+2q .
+\]
+The constraints are the rank-consistency disjunction over
+\(t\le\min(\text{rows},\text{cols})\) of \(M\) (at most \(O(k)\) branches, each
+with \(O(k)\) polynomials of degree \(O(k)\)), the \(2r_0\) fixed-row equations,
+the free-row equations, and the Gram/spectral certificates (degree \(2\omega+1\)).
+Hence \(s=O(k^2)\), \(D=O(k)\le O(n)\), and all coefficients have bit length
+\(\operatorname{poly}(n,\mathcal L)\) by the coefficient-size lemma of
+Appendix A.5. Renegar's Part II bound
+\(B(\log B)(\log\log B)(sD)^{O(N)}\) gives
+\[
+(sD)^{O(N)}=\operatorname{poly}(n)^{O(q^2)}=\mathcal L^{O(q^2)}
+\]
+because \(q\) is fixed; the chart factor \((q+1)k^q\le\mathcal L^{O(q)}\) is
+absorbed. The degenerate cases are listed in §7.1.
+
+### 7.1 Degenerate cases
+
+1. *\(k=0\)* (that is, \(\ker[C;CA]=0\)). Then \(N\) has no columns, so
+   \(H=H_A=0\) and both \((5a)\) and \((5b)\) hold for every \(L\); in particular
+   for \(L=L_0\), so \(q_{\min}=r_0\).
+2. *\(\omega=0\)* with \(k>0\). Then \(H=0\), and
+   \(\operatorname{rank}(\lambda H-H_A)=0\) for all \(\lambda\) forces \(H_A=0\);
+   together with \(H=0\) this is exactly \((5a)\wedge(5b)\) for that \(L\).
+   The branch \(H=H_A=0\) of the encoding is therefore neither stronger nor
+   weaker than the condition.
+3. *\(q<r_0\)*: rejected by definition, since \(L\) must contain \(L_0\).
+4. *\(r=0\)*: Proposition 3c (§8.1).
 
 ## 8. Theorem 3: fixed effective dimension
 
@@ -949,23 +1012,26 @@ terms; summing gives \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
 #### Fixed \(q\)
 
 For fixed \(q\), the algorithm enumerates at most \((q+1)k^q\) pivot charts.
-In one chart the quantified variables are the entries of \(X,G\), and the
-spectral certificate:
+In one chart the quantified variables are the entries of \(X,G\) and the
+spectral certificate, so
 \[
-N=q\omega+q\omega+2\omega=O(q^2).
+N=q\omega+q\omega+2\omega=2q\omega+2\omega\le2q^2+2q .
 \]
-The constraints are the rank-consistency disjunction and the Gram/spectral
-certificates. Their number is \(O(k)\), their degree is \(O(k)\), and their
-coefficients have bit length \(\operatorname{poly}(n,\mathcal L)\).
-The number of monomials in \(N=O(q^2)\) variables of degree \(O(k)\) is at
-most \(k^{O(q^2)}\). Since \(q\) is fixed, \(k^{O(q^2)}\le n^{O(q^2)}\le
-\mathcal L^{O(q^2)}\), and the chart enumeration contributes another
-\(k^q\le n^q\le\mathcal L^q\) factor. Renegar's bound therefore gives
+The constraints are the rank-consistency disjunction (at most \(O(k)\) branches)
+and the Gram/spectral certificates; hence \(s=O(k^2)\), \(D=O(k)\le O(n)\), and the
+coefficients have bit length \(\operatorname{poly}(n,\mathcal L)\) by the
+coefficient-size lemma above. Renegar's bound
+\(B(\log B)(\log\log B)(sD)^{O(N)}\) therefore gives
+\[
+(sD)^{O(N)}=\operatorname{poly}(n)^{O(q^2)}=\mathcal L^{O(q^2)},
+\]
+since \(q\) is fixed, and the chart enumeration contributes the factor
+\((q+1)k^q\le\mathcal L^{O(q)}\). Hence
 \[
 \mathcal L^{O(q^2)}
 \]
-bit operations. The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are
-handled separately in polynomial time.
+bit operations. The cases \(\omega=0\), \(k=0\), \(q<r_0\) and \(r=0\) are treated
+in §7.1 (the last by Proposition 3c).
 
 #### Fixed \(\kappa_{\rm obs}\)
 
@@ -1079,9 +1145,9 @@ H=XB,\qquad H_A=GB,\qquad UX=I_\omega,\qquad BV=I_\omega,
 \]
 and the polynomial identity
 \[
-S(\lambda)(\lambda X-G)=I_\omega.
+S(\lambda)(\lambda X-G)=I_\omega,
 \]
-The last identity is linear in the coefficients \(S_j\). The rank conditions
+which is linear in the coefficients \(S_j\). The rank conditions
 \(UX=I_\omega\) and \(BV=I_\omega\) are polynomial equations; \(BV=I_\omega\)
 makes \(B\) full row rank, hence
 \[
@@ -1089,10 +1155,38 @@ makes \(B\) full row rank, hence
 =\operatorname{rank}(\lambda X-G)=\omega
 \]
 for all \(\lambda\). Also \(H_A=GB=(GU)XB=FH\) with \(F=GU\), so
-\((5a)\) holds. Conversely, a feasible pair \((H,H_A)\) admits
-\(X,B,U,V\) by rank factorization and \(S\) by the left-inverse construction.
+\((5a)\) holds.
 
-The \(\omega=0\) case is handled by \(H=H_A=0\). The number of variables is
+It remains to tie \((H,H_A)\) to the input. The rows of \(H=LN\), \(H_A=LAN\)
+satisfy, with \(h_i^0=(L_0N)_i\) and \(g_i^0=(L_0AN)_i\),
+\[
+X_iB=h_i^0,\qquad G_iB=g_i^0\qquad(1\le i\le r_0),
+\tag{B.1}
+\]
+and, for the free rows, \((H_i,H_{A,i})\in\mathcal T=\operatorname{row}[N\ AN]\),
+equivalently
+\[
+D\begin{bmatrix}(X_iB)^{\mathsf T}\\ (G_iB)^{\mathsf T}\end{bmatrix}=0
+\qquad(r_0<i\le q),
+\tag{B.2}
+\]
+where \(D\) is a rational matrix with \(\ker D=\mathcal T\). Both are
+polynomial (in fact bilinear) equations. They are not optional: without
+(B.1)–(B.2) the encoding would accept arbitrary pairs \((H,H_A)\).
+
+*Correctness of the encoding.* Suppose the system has a solution. Set
+\(L\) with first \(r_0\) rows \(L_0\) and, for each \(i>r_0\), a preimage
+\(r_i\) with \((X_iB,G_iB)=r_i[N\ AN]\), which exists by (B.2). Then
+\(H=LN\), \(H_A=LAN\) by (B.1)–(B.2), \((5a)\) follows from
+\(H_A=GB=(GU)XB\), and \((5b)\) from
+\(\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}(\lambda X-G)=\omega\)
+for all \(\lambda\). Conversely, a feasible \(L\) supplies \(X,B,U,V\) from a
+rank factorization \(H=XB\) with \(B_{:,J}=I_\omega\), \(G=FX\) with
+\(H_A=FH\) (Lemma A), and \(S\) from the left-inverse construction; then
+(B.1)–(B.2) hold by construction.
+
+The \(\omega=0\) case is handled by \(H=H_A=0\), which (B.1) forces when
+\(L_0N=0\) and rejects otherwise. The number of variables is
 \[
 O(q\omega+\omega k+q\omega+\omega q+k\omega+(2\omega-1)\omega q)
 =O(n^3),
@@ -1138,5 +1232,9 @@ shifted index are checked on 200 random pencils by
 Lemma 8.1 is compared with the gcd test on 135 random pencils, on common-root
 controls, on two constructed thin pencils whose minimal certificate degree is
 positive, and end-to-end on 51 zero-free-row instances (29 of them satisfying
-\((5a)\)) by `tools/verification/c318_r0_linear_system.py`. These are finite
-exact checks, not proofs.
+\((5a)\)) by `tools/verification/c318_r0_linear_system.py`. Lemma D2 and the
+data constraints (B.1)–(B.2) of the \(\exists\mathbb R\) encoding are checked by
+`tools/verification/c319_encoding_and_rowspace.py`: Lemma D2 on 40 random
+families, the encoding's witness direction on a constructed feasible instance
+(observable \((C,A)\), \(L_0=e_1^{\mathsf T}\), \(L=I_n\)), and the necessity of
+(B.1)–(B.2) by perturbing \(L_0\). These are finite exact checks, not proofs.

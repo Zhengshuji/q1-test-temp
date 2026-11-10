@@ -57,5 +57,6 @@ Axiom audit:
 | `c316_gram_certificate_random.py` | Gram certificate: 491 coprime families have \(e_0\in\operatorname{row}B\); 9 common-root families do not | PASS |
 | `c317_cauchy_binet_random.py` | 200 random pencils: Cauchy–Binet and shifted index \((B^{\mathsf T}B)_{t,t'}=\sum_j S_{t-j,t'-j}\) | PASS |
 | `c318_r0_linear_system.py` | 135 random pencils: gcd test ⟺ linear system (R0); counts \((2\omega-1)q\omega\) / \(2\omega^3\); common-root and zero-pencil controls; two thin constructed pencils with minimal degree \(1>0\); 51 end-to-end \(r=0\) instances (29 with \((5a)\)) agree with `spectral_gcd` | PASS |
+| `c319_encoding_and_rowspace.py` | Lemma D2 on 40 families; \(\exists\mathbb R\) encoding witness on a constructed feasible instance; necessity of (B.1)–(B.2) by perturbing \(L_0\); negative control: the row vector used by `consistency_checks.py` as a "feasible augmentation" of the two-gap example is rejected by the gcd test | PASS |
 
 The scripts are in `tools/verification/`; their PASS records are finite evidence only.

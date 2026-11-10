@@ -111,7 +111,9 @@ def main():
              [F(1), F(0), F(0), F(-1), F(0), F(-1), F(1)]]
     check_candidate(A7, C7, L07, Lstar, tag='Lstar')
 
-    # 公开例子在 q0 的显式可行增广
+    # 公开例子的一个 3 行候选。注意：它**不是**可行见证（极大子式 gcd 为三次、
+    # Toeplitz 判据也是 False；见 c319 的负对照）。这里只用它检查"两个判据一致"，
+    # 不用于声称可行性。
     spec2 = iu.spec_from_file_location('F2', os.path.join(_ROOT, 'proof', 'fernando_2gap', 'verify.py'))
     m2 = iu.module_from_spec(spec2)
     spec2.loader.exec_module(m2)

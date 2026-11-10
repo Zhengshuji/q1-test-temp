@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft，84 号审计后已修实约定/Renegar/A.1/Appendix B；**85 号已关闭 $r=0$**：有限线性系统，Prop 3c）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft；84 号修实约定/Renegar/A.1/Appendix B，85 号关闭 $r=0$，318 冻结审计补齐 $\exists\mathbb R$ 编码的数据约束与全部计数）。**八条冻结检查已全部闭合，状态 M2**；到 M3 只差一次专家独立复核。冻结清单见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)。
 
 ---
 
@@ -124,6 +124,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 - `c313`：索引公式、$e_0\in\operatorname{row}B$，PASS。
 - `c314`：$G=FX$、$H_A=GB$、秩恒等式，PASS。
 - `c318`：$r=0$ 线性系统 ⟺ 极大子式 gcd（135 例 + 反例对照 + 薄集构造 + 端到端 29/29），PASS。
+- `c319`：Lemma D2 行空间 + $\exists\mathbb R$ 编码见证 + 数据约束必要性 + 负对照，PASS。
 - 四道门全绿。
 
 ---

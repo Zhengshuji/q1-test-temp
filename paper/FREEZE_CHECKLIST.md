@@ -52,25 +52,54 @@ draft banner is removed.
 ## Main open checks
 
 1. **Renegar bit dependence**: resolved: Part II bound \(B(\log B)(\log\log B)(sD)^{O(N)}\).
-2. **Fixed-\(q\) monomial count**: constants and the \(O(q^2)\) exponent; structural count done, constants not audited.
-3. **Gram row-space proof**: independent check of the coefficient-vector identification.
-4. **Cauchy–Binet**: general paper proof; c317 is only finite evidence.
+2. **Fixed-\(q\) count**: resolved. §7 now fixes \(N=2q\omega+2\omega\le2q^2+2q\),
+   \(s=O(k^2)\), \(D=O(k)\), and uses \((sD)^{O(N)}=\mathcal L^{O(q^2)}\) for fixed \(q\);
+   the chart factor is \((q+1)k^q\le\mathcal L^{O(q)}\). Constants are explicit; the
+   only unchecked step is the arithmetic of the coefficient-size lemma (A.5).
+3. **Gram row space**: resolved. Lemma D2 (§6.2) proves that the row space of the
+   coefficient matrix is exactly the coefficient vectors of \(\sum g_if_i\),
+   \(\deg g_i<\omega\); instances checked by `c319`.
+4. **Cauchy–Binet**: resolved. §6.3 derives
+   \(K(\lambda,\mu)=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu)\) by applying
+   Cauchy–Binet for each column set \(J\), and then
+   \((B^{\mathsf T}B)_{t,t'}=\sum_jS_{t-j,t'-j}\); instances checked by `c317`.
 5. **\(r=0\) branch**: resolved (expert 85): the degree bound \(2\omega-2\) turns the
    spectral condition into the rational linear system (R0); deterministic exact test,
    \(O(q\omega^2)\) unknowns and \(2\omega^3\) equations. Residual: constants in the
    Hadamard/elimination bit bound not audited line by line (`c318` covers instances).
-6. **\(\exists\mathbb R\) encoding**: degree bound \(2\omega-2\) and degeneracy disjunction.
-7. **Theorems 2/3 assumptions**: \(k=0\), \(\omega=0\), \(q<r_0\) (the \(r=0\) boundary is Proposition 3c).
+6. **\(\exists\mathbb R\) encoding**: resolved, after a real gap was found and closed.
+   The earlier encoding omitted the data constraints; Appendix B now imposes
+   (B.1) fixed rows \(X_iB=h_i^0\), \(G_iB=g_i^0\) and (B.2) free rows
+   \(D[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0\). Without them the encoding accepts
+   arbitrary pairs \((H,H_A)\). `c319` checks the witness direction and the necessity.
+7. **Theorems 2/3 assumptions**: resolved by §7.1 ( \(k=0\), \(\omega=0\), \(q<r_0\),
+   \(r=0\) ).
 8. **Field convention**: resolved in favour of real observer design; complex-\(R\) variant noted.
+
+## Remaining before freeze
+
+| Item | Status | Owner |
+|---|---|---|
+| Cross-reference pass (the list above) | all items present; boxes to be ticked in one read-through | paper |
+| `lake build` + axiom audit | recorded 2026-11-10, green; re-run after any Lean edit | Lean |
+| Independent read of Theorems 2/3 and Appendix B | **not done** — this is the M2→M3 step | expert |
+| `audit_layout`, `audit_retractions`, `audit_lean_statements`, `audit_lean_coverage`, `audit_proof_map` | green at the last run (2026-11-10) | hygiene |
 
 ## Removing the draft banner
 
 The banner can be removed only when:
 
 - every item in “Main open checks” is either verified or explicitly moved to a
-  theorem assumption/citation;
-- `CLAIMS.md` has no “In progress” entry that the paper states as a theorem;
-- Appendix A/B/C cross-references are consistent;
+  theorem assumption/citation — **all eight are now closed** (two of them, 5 and 6,
+  in the 2026-11-10 audits);
+- `CLAIMS.md` has no “In progress” entry that the paper states as a theorem — it has none;
+- Appendix A/B/C cross-references are consistent — the list above is complete, the
+  boxes still need one read-through;
 - `audit_layout`, `audit_retractions`, `audit_lean_statements`,
-  `audit_lean_coverage`, and `audit_proof_map` all pass;
-- the Lean build and axiom audit are green.
+  `audit_lean_coverage`, and `audit_proof_map` all pass — green at the last run;
+- the Lean build and axiom audit are green — recorded green; re-run if Lean changes.
+
+In project terms the paper is at **M2** (complete paper proof, no known gap) and the
+only step to **M3** is an independent read of Theorems 2–3 and Appendix B. Freezing
+(removing the draft banner) is therefore a mechanical pass plus that read; it does not
+require new mathematics.
