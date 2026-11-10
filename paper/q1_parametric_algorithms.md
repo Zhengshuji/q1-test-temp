@@ -669,7 +669,7 @@ most \(\kappa_{\rm obs}+1\), and coefficient bit length
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
-bit operations. The case \(r=0\) is decided separately by the polynomial
+bit operations under the `poly(B)` form of Corollary 3b. The case \(r=0\) is decided separately by the polynomial
 left-inverse test; \(k=0\) and \(\omega=0\) are direct.
 
 ## Appendix B. Real-algebraic certificate
