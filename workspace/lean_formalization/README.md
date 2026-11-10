@@ -35,6 +35,18 @@
 论文 §IX 的证据表当前写 `Lean core`；完成第 0–3 步后可升级为
 "Lemma 1（矩阵形式）、Lemma 4、Lemma 5、Proposition 1 的 Lean"，但**不要**写成主定理已 kernel-checked。
 
+## 已核实的 Mathlib API（G2 用）
+
+| 需要的东西 | 现状 |
+|---|---|
+| 非零多项式根集有限 | ✅ `Polynomial.finite_setOfPred_isRoot (hp : p ≠ 0) : Set.Finite {x | IsRoot p x}`（`Algebra/Polynomial/Roots.lean:138`） |
+| 两多项式 Bézout（无次数界） | ✅ 已有 `Q1Paper.bezout_of_gcd_eq_one` |
+| 两多项式 Bézout 的**次数界**（`deg u < deg g` 等） | ❓ Mathlib 未确认；`grep gcd_eq_one_iff` 在 `Algebra/Polynomial/` 下无命中，需要自己写 |
+| 超平面规避 | ✅ `Q1Paper.exists_forall_apply_ne_zero` |
+| 代数闭域上"非寻常多项式有根" | ❓ 未确认名字（`IsAlgClosed.exists_root` 一类），搜索时注意别在项目根跑 `grep -r`（一次跑错把整个仓库扫了一遍） |
+
+**踩坑记录**：`linarith` 只在**有序**环上可用；一般域 `K` 上必须用 `field_simp` / `eq_neg_iff_add_eq_zero` / `ring` 一类等式重写。`linear_combination` 在当前 import 集合下不可用。
+
 ## 88 号回复的补充（体裁与形式化覆盖）
 
 - **体裁定案**：parameterized algorithms / complexity 论文，控制论只作动机；形式化优先级**不因体裁改变**，
