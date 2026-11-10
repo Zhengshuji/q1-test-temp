@@ -15,7 +15,9 @@ Proposition 3c (the 85 review's linear-system test).
 
 | File | Purpose |
 |---|---|
-| `q1_parametric_algorithms.md` | the paper (Markdown, English) |
+| `q1_parametric_algorithms.md` | the paper (Markdown, English) — source of record |
+| `q1_parametric_algorithms.pdf` | compiled PDF (23 pages) |
+| `build/md2tex.py` | Markdown → LaTeX converter used for the PDF |
 | `REVIEW_NOTES.md` | companion note: residual risks, ranked, with the three questions to the reader |
 | `CLAIMS.md` | claim ledger: 6 lemmas + 3 theorems + 2 corollaries, status and dependencies |
 | `LEAN_MAP.md` | paper statement ↔ Lean declaration map, with coverage gaps |
@@ -23,6 +25,23 @@ Proposition 3c (the 85 review's linear-system test).
 | `COMPLEXITY_AUDIT.md` | structural audit of the fixed-\(q\) and FPT bounds; Renegar dependence |
 | `FREEZE_CHECKLIST.md` | theorem/lemma inventory, cross-references, external-reference checks, freeze conditions |
 | `lean/Q1Paper/` | mirror of the WSL Lean project |
+
+## PDF build
+
+Requires TeX Live (tested with TeX Live 2024, `pdflatex` on PATH). From the repository
+root:
+
+```text
+python paper/build/md2tex.py
+cd paper/build/out
+pdflatex paper.tex
+pdflatex paper.tex
+```
+
+`build/md2tex.py` handles only the Markdown subset used by this paper (ATX headings,
+`\[ ... \]` and `\( ... \)` math, pipe tables, ordered/unordered lists, bold/italic,
+code spans) and normalises the five non-ASCII characters that occur in the text. It is
+not a general Markdown converter; the `.md` file remains the source of record.
 
 ## Lean project
 
