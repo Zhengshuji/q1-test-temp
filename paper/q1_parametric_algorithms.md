@@ -674,14 +674,27 @@ left-inverse test; \(k=0\) and \(\omega=0\) are direct.
 
 ## Appendix B. Real-algebraic certificate
 
-For fixed \(q\), the condition \((5b)\) is the full-row-rank condition on the
-polynomial pencil \(Q(\lambda)=\lambda X-G\). It is equivalent to the
-existence of a polynomial left inverse
+For fixed \(q\), the condition \((5b)\) is the full-column-rank condition on the
+polynomial pencil \(Q(\lambda)=\lambda X-G\), a \(q\times\omega\) matrix.
+It is equivalent to the existence of a polynomial left inverse
 \[
-X(\lambda)Q(\lambda)=I_\omega,
-\qquad \deg X\le\omega-1.
+S(\lambda)Q(\lambda)=I_\omega.
 \]
-The coefficients of \(X\) are the unknowns; the identity is linear in them and
+The degree bound is \(2\omega-2\), not \(\omega-1\). Indeed, let
+\(f_{I,J}\) be the maximal minors (choose \(\omega\) rows \(I\); then
+\(Q_{I,J}\) is \(\omega\times\omega\)). If \(Q\) has rank \(\omega\)
+over \(\mathbb C[\lambda]\), the \(f_{I,J}\) have gcd one. Lemma D1 gives
+\(g_{I,J}\) with \(\deg g_{I,J}<\omega\) and
+\(\sum g_{I,J}f_{I,J}=1\). Let \(S_{I,J}\) be the \(\omega\times q\)
+matrix whose \(I\)-columns are \(\operatorname{adj}(Q_{I,J})\) and whose
+other columns are zero. Then
+\[
+S_{I,J}Q=f_{I,J}I_\omega,
+\]
+so \(S=\sum g_{I,J}S_{I,J}\) satisfies \(SQ=I_\omega\). Since
+\(\deg\operatorname{adj}(Q_{I,J})\le\omega-1\) and
+\(\deg g_{I,J}<\omega\), we get \(\deg S\le2\omega-2\). The coefficients
+of \(S\) are the unknowns; the identity is linear in them and
 has \(O(\omega^2q)=O(q^3)\) entries. Complex variables are encoded by real and
 imaginary parts, and the degree bound follows from the standard right-inverse
 criterion for polynomial matrices (Noferini–Van Dooren). Degenerate strata
