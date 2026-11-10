@@ -508,6 +508,19 @@ Three outcomes remain compatible with the present results: \(q1\in\mathrm P\);
 \(q1\) is \(\exists\mathbb R\)-complete; or \(q1\) has an intermediate parameterized
 classification. The paper makes no claim among them.
 
+### 10.1 Limitations
+
+1. **The \(r=0\) branch.** Theorem 3 is stated for \(r\ge1\). The \(r=0\)
+   case reduces to the full-column-rank condition of the degree-one pencil
+   \(\lambda X-G\). The adjugate construction proves the degree bound
+   \(2\omega-2\), but a polynomial-time exact Kronecker/Smith algorithm with a
+   controlled bit bound is not established here; Appendix A.5.1 records this
+   as an open obligation.
+2. **Coefficient bounds.** The coefficient-size lemma in Appendix A.5 is
+   paper-level; its constants have not been independently audited.
+3. **Hardness.** The paper contains no hardness reduction. The unrestricted
+   complexity of \(q1\) remains open.
+
 ## References
 
 [Fernando et al. 2010] J. A. Fernando, H. Trinh, L. Jennings. Functional observability and
