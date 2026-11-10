@@ -3,7 +3,7 @@
 > **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft）；Lean 工程 `paper/lean/Q1Paper/`（WSL 独立构建，Basic 已绿）。
+> **论文阶段**：[paper/q1_parametric_algorithms.md](paper/q1_parametric_algorithms.md)（draft）；冻结检查见 [paper/FREEZE_CHECKLIST.md](paper/FREEZE_CHECKLIST.md)；Lean 工程 `paper/lean/Q1Paper/`（WSL 独立构建，Basic 已绿）。
 
 ---
 
