@@ -1,4 +1,4 @@
-\documentclass[journal]{IEEEtran}
+﻿\documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{amsthm}
 \usepackage{booktabs,array}
@@ -330,7 +330,7 @@ Because $N$ has full column rank, its $k$ columns are linearly independent in th
 
 \section{Rank factorization, consistency, and the finite certificate}\label{sec:certificate}
 \subsection{Rank factorization and consistency}\label{sec:consistency}
-\paragraph{Pivot factorization}\label{sec:pivot}
+\paragraph*{Pivot factorization}\label{sec:pivot}
 Let $\omega>0$. For a rank-$\omega$ matrix $H$, choose a pivot set $J\subseteq[k]$, $|J|=\omega$, such that
 
 \[
@@ -338,14 +338,14 @@ X=H_{:,J}\in\mathbb R^{q\times\omega}
 \]
 has full column rank. Then $H=XB,,\  B\in\mathbb C^{\omega\times k},,\  B_{:,J}=I_\omega$.
 
-\paragraph{The $G=FX$ substitution}\label{sec:gsub}
+\paragraph*{The $G=FX$ substitution}\label{sec:gsub}
 If $H_A=FH$, put $G=FX\in\mathbb R^{q\times\omega}$.
 
 Then $H_A=GB,,\  P(\lambda)=(\lambda X-G)B$.
 
 Conversely, if $H_A=GB$ and $X_LX=I_\omega$, then $F=GX_L$ satisfies $FH=H_A$.
 
-\paragraph{Parametric linear system}\label{sec:param}
+\paragraph*{Parametric linear system}\label{sec:param}
 Let $D$ be a rational matrix with $\ker D=\mathcal T$. The fixed rows satisfy $X_iB=h_i^0,,\  G_iB=g_i^0$,
 
 and every free row satisfies
@@ -355,7 +355,7 @@ D\begin{bmatrix}(X_iB)^{\mathsf T}\\ (G_iB)^{\mathsf T}\end{bmatrix}=0.
 \]
 After substituting $B_{:,J}=I_\omega$, these equations are linear in the remaining entries $b$ of $B$: $M(X,G)b=c(X,G)$.
 
-\paragraph{Rank consistency}\label{sec:rankcons}
+\paragraph*{Rank consistency}\label{sec:rankcons}
 \begin{lem}[3] For real matrices $M,c$,
 
 \[
@@ -378,7 +378,7 @@ where $d_1=\min(\text{rows},\text{cols})$ of $M$ and $e_j$ is the $j$-th element
 \end{lem}
 \emph{Proof.} $Mb=c$ is consistent iff $c\in\operatorname{im}M$. Since $\operatorname{im}\Gamma=\operatorname{im}M$ and $\operatorname{im}\Gamma'=\operatorname{im}[M\ c]$, this is equivalent to equality of the two ranks. For a positive semidefinite matrix $\Gamma$, $e_t(\Gamma)>0$ and $e_{t+1}(\Gamma)=0$ exactly when $\operatorname{rank}\Gamma=t$; the last condition forces $\operatorname{rank}\Gamma'\le t$, and $\Gamma'\succeq\Gamma$ gives equality.
 
-\paragraph{Spectral reduction}\label{sec:spectral}
+\paragraph*{Spectral reduction}\label{sec:spectral}
 Because $B$ has full row rank,
 
 \[
@@ -418,7 +418,7 @@ For a positive semidefinite matrix $\Gamma$, the $t$-th elementary symmetric pol
 
 
 \subsection{The spectral certificate}\label{sec:spectrum}
-\paragraph{Bezout degree bound}\label{sec:bezout}
+\paragraph*{Bezout degree bound}\label{sec:bezout}
 \begin{lem}[4] Let $\omega\ge1$ and let $f_1,\ldots,f_s\in\mathbb R[\lambda]$ have degree at most $\omega$ and no common complex root. Then there exist real polynomials $g_i$ with $\deg g_i<\omega$ such that
 
 \[
@@ -427,7 +427,7 @@ For a positive semidefinite matrix $\Gamma$, the $t$-th elementary symmetric pol
 \end{lem}
 \emph{Proof.} Choose a nonzero real combination $g=\sum a_i f_i$. At each complex root $\alpha$ of $g$, the condition $h(\alpha)=0$ for $h=\sum b_i f_i$ is a proper real linear condition on $b$; avoiding the finite union of these proper subspaces gives $h$ with no common root with $g$. Then $g,h$ are coprime and the two-polynomial Bezout identity gives multipliers of degree less than $\omega$; expanding gives the claim.
 
-\paragraph{Gram certificate}\label{sec:gram}
+\paragraph*{Gram certificate}\label{sec:gram}
 Let $f_i$ be the maximal minors of $P(\lambda)$. Form a matrix $B$ whose rows are indexed by $(i,j)$, $0\le j<\omega$, and whose columns are indexed by $t=0,\ldots,2\omega-1$, with $B_{(i,j),t}=c_{i,t-j}$,
 
 where $c_{i,a}$ is the coefficient of $\lambda^a$ in $f_i$. Then
@@ -450,7 +450,7 @@ with $e_0=(1,0,\ldots,0)$.
 \end{lem}
 \emph{Proof.} Row $(i,j)$ of $B$ is the coefficient vector of $\lambda^jf_i$. Hence a combination with weights $y_{i,j}$ is the coefficient vector of $\sum_{i,j}y_{i,j}\lambda^jf_i=\sum_ig_if_i$ with $g_i=\sum_jy_{i,j}\lambda^j$, and $\deg g_i<\omega$; conversely every $\sum_ig_if_i$ with $\deg g_i<\omega$ arises this way. Since $\deg(\lambda^jf_i)\le\omega+j\le2\omega-1$, all coefficients fit in the displayed $2\omega$ columns, and the convention $c_{i,a}=0$ outside $0\le a\le\omega$ makes the truncation automatic. $\square$
 
-\paragraph{Cauchy--Binet compression}\label{sec:cb}
+\paragraph*{Cauchy--Binet compression}\label{sec:cb}
 Define
 
 \[
@@ -816,7 +816,7 @@ where $N$ is the number of real variables, $s$ the number of polynomials, $D$ th
 \end{enumerate}
 \emph{Proof.} Gaussian elimination on $[C;CA]$ writes $N$ as ratios of minors of the input; Cramer's rule and Hadamard's bound give $\operatorname{poly}(n,\mathcal L)$ bits. The same applies to $D$. Each entry of $H=LN$ is a sum of $n$ products, and each Gram entry is a sum of $q$ such products, so the bit length remains $\operatorname{poly}(n,\mathcal L)$. A maximal minor of $P$ is a determinant of an $\omega\times\omega$ matrix whose entries are linear in the entries of $H,H_A$; Hadamard's bound gives $\operatorname{poly}(n,\mathcal L)$ bits for each coefficient. The matrix $B^{\mathsf T}B$ has at most $2^{\kappa_{\rm obs}}$ determinant terms, and $e_j$ has at most $k^{j}\le\kappa_{\rm obs}^{\kappa_{\rm obs}}$ terms; summing gives $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. $\square$
 
-\paragraph{Fixed $q$}
+\paragraph*{Fixed $q$}
 For fixed $q$, the algorithm enumerates at most $(q+1)k^q$ pivot charts. In one chart the quantified variables are the entries of $X,G$ and the spectral certificate, so $N=q\omega+q\omega+2\omega=2q\omega+2\omega\le2q^2+2q$.
 
 The constraints are the rank-consistency disjunction (at most $O(k)$ branches) and the Gram/spectral certificates; hence $s=O(k^2)$, $D=O(k)\le O(n)$, and the coefficients have bit length $\operatorname{poly}(n,\mathcal L)$ by the coefficient-size lemma above. Renegar's bound $B(\log B)(\log\log B)(sD)^{O(N)}$ therefore gives $(sD)^{O(N)}=\operatorname{poly}(n)^{O(q^2)}=\mathcal L^{O(q^2)}$,
@@ -828,7 +828,7 @@ since $q$ is fixed, and the chart enumeration contributes the factor $(q+1)k^q\l
 \]
 bit operations. The cases $\omega=0$, $k=0$, $q<r_0$ and $r=0$ are treated in Section~\ref{sec:deg} (the last by Proposition 1).
 
-\paragraph{Fixed $\kappa_{\rm obs}$}
+\paragraph*{Fixed $\kappa_{\rm obs}$}
 Assume $r\ge1$, so $k\le d_0\le\kappa_{\rm obs}$; both inequalities are Lean-verified (\texttt{finrank\_\allowbreak{}domain\_\allowbreak{}le\_\allowbreak{}freePairSpace}, \texttt{freePairDim\_\allowbreak{}le\_\allowbreak{}kappaObs}). The Gram matrices $G_H=H^{\mathsf T}H$ and $G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A$ are $k\times k$, hence of size at most $\kappa_{\rm obs}$. Their elementary symmetric polynomials $e_j$ for $j\le\omega+1\le\kappa_{\rm obs}+1$ can be evaluated by determinant expansion in $k^{O(j)}=f(\kappa_{\rm obs})$ operations.
 
 The matrix $B^{\mathsf T}B$ is computed from the Cauchy--Binet kernel $K(\lambda,\mu)$. The sum has at most $\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an $\omega\times \omega$ determinant; all coefficients are rational of bit length $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. Thus the preprocessing costs $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$.
@@ -845,7 +845,7 @@ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
 bit operations. The case $r=0$ is not covered by this counting; it is decided separately by Proposition 1, whose own counting is in Section~\ref{sec:zero}. The cases $k=0$ and $\omega=0$ are direct.
 
-\paragraph{A.5.1 The $r=0$ branch: proof details}
+\paragraph*{The $r=0$ branch: proof details}
 Lemma 6 rests on the adjugate construction for \emph{rectangular} pencils, so we spell out why no square assumption enters. For $Q\in\mathbb Q[\lambda]^{q\times\omega}$ and each $\omega$-element row set $I\subseteq\{1,\dots,q\}$, let $E_I\in\mathbb Q^{\omega\times q}$ be the row selection and $Q_I=E_IQ$. Then
 
 \[
