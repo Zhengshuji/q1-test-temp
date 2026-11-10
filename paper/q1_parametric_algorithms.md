@@ -148,9 +148,12 @@ nonzero constant.
 
 *Proof.* (i) is the row-space form of the rank equality defining \((5a)\):
 \(\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]\) is equivalent to
-\(LA\subseteq\operatorname{row}[L;CA;C]\). Right multiplication by \(N\) kills \(CA\) and
-\(C\), giving (i). (ii) expresses each row of \(H_A\) as a linear combination of the rows of
-\(H\); collect the coefficients in \(F\). (iii) is the standard maximal-minor criterion for
+\(\operatorname{row}(LA)\subseteq\operatorname{row}[L;CA;C]\). Right multiplication by \(N\)
+kills \(CA\) and \(C\), so \(\operatorname{row}H_A\subseteq\operatorname{row}H\).
+Conversely, if \(H_A=\Lambda H\), then \((LA-\Lambda L)N=0\), so every row of
+\(LA-\Lambda L\) lies in \(K_0^{\perp}=\operatorname{row}[C;CA]\), which is contained in
+\(\operatorname{row}[L;CA;C]\); hence \((5a)\). (ii) expresses each row of \(H_A\) as a
+linear combination of the rows of \(H\); collect the coefficients in \(F\). (iii) is the standard maximal-minor criterion for
 a rectangular pencil to have constant rank \(\omega\): a common root of all maximal minors is
 exactly a \(\lambda\) at which the rank drops. (iv) follows from (iii) at \(\lambda=0\):
 \(\operatorname{rank}H_A=\operatorname{rank}H\).
