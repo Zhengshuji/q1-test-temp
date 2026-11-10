@@ -288,7 +288,7 @@ Thus \((5b)\) is equivalent to
 
 ### 6.1 Bezout degree bound
 
-**Lemma D1.** Let \(f_1,\ldots,f_s\in\mathbb R[\lambda]\) have degree at most \(\omega\)
+**Lemma D1.** Let \(\omega\ge1\) and let \(f_1,\ldots,f_s\in\mathbb R[\lambda]\) have degree at most \(\omega\)
 and no common complex root. Then there exist real polynomials \(g_i\) with
 \(\deg g_i<\omega\) such that
 \[
