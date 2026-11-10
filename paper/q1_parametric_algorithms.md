@@ -722,3 +722,7 @@ Lean declarations currently covering the algebraic kernel:
 - `KappaObs.kappaObs_eq_row_count` (reused effective-dimension lemma).
 
 The complexity/QE steps are not Lean-formalized; see `LEAN_MAP.md`.
+
+The r=0 rectangular-adjugate construction is checked on 300 random full-row-rank
+linear pencils by `tools/verification/c315_r0_left_inverse.py`; this is finite
+exact verification, not a proof.

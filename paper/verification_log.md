@@ -53,5 +53,6 @@ Axiom audit:
 | `c312_fixed_q_factor.py` | \(H=XB\), \(B_J=I\), \(H_A=FH\), rank identity | PASS |
 | `c313_gram_indexing.py` | shifted-index formula and \(e_0\in\operatorname{row}B\) | PASS |
 | `c314_G_form.py` | \(G=FX\), \(H_A=GB\), rank identity | PASS |
+| `c315_r0_left_inverse.py` | r=0 rectangular adjugate: \(SQ=I\), \(\deg S\le2\omega-2\) on 300 random pencils | PASS |
 
 The scripts are in `tools/verification/`; their PASS records are finite evidence only.
