@@ -1,0 +1,64 @@
+% Draft of the two algorithm boxes (to be merged into the paper).
+% Requires in the preamble:
+%   \usepackage{algorithm}
+%   \usepackage{algpseudocode}
+%   \floatname{algorithm}{Algorithm}
+%   \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+%   \renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{algorithm}[!t]
+\caption{Deciding $\mathrm{DEC}(q)$ for a fixed order $q$}
+\label{alg:fixed-q}
+\begin{algorithmic}[1]
+\Require $A\in\mathbb Q^{n\times n}$, $C\in\mathbb Q^{p\times n}$,
+$L_0\in\mathbb Q^{r_0\times n}$, integer $q\ge r_0$.
+\Ensure \textsc{feasible} or \textsc{infeasible}.
+\State $N\gets$ basis of $\ker[C;CA]$;\quad $k\gets$ number of columns of $N$
+\State $h^0\gets L_0N$;\quad $g^0\gets L_0AN$;\quad $D\gets$ rational matrix with $\ker D=\operatorname{row}[N\ AN]$
+\For{$\omega=0$ \textbf{to} $\min(q,k)$}
+  \For{each $J\subseteq[k]$ with $|J|=\omega$}
+    \State form $\Phi_{\omega,J}(X,G,x)$ over $X,G\in\mathbb R^{q\times\omega}$,
+           $x\in\mathbb R^{2\omega}$ with
+    \Statex \quad (i) $e_\omega(X^{\mathsf T}X)>0$;
+    \Statex \quad (ii) the rank-consistency formula of Lemma~\ref{lem:consistency}
+           for $M(X,G)b=c(X,G)$ with $B_{:,J}=I_\omega$;
+    \Statex \quad (iii) $X_iB=h_i^0$ and $G_iB=g_i^0$ for $i\le r_0$;
+    \Statex \quad (iv) $D[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0$ for $i>r_0$;
+    \Statex \quad (v) $Z^{\mathsf T}Zx=e_0$, with $Z$ from the maximal minors of $\lambda X-G$
+           (Lemma~\ref{lem:gram}).
+    \If{$\Phi_{\omega,J}$ is real-feasible}
+      \State \Return \textsc{feasible}
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return \textsc{infeasible}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[!t]
+\caption{Deciding $\mathrm{DEC}(q)$ in time $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$}
+\label{alg:fpt}
+\begin{algorithmic}[1]
+\Require $A,C,L_0,q$ as above; $r=q-r_0$.
+\Ensure \textsc{feasible} or \textsc{infeasible}.
+\If{$r=0$}
+  \State \Return the exact test of Proposition~\ref{prop:zero} on $L=L_0$
+\EndIf
+\State $N\gets$ basis of $\ker[C;CA]$;\quad $d_0\gets\operatorname{rank}[N\ AN]$;\quad
+$\kappa_{\rm obs}\gets rd_0$
+\State choose a rational basis $T$ of $\mathcal T=\operatorname{row}[N\ AN]$
+\State introduce $t\in\mathbb R^{\kappa_{\rm obs}}$, the coordinates of the $r$ free rows in $T$
+\State $H(t)\gets[L_0;R(t)]N$ and $H_A(t)\gets[L_0;R(t)]AN$
+\For{$\omega=0$ \textbf{to} $\min(q,k)$}
+  \State form $\Psi_\omega(t,x)$ with
+  \Statex \quad (i) $e_\omega(G_H)>0$ and $e_{\omega+1}(G_S)=0$, where
+           $G_H=H^{\mathsf T}H$, $G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A$;
+  \Statex \quad (ii) $Z^{\mathsf T}Zx=e_0$, with $Z^{\mathsf T}Z$ computed from the kernel
+           $K(\lambda,\mu)$ by Cauchy--Binet (Lemma~\ref{lem:cb}).
+  \If{$\Psi_\omega$ is real-feasible}
+    \State \Return \textsc{feasible}
+  \EndIf
+\EndFor
+\State \Return \textsc{infeasible}
+\end{algorithmic}
+\end{algorithm}

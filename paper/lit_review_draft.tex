@@ -1,0 +1,62 @@
+\section{Literature Review}\label{sec:lit}
+
+\subsection{Characterization of functional observers.}
+The rank conditions (5a) and (5b) used here are stated in \cite{fer10} for a functional observer of prescribed order whose first block of rows is fixed. That statement is a characterization of the feasible row blocks $L=[L_0;R]$; it carries no computational-complexity assertion. A unified treatment is given in \cite{dar25}, which places the earlier conditions in a common algebraic framework; that framework is structural, not computational.
+
+Two recent works sharpen the description to one condition per order. In \cite{fer26a} the functional observability indices $\eta_j$ are introduced, the minimum dimension permitted by the algebraic existence condition is shown to equal $q_0=\sum_j\eta_j$, the complete family of augmentations attaining that dimension is determined, and necessary and sufficient spectral feasibility conditions are given for that dimension to be the minimum achievable order. The same work shows that the construction reduces to the Darouach and Luenberger constructions in special cases and that intermediate orders may exist. In \cite{fer26b} the feasible orders are characterized one by one on the interval between $q_0$ and $n_0-p$, with $n_0$ the rank of the observability matrix, through a nullspace representation in the original state space and through rank and matrix-pencil forms of the algebraic and spectral conditions; the minimum order is the smallest spectrally feasible order in that spectrum.
+
+Neither \cite{fer26a} nor \cite{fer26b} states a decision procedure with a running-time or bit-complexity bound. The per-order conditions are existential statements over a chart and a parameter, and the complexity of deciding feasibility at a prescribed order is left open. The characterization literature therefore supplies the conditions but not their computational cost; the present paper takes the conditions as given and asks for that cost.
+
+\subsection{Complexity of adjacent design problems.}
+Hardness is known for several design problems adjacent to the present one. For sensor placement, \cite{dey21} proves NP-completeness, for every fixed $k>2$, of choosing a minimum sensor set whose structural observability index does not exceed $k$. For functional observability, \cite{zha25} proves NP-hardness of selecting a minimum sensor set that renders $(A,C_S,F)$ functionally or structurally functionally observable, by reduction from set cover, and records that the problem remains NP-hard when $C=I_n$. For static output feedback, \cite{lof26} proves NP-hardness of deciding whether a single-input multi-output system admits a gain $K$ with $A+BKC$ Hurwitz, by reduction from Betweenness, \cite{bar26} proves the same conclusion by reduction from Subset Sum, and \cite{liu26} strengthens it to $\exists\mathbb R$-completeness for rational data, with an exact algorithm exponential only in an effective gain dimension. Affine rank minimization is $\exists\mathbb R$-complete already at rank three \cite{maj26}.
+
+These results do not transfer to the problem studied here. In the sensor-placement problems the quantified object is a subset of the rows of $C$, so $C$ is itself a design variable, whereas here $C$ is fixed and the design variable is the set of observer rows $L$. The predicates differ as well: static output feedback requires a gain that places the spectrum in the open left half-plane, a condition on the spectral abscissa, while the present condition requires a constant rank at every complex $\lambda$, a non-vanishing condition on the maximal minors of a pencil. A reduction would further have to preserve the single block $R$ occurring in both (5a) and (5b), and the common origin of $H=LN$ and $H_A=LAN$; in rank-constrained formulations every entry of the constrained matrix is free. The prescribed-order problem therefore remains open, and the results above delimit where a reduction could be sought.
+
+\subsection{Polynomial-matrix and real-algebraic tools.}
+The tools used below are classical. B\'ezout identities together with degree bounds for polynomial-matrix left inverses \cite{fab90} bound the degree of a left inverse of the pencil $\lambda X-G$, and that bound turns the spectral condition into a finite linear system rather than a quantified statement over $\lambda$. Matrix-pencil and pencil-completion theory \cite{bee88,dod08} supplies the vocabulary of Kronecker invariants and shows that pencil completion is governed by finitely many inequalities on those invariants; it is background only, because the completion variable here is a row subspace rather than an arbitrary pencil. Cauchy--Binet expansion and the Bezoutian formalism of elimination theory \cite{emi99} give the Gram-kernel identity that assembles the certificate matrix from $\binom{k}{\omega}$ determinants of order $\omega$ without enumerating the maximal minors; the terminology of polynomial eigenvalue problems follows \cite{nof23}. Renegar's decision procedure for the first-order theory of the reals \cite{ren92}, with the complexity bounds recorded in \cite{bpr06}, converts each existential formula into a bit bound of the form $B(\log B)(\log\log B)(sD)^{O(N)}$.
+
+None of these ingredients is new. The contribution lies in their combination, which keeps the certificate parameter-sized: the compression to $(H,H_A)$ bounds the variable count by $q$ and $\kappa_{\rm obs}$ rather than by the $n^2$ entries of a general pencil. No novelty is claimed for any tool individually.
+
+% =====================================================================
+% NEW BIB ENTRIES
+% Append the following \bibitem entries to the bibliography of the main
+% file. Lines are commented out here so that this draft can be compiled
+% stand-alone; remove the leading "% " to activate them.
+% =====================================================================
+%
+% \bibitem{dey21} P. Dey, N. Balachandran, D. Chatterjee. Complexity of
+%   constrained sensor placement problems for optimal observability.
+%   \emph{Automatica}, vol. 131, Art. no. 109758, 2021,
+%   doi: 10.1016/j.automatica.2021.109758.
+%
+% \bibitem{zha25} Y. Zhang, T. Fernando, M. Darouach. Functional
+%   observability, structural functional observability, and optimal sensor
+%   placement. \emph{IEEE Trans. Automat. Control}, vol. 70, no. 3,
+%   pp. 1592--1607, 2025, doi: 10.1109/TAC.2024.3462558.
+%   (arXiv:2307.08923.)
+%
+% \bibitem{lof26} J. L\"{o}fberg. Static output-feedback stabilization is
+%   NP-hard. arXiv:2609.16886, 2026 (preprint).
+%   TODO: no journal or conference version is recorded in the source notes.
+%
+% \bibitem{liu26} Z. Liu. Computational complexity of static output feedback
+%   stabilization. arXiv:2610.00390, 2026 (preprint).
+%   TODO: no journal or conference version is recorded in the source notes.
+%
+% \bibitem{bar26} G. Barkai, I. Shames. On the NP-hardness of unconstrained
+%   static output feedback stabilization. arXiv:2609.38728, 2026 (preprint).
+%   TODO: no journal or conference version is recorded in the source notes.
+%
+% \bibitem{maj26} A. Majumdar. Affine rank minimization is
+%   $\exists\mathbb{R}$ complete. arXiv:2602.14037, 2026 (preprint).
+%   TODO: no journal or conference version is recorded in the source notes.
+%
+% \bibitem{dod08} M. Dodig. Matrix pencils completion problems.
+%   \emph{Linear Algebra Appl.}, vol. 428, pp. 259--304, 2008.
+%   TODO: issue number and DOI are not recorded in the source notes.
+%
+% \bibitem{bpr06} S. Basu, R. Pollack, M.-F. Roy. \emph{Algorithms in Real
+%   Algebraic Geometry}, 2nd ed. Berlin, Germany: Springer, 2006,
+%   Algorithms and Computation in Mathematics, vol. 10.
+%   TODO: the DOI was not recorded in the source notes; the edition and
+%   series volume should be checked against the publisher's record.
