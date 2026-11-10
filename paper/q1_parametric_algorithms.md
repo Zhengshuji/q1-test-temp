@@ -435,22 +435,42 @@ bit operations, where
 \]
 and \(r\) is the number of free observer rows.
 
-*Proof strategy.* Use Lemma B to parametrize all free rows by \(\kappa_{\rm obs}\) real
-variables. Encode \((5a)\) by
+*Algorithm and correctness.* Use Lemma B to parametrize all free rows by
+\(\kappa_{\rm obs}\) real variables \(t\). For each \(\omega=0,\dots,q\),
+form the matrices \(H(t),H_A(t)\), and impose
 \[
 G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,
 \]
 \[
-(5a)\iff e_\omega(G_H)>0\ \wedge\ e_{\omega+1}(G_S)=0.
+e_\omega(G_H)>0,\qquad e_{\omega+1}(G_S)=0,
 \]
-Encode \((5b)\) by the \(2\omega\)-variable certificate of Lemma D. Compute \(B^{\mathsf T}B\)
-from \(K(\lambda,\mu)\) by Cauchy–Binet. The quantified variables are
+together with the \(2\omega\)-variable certificate
+\[
+B^{\mathsf T}Bx=e_0
+\]
+of Lemma D, where \(B\) is built from the maximal minors of
+\(P(\lambda)=\lambda H(t)-H_A(t)\) and \(B^{\mathsf T}B\) is computed from
+\(K(\lambda,\mu)\) by Cauchy–Binet.
+
+If a feasible \(L=[L_0;R]\) exists, let \(t\) be the coordinates of its free
+rows. Then \(H=LN\), \(H_A=LAN\); the Gram conditions encode \((5a)\)
+(Lemma B and the positivity of elementary symmetric functions), and the
+certificate encodes \((5b)\) (Lemma D). Hence the formula is true.
+
+Conversely, if the formula is true for some \(t\), define \(L\) by taking
+\(L_0\) and, for each free row pair in \(\mathcal T\), a preimage under
+\([N\ AN]\). Then \(H=LN\), \(H_A=LAN\). The two Gram conditions give
+\(\operatorname{rank}H=\omega\) and \(\operatorname{row}H_A\subseteq
+\operatorname{row}H\), hence \((5a)\) by Lemma A; the certificate gives
+\((5b)\) by Lemma D. Thus the formula is equivalent to feasibility.
+
+The quantified variables are
 \[
 N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})
 \]
-(the discrete choice of \(\omega\) is a finite disjunction, not an existential real
-variable). The number of polynomials, their degree, and their coefficient bit
-length are all \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
+(the discrete choice of \(\omega\) is a finite disjunction, not an existential
+real variable). The number of polynomials, their degree, and their coefficient
+bit length are all \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\).
 
 Renegar's Part II bit bound has the form
 \[
