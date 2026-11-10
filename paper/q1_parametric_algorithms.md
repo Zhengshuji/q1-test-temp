@@ -201,6 +201,10 @@ H=XB,\qquad B\in\mathbb C^{\omega\times k},\qquad B_{:,J}=I_\omega.
 
 ### 5.2 The \(G=FX\) substitution
 
+*Lean status.* The algebraic substitution is verified in `Q1Paper.G_form_iff`:
+if \(X\) has a left inverse, then \(H_A=F(XB)\) for some \(F\) iff
+\(H_A=GB\) for some unconstrained \(G\).
+
 If \(H_A=FH\), put
 \[
 G=FX\in\mathbb C^{q\times\omega}.
@@ -450,6 +454,7 @@ Lean declarations currently covering the algebraic kernel:
 - `Q1Paper.mem_freePairSpace_iff`, `finrank_freePairSpace_add_ker`, `kappaObs_eq_mul_freePairSpace` (Lemma B free-pair space);
 - `Q1Paper.exists_solution_iff_span_le_range`, `exists_solution_iff_range_eq_sup_span` (Lemma C consistency);
 - `Q1Paper.bezout_of_gcd_eq_one`, `Q1Paper.sum_sq_eq_zero_iff` (Lemma D Bezout/positivity core);
+- `Q1Paper.G_form_iff` (Lemma C `G=FX` substitution);
 - `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap`,
   `Q1Paper.finrank_range_pairMap`, `Q1Paper.finrank_range_pairMap_common`;
 - `b24_factor`, `b24_factor_unique`

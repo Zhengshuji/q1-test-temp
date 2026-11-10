@@ -32,6 +32,7 @@ Axiom audit:
 'Q1Paper.exists_solution_iff_range_eq_sup_span' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.bezout_of_gcd_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Q1Paper.sum_sq_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1Paper.G_form_iff' depends on axioms: [propext, Quot.sound]
 'b24_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'b24_factor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KappaObs.kappaObs_eq_row_count' depends on axioms: [propext, Classical.choice, Quot.sound]

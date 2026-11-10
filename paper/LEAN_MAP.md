@@ -21,6 +21,7 @@
 | Lemma B (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | Lean | literal |
 | Lemma C (consistency) | `Q1Paper.exists_solution_iff_span_le_range` | `RankConsistency.lean` | Lean | literal |
 | Lemma C (range form) | `Q1Paper.exists_solution_iff_range_eq_sup_span` | `RankConsistency.lean` | Lean | literal |
+| Lemma C (G=FX substitution) | `Q1Paper.G_form_iff` | `FixedOrder.lean` | Lean | literal, X left-invertible |
 | Lemma D (two-polynomial Bezout) | `Q1Paper.bezout_of_gcd_eq_one` | `SpectralCertificate.lean` | Lean | literal for Euclidean gcd one |
 | Lemma D (Gram positivity) | `Q1Paper.sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | Lean | literal |
 
