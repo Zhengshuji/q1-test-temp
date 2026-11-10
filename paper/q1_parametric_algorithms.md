@@ -61,7 +61,8 @@ and impose
 These are the Fernando--Trinh--Jennings conditions for a \(q\)-order functional observer
 [Fernando et al. 2010]. The decision version \(\mathrm{DEC}(q)\) asks whether such an \(R\)
 exists for a given \(q\); the optimization version asks for the minimum feasible \(q\),
-denoted \(q_{\min}\), and \(q1\) asks for the complexity of this computation.
+denoted \(q_{\min}\). The name \(q1\) denotes the complexity of the *decision* problem
+\(\mathrm{DEC}\); see §2.1 for the exact convention.
 
 The characterization problem is settled: Fernando [2026a, 2026b] gives the order spectrum,
 per-order necessary and sufficient conditions, the minimum order, and a construction.
@@ -160,18 +161,19 @@ Formally, the decision language is
 \]
 The optimization problem \(\mathrm{OPT}\) asks for the least \(q\) with
 \((A,C,L_0,q)\in\mathrm{DEC}(q)\); \(\mathrm{FIND}\) asks for a witness \(R\)
-at the optimum. This paper studies \(\mathrm{DEC}(q)\); the minimum-order
-complexity \(q1\) is the complexity of \(\mathrm{OPT}\). We do not use
+at the optimum. This paper studies the *decision* problem: throughout, \(q1\)
+denotes the complexity of deciding \(\mathrm{DEC}\), and \(\mathrm{OPT}\),
+\(\mathrm{FIND}\) are function problems that are not addressed here. We do not use
 monotonicity of \(\mathrm{DEC}(q)\) in \(q\), and we do not claim that
 \(\mathrm{OPT}\) and \(\mathrm{FIND}\) have the same complexity.
 
-All complexity statements below refer to the *decision* problem. Membership in
+All complexity statements below refer to the decision problem. Membership in
 \(\exists\mathbb R\) is proved for \(\mathrm{DEC}(q)\) at each fixed \(q\), and
 therefore for the threshold problem
 \[
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{Q}\mathrm{DEC}(q)
 \]
-(a finite disjunction, so the encoding size is additive). Statements of the form
+(a finite disjunction, so the encoding size is additive). Claims of the form
 "\(q1\in\exists\mathbb R\)" are to be read in this sense; \(\mathrm{OPT}\) itself
 is a function problem and is not a language in \(\exists\mathbb R\).
 
