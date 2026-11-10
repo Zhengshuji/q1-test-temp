@@ -36,6 +36,22 @@
 论文 §IX 的证据表当前写 `Lean core`；完成第 0–3 步后可升级为
 "Lemma 1（矩阵形式）、Lemma 4、Lemma 5、Proposition 1 的 Lean"，但**不要**写成主定理已 kernel-checked。
 
+## G3c 最后一步的 Lean 陈述（下一轮直接抄）
+
+`lean
+theorem spoly_mul_pencil_eq_one {d : ℕ} (S : Fin (d + 1) → Matrix (Fin ω) (Fin q) K)
+    (Xm Gm : Matrix (Fin q) (Fin ω) K)
+    (h0 : S 0 * Gm = -1)
+    (hj : ∀ j : Fin d, S (Fin.castSucc j) * Xm - S (Fin.succ j) * Gm = 0)
+    (hd : S (Fin.last d) * Xm = 0) :
+    spoly S * pencil Xm Gm = 1
+`
+
+走法：
+w [spoly_mul_pencil] → Matrix.ext i j → Polynomial.ext k →
+对每个 $ 用 Polynomial.coeff_sum、coeff_smul、coeff_C_mul、coeff_X_pow 化简，
+得到 $[\lambda^k] = S_{k-1}X - S_kG$（=0$ 用 h0，\le k\le d$ 用 hj，=d+1$ 用 hd，其余为 0）。
+
 ## 已核实的 Mathlib API（G2 用）
 
 | 需要的东西 | 现状 |
