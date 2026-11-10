@@ -17,7 +17,7 @@ decision problem is in deterministic polynomial time, with a coarse bound
 \kappa_{\rm obs}=r\operatorname{rank}[N\ AN],
 \]
 where \(N\) is a basis of \(\ker[C;CA]\) and \(r\) is the number of free observer rows,
-the problem is fixed-parameter tractable with bound
+the problem is fixed-parameter tractable, for \(r\ge1\), with bound
 \(f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\) bit operations.
 We also record
 \(q1\in\exists\mathbb R\) and the combined bound
@@ -370,7 +370,7 @@ The cases \(\omega=0\), \(k=0\), \(r=0\), and \(q<r_0\) are handled separately.
 
 ## 8. Theorem 3: fixed effective dimension
 
-**Theorem 3 (bit model).** For rational input, \(q1\) is decidable in
+**Theorem 3 (bit model).** For rational input and \(r\ge1\), \(q1\) is decidable in
 \[
 f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
 \]
@@ -419,8 +419,10 @@ For \((5b)\), \(Q(\lambda)=\lambda X-G\) is a \(q\times\omega\) degree-one
 pencil; it has full column rank for every finite \(\lambda\) iff its
 Kronecker canonical form has neither a right singular block nor a regular
 block. The Kronecker form of a pencil is computable in polynomial time
-[Beelen–Van Dooren 1988]. Hence the \(r=0\) branch is polynomial-time
-decidable, so Theorem 3 covers all \(r\).
+[Beelen–Van Dooren 1988]. This reduces \(r=0\) to an exact Kronecker-form computation.
+The standard Kronecker algorithm is polynomial in the pencil dimensions, but
+its exact rational bit cost has not been audited here; we therefore state
+Proposition 3c as a conditional route and keep Theorem 3 for \(r\ge1\).
 
 
 *Lean status.* The left-inverse/injectivity core and the zero-free-row
@@ -436,7 +438,7 @@ the full r=0 polynomial test and the bit-complexity bound are paper-level.
 \(\lambda X-G\); the encoding has polynomial size in \(n\) and degree at most \(n\).
 See Appendix B.
 
-**Theorem 4.** The decision time in the bit model satisfies
+**Theorem 4.** For \(r\ge1\), the decision time in the bit model satisfies
 \[
 T\le\min\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\}.
 \]
