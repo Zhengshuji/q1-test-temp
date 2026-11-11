@@ -876,3 +876,10 @@
 - `finrank_ker_inf_add_finrank_range_pairMap` —— $\dim(\ker f\cap\ker g)+\operatorname{rank}(\text{pairMap})= \dim E$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
 - `kappaObs` —— 定义 $\kappa_{\rm obs}=r\operatorname{rank}[N,AN]$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
 - `kappaObs_def` / `kappaObs_eq_row_count` —— 定义展开。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `range_eq_rowSpan` —— 行空间等于行映射 $u\mapsto uM$ 的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；`Matrix.range_mulVecLin`（Mathlib）。
+- `range_le_rowSpan` —— 行映射的像落在行空间内。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；`Matrix.range_mulVecLin`（Mathlib）。
+- `rowSpan_le_range` —— 行空间的每个向量都是某个 $u$ 的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；可实现性那一步。
+- `rowSpan_fromRows_left` —— **沙包**：$\operatorname{row}L_0\le\operatorname{row}[L_0;R]$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4），Statements 1–4 的第 1 条。
+- `range_restrictToKer` —— $g$ 在 $\ker f$ 上的限制的像等于 $\ker f$ 在 $g$ 下的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4），秩压缩恒等式证明的第一步。
+- `finrank_range_prod` —— 压缩恒等式的抽象形式：$\dim\operatorname{range}(f\times g)=\dim\operatorname{range}f+\dim\operatorname{map}g(\ker f)$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（$\operatorname{rank}[J;M]=\operatorname{rank}J+\operatorname{rank}(MN_J)$）；论文 §V 的压缩步。**意义**：论文每个压缩步都经过它。
+- `mem_rowSpan_iff_exists_vecMul` —— 可实现性：行空间里每个向量都是某个自由行的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（Statements 1–4 的第 2 条）。
