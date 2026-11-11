@@ -233,19 +233,34 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 
 **代价.** 算术 $S_{\rm poly}^{N+1}D^{O(N)}=\exp(O(\ell^2\log(\ell+2)))$。
 
-**位代价要分三步（专家 90 号回复 §8.2）**：
-1. 算术运算数有界（BPR 的算术界）；
-2. 样本点的代数次数有界（BPR 的表示定理）；
-3. 精确表示的系数位长有界（**不能从算术界推出**，须单独引用输出表示定理）。
+**引理 9（见证的表示位长；BPR 2006, Theorem 13.11）.** 设 $P$ 是 $k$ 个变量、$s$ 个多项式、
+次数 $\le d$、整系数位高 $\le\tau$ 的族。存在算法输出一组点，**每个非空符号条件的每个连通分支一个**，
+其**一元表示**（$P_i(\theta)=0$、$Y_j=Q_j(\theta)/Q_{0}(\theta)$）满足
+$$\deg\le O(d)^k,\qquad \text{系数位高}\le\tau\,d^{O(k)},\qquad \#\text{点}\le\sum_j4^j\binom{s}{j}O(d)^k=s^{O(k)}d^{O(k)},$$
+算术代价 $s^{O(k)}d^{O(k)}$。（BPR 2006 §13.1 的 Theorem 13.11 及其后的复杂度段落。）
 
-因此 FIND 写成两个定理：
+**代入我们的参数**：变量数 $k\leftarrow N_{\rm var}\le\ell^2+2\ell$、次数 $d\leftarrow D\le2\omega+2\le2\ell+2$、
+多项式数 $s\leftarrow S_{\rm poly}\le2\omega+2$、位高 $\tau\leftarrow\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$（引理 8）。
+先清分母把有理系数变成整系数：公分母位长 $\operatorname{poly}(\mathcal L)$，不改变零点集，只把 $\tau$ 再抬 $\operatorname{poly}(\mathcal L)$。于是
+$$\deg\le(2\ell+2)^{O(\ell^2)}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr),$$
+$$\text{系数位高}\le\operatorname{poly}(\mathcal L)\,(2\ell+2)^{O(\ell^2)}
+=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
+一元表示含 $N_{\rm var}+1$ 个多项式（$P,Q_0,\dots,Q_{N_{\rm var}}$），每个次数 $\le\deg$、系数位高如上，故
+$$L_{\rm out}\le(N_{\rm var}+1)(\deg+1)(\text{位高}+1)
+=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
 
-- **算术构造定理**：见证可在 $\exp(O(\ell^2\log(\ell+2)))$ 次算术运算内构造；
-- **位复杂度构造定理**：在指定有理输入编码与指定代数数表示（$P(\theta)=0$、$Y_i=Q_i(\theta)/Q_0(\theta)$）下，
-  输出位长 $\le L_{\rm out}$，总代价
-  $\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)+\operatorname{poly}(L_{\rm out})$。
+**算术代价换算成位代价**：每个算术运算作用在位高 $\le B$ 的系数上，代价 $\operatorname{poly}(B)$；
+运算数 $s^{O(N_{\rm var})}d^{O(N_{\rm var})}=\exp(O(\ell^2\log(\ell+2)))$，故总位代价
+$$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
 
-**$L_{\rm out}$ 的界目前是处方而非已证命题**（见 §10）。补齐前只能声明算术构造定理。
+**从一元表示恢复 $R$**：$R$ 的元素是 $Q_j(\theta)/Q_0(\theta)$ 在数域 $\mathbb Q(\theta)$ 中的值，
+$\deg\theta\le\deg$。构造 $\theta$ 的乘法表需 $O(\deg^2)$ 次系数运算，逐元素求值再花
+$\operatorname{poly}(L_{\rm out})$。故恢复步骤不改变总阶。
+
+**结论**：$\mathrm{FIND}$ 的**位**复杂度为
+$$\boxed{T_{\rm FIND}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)},\qquad
+\text{见证为精确的实代数数。}$$
+缺口（原 §10 第 2 条）由此闭合。
 
 **不承诺有理见证**：非空实代数集不一定含有点；输出是实代数数，符合模型（$R$ 允许实数）。
 
@@ -290,7 +305,7 @@ $K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $x\in K_0$ 只给 $Cx=CAx=0$，推不�
 | §6 Renegar 代入 | 算术核对（$S_{\rm poly}D=O(\ell^2)$，$N=\ell^2+2\ell$） | ✅ |
 | §7 二分 | 纸面（单调 + 区间 $2\ell$） | ✅ |
 | §8 BPR 算术界 | 引用定理 | ✅ |
-| §8 BPR 位界 | **只有处方**，$L_{\rm out}$ 未证 | ❌ |
+| §8 BPR 位界 | 引理 9（BPR Theorem 13.11 的次数与位高界）代入 $N_{\rm var},D,S_{\rm poly},\tau$ | ✅ |
 
 **结论**：纸面证明的"归约 + 结构 + 计数"部分是可靠的；**两处仍是纸面依赖**：
 特征值论证（未形式化）与系数位高的逐项核对（未数值验证）。**一处仍是缺口**：$L_{\rm out}$。
@@ -334,9 +349,10 @@ $K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $x\in K_0$ 只给 $Cx=CAx=0$，推不�
 
 ## 11. 尚未完全闭合的点（如实列出）
 
-1. **$\tau_{\rm cert}$ 的显式常数**：本文写 $\operatorname{poly}(\mathcal L)+O(\omega\log\omega)$，未逐项核对
-   Cauchy–Binet 求和的位长增长（应为 $\binom{k}{\omega}\le2^k$ 项、每项 $\omega$ 个因子）。
-2. **$L_{\rm out}$ 的界**：引用 BPR 的表示定理，未自己重证。
+1. **$\tau_{\rm cert}$ 的逐项核对**：引理 8 已给出四项推导，但 $(c)(d)$ 的常数未数值验证；
+   引理 8 用的是 $\binom{\ell}{\omega}\le2^\ell$（已按专家更正为 $\ell$）。
+2. ~~$L_{\rm out}$ 的界~~ —— **已由引理 9 闭合**（BPR Theorem 13.11 的次数 $O(d)^k$ 与位高 $\tau d^{O(k)}$，代入 $N_{\rm var},D,S_{\rm poly},\tau$）。
 3. **坐标变换到 $S$**：引理 7 只写了论证要点，未给出 $Y_S$ 的显式构造与位长。
 4. **$\omega=0$ 分支**：单独处理（$W=0$，可行 $\iff W_0=0$），未并入 §5 的编码。
 5. **行槽 vs 约化阶**：已在定理中声明适用范围，但若审稿人要求约化阶版本，需要另证。
+6. **特征值论证**（引理 4 下界）：纸面完整，**未形式化**；且需在 $W_{\mathbb C}$ 上陈述（见引理 2 的复数化段）。
