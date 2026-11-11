@@ -35,4 +35,13 @@ theorem augment_mul_transpose {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : 
   rw [augment, Matrix.transpose_fromCols, Matrix.fromCols_mul_fromRows,
     colMatrix_mul_transpose]
 
+
+
+/-- Multiplication of the augmented matrix by a vector, split along the two column blocks. -/
+theorem augment_mulVec {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ)
+    (u : Fin n → ℝ) (v : Fin 1 → ℝ) :
+    (augment M c).mulVec (Sum.elim u v) = M.mulVec u + (colMatrix c).mulVec v := by
+  rw [augment, Matrix.fromCols_mulVec]
+  simp
+
 end Q1Paper
