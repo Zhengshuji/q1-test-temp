@@ -5,14 +5,10 @@
 
 ## 当前对外文档
 
-| 编号 | 文件 | 内容 |
-|---|---|---|
-| **90** | **[90_minimum_order_and_construction_fpt.md](90_minimum_order_and_construction_fpt.md)** | **待回复**。自包含，英文。完整纸面证明：$\mathrm{DEC}/\mathrm{OPT}/\mathrm{FIND}\in\mathrm{FPT}(\ell)$，$\ell=\operatorname{rank}(AN)\le k$。Part I：问题与**行槽模型**的适用范围。Part II：压缩归约、结构界、换坐标到 $S$（$W\subseteq S\times S$ 故只需 $\ell$ 维）、编码（$B(Y)$ 恰 $2\omega$ 列、$B^{\mathsf T}Bx=e_0$、$s_0+t\le2\omega$ 剪枝必需）、Renegar 判定界、二分求最小阶、BPR 1997 采样点构造、Lean 现状（9116 jobs，公理三条）。Part III：六问——纸面证明能否接受、行槽范围是否够、BPR 位模型写法、编码的次数与位高记账、三个参数该主推哪个、两处 Lean 卡点（`Submodule.finrank_prod` 缺失；图+特征值链） |
+（暂无；编号 90 有两组，均已归档：`90_lean_blockers` 与 `90_minimum_order_and_construction_fpt`；91 号 `91_lean_followup` 待回复。）
 
 ## 已归档（提问与回复成对）
-
-| 编号 | 提问 | 回复 | 要点 |
-|---|---|---|---|
+| **90b** | [90_minimum_order_and_construction_fpt.md](archive/90_minimum_order_and_construction_fpt.md) | [90_minimum_order_and_construction_fpt-reply.md](archive/90_minimum_order_and_construction_fpt-reply.md) | **Verdict: promising, with essential technical revisions.** 架构（压缩到 $W$、结构界、$\ell$ 归约、Grassmann 参数化、Bézout 常秩编码、OPT 单调性）成立，五处必修：(1) **换坐标后 Cauchy–Binet 只对 $\ell$ 列求和，$\binom{k}{\omega}$ 必须改成 $\binom{\ell}{\omega}$**，否则指数含 $k$、不是 FPT in $\ell$；(2) “右乘可逆阵保持行空间”**字面错误**，只保持秩与 $\subseteq/=$ 关系；(3) FIND 的算术界与位界必须分开（三步：算术数、代数次数、表示位长），BPR 1997 只支持算术部分；(4) 系数位高引理要显式导出，不能只写 $O(\omega\log\omega)$；(5) 图参数化必须写在**商空间 $V/W_0$** 里。另：$e_j$ 与 $e_0$ 记号冲突（改 $\sigma_j$、$\mathbf e_1$）、$\omega=0$ 分支、复数化、预处理代价引理、行槽模型要在摘要/问题/限制三处显式。Lean 建议：先证结构定理（乘积维数 → 图表示 → 特征值障碍），并把“抽象谱投影定理”与矩阵实例分离；不要把整个 FPT 说成 Lean-verified |
 | **89** | [89_subspace_reduction_and_fpt.md](archive/89_subspace_reduction_and_fpt.md) | [89_subspace_reduction_and_fpt-reply.md](archive/89_subspace_reduction_and_fpt-reply.md) | 归约与结构界**确认正确**（含 $\omega=0$：$W=0$，当且仅当 $W_0=0$ 可行）。**五条实质修正**：(1) 系数位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O(k\log k)$ 与展开长度 $L_{\rm formula}\le2^{O(k\log k)}\operatorname{poly}(\mathcal L)$ 必须分开，Renegar 界用前者；(2) 分支剪枝 $s_0+t\le2\omega$ 是复杂度证明的必需项（否则行子式数无参数上界）；(3) **行槽阶与约化阶必须分开**——零填充单调性只对 $\mathrm{DEC}_{\rm slot}$ 成立；(4) FIND 改引 BPR 1997（J. Complexity 13(1):28–37）的符号条件采样点定理，开/非闭集直接覆盖，输出精确实代数数；(5) OPT 可二分，$O(\log k)$ 次判定。**两个更强的参数**：$\ell=\operatorname{rank}(AN)\le k$（$W\subseteq T\cap(S\times S)$），以及迭代公共投影核 $S_*$（$\ell_*\le\ell$，建议作为主参数）。另给 Lean 优先序（压缩恒等式 → 投影条件等价 → $\pi_1=\pi_2$ → 结构界）与一套边界测试清单 |
 
 | 编号 | 提问 | 回复 | 要点 |
