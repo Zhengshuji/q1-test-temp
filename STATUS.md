@@ -114,7 +114,7 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 - Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>
   —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](paper/REVISION_PLAN.md)；
-- 当前 Lean：`Basic.lean` 已编译，3 个声明 axiom audit 仅 `propext/choice/Quot.sound`；
+- 当前 Lean：18 个模块，lake build Q1Paper 9076 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；
 - 论文只含算法与结构；硬度/gadget 不进入论文。
 
 ## 6. 验证状态
