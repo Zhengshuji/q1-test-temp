@@ -42,6 +42,7 @@ import Q1Paper.Legacy
 #print axioms Q1Paper.spoly_mul_pencil
 #print axioms Q1Paper.spoly_mul_pencil_zero
 #print axioms Q1Paper.spoly_mul_pencil_eq_one
+#print axioms Q1Paper.coeff_mul_apply
 #print axioms Q1Paper.ker_compressed_iff
 #print axioms Q1Paper.mem_freePairSpace_iff
 #print axioms Q1Paper.finrank_domain_le_freePairSpace
