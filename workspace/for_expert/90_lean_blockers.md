@@ -252,14 +252,19 @@ ranges. None of them mentions the Gram matrix, so the two-rank criterion is not 
 **Where it stops.** Same bridge problem as Item 1, plus one genuinely missing lemma:
 $$\operatorname{rank}(MM^{\mathsf T})=\operatorname{rank}(M)\quad\text{and}\quad
 \operatorname{range}(MM^{\mathsf T})=\operatorname{range}(M)$$
-for real matrices (equivalently $\ker(MM^{\mathsf T})=\ker M$, the positive-semidefinite
-argument).
+for real matrices (equivalently $\ker(MM^{\mathsf T})=\ker M^{\mathsf T}$; note the
+domains differ, $MM^{\mathsf T}$ lives on $\mathbb R^m$ while $M$ acts on $\mathbb R^n$, so the
+correct statement is $\ker(MM^{\mathsf T})=\ker M^{\mathsf T}$, not $\ker M$).
 
 Verified by `#check` in the pinned environment:
 
 * exist: `Matrix.rank`, `Matrix.rank_transpose`, `Matrix.vecMulVec`;
 * **do not exist**: `Matrix.rank_mul_transpose`, `Matrix.rank_eq_finrank_row`,
   `Matrix.rank_eq_finrank_col`.
+
+Correction (see the reply archived next to this note): `rank(MM^{\mathsf T}) = rank M` **is**
+available, as `Matrix.rank_self_mul_transpose`; the transpose orientation matters, and
+`Matrix.rank_transpose_mul_self` is the one for $M^{\mathsf T}M$.
 
 So the rank of the Gram matrix is nowhere related to that of $M$ in the Mathlib version I
 have, and without that step the equivalence between "$c\in\operatorname{range}M$" and the
