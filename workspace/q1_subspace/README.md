@@ -81,16 +81,29 @@ $\mathrm{MINDEC}(Q)=\mathrm{DEC}(Q)$。
 
 尚未覆盖的边界：$W_0=T$ 且 $r_0>0$、$s_0>2\omega$ 的剪枝、极大子式恒零、跨图的可行点。
 
-## 8. 专家给的 Lean 优先序（未开工）
+## 8. 专家给的 Lean 优先序（第 1 条已完成）
 
-1. 压缩恒等式 $\operatorname{rank}[J;M]=\operatorname{rank}J+\operatorname{rank}(MN_J)$；
+1. ✅ **压缩恒等式**：`MyProof/Q1Compression.lean` 的 `finrank_range_prod`
+   （抽象形式：$\dim\operatorname{range}(f\times g)=\dim\operatorname{range}f+\dim\operatorname{map}g(\ker f)$），
+   已入**全图构建**（`lake build MyProof` = 9111 jobs，0 error），公理仅 `propext, Classical.choice, Quot.sound`。
+   配套的 `range_restrictToKer` 同批完成。
+   **矩阵形式尚未做**：`rank (fromRows J Q) = rank J + rank (Q*N)`（条件 `J*N=0`、
+   `range (mulVecLin N) = ker (mulVecLin J)`）。API 已探明：
+   `Matrix.rank`、`Matrix.fromRows_mulVec`、`Matrix.mulVecLin_mul`、`Matrix.mulVecLin_mul`、`Matrix.range_mulVecLin` 都在。
+   难点是 `(m ⊕ q → K) ≃ (m → K) × (q → K)` 的搬运。
 2. 原秩条件 $\iff$ 两条投影条件；
 3. 由 $(5a)$ 与 $\lambda=0$ 的谱条件得 $\pi_1(W)=\pi_2(W)$；
 4. 结构维数不等式（含复特征值论证）；
 5. 之后才是多项式 gcd 证书与 Cauchy–Binet 系数恒等式。
 
-前四条是线性代数，远比形式化整个实代数判定程序便宜。**注意**：往 MyProof 加文件要走全图构建
-（`lake build MyProof`）+ `tools/lean/STATEMENT_MAP.md` 登记，且当前有并行会话在改该树，需要单独一轮。
+前四条是线性代数，远比形式化整个实代数判定程序便宜。
+
+**同时入图**：`Q1Subspace.lean`（行空间 = 行映射的像、可实现性、沙包）原先只是单文件编译过、
+不在构建图里，本轮一并加入 `scripts/in_build.txt` 与 `blocks.tsv`；五条声明登记进
+`tools/lean/STATEMENT_MAP.md`（出处指向 89 号回复第 1 节），四道门全绿。
+
+**踩坑**：给 `scripts/in_build.txt` 追加模块时不能用 `echo >>`（末行无换行会与最后一行粘连），
+要用 Python 读入-重写；`printf "A\t..."` 经 PowerShell 传参后制表符会被破坏。
 
 ## 9. 尚未解决的部分（这才是 q1）
 
