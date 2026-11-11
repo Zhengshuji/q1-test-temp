@@ -997,25 +997,21 @@ The two cases are separated, because the free-row parametrization degenerates
 at $r=0$.
 
 \emph{Case $r=0$.} There are no free rows, hence $L=L_0$ is fixed and
-$\kappa_{\rm obs}=0$, and Proposition~\ref{prop:zero} decides
-\eqref{eq:5a} and \eqref{eq:5b} for this single $L$ in
-$\operatorname{poly}(n,\mathcal L)$ bit operations.
+$\kappa_{\rm obs}=0$, and Proposition~\ref{prop:zero} decides \eqref{eq:5a} and
+\eqref{eq:5b} for this single $L$ in $\operatorname{poly}(n,\mathcal L)$ bit
+operations.
 
 \emph{Case $r\ge1$.} The $r$ free rows are parametrized by the
-$\kappa_{\rm obs}$ real coordinates $t$ of \eqref{eq:kappa}.
-For each $\omega=0,\dots,\min(q,k)$, form
+$\kappa_{\rm obs}$ real coordinates $t$ of \eqref{eq:kappa}. For each
+$\omega=0,\dots,\min(q,k)$, form
 \begin{equation*}
-\begin{gathered}
-H(t)=[L_0;R(t)]N,\qquad H_A(t)=[L_0;R(t)]AN,\\
-\omega=\operatorname{rank}H(t),
-\end{gathered}
+H(t)=[L_0;R(t)]N,\qquad H_A(t)=[L_0;R(t)]AN,
 \end{equation*}
 and impose
 \begin{equation*}
 \begin{gathered}
-G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,\qquad
-e_\omega(G_H)>0,\\
-e_{\omega+1}(G_S)=0,
+G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,\\
+e_\omega(G_H)>0,\qquad e_{\omega+1}(G_S)=0,
 \end{gathered}
 \end{equation*}
 together with the $2\omega$-variable certificate
@@ -1050,14 +1046,15 @@ B&=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L),
 \end{aligned}
 \end{equation}
 where the discrete choice of $\omega$ is a finite disjunction, not an
-existential real variable. Substituting \eqref{eq:nvar} into the bound
+existential real variable, and $B$ is the coefficient bit length of
+Lemma~\ref{lem:coeff}. Substituting \eqref{eq:nvar} into the bound
 \eqref{eq:rengar} of Section~\ref{sec:bitsize} gives
 \begin{equation*}
-\begin{aligned}
-T&\le B(\log B)(\log\log B)(sD)^{O(N)}\\
-&\le\operatorname{poly}(\mathcal L)\cdot f(\kappa_{\rm obs})^{O(\kappa_{\rm obs})}
-=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
-\end{aligned}
+\begin{gathered}
+T\le B(\log B)(\log\log B)(sD)^{O(N)}\\
+=\operatorname{poly}(\mathcal L)\cdot f(\kappa_{\rm obs})^{O(\kappa_{\rm obs})}\\
+=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L),
+\end{gathered}
 \end{equation*}
 bit operations, which is the stated bound.
 \end{proof}
@@ -1094,46 +1091,46 @@ $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$.
 
 \begin{proof}
 Let $m=n^2+pn+r_0n$ be the number of rational input entries. Multiplying by the
-product of their denominators turns the input into an integer matrix $A_{\rm in}$
-all of whose entries are bounded by $B_0$ in absolute value, where
+product of their denominators turns the input into an integer matrix
+$A_{\rm in}$ all of whose entries are bounded by $B_0$ in absolute value, where
 \begin{equation*}
 m\le3n^2=O(n^2),\qquad B_0=2^{O(m\mathcal L)}=2^{O(n^2\mathcal L)} .
 \end{equation*}
 Hadamard's inequality gives, for a $t\times t$ minor $M_{I,J}$ of $A_{\rm in}$
 with $t\le n$,
 \begin{equation*}
-\begin{gathered}
-|\det M_{I,J}|\le(\sqrt t\,B_0)^t,\\
+\begin{aligned}
+|\det M_{I,J}|&\le(\sqrt t\,B_0)^t,\\
 \operatorname{bits}\det M_{I,J}
-=O\bigl(t(\log B_0+\log t)\bigr)=O(n^3\mathcal L),
-\end{gathered}
+&=O\bigl(t(\log B_0+\log t)\bigr)=O(n^3\mathcal L),
+\end{aligned}
 \end{equation*}
 which is $\operatorname{poly}(n,\mathcal L)$ because $n\le\mathcal L$.
 
-\emph{(i)} The kernel basis $N$ of $[C;CA]$, the row-space basis of $[N\ AN]$
+\emph{(i)} The kernel basis $N$ of $[C;CA]$, the row-space basis of $[N\ AN]$,
 and hence the matrix $D$ are obtained by Cramer's rule or by reduced row echelon
-form, so every entry is a ratio $p/q_0$ of such minors and the common
-denominator is a product of at most $n$ pivot minors:
+form, so every entry is a ratio of such minors and the common denominator is a
+product of at most $n$ pivot minors:
 \begin{equation*}
 \operatorname{bits}N_{ij},\ \operatorname{bits}D_{ij}
 \le 2\cdot O(n^3\mathcal L)+O(\log n)=\operatorname{poly}(n,\mathcal L).
 \end{equation*}
 Each entry of $H=LN$ is a sum of $n$ products of an input entry with an entry of
 $N$, and each entry of $G_H$ or $G_S$ is a sum of at most $q$ such products, so
-passing from $N$ to $H$ to $G_H,G_S$ adds only $O(\log n)$ and then $O(\log q)$
-bits:
+passing from $N$ to $H$ and then to $G_H,G_S$ adds $O(\log n)$ and then
+$O(\log q)$ bits:
 \begin{equation*}
-\begin{gathered}
-\operatorname{bits}H_{ij}\le\mathcal L+\operatorname{poly}(n,\mathcal L)+O(\log n),\\
-\operatorname{bits}(G_H)_{ij},\operatorname{bits}(G_S)_{ij}
-\le2\operatorname{poly}(n,\mathcal L)+O(\log q).
-\end{gathered}
+\begin{aligned}
+\operatorname{bits}H_{ij}&\le\mathcal L+\operatorname{poly}(n,\mathcal L)+O(\log n),\\
+\operatorname{bits}(G_H)_{ij},\ \operatorname{bits}(G_S)_{ij}
+&\le2\operatorname{poly}(n,\mathcal L)+O(\log q).
+\end{aligned}
 \end{equation*}
 
-\emph{(ii)} A maximal minor $f_i$ of $P(\lambda)=\lambda H-H_A$ is a
-determinant of an $\omega\times\omega$ matrix whose entries are linear in those
-of $H,H_A$; Hadamard applied to its coefficient matrix bounds each of its
-$\omega+1$ coefficients
+\emph{(ii)} A maximal minor $f_i$ of $P(\lambda)=\lambda H-H_A$ is a determinant
+of an $\omega\times\omega$ matrix whose entries are linear in those of $H,H_A$;
+Hadamard applied to its coefficient matrix bounds each of its $\omega+1$
+coefficients:
 \begin{equation*}
 \deg f_i\le\omega,\qquad
 \operatorname{bits}c_{i,a}=\operatorname{poly}(n,\mathcal L).
@@ -1155,6 +1152,40 @@ terms of bit length $b$ has bit length $b+\log T$, hence
 which is $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$.
 \end{proof}
 
+It remains to count the cost of Algorithm~\ref{alg:fpt} at fixed
+$\kappa_{\rm obs}$. Assume $r\ge1$, so that
+\begin{equation*}
+k\le d_0\le\kappa_{\rm obs},\qquad j\le\omega+1\le\kappa_{\rm obs}+1,
+\end{equation*}
+the two inequalities being elementary rank-nullity bounds. The Gram matrices
+$G_H$ and $G_S$ are $k\times k$, hence of size at most
+$\kappa_{\rm obs}$, and their elementary symmetric polynomials are evaluated by
+determinant expansion in $k^{O(j)}=f(\kappa_{\rm obs})$ operations. The matrix
+$Z^{\mathsf T}Z$ is computed from the Cauchy--Binet kernel $K(\lambda,\mu)$: the
+sum has at most $\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an
+$\omega\times\omega$ determinant, and all coefficients are rational of bit length
+$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ by Lemma~\ref{lem:coeff}.
+The preprocessing therefore costs
+$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ bit operations. The
+real-feasibility problem itself has
+\begin{equation*}
+\begin{gathered}
+N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})\ \text{ variables},\\
+s\le2\omega+O(1)=f(\kappa_{\rm obs})\ \text{ equations},
+\end{gathered}
+\end{equation*}
+degree $D\le\kappa_{\rm obs}+1$, and coefficient bit length
+$B=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, all as in
+\eqref{eq:nvar}; by \eqref{eq:rengar},
+\begin{equation*}
+B(\log B)(\log\log B)(sD)^{O(N)}
+=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
+\end{equation*}
+bit operations. The cases $k=0$ and $\omega=0$ are direct, and $r=0$ is decided
+separately by Proposition~\ref{prop:zero}; all degenerate cases are collected in
+Section~\ref{sec:deg}. For fixed $q$ the sharper parameter is $q$ itself, and the
+bound $\mathcal L^{O(q^2)}$ of Section~\ref{sec:fixedq} applies instead.
+
 \subsection{The zero-free-row case: an exact polynomial-time pencil test}\label{sec:zero}
 
 When $r=0$ there are no free rows: $L=L_0$ is fixed and $\kappa_{\rm obs}=0$.
@@ -1175,8 +1206,9 @@ complex root;
 $\mathbb Q[\lambda]$ is a nonzero constant;
 \emph{(iv)} there is $S(\lambda)\in\mathbb Q[\lambda]^{\omega\times q}$ with
 $S(\lambda)Q(\lambda)=I_\omega$ and $\deg S\le2\omega-2$;
-\emph{(v)} there exist matrices $S_0,\dots,S_{2\omega-2}\in\mathbb Q^{\omega\times q}$
-satisfying the rational linear system
+\emph{(v)} there exist matrices
+$S_0,\dots,S_{2\omega-2}\in\mathbb Q^{\omega\times q}$ satisfying the rational
+linear system
 \begin{equation}
 \tag{R0}\label{eq:R0}
 \begin{aligned}
@@ -1191,10 +1223,9 @@ S_{2\omega-2}X&=0 .
 \emph{(i)$\Leftrightarrow$(ii).} Since $Q$ is $q\times\omega$,
 \begin{equation*}
 \operatorname{rank}Q(\lambda)<\omega
-\iff f_I(\lambda)=0\ \text{for every } I\subseteq[q],\ |I|=\omega,
+\iff f_I(\lambda)=0\ \text{ for every } I\subseteq[q],\ |I|=\omega,
 \end{equation*}
-so a rank drop occurs exactly when every maximal minor vanishes at the same
-point.
+so a rank drop occurs exactly when all maximal minors vanish at the same point.
 
 \emph{(ii)$\Leftrightarrow$(iii).} The minors have rational coefficients and
 $\mathbb C$ is algebraically closed. A nonconstant gcd $g$ has a root
@@ -1203,18 +1234,19 @@ conversely, if $f_I(\alpha)=0$ for all $I$, the minimal polynomial
 $m_\alpha\in\mathbb Q[\lambda]$ of $\alpha$ divides every $f_I$ and hence
 divides the gcd. Thus
 \begin{equation*}
+\begin{aligned}
 \gcd_I f_I\ \text{nonconstant}
-\overset{\exists\alpha\in\mathbb C}{\Longrightarrow}
-f_I(\alpha)=0\ \forall I
-\Longrightarrow m_\alpha\mid\gcd_I f_I ,
+&\Longrightarrow\exists\alpha\in\mathbb C:\ f_I(\alpha)=0\ \ \forall I\\
+&\Longrightarrow m_\alpha\mid\gcd_I f_I ,
+\end{aligned}
 \end{equation*}
 with each implication reversible, and the clause that the minors do not all
 vanish excludes the zero gcd.
 
 \emph{(iii)$\Rightarrow$(iv).} This is the adjugate/B\'ezout construction of
-Appendix~\ref{app:encoding}. For each $\omega$-element row set $I\subseteq[q]$,
-let $E_I\in\mathbb Q^{\omega\times q}$ be the row selection, $Q_I=E_IQ$ and
-$f_I=\det Q_I$. Then
+Appendix~\ref{app:encoding}. For each $\omega$-element row set
+$I\subseteq[q]$, let $E_I\in\mathbb Q^{\omega\times q}$ be the row selection,
+$Q_I=E_IQ$ and $f_I=\det Q_I$. Then
 \begin{equation*}
 \operatorname{adj}(Q_I)E_IQ=f_II_\omega,\qquad
 \sum_Ig_If_I=1\ \text{ with }\ \deg g_I<\omega
@@ -1240,19 +1272,17 @@ which is \eqref{eq:R0}.
 $S(\lambda)Q(\lambda)=I_\omega$ at any $\lambda_0\in\mathbb C$ exhibits a left
 inverse of $Q(\lambda_0)$:
 \begin{equation*}
-\begin{gathered}
 S(\lambda_0)Q(\lambda_0)=I_\omega
-\ \Longrightarrow\ \operatorname{rank}Q(\lambda_0)\ge\omega,\\
-\operatorname{rank}Q(\lambda_0)\le\omega,
-\end{gathered}
+\Longrightarrow\operatorname{rank}Q(\lambda_0)\ge\omega,
 \end{equation*}
-hence $\operatorname{rank}Q(\lambda_0)=\omega$.
+while $\operatorname{rank}Q(\lambda_0)\le\omega$ because $Q(\lambda_0)$ has
+$\omega$ columns; hence $\operatorname{rank}Q(\lambda_0)=\omega$.
 \end{proof}
 
-The size of \eqref{eq:R0} is fixed by the degree bound $\deg S\le2\omega-2$:
-with $d=2\omega-2$ the unknowns are the entries of $d+1=2\omega-1$ matrices of
+The size of \eqref{eq:R0} is fixed by the degree bound $\deg S\le2\omega-2$.
+With $d=2\omega-2$ the unknowns are the entries of $d+1=2\omega-1$ matrices of
 size $\omega\times q$, and each of the $d+2=2\omega$ matrix equations contributes
-$\omega^2$ scalar equations,
+$\omega^2$ scalar equations, so
 \begin{equation*}
 N_{\rm var}=(2\omega-1)q\omega=O(q\omega^2),\qquad
 N_{\rm eq}=(2\omega)\omega^2=2\omega^3 .
@@ -1261,27 +1291,29 @@ All coefficients of \eqref{eq:R0} are entries of $X$, $G$, or $0,\pm1$, so
 clearing the denominators multiplies the system by an integer of bit length
 $O(\mathcal L_0)$, where $\mathcal L_0$ is the input length of $(X,G)$. Exact
 fraction-free elimination on the resulting integer system of size
-$M=N_{\rm var}+N_{\rm eq}=O(\omega^3+q\omega^2)$ then runs as follows:
+$M=N_{\rm var}+N_{\rm eq}=O(\omega^3+q\omega^2)$ then satisfies
 \begin{equation*}
 \begin{aligned}
-&\text{entry bits:} &&O(\mathcal L_0),\\
-&\text{intermediate minors:}
-&&O\bigl(M(\mathcal L_0+\log M)\bigr)\ \text{bits (Hadamard)},\\
-&\text{arithmetic ops:} &&O(M^3),\\
-&\text{bit ops:} &&O(M^3)\,O(M(\mathcal L_0+\log M))^{2}\\
-& &&=\operatorname{poly}(M,\mathcal L_0).
+\text{entry bits}&=O(\mathcal L_0),\\
+\text{minor bits}&=O\bigl(M(\mathcal L_0+\log M)\bigr)\ \text{(Hadamard)},\\
+\text{arithmetic operations}&=O(M^3),\\
+\text{bit operations}&=O(M^3)\cdot O\bigl(M(\mathcal L_0+\log M)\bigr)^2\\
+&=\operatorname{poly}(M,\mathcal L_0).
 \end{aligned}
 \end{equation*}
 Hence consistency of \eqref{eq:R0} is decided in
 $\operatorname{poly}(q,\omega,\mathcal L_0)$ bit operations.
 
 \begin{remark}[Construction and algorithm]\label{rem:construction}
-The adjugate construction in (iii)$\Rightarrow$(iv) of
-Lemma~\ref{lem:zero} enumerates the $\binom q\omega$ maximal minors, which is
-exponential in $q$; it is used only to prove the existence of a certificate of
-degree at most $2\omega-2$. The algorithm never forms this sum: it searches for
-the coefficients of $S$ directly in \eqref{eq:R0}, which has
-$O(q\omega^2)$ unknowns and $2\omega^3$ equations.
+The adjugate construction in (iii)$\Rightarrow$(iv) of Lemma~\ref{lem:zero}
+enumerates the $\binom q\omega$ maximal minors, which is exponential in $q$; it
+is used only to prove the existence of a certificate of degree at most
+$2\omega-2$. It applies to the rectangular pencil $Q$ because each $Q_I$ is
+square, so that $\deg S\le2\omega-2$ holds for every $q\ge\omega$ with no square
+assumption on $Q$. The algorithm never forms the sum: it searches for the
+coefficients of $S$ directly in \eqref{eq:R0}, whose size is polynomial in
+$q,\omega$. This is the step that turns a certificate-size statement into a
+decision algorithm.
 \end{remark}
 
 \begin{remark}[Higher degree]\label{rem:degree}
@@ -1309,7 +1341,8 @@ decidable in $\operatorname{poly}(n,\mathcal L)$ bit operations.
 Compute a basis $N$ of $\ker[C;CA]$ and set $H=L_0N$, $H_A=L_0AN$.
 
 \emph{Step 1.} Check $\operatorname{rank}[H_A;H]=\operatorname{rank}H$; if it
-fails, reject, since this is \eqref{eq:5a} (Lemma~\ref{lem:compression}(i)).
+fails, reject, since this is \eqref{eq:5a}
+(Lemma~\ref{lem:compression}(i)).
 
 \emph{Step 2.} Put $\omega=\operatorname{rank}H$. If $\omega=0$, then $H=0$ and
 \eqref{eq:5b} reads $\operatorname{rank}(\lambda H-H_A)=0$ for all $\lambda$,
@@ -1346,7 +1379,7 @@ solve on a matrix of at most $2\omega+1$ rows and $q$ columns whose entries have
 bit length $\operatorname{poly}(n,\mathcal L)$ by Lemma~\ref{lem:coeff}, and
 Gaussian elimination over $\mathbb Q$ on such a matrix costs
 \begin{equation*}
-\operatorname{poly}(n,\mathcal L)\ \text{bit operations};
+\operatorname{poly}(n,\mathcal L)\ \text{ bit operations};
 \end{equation*}
 the test returns the coefficients $S_0,\dots,S_{2\omega-2}$ explicitly.
 \end{proof}
@@ -1362,7 +1395,7 @@ Q(\lambda)=1,\qquad Q(\lambda)=I_2,\qquad
 Q(\lambda)=\begin{bmatrix}1&\lambda\\0&1\end{bmatrix}
 \end{equation*}
 all satisfy the condition, the first with an infinite elementary divisor of size
-one and the third with determinant the constant $1$. Equivalently, in the
+one and the last with determinant the constant $1$. Equivalently, in the
 language of Appendix~\ref{app:encoding}, the condition is that the ideal
 generated by the maximal minors is the unit ideal; only the \emph{finite}
 spectrum is constrained.
@@ -1374,38 +1407,6 @@ $S_0,\dots,S_{2\omega-2}$, hence an explicit polynomial left inverse
 $S(\lambda)$, verifiable by multiplying the two polynomial matrices. The test is
 therefore not merely a yes/no decision.
 \end{remark}
-
-It remains to count the cost at fixed $\kappa_{\rm obs}$. Assume $r\ge1$, so
-$k\le d_0\le\kappa_{\rm obs}$; both inequalities are elementary rank-nullity
-bounds (Lemma~\ref{lem:coeff} and \eqref{eq:kappa}). The Gram matrices
-$G_H=H^{\mathsf T}H$ and $G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A$ are $k\times k$,
-hence of size at most $\kappa_{\rm obs}$, and their elementary symmetric
-polynomials can be evaluated by determinant expansion in
-\begin{equation*}
-j\le\omega+1\le\kappa_{\rm obs}+1,\qquad k^{O(j)}=f(\kappa_{\rm obs})
-\end{equation*}
-operations. The matrix $Z^{\mathsf T}Z$ is computed from the Cauchy--Binet
-kernel $K(\lambda,\mu)$: the sum has at most
-$\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an $\omega\times\omega$
-determinant, and all coefficients are rational of bit length
-$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. The preprocessing therefore
-costs $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$. The
-real-feasibility problem itself has
-\begin{equation*}
-N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs}),\qquad
-s\le2\omega+O(1)=f(\kappa_{\rm obs}),
-\end{equation*}
-variables and equations, degree $D\le\kappa_{\rm obs}+1$, and coefficient bit
-length $B=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, so the bound
-\eqref{eq:rengar} gives
-\begin{equation*}
-B(\log B)(\log\log B)(sD)^{O(N)}
-=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
-\end{equation*}
-bit operations. The cases $k=0$ and $\omega=0$ are direct, and $r=0$ is decided
-separately by Proposition~\ref{prop:zero}; all degenerate cases are collected in
-Section~\ref{sec:deg}. For fixed $q$ the sharper parameter is $q$ itself, and the
-bound $\mathcal L^{O(q^2)}$ of Section~\ref{sec:fixedq} applies instead.
 
 \section{Membership in the existential theory of the reals}\label{sec:existsr}
 
