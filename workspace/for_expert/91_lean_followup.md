@@ -129,3 +129,59 @@ The complexity bounds (Theorems 1 and 2, Corollaries 1 and 2), the coefficient-s
 estimates, and the existential-real encoding (Theorem 3 and the appendix) are not planned
 for formalization: Mathlib has no bit-complexity or $\exists\mathbb R$ infrastructure, and
 the paper states them at the level of bit operations and formula size.
+
+
+### Ask 3 (a Lean interface question that now blocks several matrix proofs)
+
+After Items 1, 2 and 4 were closed, the next natural step is the matrix form of Lemma 2(i):
+with $P_0=[C;CA]$, $M=[LA;L]$, $N$ a basis matrix of $\ker P_0$, one would like
+
+```lean
+theorem compression_rank_identity {p q n k : ℕ}
+    (A : Matrix (Fin n) (Fin n) K) (C : Matrix (Fin p) (Fin n) K)
+    (L : Matrix (Fin q) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : ∀ v : Fin n → K,
+      (Matrix.fromRows C (C * A)).mulVec v = 0 ↔ ∃ w, N.mulVec w = v) :
+    (Matrix.fromRows (Matrix.fromRows C (C * A)) (Matrix.fromRows (L * A) L)).rank
+      = (Matrix.fromRows C (C * A)).rank
+        + (Matrix.fromRows (L * A * N) (L * N)).rank
+```
+
+which is `rank_vstack_add_rank_mul` applied to `P := Matrix.fromRows C (C * A)` and
+`M := Matrix.fromRows (L * A) L`, followed by `Matrix.fromRows_mul`.
+
+**It does not elaborate.** The error is
+
+```
+Application type mismatch: The argument hN has type
+  ∀ v, C.fromRows (C * A) *ᵥ v = 0 ↔ ∃ w, N *ᵥ w = v
+but is expected to have type
+  ∀ v, ?m.105 *ᵥ v = 0 ↔ ∃ w, N *ᵥ w = v
+```
+
+i.e. the implicit row index `m` of `rank_vstack_add_rank_mul` stays a metavariable,
+because `Matrix.fromRows C (C * A)` has row type `Fin p ⊕ Fin p` while the lemma's signature
+is indexed by `Fin m`. We tried passing `P` explicitly, and `exact`/`have` forms, with the
+same result.
+
+The obvious fix is to state the rank identity for arbitrary finite index types,
+
+```lean
+theorem rank_fromRows_add_rank_mul' {m n p r : Type*} [Fintype m] [Fintype p] [Fintype n]
+    [Fintype r] (P : Matrix m n K) (M : Matrix p n K) (N : Matrix n r K)
+    (hN : ∀ v : n → K, P.mulVec v = 0 ↔ ∃ w, N.mulVec w = v) :
+    (Matrix.fromRows P M).rank = P.rank + (M * N).rank
+```
+
+but then the whole chain has to be re-stated at that level: `rank_fromRows_add_map` is
+`Fin`-indexed, and `finrank_range_prod` is already general.
+
+**Question.** Which do you recommend:
+
+* (a) generalise `rank_fromRows_add_map` (and hence `rank_vstack_add_rank_mul`) to arbitrary
+  `[Fintype]` index types, so that `⊕`-indexed matrices are handled without casting, or
+* (b) keep the `Fin` version and use `finSumFinEquiv : Fin m ⊕ Fin n ≃ Fin (m + n)` to
+  reindex at each use site (`Matrix.reindex`), accepting the extra bookkeeping?
+
+We suspect (a) is cleaner and would make Lemma 2(i) a two-line corollary, but we did not
+want to restate the lemma chain without your view.
