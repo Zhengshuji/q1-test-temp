@@ -95,7 +95,26 @@ $$T_{\mathrm{OPT}}\le(2k+1)\,T_{\mathrm{DEC}}=f(k)\operatorname{poly}(\mathcal L
    但上界不变（仍 $\exp(O(k^2\log k))$）。
 4. **$\omega=0$ 分支**：$W=0$，单独判定（$H=H_A=0$ 的充要条件），不进入上面的系统。
 
-## 8. 结论
+## 9. 见证抽取：FIND 的唯一前提
+
+**假设 (W).** 存在一个算法，输入是 $\mathbb R$ 上无量词公式 $\Phi$（$s$ 个多项式、次数 $\le D$、$N$ 个变量、
+整系数位长 $\le B$），输出要么"无解"，要么一个点 $x^*\in\mathbb R^N$ 使 $\Phi(x^*)$ 为真；用时
+$$(sD)^{O(N)}\operatorname{poly}(B)\cdot(\text{输出的位长}).$$
+
+**依据（待核）**：临界点法/样本点算法（Basu–Pollack–Roy 2006 第 13 章 "Sample points"；
+Renegar 的分解本身逐单元给出样本点）。这类算法的复杂度与判定问题同阶——这正是 (W) 的形状。
+
+**在 (W) 下**：把 §5 的 $N_{\rm var},s,D,B$ 代入即得
+$$T_{\rm FIND}\le f(k)\operatorname{poly}(\mathcal L),\qquad f(k)=\exp\bigl(O(k^2\log k)\bigr),$$
+与 DEC 同阶；输出的坐标是实代数数，其最小多项式次数与隔离区间位长也由同一界控制。
+
+**若 (W) 不成立**（例如拒绝引用样本点定理），则 FIND 只能做到"判定 + 数值近似"，**不是精确算法**，
+应如实降级为"FIND 的可解性未定，只有 DEC 的 FPT 性"。
+
+**待办**：把 (W) 的出处核到定理级（BPR 第 13 章的具体定理编号与陈述），否则论文里只能写"assuming a
+witness-producing version of the decision procedure"，不能写"FIND ∈ FPT"。
+
+## 10. 结论
 
 - $\mathrm{DEC}\in\mathrm{FPT}(k)$，$f(k)=\exp(O(k^2\log k))$，**与 $r$ 无关**；
 - $\mathrm{OPT}\in\mathrm{FPT}(k)$（$\le2k+1$ 次判定）；
