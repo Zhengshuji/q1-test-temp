@@ -143,6 +143,50 @@ $$\sum_{|J|=\omega}\det\!\bigl(P_{:,J}(\lambda)^{\mathsf T}P_{:,J}(\mu)\bigr)=\s
 
 ---
 
+## 5.1 商空间里的图参数化（专家 90 号 §4.1 要求）
+
+写在 $V=T\cap(S\times S)$ 的**商空间**里，不是 $V$ 的任意 $t$ 维子空间——否则会允许不含 $W_0$ 的候选。
+
+构造顺序（固定，每一步都有理）：
+
+1. 取 $W_0$ 的一组**有理基**，记其矩阵为 $E_0$（$s_0$ 行）；
+2. 取 $W_0$ 在 $V$ 中的一组**有理补**，记其矩阵为 $E_Q$（$m'=\dim V-s_0$ 行）；
+3. 在 $\mathbb R^{m'}$ 里取 $\mathrm{Gr}(t,m')$ 的标准图：$[I_t\ |\ Y]$（$t\times m'$），$Y\in\mathbb R^{t\times(m'-t)}$；
+4. 提升回 $V$：$U(Y)=[I_t\mid Y]\,E_Q$；
+5. 与固定基合并：$Z(Y)=\begin{bmatrix}E_0\\ U(Y)\end{bmatrix}$，共 $\nu=s_0+t$ 行，元素是 $Y$ 的**仿射**函数。
+
+于是每个图给的候选都**自动含 $W_0$**，且 $Y$ 的图覆盖 $\mathrm{Gr}(t,m')$ 的全部点。
+图数 $\binom{m'}{t}$，合计 $2^{m'}\le4^\ell$。
+
+## 5.2 系数位高引理（专家 90 号 §5.2 要求，显式导出）
+
+**引理 8（系数位高）.** 在 §5.1 的构造下，若输入为有理数、位长 $\mathcal L$，则
+$$\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O\bigl(\omega\log(\omega+2))+\ell .$$
+由于 $\ell\le n\le\mathcal L$ 且 $\omega\le\ell$，即 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$。
+
+*证明.* 分四项。
+
+**(a) 有理预处理.** $N$、$S$ 的基、$E_0$、$E_Q$、补空间基：都是 $n\times n$ 有理矩阵的高斯消元结果。
+按 Hadamard 界，$j$ 阶子式位长 $\le O(j(\tau_{\rm in}+\log j))$，其中 $\tau_{\rm in}$ 是输入系数位长；
+消元不放大超过多项式因子，故四项基矩阵的元素位长 $\le\tau_0:=\operatorname{poly}(\mathcal L)$。
+
+**(b) 图矩阵.** $Z(Y)$ 的元素是 $Y$ 的仿射函数，系数来自 $E_0,E_Q$，位长 $\le\tau_0$。
+
+**(c) $\omega$ 阶子式.** $P_Y(\lambda)_{I,J}$ 的每个元素是 $(\lambda,Y)$ 的仿射函数，位高 $\le\tau_0+1$。
+行列式展开为至多 $\omega!$ 项、每项至多 $\omega$ 个因子之积，故 $f_{I,J}$ 作为 $(\lambda,Y)$ 的多项式，
+其系数位高
+$$\le \omega\,\tau_0+\log(\omega!)+O(\omega\log(\omega+2))=O\bigl(\omega\,\tau_0+\omega\log(\omega+2)\bigr).$$
+
+**(d) Cauchy–Binet 求和.** $K(\lambda,\mu)=\sum_{|J|=\omega}\det\bigl(P_{:,J}(\lambda)^{\mathsf T}P_{:,J}(\mu)\bigr)$
+的每一项是 $\omega\times\omega$ 行列式，元素是 $(\lambda,\mu,Y)$ 的双线性函数，系数位高同 (c)；
+求和项数 $\binom{\ell}{\omega}\le2^\ell$，只增加 $\ell$ 位。于是 $B^{\mathsf T}B$ 的系数位高
+$$\le O\bigl(\omega\,\tau_0+\omega\log(\omega+2)\bigr)+\ell .$$
+$e_\omega$、$e_{\omega+1}$ 是 Gram 矩阵的初等对称多项式，即至多 $\binom{\nu}{\omega}\le4^\omega$ 个
+$\omega$ 阶主子式之和，再加 $2\omega$ 位。合并即得。∎
+
+**说明**：这条引理把专家指出的四项（有理基、图坐标、子式、$B^{\mathsf T}B$ 求和）各自界了一次；
+其中 (c) 的 $O(\omega\log(\omega+2))$ 现在有推导支撑，不是断言。
+
 ## 6. 判定界（Renegar）
 
 对每张图、每个 $(t,\omega)$，用 Renegar 的 Part II 判定界
@@ -227,10 +271,9 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 4. 行槽模型在定理处显式声明（§0）。
 
 **B. 仍缺、必须补的**
-5. **系数位高引理**：$\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+\operatorname{poly}(\ell,\omega)$，
-   要显式导出（有理基 + 图坐标 + $\omega$ 阶子式 + $B^{\mathsf T}B$ 求和，各自界一次），
-   不能只写一个 $O(\omega\log\omega)$。
-6. **图参数化必须写在商空间 $V/W_0$ 里**，不是 $V$ 的任意 $t$ 维子空间（否则允许不含 $W_0$ 的候选）。
+
+5. ~~系数位高引理~~ —— **已在 §5.2 补全**（引理 8：四项各自界一次，得 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$）。
+6. ~~图参数化在商空间~~ —— **已在 §5.1 补全**（$Z(Y)=[E_0;\,[I_t|Y]E_Q]$，自动含 $W_0$）。
 7. **$B$ 的方向与尺寸**：行 = $\omega\binom{\nu}{\omega}\binom{\ell}{\omega}$ 个系数向量，
    列 = $2\omega$。
 8. **$e_j$ 的记号冲突**：$e_j$ 是 Gram 矩阵的初等对称多项式，$e_0$ 是坐标向量 $e_1$；
