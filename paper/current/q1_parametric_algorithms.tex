@@ -1542,7 +1542,7 @@ so $f(\kappa_{\rm obs})$ is roughly $\kappa_{\rm obs}^{O(\kappa_{\rm obs})}$. Th
 The results rest on three kinds of evidence, and the accompanying artifact records which statement rests on which.
 
 \begin{enumerate}
-\item \emph{Lean~4 with Mathlib.} The compression identity, the compression criterion, the space of attainable row pairs, the rank-consistency criterion, the B\'ezout core of the certificate, the degree-bounded B\'ezout lemma, the hyperplane-avoidance step of its argument, the rectangular left inverse built from the adjugate together with its degree bound, the determinant and adjugate degree estimates, and the implication from the coefficient system \eqref{eq:R0} to a polynomial left inverse are formalized, and every declaration is checked by the kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\item \emph{Lean~4 with Mathlib.} The compression identity, the compression criterion, the space of attainable row pairs, the rank-consistency criterion, the B\'ezout core of the certificate, the degree-bounded B\'ezout lemma, the hyperplane-avoidance step of its argument, the rectangular left inverse built from the adjugate together with its degree bound, the determinant and adjugate degree estimates, and the implication from the coefficient system \eqref{eq:R0} to a polynomial left inverse, the matrix-product coefficient identity, and the matrix forms of the rank identity and of the rank-consistency criterion are formalized, and every declaration is checked by the kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \item \emph{Paper-level proofs.} The Cauchy--Binet compression of the certificate, the coefficient-size estimates and the existential-real encoding.
 \item \emph{Exact rational arithmetic.} The identities on which the constructions rest are re-checked, both on randomly generated instances and on the constructed families; this excludes arithmetic slips but does not replace the proofs.
 \end{enumerate}
@@ -1552,16 +1552,18 @@ The Lean development and the exact-arithmetic scripts form the accompanying arti
 \begin{table*}[!t]
 \centering
 \caption{Where each statement of the paper is verified.}\label{tab:evidence}
-\small
+\footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
 Statement & Evidence & Formal name \\
 \midrule
-Rank identity (Lemma~\ref{lem:rankid}), \eqref{eq:rankid} & Lean core & \texttt{finrank\_range\_prod} \\
+Rank identity (Lemma~\ref{lem:rankid}), \eqref{eq:rankid} & Lean core, matrix form &
+\texttt{rank\_vstack\_add\_rank\_mul} \\
 Compression criterion (Lemma~\ref{lem:compression}) & Lean core & \texttt{ker\_compressed\_iff} \\
 Space of row pairs (Lemma~\ref{lem:attainable}) & Lean core & \texttt{freePairSpace},
 \texttt{kappaObs\_eq\_mul\_freePairSpace} \\
-Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core & \texttt{exists\_solution\_iff\_range\_eq\_sup\_span} \\
+Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core, matrix form &
+\texttt{exists\_mulVec\_eq\_iff\_rank\_gram} \\
 B\'ezout with degree bound (Lemma~\ref{lem:bezout}) & Lean core & \texttt{exists\_bezout\_family} \\
 Rectangular left inverse (Proposition~\ref{prop:zero}) & Lean core &
 \texttt{exists\_leftInverse\_linear} \\
@@ -1569,6 +1571,7 @@ Gram certificate, kernel identity (Proposition~\ref{prop:gram}) & Lean core &
 \texttt{sum\_sq\_zero\_iff} \\
 Coefficient system \eqref{eq:R0} $\Rightarrow$ left inverse & Lean core &
 \texttt{spoly\_mul\_pencil\_eq\_one} \\
+Matrix-product coefficients & Lean core & \texttt{coeff\_mul\_apply} \\
 Degree bounds $\deg\det$, $\deg\operatorname{adj}$ & Lean core &
 \texttt{natDegree\_det\_le}, \texttt{natDegree\_adjugate\_le} \\
 Zero-free-row test (Section~\ref{sec:zero}) & proof, exact check & --- \\
