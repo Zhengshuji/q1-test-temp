@@ -23,6 +23,22 @@ $q\ge r_0$ 为整数，$r=q-r_0$，自由行 $R\in\mathbb R^{r\times n}$ 任意�
 允许冗余行、零行，条件只有论文的 $(5a)(5b)$。控制论文献中按 $\operatorname{rank}[C;L]-\operatorname{rank}C$
 定义的**约化阶**是另一个问题：零填充不增加约化阶，所以本文的单调性与 $q_{\min}$ 公式不能搬过去。
 
+**行槽模型本身为什么有意义**：观测器中“可用的行槽”（传感器通道数、设计槽位数）常常本身就是资源，
+与某一行是否冗余无关；允许冗余行、按行计费，是把“设计成本 = 用了多少行”直接写进问题里的自然模型。
+约化阶模型把冗余行免费化，适合“最小实现”的语境；两者是不同的优化目标，不是同一问题的粗细版本。
+
+---
+
+## 0.1 输入与输出模型（专家 90 号 §14 要求显式）
+
+- **输入**：$A,C,L_0$ 的有理元素以二进制给出，总位长 $\mathcal L$；$q$ 以一元给出。
+- **DEC 的输出**：一个比特。
+- **OPT 的输出**：$q_{\min}$（一元）或 $+\infty$ 的标记。
+- **FIND 的输出**：$R$ 的**精确实代数数**表示（一元表示 + 隔离区间），位长 $\le L_{\rm out}$（引理 9）。
+  不承诺有理见证：非空实代数集未必含有点。
+
+---
+
 ---
 
 ## 1. 归约：可行性只依赖压缩行对子空间 $W$
@@ -127,18 +143,34 @@ $$m'=\dim\bigl(T\cap(S\times S)\bigr)-s_0\le2\ell-s_0,\qquad
 变量：$Y\in\mathbb R^{t\times(m'-t)}$（图坐标）与 $x\in\mathbb R^{2\omega}$（证书），
 $$N_{\rm var}=t(m'-t)+2\omega\le\frac{m'^2}{4}+2\omega\le\ell^2+2\ell.$$
 
+**记号（专家 90 号 §4.2 要求）**：$\sigma_j(X)$ 表示实对称矩阵 $X$ 的第 $j$ 个初等对称多项式
+（即 $X$ 的全部 $j$ 阶主子式之和；对半正定阵，$\sigma_j(XX^{\mathsf T})>0\iff\operatorname{rank}X\ge j$，
+$\sigma_j=0\iff\operatorname{rank}X<j$）。约定 $j$ 超过矩阵阶数时 $\sigma_j=0$。
+$\mathbf e_1=(1,0,\dots,0)^{\mathsf T}\in\mathbb R^{2\omega}$ 是第一个标准基向量。
+
+**$\omega=0$ 分支（必须在进入下面的编码之前单独处理）**：由引理 4 的证明，$\omega=0$ 时 $W=0$；
+而 $W\supseteq W_0$，故**当且仅当 $W_0=0$ 时**可行，且此时无需任何自由行。
+若 $W_0\ne0$ 则直接判不可行（对一切阶数）。因此下面只处理 $\omega\ge1$。
+
 多项式（固定 $W=W_0\oplus U$ 的基矩阵 $Z(Y)=[H(Y)\ G(Y)]$，$\nu=s_0+t\le2\omega$ 由剪枝保证）：
-$$e_\omega(HH^{\mathsf T})>0,\qquad e_{\omega+1}\!\left(\begin{bmatrix}H\\G\end{bmatrix}\begin{bmatrix}H\\G\end{bmatrix}^{\mathsf T}\right)=0,\qquad
-B(Y)^{\mathsf T}B(Y)\,x=e_0,$$
-其中 $B(Y)$ 是把每个 $\omega\times\omega$ 子式 $f_{I,J}(\lambda;Y)=\det P_Y(\lambda)_{I,J}$ 的
-$1,\lambda,\dots,\lambda^{\omega-1}$ 系数向量排成的矩阵，恰有 $2\omega$ 列。
+$$\sigma_\omega(HH^{\mathsf T})>0,\qquad
+\sigma_{\omega+1}\!\left(\begin{bmatrix}H\\G\end{bmatrix}\begin{bmatrix}H\\G\end{bmatrix}^{\mathsf T}\right)=0,\qquad
+B(Y)^{\mathsf T}B(Y)\,x=\mathbf e_1 .$$
+
+**$B$ 的方向与尺寸（专家 90 号 §4.4）**：$P_Y(\lambda)=\lambda H(Y)-G(Y)$ 是 $\nu\times\ell$ 铅笔；
+对每个 $\omega$ 阶子式 $f_{I,J}(\lambda;Y)=\det P_Y(\lambda)_{I,J}$（$|I|=|J|=\omega$）取
+$\lambda^j f_{I,J}$，$0\le j<\omega$，每个是次数 $\le2\omega-1$ 的 $\lambda$ 多项式，其系数向量长 $2\omega$。
+把这些向量作为**行**排成
+$$B(Y)\in\mathbb R^{\,\omega\binom{\nu}{\omega}\binom{\ell}{\omega}\times 2\omega},$$
+**列数恰为 $2\omega$**，与子式个数无关。$B^{\mathsf T}Bx=\mathbf e_1$ 等价于 $\mathbf e_1\in\operatorname{row}B(Y)$，
+即诸 $f_{I,J}$ 有次数 $<\omega$ 的 Bézout 恒等式，即无公共复零点。
 
 - 多项式个数 $S_{\rm poly}=2+2\omega\le2\omega+2$；
 - 次数 $D\le2\omega+2$；
-- 单个系数的位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O(\omega\log(\omega+2))$；
+- 单个系数的位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$（引理 8）；
 - **展开后公式的总长** $L_{\rm formula}\le2^{O(\omega\log(\omega+2))}\operatorname{poly}(\mathcal L)$。
 
-**为什么剪枝必须写在构造之前**：$e_{\omega+1}$ 的矩阵有 $\nu=s_0+t$ 行，其子式数是 $\binom{\nu}{\omega}$；
+**为什么剪枝必须写在构造之前**：$\sigma_{\omega+1}$ 的矩阵有 $\nu=s_0+t$ 行，其子式数是 $\binom{\nu}{\omega}$；
 只有 $\nu\le2\omega$ 时它才 $\le\binom{2\omega}{\omega}\le4^\omega$，与 $r_0$ 无关。否则 $\binom{s_0+t}{\omega}$ 没有 $\ell$ 的上界。
 
 **Cauchy–Binet 压缩**：$B^{\mathsf T}B$ 的元素由
@@ -192,7 +224,23 @@ $e_\omega$、$e_{\omega+1}$ 是 Gram 矩阵的初等对称多项式，即至多 
 $\omega$ 阶主子式之和，再加 $2\omega$ 位。合并即得。∎
 
 **说明**：这条引理把专家指出的四项（有理基、图坐标、子式、$B^{\mathsf T}B$ 求和）各自界了一次；
-其中 (c) 的 $O(\omega\log(\omega+2))$ 现在有推导支撑，不是断言。
+其中 (c) 的 $O(\omega\log(\omega+2))$ 现在有推导支撑。代回 $\omega\le\ell\le\mathcal L$ 即
+$\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$。
+
+## 5.3 预处理代价引理（专家 90 号 §6.1 要求）
+
+**引理 10（预处理）.** 给定有理输入，下列数据可在
+$$\exp\bigl(O(\ell\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$$
+位运算内构造：$N$ 与 $K_0$ 的基、$M=[N\ AN]$、$T$ 与 $S=\operatorname{row}(AN)$ 的基、
+$W_0=\operatorname{row}(L_0M)$ 的基、$V=T\cap(S\times S)$ 的基、$W_0$ 在 $V$ 中的补 $E_Q$、
+以及每张图的仿射矩阵 $Z(Y)$ 的系数数据。
+
+*证明.* 前三项是 $n\times n$ 有理矩阵的零空间与行空间计算，高斯消元 $O(n^3)$ 次域运算，
+每次位长 $\operatorname{poly}(\mathcal L)$（Hadamard + Cramer）。$V$ 是两个子空间的交，用
+$\dim(V_1\cap V_2)=\dim V_1+\dim V_2-\operatorname{rank}[B_1;B_2]$ 的等价算法（对 $[B_1;B_2]$ 消元）求得；
+补空间 $E_Q$ 同样由消元给出。$Z(Y)$ 的系数就是 $E_0,E_Q$ 的元素，无需额外计算。
+图的个数是 $\binom{m'}{t}\le2^\ell$，每张图只需写出 $O(\nu\cdot2\omega)$ 个系数，故总和
+$2^\ell\cdot O(\ell^2)$. 与消元的 $\operatorname{poly}(n,\mathcal L)$ 合并即得。∎
 
 ## 6. 判定界（Renegar）
 
@@ -301,7 +349,7 @@ $K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $x\in K_0$ 只给 $Cx=CAx=0$，推不�
 | 引理 6 $q_{\min}=r_0+t_{\min}$ | 纸面；实验 `c322`（36/36 压缩） | ⚠️ 纸面 + 实验，未形式化 |
 | 引理 7 坐标变换 | 纸面（专家已指出原措辞错误并更正） | ✅ |
 | 引理 8 系数位高 | 纸面推导（四项）；**未逐项数值核对** | ⚠️ 待核 |
-| §5 编码与剪枝 | 纸面；专家确认编码正确 | ✅ |
+| §5 编码与剪枝 | 纸面；$\sigma_j/\mathbf e_1$ 记号、$ 尺寸、$\omega=0$ 分支已补 | ✅ |
 | §6 Renegar 代入 | 算术核对（$S_{\rm poly}D=O(\ell^2)$，$N=\ell^2+2\ell$） | ✅ |
 | §7 二分 | 纸面（单调 + 区间 $2\ell$） | ✅ |
 | §8 BPR 算术界 | 引用定理 | ✅ |
@@ -322,18 +370,14 @@ $K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $x\in K_0$ 只给 $Cx=CAx=0$，推不�
 
 **B. 仍缺、必须补的**
 
-5. ~~系数位高引理~~ —— **已在 §5.2 补全**（引理 8：四项各自界一次，得 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$）。
-6. ~~图参数化在商空间~~ —— **已在 §5.1 补全**（$Z(Y)=[E_0;\,[I_t|Y]E_Q]$，自动含 $W_0$）。
-7. **$B$ 的方向与尺寸**：行 = $\omega\binom{\nu}{\omega}\binom{\ell}{\omega}$ 个系数向量，
-   列 = $2\omega$。
-8. **$e_j$ 的记号冲突**：$e_j$ 是 Gram 矩阵的初等对称多项式，$e_0$ 是坐标向量 $e_1$；
-   改用 $\sigma_j$ 与 $\mathbf e_1$。$j$ 超过矩阵阶数时约定 $\sigma_j=0$。
-9. **$\omega=0$ 分支**：$W=0$，可行 $\iff W_0=0$，不进入 §5 的编码。
-10. **复数化**：$W$ 是实子空间、$\lambda$ 取复值，应显式写 $W_{\mathbb C}=W\otimes_{\mathbb R}\mathbb C$；
-    实矩阵在 $\mathbb R$ 与 $\mathbb C$ 上秩相同，所以条件不变。
-11. **预处理代价引理**：坐标约化、图方程、多项式系数数据可在
-    $\exp(O(\ell\log(\ell+2)))\operatorname{poly}(\mathcal L)$ 位运算内构造。
-12. **行槽模型的独立意义**一段（“通道/槽位数本身是资源”）。
+5. ~~系数位高引理~~ —— **已在 §5.2 补全**（引理 8）。
+6. ~~图参数化在商空间~~ —— **已在 §5.1 补全**。
+7. ~~$B$ 的方向与尺寸~~ —— **已在 §5 补全**（行 $=\omega\binom{\nu}{\omega}\binom{\ell}{\omega}$，列 $=2\omega$）。
+8. ~~$e_j$ 记号冲突~~ —— **已改为 $\sigma_j$ 与 $\mathbf e_1$**，并约定 $\sigma_j=0$ 当 $j$ 超界。
+9. ~~$\omega=0$ 分支~~ —— **已并入 §5 开头**（先判 $W_0=0$）。
+10. ~~复数化~~ —— **已在引理 2 补全**（$W_{\mathbb C}=W\otimes_{\mathbb R}\mathbb C$）。
+11. ~~预处理代价引理~~ —— **已补为引理 10（§5.3）**。
+12. ~~行槽模型的独立意义~~ —— **已在 §0 补一段**，并新增 §0.1 输入输出模型。
 
 **C. 专家建议的论文主定理形式**（他给的 consolidated 版本，可直接采用）：
 
