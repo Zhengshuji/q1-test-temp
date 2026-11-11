@@ -893,3 +893,10 @@
 - `spectralCondition_zero` —— $z=0$ 处给出 $\operatorname{rank}(HA)=\operatorname{rank}H$；这是把 $\operatorname{row}H_A\subseteq\operatorname{row}H$ 升为等号的那一步。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
 - spectralCondition_zero_eq_zero —— =-H A$（定义的展开）。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
 - `spectralCondition_zero_eq_zero` —— 定义展开：`(0 : K) • H - H * A = -H * A`。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+- `mem_pi1` —— $x\in\pi_1(W)\iff\exists y,(x,y)\in W$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+- `mem_pi2` —— $y\in\pi_2(W)\iff\exists x,(x,y)\in W$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+- `eq_of_le_of_finrank_eq` —— 同维且包含 ⟹ 相等。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明里 $\pi_1(W)=\pi_2(W)$ 那一步）。
+
+- `pi1_eq_pi2_of_le_of_finrank_eq` —— **第 3 条**：$\pi_2(W)\le\pi_1(W)$ 且维数相等 ⟹ $\pi_1(W)=\pi_2(W)$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（用 $(5a)$ 与 $\lambda=0$ 的谱条件）。
