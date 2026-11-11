@@ -883,3 +883,6 @@
 - `range_restrictToKer` —— $g$ 在 $\ker f$ 上的限制的像等于 $\ker f$ 在 $g$ 下的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4），秩压缩恒等式证明的第一步。
 - `finrank_range_prod` —— 压缩恒等式的抽象形式：$\dim\operatorname{range}(f\times g)=\dim\operatorname{range}f+\dim\operatorname{map}g(\ker f)$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（$\operatorname{rank}[J;M]=\operatorname{rank}J+\operatorname{rank}(MN_J)$）；论文 §V 的压缩步。**意义**：论文每个压缩步都经过它。
 - `mem_rowSpan_iff_exists_vecMul` —— 可实现性：行空间里每个向量都是某个自由行的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（Statements 1–4 的第 2 条）。
+- `finrank_sup_eq_iff_le` —— $\dim(S\sqcup T)=\dim S\iff T\le S$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（$\operatorname{rank}[H_A;H]=\operatorname{rank}H\iff\operatorname{row}H_A\subseteq\operatorname{row}H$）；论文 Lemma 1。**意义**：把 (5a) 化成行包含。
+
+- `finrank_sup_eq_iff_not_le` —— 上一条的否定形式。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
