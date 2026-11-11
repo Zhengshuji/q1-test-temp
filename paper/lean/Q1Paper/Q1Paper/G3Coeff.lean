@@ -65,4 +65,36 @@ theorem spoly_mul_pencil_zero {S : Fin 1 → Matrix (Fin ω) (Fin q) K}
   simp [Matrix.map_neg, Matrix.map_one, Matrix.map_zero]
 
 
+/-- Lemma 6 (v) ⟹ (iv): the coefficient system yields the polynomial left inverse. -/
+theorem spoly_mul_pencil_eq_one {d : ℕ} (S : Fin (d + 1) → Matrix (Fin ω) (Fin q) K)
+    (Xm Gm : Matrix (Fin q) (Fin ω) K)
+    (h0 : S 0 * Gm = -1)
+    (hj : ∀ j : Fin d, S (Fin.castSucc j) * Xm - S (Fin.succ j) * Gm = 0)
+    (hd : S (Fin.last d) * Xm = 0) :
+    spoly S * pencil Xm Gm = 1 := by
+  rw [spoly_mul_pencil S Xm Gm]
+  rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ]
+  have hmid : (∑ i : Fin d,
+        (Polynomial.X ^ ((i.castSucc : ℕ) + 1) : K[X]) •
+          ((S i.castSucc * Xm).map (C : K →+* K[X])))
+      = (∑ i : Fin d,
+        (Polynomial.X ^ (i.succ : ℕ) : K[X]) •
+          ((S i.succ * Gm).map (C : K →+* K[X]))) := by
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    have hcast : ((i.castSucc : ℕ) + 1) = (i.succ : ℕ) := by
+      rw [Fin.val_castSucc, Fin.val_succ]
+    have hAB : S i.castSucc * Xm = S i.succ * Gm := sub_eq_zero.mp (hj i)
+    rw [hcast, hAB]
+  have hlast : (Polynomial.X ^ ((Fin.last d : ℕ) + 1) : K[X]) •
+      ((S (Fin.last d) * Xm).map (C : K →+* K[X])) = 0 := by
+    rw [hd]
+    simp
+  have hg0 : ((S 0 * Gm).map (C : K →+* K[X])) = -1 := by
+    rw [h0]
+    simp [Matrix.map_neg, Matrix.map_one]
+  rw [hmid, hlast]
+  simp only [Fin.val_zero, pow_zero, one_smul, hg0]
+  abel
+
 end Q1Paper
