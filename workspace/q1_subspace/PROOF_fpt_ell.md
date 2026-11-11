@@ -1,0 +1,212 @@
+# DEC / OPT / FIND 在参数 $\ell=\operatorname{rank}(AN)$ 下的 FPT 性：完整纸面证明
+
+> 目标：给出**完整、可逐行检查**的纸面证明，不依赖 Lean。Lean 只作为骨架佐证，列在 §9。
+> 记号与论文一致；$k=\dim\ker[C;CA]$、$N$ 是 $K_0$ 的基、$M=[N\ AN]$、$T=\operatorname{row}M$、
+> $d=\dim T$、$W_0=\operatorname{row}(L_0M)$、$s_0=\dim W_0$、$\ell=\operatorname{rank}(AN)$、
+> $S=\operatorname{row}(AN)\subseteq\mathbb R^k$（$S$ 是**第二个分量**里的子空间）。
+> $\mathcal L$ 是输入的二进制长度，$k\le n\le\mathcal L$。
+
+---
+
+## 0. 主定理
+
+**定理.** 设 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$、$L_0\in\mathbb Q^{r_0\times n}$、
+$q\ge r_0$ 为整数，$r=q-r_0$，自由行 $R\in\mathbb R^{r\times n}$ 任意（允许冗余行与零行）。
+记 $\ell=\operatorname{rank}(AN)\le k$。则
+
+1. $\mathrm{DEC}(q)$ 可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ 位运算内判定；
+2. 若可行，可在同阶时间内给出**精确的实代数数**见证 $R$（$\mathrm{FIND}$）；
+3. 最小可行行槽数 $q_{\min}=r_0+t_{\min}$ 可在同阶时间内求出（$\mathrm{OPT}$），
+   其中 $t_{\min}\le2\ell$；若无可行 $W$，约定 $q_{\min}=+\infty$。
+
+**适用范围（必须随定理一起陈述）**：这是**行槽模型**（row-slot）：$L=[L_0;R]$ 的行数就是 $q$，
+允许冗余行、零行，条件只有论文的 $(5a)(5b)$。控制论文献中按 $\operatorname{rank}[C;L]-\operatorname{rank}C$
+定义的**约化阶**是另一个问题：零填充不增加约化阶，所以本文的单调性与 $q_{\min}$ 公式不能搬过去。
+
+---
+
+## 1. 归约：可行性只依赖压缩行对子空间 $W$
+
+**定义.** $B=LM=[H\ H_A]\in\mathbb R^{q\times2k}$，$W=\operatorname{row}B\subseteq\mathbb R^{2k}$。
+$\pi_1(h,g)=h$、$\pi_2(h,g)=g$、$\pi_\lambda(h,g)=\lambda h-g$，都从 $\mathbb R^{2k}=\mathbb R^k\times\mathbb R^k$ 出发。
+
+**引理 1（压缩）.** 记 $J=[CA;C]$，则对任意 $Q\in\mathbb R^{m\times n}$，
+$$\operatorname{rank}\begin{bmatrix}J\\Q\end{bmatrix}=\operatorname{rank}J+\operatorname{rank}(QN).$$
+
+*证明.* $N$ 的列是 $\ker J$ 的基。对行空间作分解（或对线性映射 $Q$ 限制到 $\ker J$，再用秩-零化度），
+$\operatorname{row}[J;Q]/\operatorname{row}J\cong\operatorname{row}(QN)$，取维数即得。∎
+
+**引理 2（两个条件）.** $(5a)\iff\pi_2(W)\subseteq\pi_1(W)$；$(5b)\iff\dim\pi_\lambda(W)=\dim\pi_1(W)$ 对所有 $\lambda\in\mathbb C$。
+
+*证明.* 在引理 1 中取 $Q=[LA;L]$：$\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}J+\operatorname{rank}([H_A;H])$；
+而 $(5a)$ 的右边是 $\operatorname{rank}[L;CA;C]=\operatorname{rank}J+\operatorname{rank}H$。两者相等
+$\iff\operatorname{rank}[H_A;H]=\operatorname{rank}H\iff\operatorname{row}H_A\subseteq\operatorname{row}H
+\iff\pi_2(W)\subseteq\pi_1(W)$。
+取 $Q=\lambda L-LA$：$\operatorname{rank}[\lambda L-LA;CA;C]=\operatorname{rank}J+\operatorname{rank}(\lambda H-H_A)$，
+右边为 $\operatorname{rank}J+\operatorname{rank}H$；相等 $\iff\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H
+\iff\dim\pi_\lambda(W)=\dim\pi_1(W)$。∎
+
+**引理 3（沙包与可实现性）.** 对 $L=[L_0;R]$：$W_0\subseteq W\subseteq T$ 且 $\dim(W/W_0)\le r$。
+反之，任一满足这三条的子空间 $W$ 都可由某个 $R$ 用恰好 $t=\dim(W/W_0)$ 个自由行实现。
+
+*证明.* 前半：$W=\operatorname{row}(L_0M)+\operatorname{row}(RM)$，故 $W\supseteq W_0$ 且 $W\subseteq T$；
+$\dim(W/W_0)\le\operatorname{rank}(RM)\le r$。
+后半：$u\mapsto uM$ 是 $\mathbb R^n\to T$ 的满射；取 $W/W_0$ 的一组基 $w_1,\dots,w_t$，
+选原像 $u_i$ 使 $u_iM=w_i$，令 $R$ 的前 $t$ 行为 $u_i$、其余为零。则 $\operatorname{row}(RM)$ 模 $W_0$ 张成 $W/W_0$，
+故 $W_0+\operatorname{row}(RM)=W$。∎
+
+---
+
+## 2. 结构界
+
+**引理 4.** 若 $W$ 可行且 $\omega=\dim\pi_1(W)>0$，则
+$$\omega+1\le\dim W\le2\omega.$$
+
+*证明.* 上界：由引理 2，$\pi_2(W)\subseteq\pi_1(W)$；$(5b)$ 在 $\lambda=0$ 处给出
+$\dim\pi_0(W)=\dim\pi_1(W)=\omega$，而 $\pi_0(W)=\pi_2(W)$（差一个符号，维数不变）。
+于是 $\pi_2(W)=\pi_1(W)=:U$，$W\subseteq U\times U$，故 $\dim W\le2\dim U=2\omega$。
+下界：若 $\dim W=\omega$，则 $\pi_1|_W$ 与 $\pi_2|_W$ 都是同构，$W$ 是某 $F:U\to U$ 的图，$g=Fh$。
+$\mathbb C$ 上 $F$ 有特征值 $\lambda_0$；在 $\lambda_0$ 处 $\pi_{\lambda_0}(W)=(\lambda_0 I-F)U$ 的维数 $<\omega$，
+与 $(5b)$ 矛盾。$\omega=0$ 时由 $\pi_2(W)\subseteq\pi_1(W)=0$ 得 $W=0$。∎
+
+**推论.** $s_0+t=\dim W\in\{\omega+1,\dots,2\omega\}\cup\{0\}$，故
+$$\max(0,\omega+1-s_0)\le t\le\min(r,\ 2\omega-s_0).$$
+
+---
+
+## 3. 最小阶与单调性
+
+**引理 5（单调与饱和）.** $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$；且当 $r\ge d-s_0$ 时
+$\mathrm{DEC}(r_0+r)=\mathrm{DEC}(r_0+d-s_0)$。
+
+*证明.* 补零行：$H'=[H;0]$、$H_A'=[H_A;0]$，秩与铅笔的秩全不变。饱和：$\dim(W/W_0)\le\dim(T/W_0)=d-s_0$。∎
+
+**引理 6.** $q_{\min}=r_0+t_{\min}$，其中 $t_{\min}=\min\{\dim(W/W_0):W\text{ 可行}\}$，且 $t_{\min}\le2\ell$。
+
+*证明.* 引理 3 说明可行性 $\iff$ 存在可行 $W$ 且 $\dim(W/W_0)\le r$；单调性说明最小的 $r$ 就是 $t_{\min}$，
+故 $q_{\min}=r_0+t_{\min}$。上界：可行 $W$ 满足 $W\subseteq U\times U$，$U\subseteq S$，
+$\dim U=\omega\le\ell$，故 $\dim W\le2\omega\le2\ell$，于是
+$$t_{\min}=\dim(W/W_0)=\dim W-s_0\le2\ell .$$
+（更紧的界是 $t_{\min}\le2\omega-s_0$。）∎
+
+> 注意：$t_{\min}\le2\ell$ 而不是 $\le\ell$。可行 $W$ 的维数可以到 $2\omega$（是两个 $\omega$ 维空间的关系），
+> 只减去 $s_0$ 得到的是 $t$。二分区间因此取 $[0,2\ell]$。
+
+---
+
+## 4. 坐标变换到 $S$（关键的一步，之前漏了）
+
+设 $W$ 可行。由引理 4 的证明，$\pi_1(W)=\pi_2(W)=U\subseteq S$，$W\subseteq U\times U\subseteq S\times S$。
+因此在 $S$ 的基下写坐标，$W$ 变成 $\mathbb R^\ell\times\mathbb R^\ell$ 的子空间，
+所有对象（$H$、$H_A$ 的行）都落在这个 $\ell$ 维空间里。
+
+**引理 7.** 存在有理可逆矩阵 $Y_S$（把 $S$ 的基写到标准基），使得
+$H Y_S$ 与 $H_A Y_S$ 的**行空间**不变，且它们落在 $\mathbb R^\ell$ 中；
+坐标变换是显式的、位长 $\operatorname{poly}(\mathcal L)$。
+
+*证明.* $S$ 由 $[N\ AN]$ 的后半部分张成，是有理子空间。取 $S$ 的一组有理基、补全为 $\mathbb R^k$ 的基，
+得 $Y_S\in\mathbb Q^{k\times k}$ 可逆。行空间在右乘可逆阵下不变。∎
+
+于是：**所有计数都用 $\ell$，不用 $k$**。
+
+## 5. 编码
+
+固定 $t$、$\omega\ge1$、以及 $\operatorname{Gr}(t,m')$ 的一张图，其中
+$$m'=\dim\bigl(T\cap(S\times S)\bigr)-s_0\le2\ell-s_0,\qquad
+\text{图数}=\binom{m'}{t},\quad \sum_t\binom{m'}{t}=2^{m'}\le4^\ell.$$
+
+变量：$Y\in\mathbb R^{t\times(m'-t)}$（图坐标）与 $x\in\mathbb R^{2\omega}$（证书），
+$$N_{\rm var}=t(m'-t)+2\omega\le\frac{m'^2}{4}+2\omega\le\ell^2+2\ell.$$
+
+多项式（固定 $W=W_0\oplus U$ 的基矩阵 $Z(Y)=[H(Y)\ G(Y)]$，$\nu=s_0+t\le2\omega$ 由剪枝保证）：
+$$e_\omega(HH^{\mathsf T})>0,\qquad e_{\omega+1}\!\left(\begin{bmatrix}H\\G\end{bmatrix}\begin{bmatrix}H\\G\end{bmatrix}^{\mathsf T}\right)=0,\qquad
+B(Y)^{\mathsf T}B(Y)\,x=e_0,$$
+其中 $B(Y)$ 是把每个 $\omega\times\omega$ 子式 $f_{I,J}(\lambda;Y)=\det P_Y(\lambda)_{I,J}$ 的
+$1,\lambda,\dots,\lambda^{\omega-1}$ 系数向量排成的矩阵，恰有 $2\omega$ 列。
+
+- 多项式个数 $S_{\rm poly}=2+2\omega\le2\omega+2$；
+- 次数 $D\le2\omega+2$；
+- 单个系数的位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O(\omega\log(\omega+2))$；
+- **展开后公式的总长** $L_{\rm formula}\le2^{O(\omega\log(\omega+2))}\operatorname{poly}(\mathcal L)$。
+
+**为什么剪枝必须写在构造之前**：$e_{\omega+1}$ 的矩阵有 $\nu=s_0+t$ 行，其子式数是 $\binom{\nu}{\omega}$；
+只有 $\nu\le2\omega$ 时它才 $\le\binom{2\omega}{\omega}\le4^\omega$，与 $r_0$ 无关。否则 $\binom{s_0+t}{\omega}$ 没有 $\ell$ 的上界。
+
+**Cauchy–Binet 压缩**：$B^{\mathsf T}B$ 的元素由
+$$\sum_{|J|=\omega}\det\!\bigl(P_{:,J}(\lambda)^{\mathsf T}P_{:,J}(\mu)\bigr)=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu)$$
+的系数矩阵给出，只需 $\binom{k}{\omega}\le2^k$ 项，不需要枚举 $\binom{\nu}{\omega}$ 个行子式。
+
+---
+
+## 6. 判定界（Renegar）
+
+对每张图、每个 $(t,\omega)$，用 Renegar 的 Part II 判定界
+$$T\le B(\log B)(\log\log B)(S_{\rm poly}D)^{O(N_{\rm var})}$$
+（$B$ = 单个系数的位高 = $\tau_{\rm cert}$）。代入：
+$$(S_{\rm poly}D)^{O(N_{\rm var})}=(O(\omega^2))^{O(\ell^2)}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr),$$
+$$B\log B\log\log B=\operatorname{poly}(\mathcal L)\cdot2^{O(\ell\log(\ell+2))}\quad(\text{被吸收}).$$
+乘上图数与 $(t,\omega)$ 的对数：
+$$T_{\rm DEC}\le\underbrace{4^\ell}_{\text{图}}\cdot\underbrace{O(\ell^2)}_{(t,\omega)}\cdot
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)
+=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
+
+---
+
+## 7. OPT
+
+由引理 5 单调，$t\mapsto\mathrm{DEC}(r_0+t)$ 单调不减。$t_{\min}\le m'\le2\ell$，故在 $[0,m']$ 上二分：
+$$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
+=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
+若 $t=m'$ 仍不可行，则无可行 $W$，$q_{\min}=+\infty$（由引理 5 的饱和性，更大的 $t$ 也不必再试）。
+
+---
+
+## 8. FIND（见证抽取）
+
+**定理（BPR 1997）.** 设 $P\subset\mathbb R[X_1,\dots,X_N]$ 有 $S_{\rm poly}$ 个多项式、次数 $\le D$。
+存在算法计算所有**可实现符号条件**及其样本点，算术代价 $S_{\rm poly}^{N+1}D^{O(N)}$；
+样本点取遍每个非空符号条件连通分支（因此**开集、非闭、非有界**都覆盖），
+输出为精确实代数数（一元表示 + 隔离区间），系数位长 $\le\tau D^{O(N)}$。
+
+**应用.** 我们的公式是符号条件的布尔组合；非空 $\iff$ 某个可实现符号条件与公式相容。
+故对每张图调用一次 BPR，取满足公式的样本点 $Y^*$（若该分支 $x$ 分量存在则整点存在）。
+
+**重建 $R$.** 预计算有理线性截面 $\sigma:T\to\mathbb Q^{1\times n}$，$\sigma(w)M=w$
+（$M$ 的右逆，$\operatorname{poly}(n,\mathcal L)$ 位）。由 $Y^*$ 得 $U$ 的基、$W$ 的基 $w_i$，
+令 $r_i=\sigma(w_i)$，$R$ 的前 $t$ 行为 $r_i$（代数数），其余为零。
+
+**代价.** 算术 $S_{\rm poly}^{N+1}D^{O(N)}=\exp(O(\ell^2\log(\ell+2)))$；
+位代价 $=\exp(O(\ell^2\log\ell))\operatorname{poly}(\mathcal L)+\operatorname{poly}(L_{\rm out})$，
+其中 $L_{\rm out}\le(\tau+\log S_{\rm poly})D^{O(N)}=\exp(O(\ell^2\log\ell))\operatorname{poly}(\mathcal L)$。
+故 $\mathrm{FIND}\in\mathrm{FPT}(\ell)$。
+
+**不承诺有理见证**：非空实代数集不一定含有点；输出是实代数数，符合模型（$R$ 允许实数）。
+
+---
+
+## 9. 哪些有 Lean、哪些没有
+
+| 内容 | Lean | 位置 |
+|---|---|---|
+| 行空间 = 行映射像、可实现性、沙包 | ✅ | `Q1Subspace.lean` |
+| 压缩恒等式（抽象） | ✅ | `Q1Compression.lean` |
+| 秩可加 $\iff$ 行包含 | ✅ | `Q1RankInclusion.lean` |
+| 铅笔秩恒定接口、$z=0$ 处 $\operatorname{rank}(HA)=\operatorname{rank}H$ | ✅ | `Q1Pencil.lean` |
+| $\pi_1=\pi_2$（投影层 + 矩阵层） | ✅ | `Q1Projection.lean`、`Q1Step3.lean` |
+| $\dim W\le2\omega$ | ❌ | 缺 `Submodule.finrank_prod` |
+| $\omega+1\le\dim W$ | ❌ | 需要图与特征值 |
+| $q_{\min}=r_0+t_{\min}$ | ❌ | 纸面 3 行 |
+| 编码、Renegar、BPR、位算术 | ❌（本质不可形式化） | 本文 §5–§8 |
+
+全图构建：`lake build MyProof` = 9116 jobs，公理仅 `propext, Classical.choice, Quot.sound`。
+
+---
+
+## 10. 尚未完全闭合的点（如实列出）
+
+1. **$\tau_{\rm cert}$ 的显式常数**：本文写 $\operatorname{poly}(\mathcal L)+O(\omega\log\omega)$，未逐项核对
+   Cauchy–Binet 求和的位长增长（应为 $\binom{k}{\omega}\le2^k$ 项、每项 $\omega$ 个因子）。
+2. **$L_{\rm out}$ 的界**：引用 BPR 的表示定理，未自己重证。
+3. **坐标变换到 $S$**：引理 7 只写了论证要点，未给出 $Y_S$ 的显式构造与位长。
+4. **$\omega=0$ 分支**：单独处理（$W=0$，可行 $\iff W_0=0$），未并入 §5 的编码。
+5. **行槽 vs 约化阶**：已在定理中声明适用范围，但若审稿人要求约化阶版本，需要另证。
