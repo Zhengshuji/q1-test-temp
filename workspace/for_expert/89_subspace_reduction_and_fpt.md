@@ -96,8 +96,8 @@ assumption FIND degrades to "decision plus numerical approximation", which is no
 1. **Is the bit-complexity audit right?** In particular the coefficient bound
    $B=\operatorname{poly}(\mathcal L)\cdot2^{O(k\log k)}$ for the certificate built by
    Cauchy–Binet: the entries of the Gram matrix are sums of $\binom{k}{\omega}\le2^k$
-   products of two minor coefficients, and each minor coefficient is a sum over at most
-   $\omega!$ products of $2\omega$ entries of the basis matrices. Is there a factor we are
+   products of two minor coefficients, and each coefficient of a minor is a sum of at most
+   $\omega!$ terms, each a product of at most $\omega$ entries of the basis matrices. Is there a factor we are
    missing, and does it matter for the exponent in $f$?
 
 2. **Witness extraction.** Which theorem should we cite for producing a point, and at what
