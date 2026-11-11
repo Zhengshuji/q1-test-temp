@@ -43,8 +43,15 @@ $\operatorname{row}[J;Q]/\operatorname{row}J\cong\operatorname{row}(QN)$，取�
 $\iff\operatorname{rank}[H_A;H]=\operatorname{rank}H\iff\operatorname{row}H_A\subseteq\operatorname{row}H
 \iff\pi_2(W)\subseteq\pi_1(W)$。
 取 $Q=\lambda L-LA$：$\operatorname{rank}[\lambda L-LA;CA;C]=\operatorname{rank}J+\operatorname{rank}(\lambda H-H_A)$，
-右边为 $\operatorname{rank}J+\operatorname{rank}H$；相等 $\iff\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H
-\iff\dim\pi_\lambda(W)=\dim\pi_1(W)$。∎
+右边为 $\operatorname{rank}J+\operatorname{rank}H$；相等 $\iff\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H$。
+
+**复数化（专家 90 号 §1.2 要求，严格性所必需）**：$W$ 是实子空间，而 $\lambda$ 取复值，
+所以 $(5b)$ 里的 $\pi_\lambda$ 必须在复化空间上理解：
+$$W_{\mathbb C}=W\otimes_{\mathbb R}\mathbb C\subseteq\mathbb C^{2k},\qquad
+\pi_\lambda:W_{\mathbb C}\to\mathbb C^k .$$
+因实矩阵在 $\mathbb R$ 与 $\mathbb C$ 上秩相同，$\operatorname{rank}_{\mathbb C}(\lambda H-H_A)$ 对实 $\lambda$
+等于实秩；对复 $\lambda$ 则只有复数化后才良定义。以下凡写 $\pi_\lambda(W)$ 均指 $\pi_\lambda(W_{\mathbb C})$，
+其维数在 $\mathbb C$ 上计。∎
 
 **引理 3（沙包与可实现性）.** 对 $L=[L_0;R]$：$W_0\subseteq W\subseteq T$ 且 $\dim(W/W_0)\le r$。
 反之，任一满足这三条的子空间 $W$ 都可由某个 $R$ 用恰好 $t=\dim(W/W_0)$ 个自由行实现。
