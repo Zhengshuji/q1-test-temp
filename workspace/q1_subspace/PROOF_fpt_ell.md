@@ -170,8 +170,24 @@ $$B(Y)\in\mathbb R^{\,\omega\binom{\nu}{\omega}\binom{\ell}{\omega}\times 2\omeg
 - 单个系数的位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$（引理 8）；
 - **展开后公式的总长** $L_{\rm formula}\le2^{O(\omega\log(\omega+2))}\operatorname{poly}(\mathcal L)$。
 
-**为什么剪枝必须写在构造之前**：$\sigma_{\omega+1}$ 的矩阵有 $\nu=s_0+t$ 行，其子式数是 $\binom{\nu}{\omega}$；
-只有 $\nu\le2\omega$ 时它才 $\le\binom{2\omega}{\omega}\le4^\omega$，与 $r_0$ 无关。否则 $\binom{s_0+t}{\omega}$ 没有 $\ell$ 的上界。
+**为什么剪枝必须写在构造之前**：$\sigma_j$ 是 $j$ 阶主子式之和，所以
+- $\sigma_\omega(HH^{\mathsf T})$ 有 $\binom{\nu}{\omega}$ 项；
+- $\sigma_{\omega+1}(\cdot)$ 有 $\binom{\nu}{\omega+1}$ 项（**不是 $\binom{\nu}{\omega}$**，专家 92 号 §7 的更正）。
+
+只有 $\nu\le2\omega$ 时才有 $\binom{\nu}{\omega+1}\le2^\nu\le4^\omega$ 与 $\binom{\nu}{\omega}\le4^\omega$，
+与 $r_0$ 无关；否则 $\binom{s_0+t}{\omega+1}$ 没有 $\ell$ 的上界。
+
+**分支枚举（专家 92 号 §7.2 要求显式）**：对每对 $(t,\omega)$ 只保留
+$$0\le t\le\min(r,m'),\qquad 1\le\omega\le\ell,\qquad \omega\le\nu=s_0+t\le2\omega .$$
+（$\omega>\ell$ 或 $\omega>\nu$ 的秩选择不可能；$\nu\le2\omega$ 是结构界给出的必要条件。）
+**先剪枝，再构造多项式系统。**
+
+**换坐标后的尺寸（专家 92 号 §3.1 的更正）**：在 $\mathbb Q^{2k}$ 上用分块变换 $\operatorname{diag}(P,P)$，
+再利用 $V\subseteq S\times S$ 删去最后 $2(k-\ell)$ 个零坐标，于是
+$$Z(Y)\in\mathbb R^{\nu\times2\ell},\qquad H(Y),G(Y)\in\mathbb R^{\nu\times\ell},\qquad
+P_Y(\lambda)\in\mathbb R^{\nu\times\ell}.$$
+下文所有 $\binom{\ell}{\omega}$ 与 $\nu\times\ell$ 都指这个 $2\ell$ 维坐标下的矩阵。
+（原先写 $\nu\times2k$ 却用 $\binom{\ell}{\omega}$，是坐标不一致，已改。）
 
 **Cauchy–Binet 压缩**：$B^{\mathsf T}B$ 的元素由
 $$\sum_{|J|=\omega}\det\!\bigl(P_{:,J}(\lambda)^{\mathsf T}P_{:,J}(\mu)\bigr)=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu)$$
@@ -220,8 +236,13 @@ $$\le \omega\,\tau_0+\log(\omega!)+O(\omega\log(\omega+2))=O\bigl(\omega\,\tau_0
 的每一项是 $\omega\times\omega$ 行列式，元素是 $(\lambda,\mu,Y)$ 的双线性函数，系数位高同 (c)；
 求和项数 $\binom{\ell}{\omega}\le2^\ell$，只增加 $\ell$ 位。于是 $B^{\mathsf T}B$ 的系数位高
 $$\le O\bigl(\omega\,\tau_0+\omega\log(\omega+2)\bigr)+\ell .$$
-$e_\omega$、$e_{\omega+1}$ 是 Gram 矩阵的初等对称多项式，即至多 $\binom{\nu}{\omega}\le4^\omega$ 个
-$\omega$ 阶主子式之和，再加 $2\omega$ 位。合并即得。∎
+$\sigma_\omega$ 是 $\binom{\nu}{\omega}$ 个 $\omega$ 阶主子式之和，$\sigma_{\omega+1}$ 是
+$\binom{\nu}{\omega+1}$ 个 $(\omega+1)$ 阶主子式之和；由剪枝 $\nu\le2\omega$，两者项数都 $\le4^\omega$，
+只增加 $2\omega$ 位。合并即得
+$$\tau_{\rm cert}\le O\bigl(\omega\tau_0+\omega\log(\omega+2)\bigr)+\ell+2\omega=\operatorname{poly}(\mathcal L).$$
+
+**共同的清分母**：所有多项式同时乘以它们的有理系数的公分母。公分母是若干位长 $\le\tau_0$ 的行的
+乘积，位长 $\le O(\ell\tau_0)=\operatorname{poly}(\mathcal L)$；清分母不改变零点集，只把位高再抬这一项。∎
 
 **说明**：这条引理把专家指出的四项（有理基、图坐标、子式、$B^{\mathsf T}B$ 求和）各自界了一次；
 其中 (c) 的 $O(\omega\log(\omega+2))$ 现在有推导支撑。代回 $\omega\le\ell\le\mathcal L$ 即
@@ -283,9 +304,15 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 
 **引理 9（见证的表示位长；BPR 2006, Theorem 13.11）.** 设 $P$ 是 $k$ 个变量、$s$ 个多项式、
 次数 $\le d$、整系数位高 $\le\tau$ 的族。存在算法输出一组点，**每个非空符号条件的每个连通分支一个**，
-其**一元表示**（$P_i(\theta)=0$、$Y_j=Q_j(\theta)/Q_{0}(\theta)$）满足
+其**一元表示**（$P_i(\theta)=0$、$Y_j=Q_j(\theta)/Q_{0}(\theta)$，外加根指定）满足
 $$\deg\le O(d)^k,\qquad \text{系数位高}\le\tau\,d^{O(k)},\qquad \#\text{点}\le\sum_j4^j\binom{s}{j}O(d)^k=s^{O(k)}d^{O(k)},$$
-算术代价 $s^{O(k)}d^{O(k)}$。（BPR 2006 §13.1 的 Theorem 13.11 及其后的复杂度段落。）
+算术代价 $s^{O(k)}d^{O(k)}$（在系数环 $D$ 上）。
+
+**引用核实（专家 92 号 §8 提出的疑问）**：我们的 PDF 是 **Second Edition**（ISBN 978-3-540-33098-1），
+目录为 Ch.11 *Cylindrical Decomposition Algorithm*、**Ch.13 *Existential Theory of the Reals***、
+Ch.14 *Quantifier Elimination*、Ch.15 *Computing Roadmaps…*；§13.1 的标题正是
+*Finding Realizable Sign Conditions*（第 515 页），Theorem 13.11 就在该节内。
+所以"§13.1, Theorem 13.11"这个引用**是对的**，专家所指的"Ch.13 是 CAD、Ch.15 是 ∃R"应是记混了版次。
 
 **代入我们的参数**：变量数 $k\leftarrow N_{\rm var}\le\ell^2+2\ell$、次数 $d\leftarrow D\le2\omega+2\le2\ell+2$、
 多项式数 $s\leftarrow S_{\rm poly}\le2\omega+2$、位高 $\tau\leftarrow\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)$（引理 8）。
@@ -297,18 +324,29 @@ $$\text{系数位高}\le\operatorname{poly}(\mathcal L)\,(2\ell+2)^{O(\ell^2)}
 $$L_{\rm out}\le(N_{\rm var}+1)(\deg+1)(\text{位高}+1)
 =\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
 
-**算术代价换算成位代价**：每个算术运算作用在位高 $\le B$ 的系数上，代价 $\operatorname{poly}(B)$；
-运算数 $s^{O(N_{\rm var})}d^{O(N_{\rm var})}=\exp(O(\ell^2\log(\ell+2)))$，故总位代价
-$$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).$$
+**算术代价换算成位代价——这一步原先不成立（专家 92 号 §12 的更正）**：
+"每个算术运算作用在位高 $\le B$ 的系数上、代价 $\operatorname{poly}(B)$"**不能**从输入系数的位高推出，
+因为中间量（子结式、结式、代数数运算）的位长可以远大于输入。故 FIND 必须分成两个定理，
+并分别引用合适的结论：
 
-**从一元表示恢复 $R$**：$R$ 的元素是 $Q_j(\theta)/Q_0(\theta)$ 在数域 $\mathbb Q(\theta)$ 中的值，
-$\deg\theta\le\deg$。构造 $\theta$ 的乘法表需 $O(\deg^2)$ 次系数运算，逐元素求值再花
-$\operatorname{poly}(L_{\rm out})$。故恢复步骤不改变总阶。
+- **定理 A（算术构造）**：见证可在 $\exp(O(\ell^2\log(\ell+2)))$ 次算术运算内构造。
+  出处：BPR 2006 Theorem 13.11 的算术复杂度（在系数环 $D$ 上）。
+- **定理 B（位复杂度构造）**：只能引用**直接给位复杂度**的定理，不能由 A 加位高界推出。
+  我们引用的是 Renegar 的 Part II 位界（判定）与 BPR 的输出位长界（表示），
+  **两者的合成只覆盖"判定 + 输出大小"，不覆盖采样点算法的中间量**。
+  因此本文把 FIND 的位复杂度标为：**算术模型成立；位模型待补**。
 
-**结论**：$\mathrm{FIND}$ 的**位**复杂度为
-$$\boxed{T_{\rm FIND}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)},\qquad
-\text{见证为精确的实代数数。}$$
-缺口（原 §10 第 2 条）由此闭合。
+**从一元表示恢复 $R$（专家 92 号 §11 的更正）**：不需要乘乘法表。因为
+$Z(Y)$ 对 $Y$ 仿射、$\sigma$ 有理线性、基恢复是有理矩阵运算，所以每个 $R$ 元素是 $Y$ 的**有理仿射线性组合**，
+故可写成
+$$R_{ab}=\frac{\widetilde Q_{ab}(\theta)}{Q_0(\theta)},$$
+$\deg\widetilde Q_{ab}\le\deg$，只需把有理系数组合起来，**次数不增、位高只增加预处理数据的位长与
+加法项数的对数**。这比乘法表的论证更干净，也给出了输出大小的界。
+
+**结论（诚实版）**：
+$$\boxed{\text{FIND 的算术复杂度}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr),\qquad
+\text{位复杂度}=\text{待补（需位模型的采样点定理）}}$$
+见证是精确实代数数（一元表示 + 隔离区间/Thom 编码作为根指定，专家 92 号 §10 要求）。
 
 **不承诺有理见证**：非空实代数集不一定含有点；输出是实代数数，符合模型（$R$ 允许实数）。
 
