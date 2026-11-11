@@ -5,11 +5,13 @@
 
 ## 当前对外文档
 
-| 编号 | 文件 | 内容 |
-|---|---|---|
-| **89** | **[89_subspace_reduction_and_fpt.md](89_subspace_reduction_and_fpt.md)** | **待回复**。自包含，英文。Part I：问题、记号、**子空间（商）归约**的四条陈述（沙包/可实现性/条件只依赖 $W$/单调与饱和）、结构界 $\omega+1\le\dim W\le2\omega$、$q_{\min}=r_0+t_{\min}$。Part II：纸面证明的部分、精确实验（36/36 压缩见证复核；沙包/结构界/往返/单调 0 failure）、Lean 三条（行空间 $=$ 行映射像、可实现性、沙包）、以及 **FPT$(k)$ 的位复杂度审计**：$N_{\rm var}\le k^2+2k$、$s=O(k)$、$D\le2k+2$、$B=\operatorname{poly}(\mathcal L)2^{O(k\log k)}$、图数 $\le4^k$，得 $f(k)=\exp(O(k^2\log k))$ 且与 $n,r$ 无关；OPT 为 $\le2k+1$ 次判定；FIND 条件于"见证抽取"。Part III：六个问题——系数位长是否有漏项、见证抽取该引哪条定理及其代价、$k$ 参数是否值得、归约是否漏假设、样本点算法对**开**可行集是否仍返回点（FIND 成败所系）、结构界是否已知 |
+（暂无；89 已收到回复并归档。）
 
 ## 已归档（提问与回复成对）
+
+| 编号 | 提问 | 回复 | 要点 |
+|---|---|---|---|
+| **89** | [89_subspace_reduction_and_fpt.md](archive/89_subspace_reduction_and_fpt.md) | [89_subspace_reduction_and_fpt-reply.md](archive/89_subspace_reduction_and_fpt-reply.md) | 归约与结构界**确认正确**（含 $\omega=0$：$W=0$，当且仅当 $W_0=0$ 可行）。**五条实质修正**：(1) 系数位高 $\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O(k\log k)$ 与展开长度 $L_{\rm formula}\le2^{O(k\log k)}\operatorname{poly}(\mathcal L)$ 必须分开，Renegar 界用前者；(2) 分支剪枝 $s_0+t\le2\omega$ 是复杂度证明的必需项（否则行子式数无参数上界）；(3) **行槽阶与约化阶必须分开**——零填充单调性只对 $\mathrm{DEC}_{\rm slot}$ 成立；(4) FIND 改引 BPR 1997（J. Complexity 13(1):28–37）的符号条件采样点定理，开/非闭集直接覆盖，输出精确实代数数；(5) OPT 可二分，$O(\log k)$ 次判定。**两个更强的参数**：$\ell=\operatorname{rank}(AN)\le k$（$W\subseteq T\cap(S\times S)$），以及迭代公共投影核 $S_*$（$\ell_*\le\ell$，建议作为主参数）。另给 Lean 优先序（压缩恒等式 → 投影条件等价 → $\pi_1=\pi_2$ → 结构界）与一套边界测试清单 |
 
 | 编号 | 提问 | 回复 | 要点 |
 |---|---|---|---|

@@ -121,7 +121,51 @@ $$T_{\rm FIND}\le f(k)\operatorname{poly}(\mathcal L),\qquad f(k)=\exp(O(k^2\log
 没有给中间计算的位长界。若要用位模型，需要引用 BPR 的位复杂度章节（第 8 章）或 Renegar 的位界
 把中间计算也算上。这一条要在论文里写清楚，不能只写 $(sd)^{O(k)}$。
 
-## 10. 结论
+## 11. 专家（89 号回复）的修正——必须采纳
+
+以下五条是专家指出的**实质性修正**，已核对原回复（`for_expert/archive/89_subspace_reduction_and_fpt-reply.md`）：
+
+**(1) 系数位高与公式总长必须分开。**
+- 单个系数的位高（Renegar 界里那个 $B$）：$\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+O(k\log(k+2))$，
+  即基本就是 $\operatorname{poly}(\mathcal L)$；
+- **展开后公式的总长度**：$L_{\rm formula}\le2^{O(k\log(k+2))}\operatorname{poly}(\mathcal L)$。
+本文 §2 把两者写成一个 $B$ 是错的。Renegar 界用的是 $\tau_{\rm cert}$；指数里的 $2^{O(k\log k)}$ 属于 $L_{\rm formula}$。
+
+**(2) 分支剪枝 $s_0+t\le2\omega$ 是复杂度证明的必需项，不是优化。**
+没有它，行子式个数 $\binom{s_0+t}{\omega}$ 没有参数上界；有了它
+$\binom{\nu}{\omega}\le\binom{2\omega}{\omega}\le4^\omega$，配合列子式 $\binom{k}{\omega}\le2^k$，总数才是 $2^{O(k)}$。
+所以**构造多项式之前**就要用结构界剪枝。
+
+**(3) 行槽阶 vs 约化阶：必须分开陈述。**
+本文的模型允许冗余行与零行，于是
+$$\mathrm{DEC}_{\rm slot}(q)\Rightarrow\mathrm{DEC}_{\rm slot}(q+1),\qquad q_{\min}=r_0+t_{\min}$$
+都是**行槽**意义下的结论。控制论文献里的"约化阶"按 $\operatorname{rank}[C;L]-\operatorname{rank}C$ 计，零填充不增加阶，
+所以单调性与 $q_{\min}$ 公式**不能**直接搬到 $\mathrm{DEC}_{\rm red}$。论文与本文档都必须写明是行槽模型。
+
+**(4) FIND 改用符号条件采样点定理（BPR 1997）。**
+> S. Basu, R. Pollack, M.-F. Roy, *On computing a set of points meeting every cell defined by a
+> family of polynomials on a variety*, J. Complexity 13(1):28–37, 1997.
+
+算术代价 $s^{N+1}D^{O(N)}$；返回每个**非空符号条件**连通分支中的一个点，因此**开集、非有界、非闭**都覆盖
+（严格不等式 $>0$ 就是 $+1$ 符号条件）；输出是精确实代数数（不是有理数）。
+位代价要写 $(sD)^{O(N)}\operatorname{poly}(\tau)+(L_{\rm out})$，不能只引算术代价。
+
+**(5) OPT 可以二分。**
+由单调性：先测 $q=r_0+m$，失败则无可行阶；成功则在 $[r_0,r_0+m]$ 上二分，
+$$T_{\rm OPT}=O(\log(k+2))\,T_{\rm DEC}+T_{\rm FIND}.$$
+
+另外两条**改进**（比 $k$ 更小的参数）：
+
+- $\ell=\operatorname{rank}(AN)\le k$：可行 $W$ 满足 $\pi_1(W)=\pi_2(W)\subseteq\operatorname{row}(AN)=S$，故
+  $W\subseteq T\cap(S\times S)$，其维数 $\le2\ell$；把坐标换到 $S$ 的基上，变量数 $\le\ell^2+2\ell$、图数 $\le4^\ell$。
+- 迭代公共投影核 $S_*$：$S_0=\mathbb R^k$、$T_j=T\cap(S_j\times S_j)$、$S_{j+1}=\pi_1(T_j)\cap\pi_2(T_j)$，
+  序列递减并在 $\le k$ 步稳定；每个可行 $W\subseteq T\cap(S_*\times S_*)$。
+  **实验（`c323`）**：12 个随机实例上 $\dim S_*=\operatorname{rank}(AN)$（一般位置上不缩小），
+  但"可行 $W$ 落在核内"与 $\dim S_*\le\ell$ **全部成立，0 failure**。
+
+**记号**：本文档里 $s$ 同时表示 $\dim W_0$ 与多项式个数，必须改：$s_0=\dim W_0$、$S_{\rm poly}$、$\tau$。
+
+## 12. 结论
 
 - $\mathrm{DEC}\in\mathrm{FPT}(k)$，$f(k)=\exp(O(k^2\log k))$，**与 $r$ 无关**；
 - $\mathrm{OPT}\in\mathrm{FPT}(k)$（$\le2k+1$ 次判定）；
