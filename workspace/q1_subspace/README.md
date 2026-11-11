@@ -87,10 +87,16 @@ $\mathrm{MINDEC}(Q)=\mathrm{DEC}(Q)$。
    （抽象形式：$\dim\operatorname{range}(f\times g)=\dim\operatorname{range}f+\dim\operatorname{map}g(\ker f)$），
    已入**全图构建**（`lake build MyProof` = 9111 jobs，0 error），公理仅 `propext, Classical.choice, Quot.sound`。
    配套的 `range_restrictToKer` 同批完成。
-   **矩阵形式尚未做**：`rank (fromRows J Q) = rank J + rank (Q*N)`（条件 `J*N=0`、
-   `range (mulVecLin N) = ker (mulVecLin J)`）。API 已探明：
-   `Matrix.rank`、`Matrix.fromRows_mulVec`、`Matrix.mulVecLin_mul`、`Matrix.mulVecLin_mul`、`Matrix.range_mulVecLin` 都在。
-   难点是 `(m ⊕ q → K) ≃ (m → K) × (q → K)` 的搬运。
+   **矩阵形式未完成**（本轮试过，卡在两处搬运，已回退，树保持全绿）：
+   `rank (fromRows J Q) = rank J + rank (Q*N)`，条件 `range (mulVecLin N) = ker (mulVecLin J)`。
+   需要的搬运是 `sumElimEquiv : (m→K)×(q→K) ≃ₗ (m⊕q→K)`（`Sum.elim`），
+   然后证 `map e (range (f.prod g)) = range (mulVecLin (fromRows J Q))`。
+   **卡点**：(i) `rw [← LinearEquiv.finrank_map_eq …]` 之后 `congr 1` 得到的目标
+   不是 `Submodule` 等式（`ext` 报 "No applicable extensionality theorem"），
+   需要先看清 `congr` 产生的目标形状；(ii) 末步 `map g (ker f) = range (mulVecLin (Q*N))`
+   的 `rw [hker, ← LinearMap.range_comp, ← Matrix.mulVecLin_mul]` 模式匹配不上，
+   大概是 `g.comp N.mulVecLin` 与 `Q.mulVecLin ∘ₗ N.mulVecLin` 的定义性差异。
+   下一轮从这两个目标打印开始（`set_option pp.all` 或直接 `guard_target`），不要再盲试。
 2. 原秩条件 $\iff$ 两条投影条件；
 3. 由 $(5a)$ 与 $\lambda=0$ 的谱条件得 $\pi_1(W)=\pi_2(W)$；
 4. 结构维数不等式（含复特征值论证）；
