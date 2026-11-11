@@ -5,7 +5,9 @@
 
 ## 当前对外文档
 
-（暂无；编号 90 有两组，均已归档：`90_lean_blockers` 与 `90_minimum_order_and_construction_fpt`；91 号 `91_lean_followup` 待回复。）
+| 编号 | 文件 | 内容 |
+|---|---|---|
+| **92** | **[92_fpt_proof_reaudit.md](92_fpt_proof_reaudit.md)** | **待回复**。自包含，英文。**闭合版**的二次复核请求。Part I：问题、行槽模型、记号、待审主张。Part II：完整证明链（引理 1–6、归约到 $\ell$、编码、引理 8 位高、**引理 9 见证表示位长（BPR 2006 Thm 13.11）**、引理 10 预处理、Renegar、OPT、范围）；上轮五处修正已全部落实（$2^k\to2^\ell$、行空间措辞、FIND 算术/位分开、位高显式、商空间图）。Part III：六问——引理 8 四项是否完整、引理 9 代入是否规范（含 Thm 13.11 对布尔组合是否适用、恢复步骤是否漏因子）、引理 10 的形状、$\omega=0$ 分支与 $t$ 的关系、范围是否要写进标题、还有没有阻塞投稿的问题 |
 
 ## 已归档（提问与回复成对）
 | **90b** | [90_minimum_order_and_construction_fpt.md](archive/90_minimum_order_and_construction_fpt.md) | [90_minimum_order_and_construction_fpt-reply.md](archive/90_minimum_order_and_construction_fpt-reply.md) | **Verdict: promising, with essential technical revisions.** 架构（压缩到 $W$、结构界、$\ell$ 归约、Grassmann 参数化、Bézout 常秩编码、OPT 单调性）成立，五处必修：(1) **换坐标后 Cauchy–Binet 只对 $\ell$ 列求和，$\binom{k}{\omega}$ 必须改成 $\binom{\ell}{\omega}$**，否则指数含 $k$、不是 FPT in $\ell$；(2) “右乘可逆阵保持行空间”**字面错误**，只保持秩与 $\subseteq/=$ 关系；(3) FIND 的算术界与位界必须分开（三步：算术数、代数次数、表示位长），BPR 1997 只支持算术部分；(4) 系数位高引理要显式导出，不能只写 $O(\omega\log\omega)$；(5) 图参数化必须写在**商空间 $V/W_0$** 里。另：$e_j$ 与 $e_0$ 记号冲突（改 $\sigma_j$、$\mathbf e_1$）、$\omega=0$ 分支、复数化、预处理代价引理、行槽模型要在摘要/问题/限制三处显式。Lean 建议：先证结构定理（乘积维数 → 图表示 → 特征值障碍），并把“抽象谱投影定理”与矩阵实例分离；不要把整个 FPT 说成 Lean-verified |
