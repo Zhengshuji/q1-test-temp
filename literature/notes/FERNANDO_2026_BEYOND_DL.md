@@ -1,6 +1,6 @@
 # Fernando 2026《Beyond Darouach and Luenberger》—— 读后记（2026-11-02）
 
-> 文件：`literature/pdf/A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions.pdf`
+> 文件：`literature/papers_2026/2609.33615.pdf`
 > 文本提取：`literature/txt/A_Minimum_Order_Functional_Observer_Beyond_DL.md`（16 页，pypdf 提取）。
 > **就是我们的 [P1] arXiv:2609.33615**（同一作者 Fernando，同一线）。
 

@@ -1,6 +1,6 @@
 # 文献检索日志与我的检索缺陷（2026-10-28）
 
-> 触发：用户指出 `literature/pdf/Static output-feedback stabilization is NP-hard.pdf`（Löfberg 2026）
+> 触发：用户指出 `literature/pdf/complexity/Lofberg_2026_SOF_stabilization_NP_hard.pdf`（Löfberg 2026）
 > 是本项目的**关键**文献，而我此前**从未找到它**。本文记录原因、教训与补救。
 
 ## 1. 我为什么会漏掉它（四条具体缺陷）

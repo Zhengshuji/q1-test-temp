@@ -1,13 +1,14 @@
 # literature/ — 参考文献
 
 > **只放参考文献**（论文、教材、抽取文本、阅读笔记）。不放本项目的结论。
+> 文件级索引见 **[INDEX.md](INDEX.md)**；文献总表见 **[REFERENCES.md](REFERENCES.md)**。
 
 | 目录 | 内容 |
 |---|---|
-| [pdf/](pdf/) | 13 篇 PDF（Fernando 2010 两篇、Trentelman 教材、Karcanias–Vafiadis、矩阵铅笔若干）|
+| [pdf/](pdf/) | 18 篇 PDF，按主题分五个子目录：`foundations/`（BPR、Renegar I/II、Trentelman、最小多项式、Verdier）、`observer/`、`pencils/`、`algebra/`、`complexity/`；命名 `Author_Year_短标题.pdf` |
 | [txt/](txt/) | 抽取/转写的文本（`tsh.txt` 403 页教材、`fernando2010.txt`、`wonham_morse_1972.txt`、`willems1981.txt`、`verdier2012.txt` 等）|
-| [papers_2026/](papers_2026/) | 2026 年新论文（3 篇，pdf + txt）|
-| [notes/](notes/) | 阅读笔记：`LITERATURE_2026.md`、`LITERATURE_COMPLEXITY.md`、`LITERATURE_COVER.md` |
+| [papers_2026/](papers_2026/) | 2026 年 arXiv 论文，**pdf 与 txt 成对**，按 arXiv id 命名（Fernando 两篇的**正本在此**）|
+| [notes/](notes/) | 阅读笔记：`LITERATURE_2026.md`、`LITERATURE_COMPLEXITY.md`、`LITERATURE_COVER.md` 等 |
 
 ## 与项目的关系
 

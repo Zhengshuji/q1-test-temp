@@ -4,7 +4,7 @@
 
 ## 1. Noferini–Van Dooren ✓（PDF 已读，Lemma 5.2 原文核对）
 
-**出处**：LAA 658 (2023) 86–115，`literature/pdf/On computing root polynomials and minimal bases of matrix pencils.pdf`。
+**出处**：LAA 658 (2023) 86–115，`literature/pdf/pencils/On_computing_root_polynomials_and_minimal_bases.pdf`。
 
 **Lemma 5.2（原文）**：
 > Let $L(\lambda)\in\mathbb C[\lambda]^{m\times n}$ be a matrix pencil. Then $L(\lambda)$ is right invertible over $\mathbb C[\lambda]$ **if and only if it has no finite eigenvalues and no left minimal indices**. Moreover, in that case, there exists a right inverse having **degree $\le m-1$**.
@@ -20,7 +20,7 @@ $$\boxed{\ \text{引理 2 的路线 A 的假设与结论**逐条对上**——�
 
 ## 2. Clark–Shekhtman II ✓（PDF 已读）
 
-**出处**：Proc. AMS **125** (1997) 251–254，`literature/pdf/covering by complements of subspaces II.pdf`。
+**出处**：Proc. AMS **125** (1997) 251–254，`literature/pdf/algebra/Covering_by_complements_of_subspaces_II.pdf`。
 
 **主定理**：$\gamma(k,n,K)=k(n-k)+1$（$K$ 代数闭），其中 $\gamma$ 是使 $k$ 维子空间族 $E_1,\dots,E_t$ 的**补空间覆盖**全部 $(n-k)$-子空间的最小 $t$。
 

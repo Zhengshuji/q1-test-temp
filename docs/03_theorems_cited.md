@@ -40,7 +40,7 @@
 ## 引用 4 · Karcanias–Vafiadis (1993)
 
 **文献**：N. Karcanias, D. Vafiadis, *On the cover problems of geometric theory*, Kybernetika 29(3):211–230, 1993.
-**全文**：`literature/pdf/Karcanias_Vafiadis_1993_cover.pdf`、`literature/txt/Karcanias_Vafiadis_1993_cover.txt`。
+**全文**：`literature/pdf/pencils/Karcanias_Vafiadis_1993_cover.pdf`、`literature/txt/Karcanias_Vafiadis_1993_cover.txt`。
 
 **结论**：cover 问题（我们的 $(5a)$ 部分）的**最小维数仍 open**；他们处理的是"按包含"的极值。
 
@@ -70,7 +70,7 @@ $$\boxed{\ \text{在声称 }P\in\mathbf P\ \text{是新结果之前必须读它}
 ## 引用 7 · Trentelman–Stoorvogel–Hautus (2002)
 
 **文献**：*Control Theory for Linear Systems*, Springer, 2002（403 页）。
-**全文**：`literature/txt/tsh.txt`、`literature/pdf/Control Theory of Linear System.pdf`。
+**全文**：`literature/txt/tsh.txt`、`literature/pdf/foundations/Control_Theory_of_Linear_System.pdf`。
 
 **结论**：受控不变/conditioned invariant 的标准理论；$\mathcal V^*,\mathcal S^*$ 等。**没有**"最小维数含给定子空间"的算法或复杂度结果（项目已逐章核过）。
 

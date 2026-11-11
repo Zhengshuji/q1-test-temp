@@ -95,24 +95,31 @@ $$T_{\mathrm{OPT}}\le(2k+1)\,T_{\mathrm{DEC}}=f(k)\operatorname{poly}(\mathcal L
    但上界不变（仍 $\exp(O(k^2\log k))$）。
 4. **$\omega=0$ 分支**：$W=0$，单独判定（$H=H_A=0$ 的充要条件），不进入上面的系统。
 
-## 9. 见证抽取：FIND 的唯一前提
+## 9. 见证抽取：FIND 的前提——**已核实**
 
-**假设 (W).** 存在一个算法，输入是 $\mathbb R$ 上无量词公式 $\Phi$（$s$ 个多项式、次数 $\le D$、$N$ 个变量、
-整系数位长 $\le B$），输出要么"无解"，要么一个点 $x^*\in\mathbb R^N$ 使 $\Phi(x^*)$ 为真；用时
-$$(sD)^{O(N)}\operatorname{poly}(B)\cdot(\text{输出的位长}).$$
+**引用**：Basu–Pollack–Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer 2006,
+**Theorem 13.12**（配合 **Algorithm 13.1 / 13.2 Sampling**）：
 
-**依据（待核）**：临界点法/样本点算法（Basu–Pollack–Roy 2006 第 13 章 "Sample points"；
-Renegar 的分解本身逐单元给出样本点）。这类算法的复杂度与判定问题同阶——这正是 (W) 的形状。
+> 给定 $s$ 个次数 $\le d$ 的多项式（$k$ 个变量），存在算法计算所有可实现的符号条件
+> $\mathrm{SIGN}(\mathcal P)$ **并给出样本点**，复杂度
+> $$\sum_{j\le k}4^j\binom{s}{j}d^{O(k)}=s^{k+1}d^{O(k)}\quad(\text{在系数环 }D\text{ 上的算术运算});$$
+> 输出的 univariate representation 次数 $\le O(d)^k$，整系数时系数位长 $\le\tau\,d^{O(k)}$。
 
-**在 (W) 下**：把 §5 的 $N_{\rm var},s,D,B$ 代入即得
-$$T_{\rm FIND}\le f(k)\operatorname{poly}(\mathcal L),\qquad f(k)=\exp\bigl(O(k^2\log k)\bigr),$$
-与 DEC 同阶；输出的坐标是实代数数，其最小多项式次数与隔离区间位长也由同一界控制。
+（第 13.3 节 Theorem 13.22 是代数集上的版本，复杂度按代数集的维数计，我们不需要。）
 
-**若 (W) 不成立**（例如拒绝引用样本点定理），则 FIND 只能做到"判定 + 数值近似"，**不是精确算法**，
-应如实降级为"FIND 的可解性未定，只有 DEC 的 FPT 性"。
+**代入本文参数**（$N_{\rm var}\le k^2+2k$、$s=O(k)$、$d=O(k)$、$\tau=\operatorname{poly}(\mathcal L)2^{O(k\log k)}$）：
 
-**待办**：把 (W) 的出处核到定理级（BPR 第 13 章的具体定理编号与陈述），否则论文里只能写"assuming a
-witness-producing version of the decision procedure"，不能写"FIND ∈ FPT"。
+- 算术代价：$(s d)^{O(N_{\rm var})}=(k^2)^{O(k^2)}=\exp(O(k^2\log k))$；
+- 输出位长：$\tau\,d^{O(N_{\rm var})}=\operatorname{poly}(\mathcal L)\cdot\exp(O(k^2\log k))$。
+
+所以
+$$T_{\rm FIND}\le f(k)\operatorname{poly}(\mathcal L),\qquad f(k)=\exp(O(k^2\log k)),$$
+与 DEC 同阶。**FIND 的 FPT 性不再依赖未核实的假设**；唯一的前提是"可行 $\iff$ 某个可实现符号条件与公式相容"
+（这是符号条件的定义，逐项检查即可）。
+
+**残余注意**：Theorem 13.12 的复杂度是**算术**代价；乘上位长得到**位**代价时，BPR 只给了输出位长界，
+没有给中间计算的位长界。若要用位模型，需要引用 BPR 的位复杂度章节（第 8 章）或 Renegar 的位界
+把中间计算也算上。这一条要在论文里写清楚，不能只写 $(sd)^{O(k)}$。
 
 ## 10. 结论
 

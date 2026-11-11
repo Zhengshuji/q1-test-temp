@@ -7,6 +7,7 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-11 | `literature_dupes/Fernando_2026a_min_order.pdf`、`literature_dupes/Fernando_2026b_complete_characterization.pdf` | `literature/pdf/observer/` | 与 `literature/papers_2026/2609.33615.pdf`、`2609.37992.pdf` **字节相同**（SHA256 一致），去重 |
 | 2026-11-11 | `88_genre_and_proof_detail-副本.md` | `workspace/for_expert/` | 写入 88 号文档时系统生成的同名副本，与 88 完全相同 |
 | 2026-11-11 | `87_lean_coverage-副本.md` | `workspace/for_expert/` | 移动 87 号文档到 archive 时系统生成的副本，内容与 archive/87_lean_coverage.md 相同 |
 | 2026-11-10 | `v2_test.bak.tex` | `paper/` | v2 行间→嵌入第一轮前的临时备份（内容与 paper_rewrite/v2_snapshot.tex 的前一版相同） |

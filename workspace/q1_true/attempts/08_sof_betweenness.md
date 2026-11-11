@@ -54,6 +54,6 @@ $\det(sI-A-BKC)=\det(sI-A)-w^{\mathsf T}\mathrm{adj}(sI-A)B$ 对 $w=C^{\mathsf T
 
 ## 相关文件
 
-- 论文全文：`literature/pdf/Static output-feedback stabilization is NP-hard.pdf`（文本抽取：`workspace/static_of.txt`）
+- 论文全文：`literature/pdf/complexity/Lofberg_2026_SOF_stabilization_NP_hard.pdf`（文本抽取：`workspace/static_of.txt`）
 - [../../proof/rho1_layer/theorem.md](../../../proof/rho1_layer/theorem.md)（§17–§20 的 Bézout / 子式判据）
 - [../../q1_false/mainline_logic.md](../../q1_false/mainline_logic.md)

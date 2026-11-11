@@ -35,12 +35,12 @@ $(5b)$ 是"$\operatorname{rank}(\lambda\mathcal L-\mathcal L A)=$ 常数 $\foral
 ## 风险
 
 - 完成理论的条件是"型的不等式"，而我们的自由位置受 $(5a)$ 约束，可能不能直接套用；
-- 需要先读懂 `literature/pdf/Matrix pencils completion problems.pdf` 与 `Reduction and Normal Forms of Matrix Pencils.pdf`（Verdier）两篇。
+- 需要先读懂 `literature/pdf/pencils/Dodig_2008_matrix_pencils_completion.pdf` 与 `Reduction and Normal Forms of Matrix Pencils.pdf`（Verdier）两篇。
 
 ## 相关文件
 
 - [../../../proof/rho1_layer/theorem.md](../../../proof/rho1_layer/theorem.md)（§14–§21）
-- `literature/pdf/Matrix pencils completion problems.pdf`、`literature/pdf/Reduction and Normal Forms of Matrix Pencils.pdf`
+- `literature/pdf/pencils/Dodig_2008_matrix_pencils_completion.pdf`、`literature/pdf/pencils/Reduction_and_Normal_Forms_of_Matrix_Pencils.pdf`
 - [../mainline_logic.md](../mainline_logic.md)
 
 ## 最终结论
