@@ -1556,14 +1556,14 @@ The Lean development and the exact-arithmetic scripts form the accompanying arti
 \toprule
 Statement & Evidence & Formal name \\
 \midrule
-Compression identity & Lean core & \texttt{finrank\_range\_prod} \\
+Compression identity \eqref{eq:rankid} & Lean core & \texttt{finrank\_range\_prod} \\
 Compression criterion (Lemma~\ref{lem:compression}) & Lean core & \texttt{ker\_compressed\_iff} \\
-Space of row pairs & Lean core & \texttt{freePairSpace},
+Space of row pairs (Lemma~\ref{lem:attainable}) & Lean core & \texttt{freePairSpace},
 \texttt{kappaObs\_eq\_mul\_freePairSpace} \\
 Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core & \texttt{RankConsistency} \\
 B\'ezout with degree bound (Lemma~\ref{lem:bezout}) & Lean core & \texttt{exists\_bezout\_family} \\
 Rectangular left inverse & Lean core & \texttt{adjRowInverse\_mul} \\
-Gram certificate (Lemma~\ref{lem:window}) & proof, exact check & --- \\
+Gram certificate (Proposition~\ref{prop:gram}) & proof, exact check & --- \\
 Zero-free-row test (Section~\ref{sec:zero}) & proof, exact check & --- \\
 Encoding (Theorem~\ref{thm:existsr}) & proof, witness check & --- \\
 \bottomrule

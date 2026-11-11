@@ -207,8 +207,8 @@ $\kappa_{\rm obs}$. Assume $r\ge1$, so that
 \begin{equation*}
 k\le d_0\le\kappa_{\rm obs},\qquad j\le\omega+1\le\kappa_{\rm obs}+1,
 \end{equation*}
-the two inequalities being elementary rank-nullity bounds for \eqref{eq:kappa}.
-The Gram matrices $G_H$ and $G_S$ are $k\times k$, hence of size at most
+the two inequalities being elementary rank-nullity bounds. The Gram matrices
+$G_H$ and $G_S$ are $k\times k$, hence of size at most
 $\kappa_{\rm obs}$, and their elementary symmetric polynomials are evaluated by
 determinant expansion in $k^{O(j)}=f(\kappa_{\rm obs})$ operations. The matrix
 $Z^{\mathsf T}Z$ is computed from the Cauchy--Binet kernel $K(\lambda,\mu)$: the
@@ -216,19 +216,17 @@ sum has at most $\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an
 $\omega\times\omega$ determinant, and all coefficients are rational of bit length
 $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ by Lemma~\ref{lem:coeff}.
 The preprocessing therefore costs
+$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ bit operations. The
+real-feasibility problem itself has
 \begin{equation*}
-2^{\kappa_{\rm obs}}\cdot f(\kappa_{\rm obs})\cdot
-f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
-=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
+\begin{gathered}
+N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})\ \text{ variables},\\
+s\le2\omega+O(1)=f(\kappa_{\rm obs})\ \text{ equations},
+\end{gathered}
 \end{equation*}
-bit operations. The real-feasibility problem itself has
-\begin{equation*}
-N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs}),\qquad
-s\le2\omega+O(1)=f(\kappa_{\rm obs}),
-\end{equation*}
-variables and equations, degree $D\le\kappa_{\rm obs}+1$, and coefficient bit
-length $B=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, all as in
-\eqref{eq:nvar}, so \eqref{eq:rengar} gives
+degree $D\le\kappa_{\rm obs}+1$, and coefficient bit length
+$B=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, all as in
+\eqref{eq:nvar}; by \eqref{eq:rengar},
 \begin{equation*}
 B(\log B)(\log\log B)(sD)^{O(N)}
 =f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
@@ -341,8 +339,8 @@ N_{\rm eq}=(2\omega)\omega^2=2\omega^3 .
 \end{equation*}
 All coefficients of \eqref{eq:R0} are entries of $X$, $G$, or $0,\pm1$, so
 clearing the denominators multiplies the system by an integer of bit length
-where $\mathcal L_0$ is the input length of $(X,G)$. Exact fraction-free
-elimination on the resulting integer system of size
+$O(\mathcal L_0)$, where $\mathcal L_0$ is the input length of $(X,G)$. Exact
+fraction-free elimination on the resulting integer system of size
 $M=N_{\rm var}+N_{\rm eq}=O(\omega^3+q\omega^2)$ then satisfies
 \begin{equation*}
 \begin{aligned}
@@ -360,7 +358,9 @@ $\operatorname{poly}(q,\omega,\mathcal L_0)$ bit operations.
 The adjugate construction in (iii)$\Rightarrow$(iv) of Lemma~\ref{lem:zero}
 enumerates the $\binom q\omega$ maximal minors, which is exponential in $q$; it
 is used only to prove the existence of a certificate of degree at most
-$2\omega-2$. The algorithm never forms this sum: it searches for the
+$2\omega-2$. It applies to the rectangular pencil $Q$ because each $Q_I$ is
+square, so that $\deg S\le2\omega-2$ holds for every $q\ge\omega$ with no square
+assumption on $Q$. The algorithm never forms the sum: it searches for the
 coefficients of $S$ directly in \eqref{eq:R0}, whose size is polynomial in
 $q,\omega$. This is the step that turns a certificate-size statement into a
 decision algorithm.
