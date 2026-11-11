@@ -900,3 +900,6 @@
 - `eq_of_le_of_finrank_eq` —— 同维且包含 ⟹ 相等。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明里 $\pi_1(W)=\pi_2(W)$ 那一步）。
 
 - `pi1_eq_pi2_of_le_of_finrank_eq` —— **第 3 条**：$\pi_2(W)\le\pi_1(W)$ 且维数相等 ⟹ $\pi_1(W)=\pi_2(W)$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（用 $(5a)$ 与 $\lambda=0$ 的谱条件）。
+- `rowSpace_eq_span_col_transpose` —— 行空间等于转置的列张成的空间。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（矩阵-子空间翻译）。
+
+- `rank_fromRows_eq_rank_iff` —— **第 2 条（矩阵形式）**：$\operatorname{rank}[A;B]=\operatorname{rank}B\iff\operatorname{row}A\le\operatorname{row}B$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
