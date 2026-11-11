@@ -5,7 +5,9 @@
 
 ## 当前对外文档
 
-（暂无；89 已收到回复并归档。）
+| 编号 | 文件 | 内容 |
+|---|---|---|
+| **90** | **[90_minimum_order_and_construction_fpt.md](90_minimum_order_and_construction_fpt.md)** | **待回复**。自包含，英文。完整纸面证明：$\mathrm{DEC}/\mathrm{OPT}/\mathrm{FIND}\in\mathrm{FPT}(\ell)$，$\ell=\operatorname{rank}(AN)\le k$。Part I：问题与**行槽模型**的适用范围。Part II：压缩归约、结构界、换坐标到 $S$（$W\subseteq S\times S$ 故只需 $\ell$ 维）、编码（$B(Y)$ 恰 $2\omega$ 列、$B^{\mathsf T}Bx=e_0$、$s_0+t\le2\omega$ 剪枝必需）、Renegar 判定界、二分求最小阶、BPR 1997 采样点构造、Lean 现状（9116 jobs，公理三条）。Part III：六问——纸面证明能否接受、行槽范围是否够、BPR 位模型写法、编码的次数与位高记账、三个参数该主推哪个、两处 Lean 卡点（`Submodule.finrank_prod` 缺失；图+特征值链） |
 
 ## 已归档（提问与回复成对）
 
