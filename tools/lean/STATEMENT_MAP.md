@@ -903,3 +903,10 @@
 - `rowSpace_eq_span_col_transpose` —— 行空间等于转置的列张成的空间。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（矩阵-子空间翻译）。
 
 - `rank_fromRows_eq_rank_iff` —— **第 2 条（矩阵形式）**：$\operatorname{rank}[A;B]=\operatorname{rank}B\iff\operatorname{row}A\le\operatorname{row}B$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+- `mulVecLin_neg` —— $\operatorname{mulVecLin}(-M)=-\operatorname{mulVecLin}M$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+- `matrixRank_neg` —— $\operatorname{rank}(-M)=\operatorname{rank}M$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+- `rank_mul_of_spectralCondition` —— 谱条件在 $z=0$ 给出 $\operatorname{rank}(HA)=\operatorname{rank}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
+
+- `rowSpace_mul_eq` —— **第 3 条（矩阵形式）**：$\operatorname{rank}[H_A;H]=\operatorname{rank}H$ 加谱条件 ⟹ $\operatorname{row}H_A=\operatorname{row}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
