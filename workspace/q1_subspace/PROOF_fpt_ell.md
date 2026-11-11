@@ -101,11 +101,13 @@ $$t_{\min}=\dim(W/W_0)=\dim W-s_0\le2\ell .$$
 所有对象（$H$、$H_A$ 的行）都落在这个 $\ell$ 维空间里。
 
 **引理 7.** 存在有理可逆矩阵 $Y_S$（把 $S$ 的基写到标准基），使得
-$H Y_S$ 与 $H_A Y_S$ 的**行空间**不变，且它们落在 $\mathbb R^\ell$ 中；
+$H Y_S$ 与 $H_A Y_S$ 的**秩、行空间包含关系、行空间相等关系**与原来一致，且它们落在 $\mathbb R^\ell$ 中；
 坐标变换是显式的、位长 $\operatorname{poly}(\mathcal L)$。
 
 *证明.* $S$ 由 $[N\ AN]$ 的后半部分张成，是有理子空间。取 $S$ 的一组有理基、补全为 $\mathbb R^k$ 的基，
-得 $Y_S\in\mathbb Q^{k\times k}$ 可逆。行空间在右乘可逆阵下不变。∎
+得 $Y_S\in\mathbb Q^{k\times k}$ 可逆。**注意**（专家 90 号回复 §3.2 的更正）：
+右乘可逆阵**不保持行空间本身**，$\operatorname{row}(XY_S)\ne\operatorname{row}(X)$；
+保持的是秩、以及两个行空间之间的 $\subseteq$ 与 $=$ 关系。故下文只使用这些关系，不使用行空间的相等。∎
 
 于是：**所有计数都用 $\ell$，不用 $k$**。
 
@@ -134,7 +136,10 @@ $1,\lambda,\dots,\lambda^{\omega-1}$ 系数向量排成的矩阵，恰有 $2\ome
 
 **Cauchy–Binet 压缩**：$B^{\mathsf T}B$ 的元素由
 $$\sum_{|J|=\omega}\det\!\bigl(P_{:,J}(\lambda)^{\mathsf T}P_{:,J}(\mu)\bigr)=\sum_{I,J}f_{I,J}(\lambda)f_{I,J}(\mu)$$
-的系数矩阵给出，只需 $\binom{k}{\omega}\le2^k$ 项，不需要枚举 $\binom{\nu}{\omega}$ 个行子式。
+的系数矩阵给出。**换坐标之后 $P$ 只有 $\ell$ 列**，所以列子集只有 $\binom{\ell}{\omega}\le2^\ell$ 个；
+行子集 $I$ 由 Cauchy–Binet 消掉，不需要枚举。**这里必须用 $\ell$ 而不是 $k$**：
+若写成 $\binom{k}{\omega}\le2^k$，指数就含有 $k$，而 $k$ 可以远大于 $\ell$，定理就不再是 FPT in $\ell$。
+（专家 90 号回复第 5 节指出的正是这一处，已改正。）
 
 ---
 
@@ -175,10 +180,21 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 （$M$ 的右逆，$\operatorname{poly}(n,\mathcal L)$ 位）。由 $Y^*$ 得 $U$ 的基、$W$ 的基 $w_i$，
 令 $r_i=\sigma(w_i)$，$R$ 的前 $t$ 行为 $r_i$（代数数），其余为零。
 
-**代价.** 算术 $S_{\rm poly}^{N+1}D^{O(N)}=\exp(O(\ell^2\log(\ell+2)))$；
-位代价 $=\exp(O(\ell^2\log\ell))\operatorname{poly}(\mathcal L)+\operatorname{poly}(L_{\rm out})$，
-其中 $L_{\rm out}\le(\tau+\log S_{\rm poly})D^{O(N)}=\exp(O(\ell^2\log\ell))\operatorname{poly}(\mathcal L)$。
-故 $\mathrm{FIND}\in\mathrm{FPT}(\ell)$。
+**代价.** 算术 $S_{\rm poly}^{N+1}D^{O(N)}=\exp(O(\ell^2\log(\ell+2)))$。
+
+**位代价要分三步（专家 90 号回复 §8.2）**：
+1. 算术运算数有界（BPR 的算术界）；
+2. 样本点的代数次数有界（BPR 的表示定理）；
+3. 精确表示的系数位长有界（**不能从算术界推出**，须单独引用输出表示定理）。
+
+因此 FIND 写成两个定理：
+
+- **算术构造定理**：见证可在 $\exp(O(\ell^2\log(\ell+2)))$ 次算术运算内构造；
+- **位复杂度构造定理**：在指定有理输入编码与指定代数数表示（$P(\theta)=0$、$Y_i=Q_i(\theta)/Q_0(\theta)$）下，
+  输出位长 $\le L_{\rm out}$，总代价
+  $\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)+\operatorname{poly}(L_{\rm out})$。
+
+**$L_{\rm out}$ 的界目前是处方而非已证命题**（见 §10）。补齐前只能声明算术构造定理。
 
 **不承诺有理见证**：非空实代数集不一定含有点；输出是实代数数，符合模型（$R$ 允许实数）。
 
@@ -202,7 +218,43 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 
 ---
 
-## 10. 尚未完全闭合的点（如实列出）
+## 10. 专家 90 号回复要求补的点（按重要性）
+
+**A. 已在本文件改正的**
+1. ~~$2^k$~~ → $2^\ell$：换坐标后 Cauchy–Binet 只对 $\ell$ 列求和（§5）。
+2. “右乘可逆阵保持行空间”是**错的**，只保持秩与 $\subseteq$、$=$ 关系（§4 引理 7）。
+3. FIND 的算术界与位界分开陈述（§8）。
+4. 行槽模型在定理处显式声明（§0）。
+
+**B. 仍缺、必须补的**
+5. **系数位高引理**：$\tau_{\rm cert}\le\operatorname{poly}(\mathcal L)+\operatorname{poly}(\ell,\omega)$，
+   要显式导出（有理基 + 图坐标 + $\omega$ 阶子式 + $B^{\mathsf T}B$ 求和，各自界一次），
+   不能只写一个 $O(\omega\log\omega)$。
+6. **图参数化必须写在商空间 $V/W_0$ 里**，不是 $V$ 的任意 $t$ 维子空间（否则允许不含 $W_0$ 的候选）。
+7. **$B$ 的方向与尺寸**：行 = $\omega\binom{\nu}{\omega}\binom{\ell}{\omega}$ 个系数向量，
+   列 = $2\omega$。
+8. **$e_j$ 的记号冲突**：$e_j$ 是 Gram 矩阵的初等对称多项式，$e_0$ 是坐标向量 $e_1$；
+   改用 $\sigma_j$ 与 $\mathbf e_1$。$j$ 超过矩阵阶数时约定 $\sigma_j=0$。
+9. **$\omega=0$ 分支**：$W=0$，可行 $\iff W_0=0$，不进入 §5 的编码。
+10. **复数化**：$W$ 是实子空间、$\lambda$ 取复值，应显式写 $W_{\mathbb C}=W\otimes_{\mathbb R}\mathbb C$；
+    实矩阵在 $\mathbb R$ 与 $\mathbb C$ 上秩相同，所以条件不变。
+11. **预处理代价引理**：坐标约化、图方程、多项式系数数据可在
+    $\exp(O(\ell\log(\ell+2)))\operatorname{poly}(\mathcal L)$ 位运算内构造。
+12. **行槽模型的独立意义**一段（“通道/槽位数本身是资源”）。
+
+**C. 专家建议的论文主定理形式**（他给的 consolidated 版本，可直接采用）：
+
+> 在行槽模型下，$\mathrm{DEC}$、$\mathrm{OPT}$、$\mathrm{FIND}$ 都以
+> $f(\ell)=\exp(O(\ell^2\log(\ell+2)))$ 为参数依赖，$\ell=\operatorname{rank}(AN)$；
+> 判定与优化的界为 $f(\ell)\operatorname{poly}(\mathcal L)$，构造给出输出敏感的界。
+
+他的结论：**架构成立、不主张约化阶、不承诺有理见证；补齐 A/B 两组后可投。**
+
+**C′. 与并行会话的编号冲突**：`workspace/for_expert/` 下同时存在
+`90_lean_blockers.md`（另一路，已归档回复）与本文件的 `90_minimum_order_and_construction_fpt.md`。
+两者主题不同、文件名不同，但前缀重复；如需并表，建议把本组改为 92。
+
+## 11. 尚未完全闭合的点（如实列出）
 
 1. **$\tau_{\rm cert}$ 的显式常数**：本文写 $\operatorname{poly}(\mathcal L)+O(\omega\log\omega)$，未逐项核对
    Cauchy–Binet 求和的位长增长（应为 $\binom{k}{\omega}\le2^k$ 项、每项 $\omega$ 个因子）。
