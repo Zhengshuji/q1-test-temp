@@ -7,11 +7,11 @@ import MyProof.Q1Projection
 # Step 3, matrix form: `row H_A = row H`
 
 The algebraic condition gives `row H_A ⊆ row H` (file `Q1RowSpace`), and the
-spectral condition at `z = 0` gives `rank (H * A) = rank H`, i.e. equal
-dimensions (file `Q1Pencil`, up to the sign `-(H * A)`).  Equal dimension plus
+spectral condition at `z = 0` gives `rank H_A = rank H`.  Equal dimension plus
 inclusion gives equality.
 
-`H_A = LAN = (LN) A = H A`, so `H_A` is written `H * A` throughout.
+`H_A` is an **independent** matrix here: it is the block `L A N` of `[L A; L] N`,
+and it is not `H * A` in general (see the header of `Q1Pencil`).
 -/
 
 namespace Q1Subspace
@@ -32,23 +32,23 @@ theorem matrixRank_neg (M : Matrix m n K) : matrixRank (-M) = matrixRank M := by
   unfold matrixRank
   rw [mulVecLin_neg, LinearMap.range_neg]
 
-/-- At `z = 0` the spectral condition reads `rank (H * A) = rank H`. -/
-theorem rank_mul_of_spectralCondition (A : Matrix n n K) (H : Matrix m n K)
-    (h : SpectralCondition A H) : Matrix.rank (H * A) = Matrix.rank H := by
+/-- At `z = 0` the spectral condition reads `rank H_A = rank H`. -/
+theorem rank_of_spectralCondition (H H_A : Matrix m n K)
+    (h : SpectralCondition H H_A) : Matrix.rank H_A = Matrix.rank H := by
   have h0 := h 0
   rw [spectralCondition_zero_eq_zero] at h0
-  have : matrixRank (-(H * A)) = matrixRank H := by simpa [Matrix.neg_mul] using h0
-  rwa [matrixRank_neg] at this
+  have hz : matrixRank (-H_A) = matrixRank H := h0
+  rwa [matrixRank_neg] at hz
 
 /-- **Step 3, matrix form**: the algebraic condition and the spectral condition
-at zero force `row (H * A) = row H`. -/
-theorem rowSpace_mul_eq (A : Matrix n n K) (H : Matrix m n K)
-    (halg : Matrix.rank (Matrix.fromRows (H * A) H) = Matrix.rank H)
-    (hspec : SpectralCondition A H) : rowSpace (H * A) = rowSpace H := by
-  have hle : rowSpace (H * A) ≤ rowSpace H :=
-    (rank_fromRows_eq_rank_iff (H * A) H).mp halg
-  have hrank : Matrix.rank (H * A) = Matrix.rank H :=
-    rank_mul_of_spectralCondition A H hspec
+at zero force `row H_A = row H`. -/
+theorem rowSpace_eq (H H_A : Matrix m n K)
+    (halg : Matrix.rank (Matrix.fromRows H_A H) = Matrix.rank H)
+    (hspec : SpectralCondition H H_A) : rowSpace H_A = rowSpace H := by
+  have hle : rowSpace H_A ≤ rowSpace H :=
+    (rank_fromRows_eq_rank_iff H_A H).mp halg
+  have hrank : Matrix.rank H_A = Matrix.rank H :=
+    rank_of_spectralCondition H H_A hspec
   rw [rank_eq_finrank_rowSpace, rank_eq_finrank_rowSpace] at hrank
   exact Submodule.eq_of_le_of_finrank_eq hle hrank
 

@@ -251,7 +251,7 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 | 行空间 = 行映射像、可实现性、沙包 | ✅ | `Q1Subspace.lean` |
 | 压缩恒等式（抽象） | ✅ | `Q1Compression.lean` |
 | 秩可加 $\iff$ 行包含 | ✅ | `Q1RankInclusion.lean` |
-| 铅笔秩恒定接口、$z=0$ 处 $\operatorname{rank}(HA)=\operatorname{rank}H$ | ✅ | `Q1Pencil.lean` |
+| 铅笔秩恒定接口、$z=0$ 处 $\operatorname{rank}H_A=\operatorname{rank}H$ | ✅ | `Q1Pencil.lean` |
 | $\pi_1=\pi_2$（投影层 + 矩阵层） | ✅ | `Q1Projection.lean`、`Q1Step3.lean` |
 | $\dim W\le2\omega$ | ❌ | 缺 `Submodule.finrank_prod` |
 | $\omega+1\le\dim W$ | ❌ | 需要图与特征值 |
@@ -259,6 +259,34 @@ $$T_{\rm OPT}\le\bigl(\lceil\log_2(m'+1)\rceil+1\bigr)T_{\rm DEC}
 | 编码、Renegar、BPR、位算术 | ❌（本质不可形式化） | 本文 §5–§8 |
 
 全图构建：`lake build MyProof` = 9116 jobs，公理仅 `propext, Classical.choice, Quot.sound`。
+
+**§9.1 一处保真修正（可靠性核查中发现）.** Lean 接口原先写铅笔为 $zH-HA$，隐含
+$K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $x\in K_0$ 只给 $Cx=CAx=0$，推不出 $CA^2x=0$，
+所以 $H_A=LAN$ **一般不等于** $HA$。纸面证明从未使用该等式（始终把 $H$ 与 $H_A$ 当独立块），
+但 Lean 的陈述弱于命题。已改为 `z • H - H_A`，$H,H_A$ 独立；重建 9116 jobs 通过、公理不变。
+这条正是项目规范"陈述保真"要防的错误。
+
+## 9.2 可靠性核查表
+
+| 断言 | 核查方式 | 状态 |
+|---|---|---|
+| 引理 1 压缩恒等式 | Lean `finrank_range_prod` + 论文 §V | ✅ 双覆盖 |
+| 引理 2 两条件只依赖 $W$ | 纸面（引理 1 代入） | ✅ |
+| 引理 3 沙包 / 可实现性 | Lean `rowSpan_fromRows_left`、`mem_rowSpan_iff_exists_vecMul`；实验 `c320` 往返 36/36 | ✅ |
+| 引理 4 结构界上界 | 纸面；$\pi_1=\pi_2$ 由 Lean `rowSpace_eq` 覆盖矩阵形式 | ✅ |
+| 引理 4 结构界下界（特征值） | 纸面；**未形式化** | ⚠️ 纸面可信，Lean 缺 |
+| 引理 5 单调 / 饱和 | 纸面；实验 `c320` 单调检查 | ✅ |
+| 引理 6 $q_{\min}=r_0+t_{\min}$ | 纸面；实验 `c322`（36/36 压缩） | ⚠️ 纸面 + 实验，未形式化 |
+| 引理 7 坐标变换 | 纸面（专家已指出原措辞错误并更正） | ✅ |
+| 引理 8 系数位高 | 纸面推导（四项）；**未逐项数值核对** | ⚠️ 待核 |
+| §5 编码与剪枝 | 纸面；专家确认编码正确 | ✅ |
+| §6 Renegar 代入 | 算术核对（$S_{\rm poly}D=O(\ell^2)$，$N=\ell^2+2\ell$） | ✅ |
+| §7 二分 | 纸面（单调 + 区间 $2\ell$） | ✅ |
+| §8 BPR 算术界 | 引用定理 | ✅ |
+| §8 BPR 位界 | **只有处方**，$L_{\rm out}$ 未证 | ❌ |
+
+**结论**：纸面证明的"归约 + 结构 + 计数"部分是可靠的；**两处仍是纸面依赖**：
+特征值论证（未形式化）与系数位高的逐项核对（未数值验证）。**一处仍是缺口**：$L_{\rm out}$。
 
 ---
 

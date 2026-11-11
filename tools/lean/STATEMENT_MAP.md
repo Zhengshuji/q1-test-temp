@@ -886,6 +886,8 @@
 - `finrank_sup_eq_iff_le` —— $\dim(S\sqcup T)=\dim S\iff T\le S$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（$\operatorname{rank}[H_A;H]=\operatorname{rank}H\iff\operatorname{row}H_A\subseteq\operatorname{row}H$）；论文 Lemma 1。**意义**：把 (5a) 化成行包含。
 
 - `finrank_sup_eq_iff_not_le` —— 上一条的否定形式。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+> 保真修正（2026-11-11）：`Q1Pencil` 与 `Q1Step3` 的铅笔改为 `z • H - H_A` 且 **H 与 H_A 相互独立**。原写法用 `z • H - H * A`，隐含 $K_0=\ker[C;CA]$ 在 $A$ 下不变；但 $Cx=CAx=0$ 推不出 $CA^2x=0$，故 $H_A=LAN$ 一般**不等于** $HA$。纸面证明从未使用该等式。
 - `hasConstantRank_iff_rankIndependent` —— 铅笔秩恒定 $\exists r\forall z$ 与逐点相等 $\forall z\,w$ 等价。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（谱条件的两种写法）。
 
 - `spectralCondition_hasConstantRank` —— 论文条件 $\operatorname{rank}(zH-HA)=\operatorname{rank}H$ 是秩恒定的特例。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
@@ -907,6 +909,6 @@
 
 - `matrixRank_neg` —— $\operatorname{rank}(-M)=\operatorname{rank}M$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
 
-- `rank_mul_of_spectralCondition` —— 谱条件在 $z=0$ 给出 $\operatorname{rank}(HA)=\operatorname{rank}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
+- `rank_of_spectralCondition` —— 谱条件在 $z=0$ 给出 $\operatorname{rank}(HA)=\operatorname{rank}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
 
-- `rowSpace_mul_eq` —— **第 3 条（矩阵形式）**：$\operatorname{rank}[H_A;H]=\operatorname{rank}H$ 加谱条件 ⟹ $\operatorname{row}H_A=\operatorname{row}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+- `rowSpace_eq` —— **第 3 条（矩阵形式）**：$\operatorname{rank}[H_A;H]=\operatorname{rank}H$ 加谱条件 ⟹ $\operatorname{row}H_A=\operatorname{row}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
