@@ -886,3 +886,10 @@
 - `finrank_sup_eq_iff_le` —— $\dim(S\sqcup T)=\dim S\iff T\le S$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（$\operatorname{rank}[H_A;H]=\operatorname{rank}H\iff\operatorname{row}H_A\subseteq\operatorname{row}H$）；论文 Lemma 1。**意义**：把 (5a) 化成行包含。
 
 - `finrank_sup_eq_iff_not_le` —— 上一条的否定形式。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+- `hasConstantRank_iff_rankIndependent` —— 铅笔秩恒定 $\exists r\forall z$ 与逐点相等 $\forall z\,w$ 等价。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（谱条件的两种写法）。
+
+- `spectralCondition_hasConstantRank` —— 论文条件 $\operatorname{rank}(zH-HA)=\operatorname{rank}H$ 是秩恒定的特例。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+- `spectralCondition_zero` —— $z=0$ 处给出 $\operatorname{rank}(HA)=\operatorname{rank}H$；这是把 $\operatorname{row}H_A\subseteq\operatorname{row}H$ 升为等号的那一步。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
+- spectralCondition_zero_eq_zero —— =-H A$（定义的展开）。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+- `spectralCondition_zero_eq_zero` —— 定义展开：`(0 : K) • H - H * A = -H * A`。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
