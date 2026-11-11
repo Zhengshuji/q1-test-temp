@@ -1542,12 +1542,12 @@ so $f(\kappa_{\rm obs})$ is roughly $\kappa_{\rm obs}^{O(\kappa_{\rm obs})}$. Th
 The results rest on three kinds of evidence, and the accompanying artifact records which statement rests on which.
 
 \begin{enumerate}
-\item \emph{Lean~4 with Mathlib.} The compression identity, the compression criterion, the space of attainable row pairs, the rank-consistency criterion, the B\'ezout core of the certificate, the degree-bounded B\'ezout lemma, the hyperplane-avoidance step of its argument and the rectangular left inverse built from the adjugate are formalized, and every declaration is checked by the kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-\item \emph{Paper-level proofs.} The Cauchy--Binet compression, the degree bounds, the coefficient-size estimates and the existential-real encoding.
+\item \emph{Lean~4 with Mathlib.} The compression identity, the compression criterion, the space of attainable row pairs, the rank-consistency criterion, the B\'ezout core of the certificate, the degree-bounded B\'ezout lemma, the hyperplane-avoidance step of its argument, the rectangular left inverse built from the adjugate together with its degree bound, the determinant and adjugate degree estimates, and the implication from the coefficient system \eqref{eq:R0} to a polynomial left inverse are formalized, and every declaration is checked by the kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\item \emph{Paper-level proofs.} The Cauchy--Binet compression of the certificate, the coefficient-size estimates and the existential-real encoding.
 \item \emph{Exact rational arithmetic.} The identities on which the constructions rest are re-checked, both on randomly generated instances and on the constructed families; this excludes arithmetic slips but does not replace the proofs.
 \end{enumerate}
 
-The Lean development and the exact-arithmetic scripts form the accompanying artifact and are kept at \url{https://github.com/Zhengshuji/q1-functional-observer}. Table~\ref{tab:evidence} gives the correspondence. The matrix-level identifications that the Lean core does not cover, namely the pencil/gcd bridge, the matrix form of $\mathcal T$, the Gram/rank identity, the linear system \eqref{eq:R0} and the encoding, are paper-level and are the ones re-checked by exact arithmetic.
+The Lean development and the exact-arithmetic scripts form the accompanying artifact and are kept at \url{https://github.com/Zhengshuji/q1-functional-observer}. Table~\ref{tab:evidence} gives the correspondence. The matrix-level identifications that the Lean core does not cover, namely the pencil/gcd bridge, the matrix form of $\mathcal T$, the converse step from a polynomial left inverse to the linear system \eqref{eq:R0}, and the encoding, are paper-level and are the ones re-checked by exact arithmetic.
 
 \begin{table*}[!t]
 \centering
@@ -1561,10 +1561,16 @@ Compression identity \eqref{eq:rankid} & Lean core & \texttt{finrank\_range\_pro
 Compression criterion (Lemma~\ref{lem:compression}) & Lean core & \texttt{ker\_compressed\_iff} \\
 Space of row pairs (Lemma~\ref{lem:attainable}) & Lean core & \texttt{freePairSpace},
 \texttt{kappaObs\_eq\_mul\_freePairSpace} \\
-Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core & \texttt{RankConsistency} \\
+Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core & \texttt{exists\_solution\_iff\_range\_eq\_sup\_span} \\
 B\'ezout with degree bound (Lemma~\ref{lem:bezout}) & Lean core & \texttt{exists\_bezout\_family} \\
-Rectangular left inverse & Lean core & \texttt{adjRowInverse\_mul} \\
-Gram certificate (Proposition~\ref{prop:gram}) & proof, exact check & --- \\
+Rectangular left inverse (Proposition~\ref{prop:zero}) & Lean core &
+\texttt{exists\_leftInverse\_linear} \\
+Gram certificate, kernel identity (Proposition~\ref{prop:gram}) & Lean core &
+\texttt{sum\_sq\_zero\_iff} \\
+Coefficient system \eqref{eq:R0} $\Rightarrow$ left inverse & Lean core &
+\texttt{spoly\_mul\_pencil\_eq\_one} \\
+Degree bounds $\deg\det$, $\deg\operatorname{adj}$ & Lean core &
+\texttt{natDegree\_det\_le}, \texttt{natDegree\_adjugate\_le} \\
 Zero-free-row test (Section~\ref{sec:zero}) & proof, exact check & --- \\
 Encoding (Theorem~\ref{thm:existsr}) & proof, witness check & --- \\
 \bottomrule
