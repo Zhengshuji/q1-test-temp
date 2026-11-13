@@ -2018,12 +2018,29 @@ quantifies over the chart coordinates and the certificate jointly---which is why
 branch. Nothing else in this paper depends on the discrepancy: the characterization of
 \cite{fer26b} is used only for the existence of a nullspace matrix, and the witness supplies one.
 
-In the terms of Section~\ref{sec:optfind}, the search of Algorithm~\ref{alg:opt} runs over
-$t\in\{0,1,\dots,\min(r,2\ell)\}=\{0,1,2\}$ for $Q=6$, and the accepted value $t=2$ bounds its answer
-from above: $q_{\min}\le4$. The matrix $R$ displayed above is the output of Procedure~\ref{proc:find}:
-its two rows are the solutions $u_iM=w_i$ of step~2 for a basis of $W/W_0$ of the accepted subspace,
-padded as in step~3; only step~1 of that procedure is not exercised here, because a witness $W$ was
-found directly rather than by solving the algebraic system.
+\paragraph*{The two procedures on this instance}
+Write $M=[N\ AN]$ and, for the accepted $L$, $H=LN$, $H_A=LAN$.
+
+\emph{OPT.} Algorithm~\ref{alg:opt} with $Q=6$ evaluates $\mathrm{DEC}(6)$, which is feasible, so the
+answer is finite; the search interval is $[0,\min(4,2\ell)]=[0,4]$. The call at $t=2$, that is at
+order $4$, is the certificate above and accepts. The call at $t=0$, that is at $L=L_0$, rejects: for
+$L_0$ we have $\operatorname{rank}[L_0;CA;C]=6$ but $\operatorname{rank}[L_0A;L_0;CA;C]=7$, so
+\eqref{eq:5a} fails. The call at $t=1$, at order $3$, is not evaluated here. The search therefore
+narrows the minimum order to $\{3,4\}$, and in particular the value $5$ is excluded.
+
+\emph{FIND.} For the accepted $L$ the subspace $W=\operatorname{row}[H\ H_A]$ is four-dimensional and
+$W_0=\operatorname{row}[H_0\ H_{A,0}]$ is two-dimensional, so $t=\dim(W/W_0)=2$; moreover $W_0\subseteq
+W$, and the rows $r_1M$ and $r_2M$ of the two free rows, together with the two rows of $W_0$, span
+$W$:
+\begin{equation*}
+\begin{gathered}
+\dim W=4,\qquad \dim W_0=2,\\
+\operatorname{rank}[\,W_0;\,r_1M;\,r_2M\,]=4 .
+\end{gathered}
+\end{equation*}
+Step~2 of Procedure~\ref{proc:find} is therefore realized by $u_i=r_i$, and step~3 pads with
+$Q-r_0-t=6-2-2=2$ zero rows. Only step~1 of the procedure is not exercised here, because a witness
+$W$ was found directly rather than by solving the algebraic system.
 
 We do not claim $q_{\min}=4$ for this instance: that would require $\mathrm{DEC}(3)$ to return
 infeasible, which we have not checked. What the computation does show is that the value $5$ reported
