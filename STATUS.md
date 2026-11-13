@@ -52,6 +52,32 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 | 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | M2 |
 | 低 $c$ 分类/求解器 | M2/M3 |
 
+### 1.2b 子空间归约与 $\ell$-FPT（2026-11 新增，完整纸面证明）
+
+把自由行从"有序向量组"改为"子空间"后，参数从 $\kappa_{\rm obs}=rd$ 降到
+$\ell=\operatorname{rank}(AN)\le k$。完整证明见
+[workspace/q1_subspace/PROOF_fpt_ell.md](workspace/q1_subspace/PROOF_fpt_ell.md)，
+写论文时按 [PAPER_MAP.md](workspace/q1_subspace/PAPER_MAP.md) 检索。
+
+| 结果 | 等级 | 位置 |
+|---|---|---|
+| 沙包 / 可实现性 / 条件只依赖 $W$ | M3（纸面）+ Lean | `Q1Subspace`、`Q1RowSpace`、`Q1Pencil` |
+| 结构界 $\omega+1\le\dim W\le2\omega$ | M3（纸面，专家两次确认） | PROOF 引理 4 |
+| $q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | M3（纸面）+ 精确验证 36/36 | PROOF 引理 6 + `c322` |
+| $\mathrm{DEC}\in\mathrm{FPT}(\ell)$，$f=\exp(O(\ell^2\log(\ell+2)))$ | M3（纸面 + 专家 92 审计） | PROOF §6 |
+| $\mathrm{OPT}\in\mathrm{FPT}(\ell)$（二分，$O(\log\ell)$ 次判定） | M3 | PROOF §7 |
+| $\mathrm{FIND}$ **算术**复杂度 $f(\ell)$ + 输出位长界 | M3 | PROOF §8 引理 9（BPR 2006 Thm 13.11） |
+| $\mathrm{FIND}$ **位**复杂度 | ❌ **未证**：需"位模型的采样点定理"，BPR 只给算术复杂度 | PROOF §8 |
+
+**范围**：只对**行槽模型**（$q$ = $L$ 的行数，允许冗余/零行）成立；控制论文献的
+约化阶 $\operatorname{rank}[C;L]-\operatorname{rank}C$ 是另一个问题，本文未解决。
+
+**专家裁决链**：89（归约与结构界确认）→ 90（五处修正，含 $2^k\to2^\ell$）→ 92（三处客观错误 +
+FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
+
+**Lean**：`Q1Subspace`、`Q1Compression`、`Q1RankInclusion`、`Q1RowSpace`、`Q1Pencil`、
+`Q1Projection`、`Q1Step3` 七个模块入全图（9116 jobs，公理仅三条）。
+
 ### 1.3 sound gadget（硬度侧）
 
 | gadget | 状态 |
