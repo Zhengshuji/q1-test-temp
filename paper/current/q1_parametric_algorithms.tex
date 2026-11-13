@@ -224,6 +224,41 @@ that $\mathrm{DEC}$ is monotone in $q$ and saturates at $r_0+m$, which reduces
 $2\ell+1$ values; $\mathrm{FIND}$ is treated in Section~\ref{sec:fpt}, where the witness is
 returned as exact real algebraic numbers.
 
+\begin{table}[!t]
+\centering
+\caption{Notation. The first block is fixed by the input, the second by the compression, the third by
+the subspace reduction of Section~\ref{sec:subspace}.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$K_0=\ker[C;CA]$ & common kernel of $C$ and $CA$ \\
+$k=\dim K_0$ & its dimension \\
+$N$ & basis matrix of $K_0$ \\
+$M=[N\ AN]$ & compressed row-pair matrix \\
+\midrule
+$H=LN$, $H_A=LAN$ & compressed observer blocks \\
+$\omega=\operatorname{rank}H$ & compressed order \\
+$P(\lambda)=\lambda H-H_A$ & compressed pencil \\
+\midrule
+$\mathcal T=\operatorname{row}M$ & attainable row-pair space \\
+$d_0=\dim\mathcal T$ & its dimension \\
+$\kappa_{\rm obs}=r\,d_0$ & number of free-row coordinates \\
+$S=\operatorname{row}(AN)\subseteq\mathbb R^k$ & space of the second blocks \\
+$\ell=\operatorname{rank}(AN)\le k$ & its dimension; the FPT parameter \\
+$B=LM=[H\ H_A]$ & compressed row pair \\
+$W=\operatorname{row}B$ & subspace spanned by the row pairs \\
+$W_0=\operatorname{row}(L_0M)$ & contribution of the fixed rows \\
+$s_0=\dim W_0$, $m=d_0-s_0$ & \\
+$\mathcal V=\mathcal T\cap(S\times S)$ & admissible ambient space \\
+$m'=\dim\mathcal V-s_0$ & chart dimension \\
+$\pi_1,\pi_2,\pi_\lambda$ & projections of $\mathbb R^{2k}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{The compressed pencil}\label{sec:compressed}
 
 Both observer conditions depend on the free rows only through the products $LN$ and $LAN$, where $N$ is a basis matrix of the common kernel of $C$ and $CA$. This section performs that compression and rewrites \eqref{eq:5a} and \eqref{eq:5b} in terms of the compressed data.
@@ -990,7 +1025,7 @@ Quantity & Bound \\
 real variables $N$ & $2q\omega+2\omega\le2q^2+2q$ \\
 pivot charts & $(q+1)k^q$ \\
 rank-consistency branches $t$ & $O(k)$, one per possible rank \\
-number of sign conditions $s$ & $O(k^2)$ \\
+number of polynomials $s$ (each counted once) & $O(k^2)$ \\
 maximum degree $D$ & $O(k)$ \\
 coefficient bit length $B$ & $\operatorname{poly}(n,\mathcal L)$ \\
 construction size & $k^{O(q^2)}\operatorname{poly}(\mathcal L)$ \\
@@ -1226,7 +1261,37 @@ B(\log B)(\log\log B)(sD)^{O(N)},
 for integer-coefficient input, where $N$ is the number of real variables, $s$
 the number of polynomials, $D$ the maximum degree, and $B$ the maximum
 coefficient bit length. The exponential factor depends only on $N$; the
-coefficient-length contribution is polynomial in $\log B$.
+coefficient-length contribution is polynomial in $\log B$. We apply it in the following
+normalization, which we state once and use throughout. (i) All coefficients are integers: every system
+is cleared of denominators beforehand, which changes neither the solution set nor the degree, and
+inflates $B$ by the common denominator only. (ii) Every equation and every inequality is counted once
+in $s$; there is no separate count for the two kinds. (iii) A strict inequality $g>0$ is replaced by
+$g\ge\varepsilon$ with one fresh variable $\varepsilon$ constrained by $\varepsilon>0$, which adds at
+most $s$ variables and leaves $s$ and $D$ as they are. (iv) The bound covers the decision only; the
+construction of the system is accounted for separately, by Lemma~\ref{lem:rationalbasis} and
+Lemma~\ref{lem:coeff}.
+
+\begin{lem}[Rational bases and annihilators]\label{lem:rationalbasis}
+Let $M\in\mathbb Q^{m\times n}$ have entries of bit length at most $\tau$, let $r=\operatorname{rank}M$
+and put $\tau_M=O\bigl(r(\tau+\log n)\bigr)$. Then a basis $N$ of $\ker M$, a basis $R$ of
+$\operatorname{row}M$, and a matrix $D$ with $\operatorname{row}D=\{x\in\mathbb Q^m:xM=0\}$ can be
+computed in $\operatorname{poly}(m,n,\tau)$ bit operations, and the entries of $N$, $R$ and $D$ have
+bit length at most $\tau_M$.
+\end{lem}
+
+\begin{proof}
+Run fraction-free Gaussian elimination on $M$ and keep the pivot rows and columns. Every entry of the
+resulting reduced row echelon form is a ratio of minors of $M$: by Cramer's rule the determinant in
+the numerator is an $s\times s$ minor with $s\le r$, and by Hadamard's inequality
+\begin{equation*}
+\operatorname{bits}\det M_{I,J}\le O\bigl(s(\tau+\log s)\bigr)=O\bigl(r(\tau+\log n)\bigr).
+\end{equation*}
+The pivot columns give $R$, the free columns give $N$ after back-substitution, and the left null
+space $D$ is obtained from the same elimination applied to $M^{\mathsf T}$; the common denominator
+is a product of at most $r$ pivot minors, which adds only $O(r\log r)$ bits. The elimination uses
+$O(mnr)$ arithmetic operations on numbers of the displayed bit length, so the total is
+$\operatorname{poly}(m,n,\tau)$ bit operations.
+\end{proof}
 
 \begin{lem}[Coefficient sizes]\label{lem:coeff}
 Let the input entries have bit length at most $\mathcal L$, and let
@@ -1258,14 +1323,12 @@ with $t\le n$,
 \end{equation*}
 which is $\operatorname{poly}(n,\mathcal L)$ because $n\le\mathcal L$.
 
-\emph{(i)} The kernel basis $N$ of $[C;CA]$, the row-space basis of $[N\ AN]$,
-and hence the matrix $D$ are obtained by Cramer's rule or by reduced row echelon
-form, so every entry is a ratio of such minors and the common denominator is a
-product of at most $n$ pivot minors:
-\begin{equation*}
-\operatorname{bits}N_{ij},\ \operatorname{bits}D_{ij}
-\le 2\cdot O(n^3\mathcal L)+O(\log n)=\operatorname{poly}(n,\mathcal L).
-\end{equation*}
+\emph{(i)} Apply Lemma~\ref{lem:rationalbasis} to $[C;CA]$, whose entries have bit length at most
+$\mathcal L$ and whose rank is $n-k$: the basis $N$ of $\ker[C;CA]$ has entries of bit length
+$O\bigl((n-k)(\mathcal L+\log n)\bigr)$. Applying the lemma again to $[N\ AN]$, whose entries now
+have that bit length, gives a row-space basis of $[N\ AN]$ and hence the matrix $D$, with entries of
+bit length $O\bigl(d_0((n-k)(\mathcal L+\log n)+\log k)\bigr)=\operatorname{poly}(n,\mathcal L)$;
+the two eliminations cost $\operatorname{poly}(\mathcal L)$ bit operations.
 Each entry of $H=LN$ is a sum of $n$ products of an input entry with an entry of
 $N$, and each entry of $G_H$ or $G_S$ is a sum of at most $q$ such products, so
 passing from $N$ to $H$ and then to $G_H,G_S$ adds $O(\log n)$ and then
