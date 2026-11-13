@@ -591,6 +591,27 @@ $U\subseteq S$, so $\dim U=\omega\le\ell$ and $\dim W\le2\omega\le2\ell$; hence
 $t_{\min}\le\dim W-s_0\le2\ell$.
 \end{proof}
 
+\begin{prop}[A computable lower bound]\label{prop:lowerbound}
+Let $U_0=\operatorname{row}(L_0N)$ and $V_0=\operatorname{row}(L_0AN)$, and let $W$ be feasible with
+$t=\dim(W/W_0)$ and $\omega=\dim\pi_1(W)$. Then
+\begin{equation}\label{eq:lb}
+\operatorname{rank}\,[\,U_0;\,V_0\,]\ \le\ \omega\ \le\ s_0+t-1,
+\end{equation}
+hence $t\ge\operatorname{rank}[U_0;V_0]-s_0+1$ and
+\begin{equation}\label{eq:qmin-lb}
+q_{\min}\ \ge\ r_0+\max\bigl(0,\ \operatorname{rank}[U_0;V_0]-s_0+1\bigr).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Since $W\supseteq W_0$ the projections satisfy $\pi_1(W)\supseteq\pi_1(W_0)=U_0$ and
+$\pi_2(W)\supseteq\pi_2(W_0)=V_0$. By Lemma~\ref{lem:W-conditions} at $\lambda=0$ we have
+$\pi_1(W)=\pi_2(W)=U$ with $\dim U=\omega$, so $U\supseteq U_0+V_0$ and
+$\omega\ge\operatorname{rank}[U_0;V_0]$. The upper bound is Lemma~\ref{lem:struct}:
+$\omega+1\le\dim W=s_0+t$. Combining and using $q_{\min}=r_0+t_{\min}$ with $t_{\min}\ge0$ gives
+\eqref{eq:qmin-lb}.
+\end{proof}
+
 \begin{remark}[Coordinate change to $S$]\label{rem:YS}
 Fix a rational basis of $S$ and extend it to a rational basis of $\mathbb R^k$; let $Y_S$ be
 the change-of-basis matrix, so that $X\mapsto XY_S$ puts the coordinates of $S$ first. Right
@@ -1294,6 +1315,19 @@ procedure of Theorem~\ref{thm:fpt}, the logarithmic factor being absorbed by \eq
 test at the head is what distinguishes ``no feasible order up to $Q$'' from a finite answer, and it
 is correct because the predicate is upward closed.
 \end{proof}
+
+\begin{remark}[Room for improvement]\label{rem:refine}
+The complexity bound does not depend on how tightly the window is chosen, so
+Algorithm~\ref{alg:opt} uses only the published lower bound $q_0$ and the structural bound $2\ell$.
+Two cheap refinements are available and are left out on purpose, to keep the algorithm free of
+instance-specific preprocessing. First, \eqref{eq:qmin-lb} gives a lower bound that is computed in
+polynomial time from $U_0$ and $V_0$ and can be strictly larger than $q_0$; on the instance of
+Appendix~\ref{app:example} it equals $4$ while $q_0=3$. Replacing $\max(0,q_0-r_0)$ by the larger of
+the two bounds in line~2 shrinks the window without affecting correctness. Second, the structural
+bound \eqref{eq:struct} also confines $\omega$ on each chart, which prunes branches of the inner loop
+in Algorithm~\ref{alg:fpt}. Neither refinement changes any asymptotic statement, and neither is
+needed for the results above.
+\end{remark}
 
 \begin{cor}[$\mathrm{FIND}$, arithmetic model]\label{cor:find}
 If the instance is feasible, a witness $R$ can be computed in
@@ -2047,19 +2081,16 @@ Write $M=[N\ AN]$ and, for the accepted $L$, $H=LN$, $H_A=LAN$.
 answer is finite; the search interval is $[0,\min(4,2\ell)]=[0,4]$. The call at $t=2$, that is at
 order $4$, is the certificate above and accepts. The call at $t=0$, that is at $L=L_0$, rejects: for
 $L_0$ we have $\operatorname{rank}[L_0;CA;C]=6$ but $\operatorname{rank}[L_0A;L_0;CA;C]=7$, so
-\eqref{eq:5a} fails. At $t=1$, that is at order $3$, no feasible $W$ exists, and the structural bound decides it in three
-steps. A candidate of quotient dimension $1$ has $\dim W=s_0+1=3$; if it were feasible,
-Lemma~\ref{lem:struct} would give $\omega+1\le3\le2\omega$, hence $\omega=2$. By
-Lemma~\ref{lem:W-conditions} the two projections would then coincide,
-$\pi_1(W)=\pi_2(W)=U$ with $\dim U=2$, and $W\subseteq U\times U$. Since $W\supseteq W_0$, we get
-$U\supseteq\pi_1(W_0)=U_0$ with $\dim U_0=2$, hence $U=U_0$; and then
-$\pi_2(W_0)=V_0\subseteq\pi_2(W)=U_0$. But here
+\eqref{eq:5a} fails. At $t=1$, that is at order $3$, no feasible $W$ exists, and Proposition~\ref{prop:lowerbound}
+decides it without any spectral test. The two blocks of $W_0$ are $U_0=L_0N$ and $V_0=L_0AN$, with
 \begin{equation*}
 \operatorname{rank}U_0=2,\qquad \operatorname{rank}[\,U_0;\,V_0\,]=3,
 \end{equation*}
-where $U_0=L_0N$ and $V_0=L_0AN$ are the two blocks of $W_0$, so $V_0\not\subseteq U_0$ and no such
-$W$ exists. Therefore $\mathrm{DEC}(3)$ holds for no candidate, $\mathrm{DEC}(4)$ holds by the
-certificate above, and
+so \eqref{eq:qmin-lb} gives $t\ge3-2+1=2$: every feasible $W$ has quotient dimension at least $2$.
+Concretely, a candidate with $t=1$ would have $\dim W=s_0+1=3$, so Lemma~\ref{lem:struct} would force
+$\omega=2$, and $\pi_1(W)=\pi_2(W)=U$ with $\dim U=\dim U_0=2$ would force $U=U_0$ and hence
+$V_0\subseteq U_0$, which fails. Therefore $\mathrm{DEC}(3)$ holds for no candidate, $\mathrm{DEC}(4)$
+holds by the certificate above, and
 
 \begin{equation*}
 q_{\min}=4
