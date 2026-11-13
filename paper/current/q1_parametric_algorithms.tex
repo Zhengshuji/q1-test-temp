@@ -100,33 +100,42 @@ The approach is to make the decision problem finite-dimensional. Restricting row
 functionals to the common kernel of the output matrix and its product with the system
 matrix removes exactly the directions that those two matrices already account for, and
 turns the two conditions into a row-space inclusion and into the constant rank of a
-pencil. Every free observer row is then determined by its coordinates in the space of
-attainable row pairs, whose dimension gives the effective dimension $\kappa_{\rm obs}$ of
-the free data (Section~\ref{sec:dimension}). Two consequences are developed: the spectral
-condition becomes a finite algebraic certificate compressed to a size governed by
-$\kappa_{\rm obs}$ (Section~\ref{sec:certificate}), and deciding feasibility becomes a
-real-algebraic problem whose number of variables is controlled by either the prescribed
-order or the effective dimension (Sections~\ref{sec:fixedq} and~\ref{sec:fpt}).
+pencil. A free observer row is then determined by its coordinates in the space of
+attainable row pairs, and the $r$ free rows are seen to act only through the subspace $W$
+they span there. That reading gives two parameters: the dimension $\kappa_{\rm obs}=rd_0$
+of the coordinates of the free rows (Section~\ref{sec:dimension}), and the dimension
+$\ell=\operatorname{rank}(AN)\le k$ of the space in which the feasible $W$ live, which does
+not involve $r$ (Section~\ref{sec:subspace}). Three consequences are developed. The spectral
+condition becomes a finite algebraic certificate compressed to a size governed by $\ell$
+(Section~\ref{sec:certificate}); deciding feasibility becomes a real-algebraic problem
+whose number of variables is controlled by either the prescribed order or by $\ell$
+(Sections~\ref{sec:fixedq} and~\ref{sec:fpt}); and the saturation of the free-row count at
+$d-s_0$ turns the threshold problem into a single decision instance and the minimum-order
+problem into a binary search.
 
 \subsection{Contributions and organization}\label{sec:contrib}
 
 The contributions are the following.
 
 \begin{enumerate}
-\item The identification of the effective dimension $\kappa_{\rm obs}$ of the free
-observer data as the structural parameter of the problem, and a compression of the two
-observer conditions, which are taken from the existing characterization, to $O(q^2)$
-variables, independently of the state dimension, which the chart parameterization of
-\cite{fer26b} does not achieve.
+\item A compression of the two observer conditions, which are taken from the existing
+characterization, to $O(q^2)$ variables independently of the state dimension, and a
+reduction of the free rows to a subspace $W$ of the compressed row-pair space, in which the
+two conditions are a row-space inclusion and the constant rank of a pencil.
+\item The identification of the parameter $\ell=\operatorname{rank}(AN)\le k$ that governs
+the complexity bound. It is an invariant of the system and the fixed rows alone: it does not
+involve the number $r$ of free rows, whereas the chart parameterization of \cite{fer26b}
+carries $(n-p-q)(q-r)$ parameters per chart for fixed order $q$.
 \item A finite algebraic certificate for the spectral condition, and its compression by
-Cauchy--Binet to a matrix of size controlled by $\kappa_{\rm obs}$; no enumeration of
-maximal minors is required.
+Cauchy--Binet to a matrix of size controlled by $\ell$; no enumeration of maximal minors is
+required.
 \item A decision algorithm for every fixed order, with a bit-complexity bound
 $\mathcal L^{O(q^2)}$ in the input length $\mathcal L$ and the prescribed order $q$.
-\item A decision algorithm that is fixed-parameter tractable in $\kappa_{\rm obs}$, with
-bound $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, together with an exact
-polynomial-time test for the case of no free rows, which decides a finite rational linear
-system obtained from a polynomial left inverse.
+\item A decision algorithm that is fixed-parameter tractable in $\ell$, with bound
+$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$, together with the
+monotonicity and saturation of the free-row count, which make the threshold problem a single
+decision instance and give minimum order by binary search, and an exact polynomial-time test
+for the case of no free rows.
 \item Membership of the prescribed-order decision problem, and of its finite threshold
 version, in the existential theory of the reals.
 \end{enumerate}
@@ -1605,9 +1614,14 @@ The two upper bounds are parameterized, and the parameter enters a different par
 \begin{equation*}
 \begin{aligned}
 T&\le\mathcal L^{O(q^2)}\quad\text{(exponent governed by }q\text{)},\\
-T&\le f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\quad\text{(factor governed by }\kappa_{\rm obs}\text{)} .
+T&\le\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\\\\
+&\qquad\text{(factor governed by }\ell=\operatorname{rank}(AN)\text{)}.
 \end{aligned}
 \end{equation*}
+where the second parameter does not involve the number $r$ of free rows. The same reduction
+settles the neighbouring questions: $\mathrm{OPT}$ is decided by $O(\log\ell)$ calls to the
+decision procedure, and $\mathrm{FIND}$ returns exact real algebraic numbers in the arithmetic
+model (Corollaries~\ref{cor:opt} and~\ref{cor:find}).
 The case of no free rows is decided in $\operatorname{poly}(\mathcal L)$ time by the test of Section~\ref{sec:zero}. Membership in the existential theory of the reals holds for both the prescribed-order and the threshold problem:
 \begin{equation*}
 \mathrm{DEC}(q)\in\exists\mathbb R,\qquad \mathrm{MINDEC}(Q)\in\exists\mathbb R .
@@ -1626,8 +1640,13 @@ We do not claim that $q1\in\mathrm P$, that $\mathrm{DEC}$ is $\exists\mathbb R$
 \end{equation*}
 and the paper makes no claim among them; the unrestricted complexity of $\mathrm{DEC}$ remains open.
 
-Two items remain outside the verified core.
+Three items remain outside the verified core.
 \begin{enumerate}
+\item \textbf{The bit complexity of $\mathrm{FIND}$.} Corollary~\ref{cor:find} bounds the
+arithmetic operations and the length of the output, but not the bit operations needed to
+produce it; the analysis of \cite{bpr06} that we invoke is an arithmetic one, and its Chapter~8
+states that bit-length estimates do not follow from it. A bit-model sampling-point theorem would
+be needed, and we are not aware of one.
 \item \textbf{The $r=0$ branch: resolved, with a residual audit.} For $r=0$ the two conditions reduce to a constant-rank test and to the constancy of the rank of the degree-one pencil $\lambda X-G$. Section~\ref{sec:zero} decides the latter by a finite rational linear system derived from the degree bound $2\omega-2$; the test is deterministic and exact,
 \begin{equation*}
 \text{unknowns}=\operatorname{poly}(q,\omega),\qquad
@@ -1639,48 +1658,49 @@ and it returns an explicit witness. The remaining issue is to complete the expli
 
 \subsection{The size of the parameter}\label{sec:paramsize}
 
-The parameter
-\begin{equation*}
-\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]\le2rn
-\end{equation*}
-can be quadratic in $n$; when it is, the bound of Section~\ref{sec:fpt} is not useful in practice. That bound is therefore best read as a statement about the \emph{reduction}: $\mathrm{DEC}$ reduces, in time $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, to a real-feasibility problem whose dimension is the number $rd_0$ of free real coordinates. Two remarks.
+Two quantities describe the free data: the number of coordinates
+\begin{equation}\label{eq:kappa-size}
+\kappa_{\rm obs}=r\,d_0\le2rn
+\end{equation}
+needed to write the $r$ free rows, and the parameter that governs the bound,
+\begin{equation}\label{eq:ell-size}
+\ell=\operatorname{rank}(AN)\le k\le n .
+\end{equation}
+The first can be quadratic in $n$; the second cannot. This is the content of the subspace
+reduction of Section~\ref{sec:subspace}: a feasible observer is a subspace $W$ of the
+compressed row-pair space, its dimension $\omega$ satisfies $\omega+1\le\dim W\le2\omega$ with
+$\omega\le\ell$, and the $r$ free rows enter only through the constraint
+$\dim(W/W_0)\le r$. The bound of Theorem~\ref{thm:fpt} therefore depends on $\ell$ and not on
+$\kappa_{\rm obs}$: the coordinate count \eqref{eq:kappa-size} records how the free rows are
+written, not how hard the instance is.
+
+Whether $\ell$ is optimal is open. Two further reductions are conceivable, and they are of
+different kinds.
 
 \begin{enumerate}
-\item \emph{The reduction is where the work is.} Building the formula needs no enumeration of the $\binom q\omega\binom k\omega$ maximal minors (Cauchy--Binet, Section~\ref{sec:cb}), no enumeration of the $r_0$ fixed rows, and no chart over $\operatorname{Gr}(\omega,k)$; the construction cost is $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, which is what separates the result from the trivial statement ``$\mathrm{DEC}$ is a $\kappa_{\rm obs}$-variable real problem''.
-\item \emph{The parameter is bounded on infinite families.} Take $p=n-1$, $C=[I_{n-1}\ 0]$, and $A$ whose last column lies in $\ker C$ (so that the last column of $CA$ vanishes). Then
+\item \emph{Quotients of the observer rows.} The conditions depend on row spaces, hence are
+invariant under row operations of $L$. Those preserving $L_0$ are block lower-triangular,
 \begin{equation*}
-\begin{aligned}
-&\ker[C;CA]=\operatorname{span}\{e_n\},\qquad k=1,\\
-&d_0=\operatorname{rank}[N\ AN]\le2,
-\end{aligned}
+T=\begin{bmatrix}I_{r_0}&0\\ U&S\end{bmatrix},\qquad \det S\ne0 ,
 \end{equation*}
-and with one free row $\kappa_{\rm obs}=r d_0\le2$ while $n$ is unbounded, so Section~\ref{sec:fpt} gives $\operatorname{poly}(\mathcal L)$ time with no $n$-dependence in the exponent (checked for $n=4,\dots,8$ by exact computation).
+so two different free blocks can present the same $W$. The reduction of
+Section~\ref{sec:subspace} already quotients by this symmetry; the question is whether a
+smaller invariant than $\ell$ exists.
+\item \emph{Spectral invisibility.} One might hope to divide by directions that change neither
+the rank condition nor the finite spectrum. Such a quotient must preserve the interaction
+between $H$ and $H_A$, not only $\operatorname{rank}H$; a quotient preserving \eqref{eq:5a} but
+changing the spectrum would be invalid. We do not know whether one exists.
 \end{enumerate}
-
-Whether $\kappa_{\rm obs}$ is optimal is open, and three levels of further reduction are worth separating.
-
-\begin{enumerate}
-\item \emph{The kernel quotient.} Let $\Phi(v)=(vN,vAN)$. Then
-\begin{equation*}
-d_0=\dim\operatorname{im}\Phi
-\end{equation*}
-is already the \emph{exact} dimension of the free-pair space, so no further reduction is possible at this level.
-\item \emph{Observer-row transformations.} The conditions depend on row spaces, hence are invariant under row operations of $L$. Those preserving $L_0$ are block lower-triangular,
-\begin{equation*}
-T=\begin{bmatrix}I_{r_0}&0\\ U&S\end{bmatrix},\qquad \det S\ne0;
-\end{equation*}
-the free coordinates may therefore contain redundant presentations of the same observer subspace, and a quotient by this symmetry could lower the parameter.
-\item \emph{Spectral invisibility.} One may hope to divide by directions that change neither the rank condition nor the finite spectrum. Such a quotient must preserve the interaction between $H$ and $H_A$, not only $\operatorname{rank}H$; a quotient preserving \eqref{eq:5a} but changing the spectrum would be invalid.
-\end{enumerate}
-
-A natural first refinement is not a spectral quotient but an affine-dimension count: some free-row directions may already be constrained by the fixed rows $L_0$, and the effective rank of the free-row map after imposing the fixed-row equations could be strictly smaller than $rd_0$. This is the first step to take; the existence of a spectral quotient, and the optimality of $\kappa_{\rm obs}$, are open.
 
 \paragraph*{Growth of the parameter-dependent factor}
 Renegar's bound is $(sD)^{O(N)}$ with
 \begin{equation*}
-sD=\operatorname{poly}(\kappa_{\rm obs}),\qquad N=\kappa_{\rm obs}+2\omega,
+sD=O(\ell^2),\qquad N=\ell^2+2\ell ,
 \end{equation*}
-so $f(\kappa_{\rm obs})$ is roughly $\kappa_{\rm obs}^{O(\kappa_{\rm obs})}$. The result is primarily structural: it identifies a parameter governing the complexity bound, although the dependence on that parameter may limit practical applicability for large parameter values.
+so $f(\ell)=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)$. The result is primarily structural: it
+identifies an invariant of the instance, independent of how many free rows are allowed, that
+governs the complexity bound, although the doubly exponential dependence on $\ell$ may limit
+practical applicability for large values.
 
 \subsection{Reproducibility and evidence}\label{sec:repro}
 
