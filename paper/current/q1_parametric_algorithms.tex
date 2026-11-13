@@ -1910,6 +1910,59 @@ O(q\omega+\omega k+q\omega+\omega q+k\omega+(2\omega-1)\omega q)
 \end{equation}
 the number of equations is polynomial, and the degree of the left inverse is $2\omega-2\le2n$. The disjunction \eqref{eq:existsr-disj} over $\omega$ has at most $n+1$ branches. Hence the encoding has polynomial size. This proves $\mathrm{DEC}(q)\in\exists\mathbb R$ for every fixed $q$, and hence $\mathrm{MINDEC}(Q)\in\exists\mathbb R$.
 
+\section{A worked example}\label{app:example}
+
+We run the procedure on the instance of \cite[Sec.~VII]{fer26b}, which has $n=8$, $p=2$ and
+\begin{equation*}
+\begin{gathered}
+C=\begin{bmatrix}-2&-2&2&-2&-1&0&1&-3\\ 0&0&1&2&2&3&-1&-2\end{bmatrix},\\
+L_0=\begin{bmatrix}-2&-1&-2&-3&-1&3&2&0\\ 1&-1&-2&1&0&2&0&1\end{bmatrix},
+\end{gathered}
+\end{equation*}
+with $A$ as printed there. The compression of Section~\ref{sec:dimension} gives
+\begin{equation*}
+\begin{gathered}
+k=\dim\ker[C;CA]=4,\qquad d_0=\operatorname{rank}[N\ AN]=6,\\
+s_0=\dim\operatorname{row}(L_0M)=2,
+\end{gathered}
+\end{equation*}
+and, in the notation of \eqref{eq:ell},
+\begin{equation*}
+S=\operatorname{row}(AN)=\mathbb R^4,\qquad \ell=4,\qquad m'=4 .
+\end{equation*}
+Here $\ell=k$, so the subspace reduction is vacuous and the content of the example is the
+certificate alone. The coordinate count is $\kappa_{\rm obs}=rd_0=12$ already at $r=2$, whereas
+the parameter of Theorem~\ref{thm:fpt} is $\ell=4$.
+
+At $t=2$, that is at order $q=r_0+t=4$, the procedure of Section~\ref{sec:fpt} accepts. An explicit
+witness is the four-row observer matrix $L=[L_0;R]$ with
+\begin{equation*}
+R=\begin{bmatrix}
+-\tfrac{42919}{32067} & -\tfrac{55096}{10689} & 1 & 0 & 0 & 0 & 0 & 0\\
+\tfrac{3283}{4581} & \tfrac{118}{1527} & 0 & 1 & 0 & 0 & 0 & 0
+\end{bmatrix}.
+\end{equation*}
+For this matrix,
+\begin{equation*}
+\operatorname{rank}[L;CA;C]=7=\operatorname{rank}[LA;L;CA;C],
+\end{equation*}
+which is \eqref{eq:5a}. The pencil $[\lambda L-LA;\,CA;\,C]$ is $8\times8$; all $64$ of its maximal
+minors are nonzero and their gcd is $1$, while every larger minor vanishes, so its rank is $7$ for
+every $\lambda\in\mathbb C$, which is \eqref{eq:5b}. Hence $\mathrm{DEC}(4)$ holds and
+$q_{\min}\le4$ for this instance.
+
+We record that \cite[Sec.~VII-B]{fer26b} reports this instance as infeasible at order $4$, and
+hence $\{5,6\}$ as its order spectrum. The matrix $L$ above is a four-row witness satisfying the
+two conditions, so \emph{that report is in error}. The error is not in the characterization but in
+the way it is evaluated there: the condition-(A) family is parameterized chart by chart and a
+branch of it is missed. The formulation of Section~\ref{sec:fpt} never forms that family---it
+quantifies over the chart coordinates and the certificate jointly---which is why it cannot miss a
+branch. Nothing else in this paper depends on the discrepancy: the characterization of
+\cite{fer26b} is used only for the existence of a nullspace matrix, and the witness supplies one.
+
+We do not claim $q_{\min}=4$ for this instance: that would require $\mathrm{DEC}(3)$ to return
+infeasible, which we have not checked.
+
 \begin{thebibliography}{99}
 \bibitem{fer10} J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. \emph{IEEE Trans. Automat. Control} 55(5):1268--1273, 2010.
 \bibitem{dar25} M. Darouach, J. A. Fernando. On functional observability and functional observer design. \emph{Automatica}, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
