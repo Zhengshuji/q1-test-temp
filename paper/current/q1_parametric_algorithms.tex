@@ -75,10 +75,27 @@ spectral one. The latter work also describes an order-by-order procedure: at eac
 it parameterizes the nullspace over Grassmann charts with $d(m_L-d)=(n-p-q)(q-r)$ free
 parameters per chart and tests the two conditions chart by chart.
 
-Neither work states a running-time or bit-complexity bound, and for fixed $q$ the number
-of chart parameters above still grows linearly in $n$. The complexity of deciding
-feasibility at a prescribed order is therefore left open by the characterization
-literature. This paper takes the conditions as given and studies that complexity.
+Neither work states a running-time or a bit-complexity bound, and the order-by-order
+procedure is not by itself an algorithm with a complexity guarantee. Two counts show why. The
+number of parameters per chart, $d(m_L-d)=(n-p-q)(q-r)$, grows linearly in $n$ even when the
+prescribed order $q$ and the number of free rows $r$ are held fixed, and the number of charts
+of the relevant Grassmannian grows with $n$ as well. A procedure that enumerates charts and
+tests each one therefore does not establish polynomial time for fixed order, and it does not
+identify any quantity that could control the cost.
+
+The present paper takes the two conditions as given, proves nothing about them that is already
+known, and studies that complexity. Three things are new. First, the conditions are made
+finite: the free rows act only through a subspace of a compressed row-pair space, and the
+spectral condition is replaced by a finite algebraic certificate of bounded degree, so that no
+enumeration of maximal minors or of chart parameters is needed. Second, a parameter that
+controls the cost is identified, namely $\ell=\operatorname{rank}(AN)$, which is an invariant
+of the system and of the fixed functionals alone and does not involve $r$; the parameter that
+the chart parameterization suggests, $r\,d_0$, does involve $r$ and can be quadratic in $n$
+even when $\ell$ is small. Third, the cost is bounded in the bit model: polynomial in the input
+length for fixed order, and fixed-parameter in $\ell$. The characterization of
+\cite{fer10,dar25,fer26a,fer26b} supplies the starting point throughout; what is added is the
+reduction that makes the conditions finite, the certificate that replaces the chart-by-chart
+spectral test, and the analysis of the resulting cost.
 
 Adjacent design problems are known to be hard, which makes the question natural but does
 not answer it. Choosing a minimal set of sensors that renders a system functionally
