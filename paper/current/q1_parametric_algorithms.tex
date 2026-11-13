@@ -282,6 +282,20 @@ $\pi_1,\pi_2,\pi_\lambda$ & projections of $\mathbb R^{2k}$ \\
 \end{tabular}
 \end{table}
 
+Two published bounds confine the orders that have to be examined. Let $q_0$ be the algebraic
+lower bound of \cite{fer26a,fer26b}: the smallest order at which \eqref{eq:5a} can be satisfied,
+computed from the functional observability indices by a greedy rank recursion, hence in polynomial
+time. Every feasible order satisfies
+\begin{equation}\label{eq:range}
+q_0\le q\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],
+\end{equation}
+see \cite{fer26a,fer26b}; for an observable pair $n_0=n$. The upper end is not merely a bound in the
+row-slot model: by Lemma~\ref{lem:monotone} the predicate is monotone in $q$, so every order at or
+above $n_0-p$ is feasible as soon as that one is, and no information is lost by stopping there. In
+terms of the quotient dimension the range \eqref{eq:range} reads
+$q_0-r_0\le t\le n_0-p-r_0$, and the reduction of Section~\ref{sec:subspace} adds the independent
+bound $t\le2\ell$ from Proposition~\ref{prop:minorder}.
+
 \section{The compressed pencil}\label{sec:compressed}
 
 Both observer conditions depend on the free rows only through the products $LN$ and $LAN$, where $N$ is a basis matrix of the common kernel of $C$ and $CA$. This section performs that compression and rewrites \eqref{eq:5a} and \eqref{eq:5b} in terms of the compressed data.
@@ -1119,6 +1133,10 @@ is the parameter $\ell=\operatorname{rank}(AN)$, which by \eqref{eq:ell} does no
 \If{$r=0$}
   \State \Return the exact test of Proposition~\ref{prop:zero} on $L=L_0$
 \EndIf
+\If{$q<q_0$}
+  \State \Return \textsc{infeasible}
+  \Statex \quad \textup{(the algebraic lower bound \eqref{eq:range})}
+\EndIf
 \State $N\gets$ basis of $\ker[C;CA]$;\quad $M\gets[N\ AN]$;\quad
 $S\gets\operatorname{row}(AN)$;\quad $\ell\gets\operatorname{rank}(AN)$
 \State $W_0\gets\operatorname{row}(L_0M)$;\quad
@@ -1245,12 +1263,14 @@ monotonicity of Lemma~\ref{lem:monotone} is what makes a binary search correct.
 \caption{Minimum order $\mathrm{OPT}$, with $\mathrm{DEC}$ as a subroutine}
 \label{alg:opt}
 \begin{algorithmic}[1]
-\Require $A,C,L_0,Q$; \ $\ell=\operatorname{rank}(AN)$; \ $r_0=\operatorname{rows}(L_0)$.
+\Require $A,C,L_0,Q$; \ $\ell=\operatorname{rank}(AN)$; \ $r_0=\operatorname{rows}(L_0)$;
+$q_0$ as in \eqref{eq:range}.
 \Ensure $q_{\min}$, or $+\infty$ if no order up to $Q$ is feasible.
-\If{$\mathrm{DEC}(Q)$ returns \textsc{infeasible}}
+\State $\mathit{lo}\gets\max(0,\,q_0-r_0)$
+\State $\mathit{hi}\gets\min\bigl(Q-r_0,\ n_0-p-r_0,\ 2\ell\bigr)$
+\If{$\mathit{lo}>\mathit{hi}$ \textbf{or} $\mathrm{DEC}(r_0+\mathit{hi})$ returns \textsc{infeasible}}
   \State \Return $+\infty$
 \EndIf
-\State $\mathit{lo}\gets 0$;\quad $\mathit{hi}\gets\min(Q-r_0,\,2\ell)$
 \While{$\mathit{lo}<\mathit{hi}$}
   \State $\mathit{mid}\gets\lfloor(\mathit{lo}+\mathit{hi})/2\rfloor$
   \If{$\mathrm{DEC}(r_0+\mathit{mid})$ returns \textsc{feasible}}
@@ -1264,13 +1284,15 @@ monotonicity of Lemma~\ref{lem:monotone} is what makes a binary search correct.
 \end{algorithm}
 
 \begin{proof}
-By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$ with $t_{\min}\in\{0,\dots,2\ell\}$, and by
-Lemma~\ref{lem:monotone} the predicate ``$\mathrm{DEC}(r_0+t)$ holds'' is monotone in $t$. Algorithm
-\ref{alg:opt} therefore maintains the invariant that the least feasible $t$ lies in
-$[\mathit{lo},\mathit{hi}]$, halves the interval at each step, and returns $t_{\min}$ after
-$O(\log\ell)$ calls to the decision procedure of Theorem~\ref{thm:fpt}; the logarithmic factor is
-absorbed by \eqref{eq:fpt-l}. The initial test of line~1 is what distinguishes ``no feasible order up
-to $Q$'' from a finite answer.
+By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$, and by \eqref{eq:range} and the same
+proposition $t_{\min}$ lies in $[\max(0,q_0-r_0),\,\min(Q-r_0,\,n_0-p-r_0,\,2\ell)]$; that is the
+initial interval of Algorithm~\ref{alg:opt}, so the search is confined before it starts. By
+Lemma~\ref{lem:monotone} the predicate ``$\mathrm{DEC}(r_0+t)$ holds'' is monotone in $t$, so the
+algorithm maintains the invariant that the least feasible $t$ lies in $[\mathit{lo},\mathit{hi}]$,
+halves the interval at each step, and returns $t_{\min}$ after $O(\log\ell)$ calls to the decision
+procedure of Theorem~\ref{thm:fpt}, the logarithmic factor being absorbed by \eqref{eq:fpt-l}. The
+test at the head is what distinguishes ``no feasible order up to $Q$'' from a finite answer, and it
+is correct because the predicate is upward closed.
 \end{proof}
 
 \begin{cor}[$\mathrm{FIND}$, arithmetic model]\label{cor:find}
@@ -2025,8 +2047,13 @@ Write $M=[N\ AN]$ and, for the accepted $L$, $H=LN$, $H_A=LAN$.
 answer is finite; the search interval is $[0,\min(4,2\ell)]=[0,4]$. The call at $t=2$, that is at
 order $4$, is the certificate above and accepts. The call at $t=0$, that is at $L=L_0$, rejects: for
 $L_0$ we have $\operatorname{rank}[L_0;CA;C]=6$ but $\operatorname{rank}[L_0A;L_0;CA;C]=7$, so
-\eqref{eq:5a} fails. The call at $t=1$, at order $3$, is not evaluated here. The search therefore
-narrows the minimum order to $\{3,4\}$, and in particular the value $5$ is excluded.
+\eqref{eq:5a} fails. The call at $t=1$, at order $3$, is not evaluated here. What the two evaluated calls
+establish is the interval
+\begin{equation*}
+3\le q_{\min}\le4 :
+\end{equation*}
+$q_{\min}$ is a single number, and these two calls already exclude the value $5$ reported in
+\cite[Sec.~VII]{fer26b}; the call at $t=1$ would decide which of $3$ and $4$ it is.
 
 \emph{FIND.} For the accepted $L$ the subspace $W=\operatorname{row}[H\ H_A]$ is four-dimensional and
 $W_0=\operatorname{row}[H_0\ H_{A,0}]$ is two-dimensional, so $t=\dim(W/W_0)=2$; moreover $W_0\subseteq
