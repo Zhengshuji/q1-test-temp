@@ -773,12 +773,17 @@ Thus \eqref{eq:5b} is equivalent to
 \end{proof}
 
 \paragraph*{Cauchy--Binet compression}\label{sec:cb}
-Define
+Work in the coordinates of Remark~\ref{rem:YS}, in which the first $\ell$ vectors are a basis of
+$S=\operatorname{row}(AN)$ and the remaining $k-\ell$ ones span a complement. For a feasible $W$ the
+two projections coincide and lie in $S$ (Lemma~\ref{lem:struct}), so every row of $H=LN$ and of
+$H_A=LAN$ belongs to $S$; hence in these coordinates the last $k-\ell$ columns of $P(\lambda)=\lambda
+H-H_A$ vanish, and a nonzero minor uses only the $\ell$ columns of $S$. Accordingly define
 \[
 K(\lambda,\mu)=\sum_{|J|=\omega}
 \det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right),
 \]
-where $J\subseteq[k]$. For each fixed column set $J$, the Cauchy--Binet identity
+where $J\subseteq[\ell]$; only balanced column sets matter, since a column set meeting the
+complement of $S$ gives a zero determinant. For each fixed column set $J$, the Cauchy--Binet identity
 \cite[Ch.~0]{hj13} applied
 to the $\omega\times q$ matrix $P(\lambda)_{:,J}^{\mathsf T}$ and the
 $q\times\omega$ matrix $P(\mu)_{:,J}$ gives
@@ -790,7 +795,7 @@ f_{I,J}(\lambda)f_{I,J}(\mu),
 where $f_{I,J}$ is the minor on rows $I$ and columns $J$. Summing over $J$,
 \[
 K(\lambda,\mu)=\sum_{\substack{I\subseteq[q]\\ |I|=\omega}}
-\sum_{\substack{J\subseteq[k]\\ |J|=\omega}}
+\sum_{\substack{J\subseteq[\ell]\\ |J|=\omega}}
 f_{I,J}(\lambda)f_{I,J}(\mu),
 \]
 the Gram kernel of \textbf{all} maximal minors of $P$.
@@ -1058,13 +1063,18 @@ is the parameter $\ell=\operatorname{rank}(AN)$, which by \eqref{eq:ell} does no
 \EndIf
 \State $N\gets$ basis of $\ker[C;CA]$;\quad $M\gets[N\ AN]$;\quad
 $S\gets\operatorname{row}(AN)$;\quad $\ell\gets\operatorname{rank}(AN)$
-\State $W_0\gets\operatorname{row}(L_0M)$;\quad $s_0\gets\dim W_0$;\quad
-$m'\gets\dim(\mathcal T\cap(S\times S))-s_0$
-\If{$m'=0$}
-  \State \Return \textsc{feasible} if $W_0=0$, else \textsc{infeasible}
-  \Statex \quad \textup{(the $\omega=0$ branch: $W=0$ is feasible iff $W_0=0$)}
+\State $W_0\gets\operatorname{row}(L_0M)$;\quad
+$\mathcal V\gets\mathcal T\cap(S\times S)$
+\If{$W_0\not\subseteq\mathcal V$}
+  \State \Return \textsc{infeasible}
+  \Statex \quad \textup{(necessary: every feasible $W$ satisfies $W_0\subseteq W\subseteq S\times S$)}
 \EndIf
-\For{$t=0$ \textbf{to} $2\ell$}
+\If{$W_0=0$}
+  \State \Return \textsc{feasible}
+  \Statex \quad \textup{(the $\omega=0$ branch: $W=0$ is realized by $R=0$)}
+\EndIf
+\State $s_0\gets\dim W_0$;\quad $m'\gets\dim\mathcal V-s_0$
+\For{$t=0$ \textbf{to} $\min(r,2\ell)$}
   \For{each chart of $\mathrm{Gr}(t,m')$ with chart coordinates $Y\in\mathbb R^{t\times(m'-t)}$}
     \State $H(Y)\gets$ first block of $Z(Y)$;\quad $G(Y)\gets$ second block
     \For{$\omega=1$ \textbf{to} $\ell$}
@@ -1094,11 +1104,33 @@ free observer rows. For $r=0$ the bound sharpens to $\operatorname{poly}(\mathca
 \end{thm}
 
 \begin{proof}
-The case $r=0$ is Proposition~\ref{prop:zero}. For $r\ge1$, let $t=\dim(W/W_0)$ and
-$\omega=\dim\pi_1(W)$. Lemma~\ref{lem:sandwich} says that a feasible free block exists if and
-only if some feasible $W$ satisfies $\dim(W/W_0)\le r$, and Lemma~\ref{lem:monotone} shows that
-the bound $r$ can be saturated, so it is enough to range $t$ over $0,\dots,\min(r,2\ell)$ and to
-test each $t$ once.
+The case $r=0$ is Proposition~\ref{prop:zero}. For $r\ge1$ the argument has six steps.
+
+\emph{(i) Reduction to a subspace.} By Lemma~\ref{lem:sandwich} a feasible free block exists if and
+only if some feasible $W$ satisfies $W_0\subseteq W\subseteq\mathcal T$ and
+$\dim(W/W_0)\le r$, and by Lemma~\ref{lem:monotone} the bound $r$ can be saturated; it is therefore
+enough to range $t=\dim(W/W_0)$ over $0,\dots,\min(r,2\ell)$ and to test each $t$ once.
+
+\emph{(ii) The inclusion test is necessary.} If $\pi_1(W)=\pi_2(W)=U\subseteq S$
+(Lemma~\ref{lem:struct}), then $W\subseteq U\times U\subseteq S\times S$, and $W\subseteq\mathcal T$
+by Lemma~\ref{lem:sandwich}; hence $W_0\subseteq W\subseteq\mathcal V=\mathcal T\cap(S\times S)$.
+The test at the head of the algorithm therefore rejects no feasible instance, and it is what makes
+$m'=\dim\mathcal V-s_0$ a nonnegative number.
+
+\emph{(iii) The bound $\omega\le\ell$ and $t\le2\ell$.} Since $U\subseteq S$ we have
+$\omega=\dim U\le\ell$, and by Lemma~\ref{lem:struct} $\dim W\le2\omega\le2\ell$, so
+$t\le2\ell$.
+
+\emph{(iv) The charts exhaust the candidates.} Every $W$ with
+$W_0\subseteq W\subseteq\mathcal V$ maps to a subspace $W/W_0$ of $\mathcal V/W_0$ of dimension
+$t$, hence lies in one of the charts of $\mathrm{Gr}(t,m')$ that the algorithm enumerates.
+
+\emph{(v) The formula characterizes the two conditions.} Within a chart, $\Psi_{t,\omega}$ is
+satisfiable exactly when the row space of $Z(Y)$ satisfies \eqref{eq:5a} with
+$\operatorname{rank}H=\omega$ and \eqref{eq:5b}, by Lemma~\ref{lem:compression} and
+Lemma~\ref{lem:window}.
+
+\emph{(vi) Conclusion.} The algorithm accepts if and only if a feasible observer exists.
 
 Fix $t$. By Lemma~\ref{lem:struct} and Remark~\ref{rem:YS} a feasible $W$ of quotient dimension
 $t$ is a point of the Grassmannian $\mathrm{Gr}(t,m')$ with $m'\le2\ell-s_0$, written in the chart
@@ -1181,8 +1213,12 @@ $\mathrm{FIND}$ in the arithmetic model and leave its bit complexity open
 
 \subsection{The bit model and the coefficient bound}\label{sec:bitsize}
 
-We use the standard bit model: the input has rational entries of total bit
-length $\mathcal L$, and $n,p,q\le n\le\mathcal L$. Renegar's Part II bit bound
+We use the standard bit model: the input has rational entries of total bit length $\mathcal L$,
+and $n,p,q\le\mathcal L$. Since only the row space of $C$ enters both conditions, we replace $C$ by
+a rational basis of its row space when it has more than $n$ rows; this preserves $\operatorname{row}C$
+and $\operatorname{row}[C;CA]$, hence $K_0$ and \eqref{eq:5a}--\eqref{eq:5b}, costs
+$\operatorname{poly}(\mathcal L)$ bit operations, and leaves an output matrix with at most $n$ rows.
+We therefore assume $p\le n$ in what follows. Renegar's Part II bit bound
 \cite{ren92} has the form
 \begin{equation}\label{eq:rengar}
 B(\log B)(\log\log B)(sD)^{O(N)},
@@ -1204,9 +1240,10 @@ $j\le2\ell$ have bit length $f(\ell)\operatorname{poly}(\mathcal L)$.
 \end{lem}
 
 \begin{proof}
-Let $m=n^2+pn+r_0n$ be the number of rational input entries. Multiplying by the
-product of their denominators turns the input into an integer matrix
-$A_{\rm in}$ all of whose entries are bounded by $B_0$ in absolute value, where
+Let $m=n^2+pn+r_0n$ be the number of rational input entries. With $p\le n$ and $r_0\le q\le n$ this
+is $m\le3n^2=O(n^2)$, and $m\le\mathcal L$ because each entry has bit length at least one. Multiplying
+by the product of their denominators turns the input into an integer matrix $A_{\rm in}$ all of whose
+entries are bounded by $B_0$ in absolute value, where
 \begin{equation*}
 m\le3n^2=O(n^2),\qquad B_0=2^{O(m\mathcal L)}=2^{O(n^2\mathcal L)} .
 \end{equation*}
@@ -1266,35 +1303,14 @@ sum of $T$ terms of bit length $b$ has bit length $b+\log T$, hence
 which is $f(\ell)\operatorname{poly}(\mathcal L)$.
 \end{proof}
 
-It remains to count the cost of Algorithm~\ref{alg:fpt} at fixed $\ell$. In the
-coordinates of $S$, the matrices $H$ and $G$ have $\ell$ columns and
-$\nu\le2\omega\le2\ell$ rows, so the Gram matrices are of size at most $2\ell$;
-their elementary symmetric functions are evaluated by determinant expansion in
-$(2\ell)^{O(j)}=f(\ell)$ operations. The matrix
-$Z^{\mathsf T}Z$ is computed from the Cauchy--Binet kernel $K(\lambda,\mu)$: the
-sum has at most $\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an
-$\omega\times\omega$ determinant, and all coefficients are rational of bit length
-$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ by Lemma~\ref{lem:coeff}.
-The preprocessing therefore costs
-$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ bit operations. The
-real-feasibility problem itself has
-\begin{equation*}
-\begin{gathered}
-N=\kappa_{\rm obs}+2\omega=f(\kappa_{\rm obs})\ \text{ variables},\\
-s\le2\omega+O(1)=f(\kappa_{\rm obs})\ \text{ equations},
-\end{gathered}
-\end{equation*}
-degree $D\le\kappa_{\rm obs}+1$, and coefficient bit length
-$B=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$, all as in
-\eqref{eq:nvar}; by \eqref{eq:rengar},
-\begin{equation*}
-B(\log B)(\log\log B)(sD)^{O(N)}
-=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)
-\end{equation*}
-bit operations. The cases $k=0$ and $\omega=0$ are direct, and $r=0$ is decided
-separately by Proposition~\ref{prop:zero}; all degenerate cases are collected in
-Section~\ref{sec:deg}. For fixed $q$ the sharper parameter is $q$ itself, and the
-bound $\mathcal L^{O(q^2)}$ of Section~\ref{sec:fixedq} applies instead.
+It remains to say why the per-chart bound already gives \eqref{eq:fpt-l}: the enumeration of
+$t$, of the charts and of $\omega$ contributes the factors $2\ell+1$, $4^{\ell}$ and $\ell$, all
+absorbed by the exponential; every chart and every $\omega$ costs one call to the decision procedure
+of \eqref{eq:nvar}, and the rational data of each call have bit length
+$f(\ell)\operatorname{poly}(\mathcal L)$ by Lemma~\ref{lem:coeff}. The cases $k=0$ and $\omega=0$
+are treated directly in Section~\ref{sec:deg}, and $r=0$ in Section~\ref{sec:zero}. For fixed $q$
+the sharper parameter is $q$ itself, and the bound $\mathcal L^{O(q^2)}$ of
+Section~\ref{sec:fixedq} applies instead.
 
 \subsection{The zero-free-row case: an exact polynomial-time pencil test}\label{sec:zero}
 
@@ -1533,7 +1549,8 @@ Thus $\Phi$ is a polynomial-time reduction to the existential theory of the real
 \begin{cor}\label{cor:time}
 For every $r\ge0$, the decision time in the bit model satisfies
 \begin{equation*}
-T\le\min\bigl\{\mathcal L^{O(q^2)},\ f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\bigr\}.
+T\le\min\bigl\{\mathcal L^{O(q^2)},\
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\bigr\}.
 \end{equation*}
 \end{cor}
 
@@ -1542,10 +1559,13 @@ The two bounds available are those of Sections~\ref{sec:fixedq} and~\ref{sec:fpt
 \begin{equation*}
 \begin{aligned}
 T&\le\mathcal L^{O(q^2)}\quad(q\ \text{fixed}),\\
-T&\le f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)\quad(\kappa_{\rm obs}\ \text{the parameter}),
+T&\le\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)
+\quad(\ell=\operatorname{rank}(AN)),
 \end{aligned}
 \end{equation*}
-and both algorithms decide the same language, so either may be run and the smaller bound applies. For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by the test of Section~\ref{sec:zero}.
+and both algorithms decide the same language, so either may be run and the smaller bound applies.
+For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by the test of
+Section~\ref{sec:zero}.
 \end{proof}
 
 
