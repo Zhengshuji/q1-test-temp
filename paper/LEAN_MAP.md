@@ -1,73 +1,87 @@
-# Paper → Lean coverage map
+# Paper → Lean coverage map and gap list
 
 ## Project
 
 - WSL source: `/home/zsj/WorkSpace/lean4/Q1Paper`
-- Mirror: `paper/lean/Q1Paper/`
+- Mirror: `paper/lean/Q1Paper/` (this is what the artifact repository publishes)
 - Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `56a0058` (tag v4.35.0)
-- Namespace: `Q1Paper`
-- Build: `lake build Q1Paper` → 9076 jobs, 0 errors
-- Axiom audit: every declaration below passes `#print axioms` with only
-  `propext`, `Classical.choice`, `Quot.sound`
+- Namespace: `Q1Paper` (statements of the current paper) and `Q1Subspace` (the
+  subspace-reduction lemmas, ported from the older `MyProof` tree)
+- Build: `lake build Q1Paper` → **9083 jobs, 0 errors**
+- Axiom audit: 50 declarations, all with only `propext`, `Classical.choice`, `Quot.sound`
 
-Paper item numbers refer to the current `paper/current/q1_parametric_algorithms.tex`.
+Paper item numbers refer to `paper/current/q1_parametric_algorithms.tex`.
 
-## A. Matrix-level statements (the paper's own formulations)
+## Status of the two Lean trees (consolidated)
+
+| Tree | Contents | Status |
+|---|---|---|
+| `paper/lean/Q1Paper/` | the 19 modules below plus the 7 `Q1*` modules ported in this round | **single source**, builds, audited |
+| `~/WorkSpace/lean4/MyProof/` | the older project tree; still carries its own copies of `Q1Compression`, `Q1Subspace`, `Q1RowSpace`, `Q1Pencil`, `Q1Projection`, `Q1RankInclusion`, `Q1Step3` | legacy; kept for its other developments, no longer the source of the `Q1*` files |
+
+The port was mechanical: the seven modules import only `Mathlib` and each other, live in
+`namespace Q1Subspace`, and therefore do not clash with `namespace Q1Paper`.
+
+## A. Formalized at the level of the paper's own statement
 
 | Paper item | Lean declaration | File | Coverage |
 |---|---|---|---|
-| Lemma 1 (rank identity) | `Q1Paper.rank_vstack_add_rank_mul` | `G4RankIdentity.lean` | **literal, matrix form** |
-| Lemma 1, vector form | `Q1Paper.rank_fromRows_add_map` | `G4RankIdentity.lean` | literal: rank = rank P + dim M(ker P) |
-| Lemma 4 (rank consistency) | `Q1Paper.exists_mulVec_eq_iff_rank_gram` | `G5GramRank.lean` | **literal, matrix form** |
+| Lemma 1 (rank identity) | `Q1Paper.rank_vstack_add_rank_mul` | `G4RankIdentity.lean` | literal, matrix form |
+| Lemma 1, vector form | `Q1Paper.rank_fromRows_add_map` | `G4RankIdentity.lean` | literal |
+| Lemma 4 (rank consistency) | `Q1Paper.exists_mulVec_eq_iff_rank_gram` | `G5GramRank.lean` | literal, matrix form |
 | Lemma 4, augmented step | `Q1Paper.rank_augment_eq_iff` | `G5GramRank.lean` | literal |
-| Lemma 4, Gram identity | `Q1Paper.augment_mul_transpose` | `G5GramRank.lean` | literal |
-| Lemma 6 (iv) ⇒ (v) material | `Q1Paper.coeff_mul_apply` | `G3Coeff.lean` | coefficient of a matrix product |
-| Lemma 6 (v) ⇒ (iv) | `Q1Paper.spoly_mul_pencil_eq_one` | `G3Coeff.lean` | literal |
-| Lemma 6 (v) ⇒ (iv), ω = 1 | `Q1Paper.spoly_mul_pencil_zero` | `G3Coeff.lean` | special case |
-| Lemma 6, product expansion | `Q1Paper.spoly_mul_pencil` | `G3Coeff.lean` | literal |
 | Lemma 5 (Bézout, degree bound) | `Q1Paper.exists_bezout_family` | `G2Assembly.lean` | literal |
-| Proposition 13 ($r=0$ construction) | `Q1Paper.exists_leftInverse_linear` | `G3LeftInverse.lean` | literal: $SQ=1$, $\deg S\le 2\omega-2$ |
+| Lemma 6 (v) ⇒ (iv) | `Q1Paper.spoly_mul_pencil_eq_one` | `G3Coeff.lean` | literal |
+| Lemma 6, coefficient extraction | `Q1Paper.coeff_mul_apply` | `G3Coeff.lean` | literal |
+| Proposition 13 ($r=0$ construction) | `Q1Paper.exists_leftInverse_linear` | `G3LeftInverse.lean` | literal: $SQ=1$, $\deg S\le2\omega-2$ |
+| Lemma sandwich / realizability | `Q1Subspace.rowSpan_fromRows_left`, `Q1Subspace.mem_rowSpan_iff_exists_vecMul` | `Q1Subspace.lean` | sandwich and preimage; quotient dimension bound is paper-level |
+| Lemma conditions depend on $W$ | `Q1Subspace.rank_fromRows_eq_rank_iff`, `Q1Subspace.rowSpace_eq`, `Q1Subspace.hasConstantRank_iff_rankIndependent` | `Q1RowSpace.lean`, `Q1Step3.lean`, `Q1Pencil.lean` | row-space form of (5a); the two formulations of constancy of the pencil rank |
+| Remark $Y_S$ (basis change) | — | — | paper-level, deliberately |
 
-## B. Abstract (linear-map level) statements
+## B. Formalized only in abstract (linear-map) form
 
-These are correct but are *not* the paper's matrix statements; they are the abstract cores
-from which the matrix forms in §A are derived.
-
-| Paper item | Lean declaration | File | Coverage |
+| Paper item | Lean declaration | File | Note |
 |---|---|---|---|
-| Lemma 1, abstract core | `Q1Paper.finrank_range_prod` | `RankIdentity.lean` | abstract |
-| Lemma 2 (i), (5a) ⟺ row inclusion | `Q1Paper.ker_compressed_iff` | `Compression.lean` | abstract |
-| Lemma 2 (ii), $H_A=FH$ | `Q1Paper.G_form_iff` | `FixedOrder.lean` | abstract |
-| Lemma 2, pair map | `Q1Paper.pairMap_apply`, `Q1Paper.ker_pairMap` | `Basic.lean` | definition + kernel |
-| Lemma 2, rank–nullity | `Q1Paper.finrank_range_pairMap`, `..._common` | `Basic.lean` | abstract |
-| Lemma 3 (row pairs) | `Q1Paper.mem_freePairSpace_iff`, `Q1Paper.finrank_freePairSpace_add_ker` | `FreeRows.lean` | abstract |
-| Lemma 3 (effective dimension) | `Q1Paper.kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | abstract |
-| Lemma 3 (bounds) | `Q1Paper.finrank_domain_le_freePairSpace`, `freePairDim_le_kappaObs`, `kappaObs_zero` | `FreeRows.lean` | abstract |
-| Lemma 4, range forms | `Q1Paper.exists_solution_iff_mem_range`, `..._span_le_range`, `..._range_eq_sup_span` | `RankConsistency.lean` | abstract |
-| Lemma 6 (v) ⇒ (iv), algebraic | `Q1Paper.natDegree_det_le_sum`, `natDegree_det_le` | `DegreeBounds.lean` | degree of a determinant |
-| Lemma 6, adjugate degree | `Q1Paper.natDegree_adjugate_le` | `DegreeBounds.lean` | literal |
-| Lemma 6, block degree | `Q1Paper.natDegree_adjRowInverse_le` | `G3LeftInverse.lean` | literal |
-| Lemma 6, adjugate identity | `Q1Paper.adjRowInverse_mul` | `G3Adjugate.lean` | literal, any `CommRing` |
-| Lemma 5, two-polynomial case | `Q1Paper.exists_bezout_deg_lt`, `bezout_of_gcd_eq_one` | `BezoutDeg.lean` | literal |
-| Lemma 5, coprimality | `Q1Paper.isCoprime_of_no_common_root` | `BezoutDeg.lean` | literal |
-| Lemma 5, hyperplane avoidance | `Q1Paper.exists_forall_apply_ne_zero` | `HyperplaneAvoid.lean` | literal |
-| Lemma 5, nonzero combination + roots | `Q1Paper.exists_ne_zero_linearCombination`, `exists_ne_zero_with_finite_roots` | `BezoutDeg.lean` | literal |
-| Proposition 7, kernel identity | `Q1Paper.sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | one step only |
+| Lemma 1, abstract core | `Q1Paper.finrank_range_prod` | `RankIdentity.lean` | also `Q1Subspace.finrank_range_prod` (same statement, other namespace) |
+| Lemma 2 (compression criterion) | `Q1Paper.ker_compressed_iff`, `Q1Paper.G_form_iff` | `Compression.lean`, `FixedOrder.lean` | kernel/row-space form; the pencil part is paper-level |
+| Lemma 2, pair map and rank–nullity | `Q1Paper.pairMap_apply`, `ker_pairMap`, `finrank_range_pairMap` | `Basic.lean` | |
+| Lemma 3 (row pairs, dimension) | `Q1Paper.freePairSpace`, `mem_freePairSpace_iff`, `kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | $\kappa_{\rm obs}=rd_0$ |
+| Lemma 4, range forms | `Q1Paper.exists_solution_iff_mem_range` and variants | `RankConsistency.lean` | superseded by the matrix form above |
+| Projections $\pi_1,\pi_2$ | `Q1Subspace.pi1`, `pi2`, `pi1_eq_pi2_of_le_of_finrank_eq` | `Q1Projection.lean` | |
+| Rank inclusion criterion | `Q1Subspace.finrank_sup_eq_iff_le` | `Q1RankInclusion.lean` | |
+| Pencil interface | `Q1Subspace.HasConstantRank`, `SpectralCondition`, `rank_of_spectralCondition` | `Q1Pencil.lean`, `Q1Step3.lean` | $H$ and $H_A$ kept as independent blocks |
+| Lemma 6, degree estimates | `natDegree_det_le_sum`, `natDegree_det_le`, `natDegree_adjugate_le`, `natDegree_adjRowInverse_le` | `DegreeBounds.lean`, `G3LeftInverse.lean` | |
+| Lemma 6, adjugate identity | `adjRowInverse_mul` | `G3Adjugate.lean` | any `CommRing` |
+| Proposition 7, kernel identity | `sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | one step only |
 
-## C. Not formalized (paper-level by decision)
+## C. Not formalized — and why
 
-| Paper item | Why |
-|---|---|
-| Lemma 2 (iii), pencil criterion at matrix level | needs the matrix block bookkeeping; abstract core exists |
-| Lemma 3, matrix form of $\mathcal T$ | abstract dimension count exists |
-| Lemma 6 (i) ⇔ (ii) ⇔ (iii), (iv) ⇒ (v), (v) ⇒ (i) | (iv) ⇒ (v) material is available (`coeff_mul_apply`); the rest is paper-level |
-| Proposition 7 in full (the window certificate) | the statement (the matrix $Z$) is not yet fixed; see `for_expert/91_lean_followup.md` |
-| Cauchy–Binet compression | Mathlib has no Cauchy–Binet; port plan under discussion with the expert |
-| Theorems 1, 2, 3, Corollaries 1, 2 | bit complexity and $\exists\mathbb R$; no Mathlib infrastructure |
+| Paper item | Why it is not formalized | Worth doing? |
+|---|---|---|
+| **Lemma structural bound** $\omega+1\le\dim W\le2\omega$ | upper bound needs the rank of a product of submodules (`Submodule.finrank_prod`-type lemma); lower bound needs the eigenvalue argument over $\mathbb C$ | **yes, highest value**: it is what bounds the chart dimension by $2\ell$ in §VII |
+| **Lemma monotonicity / saturation** | needs invariance of the two conditions under appending a zero row; now within reach because `rank_vstack_add_rank_mul` is available | **yes, cheap** |
+| **Proposition minimum order** $q_{\min}=r_0+t_{\min}$ | depends on the two items above plus the quotient bookkeeping | yes, after those two |
+| Lemma conditions depend on $W$, quantified form | the Lean interface states constancy of the rank for a pencil $zH-H_A$; the paper's form quantifies over all complex $\lambda$ through the complexification | medium |
+| $\ell$-reindexing: $W\subseteq S\times S$, $S=\operatorname{row}(AN)$ | needs a `row(AN)`/column-space API and the inclusion $U\subseteq S$ | medium |
+| Proposition 7 in full (window certificate) | the statement (the matrix $Z$) is not fixed; see `for_expert/91_lean_followup.md`, Ask 2 | blocked on a decision |
+| Cauchy–Binet compression | Mathlib has no Cauchy–Binet; port of an external Lean 4.30 proof under discussion (Ask 1) | blocked |
+| Theorem FPT($\ell$), Corollaries OPT and FIND | bit model, Renegar's bound, BPR sampling points: no Mathlib infrastructure | no, paper-level by design |
+| Remark $Y_S$ | construction detail | no |
 
 ## D. Legacy
 
 `Legacy/B24Phi.lean`, `Legacy/KappaObs.lean` carry declarations (`b24_factor`,
 `b24_factor_unique`, `KappaObs.kappaObs_eq_row_count`) from an earlier paper version. They
-compile and are axiom-clean, but they do not correspond to a statement of the current
-paper; they are kept for traceability only.
+compile and are axiom-clean but do not correspond to a statement of the current paper; they
+are kept for traceability only.
+
+## E. Recommended order for the remaining work
+
+1. **Structural bound, upper half** (`dim W ≤ 2ω`): the load-bearing estimate for §VII.
+2. **Monotonicity and saturation**: small, and it is what turns the threshold problem into a
+   single instance in §II.
+3. **Structural bound, lower half** (`ω+1 ≤ dim W`): eigenvalue argument; needs
+   `IsAlgClosed` and the graph description of $W$ when $\dim W=\omega$.
+4. **Minimum order** (`prop:minorder`): after 1–3.
+5. Everything else is either blocked on the expert (items 3 and 5 of `91_lean_followup.md`)
+   or deliberately paper-level.
