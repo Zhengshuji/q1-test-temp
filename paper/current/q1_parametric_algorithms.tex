@@ -249,30 +249,10 @@ Let $P\in\mathbb C^{m\times n}$ and let $N_P\in\mathbb C^{n\times r}$ be a basis
 \end{lem}
 
 \begin{proof}
-Set $\mathcal R_P=\operatorname{row}P$, $\mathcal R_M=\operatorname{row}M$ and $f(x)=xN_P$. Since $\operatorname{col}N_P=\ker P$,
-\begin{equation*}
-\ker f=\operatorname{Ann}_l(\ker P)=\mathcal R_P,\qquad
-\operatorname{im}\bigl(f|_{\mathcal R_M}\bigr)=\operatorname{row}(MN_P),
-\end{equation*}
-where $\operatorname{Ann}_l(\cdot)$ denotes the left annihilator, and $f|_{\mathcal R_M}$ denotes the restriction of $f$ to $\mathcal R_M$. Rank--nullity applied to $f|_{\mathcal R_M}$ gives
-\begin{equation*}
-\begin{aligned}
-\dim(\mathcal R_P\cap\mathcal R_M)
-&=\dim\ker\bigl(f|_{\mathcal R_M}\bigr)\\
-&=\dim\mathcal R_M-\dim\operatorname{im}\bigl(f|_{\mathcal R_M}\bigr)\\
-&=\operatorname{rank}M-\operatorname{rank}(MN_P),
-\end{aligned}
-\end{equation*}
-and hence
-\begin{equation*}
-\begin{aligned}
-\operatorname{rank}\begin{bmatrix}P\\ M\end{bmatrix}
-&=\dim(\mathcal R_P+\mathcal R_M)\\
-&=\operatorname{rank}P+\operatorname{rank}M-\dim(\mathcal R_P\cap\mathcal R_M)\\
-&=\operatorname{rank}P+\operatorname{rank}(MN_P),
-\end{aligned}
-\end{equation*}
-which is \eqref{eq:rankid}.
+Let $f(x)=xN_P$. Since $\operatorname{col}N_P=\ker P$, the kernel of $f$ is $\operatorname{row}P$,
+and $\operatorname{row}(MN_P)$ is the image of the restriction of $f$ to $\operatorname{row}M$, so
+rank--nullity gives $\operatorname{rank}[P;M]=\operatorname{rank}P+\operatorname{rank}(MN_P)$; this
+is the standard rank identity for a stacked matrix \cite[Ch.~0]{hj13}.
 \end{proof}
 
 \subsection{The compression and the pencil criterion}\label{sec:compression}
@@ -621,45 +601,22 @@ M(X,G)b=c(X,G).
 \end{lem}
 
 \begin{proof}
-	The equation $Mb=c$ is consistent if and only if
-	$c\in\operatorname{im}M$, and
-	\[
-	\operatorname{im}[M\ c]=\operatorname{im}M+\operatorname{span}\{c\},
-	\]
-	hence
-	\[
-	\begin{aligned}
-	c\in\operatorname{im}M
-	&\iff \operatorname{im}[M\ c]=\operatorname{im}M\\
-	&\iff \operatorname{rank}[M\ c]=\operatorname{rank}M .
-	\end{aligned}
-	\]
-	Because $\operatorname{im}\Gamma=\operatorname{im}M$ and
-	$\operatorname{im}\Gamma'=\operatorname{im}[M\ c]$, the last equality
-	is exactly the equality of the two ranks displayed in the statement.
-
-	For a positive semidefinite matrix $\Gamma$,
-	\[
-	e_j(\Gamma)=\sum_{|I|=j}\det\Gamma_{I,I},
-	\]
-	and every principal minor of $\Gamma$ is nonnegative, so
-	\[
-	\begin{aligned}
-	e_j(\Gamma)=0
-	&\iff \text{all } j\times j \text{ principal minors of } \Gamma
-	\text{ vanish}\\
-	&\iff \operatorname{rank}\Gamma<j .
-	\end{aligned}
-	\]
-	Consequently
-	\[
-	e_t(\Gamma)>0\ \wedge\ e_{t+1}(\Gamma)=0
-	\iff \operatorname{rank}\Gamma=t ,
-	\]
-	whereas $e_{t+1}(\Gamma')=0$ forces $\operatorname{rank}\Gamma'\le t$,
-	while $\Gamma'\succeq\Gamma$ gives the reverse inequality. Thus the
-	displayed disjunction is equivalent to
-	$\operatorname{rank}\Gamma=\operatorname{rank}\Gamma'$.
+The equation $Mb=c$ is consistent if and only if $c\in\operatorname{im}M$, which is the classical
+consistency criterion for linear systems, $\operatorname{rank}[M\ c]=\operatorname{rank}M$
+\cite[Ch.~0]{hj13}. Since
+\[
+\begin{gathered}
+\operatorname{im}[M\ c]=\operatorname{im}M+\operatorname{span}\{c\},\qquad
+\operatorname{im}(MM^{\mathsf T})=\operatorname{im}M,\\
+\operatorname{im}(MM^{\mathsf T}+cc^{\mathsf T})=\operatorname{im}[M\ c],
+\end{gathered}
+\]
+the two rank equalities of the statement describe the same condition. For a positive semidefinite
+$\Gamma$ the elementary symmetric functions of its eigenvalues satisfy
+$e_j(\Gamma)>0\iff\operatorname{rank}\Gamma\ge j$ \cite[Ch.~4]{hj13}, so the displayed disjunction
+holds exactly when $t=\operatorname{rank}(MM^{\mathsf T})$, and
+$e_{t+1}(\Gamma')=0$ together with $\Gamma'\succeq\Gamma$ forces
+$\operatorname{rank}(MM^{\mathsf T}+cc^{\mathsf T})=t$.
 \end{proof}
 
 \paragraph*{Spectral reduction}\label{sec:spectral}
@@ -711,8 +668,9 @@ Thus \eqref{eq:5b} is equivalent to
 	\text{that is,}\quad h(\alpha_j)\neq0\quad (j=1,\dots,m).
 	\end{gathered}
 	\]
-	Then $g$ and $h$ have no common root and are therefore coprime, so the
-	two-polynomial B\'ezout identity yields $u,v\in\mathbb R[\lambda]$ with
+	Then $g$ and $h$ have no common root and are therefore coprime, so the two-polynomial
+	B\'ezout identity with degree bounds \cite[Ch.~3]{vzgg13} yields
+	$u,v\in\mathbb R[\lambda]$ with
 	\[
 	\begin{gathered}
 	ug+vh=1,\\
@@ -820,7 +778,8 @@ Define
 K(\lambda,\mu)=\sum_{|J|=\omega}
 \det\left(P(\lambda)_{:,J}^{\mathsf T}P(\mu)_{:,J}\right),
 \]
-where $J\subseteq[k]$. For each fixed column set $J$, Cauchy--Binet applied
+where $J\subseteq[k]$. For each fixed column set $J$, the Cauchy--Binet identity
+\cite[Ch.~0]{hj13} applied
 to the $\omega\times q$ matrix $P(\lambda)_{:,J}^{\mathsf T}$ and the
 $q\times\omega$ matrix $P(\mu)_{:,J}$ gives
 \[
@@ -1292,30 +1251,26 @@ coefficients:
 \end{equation*}
 
 \emph{(iii)} $Z^{\mathsf T}Z$ is a sum of at most
-$\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each a product of two
-coefficients of the $f_i$, and $e_j$ is a sum of at most
-$k^{j}\le\kappa_{\rm obs}^{\kappa_{\rm obs}}$ principal minors. A sum of $T$
-terms of bit length $b$ has bit length $b+\log T$, hence
+$\binom{\ell}{\omega}\le2^{\ell}$ terms, each a product of two coefficients of
+the $f_i$, and the elementary symmetric functions of the $2\ell\times2\ell$ Gram
+matrices are sums of at most $(2\ell)^{j}\le(2\ell)^{2\ell}$ principal minors. A
+sum of $T$ terms of bit length $b$ has bit length $b+\log T$, hence
 \begin{equation*}
 \begin{aligned}
 \operatorname{bits}(Z^{\mathsf T}Z)_{ij}
-&\le2\operatorname{poly}(n,\mathcal L)+\kappa_{\rm obs},\\
-\operatorname{bits}e_j(G_H),\ \operatorname{bits}e_j(G_S)
-&\le\operatorname{poly}(n,\mathcal L)+\kappa_{\rm obs}\log\kappa_{\rm obs},
+&\le2\operatorname{poly}(n,\mathcal L)+\ell,\\
+\operatorname{bits}\sigma_j(G_H),\ \operatorname{bits}\sigma_j(G_S)
+&\le\operatorname{poly}(n,\mathcal L)+2\ell\log(2\ell),
 \end{aligned}
 \end{equation*}
-which is $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$.
+which is $f(\ell)\operatorname{poly}(\mathcal L)$.
 \end{proof}
 
-It remains to count the cost of Algorithm~\ref{alg:fpt} at fixed
-$\kappa_{\rm obs}$. Assume $r\ge1$, so that
-\begin{equation*}
-k\le d_0\le\kappa_{\rm obs},\qquad j\le\omega+1\le\kappa_{\rm obs}+1,
-\end{equation*}
-the two inequalities being elementary rank-nullity bounds. The Gram matrices
-$G_H$ and $G_S$ are $k\times k$, hence of size at most
-$\kappa_{\rm obs}$, and their elementary symmetric polynomials are evaluated by
-determinant expansion in $k^{O(j)}=f(\kappa_{\rm obs})$ operations. The matrix
+It remains to count the cost of Algorithm~\ref{alg:fpt} at fixed $\ell$. In the
+coordinates of $S$, the matrices $H$ and $G$ have $\ell$ columns and
+$\nu\le2\omega\le2\ell$ rows, so the Gram matrices are of size at most $2\ell$;
+their elementary symmetric functions are evaluated by determinant expansion in
+$(2\ell)^{O(j)}=f(\ell)$ operations. The matrix
 $Z^{\mathsf T}Z$ is computed from the Cauchy--Binet kernel $K(\lambda,\mu)$: the
 sum has at most $\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ terms, each an
 $\omega\times\omega$ determinant, and all coefficients are rational of bit length
@@ -1374,28 +1329,14 @@ S_{2\omega-2}X&=0 .
 \end{lem}
 
 \begin{proof}
-\emph{(i)$\Leftrightarrow$(ii).} Since $Q$ is $q\times\omega$,
-\begin{equation*}
-\operatorname{rank}Q(\lambda)<\omega
-\iff f_I(\lambda)=0\ \text{ for every } I\subseteq[q],\ |I|=\omega,
-\end{equation*}
-so a rank drop occurs exactly when all maximal minors vanish at the same point.
+\emph{(i)$\Leftrightarrow$(ii).} Since $Q(\lambda)$ is $q\times\omega$, its rank drops below
+$\omega$ exactly when every $\omega\times\omega$ minor vanishes at that point, which is the
+classical rank--minor criterion \cite[Ch.~0]{hj13}.
 
-\emph{(ii)$\Leftrightarrow$(iii).} The minors have rational coefficients and
-$\mathbb C$ is algebraically closed. A nonconstant gcd $g$ has a root
-$\alpha\in\mathbb C$, and $g\mid f_I$ gives $f_I(\alpha)=0$ for all $I$;
-conversely, if $f_I(\alpha)=0$ for all $I$, the minimal polynomial
-$m_\alpha\in\mathbb Q[\lambda]$ of $\alpha$ divides every $f_I$ and hence
-divides the gcd. Thus
-\begin{equation*}
-\begin{aligned}
-\gcd_I f_I\ \text{nonconstant}
-&\Longrightarrow\exists\alpha\in\mathbb C:\ f_I(\alpha)=0\ \ \forall I\\
-&\Longrightarrow m_\alpha\mid\gcd_I f_I ,
-\end{aligned}
-\end{equation*}
-with each implication reversible, and the clause that the minors do not all
-vanish excludes the zero gcd.
+\emph{(ii)$\Leftrightarrow$(iii).} The maximal minors have rational coefficients and are not all
+zero. Over the algebraically closed field $\mathbb C[\lambda]$, a common root of the minors is a
+root of their gcd, and a nonconstant gcd has a root; hence the minors have no common root exactly
+when their gcd is a nonzero constant \cite[Ch.~IV]{lan02}.
 
 \emph{(iii)$\Rightarrow$(iv).} This is the adjugate/B\'ezout construction of
 Appendix~\ref{app:encoding}. For each $\omega$-element row set
@@ -1761,7 +1702,8 @@ Q(\lambda)=\begin{bmatrix}\lambda\\ \lambda\end{bmatrix},\qquad
 \end{equation*}
 shows.
 
-By the univariate Quillen--Suslin/B\'ezout argument, $Q$ has rank $\omega$ at every $\lambda$ iff its maximal minors generate the unit ideal in $\mathbb C[\lambda]$, equivalently iff there is a polynomial left inverse,
+By the Quillen--Suslin/B\'ezout criterion for polynomial matrices over a principal ideal
+domain \cite{fab90,lan02}, $Q$ has rank $\omega$ at every $\lambda$ iff its maximal minors generate the unit ideal in $\mathbb C[\lambda]$, equivalently iff there is a polynomial left inverse,
 \begin{equation*}
 \begin{aligned}
 &\operatorname{rank}Q(\lambda)=\omega\ \text{ for all }\lambda\\
@@ -1854,40 +1796,42 @@ the number of equations is polynomial, and the degree of the left inverse is $2\
 \bibitem{dar25} M. Darouach, J. A. Fernando. On functional observability and functional observer design. \emph{Automatica}, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
 \bibitem{fer26a} J. A. Fernando. A minimum-order functional observer beyond the Darouach and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
 \bibitem{fer26b} J. A. Fernando. Complete characterization of minimum-order functional observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
-\bibitem{ren92} J. Renegar. On the computational complexity and geometry of the first-order theory of the reals. Part II: The general decision problem. \emph{J. Symbolic Comput.} 13(3):301--327, 1992, doi: 10.1016/S0747-7171(10)80004-5.
-\bibitem{bee88} Th. Beelen, P. Van Dooren. An improved algorithm for the computation of Kronecker's canonical form of a singular pencil. \emph{Linear Algebra Appl.} 105:9--65, 1988.
-\bibitem{fab90} J.-P. Fabiano, D. C. Struppa. Degree bounds for polynomial matrix left inverses. \emph{J. Approx. Theory Appl.}, 1990.
-\bibitem{emi99} I. Z. Emiris, B. Mourrain. Matrices in elimination theory. \emph{J. Symbolic Comput.} 28(1--2):3--44, 1999, doi: 10.1006/jsco.1998.0266.
-\bibitem{nof23} V. Noferini, P. Van Dooren. On the stability of polynomial eigenvalue problems. \emph{Linear Algebra Appl.} 658, 2023.
-\bibitem{dey21} P. Dey, N. Balachandran, D. Chatterjee. Complexity of
-  constrained sensor placement problems for optimal observability.
-  \emph{Automatica}, vol. 131, Art. no. 109758, 2021,
-  doi: 10.1016/j.automatica.2021.109758.
 \bibitem{zha25} Y. Zhang, T. Fernando, M. Darouach. Functional
   observability, structural functional observability, and optimal sensor
   placement. \emph{IEEE Trans. Automat. Control}, vol. 70, no. 3,
   pp. 1592--1607, 2025, doi: 10.1109/TAC.2024.3462558.
   (arXiv:2307.08923.)
+\bibitem{dey21} P. Dey, N. Balachandran, D. Chatterjee. Complexity of
+  constrained sensor placement problems for optimal observability.
+  \emph{Automatica}, vol. 131, Art. no. 109758, 2021,
+  doi: 10.1016/j.automatica.2021.109758.
 \bibitem{lof26} J. L\"{o}fberg. Static output-feedback stabilization is
   NP-hard. arXiv:2609.16886, 2026 (preprint).
-%   TODO: no journal or conference version is recorded in the source notes.
-\bibitem{liu26} Z. Liu. Computational complexity of static output feedback
-  stabilization. arXiv:2610.00390, 2026 (preprint).
 %   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{bar26} G. Barkai, I. Shames. On the NP-hardness of unconstrained
   static output feedback stabilization. arXiv:2609.38728, 2026 (preprint).
 %   TODO: no journal or conference version is recorded in the source notes.
+\bibitem{liu26} Z. Liu. Computational complexity of static output feedback
+  stabilization. arXiv:2610.00390, 2026 (preprint).
+%   TODO: no journal or conference version is recorded in the source notes.
 \bibitem{maj26} A. Majumdar. Affine rank minimization is
   $\exists\mathbb{R}$ complete. arXiv:2602.14037, 2026 (preprint).
 %   TODO: no journal or conference version is recorded in the source notes.
-\bibitem{dod08} M. Dodig. Matrix pencils completion problems.
-  \emph{Linear Algebra Appl.}, vol. 428, pp. 259--304, 2008.
-%   TODO: issue number and DOI are not recorded in the source notes.
+\bibitem{hj13} R. A. Horn, C. R. Johnson. \emph{Matrix Analysis}. 2nd ed.
+Cambridge University Press, 2013.
+\bibitem{vzgg13} J. von zur Gathen, J. Gerhard. \emph{Modern Computer Algebra}.
+3rd ed. Cambridge University Press, 2013.
+\bibitem{emi99} I. Z. Emiris, B. Mourrain. Matrices in elimination theory. \emph{J. Symbolic Comput.} 28(1--2):3--44, 1999, doi: 10.1006/jsco.1998.0266.
 \bibitem{bpr06} S. Basu, R. Pollack, M.-F. Roy. \emph{Algorithms in Real
   Algebraic Geometry}, 2nd ed. Berlin, Germany: Springer, 2006,
   Algorithms and Computation in Mathematics, vol. 10.
 %   TODO: the DOI was not recorded in the source notes; the edition and
 %   series volume should be checked against the publisher's record.
+\bibitem{ren92} J. Renegar. On the computational complexity and geometry of the first-order theory of the reals. Part II: The general decision problem. \emph{J. Symbolic Comput.} 13(3):301--327, 1992, doi: 10.1016/S0747-7171(10)80004-5.
+\bibitem{fab90} J.-P. Fabiano, D. C. Struppa. Degree bounds for polynomial matrix left inverses. \emph{J. Approx. Theory Appl.}, 1990.
+\bibitem{bee88} Th. Beelen, P. Van Dooren. An improved algorithm for the computation of Kronecker's canonical form of a singular pencil. \emph{Linear Algebra Appl.} 105:9--65, 1988.
+\bibitem{lan02} S. Lang. \emph{Algebra}. Revised 3rd ed.
+Graduate Texts in Mathematics 211, Springer, 2002.
 \end{thebibliography}
 
 \end{document}
