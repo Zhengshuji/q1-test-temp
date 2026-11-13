@@ -225,4 +225,25 @@ $K=\ker[C;L_0]$ 内。无约束版由 Kronecker 形多项式可解；受约束�
 - 技术：频率分离（带通变换）+ Rouché 根计数 + 增益有界/modulus margin；
 - 用途：spurious witness 的界、全频条件的根计数、近似离散选择；不能替代 ARM(3)/SOF 完全性。
 - 已写入 `docs/07` §10.7、`REFERENCES` 第 23 条。
+## 2026-11-13 — 谱条件下界是否已有文献
 
+**问题**：论文新命题 `prop:lowerbound`
+（$q_{\min}\ge r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)$，
+由 (5b) 在 $\lambda=0$ 与结构界 $\omega+1\le\dim W$ 导出）是否已在文献中出现。
+
+**查询**：
+- `functional observer minimum order lower bound rank condition`
+- `functional observability indices minimum order functional observer lower bound`
+- `Darouach functional observer minimal order necessary condition rank`
+
+**命中**：只命中本地已有的两篇（arXiv:2609.33615、arXiv:2609.37992）及相关综述；
+没有独立来源给出由**谱条件**导出的阶下界。
+
+**结论**：文献中的下界是 $q_0=\sum_j\eta_j$，由**代数条件 (A)** 的上下夹逼得到
+（fer26a F.3.2 的上下界论证；fer26b 写 $\nu_{\min}\ge q_0$）。
+没有文献对照过由 (5b) 导出的下界。本命题按"本文框架的推论"陈述，
+注明与 $q_0$ 独立、取大者，未声称新颖性。
+
+**本地相关**：`proof/lower_bound/README.md` 有一条旧框架下的下界
+（$q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$，记号 $\rho,c_0,\mathcal J$），
+与本文命题对象不同，当前论文未引用；若日后要统一，需先做记号对照。
