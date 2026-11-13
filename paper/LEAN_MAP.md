@@ -36,6 +36,7 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Lemma 6, coefficient extraction | `Q1Paper.coeff_mul_apply` | `G3Coeff.lean` | literal |
 | Proposition 13 ($r=0$ construction) | `Q1Paper.exists_leftInverse_linear` | `G3LeftInverse.lean` | literal: $SQ=1$, $\deg S\le2\omega-2$ |
 | Lemma sandwich / realizability | `Q1Subspace.rowSpan_fromRows_left`, `Q1Subspace.mem_rowSpan_iff_exists_vecMul` | `Q1Subspace.lean` | sandwich and preimage; quotient dimension bound is paper-level |
+| Lemma structural bound, **upper half** $\dim W\le2\omega$ | `Q1Subspace.finrank_le_two_mul_of_pi1_eq_pi2` (via `finrank_le_pi1_add_pi2`) | `Q1Projection.lean` | literal; the lower half $\omega+1\le\dim W$ is still paper-level |
 | Lemma conditions depend on $W$ | `Q1Subspace.rank_fromRows_eq_rank_iff`, `Q1Subspace.rowSpace_eq`, `Q1Subspace.hasConstantRank_iff_rankIndependent` | `Q1RowSpace.lean`, `Q1Step3.lean`, `Q1Pencil.lean` | row-space form of (5a); the two formulations of constancy of the pencil rank |
 | Remark $Y_S$ (basis change) | — | — | paper-level, deliberately |
 
@@ -55,6 +56,21 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Lemma 6, degree estimates | `natDegree_det_le_sum`, `natDegree_det_le`, `natDegree_adjugate_le`, `natDegree_adjRowInverse_le` | `DegreeBounds.lean`, `G3LeftInverse.lean` | |
 | Lemma 6, adjugate identity | `adjRowInverse_mul` | `G3Adjugate.lean` | any `CommRing` |
 | Proposition 7, kernel identity | `sum_sq_eq_zero_iff` | `SpectralCertificate.lean` | one step only |
+
+## B′. Where a proof is replaced by a Mathlib citation
+
+Following the paper's own move to cite classical facts instead of proving them, the Lean side
+does the same where Mathlib already has the lemma: the proof becomes a one-line appeal to a
+Mathlib theorem rather than a bespoke argument.
+
+| Declaration | Now proved by |
+|---|---|
+| `Q1Paper.exists_solution_iff_mem_range` | `LinearMap.mem_range` |
+| `Q1Paper.exists_solution_iff_span_le_range` | `Submodule.span_singleton_le_iff_mem` + the above |
+| `Q1Paper.exists_solution_iff_range_eq_sup_span` | `sup_eq_left` + the above |
+| `Q1Paper.mem_freePairSpace_iff` | definitional (`Iff.rfl`) |
+| `Q1Subspace.mem_pi1`, `mem_pi2` | `Submodule.mem_map` |
+| `Q1Subspace.finrank_le_pi1_add_pi2` | `Submodule.finrank_mono`, `Submodule.prodEquiv`, `Module.finrank_prod` |
 
 ## C. Not formalized — and why
 

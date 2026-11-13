@@ -33,19 +33,11 @@ def pi2 (W : Submodule K (F × G)) : Submodule K G :=
 
 theorem mem_pi1 {W : Submodule K (F × G)} {x : F} :
     x ∈ pi1 W ↔ ∃ y : G, (x, y) ∈ W := by
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    exact ⟨p.2, hp⟩
-  · rintro ⟨y, hy⟩
-    exact ⟨(x, y), hy, rfl⟩
+  simp [pi1, Submodule.mem_map]
 
 theorem mem_pi2 {W : Submodule K (F × G)} {y : G} :
     y ∈ pi2 W ↔ ∃ x : F, (x, y) ∈ W := by
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    exact ⟨p.1, hp⟩
-  · rintro ⟨x, hx⟩
-    exact ⟨(x, y), hx, rfl⟩
+  simp [pi2, Submodule.mem_map]
 
 /-- Two submodules of the same dimension, one contained in the other, are equal. -/
 theorem eq_of_le_of_finrank_eq {U₁ U₂ : Submodule K F} [FiniteDimensional K F]
@@ -58,5 +50,33 @@ theorem pi1_eq_pi2_of_le_of_finrank_eq {W : Submodule K (F × F)} [FiniteDimensi
     (hle : pi2 W ≤ pi1 W) (hdim : finrank K ↥(pi2 W) = finrank K ↥(pi1 W)) :
     pi1 W = pi2 W :=
   eq_of_le_of_finrank_eq hle hdim
+
+
+/-- The dimension of a subspace of a product is at most the sum of the dimensions
+of its two projections: `W` embeds into `pi1 W × pi2 W`
+(`Submodule.prodEquiv`). -/
+theorem finrank_le_pi1_add_pi2 [FiniteDimensional K F] (W : Submodule K (F × F)) :
+    finrank K ↥W ≤ finrank K ↥(pi1 W) + finrank K ↥(pi2 W) := by
+  have hle : W ≤ (pi1 W).prod (pi2 W) := by
+    rintro ⟨x, y⟩ hxy
+    exact ⟨mem_pi1.mpr ⟨y, hxy⟩, mem_pi2.mpr ⟨x, hxy⟩⟩
+  have hprod : finrank K ↥((pi1 W).prod (pi2 W))
+      = finrank K ↥(pi1 W) + finrank K ↥(pi2 W) := by
+    rw [← Module.finrank_prod]
+    exact LinearEquiv.finrank_eq (Submodule.prodEquiv (pi1 W) (pi2 W))
+  calc finrank K ↥W
+      ≤ finrank K ↥((pi1 W).prod (pi2 W)) := Submodule.finrank_mono hle
+    _ = finrank K ↥(pi1 W) + finrank K ↥(pi2 W) := hprod
+
+/-- **Structural bound, upper half.** If the two projections of `W` coincide, then
+`dim W ≤ 2 ω` with `ω` the common dimension. This is the half of
+`ω + 1 ≤ dim W ≤ 2 ω` that the chart count of the algorithm uses. -/
+theorem finrank_le_two_mul_of_pi1_eq_pi2 [FiniteDimensional K F]
+    (W : Submodule K (F × F)) (h : pi1 W = pi2 W) :
+    finrank K ↥W ≤ 2 * finrank K ↥(pi1 W) := by
+  have hb := finrank_le_pi1_add_pi2 W
+  rw [h] at hb
+  calc finrank K ↥W ≤ finrank K ↥(pi2 W) + finrank K ↥(pi2 W) := hb
+    _ = 2 * finrank K ↥(pi1 W) := by rw [h]; ring
 
 end Q1Subspace

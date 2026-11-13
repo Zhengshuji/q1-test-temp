@@ -71,3 +71,5 @@ import Q1Paper.FPT
 #print axioms Q1Subspace.hasConstantRank_iff_rankIndependent
 #print axioms Q1Subspace.rowSpace_eq
 #print axioms KappaObs.kappaObs_eq_row_count
+#print axioms Q1Subspace.finrank_le_pi1_add_pi2
+#print axioms Q1Subspace.finrank_le_two_mul_of_pi1_eq_pi2
