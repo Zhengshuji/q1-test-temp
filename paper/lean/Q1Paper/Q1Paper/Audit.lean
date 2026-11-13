@@ -10,6 +10,7 @@ import Q1Paper.G3Coeff
 import Q1Paper.G5GramRank
 import Q1Paper.Q1Compression
 import Q1Paper.Q1Subspace
+import Q1Paper.Monotone
 import Q1Paper.Q1RowSpace
 import Q1Paper.Q1Projection
 import Q1Paper.Q1Pencil
@@ -73,3 +74,5 @@ import Q1Paper.FPT
 #print axioms KappaObs.kappaObs_eq_row_count
 #print axioms Q1Subspace.finrank_le_pi1_add_pi2
 #print axioms Q1Subspace.finrank_le_two_mul_of_pi1_eq_pi2
+#print axioms Q1Paper.rank_fromRows_zero
+#print axioms Q1Paper.rowSpan_fromRows_zero

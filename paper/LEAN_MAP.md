@@ -8,8 +8,8 @@
 - Namespace: `Q1Paper` (statements of the current paper), `Q1Subspace` (the
   subspace-reduction lemmas, ported from the older `MyProof` tree) and `KappaObs` (the
   abstract core of $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$)
-- Build: `lake build Q1Paper` → **9080 jobs, 0 errors**
-- Axiom audit: 48 declarations, all with only `propext`, `Classical.choice`, `Quot.sound`
+- Build: `lake build Q1Paper` → **9081 jobs, 0 errors**
+- Axiom audit: 52 declarations, all with only `propext`, `Classical.choice`, `Quot.sound`
 
 Paper item numbers refer to `paper/current/q1_parametric_algorithms.tex`.
 
@@ -36,6 +36,7 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Lemma 6, coefficient extraction | `Q1Paper.coeff_mul_apply` | `G3Coeff.lean` | literal |
 | Proposition 13 ($r=0$ construction) | `Q1Paper.exists_leftInverse_linear` | `G3LeftInverse.lean` | literal: $SQ=1$, $\deg S\le2\omega-2$ |
 | Lemma sandwich / realizability | `Q1Subspace.rowSpan_fromRows_left`, `Q1Subspace.mem_rowSpan_iff_exists_vecMul` | `Q1Subspace.lean` | sandwich and preimage; quotient dimension bound is paper-level |
+| Lemma monotonicity: adjoining a zero free row | `Q1Paper.rank_fromRows_zero` (via `rowSpan_fromRows_zero`) | `Monotone.lean` | rank-theoretic ingredient; the block bookkeeping through `Matrix.fromRows` is not done |
 | Lemma structural bound, **upper half** $\dim W\le2\omega$ | `Q1Subspace.finrank_le_two_mul_of_pi1_eq_pi2` (via `finrank_le_pi1_add_pi2`) | `Q1Projection.lean` | literal; the lower half $\omega+1\le\dim W$ is still paper-level |
 | Lemma conditions depend on $W$ | `Q1Subspace.rank_fromRows_eq_rank_iff`, `Q1Subspace.rowSpace_eq`, `Q1Subspace.hasConstantRank_iff_rankIndependent` | `Q1RowSpace.lean`, `Q1Step3.lean`, `Q1Pencil.lean` | row-space form of (5a); the two formulations of constancy of the pencil rank |
 | Remark $Y_S$ (basis change) | — | — | paper-level, deliberately |
@@ -77,7 +78,7 @@ Mathlib theorem rather than a bespoke argument.
 | Paper item | Why it is not formalized | Worth doing? |
 |---|---|---|
 | **Lemma structural bound** $\omega+1\le\dim W\le2\omega$ | upper bound needs the rank of a product of submodules (`Submodule.finrank_prod`-type lemma); lower bound needs the eigenvalue argument over $\mathbb C$ | **yes, highest value**: it is what bounds the chart dimension by $2\ell$ in §VII |
-| **Lemma monotonicity / saturation** | needs invariance of the two conditions under appending a zero row; now within reach because `rank_vstack_add_rank_mul` is available | **yes, cheap** |
+| **Lemma monotonicity / saturation** | the rank invariance under appending a zero row is done (`rank_fromRows_zero`); what remains is carrying the two block equations through `Matrix.fromRows` (a `fromRows`-multiplication lemma and the double-block stacking) | **partly done** |
 | **Proposition minimum order** $q_{\min}=r_0+t_{\min}$ | depends on the two items above plus the quotient bookkeeping | yes, after those two |
 | Lemma conditions depend on $W$, quantified form | the Lean interface states constancy of the rank for a pencil $zH-H_A$; the paper's form quantifies over all complex $\lambda$ through the complexification | medium |
 | $\ell$-reindexing: $W\subseteq S\times S$, $S=\operatorname{row}(AN)$ | needs a `row(AN)`/column-space API and the inclusion $U\subseteq S$ | medium |
