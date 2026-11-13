@@ -149,6 +149,12 @@ two conditions are a row-space inclusion and the constant rank of a pencil.
 the complexity bound. It is an invariant of the system and the fixed rows alone: it does not
 involve the number $r$ of free rows, whereas the chart parameterization of \cite{fer26b}
 carries $(n-p-q)(q-r)$ parameters per chart for fixed order $q$.
+\item A lower bound on the minimum order that comes from the spectral condition rather than
+from the algebraic one: $\operatorname{rank}[U_0;V_0]\le\omega\le s_0+t-1$ with $U_0=\operatorname{row}(L_0N)$
+and $V_0=\operatorname{row}(L_0AN)$, hence
+$q_{\min}\ge r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)$. It is computed in polynomial time,
+it is independent of the algebraic bound $q_0$ of \cite{fer26a,fer26b}, and on the instance of
+Appendix~\ref{app:example} it is strictly stronger.
 \item A finite algebraic certificate for the spectral condition, and its compression by
 Cauchy--Binet to a matrix of size controlled by $\ell$; no enumeration of maximal minors is
 required.
@@ -602,6 +608,13 @@ hence $t\ge\operatorname{rank}[U_0;V_0]-s_0+1$ and
 q_{\min}\ \ge\ r_0+\max\bigl(0,\ \operatorname{rank}[U_0;V_0]-s_0+1\bigr).
 \end{equation}
 \end{prop}
+
+Proposition~\ref{prop:lowerbound} is the spectral counterpart of the algebraic bound of
+\cite{fer26a,fer26b}. That bound, $q_0=\sum_j\eta_j$, limits the orders at which \eqref{eq:5a} can
+hold; \eqref{eq:lb} limits the orders at which \eqref{eq:5b} can hold, since it uses only the
+condition at $\lambda=0$ and the structural bound. The two are independent, both are computed in
+polynomial time, and the larger one applies; on the instance of Appendix~\ref{app:example} the bound
+below gives $4$ while $q_0=3$.
 
 \begin{proof}
 Since $W\supseteq W_0$ the projections satisfy $\pi_1(W)\supseteq\pi_1(W_0)=U_0$ and
