@@ -23,7 +23,7 @@ Paper item numbers refer to `paper/current/q1_parametric_algorithms.tex`.
 The port was mechanical: the seven modules import only `Mathlib` and each other, live in
 `namespace Q1Subspace`, and therefore do not clash with `namespace Q1Paper`.
 
-## A. Formalized at the level of the paper's own statement
+## A. Literal: formalized at the level of the paper's own statement
 
 | Paper item | Lean declaration | File | Coverage |
 |---|---|---|---|
@@ -40,7 +40,7 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Lemma conditions depend on $W$ | `Q1Subspace.rank_fromRows_eq_rank_iff`, `Q1Subspace.rowSpace_eq`, `Q1Subspace.hasConstantRank_iff_rankIndependent` | `Q1RowSpace.lean`, `Q1Step3.lean`, `Q1Pencil.lean` | row-space form of (5a); the two formulations of constancy of the pencil rank |
 | Remark $Y_S$ (basis change) | — | — | paper-level, deliberately |
 
-## B. Formalized only in abstract (linear-map) form
+## B. Abstract core: formalized only in linear-map form
 
 | Paper item | Lean declaration | File | Note |
 |---|---|---|---|

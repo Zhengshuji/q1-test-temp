@@ -1648,7 +1648,15 @@ practical applicability for large values.
 The results rest on three kinds of evidence, and the accompanying artifact records which statement rests on which.
 
 \begin{enumerate}
-\item \emph{Lean~4 with Mathlib.} The compression identity, the compression criterion, the space of attainable row pairs, the rank-consistency criterion, the B\'ezout core of the certificate, the degree-bounded B\'ezout lemma, the hyperplane-avoidance step of its argument, the rectangular left inverse built from the adjugate together with its degree bound, the determinant and adjugate degree estimates, and the implication from the coefficient system \eqref{eq:R0} to a polynomial left inverse, the matrix-product coefficient identity, and the matrix forms of the rank identity and of the rank-consistency criterion are formalized, and every declaration is checked by the kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\item \emph{Lean~4 with Mathlib.} The statements marked \emph{literal} in
+Table~\ref{tab:evidence} are formalized as stated, including the rank identity
+\eqref{eq:rankid}, the rank-consistency criterion, the degree-bounded B\'ezout lemma, the
+rectangular left inverse with its degree bound, and the sandwich and structural estimates of
+Section~\ref{sec:subspace}; those marked \emph{abstract core} are formalized at the level of
+linear maps and submodules, with the translation to matrices left to the paper; the single
+\emph{ingredient} is one step of the proof of the certificate. Every declaration is checked by the
+kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}).
 \item \emph{Paper-level proofs.} The Cauchy--Binet compression of the certificate, the coefficient-size estimates and the existential-real encoding.
 \item \emph{Exact rational arithmetic.} The identities on which the constructions rest are re-checked, both on randomly generated instances and on the constructed families; this excludes arithmetic slips but does not replace the proofs.
 \end{enumerate}
@@ -1657,31 +1665,42 @@ The Lean development and the exact-arithmetic scripts form the accompanying arti
 
 \begin{table*}[!t]
 \centering
-\caption{Where each statement of the paper is verified.}\label{tab:evidence}
+\caption{Where each statement of the paper is verified. \emph{Literal}: the Lean statement is the
+statement of the paper. \emph{Abstract core}: the Lean statement is the linear-map or submodule
+version, and the translation to matrices is paper-level. \emph{Ingredient}: one step of the proof,
+not the statement. Statements not listed are paper-level throughout.}
+\label{tab:evidence}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
-Statement & Evidence & Formal name \\
+Statement & Lean evidence & Formal name \\
 \midrule
-Rank identity (Lemma~\ref{lem:rankid}), \eqref{eq:rankid} & Lean core, matrix form &
+Rank identity (Lemma~\ref{lem:rankid}), \eqref{eq:rankid} & literal &
 \texttt{rank\_vstack\_add\_rank\_mul} \\
-Compression criterion (Lemma~\ref{lem:compression}) & Lean core & \texttt{ker\_compressed\_iff} \\
-Space of row pairs (Lemma~\ref{lem:attainable}) & Lean core & \texttt{freePairSpace},
+Compression criterion (Lemma~\ref{lem:compression}) & abstract core &
+\texttt{ker\_compressed\_iff} \\
+Space of row pairs (Lemma~\ref{lem:attainable}) & abstract core & \texttt{freePairSpace},
 \texttt{kappaObs\_eq\_mul\_freePairSpace} \\
-Rank consistency (Lemma~\ref{lem:rankcons}) & Lean core, matrix form &
+Sandwich and realizability (Lemma~\ref{lem:sandwich}) & literal &
+\texttt{rowSpan\_fromRows\_left}, \texttt{mem\_rowSpan\_iff\_exists\_vecMul} \\
+Conditions depend on $W$ (Lemma~\ref{lem:W-conditions}) & abstract core &
+\texttt{rank\_fromRows\_eq\_rank\_iff}, \texttt{rowSpace\_eq} \\
+Structural bound, upper half (Lemma~\ref{lem:struct}) & literal &
+\texttt{finrank\_le\_two\_mul\_of\_pi1\_eq\_pi2} \\
+Rank consistency (Lemma~\ref{lem:rankcons}) & literal &
 \texttt{exists\_mulVec\_eq\_iff\_rank\_gram} \\
-B\'ezout with degree bound (Lemma~\ref{lem:bezout}) & Lean core & \texttt{exists\_bezout\_family} \\
-Rectangular left inverse (Proposition~\ref{prop:zero}) & Lean core &
+B\'ezout with degree bound (Lemma~\ref{lem:bezout}) & literal & \texttt{exists\_bezout\_family} \\
+Rectangular left inverse (Proposition~\ref{prop:zero}) & literal &
 \texttt{exists\_leftInverse\_linear} \\
-Gram certificate, kernel identity (Proposition~\ref{prop:gram}) & Lean core &
+Gram certificate, kernel identity (Proposition~\ref{prop:gram}) & ingredient &
 \texttt{sum\_sq\_zero\_iff} \\
-Coefficient system \eqref{eq:R0} $\Rightarrow$ left inverse & Lean core &
+Coefficient system \eqref{eq:R0} $\Rightarrow$ left inverse & literal (one direction) &
 \texttt{spoly\_mul\_pencil\_eq\_one} \\
-Matrix-product coefficients & Lean core & \texttt{coeff\_mul\_apply} \\
-Degree bounds $\deg\det$, $\deg\operatorname{adj}$ & Lean core &
+Matrix-product coefficients & literal & \texttt{coeff\_mul\_apply} \\
+Degree bounds $\deg\det$, $\deg\operatorname{adj}$ & literal &
 \texttt{natDegree\_det\_le}, \texttt{natDegree\_adjugate\_le} \\
-Zero-free-row test (Section~\ref{sec:zero}) & proof, exact check & --- \\
-Encoding (Theorem~\ref{thm:existsr}) & proof, witness check & --- \\
+Zero-free-row test (Section~\ref{sec:zero}) & paper-level & --- \\
+Encoding (Theorem~\ref{thm:existsr}) & paper-level & --- \\
 \bottomrule
 \end{tabular}
 \end{table*}
