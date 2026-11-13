@@ -6,7 +6,7 @@ range of the pair map, and its dimension is the rank of [N; AN].
 -/
 
 import Q1Paper.Basic
-import Q1Paper.Legacy.KappaObs
+import Q1Paper.KappaObs
 
 set_option linter.unusedSectionVars false
 

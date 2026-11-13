@@ -5,10 +5,11 @@
 - WSL source: `/home/zsj/WorkSpace/lean4/Q1Paper`
 - Mirror: `paper/lean/Q1Paper/` (this is what the artifact repository publishes)
 - Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `56a0058` (tag v4.35.0)
-- Namespace: `Q1Paper` (statements of the current paper) and `Q1Subspace` (the
-  subspace-reduction lemmas, ported from the older `MyProof` tree)
-- Build: `lake build Q1Paper` → **9083 jobs, 0 errors**
-- Axiom audit: 50 declarations, all with only `propext`, `Classical.choice`, `Quot.sound`
+- Namespace: `Q1Paper` (statements of the current paper), `Q1Subspace` (the
+  subspace-reduction lemmas, ported from the older `MyProof` tree) and `KappaObs` (the
+  abstract core of $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$)
+- Build: `lake build Q1Paper` → **9080 jobs, 0 errors**
+- Axiom audit: 48 declarations, all with only `propext`, `Classical.choice`, `Quot.sound`
 
 Paper item numbers refer to `paper/current/q1_parametric_algorithms.tex`.
 
@@ -46,6 +47,7 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Lemma 2 (compression criterion) | `Q1Paper.ker_compressed_iff`, `Q1Paper.G_form_iff` | `Compression.lean`, `FixedOrder.lean` | kernel/row-space form; the pencil part is paper-level |
 | Lemma 2, pair map and rank–nullity | `Q1Paper.pairMap_apply`, `ker_pairMap`, `finrank_range_pairMap` | `Basic.lean` | |
 | Lemma 3 (row pairs, dimension) | `Q1Paper.freePairSpace`, `mem_freePairSpace_iff`, `kappaObs_eq_mul_freePairSpace` | `FreeRows.lean` | $\kappa_{\rm obs}=rd_0$ |
+| $\kappa_{\rm obs}$ core | `KappaObs.pairMap`, `ker_pairMap`, `kappaObs`, `kappaObs_eq_row_count` | `KappaObs.lean` | rank–nullity for the pair map |
 | Lemma 4, range forms | `Q1Paper.exists_solution_iff_mem_range` and variants | `RankConsistency.lean` | superseded by the matrix form above |
 | Projections $\pi_1,\pi_2$ | `Q1Subspace.pi1`, `pi2`, `pi1_eq_pi2_of_le_of_finrank_eq` | `Q1Projection.lean` | |
 | Rank inclusion criterion | `Q1Subspace.finrank_sup_eq_iff_le` | `Q1RankInclusion.lean` | |
@@ -68,12 +70,19 @@ The port was mechanical: the seven modules import only `Mathlib` and each other,
 | Theorem FPT($\ell$), Corollaries OPT and FIND | bit model, Renegar's bound, BPR sampling points: no Mathlib infrastructure | no, paper-level by design |
 | Remark $Y_S$ | construction detail | no |
 
-## D. Legacy
+## D. What is deliberately not in this tree
 
-`Legacy/B24Phi.lean`, `Legacy/KappaObs.lean` carry declarations (`b24_factor`,
-`b24_factor_unique`, `KappaObs.kappaObs_eq_row_count`) from an earlier paper version. They
-compile and are axiom-clean but do not correspond to a statement of the current paper; they
-are kept for traceability only.
+`Q1Paper` holds only what the current paper uses. Two earlier bodies of work live elsewhere and
+are **not** mirrored here:
+
+| Content | Where it lives | Why it is out |
+|---|---|---|
+| B.24 (the partial operator $\Phi$ and the quotient-map universal property: `b24_factor`, `b24_factor_unique`, `b24_no_full_row_rank`) | `~/WorkSpace/lean4/MyProof/MyProof/B24Phi.lean`, registered in `tools/lean/STATEMENT_MAP.md` | it belongs to the project's earlier claim numbering (B.*) and no statement of the current paper uses it |
+| The remaining B.* and A* modules of the older tree | `~/WorkSpace/lean4/MyProof/` | other developments |
+
+The $\kappa_{\rm obs}$ module was the one legacy file that *is* used by the paper (through
+`FreeRows.lean`), so it was promoted from `Legacy/` to a top-level module `KappaObs.lean`
+instead of being removed.
 
 ## E. Recommended order for the remaining work
 

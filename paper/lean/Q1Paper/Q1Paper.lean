@@ -16,10 +16,10 @@ import Q1Paper.G3Coeff
 import Q1Paper.DegreeBounds
 import Q1Paper.G4RankIdentity
 import Q1Paper.G5GramRank
+import Q1Paper.KappaObs
 import Q1Paper.Compression
 import Q1Paper.FreeRows
 import Q1Paper.RankConsistency
 import Q1Paper.SpectralCertificate
 import Q1Paper.FixedOrder
 import Q1Paper.FPT
-import Q1Paper.Legacy
