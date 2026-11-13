@@ -1182,8 +1182,6 @@ satisfiable exactly when the row space of $Z(Y)$ satisfies \eqref{eq:5a} with
 $\operatorname{rank}H=\omega$ and \eqref{eq:5b}, by Lemma~\ref{lem:compression} and
 Lemma~\ref{lem:window}.
 
-\emph{(vi) Conclusion.} The algorithm accepts if and only if a feasible observer exists.
-
 Fix $t$. By Lemma~\ref{lem:struct} and Remark~\ref{rem:YS} a feasible $W$ of quotient dimension
 $t$ is a point of the Grassmannian $\mathrm{Gr}(t,m')$ with $m'\le2\ell-s_0$, written in the chart
 coordinates $Y\in\mathbb R^{t\times(m'-t)}$ as the row space of $Z(Y)=[E_0;[I_t\mid Y]E_Q]$, which
@@ -1216,6 +1214,10 @@ T\le B(\log B)(\log\log B)(sD)^{O(N)}\\
 \end{equation*}
 and multiplying by the chart count \eqref{eq:charts} absorbs $\exp(O(\ell))$ into the same
 exponential. The total is \eqref{eq:fpt-l}.
+
+\emph{(vi) Conclusion.} By (iv) every feasible $W$ is reached, and by (v) the formula accepts exactly
+those $W$ that satisfy the two conditions, so the algorithm accepts if and only if a feasible observer
+exists.
 \end{proof}
 
 \begin{cor}\label{cor:arith}
@@ -1230,12 +1232,39 @@ $\mathrm{OPT}$ is decidable in $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorna
 bit operations.
 \end{cor}
 
+Algorithm~\ref{alg:opt} makes the search explicit: $\mathrm{DEC}$ is used as a subroutine, and the
+monotonicity of Lemma~\ref{lem:monotone} is what makes a binary search correct.
+
+\begin{algorithm}[!t]
+\caption{Minimum order $\mathrm{OPT}$, with $\mathrm{DEC}$ as a subroutine}
+\label{alg:opt}
+\begin{algorithmic}[1]
+\Require $A,C,L_0,Q$; \ $\ell=\operatorname{rank}(AN)$; \ $r_0=\operatorname{rows}(L_0)$.
+\Ensure $q_{\min}$, or $+\infty$ if no order up to $Q$ is feasible.
+\If{$\mathrm{DEC}(Q)$ returns \textsc{infeasible}}
+  \State \Return $+\infty$
+\EndIf
+\State $\mathit{lo}\gets 0$;\quad $\mathit{hi}\gets\min(Q-r_0,\,2\ell)$
+\While{$\mathit{lo}<\mathit{hi}$}
+  \State $\mathit{mid}\gets\lfloor(\mathit{lo}+\mathit{hi})/2\rfloor$
+  \If{$\mathrm{DEC}(r_0+\mathit{mid})$ returns \textsc{feasible}}
+    \State $\mathit{hi}\gets\mathit{mid}$
+  \Else
+    \State $\mathit{lo}\gets\mathit{mid}+1$
+  \EndIf
+\EndWhile
+\State \Return $r_0+\mathit{lo}$
+\end{algorithmic}
+\end{algorithm}
+
 \begin{proof}
-By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$ with $t_{\min}\in\{0,\dots,2\ell\}$, and
-by Lemma~\ref{lem:monotone} the predicate ``there is a feasible $W$ with
-$\dim(W/W_0)\le t$'' is monotone in $t$. Binary search on $t$ therefore locates $t_{\min}$ with
-$O(\log\ell)$ calls to the decision procedure of Theorem~\ref{thm:fpt}, which is absorbed by
-\eqref{eq:fpt-l}.
+By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$ with $t_{\min}\in\{0,\dots,2\ell\}$, and by
+Lemma~\ref{lem:monotone} the predicate ``$\mathrm{DEC}(r_0+t)$ holds'' is monotone in $t$. Algorithm
+\ref{alg:opt} therefore maintains the invariant that the least feasible $t$ lies in
+$[\mathit{lo},\mathit{hi}]$, halves the interval at each step, and returns $t_{\min}$ after
+$O(\log\ell)$ calls to the decision procedure of Theorem~\ref{thm:fpt}; the logarithmic factor is
+absorbed by \eqref{eq:fpt-l}. The initial test of line~1 is what distinguishes ``no feasible order up
+to $Q$'' from a finite answer.
 \end{proof}
 
 \begin{cor}[$\mathrm{FIND}$, arithmetic model]\label{cor:find}
@@ -1244,14 +1273,31 @@ $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ arithmeti
 exact real algebraic numbers whose number and degree are $f(\ell)$.
 \end{cor}
 
-\begin{proof}
-By the sampling-point bound of \cite{bpr06} (Chapter~13), a nonempty real algebraic set defined by
+Procedure~\ref{proc:find} states the construction; step~1 is the only step that is not elementary,
+and it is a citation rather than a description.
+
+\paragraph*{Procedure FIND (arithmetic model)}\label{proc:find}
+\begin{enumerate}
+\item Solve the system $\Psi_{t,\omega}$ of Section~\ref{sec:fpt} by the sampling-point algorithm of
+\cite[Ch.~13]{bpr06}, for the least $t$ accepted by $\mathrm{DEC}$ and for some $\omega$ that
+succeeds. This returns $Y$ and $x$ as exact real algebraic numbers, with the arithmetic bound of
+\cite[Ch.~13]{bpr06}. We neither describe that algorithm nor bound its bit cost
+(Remark~\ref{rem:find-bit}).
+\item Form $W=\operatorname{row}Z(Y)$, choose a basis $w_1,\dots,w_t$ of $W/W_0$, and solve the
+rational linear systems $u_iM=w_i$ for $i=1,\dots,t$; this costs $\operatorname{poly}(\mathcal L)$ by
+Lemma~\ref{lem:rationalbasis}.
+\item Return $R=[u_1;\dots;u_t;0]$ padded with $Q-r_0-t$ zero rows.
+\end{enumerate}
+
+\begin{proof}[Proof of Corollary~\ref{cor:find}]
+Step~1 is the sampling-point bound of \cite[Ch.~13]{bpr06}: a nonempty real algebraic set defined by
 $s$ polynomials in $N$ variables of degree at most $D$ and coefficient bit length $B$ has a sample
-point whose coordinates are algebraic numbers of degree $D^{O(N)}$ and whose isolating intervals
-have bit length $B D^{O(N)}$; with \eqref{eq:nvar} this is $f(\ell)\operatorname{poly}(\mathcal
-L)$ arithmetic operations and $f(\ell)\operatorname{poly}(\mathcal L)$ output bits. The point $W$
-is then turned into $R$ by Lemma~\ref{lem:sandwich}: take preimages of a basis of $W/W_0$ under
-$u\mapsto uM$.
+point whose coordinates are algebraic numbers of degree $D^{O(N)}$ with isolating intervals of bit
+length $B D^{O(N)}$; with \eqref{eq:nvar} this is $f(\ell)\operatorname{poly}(\mathcal L)$ arithmetic
+operations and $f(\ell)\operatorname{poly}(\mathcal L)$ output bits. Steps~2 and~3 are
+Lemma~\ref{lem:sandwich}: a basis of $W/W_0$ lifts to free rows by solving $uM=w$, and padding with
+zero rows realizes $W$ with exactly $t$ free rows. Since $W$ satisfies the two conditions
+(Lemma~\ref{lem:W-conditions}), the resulting $L=[L_0;R]$ does too, and its order is $r_0+t$.
 \end{proof}
 
 \begin{remark}[What is not claimed]\label{rem:find-bit}
@@ -1960,8 +2006,16 @@ quantifies over the chart coordinates and the certificate jointly---which is why
 branch. Nothing else in this paper depends on the discrepancy: the characterization of
 \cite{fer26b} is used only for the existence of a nullspace matrix, and the witness supplies one.
 
+In the terms of Section~\ref{sec:optfind}, the search of Algorithm~\ref{alg:opt} runs over
+$t\in\{0,1,\dots,\min(r,2\ell)\}=\{0,1,2\}$ for $Q=6$, and the accepted value $t=2$ bounds its answer
+from above: $q_{\min}\le4$. The matrix $R$ displayed above is the output of Procedure~\ref{proc:find}:
+its two rows are the solutions $u_iM=w_i$ of step~2 for a basis of $W/W_0$ of the accepted subspace,
+padded as in step~3; only step~1 of that procedure is not exercised here, because a witness $W$ was
+found directly rather than by solving the algebraic system.
+
 We do not claim $q_{\min}=4$ for this instance: that would require $\mathrm{DEC}(3)$ to return
-infeasible, which we have not checked.
+infeasible, which we have not checked. What the computation does show is that the value $5$ reported
+in \cite[Sec.~VII]{fer26b} cannot be $q_{\min}$, since $q_{\min}\le4$.
 
 \begin{thebibliography}{99}
 \bibitem{fer10} J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. \emph{IEEE Trans. Automat. Control} 55(5):1268--1273, 2010.
