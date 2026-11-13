@@ -545,8 +545,8 @@ $Y_S$ have bit length $\operatorname{poly}(\mathcal L)$.
 This section derives the finite certificate for the spectral condition
 \eqref{eq:5b} in three steps: a pivot factorization of the rank-$\omega$
 block, a rank-consistency test for the linear system that the factorization
-leaves, and a compression of that test to a Gram matrix whose size is the
-parameter $\kappa_{\rm obs}$.
+leaves, and a compression of that test to a Gram matrix whose size is
+governed by the parameter $\ell$ of \eqref{eq:ell}.
 
 \subsection{Rank factorization and consistency}\label{sec:consistency}
 
@@ -830,8 +830,8 @@ the Gram kernel of \textbf{all} maximal minors of $P$.
 Three consequences are used below.
 \begin{enumerate}[label=(\roman*)]
 	\item\label{item:cost} \emph{Cost.} Computing $K$ needs only
-	$\binom{k}{\omega}\le2^{\kappa_{\rm obs}}$ determinants of order
-	$\omega$, one per column set $J$; the
+	$\binom{\ell}{\omega}\le2^{\ell}$ determinants of order $\omega$, one per
+	column set $J$ of the $\ell$-dimensional space $S$ of \eqref{eq:ell}; the
 	$\binom q\omega\binom k\omega$ individual minors are never enumerated,
 	and no hidden enumeration replaces them.
 	\item\label{item:coef} \emph{Coefficient identity.} Writing $S_{a,b}$
@@ -1071,14 +1071,16 @@ and contains the $r_0$ rows of $L_0$.
 
 \section{The fixed-parameter algorithm}\label{sec:fpt}
 
-The decision procedure underlying Theorem~\ref{thm:fpt} is
-Algorithm~\ref{alg:fpt}. It quantifies over the $\kappa_{\rm obs}$ free-row
-coordinates of \eqref{eq:kappa} and over the certificate of
-Lemma~\ref{lem:window}; the only non-polynomial factor is the number
-$\kappa_{\rm obs}$ of those coordinates.
+By Proposition~\ref{prop:minorder} a feasible observer is a subspace $W$ with
+$W_0\subseteq W\subseteq\mathcal T$, $\dim(W/W_0)\le r$, and the two conditions of
+Lemma~\ref{lem:W-conditions}. Lemma~\ref{lem:struct} confines the feasible $W$ to
+$\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, and Remark~\ref{rem:YS} puts every object in
+$\mathbb R^\ell$. The algorithm therefore quantifies over a chart of a Grassmannian of dimension
+at most $2\ell$ and over the $2\omega$ certificate variables, and the only non-polynomial factor
+is the parameter $\ell=\operatorname{rank}(AN)$, which by \eqref{eq:ell} does not involve $r$.
 
 \begin{algorithm}[!t]
-\caption{Deciding $\mathrm{DEC}(q)$ in time $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$}
+\caption{Deciding $\mathrm{DEC}(q)$ in time $f(\ell)\operatorname{poly}(\mathcal L)$}
 \label{alg:fpt}
 \begin{algorithmic}[1]
 \Require $A,C,L_0,q$ as above; $r=q-r_0$.
@@ -1086,20 +1088,29 @@ $\kappa_{\rm obs}$ of those coordinates.
 \If{$r=0$}
   \State \Return the exact test of Proposition~\ref{prop:zero} on $L=L_0$
 \EndIf
-\State $N\gets$ basis of $\ker[C;CA]$;\quad $d_0\gets\operatorname{rank}[N\ AN]$;\quad
-$\kappa_{\rm obs}\gets rd_0$
-\State choose a rational basis $T$ of $\mathcal T=\operatorname{row}[N\ AN]$
-\State introduce $t\in\mathbb R^{\kappa_{\rm obs}}$, the coordinates of the $r$ free rows in $T$
-\State $H(t)\gets[L_0;R(t)]N$ and $H_A(t)\gets[L_0;R(t)]AN$
-\For{$\omega=0$ \textbf{to} $\min(q,k)$}
-  \State form $\Psi_\omega(t,x)$ with
-  \Statex \quad (i) $e_\omega(G_H)>0$ and $e_{\omega+1}(G_S)=0$, where
-           $G_H=H^{\mathsf T}H$ and $G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A$;
-  \Statex \quad (ii) $Z^{\mathsf T}Zx=e_0$, with $Z^{\mathsf T}Z$ computed from the kernel
-           $K(\lambda,\mu)$ by Cauchy--Binet (Lemma~\ref{lem:window}).
-  \If{$\Psi_\omega$ is real-feasible}
-    \State \Return \textsc{feasible}
-  \EndIf
+\State $N\gets$ basis of $\ker[C;CA]$;\quad $M\gets[N\ AN]$;\quad
+$S\gets\operatorname{row}(AN)$;\quad $\ell\gets\operatorname{rank}(AN)$
+\State $W_0\gets\operatorname{row}(L_0M)$;\quad $s_0\gets\dim W_0$;\quad
+$m'\gets\dim(\mathcal T\cap(S\times S))-s_0$
+\If{$m'=0$}
+  \State \Return \textsc{feasible} if $W_0=0$, else \textsc{infeasible}
+  \Statex \quad \textup{(the $\omega=0$ branch: $W=0$ is feasible iff $W_0=0$)}
+\EndIf
+\For{$t=0$ \textbf{to} $2\ell$}
+  \For{each chart of $\mathrm{Gr}(t,m')$ with chart coordinates $Y\in\mathbb R^{t\times(m'-t)}$}
+    \State $H(Y)\gets$ first block of $Z(Y)$;\quad $G(Y)\gets$ second block
+    \For{$\omega=1$ \textbf{to} $\ell$}
+      \State form $\Psi_{t,\omega}(Y,x)$ with
+      \Statex \quad (i) $\sigma_\omega(HH^{\mathsf T})>0$ and
+               $\sigma_{\omega+1}\bigl([H;G][H;G]^{\mathsf T}\bigr)=0$;
+      \Statex \quad (ii) $B(Y)^{\mathsf T}B(Y)x=\mathbf e_1$, with $B^{\mathsf T}B$ computed
+               from the kernel $K(\lambda,\mu)$ by Cauchy--Binet (Lemma~\ref{lem:window}) over the
+               $\ell$ columns of $S$.
+      \If{$\Psi_{t,\omega}$ is real-feasible}
+        \State \Return \textsc{feasible}
+      \EndIf
+    \EndFor
+  \EndFor
 \EndFor
 \State \Return \textsc{infeasible}
 \end{algorithmic}
@@ -1107,83 +1118,98 @@ $\kappa_{\rm obs}\gets rd_0$
 
 \begin{thm}\label{thm:fpt}
 For rational input and every $r\ge0$, $\mathrm{DEC}$ is decidable in
-$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$ bit operations, where
-$\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]=r d_0$ is the effective dimension
-of \eqref{eq:kappa} and $r$ is the number of free observer rows. For $r=0$ the
-bound sharpens to $\operatorname{poly}(\mathcal L)$.
+\begin{equation}\label{eq:fpt-l}
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)
+\end{equation}
+bit operations, where $\ell=\operatorname{rank}(AN)\le k$ does not depend on the number $r$ of
+free observer rows. For $r=0$ the bound sharpens to $\operatorname{poly}(\mathcal L)$.
 \end{thm}
 
 \begin{proof}
-The two cases are separated, because the free-row parametrization degenerates
-at $r=0$.
+The case $r=0$ is Proposition~\ref{prop:zero}. For $r\ge1$, let $t=\dim(W/W_0)$ and
+$\omega=\dim\pi_1(W)$. Lemma~\ref{lem:sandwich} says that a feasible free block exists if and
+only if some feasible $W$ satisfies $\dim(W/W_0)\le r$, and Lemma~\ref{lem:monotone} shows that
+the bound $r$ can be saturated, so it is enough to range $t$ over $0,\dots,\min(r,2\ell)$ and to
+test each $t$ once.
 
-\emph{Case $r=0$.} There are no free rows, hence $L=L_0$ is fixed and
-$\kappa_{\rm obs}=0$, and Proposition~\ref{prop:zero} decides \eqref{eq:5a} and
-\eqref{eq:5b} for this single $L$ in $\operatorname{poly}(n,\mathcal L)$ bit
-operations.
-
-\emph{Case $r\ge1$.} The $r$ free rows are parametrized by the
-$\kappa_{\rm obs}$ real coordinates $t$ of \eqref{eq:kappa}. For each
-$\omega=0,\dots,\min(q,k)$, form
-\begin{equation*}
-H(t)=[L_0;R(t)]N,\qquad H_A(t)=[L_0;R(t)]AN,
-\end{equation*}
-and impose
-\begin{equation*}
-\begin{gathered}
-G_H=H^{\mathsf T}H,\qquad G_S=H^{\mathsf T}H+H_A^{\mathsf T}H_A,\\
-e_\omega(G_H)>0,\qquad e_{\omega+1}(G_S)=0,
-\end{gathered}
-\end{equation*}
-together with the $2\omega$-variable certificate
-\begin{equation*}
-Z^{\mathsf T}Zx=e_0,\qquad x\in\mathbb R^{2\omega},
-\end{equation*}
-of Lemma~\ref{lem:window}, where $Z$ is built from the maximal minors of
-$P(\lambda)=\lambda H(t)-H_A(t)$ and $Z^{\mathsf T}Z$ is computed from
-$K(\lambda,\mu)$ by Cauchy--Binet. At $\omega=0$ the branch is the one of
-Section~\ref{sec:deg}: there $H=0$, \eqref{eq:5b} reads $H_A=0$, and
-Lemma~\ref{lem:window} is not applied.
-
-If a feasible $L=[L_0;R]$ exists, let $t$ be the coordinates of its free rows;
-then $H=LN$ and $H_A=LAN$, the Gram conditions encode \eqref{eq:5a} through the
-positivity of elementary symmetric functions, and the certificate encodes
-\eqref{eq:5b} by Lemma~\ref{lem:window}.
-
-Conversely, if the formula is true for some $t$, define $L$ by taking $L_0$ and,
-for each free row pair in $\mathcal T$, a preimage under $[N\ AN]$; then $H=LN$
-and $H_A=LAN$. The two Gram conditions give $\operatorname{rank}H=\omega$ and
-$\operatorname{row}H_A\subseteq\operatorname{row}H$, hence \eqref{eq:5a} by
-Lemma~\ref{lem:compression}(i), and the certificate gives \eqref{eq:5b} by
-Lemma~\ref{lem:window}. The formula is therefore equivalent to feasibility.
-
-The quantified variables and the data of the real-feasibility problem are
-\begin{equation}\label{eq:nvar}
-\begin{aligned}
-N&=\kappa_{\rm obs}+2\omega\le3\kappa_{\rm obs}=f(\kappa_{\rm obs}),\\
-s&=2\omega+O(1)=f(\kappa_{\rm obs}),\qquad
-D=\kappa_{\rm obs}+1=f(\kappa_{\rm obs}),\\
-B&=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L),
-\end{aligned}
+Fix $t$. By Lemma~\ref{lem:struct} and Remark~\ref{rem:YS} a feasible $W$ of quotient dimension
+$t$ is a point of the Grassmannian $\mathrm{Gr}(t,m')$ with $m'\le2\ell-s_0$, written in the chart
+coordinates $Y\in\mathbb R^{t\times(m'-t)}$ as the row space of $Z(Y)=[E_0;[I_t\mid Y]E_Q]$, which
+contains $W_0$ by construction. The chart count is
+\begin{equation}\label{eq:charts}
+\sum_{t}\binom{m'}{t}=2^{m'}\le4^{\ell}.
 \end{equation}
-where the discrete choice of $\omega$ is a finite disjunction, not an
-existential real variable, and $B$ is the coefficient bit length of
-Lemma~\ref{lem:coeff}. Substituting \eqref{eq:nvar} into the bound
-\eqref{eq:rengar} of Section~\ref{sec:bitsize} gives
+
+Within a chart and for a fixed $\omega$, the quantified variables are $Y$ and the certificate
+$x\in\mathbb R^{2\omega}$, and the data of the real-feasibility problem are
+\begin{equation}\label{eq:nvar}
+\begin{gathered}
+N=t(m'-t)+2\omega\le\tfrac{m'^2}{4}+2\omega\le\ell^2+2\ell,\\
+s=2\omega+O(1)\le2\ell+O(1),\qquad D=O(\ell),\\
+B=\operatorname{poly}(\mathcal L),
+\end{gathered}
+\end{equation}
+where the discrete choices of $t$, of the chart and of $\omega$ are finite disjunctions rather
+than real variables, and $B$ is the coefficient bit length of Lemma~\ref{lem:coeff}. The
+polynomials are those of Lemma~\ref{lem:window}: $\sigma_\omega(HH^{\mathsf T})>0$ and
+$\sigma_{\omega+1}([H;G][H;G]^{\mathsf T})=0$ encode \eqref{eq:5a} together with
+$\operatorname{rank}H=\omega$ (Lemma~\ref{lem:compression}), and $B(Y)^{\mathsf T}B(Y)x=\mathbf
+e_1$ encodes \eqref{eq:5b}. Substituting \eqref{eq:nvar} into \eqref{eq:rengar} gives, per
+chart,
 \begin{equation*}
 \begin{gathered}
 T\le B(\log B)(\log\log B)(sD)^{O(N)}\\
-=\operatorname{poly}(\mathcal L)\cdot f(\kappa_{\rm obs})^{O(\kappa_{\rm obs})}\\
-=f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L),
+=\operatorname{poly}(\mathcal L)\exp\bigl(O(\ell^2\log(\ell+2))\bigr),
 \end{gathered}
 \end{equation*}
-bit operations, which is the stated bound.
+and multiplying by the chart count \eqref{eq:charts} absorbs $\exp(O(\ell))$ into the same
+exponential. The total is \eqref{eq:fpt-l}.
 \end{proof}
 
 \begin{cor}\label{cor:arith}
-The same algorithm uses $f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$
+The same algorithm uses $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$
 arithmetic operations.
 \end{cor}
+
+\subsection{Minimum order and construction}\label{sec:optfind}
+
+\begin{cor}[$\mathrm{OPT}$]\label{cor:opt}
+$\mathrm{OPT}$ is decidable in $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$
+bit operations.
+\end{cor}
+
+\begin{proof}
+By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$ with $t_{\min}\in\{0,\dots,2\ell\}$, and
+by Lemma~\ref{lem:monotone} the predicate ``there is a feasible $W$ with
+$\dim(W/W_0)\le t$'' is monotone in $t$. Binary search on $t$ therefore locates $t_{\min}$ with
+$O(\log\ell)$ calls to the decision procedure of Theorem~\ref{thm:fpt}, which is absorbed by
+\eqref{eq:fpt-l}.
+\end{proof}
+
+\begin{cor}[$\mathrm{FIND}$, arithmetic model]\label{cor:find}
+If the instance is feasible, a witness $R$ can be computed in
+$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ arithmetic operations, as
+exact real algebraic numbers whose number and degree are $f(\ell)$.
+\end{cor}
+
+\begin{proof}
+By the sampling-point bound of \cite{bpr06} (Chapter~13), a nonempty real algebraic set defined by
+$s$ polynomials in $N$ variables of degree at most $D$ and coefficient bit length $B$ has a sample
+point whose coordinates are algebraic numbers of degree $D^{O(N)}$ and whose isolating intervals
+have bit length $B D^{O(N)}$; with \eqref{eq:nvar} this is $f(\ell)\operatorname{poly}(\mathcal
+L)$ arithmetic operations and $f(\ell)\operatorname{poly}(\mathcal L)$ output bits. The point $W$
+is then turned into $R$ by Lemma~\ref{lem:sandwich}: take preimages of a basis of $W/W_0$ under
+$u\mapsto uM$.
+\end{proof}
+
+\begin{remark}[What is not claimed]\label{rem:find-bit}
+Corollary~\ref{cor:find} is an arithmetic bound on the construction together with a bound on the
+output length. A bound in the bit model for producing the witness is not asserted: the ordinary
+analysis of \cite{bpr06} gives arithmetic operations only, and their Chapter~8 states explicitly
+that bit-length estimates do not follow from the arithmetic analysis. We therefore state
+$\mathrm{FIND}$ in the arithmetic model and leave its bit complexity open
+(Section~\ref{sec:limits}).
+\end{remark}
 
 \subsection{The bit model and the coefficient bound}\label{sec:bitsize}
 
@@ -1205,9 +1231,8 @@ $n\le\mathcal L$. Then:
 $H,H_A,G_H,G_S$ have bit length $\operatorname{poly}(n,\mathcal L)$;
 \emph{(ii)} every maximal minor $f_i$ of $P(\lambda)=\lambda H-H_A$, and every
 coefficient of $f_i$, has bit length $\operatorname{poly}(n,\mathcal L)$;
-\emph{(iii)} the entries of $Z^{\mathsf T}Z$ and of $e_j(G_H),e_j(G_S)$ for
-$j\le\kappa_{\rm obs}+1$ have bit length
-$f(\kappa_{\rm obs})\operatorname{poly}(\mathcal L)$.
+\emph{(iii)} the entries of $Z^{\mathsf T}Z$ and of $\sigma_j(G_H),\sigma_j(G_S)$ for
+$j\le2\ell$ have bit length $f(\ell)\operatorname{poly}(\mathcal L)$.
 \end{lem}
 
 \begin{proof}
