@@ -247,3 +247,18 @@ $K=\ker[C;L_0]$ 内。无约束版由 Kronecker 形多项式可解；受约束�
 **本地相关**：`proof/lower_bound/README.md` 有一条旧框架下的下界
 （$q_{\min}\ge\max(r+\varepsilon,\ \rho+\max(c_0,1))$，记号 $\rho,c_0,\mathcal J$），
 与本文命题对象不同，当前论文未引用；若日后要统一，需先做记号对照。
+### 追加检索（同日，第二轮）
+
+**查询**：
+- `Darouach 2010 functional observer existence conditions order r`
+- `"functional observer" "necessary and sufficient" minimal order lower bound kernel [C;L]`
+- `reduced order functional observer order bound structural observability index`
+
+**命中**：Rotella–Zambettakis《A Note on Functional Observability》（两条秩条件的来源）、
+Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存在性/设计条件**，未给出由谱条件导出的阶下界。
+
+**本地核对**：`literature/pdf/observer/Fernando_2010_min_order_functional_observers.pdf`
+（fer10）只把最小阶定义为"满足两条件的最小 $L$ 的行数"，并指出 $q\ge r$；无谱下界。
+
+**结论（加强）**：文献中的阶下界只有 $q_0=\sum_j\eta_j$（代数条件），且都属 fer26a/fer26b 这条 2026 线；
+由谱条件导出的阶下界未见于所查文献。论文按"to our knowledge"措辞陈述，不作强新颖性宣称。
