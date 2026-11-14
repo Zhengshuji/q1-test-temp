@@ -1555,23 +1555,13 @@ S(\lambda)Q(\lambda)=I_\omega ,
 and $\deg\operatorname{adj}(Q_I)\le\omega-1$ gives
 $\deg S\le(\omega-1)+(\omega-1)=2\omega-2$.
 
-\emph{(iv)$\Rightarrow$(v).} Write $S=\sum_{j=0}^{2\omega-2}S_j\lambda^j$. Then
-$S(\lambda)(\lambda X-G)=I_\omega$, and comparing the coefficients of
-$\lambda^0$, $\lambda^k$ ($1\le k\le2\omega-2$) and $\lambda^{2\omega-1}$ gives
-\begin{equation*}
--S_0G=I_\omega,\qquad S_{k-1}X-S_kG=0,\qquad S_{2\omega-2}X=0,
-\end{equation*}
-which is \eqref{eq:R0}.
+\emph{(iv)$\Rightarrow$(v).} Write $S=\sum_{j=0}^{2\omega-2}S_j\lambda^j$. Comparing the
+coefficients of $\lambda^0$, $\lambda^k$ for $1\le k\le2\omega-2$ and $\lambda^{2\omega-1}$ in
+$S(\lambda)(\lambda X-G)=I_\omega$ gives exactly \eqref{eq:R0}.
 
-\emph{(v)$\Rightarrow$(i).} Evaluating the polynomial identity
-$S(\lambda)Q(\lambda)=I_\omega$ at any $\lambda_0\in\mathbb C$ exhibits a left
-inverse of $Q(\lambda_0)$:
-\begin{equation*}
-S(\lambda_0)Q(\lambda_0)=I_\omega
-\Longrightarrow\operatorname{rank}Q(\lambda_0)\ge\omega,
-\end{equation*}
-while $\operatorname{rank}Q(\lambda_0)\le\omega$ because $Q(\lambda_0)$ has
-$\omega$ columns; hence $\operatorname{rank}Q(\lambda_0)=\omega$.
+\emph{(v)$\Rightarrow$(i).} Evaluating $S(\lambda)Q(\lambda)=I_\omega$ at $\lambda_0\in\mathbb C$
+exhibits a left inverse of $Q(\lambda_0)$, so $\omega\le\operatorname{rank}Q(\lambda_0)\le\omega$,
+the upper bound because $Q(\lambda_0)$ has $\omega$ columns.
 \end{proof}
 
 The size of \eqref{eq:R0} is fixed by $\deg S\le2\omega-2$: the unknowns are the entries of
@@ -1896,30 +1886,10 @@ Q(\lambda)=\begin{bmatrix}\lambda\\ \lambda\end{bmatrix},\qquad
 \end{equation*}
 shows.
 
-By the Quillen--Suslin/B\'ezout criterion for polynomial matrices over a principal ideal
-domain \cite{fab90,lan02}, $Q$ has rank $\omega$ at every $\lambda$ iff its maximal minors generate the unit ideal in $\mathbb C[\lambda]$, equivalently iff there is a polynomial left inverse,
-\begin{equation*}
-\begin{aligned}
-&\operatorname{rank}Q(\lambda)=\omega\ \text{ for all }\lambda\\
-&\iff\langle f_I\rangle=\mathbb C[\lambda]\\
-&\iff\exists\,S\in\mathbb C[\lambda]^{\omega\times q}\ \text{with}\ S(\lambda)Q(\lambda)=I_\omega .
-\end{aligned}
-\end{equation*}
-
-The degree bound is $2\omega-2$. For each $\omega$-element row set $I\subseteq\{1,\dots,q\}$, let $Q_I=E_IQ$ be the corresponding $\omega\times\omega$ submatrix and $f_I=\det Q_I$. If $Q$ has rank $\omega$ at every $\lambda$, the $f_I$ have gcd one, and Lemma~\ref{lem:bezout} gives
-\begin{equation}
-\sum_I g_I f_I=1,\qquad \deg g_I<\omega .
-\end{equation}
-Let $S_I$ be the $\omega\times q$ matrix whose $I$-columns are $\operatorname{adj}(Q_I)$ and whose other columns are zero. Then
-\begin{equation*}
-S_IQ=\operatorname{adj}(Q_I)E_IQ=f_II_\omega,
-\end{equation*}
-so
-\begin{equation*}
-S=\sum_I g_I S_I\ \Longrightarrow\ SQ=I_\omega,\qquad
-\deg S\le2\omega-2,
-\end{equation*}
-because $\deg g_I<\omega$ and $\deg\operatorname{adj}(Q_I)\le\omega-1$.
+This is the pencil of Lemma~\ref{lem:zero}. Its parts (i)$\Leftrightarrow$(iii)$\Leftrightarrow$(iv), together
+with the Quillen--Suslin/B\'ezout criterion over a principal ideal domain \cite{fab90,lan02}, identify the
+condition with the existence of a polynomial left inverse $S$ with $\deg S\le2\omega-2$; the adjugate
+construction of that lemma is not repeated here, and the encoding below never forms $S$.
 
 For the $\exists\mathbb R$ encoding the minors are not enumerated. For each $\omega=0,\dots,\min(q,k)$ introduce the blocks
 \begin{equation*}
@@ -2056,15 +2026,12 @@ answer is finite; the search interval is $[0,\min(4,2\ell)]=[0,4]$. The call at 
 order $4$, is the certificate above and accepts. The call at $t=0$, that is at $L=L_0$, rejects: for
 $L_0$ we have $\operatorname{rank}[L_0;CA;C]=6$ but $\operatorname{rank}[L_0A;L_0;CA;C]=7$, so
 \eqref{eq:5a} fails. At $t=1$, that is at order $3$, no feasible $W$ exists, and Proposition~\ref{prop:lowerbound}
-decides it without any spectral test. The two blocks of $W_0$ are $U_0=L_0N$ and $V_0=L_0AN$, with
-\begin{equation*}
-\operatorname{rank}U_0=2,\qquad \operatorname{rank}[\,U_0;\,V_0\,]=3,
-\end{equation*}
-so \eqref{eq:qmin-lb} gives $t\ge3-2+1=2$: every feasible $W$ has quotient dimension at least $2$.
-Concretely, a candidate with $t=1$ would have $\dim W=s_0+1=3$, so Lemma~\ref{lem:struct} would force
-$\omega=2$, and $\pi_1(W)=\pi_2(W)=U$ with $\dim U=\dim U_0=2$ would force $U=U_0$ and hence
-$V_0\subseteq U_0$, which fails. Therefore $\mathrm{DEC}(3)$ holds for no candidate, $\mathrm{DEC}(4)$
-holds by the certificate above, and
+decides it without any spectral test: the two blocks of $W_0$ are $U_0=L_0N$ and $V_0=L_0AN$ with
+$\operatorname{rank}U_0=2$ and $\operatorname{rank}[\,U_0;\,V_0\,]=3$, so \eqref{eq:qmin-lb} gives
+$t\ge3-2+1=2$, i.e.\ every feasible $W$ has quotient dimension at least $2$. (A candidate with $t=1$
+would have $\dim W=3$, forcing $\omega=2$ by Lemma~\ref{lem:struct} and hence $U=U_0\supseteq V_0$,
+which fails.) Therefore $\mathrm{DEC}(3)$ holds for no candidate, $\mathrm{DEC}(4)$ holds by the
+certificate above, and
 
 \begin{equation*}
 q_{\min}=4
