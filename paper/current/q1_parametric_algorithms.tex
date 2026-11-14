@@ -99,10 +99,8 @@ controls the cost is identified, namely $\ell=\operatorname{rank}(AN)$, which is
 of the system and of the fixed functionals alone and does not involve $r$; the parameter that
 the chart parameterization suggests, $r\,d_0$, does involve $r$ and can be quadratic in $n$
 even when $\ell$ is small. Third, the cost is bounded in the bit model: polynomial in the input
-length for fixed order, and fixed-parameter in $\ell$. The characterization of
-\cite{fer10,dar25,fer26a,fer26b} supplies the starting point throughout; what is added is the
-reduction that makes the conditions finite, the certificate that replaces the chart-by-chart
-spectral test, and the analysis of the resulting cost.
+length for fixed order, and fixed-parameter in $\ell$. The characterization of \cite{fer10,dar25,fer26a,fer26b} supplies the starting point
+throughout.
 
 Adjacent design problems are known to be hard, which makes the question natural but does
 not answer it. Choosing a minimal set of sensors that renders a system functionally
@@ -129,13 +127,10 @@ attainable row pairs, and the $r$ free rows are seen to act only through the sub
 they span there. That reading gives two parameters: the dimension $\kappa_{\rm obs}=rd_0$
 of the coordinates of the free rows (Section~\ref{sec:dimension}), and the dimension
 $\ell=\operatorname{rank}(AN)\le k$ of the space in which the feasible $W$ live, which does
-not involve $r$ (Section~\ref{sec:subspace}). Three consequences are developed. The spectral
-condition becomes a finite algebraic certificate compressed to a size governed by $\ell$
-(Section~\ref{sec:certificate}); deciding feasibility becomes a real-algebraic problem
-whose number of variables is controlled by either the prescribed order or by $\ell$
-(Sections~\ref{sec:fixedq} and~\ref{sec:fpt}); and the saturation of the free-row count at
-$d-s_0$ turns the threshold problem into a single decision instance and the minimum-order
-problem into a binary search.
+not involve $r$ (Section~\ref{sec:subspace}). The spectral condition then becomes a finite
+algebraic certificate compressed to a size governed by $\ell$, and deciding feasibility becomes a
+real-algebraic problem whose number of variables is controlled by either the prescribed order or by
+$\ell$.
 
 \subsection{Contributions and organization}\label{sec:contrib}
 
@@ -364,13 +359,8 @@ Set $P_0=\begin{bmatrix}C\\CA\end{bmatrix}$. Since $K_0=\ker P_0$, the matrix $N
 &=\operatorname{rank}P_0+\operatorname{rank}H .
 \end{aligned}
 \end{equation*}
-Up to row permutations the left-hand sides are the two sides of \eqref{eq:5a}, so
-\begin{equation*}
-\eqref{eq:5a}
-\iff
-\operatorname{rank}\begin{bmatrix}H_A\\ H\end{bmatrix}=\operatorname{rank}H ,
-\end{equation*}
-which is equivalent to
+Up to row permutations the left-hand sides are the two sides of \eqref{eq:5a}, so \eqref{eq:5a}
+holds exactly when $\operatorname{rank}[H_A;H]=\operatorname{rank}H$, that is, when
 \begin{equation}\label{eq:5a-1}
 \operatorname{row}H_A\subseteq\operatorname{row}H .
 \end{equation}
@@ -388,23 +378,9 @@ M(\lambda)=\begin{bmatrix}
 L \\ CA \\C
 \end{bmatrix}.
 \end{equation*}
-Since $N$ is a basis matrix for $K_0$,
-\begin{equation*}
-M(\lambda)N=\begin{bmatrix}
-	\lambda H-H_A \\ 0 \\ 0
-\end{bmatrix}=\begin{bmatrix}
-P(\lambda) \\ 0 \\ 0
-\end{bmatrix},\qquad JN=\begin{bmatrix}
-H \\ 0 \\ 0
-\end{bmatrix} .
-\end{equation*}
+Since $N$ is a basis matrix for $K_0$, $M(\lambda)N=[P(\lambda);0;0]$ and $JN=[H;0;0]$.
 Since the row space of $P_0$ is a subspace of the row spaces of both $M(\lambda)$ and $J$,
-\begin{equation*}
-\operatorname{rank}\begin{bmatrix}P_0\\ M(\lambda)\end{bmatrix}=\operatorname{rank}M(\lambda),
-\qquad
-\operatorname{rank}\begin{bmatrix}P_0\\ J\end{bmatrix}=\operatorname{rank}J .
-\end{equation*}
-So Lemma~\ref{lem:rankid} with $P=P_0$ yields
+Lemma~\ref{lem:rankid} with $P=P_0$ yields
 \begin{equation*}
 \begin{aligned}
 \operatorname{rank}M(\lambda)&=\operatorname{rank}P_0+\operatorname{rank}P(\lambda),\\
@@ -824,14 +800,9 @@ Thus \eqref{eq:5b} is equivalent to
 \end{proof}
 
 \begin{prop}[Gram certificate]\label{prop:gram}\label{sec:gram}
-	Let $\omega\ge1$ and let $f_i$ be the maximal minors of $P(\lambda)$.
-	Form a matrix $Z$ whose rows are indexed by $(i,j)$, $0\le j<\omega$,
-	and whose columns are indexed by $t=0,\ldots,2\omega-1$, with
-	\[
-	Z_{(i,j),t}=c_{i,t-j},
-	\]
-	where $c_{i,a}$ is the coefficient of $\lambda^a$ in $f_i$, and let
-	$e_0=(1,0,\ldots,0)^{\mathsf T}\in\mathbb R^{2\omega}$. Then
+	Let $\omega\ge1$, let $f_i$ be the maximal minors of $P(\lambda)$, and let $Z$ be the window
+	matrix of Lemma~\ref{lem:window} built from them, with $c_{i,a}$ the coefficient of $\lambda^a$
+	in $f_i$; let $e_0=(1,0,\ldots,0)^{\mathsf T}\in\mathbb R^{2\omega}$. Then
 	\[
 	\eqref{eq:5b}
 	\iff e_0^{\mathsf T}\in\operatorname{row}Z
@@ -840,28 +811,14 @@ Thus \eqref{eq:5b} is equivalent to
 \end{prop}
 
 \begin{proof}
-	By construction, $\operatorname{coef}(\lambda^jf_i)$ is row $(i,j)$ of
-	$Z$, so Lemma~\ref{lem:window} gives
-	\[
-	\operatorname{row}Z=
-	\Bigl\{
-	\operatorname{coef}\Bigl(\textstyle\sum_i g_if_i\Bigr)
-	:\ \deg g_i<\omega
-	\Bigr\},
-	\]
-	and with $e_0^{\mathsf T}=\operatorname{coef}(1)$,
-	\[
-	e_0^{\mathsf T}\in\operatorname{row}Z
-	\iff
-	\exists\,g_i\in\mathbb R[\lambda],\ \deg g_i<\omega:\
-	\sum_i g_if_i=1 .
-	\]
-	The right-hand side is the B\'ezout representation of
-	Lemma~\ref{lem:bezout}, which exists if and only if the $f_i$ have no
-	common complex root, that is, if and only if \eqref{eq:5b} holds. Thus
-	$\operatorname{row}Z$ is the degree-windowed part of the ideal generated
-	by the $f_i$, and the window $\deg g_i<\omega$ is the one supplied by
-	Lemma~\ref{lem:bezout}; no bound on an arbitrary relation is needed. Finally, for real $Z$,
+	By construction, $\operatorname{coef}(\lambda^jf_i)$ is row $(i,j)$ of $Z$, so
+	Lemma~\ref{lem:window} identifies $\operatorname{row}Z$ with the coefficient vectors of the sums
+	$\sum_i g_if_i$ with $\deg g_i<\omega$. With $e_0^{\mathsf T}=\operatorname{coef}(1)$, this gives
+	$e_0^{\mathsf T}\in\operatorname{row}Z$ if and only if there are $g_i$ with $\deg g_i<\omega$ and
+	$\sum_i g_if_i=1$, which is the B\'ezout representation of Lemma~\ref{lem:bezout}; it exists if
+	and only if the $f_i$ have no common complex root, that is, if and only if \eqref{eq:5b}. The
+	window $\deg g_i<\omega$ is exactly the one Lemma~\ref{lem:bezout} supplies, so no bound on an
+	arbitrary relation is needed. Finally, for real $Z$,
 	\[
 	\operatorname{row}Z=\operatorname{im}Z^{\mathsf T}
 	=\operatorname{im}(Z^{\mathsf T}Z),
@@ -1655,20 +1612,12 @@ the test returns the coefficients $S_0,\dots,S_{2\omega-2}$ explicitly.
 \end{proof}
 
 \begin{remark}[Kronecker canonical form]\label{rem:kronecker}
-The pencil $Q$ has full column rank at every finite complex value if and only if
-its Kronecker form (in the sense of \cite{bee88}) contains no right singular
-block and no finite regular elementary-divisor block. Left singular blocks and
-\emph{infinite} regular elementary divisors are permitted: they do not produce a
-rank drop at any finite $\lambda$. For instance
-\begin{equation*}
-Q(\lambda)=1,\qquad Q(\lambda)=I_2,\qquad
-Q(\lambda)=\begin{bmatrix}1&\lambda\\0&1\end{bmatrix}
-\end{equation*}
-all satisfy the condition, the first with an infinite elementary divisor of size
-one and the last with determinant the constant $1$. Equivalently, in the
-language of Appendix~\ref{app:encoding}, the condition is that the ideal
-generated by the maximal minors is the unit ideal; only the \emph{finite}
-spectrum is constrained.
+The pencil $Q$ has full column rank at every finite complex value if and only if its Kronecker
+form (in the sense of \cite{bee88}) contains no right singular block and no finite regular
+elementary-divisor block. Left singular blocks and \emph{infinite} regular elementary divisors are
+permitted, since they produce no rank drop at a finite $\lambda$: for instance
+$Q(\lambda)=1$, $Q(\lambda)=I_2$ and $Q(\lambda)=\begin{bmatrix}1&\lambda\\0&1\end{bmatrix}$ all
+satisfy the condition. Only the \emph{finite} spectrum is constrained.
 \end{remark}
 
 \begin{remark}[Witness]\label{rem:witness}
@@ -1811,22 +1760,25 @@ practical applicability for large values.
 The results rest on three kinds of evidence, and the accompanying artifact records which statement rests on which.
 
 \begin{enumerate}
-\item \emph{Lean~4 with Mathlib.} The statements marked \emph{literal} in
-Table~\ref{tab:evidence} are formalized as stated, including the rank identity
-\eqref{eq:rankid}, the rank-consistency criterion, the degree-bounded B\'ezout lemma, the
-rectangular left inverse with its degree bound, and the sandwich and structural estimates of
-Section~\ref{sec:subspace}; those marked \emph{abstract core} are formalized at the level of
-linear maps and submodules, with the translation to matrices left to the paper; the single
+\item \emph{Lean~4 with Mathlib.} The labels of Table~\ref{tab:evidence} separate statements
+formalized as stated (\emph{literal}) from those formalized at the level of linear maps and
+submodules (\emph{abstract core}), the translation to matrices being paper-level; the single
 \emph{ingredient} is one step of the proof of the certificate. Every declaration is checked by the
-kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). The development is not a formal verification of the algorithmic theorems
-themselves: the reductions, the certificate and the complexity accounting are paper-level, and the
-formal statements cover the algebraic and linear-algebraic components listed in the table.
+kernel against only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The
+reductions, the certificate and the complexity accounting are paper-level, so this is not a formal
+verification of the algorithmic theorems.
 \item \emph{Paper-level proofs.} The Cauchy--Binet compression of the certificate, the coefficient-size estimates and the existential-real encoding.
 \item \emph{Exact rational arithmetic.} The identities on which the constructions rest are re-checked, both on randomly generated instances and on the constructed families; this excludes arithmetic slips but does not replace the proofs.
 \end{enumerate}
 
-The Lean development and the exact-arithmetic scripts form the accompanying artifact and are kept at \url{https://github.com/Zhengshuji/q1-functional-observer}. Table~\ref{tab:evidence} gives the correspondence. The matrix-level identifications that the Lean core does not cover, namely the pencil/gcd bridge, the matrix form of $\mathcal T$, the converse step from a polynomial left inverse to the linear system \eqref{eq:R0}, and the encoding, are paper-level and are the ones re-checked by exact arithmetic. Of the classical facts invoked by citation above, the rank identity of Lemma~\ref{lem:rankid}, the solvability criterion of Lemma~\ref{lem:rankcons} and the coprimality and degree-bounded B\'ezout steps of Lemma~\ref{lem:bezout} are also proved in the artifact, so for those three the citation serves only to keep the paper's proofs short; the remaining cited facts are used as references and are not formalized.
+The Lean development and the exact-arithmetic scripts form the artifact at
+\url{https://github.com/Zhengshuji/q1-functional-observer}. The matrix-level identifications the Lean
+core does not cover --- the pencil/gcd bridge, the matrix form of $\mathcal T$, the converse step from
+a polynomial left inverse to \eqref{eq:R0}, and the encoding --- are paper-level and are the ones
+re-checked by exact arithmetic. Of the classical facts invoked by citation, the rank identity, the
+solvability criterion and the B\'ezout steps of Lemmas~\ref{lem:rankid}, \ref{lem:rankcons}
+and~\ref{lem:bezout} are also proved in the artifact, so there the citation only keeps the proofs
+short; the remaining cited facts are not formalized.
 
 \begin{table*}[!t]
 \centering
