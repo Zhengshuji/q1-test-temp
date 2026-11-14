@@ -1,9 +1,9 @@
 # 项目现状（一页纸）
 
-> **更新**：2026-11-10。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
+> **更新**：2026-11-14。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（**IEEEtran 两栏版式；`.tex` 为唯一来源，PDF 见 [paper/current/q1_parametric_algorithms.pdf](paper/current/q1_parametric_algorithms.pdf)**）。内容为第二稿：完整版 86 报告已落实（两处硬错误修正、术语 $q1$/DEC/MINDEC 分开、§1.4 对照表、§4 例与基不变性、§7 三项表示细节、§10.2 参数三层与 $f$ 规模、文献补 Fabiano–Struppa/Emiris–Mourrain/Darouach–Fernando）。[86 报告](workspace/for_expert/archive/86_referee_report_paper.md) 裁决 major revision（"不要放弃项目"，五条结果均被认可）；投稿前唯一建议补做的理论结果是**参数能否商小**。残余风险说明见 [paper/REVIEW_NOTES.md](paper/REVIEW_NOTES.md)。
+> **论文阶段**：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（**IEEEtran 两栏；`.tex` 为唯一来源，PDF 见 [paper/current/q1_parametric_algorithms.pdf](paper/current/q1_parametric_algorithms.pdf)**）。当前为**第 17 页版**：主参数已由 $\kappa_{\rm obs}=rd_0$ 换成 $\ell=\operatorname{rank}(AN)\le k$（与自由行数 $r$ 无关），新增 Algorithm 3（OPT 二分）与 Procedure FIND（算术模型），新增谱条件下界命题 $q_{\min}\ge r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)$，附录 B 用 arXiv:2609.37992 §VII 的实例给出 $q_{\min}=4$（该文报 $5$，其 §VII-B 有误，精确证书在 [tools/verification/c325](tools/verification/c325_fer26b_example_audit.py)–[c328](tools/verification/c328_example_direct_dec.py)）。编译 0 error / 0 overfull / 0 undefined；证据表按 literal / abstract core / ingredient 三档分级。两轮外部评审的 Critical 项均已处理（见 `paper/current/新建 文本文档.md` 与 `- 副本.md`）。
 
 ---
 
@@ -12,7 +12,7 @@
 **$q1$ 仍开放。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、构造；
 开放的是判定复杂度。83 号裁决：$\mathrm P$、$\exists\mathbb R$-完全、参数化中间三种都未被排除。
 
-当前有两个**参数化算法结果**（固定 $q$ 的 XP、固定 $\kappa_{\rm obs}$ 的 FPT），
+当前有两个**参数化算法结果**（固定 $q$ 的 XP、固定 $\ell=\operatorname{rank}(AN)$ 的 FPT），
 都获专家 82/84/85 号审计；$r=0$ 的边界已由有限线性系统在多项式时间内判定（Prop 3c，c318 PASS）；
 硬度方向没有 sound 乘法门，也没有归约。
 
@@ -25,7 +25,7 @@
 | 结果 | 等级 | 位置 |
 |---|---|---|
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\kappa_{\rm obs}$：bit-model FPT（所有 $r\ge0$），$f(\kappa)\operatorname{poly}(\mathcal L)$；$r=0$ 由 Prop 3c 多项式判定 | 论文 Theorem 2 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
+| 固定 $\ell=\operatorname{rank}(AN)$：bit-model FPT（所有 $r\ge0$），$\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)$；与 $r$ 无关；$r=0$ 由 Proposition 13 多项式判定 | 论文 Theorem 2 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
 
 关键公式：
@@ -93,7 +93,7 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 ## 2. 可靠性说明
 
 - “精确验证/PASS”只表示脚本对**所示矩阵**做了精确秩/gcd 检查，不是 Lean 证明，也不是一般定理。
-- 固定 $q$ 与固定 $\kappa_{\rm obs}$ 是 **M2 纸面骨架 + 专家 82 号审计**；比特复杂度、边界、完整证明仍需补。
+- 固定 $q$ 与固定 $\ell$ 的算法均已闭合到论文级；剩余是**审计性**工作（系数高度逐项核对、$r=0$ 的位复杂度细则、FIND 的位复杂度）。
 - 296 与 303C 是完整观测器且 sound；303B 只是 realization。
 - 297/299/300 是压缩块；297 直和对 unrestricted $R$ 不 sound。
 
@@ -104,7 +104,7 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 ### 方向 1（主，Phase A）：把两条算法写成完整定理
 
 - 固定 $q$：$H=XB$、$G=FX$、秩一致性消去、谱证书；补枢轴覆盖、$\omega=0$、比特复杂度。
-- 固定 $\kappa_{\rm obs}$：$r\ge1$ 的系数尺寸界（$f(\kappa)\operatorname{poly}(\mathcal L)$ 的常数）、系数高度、Renegar 界的系数审计；
+- 固定 $\ell$：系数尺寸界（$f(\ell)\operatorname{poly}(\mathcal L)$ 的常数）、系数高度、Renegar 界的系数审计；
   $r=0$ 已关闭（85 号：$2\omega-2$ 次数界 ⟹ 有限线性系统，Prop 3c），剩余只是 Hadamard/消元界常数。
 - 显式化 $q1\in\exists\mathbb R$ 的 polynomial left-inverse 证书。
 - 目标：论文三定理 + 两推论（Theorem 1 固定 $q$、Theorem 2 固定 $\kappa_{\rm obs}$、Theorem 3 $\exists\mathbb R$；Corollary 2a real-RAM、Corollary 4 组合上界）。
@@ -140,7 +140,7 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 - Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>
   —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](paper/REVISION_PLAN.md)；
-- 当前 Lean：18 个模块，lake build Q1Paper 9076 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；
+- 当前 Lean：27 个模块，lake build Q1Paper 9081 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；
 - 论文只含算法与结构；硬度/gadget 不进入论文。
 
 ## 6. 验证状态
