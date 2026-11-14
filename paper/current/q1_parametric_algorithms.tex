@@ -36,8 +36,8 @@ the system and of the fixed functionals alone and does not involve the number $r
 whereas the coordinate count $\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$ that a chart
 parameterization suggests does. On this reduction we build a finite algebraic certificate for the
 spectral condition and compress it by Cauchy--Binet to a Gram matrix whose size is governed by
-$\ell$ rather than by the number of maximal minors, so no enumeration of charts or of minors is
-required. This yields a deterministic algorithm with bit complexity $\mathcal L^{O(q^2)}$ for
+$\ell$ rather than by the number of maximal minors, so no enumeration of maximal minors is required;
+charts enter only the fixed-parameter algorithm, where their number is bounded by $4^{\ell}$. This yields a deterministic algorithm with bit complexity $\mathcal L^{O(q^2)}$ for
 every fixed order $q$, where $\mathcal L$ is the input bit length; a decision algorithm with bound
 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$, that is, fixed-parameter
 tractable in a parameter independent of $r$; monotonicity and saturation of the free-row count,
@@ -93,7 +93,8 @@ The present paper takes the two conditions as given, proves nothing about them t
 known, and studies that complexity. Three things are new. First, the conditions are made
 finite: the free rows act only through a subspace of a compressed row-pair space, and the
 spectral condition is replaced by a finite algebraic certificate of bounded degree, so that no
-enumeration of maximal minors or of chart parameters is needed. Second, a parameter that
+enumeration of maximal minors is needed, and the fixed-order algorithm needs no chart enumeration
+either; the fixed-parameter algorithm does enumerate charts, but at most $4^{\ell}$ of them. Second, a parameter that
 controls the cost is identified, namely $\ell=\operatorname{rank}(AN)$, which is an invariant
 of the system and of the fixed functionals alone and does not involve $r$; the parameter that
 the chart parameterization suggests, $r\,d_0$, does involve $r$ and can be quadratic in $n$
@@ -1787,11 +1788,11 @@ The two upper bounds are parameterized, and the parameter enters a different par
 \begin{equation*}
 \begin{aligned}
 T&\le\mathcal L^{O(q^2)}\quad\text{(exponent governed by }q\text{)},\\
-T&\le\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\\\\
+T&\le\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\\
 &\qquad\text{(factor governed by }\ell=\operatorname{rank}(AN)\text{)}.
 \end{aligned}
 \end{equation*}
-where the second parameter does not involve the number $r$ of free rows. The same reduction
+The second parameter does not involve the number $r$ of free rows. The same reduction
 settles the neighbouring questions: $\mathrm{OPT}$ is decided by $O(\log\ell)$ calls to the
 decision procedure, and $\mathrm{FIND}$ returns exact real algebraic numbers in the arithmetic
 model (Corollaries~\ref{cor:opt} and~\ref{cor:find}).
@@ -1894,7 +1895,9 @@ Section~\ref{sec:subspace}; those marked \emph{abstract core} are formalized at 
 linear maps and submodules, with the translation to matrices left to the paper; the single
 \emph{ingredient} is one step of the proof of the certificate. Every declaration is checked by the
 kernel against only the three standard axioms (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}).
+\texttt{Quot.sound}). The development is not a formal verification of the algorithmic theorems
+themselves: the reductions, the certificate and the complexity accounting are paper-level, and the
+formal statements cover the algebraic and linear-algebraic components listed in the table.
 \item \emph{Paper-level proofs.} The Cauchy--Binet compression of the certificate, the coefficient-size estimates and the existential-real encoding.
 \item \emph{Exact rational arithmetic.} The identities on which the constructions rest are re-checked, both on randomly generated instances and on the constructed families; this excludes arithmetic slips but does not replace the proofs.
 \end{enumerate}
@@ -2057,7 +2060,20 @@ C=\begin{bmatrix}-2&-2&2&-2&-1&0&1&-3\\ 0&0&1&2&2&3&-1&-2\end{bmatrix},\\
 L_0=\begin{bmatrix}-2&-1&-2&-3&-1&3&2&0\\ 1&-1&-2&1&0&2&0&1\end{bmatrix},
 \end{gathered}
 \end{equation*}
-with $A$ as printed there. The compression of Section~\ref{sec:dimension} gives
+and
+\begin{equation*}
+A=\begin{bmatrix}
+0&1&0&1&0&0&0&0\\
+0&-1&1&0&0&0&0&-1\\
+1&0&-1&1&0&0&1&-1\\
+-1&-1&0&-2&0&0&0&0\\
+0&0&0&0&-2&0&0&1\\
+0&0&0&0&0&-2&1&0\\
+0&0&0&0&0&-1&-2&1\\
+0&0&0&0&0&0&1&-2
+\end{bmatrix}.
+\end{equation*}
+The compression of Section~\ref{sec:dimension} gives
 \begin{equation*}
 \begin{gathered}
 k=\dim\ker[C;CA]=4,\qquad d_0=\operatorname{rank}[N\ AN]=6,\\
@@ -2136,9 +2152,9 @@ Step~2 of Procedure~\ref{proc:find} is therefore realized by $u_i=r_i$, and step
 $Q-r_0-t=6-2-2=2$ zero rows. Only step~1 of the procedure is not exercised here, because a witness
 $W$ was found directly rather than by solving the algebraic system.
 
-We do not claim $q_{\min}=4$ for this instance: that would require $\mathrm{DEC}(3)$ to return
-infeasible, which we have not checked. What the computation does show is that the value $5$ reported
-in \cite[Sec.~VII]{fer26b} cannot be $q_{\min}$, since $q_{\min}\le4$.
+The two exact rank computations of $U_0$ and $[U_0;V_0]$ are the whole of the argument at order
+$3$; they are reproduced by the script archived with the artifact, together with the rank and
+minor computations used above.
 
 \begin{thebibliography}{99}
 \bibitem{fer10} J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. \emph{IEEE Trans. Automat. Control} 55(5):1268--1273, 2010.
