@@ -1,22 +1,29 @@
 # Paper build and status
 
-**Status: complete draft, externally unreviewed.** All statements are proved in the text
-or the appendices; the items not fully audited are the numerical constants flagged in
-Appendix A.5 and `FREEZE_CHECKLIST.md`. The paper is a stage report, not the end of the
-project: it states three theorems (fixed order; fixed effective dimension; membership in
-\(\exists\mathbb R\)) and two corollaries, and makes no hardness claim.
+**Status: split into two manuscripts (2026-11-15).** The single draft
+`current/q1_parametric_algorithms.tex` (16 pp) was decomposed along the boundary between the two
+research questions, and both parts compile independently:
 
-Structure (after the 2026-11-10 renumbering): Theorem 1 = fixed \(q\) (XP), Theorem 2 =
-fixed \(\kappa_{\rm obs}\) (FPT, all \(r\ge0\)), Corollary 2a = real-RAM form,
-Theorem 3 = \(q1\in\exists\mathbb R\), Corollary 4 = combined bound. The \(r=0\) branch is
-Proposition 3c (the 85 review's linear-system test).
+| Manuscript | Question | Size | Sections |
+|---|---|---|---|
+| `current/paper_I_dec.tex` | deciding feasibility of a prescribed order | 14 pp | 9 + 2 appendices |
+| `current/paper_II_minorder.tex` | minimum order and minimum-order construction | 8 pp | 7 |
+
+`current/q1_parametric_algorithms.tex` is the **pre-split baseline**: it is kept as the historical
+record and is no longer edited. Each manuscript is self-contained (Paper II restates the reduction it
+needs and treats the decision procedure of Paper I as an explicit interface theorem), and its
+bibliography lists only the entries it cites. The dependency map between the two is in
+[`../workspace/paper_split/README.md`](../workspace/paper_split/README.md).
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `current/q1_parametric_algorithms.tex` | the paper — **source of record** (IEEEtran, `journal` option) |
-| `current/q1_parametric_algorithms.pdf` | compiled PDF (12 pages), compiled in place |
+| `current/paper_I_dec.tex` | Paper I — deciding feasibility — **source of record** |
+| `current/paper_I_dec.pdf` | Paper I, compiled in place (14 pp) |
+| `current/paper_II_minorder.tex` | Paper II — minimum order and construction — source of record |
+| `current/paper_II_minorder.pdf` | Paper II, compiled in place (8 pp) |
+| `current/q1_parametric_algorithms.tex`, `.pdf` | pre-split baseline, frozen |
 | `q1_parametric_algorithms.md` | retired: a pointer stub only, kept so that old links resolve |
 | `REVISION_PLAN.md` | 重排与仓库建设计划（9 节骨架、Literature Review、公式规则、仓库结构） |
 | `REVIEW_NOTES.md` | companion note: residual risks, ranked, with the three questions to the reader |

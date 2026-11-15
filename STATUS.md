@@ -1,9 +1,13 @@
 # 项目现状（一页纸）
 
-> **更新**：2026-11-14。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
+> **更新**：2026-11-15。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 > **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段**：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（**IEEEtran 两栏；`.tex` 为唯一来源，PDF 见 [paper/current/q1_parametric_algorithms.pdf](paper/current/q1_parametric_algorithms.pdf)**）。当前为**第 17 页版**：主参数已由 $\kappa_{\rm obs}=rd_0$ 换成 $\ell=\operatorname{rank}(AN)\le k$（与自由行数 $r$ 无关），新增 Algorithm 3（OPT 二分）与 Procedure FIND（算术模型），新增谱条件下界命题 $q_{\min}\ge r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)$，附录 B 用 arXiv:2609.37992 §VII 的实例给出 $q_{\min}=4$（该文报 $5$，其 §VII-B 有误，精确证书在 [tools/verification/c325](tools/verification/c325_fer26b_example_audit.py)–[c328](tools/verification/c328_example_direct_dec.py)）。编译 0 error / 0 overfull / 0 undefined；证据表按 literal / abstract core / ingredient 三档分级。两轮外部评审的 Critical 项均已处理（见 `paper/current/新建 文本文档.md` 与 `- 副本.md`）。
+> **论文阶段（2026-11-15 拆分）**：合并稿已按研究问题拆成两篇，各自独立编译、独立文献表：
+> - **Paper I** [paper/current/paper_I_dec.tex](paper/current/paper_I_dec.tex)（14 页，9 节 + 2 附录）：判定问题——压缩、有限证书、固定阶 XP、FPT in $\ell$、zero-free-row 特例、$\exists\mathbb R$。
+> - **Paper II** [paper/current/paper_II_minorder.tex](paper/current/paper_II_minorder.tex)（8 页，7 节）：最小阶与构造——单调/饱和、$q_{\min}=r_0+t_{\min}$、**谱条件下界**、接口定理（OPT/FIND）、以及对一个已发表 $\nu_{\min}$ 的纠正（$q_{\min}=4$）。
+> - 合并稿 [paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex) **冻结为历史基线**，不再编辑。
+> 拆分方案、依赖图与复用策略见 [workspace/paper_split/README.md](workspace/paper_split/README.md)。
 
 ---
 
@@ -63,7 +67,7 @@ $\ell=\operatorname{rank}(AN)\le k$。完整证明见
 |---|---|---|
 | 沙包 / 可实现性 / 条件只依赖 $W$ | M3（纸面）+ Lean | `Q1Subspace`、`Q1RowSpace`、`Q1Pencil` |
 | 结构界 $\omega+1\le\dim W\le2\omega$ | M3（纸面，专家两次确认） | PROOF 引理 4 |
-| $q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | M3（纸面）+ 精确验证 36/36 | PROOF 引理 6 + `c322` |
+| $q_$q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | M3（纸面）+ 精确验证 36/36 | PROOF 引理 6 + `c322` |
 | $\mathrm{DEC}\in\mathrm{FPT}(\ell)$，$f=\exp(O(\ell^2\log(\ell+2)))$ | M3（纸面 + 专家 92 审计） | PROOF §6 |
 | $\mathrm{OPT}\in\mathrm{FPT}(\ell)$（二分，$O(\log\ell)$ 次判定） | M3 | PROOF §7 |
 | $\mathrm{FIND}$ **算术**复杂度 $f(\ell)$ + 输出位长界 | M3 | PROOF §8 引理 9（BPR 2006 Thm 13.11） |
