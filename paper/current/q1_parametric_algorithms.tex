@@ -164,6 +164,21 @@ arithmetic model, and the case of no free rows is decided exactly in polynomial 
 finite threshold version lie in the existential theory of the reals.
 \end{enumerate}
 
+\paragraph*{Proof roadmap}
+Both complexity theorems are reached in the same three stages, and the intermediate results are named
+here once, so that the later sections can also be read out of order. (i) \emph{Reduction}:
+Lemmas~\ref{lem:compression}--\ref{lem:attainable} compress the two conditions to the row space of
+$[H\ H_A]$, and Lemmas~\ref{lem:sandwich}--\ref{lem:W-conditions} make them depend on a subspace $W$
+alone, which is what makes the search finite. (ii) \emph{Structure}: Lemma~\ref{lem:struct} confines a
+feasible $W$ to $\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, Lemma~\ref{lem:monotone} gives
+monotonicity, and Proposition~\ref{prop:minorder} with Proposition~\ref{prop:lowerbound} produce the
+minimum order and the lower bound. (iii) \emph{Certificate}: Lemma~\ref{lem:bezout} and
+Lemma~\ref{lem:window} turn the spectral condition into the Gram equation $Z^{\mathsf T}Zx=e_0$ of
+Proposition~\ref{prop:gram}, which is the object both algorithms test. Theorem~\ref{thm:fixedq} then
+counts the cost at fixed order and Theorem~\ref{thm:fpt} the cost in $\ell$; the only technical lemmas
+outside this chain are Lemmas~\ref{lem:rationalbasis} and~\ref{lem:coeff}, which bound the coefficient
+sizes.
+
 Section~\ref{sec:conclusions} collects what is not claimed and the evidence behind each statement;
 Appendix~\ref{app:encoding} gives the existential-real encoding and Appendix~\ref{app:example} a worked
 example.
@@ -715,44 +730,16 @@ real polynomials $g_i$ with $\deg g_i<\omega$ such that
 \end{lem}
 
 \begin{proof}
-Choose $a\in\mathbb R^s$ such that
-\begin{equation*}
-g=\sum_i a_if_i\neq0,
-\end{equation*}
-which is possible because the $f_i$ have no common complex root. Let
-$\alpha_1,\dots,\alpha_m$ be the distinct complex roots of $g$, and for
-$b\in\mathbb R^s$ put
-\begin{equation*}
-h=\sum_i b_if_i,\qquad
-h(\alpha_j)=\ell_j(b)+i\,m_j(b),
-\end{equation*}
-where $\ell_j$ and $m_j$ are real linear forms. Some $f_i(\alpha_j)$ is
-nonzero, since otherwise $\alpha_j$ would be a common root, so the pair
-$(\ell_j,m_j)$ does not vanish identically and
-\begin{equation*}
-V_j:=\{b\in\mathbb R^s:\ h(\alpha_j)=0\}
-=\ker\ell_j\cap\ker m_j\subsetneq\mathbb R^s .
-\end{equation*}
-A finite union of proper subspaces cannot cover $\mathbb R^s$, hence
-\begin{equation*}
-\begin{gathered}
-\exists\,b\in\mathbb R^s:\quad b\notin\bigcup_{j=1}^{m}V_j,\\
-\text{that is,}\quad h(\alpha_j)\neq0\quad (j=1,\dots,m).
-\end{gathered}
-\end{equation*}
-Then $g$ and $h$ have no common root and are therefore coprime, so the two-polynomial
-B\'ezout identity with degree bounds \cite[Ch.~3]{vzgg13} yields
-$u,v\in\mathbb R[\lambda]$ with
-\begin{equation*}
-\begin{gathered}
-ug+vh=1,\\
-\deg u<\deg h\le\omega,\qquad \deg v<\deg g\le\omega .
-\end{gathered}
-\end{equation*}
-Expanding $g,h$ in the $f_i$ and setting $g_i=ua_i+vb_i$ gives
-\begin{equation*}
-\sum_i g_i f_i=1,\qquad \deg g_i<\omega .
-\end{equation*}
+Choose $a\in\mathbb R^s$ with $g=\sum_i a_if_i\neq0$, possible because the $f_i$ have no common
+complex root, and let $\alpha_1,\dots,\alpha_m$ be the distinct roots of $g$. For $b\in\mathbb R^s$ put
+$h=\sum_i b_if_i$ and write $h(\alpha_j)=\ell_j(b)+i\,m_j(b)$, with $\ell_j,m_j$ real linear forms.
+Some $f_i(\alpha_j)$ is nonzero, since otherwise $\alpha_j$ would be a common root, so $(\ell_j,m_j)$
+does not vanish identically and $V_j=\{b:h(\alpha_j)=0\}=\ker\ell_j\cap\ker m_j$ is a proper subspace
+of $\mathbb R^s$. A finite union of proper subspaces cannot cover $\mathbb R^s$, so some $b$ satisfies
+$h(\alpha_j)\neq0$ for every $j$; then $g$ and $h$ are coprime, and the two-polynomial B\'ezout
+identity with degree bounds \cite[Ch.~3]{vzgg13} gives $u,v$ with $ug+vh=1$, $\deg u<\deg h\le\omega$
+and $\deg v<\deg g\le\omega$. Expanding $g,h$ in the $f_i$ and setting $g_i=ua_i+vb_i$ gives
+$\sum_i g_if_i=1$ with $\deg g_i<\omega$.
 \end{proof}
 
 \begin{lem}[Degree-windowed relations]\label{lem:window}
@@ -952,16 +939,10 @@ $\omega=\operatorname{rank}H$, and let $J$ be a pivot set with
 \begin{equation*}
 H=XB,\qquad B_{:,J}=I_\omega .
 \end{equation*}
-By Lemma~\ref{lem:compression}(ii) there is $F$ with $H_A=FH$; put $G=FX$.
-Then
-\begin{equation*}
-X_iB=H_i=h_i^0,\qquad G_iB=(H_A)_i=g_i^0\qquad(i\le r_0),
-\end{equation*}
-and, since $\ker D=\mathcal T=\operatorname{row}[N\ AN]$,
-\begin{equation*}
-D[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0\qquad(i>r_0).
-\end{equation*}
-Moreover $\operatorname{rank}X=\omega$ gives $e_\omega(X^{\mathsf T}X)>0$,
+By Lemma~\ref{lem:compression}(ii) there is $F$ with $H_A=FH$; putting $G=FX$ gives
+$X_iB=H_i=h_i^0$ and $G_iB=(H_A)_i=g_i^0$ for $i\le r_0$, while
+$D[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0$ for $i>r_0$, since $\ker D=\mathcal T=\operatorname{row}[N\ AN]$.
+These are the constraints of $\Phi_{\omega,J}$. Moreover $\operatorname{rank}X=\omega$ gives $e_\omega(X^{\mathsf T}X)>0$,
 Lemma~\ref{lem:rankcons} gives the rank-consistency condition for
 $B_{:,J}=I_\omega$, and Proposition~\ref{prop:gram} turns \eqref{eq:5b} into
 $Z^{\mathsf T}Zx=e_0$. Hence $\Phi_{\omega,J}$ holds.
