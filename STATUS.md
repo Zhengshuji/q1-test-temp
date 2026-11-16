@@ -83,6 +83,19 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 **Lean**：`Q1Subspace`、`Q1Compression`、`Q1RankInclusion`、`Q1RowSpace`、`Q1Pencil`、
 `Q1Projection`、`Q1Step3` 七个模块入全图（9116 jobs，公理仅三条）。
 
+### 1.2c 超平面层（$c=1$）的研究状态（新增，attempts 322–326）
+
+| 环节 | 结论 | 位置 |
+|---|---|---|
+| 坏集闭 | 射影入射簇 + 紧合；**旧稿的"秩不等式 ⟹ 闭"已被专家 94 号的反例否定**（矩阵非包含不是闭条件） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md)、[323](workspace/augmentation_family/attempts/323_expert94_verdict.md) |
+| 分量 | $Z=Z^\circ\cup\bigcup_\lambda F_\lambda$（一般闭包 + 各特征 locus 上的**满纤维**），$\#\le1+\delta$，每项显式参数化 | [324](workspace/augmentation_family/attempts/324_hyperplane_component_theorem.md) |
+| 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) |
+| 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/augmentation_family/attempts/325_theorem_c_cost_model.md) |
+| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\ker L_0\cap\operatorname{span}(v,Av)$；逐点便宜、generic 贵 | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
+
+> **注意**：现在**不能**说"$c=1\in\mathrm P$"。94 号拆的三定理里只有 **A（分量判据）、B（有限归约）可声称**，
+> **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/augmentation_family/attempts/323_expert94_verdict.md)）。
+
 ### 1.3 sound gadget（硬度侧）
 
 | gadget | 状态 |
