@@ -92,7 +92,8 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 | 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) |
 | 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/augmentation_family/attempts/325_theorem_c_cost_model.md) |
 | 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**非特征层自动 $V=U^\perp$，双向；特征层只充分**；初版的 $\ker L_0\cap U$ 形式已更正）。c334/c335 核对通过；$Z^\circ$ 上可用 $(n-2)\times k$ 铅笔替代 $q\times k$ | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
-| 三分（$\lambda$ 随 $v$） | **第 3 类存在**（c335：10 个 $v$ 给出 8 个不同 gcd、零点各异）⟹ **S2 不能闭合定理 C**；新靶子 = "gcd 次数在分量上恒定" | [327](workspace/augmentation_family/attempts/327_lambda_movement_experiment.md) |
+| 商铅笔（328） | 非特征层：基取最后一列 $\propto v$ ⟹ $M=[\widetilde M\,0]$、$\widetilde M=\lambda X-G$、$\operatorname{rank}X=k-1$；坏 $\iff\exists\lambda:\operatorname{rank}\widetilde M<k-1$；处处满列秩 $\iff$ $(G_1,G_2)$ 可观测。**还要削 $p$ 行**：$\operatorname{rank}\widetilde M\le n-2-p$（$C$ 的行落在 $U^\perp$），故 $\operatorname{rank}[C;CA]=p$ 时该层自动不可行 | [328](workspace/augmentation_family/attempts/328_quotient_pencil_theorem.md)、[329](workspace/augmentation_family/attempts/329_forced_relations_quotient_pencil.md) |
+| 三分（$\lambda$ 随 $v$） | **第 3 类存在**（c335：10 个 $v$ 给出 8 个不同 gcd、零点各异）⟹ **S2 不能闭合定理 C**；但 E3 的"次数恒 2"已由 329 解释为**维度巧合**（$n-2-p=k-1$），**不是** H1b 的证据；三分本身按 95 号改为 H2′（根入射簇投影结构） | [327](workspace/augmentation_family/attempts/327_lambda_movement_experiment.md)、[329](workspace/augmentation_family/attempts/329_forced_relations_quotient_pencil.md) |
 
 > **注意**：现在**不能**说"$c=1\in\mathrm P$"。94 号拆的三定理里只有 **A（分量判据）、B（有限归约）可声称**，
 > **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/augmentation_family/attempts/323_expert94_verdict.md)）。

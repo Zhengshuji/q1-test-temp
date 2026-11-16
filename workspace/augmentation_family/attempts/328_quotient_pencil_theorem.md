@@ -46,6 +46,12 @@ $$\operatorname{rank}M(\lambda)\le k-1\quad\forall\lambda$$
 （$k\times k$ 子式在存在时恒零）。$\det M\equiv0$ 只在 $n-2=k$（如 E2 的 $3=3$）时有意义。
 **326/327 里"$\det M\equiv0$"的写法已按此改正。**
 
+**补充（329）：商铅笔还要再削 $p$ 行。** $U\subseteq K_0\subseteq\ker C$，故 $C$ 的每一行都落在 $U^\perp$ 里，
+且它们消去 $\hat N$ 与 $A\hat N$，于是
+$$\operatorname{rank}\widetilde M(\lambda)\le n-2-p\qquad\forall\lambda .$$
+若 $n-2-p<k-1$（等价于 $\operatorname{rank}[C;CA]=p$），则该层**自动不可行**。
+见 [329](329_forced_relations_quotient_pencil.md)。
+
 ### 2. 与 S3 的关系（95 号的复杂性三分）
 
 95 号 §9 要求区分三件事，这个区分必须写进文档：
