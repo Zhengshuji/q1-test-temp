@@ -12,6 +12,12 @@
 > 普遍的表述是"可行性 $\iff$ 某个可容许层含有一个**约简铅笔可观测**的点"。
 > 三个 regime：$n-2-p<k-1$（自动坏）、$=k-1$（方阵 ⟹ 必有根 ⟹ 全坏）、$>k-1$（可能好，特征向量**不再是**必要条件）。
 > 详见 [335](335_expert96_verdict.md)。
+>
+> **反例（[336](336_fibre_sufficiency_counterexample.md)）**：本判据**不是充要**——存在实例
+> $K_0$ 含特征向量、但整条特征纤维全坏（原因：$\dim(A K_0)=\omega$ 且 $v\in A K_0$ ⟹
+> $\operatorname{rank}H_A\le\omega-1$ ⟹ $(5b)$ 在 $\lambda=0$ 处即失败）。
+> 所以本文的判据应读作**必要条件**；缺失的条件是 $\lambda=0$ 的秩条件
+> $\operatorname{rank}H_A=\omega$。
 
 ## 设想与理由
 

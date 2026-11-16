@@ -7,8 +7,10 @@
 > ① **超平面层（临界模式）——负面侧已是定理**：$n=5,p=1,q=3,r_0=0$ 时非特征层点全部违反 $(5b)$
 > （[335](augmentation_family/attempts/335_expert96_verdict.md)：$C$ 进 $Q$ 的基使首行恒零、$K_0$ 基取 $[N_1\ v]$ 使末列恒零、
 > $\ker(QN)$ 是 $v$ 方向 ⟹ $X$ 可逆 ⟹ $\deg\det B=2$ ⟹ 必有复根）。
-> ② **下一步（96 号定的唯一主线）：纤维充分性**——在临界模式下，$E\ne\varnothing$ 是否总能找到可行的特征纤维？
-> 要**构造**，不要靠 PIT。成立 ⟹ 本模式判据 = "$K_0$ 含特征向量" ⟹ **多项式时间判定**。
+> ② **下一步**：纤维充分性猜想已被**反例否定**（[336](augmentation_family/attempts/336_fibre_sufficiency_counterexample.md)：
+> $\dim(A K_0)=\omega$ 且 $v\in A K_0$ ⟹ $\operatorname{rank}H_A\le\omega-1$ ⟹ $\lambda=0$ 即失败）。
+> 所以现在的主线是**修正判据**：加入 $\lambda=0$ 的秩条件 $\operatorname{rank}H_A=\omega$
+> （等价于 $\dim(A K_0)-\dim(A K_0\cap V^\perp)=\omega$），再叠加谱条件。
 > ③ 高维特征空间（$\dim\ker(A-\lambda_0I)\cap K_0\ge2$）。
 > ④ $n=6,p=1,q=4$（可能进富余档 $n-2-p>k-1$，那里非特征点可能好、"特征向量"不再是必要条件）。
 > ⑤ 三 regime 的普遍表述：可行性 $\iff$ 某可容许层含一个**约简铅笔可观测**的点。
