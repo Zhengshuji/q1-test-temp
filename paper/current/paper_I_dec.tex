@@ -25,29 +25,22 @@ parameterized algorithms}
 \maketitle
 
 \begin{abstract}
-We study the parameterized complexity of deciding whether a functional observer of prescribed order
-exists for a linear system with rational data and a prescribed block of observer rows. The two
+We study the parameterized complexity of deciding whether a functional observer of prescribed
+order exists for a linear system with rational data and a prescribed block of observer rows. The two
 feasibility conditions are coupled: the observer matrix and its product with the system matrix are
-built from the same free rows. Restricting the observer rows to the common kernel of the output
-matrix and of its product with the system matrix removes exactly the directions those two matrices
-already account for, and reduces the free rows to a subspace of a compressed row-pair space; on this
-reduction the two conditions become a row-space inclusion and the constant rank of a pencil.
-Three ingredients follow. A finite algebraic certificate replaces the condition on the spectral
-variable by finitely many polynomial equations, and Cauchy--Binet compresses it to a Gram matrix
-whose size is governed by a parameter rather than by the number of maximal minors, so no maximal
-minor is ever enumerated. The parameter is $\ell=\operatorname{rank}(AN)\le k$, where $N$ is a basis
-of $\ker[C;CA]$: it is an invariant of the system and of the prescribed rows alone and does not
-involve the number $r$ of free rows, unlike the coordinate count
-$\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$ suggested by a chart parameterization. And the
-resulting real-algebraic problem has a bounded number of variables, which gives two bounds: a
-deterministic algorithm with bit complexity $\mathcal L^{O(q^2)}$ for every fixed order $q$, where
-$\mathcal L$ is the input bit length, and a decision algorithm with bound
-$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$, that is, fixed-parameter
-tractable in a parameter independent of $r$. The case of no free rows is decided exactly in
-polynomial time by a separate argument, and the decision problem and its finite threshold version
-lie in the existential theory of the reals. These are parameterized upper bounds: they do not
-resolve the unrestricted complexity, and the doubly exponential dependence on $\ell$ is structural
-rather than practical.
+built from the same free rows. Compressing to the common kernel of the output matrix and of its
+product with the system matrix reduces the free rows to a subspace of a compressed row-pair space, in
+which the two conditions become a row-space inclusion and the constant rank of a pencil. On this
+reduction we build a finite algebraic certificate for the spectral condition, compressed by
+Cauchy--Binet to a Gram matrix whose size is governed by $\ell=\operatorname{rank}(AN)$ rather than by
+the number of maximal minors, so no maximal minor is enumerated. Two bounds follow: $\mathcal L^{O(q^2)}$
+bit operations for every fixed order $q$, and
+$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations, fixed-parameter
+in $\ell$, which does not involve the number $r$ of free rows, unlike the coordinate count
+$\kappa_{\rm obs}=r\operatorname{rank}[N\ AN]$ that a chart parameterization suggests. The case of no
+free rows is decided exactly in polynomial time, and the decision problem and its finite threshold
+version lie in the existential theory of the reals. These are parameterized upper bounds; the
+unrestricted complexity remains open.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -56,102 +49,68 @@ functional observer; parameterized complexity; real algebraic geometry; polynomi
 
 \section{Introduction}\label{sec:intro}
 
-Estimating a linear function of the state, rather than the whole state, is often what a
-control loop actually needs. Functional observers do exactly this, and their appeal is
-quantitative: the order of a functional observer can be far below the order of a
-Luenberger observer for the same system, because only the directions that the functional
-sees have to be estimated. The design question is therefore an order question: given the
-system and the functionals to be estimated, what is the smallest number of observer rows
-for which a functional observer exists?
+Estimating a linear function of the state, rather than the whole state, is often what a control loop
+needs, and the order of a functional observer can be far below that of a Luenberger observer for the
+same system. The design question is quantitative: given the system and the functionals to be
+estimated, what is the smallest number of observer rows for which a functional observer exists?
 
-For a linear system with measured output, Fernando, Trinh and Jennings \cite{fer10}
-reduced that question to two rank conditions on the observer matrix: with the observer
-rows written as a block $L$ that contains the prescribed rows $L_0$, one condition
-is algebraic and one is spectral. They characterize the feasible rows for a prescribed
-order, but they do not address the cost of deciding whether such rows exist.
+For a linear system with measured output, \cite{fer10} reduced that question to two rank conditions on
+the observer matrix: with the observer rows written as a block $L$ containing the prescribed rows
+$L_0$, one condition is algebraic and one is spectral. The characterization has since been completed:
+\cite{dar25} gives a unified algebraic framework, and \cite{fer26a,fer26b} determine, order by order,
+which orders are attainable --- \cite{fer26a} through functional observability indices, \cite{fer26b}
+through a nullspace representation of the algebraic condition and a matrix-pencil form of the spectral
+one, together with a procedure that parameterizes the nullspace over Grassmann charts with
+$(n-p-q)(q-r)$ parameters per chart and tests the conditions chart by chart.
 
-The characterization itself has since been completed. A unified algebraic framework is
-given in \cite{dar25}. The two recent works \cite{fer26a,fer26b} determine, order by
-order, which orders are attainable: \cite{fer26a} identifies through functional
-observability indices the minimum dimension permitted by the algebraic condition, the
-complete family of augmentations attaining it, and necessary and sufficient spectral
-conditions for that dimension to be optimal, while \cite{fer26b} characterizes the
-interval between that minimum and the endpoint set by functional observability, using a
-nullspace representation of the algebraic condition and a matrix-pencil form of the
-spectral one. The latter work also describes an order-by-order procedure: at each order
-it parameterizes the nullspace over Grassmann charts with $d(m_L-d)=(n-p-q)(q-r)$ free
-parameters per chart and tests the two conditions chart by chart.
+What these works do not provide is a cost. Neither states a running-time or a bit-complexity bound, and
+the chart-by-chart procedure is not by itself an algorithm with a guarantee: both
+$(n-p-q)(q-r)$ and the number of charts grow with $n$ even when the prescribed order $q$ and the number
+$r$ of free rows are held fixed. Enumerating charts therefore establishes neither polynomial time at
+fixed order nor a quantity that could control the cost.
 
-Neither work states a running-time or a bit-complexity bound, and the order-by-order
-procedure is not by itself an algorithm with a complexity guarantee. Two counts show why. The
-number of parameters per chart, $d(m_L-d)=(n-p-q)(q-r)$, grows linearly in $n$ even when the
-prescribed order $q$ and the number of free rows $r$ are held fixed, and the number of charts
-of the relevant Grassmannian grows with $n$ as well. A procedure that enumerates charts and
-tests each one therefore does not establish polynomial time for fixed order, and it does not
-identify any quantity that could control the cost.
+This paper studies that complexity. Three things are new. First, the conditions are made finite: the
+free rows act only through a subspace of a compressed row-pair space, and the spectral condition is
+replaced by a finite algebraic certificate of bounded degree, so that no maximal minor is enumerated
+and the fixed-order algorithm needs no chart enumeration; the fixed-parameter algorithm does enumerate
+charts, but at most $4^{\ell}$ of them. Second, the parameter that controls the cost is identified,
+namely $\ell=\operatorname{rank}(AN)$, an invariant of the system and of the prescribed rows alone that
+does not involve $r$, whereas the parameter suggested by the chart parameterization, $r\,d_0$, does.
+Third, the cost is bounded in the bit model: polynomial in the input length at fixed order, and
+fixed-parameter in $\ell$.
 
-The present paper takes the two conditions as given, proves nothing about them that is already
-known, and studies that complexity. Three things are new. First, the conditions are made
-finite: the free rows act only through a subspace of a compressed row-pair space, and the
-spectral condition is replaced by a finite algebraic certificate of bounded degree, so that no
-enumeration of maximal minors is needed, and the fixed-order algorithm needs no chart enumeration
-either; the fixed-parameter algorithm does enumerate charts, but at most $4^{\ell}$ of them. Second, a parameter that
-controls the cost is identified, namely $\ell=\operatorname{rank}(AN)$, which is an invariant
-of the system and of the prescribed rows alone and does not involve $r$; the parameter that
-the chart parameterization suggests, $r\,d_0$, does involve $r$ and can be quadratic in $n$
-even when $\ell$ is small. Third, the cost is bounded in the bit model: polynomial in the input
-length for fixed order, and fixed-parameter in $\ell$. The characterization of \cite{fer10,dar25,fer26a,fer26b} supplies the starting point
-throughout.
+Adjacent design problems are hard, which makes the question natural but does not answer it: selecting
+sensors that render a system functionally observable is NP-hard \cite{zha25}, and static output feedback
+with a spectral predicate is NP-hard \cite{lof26,bar26} and, in its real feasibility form,
+$\exists\mathbb R$-complete \cite{liu26}. None of these results transfers: in sensor placement the
+output matrix is itself a design variable, and the predicates concern a spectral abscissa rather than a
+constant rank that has to hold for every complex value of the spectral variable.
 
-Adjacent design problems are known to be hard, which makes the question natural but does
-not answer it. Choosing a minimal set of sensors that renders a system functionally
-observable, or structurally functionally observable, is NP-hard \cite{zha25}, and
-constrained sensor-placement variants are NP-complete \cite{dey21}. Static output
-feedback with a spectral predicate is NP-hard \cite{lof26,bar26} and, in its real
-feasibility form, $\exists\mathbb R$-complete \cite{liu26}; affine rank minimization is
-$\exists\mathbb R$-complete already at low rank \cite{maj26}. None of these results
-transfers. In sensor placement the quantified object is a subset of the rows of the
-output matrix, so the output matrix is itself a design variable, whereas here it is fixed
-and the design variable is the set of observer rows. The predicates also differ: a
-condition on the spectral abscissa of a closed loop, against a constant-rank condition
-that has to hold for every complex value of the spectral variable. A reduction would
-moreover have to preserve the single block of free rows that occurs in both conditions,
-together with the common origin of the compressed matrices, whereas rank-constrained
-formulations leave every entry of the constrained matrix free.
+The approach is to make the decision problem finite-dimensional. Restricting the observer rows to the
+common kernel of the output matrix and of its product with the system matrix removes exactly the
+directions those two matrices already account for, and turns the two conditions into a row-space
+inclusion and into the constant rank of a pencil. The free rows then act only through the subspace $W$
+they span in the compressed row-pair space. That reading gives two quantities: the dimension
+$\kappa_{\rm obs}=rd_0$ of the coordinates of the free rows, and the dimension
+$\ell=\operatorname{rank}(AN)\le k$ of the space in which the feasible $W$ live, which does not involve
+$r$.
 
-The approach is to make the decision problem finite-dimensional. Restricting row
-functionals to the common kernel of the output matrix and its product with the system
-matrix removes exactly the directions that those two matrices already account for, and
-turns the two conditions into a row-space inclusion and into the constant rank of a
-pencil. A free observer row is then determined by its coordinates in the space of
-attainable row pairs, and the $r$ free rows are seen to act only through the subspace $W$
-they span there. That reading gives two parameters: the dimension $\kappa_{\rm obs}=rd_0$
-of the coordinates of the free rows (Section~\ref{sec:dimension}), and the dimension
-$\ell=\operatorname{rank}(AN)\le k$ of the space in which the feasible $W$ live, which does
-not involve $r$ (Section~\ref{sec:subspace}). The spectral condition then becomes a finite
-algebraic certificate compressed to a size governed by $\ell$, and deciding feasibility becomes a
-real-algebraic problem whose number of variables is controlled by either the prescribed order or by
-$\ell$.
-
-\subsection{Contributions and organization}\label{sec:contrib}
-
+\paragraph*{Contributions and organization}\label{sec:contrib}
 The results form a chain, and the paper follows it: each item states what is established and where.
 
 \begin{enumerate}
 \item \emph{The reduction} (Section~\ref{sec:compressed}). The two conditions are compressed to
 $O(q^2)$ variables independently of the state dimension, and the free rows are reduced to a subspace
-$W$ of the compressed row-pair space, in which the conditions become a row-space inclusion and the
-constant rank of a pencil.
+$W$ of a compressed row-pair space, in which they become a row-space inclusion and the constant rank of
+a pencil.
 \item \emph{The parameter} (Section~\ref{sec:dimension}). The cost is governed by
-$\ell=\operatorname{rank}(AN)\le k$, an invariant of the system and of the prescribed rows alone: it
-does not involve the number $r$ of free rows, whereas the chart parameterization of \cite{fer26b}
-carries $(n-p-q)(q-r)$ parameters per chart at fixed order $q$. We do not claim that $\ell$ is the
-only parameter that could control the cost; we identify it as one that is independent of $r$.
+$\ell=\operatorname{rank}(AN)$, which does not involve $r$. We do not claim that $\ell$ is the only
+parameter that could control the cost; we identify it as one that is independent of $r$.
 \item \emph{The certificate} (Section~\ref{sec:certificate}). The spectral condition becomes a finite
 algebraic certificate, compressed by Cauchy--Binet to a matrix of size controlled by $\ell$; no
-enumeration of maximal minors is required.
+maximal minor is enumerated.
 \item \emph{The fixed-order algorithm} (Section~\ref{sec:fixedq}). $\mathrm{DEC}(q)$ is decided in
-$\mathcal L^{O(q^2)}$ bit operations for every fixed order $q$.
+$\mathcal L^{O(q^2)}$ bit operations for every fixed order $q$, without enumerating charts.
 \item \emph{The fixed-parameter algorithm} (Section~\ref{sec:fpt}). $\mathrm{DEC}$ is decided in
 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations. The exact
 polynomial-time algorithm for the case of no free rows (Section~\ref{sec:zero}) is a separate special
@@ -160,19 +119,18 @@ case, not a consequence of this bound.
 finite threshold version lie in the existential theory of the reals.
 \end{enumerate}
 
-\paragraph*{Proof roadmap}
+\paragraph*{Roadmap}
 Both complexity theorems are reached in the same three stages, and the intermediate results are named
 here once, so that the later sections can also be read out of order. (i) \emph{Reduction}:
 Lemmas~\ref{lem:compression}--\ref{lem:attainable} compress the two conditions to the row space of
 $[H\ H_A]$, and Lemmas~\ref{lem:sandwich}--\ref{lem:W-conditions} make them depend on a subspace $W$
 alone, which is what makes the search finite. (ii) \emph{Structure}: Lemma~\ref{lem:struct} confines a
-feasible $W$ to $\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, Lemma~\ref{lem:monotone} gives
-monotonicity. (iii) \emph{Certificate}: Lemma~\ref{lem:bezout} and
-Lemma~\ref{lem:window} turn the spectral condition into the Gram equation $Z^{\mathsf T}Zx=e_0$ of
-Proposition~\ref{prop:gram}, which is the object both algorithms test. Theorem~\ref{thm:fixedq} then
-counts the cost at fixed order and Theorem~\ref{thm:fpt} the cost in $\ell$; the only technical lemmas
-outside this chain are Lemmas~\ref{lem:rationalbasis} and~\ref{lem:coeff}, which bound the coefficient
-sizes.
+feasible $W$ to $\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, and Lemma~\ref{lem:monotone} gives
+monotonicity. (iii) \emph{Certificate}: Lemma~\ref{lem:bezout} and Lemma~\ref{lem:window} turn the
+spectral condition into the Gram equation $Z^{\mathsf T}Zx=e_0$ of Proposition~\ref{prop:gram}, which is
+the object both algorithms test. Theorem~\ref{thm:fixedq} then counts the cost at fixed order and
+Theorem~\ref{thm:fpt} the cost in $\ell$; the only technical lemmas outside this chain are
+Lemmas~\ref{lem:rationalbasis} and~\ref{lem:coeff}, which bound the coefficient sizes.
 
 Section~\ref{sec:conclusions} collects what is not claimed and the evidence behind each statement;
 Appendix~\ref{app:bits} records the bit-size estimates and Appendix~\ref{app:encoding} the
@@ -512,13 +470,12 @@ $\lambda\in\mathbb C$.
 \end{lem}
 
 \begin{proof}
-Both are instances of Lemma~\ref{lem:rankid} with $P=[CA;C]$, whose kernel is $K_0$: for
-\eqref{eq:5a} take $Q=[LA;L]$, for \eqref{eq:5b} take $Q=\lambda L-LA$. In the first case
-$\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}P+\operatorname{rank}[H_A;H]$ and
-$\operatorname{rank}[L;CA;C]=\operatorname{rank}P+\operatorname{rank}H$, so the two are equal
-exactly when $\operatorname{row}H_A\subseteq\operatorname{row}H$, which is
-$\pi_2(W)\subseteq\pi_1(W)$; in the second, equality reads
-$\operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H$.
+By Lemma~\ref{lem:compression}(i), \eqref{eq:5a} holds exactly when
+$\operatorname{row}H_A\subseteq\operatorname{row}H$, which is $\pi_2(W)\subseteq\pi_1(W)$ since
+$W=\operatorname{row}[H\ H_A]$. By Lemma~\ref{lem:compression}(iii) and $\operatorname{rank}H=\omega$,
+\eqref{eq:5b} holds exactly when $\operatorname{rank}(\lambda H-H_A)=\omega$ for every $\lambda$, which
+is $\dim\pi_\lambda(W)=\dim\pi_1(W)$, since $\pi_1(W)=\operatorname{row}H$ has dimension
+$\omega=\operatorname{rank}H$.
 \end{proof}
 
 \begin{lem}[Structural bound]\label{lem:struct}
@@ -1020,7 +977,7 @@ $k\times k$ polynomial matrix $zI+G$ in $O(k^3)$ polynomial operations of
 degree $O(k)$. The expansion is never written out term by term.
 \end{enumerate}
 
-\subsection{Degenerate cases}\label{sec:deg}
+\paragraph*{Degenerate cases}\label{sec:deg}
 
 \begin{enumerate}
 \item \emph{$k=0$}, that is, $\ker[C;CA]=0$. Then $N$ has no columns, so $H=LN=0$ and
@@ -1056,20 +1013,17 @@ is the parameter $\ell=\operatorname{rank}(AN)$, which by \eqref{eq:ell} does no
   \State \Return the exact test of Proposition~\ref{prop:zero} on $L=L_0$
 \EndIf
 \If{$q<q_0$}
-  \State \Return \textsc{infeasible}
-  \Statex \quad \textup{(the algebraic lower bound \eqref{eq:range})}
+  \State \Return \textsc{infeasible} \Comment{the algebraic lower bound \eqref{eq:range}}
 \EndIf
 \State $N\gets$ basis of $\ker[C;CA]$;\quad $M\gets[N\ AN]$;\quad
 $S\gets\operatorname{row}(AN)$;\quad $\ell\gets\operatorname{rank}(AN)$
 \State $W_0\gets\operatorname{row}(L_0M)$;\quad
 $\mathcal V\gets\mathcal T\cap(S\times S)$
 \If{$W_0\not\subseteq\mathcal V$}
-  \State \Return \textsc{infeasible}
-  \Statex \quad \textup{(necessary: every feasible $W$ satisfies $W_0\subseteq W\subseteq S\times S$)}
+  \State \Return \textsc{infeasible} \Comment{necessary: every feasible $W$ satisfies $W_0\subseteq W\subseteq S\times S$}
 \EndIf
 \If{$W_0=0$}
-  \State \Return \textsc{feasible}
-  \Statex \quad \textup{(the $\omega=0$ branch: $W=0$ is realized by $R=0$)}
+  \State \Return \textsc{feasible} \Comment{the $\omega=0$ branch: $W=0$ is realized by $R=0$}
 \EndIf
 \State $s_0\gets\dim W_0$;\quad $m'\gets\dim\mathcal V-s_0$
 \For{$t=0$ \textbf{to} $\min(r,2\ell)$}
