@@ -5,8 +5,12 @@
 
 ## 当前对外文档
 
-（暂无待回复；95 已收到回复并归档。落实见 [attempts/328](../augmentation_family/attempts/328_quotient_pencil_theorem.md)。）
+- **[96_hyperplane_pattern_result.md](96_hyperplane_pattern_result.md)** —— **待回复**。
+  $n=5,p=1,r_0=0,q=3$ 这一族的 $c=1$ 层：判据 $=$ "$K_0$ 含特征向量"；NO 侧（强制关系 + 有效 $2\times2$ 的非常值二次）
+  已证到"实例级"；YES 侧给**符号证书**（$\mathbb Q(t)[\lambda]$ 上 $\gcd\equiv1$，单实例 + 5 个随机 $A$）。
+  五个问题：非常值性怎么统一证、族级证书够不够、判据的推广形式、算不算 Theorem C 的进展、下一个维度模式。
 
+（95 已收到回复并归档，落实见 [attempts/328](../augmentation_family/attempts/328_quotient_pencil_theorem.md)。）
 （94 已收到回复并归档，落实见 [attempts/323](../augmentation_family/attempts/323_expert94_verdict.md)。）
 （93 已收到回复并归档，落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
 
