@@ -90,10 +90,33 @@ $w\mapsto u=Nw$ 是 $K_0$ 上的同构。代入上式即得。$\square$
 - [attempts/121](121_hyperplane_vector_bundle.md)（$S=\ker\sigma$、$U=\operatorname{span}(v,Av)$、$\rho$）
 - [docs/05 Q9](../../../docs/05_open_questions.md)
 
+## 实例核对（c334：$n=5,p=1,r_0=1,q=3$，$k=3$）
+
+三件都核了（[c334](../../../tools/verification/c334_spectral_form_check.py)）：
+
+| 检查 | 情形 A（非特征 $v$，$\dim U=2$） | 情形 B（特征 $v$，$\dim U=1$） |
+|---|---|---|
+| $\operatorname{rank}H=\omega$ | $2=k-1$ ✓ | $2=k-1$ ✓ |
+| $\dim\ker H$ | $1$ ✓ | $1$ ✓ |
+| $(5a)$（$\ker H\subseteq\ker H_A$） | ✓ | ✓ |
+| $\dim\operatorname{row}L$ vs $\dim U^\perp$ | $3=3$，**$V=U^\perp$** | $3<4$，**$V\subsetneq U^\perp$** |
+| $\gcd$（$\lambda H-H_A$ 的 $2$-子式） | $\lambda^2$ ⟹ 坏 | $1$ ⟹ 好 |
+| 引理侧 $\gcd$（$M(\lambda)$ 的 $(k-1)$-子式） | $\lambda^2$ ⟹ 条件成立 | $1$ ⟹ 条件不成立 |
+| 一致性 | **两侧同进同出，连多项式都相同** | 只充分方向可用，无矛盾 |
+
+补充：3 个随机 $R$（仍 $V=U^\perp$）全部一致；一个退化 $R$（$V\subsetneq U^\perp$）上，引理条件成立 $\Rightarrow$ 坏成立（**充分方向**✓）。
+
+**由此得到两个结论**：
+
+1. **适用性已解决**：非特征层（$\dim U=2$，行数够且一般）**自动** $V=U^\perp$，引理双向；
+   特征层（$\dim U=1$）$V\subsetneq U^\perp$，只有充分方向。这与 104 的观察吻合——特征点那支（$Z_1$）是**好**的。
+   （顺带澄清：两种情形都满足 $\omega=k-1$，所以**特征与非特征都在超平面层内**，只是行空间张成不同。）
+2. **一个可用的算法事实**：在 $Z^\circ$ 上，坏性可以用**更小的铅笔** $M(\lambda)$（$(n-2)\times k$，而非 $q\times k$）来测，
+   且两者的 gcd **相同**（本例都是 $\lambda^2$）。这把 S3 的被测矩阵降了一个量级。
+
 ## 状态
 
-- 引理：**[已证-纸面]**（作为**条件命题**：若 $\operatorname{row}L=U^\perp$，则双向；否则只充分）。初版的错误已更正。
-- **适用性：待核**。今天试着在具体层上核对 $q$ 与 $n-\dim U$ 的秩记账时没走通：
-  $V\subseteq U^\perp$、$\omega=\dim(V\cap K_0)$、层条件 $\omega=k-1$ 三者联立给出的约束
-  （例如 $U$ 是 1 维还是 2 维、$V\cap K_0$ 该多大）还没有算清。**在实例核对之前，不得把本引理当作层的判据使用。**
-- 三分：**定义已给，判别未做**。
+- 引理：**[已证-纸面]**（作为**条件命题**：若 $\operatorname{row}L=U^\perp$，则双向；否则只充分）。
+  初版的坐标混淆已更正。
+- **适用性：已核**（c334）：非特征层（$\dim U=2$）自动 $V=U^\perp$，双向；特征层（$\dim U=1$）只充分。
+- 三分：**定义已给，判别未做**（本轮没有测 $\Lambda(v)$ 随 $v$ 的移动）。
