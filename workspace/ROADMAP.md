@@ -3,8 +3,14 @@
 > 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
 > 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
 
-> **当前优先级（专家 97 号审计后；取代 93–96 号的排序与本文 §5 的旧顺序）**：
-> ① **修 Claim 1（分量分解）**：计数 $\le1+\delta$ 成立，但"每项是不可约分量"未证——
+> **当前优先级（专家 98 号审计后；取代 93–97 号的排序与本文 §5 的旧顺序）**：
+> ⓪ **候选线性原理（CLP）**：固定 $(A,C,L_0)$ 与秩 $\omega$，在每个秩 $\omega$ 的可行轨迹的不可约分量上，
+> 可行集要么空、要么在某个**线性子空间**中 Zariski 稠密。**已化归**为"$P_\omega$ 的分量是否线性"
+> （$P_\omega=\{\operatorname{rank}H=\omega\}\cap(5a)$）；**$m=1$ 已证成立**（定理 A，[357](augmentation_family/attempts/357_clp_single_row.md)）；
+> $m\ge2$ 是当前主问题——若假，反例指出乘法的几何藏身处。见 [356](augmentation_family/attempts/356_expert98_audit.md)。
+> ① **pinned no-go 定稿**：四假设（钉住 / 固定行协调 / 可行集非空 / 仿射线性解码）下，
+> 钉住实例不能强加新的乘法恒等式——**可写进论文**，见 [354](augmentation_family/attempts/354_pinned_gadgets_cannot_multiply.md)。
+> ② **修 Claim 1（分量分解）**：计数 $\le1+\delta$ 成立，但"每项是不可约分量"未证——
 > 要显式化行空间入射簇与其 Grassmann 层，证极限行空间构成**可容许特征纤维的真闭子集**（Plücker），
 > 且族在常秩意义下是丛。见 [342](augmentation_family/attempts/342_expert97_audit.md)。
 > ② **立 Theorem B**：$p=1$、$q=n-2$、$r_0=0$ 时非特征层点全部违反 $(5b)$（对 $A$ 一致）。
