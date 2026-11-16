@@ -71,10 +71,12 @@ Consequently we do not reprove any characterisation statement.
 ### I.4 Layer geometry (the notation used in Part II)
 
 For a candidate row space $\mathcal V=\operatorname{row}\mathcal L$ put
-$\rho=\dim\pi(\mathcal V)$, $c=\dim(\mathcal V\cap\mathcal J)$ with
-$\mathcal J=\operatorname{row}[C;CA]$ and $\pi$ the quotient map; then $q=\rho+c$. The
-**hyperplane case** is $c=k-\omega=1$; there the base space is $\mathbb P(K_0)$ and the
-admissibility constraint reads $Rv=0$, $RAv=0$ for $v=N\sigma^{\mathsf T}$.
+$\rho=\dim\pi(\mathcal V)$ and $c=\dim(\mathcal V\cap\mathcal J)$, where
+$\mathcal J=\operatorname{row}[C;CA]$ and $\pi$ is the quotient map; then $q=\rho+c$.
+Separately, $\omega=\dim(\mathcal V\cap K_0)$, so $k-\omega=\operatorname{codim}_{K_0}(\mathcal V\cap K_0)$
+measures the compression loss. The **hyperplane case** discussed in Part II is $k-\omega=1$: there the
+base space is $\mathbb P(K_0)$, and the admissibility constraint reads $Rv=0$, $RAv=0$ for
+$v=N\sigma^{\mathsf T}$.
 
 ---
 
