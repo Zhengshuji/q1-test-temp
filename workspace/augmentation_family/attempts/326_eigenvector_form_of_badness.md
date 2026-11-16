@@ -1,94 +1,96 @@
-# 326 坏性的特征向量形式：等价引理与它的边界
+# 326 坏性的谱形式（**已更正**）：充分条件、行张成假设、以及"λ 随 v 移动"的三分
 
 > 承接 325（Theorem C 归约到一个 PIT）与 94 号 Q2 的提示（"用不可观测特征向量入射簇重述"）。
-> 本文件证明一个等价引理，说明它给什么、**不给**什么。
+> **更正**：初版把 $\mathbb C^n$ 与 $\mathbb C^k$（$K_0$ 的坐标）混用，写出了
+> $(\lambda I-A)u\in\ker L_0\cap\operatorname{span}(v,Av)$ 的形式，并在证明里用了 $\ker L=\ker L_0\cap U$——
+> **那是错的**（$Av$ 未必在 $K_0$ 内，$L_0$ 只是 $q$ 行中的一行）。下面是正确的形式与条件。
 
 ## 目标
 
-把"$\operatorname{rank}P(\lambda)<\omega$"从"极大子式的 gcd"改写成**关于 $A$ 的特征结构**的条件，
-并判断这样改写是否能绕开 325 的 S3（PIT）。
+把"$\operatorname{rank}P(\lambda)<\omega$"改写成关于 $A$ 与 $v$ 的**谱**条件，并说清需要什么假设才等价。
 
 ## 设想与理由
 
-在超平面层（$\ker H=\operatorname{span}(v)$，$v=N\sigma^{\mathsf T}$）里，自由行满足
-$$r_i v=0,\quad r_iAv=0\iff r_i\in U^\perp,\qquad U:=\operatorname{span}(v,Av).$$
-于是（自由行一般张满 $U^\perp$）
-$$\ker L=(\operatorname{row}L_0+U^\perp)^\perp=\ker L_0\cap U .$$
-而 $P(\lambda)w=L(\lambda I-A)Nw$，所以 $P(\lambda)w=0\iff(\lambda I-A)u\in\ker L_0\cap U$，$u=Nw\in K_0$。
+沿用 121 的记号：$S=\ker\sigma\subset K_0$ 是超平面，$v=N\sigma^{\mathsf T}$，自由行满足 $r_iN\in S$，即
+$$r_iv=0,\qquad r_iAv=0 .$$
+固定行满足同类条件（这正是 $v\in B$ 的定义）。于是
+
+$$\text{所有行}\ r\ \text{都同时消去}\ v\ \text{与}\ Av\quad\Longrightarrow\quad \operatorname{row}L\subseteq U^\perp,\qquad U:=\operatorname{span}(v,Av).$$
+
+其中 $U^\perp$ 是 $\mathbb C^n$ 里关于标准配对的**标准正交补**（行 $r$ 就是 $\mathbb C^n$ 的向量）。
+
+而 $P(\lambda)=(\lambda L-LA)N$，故对 $w\in\mathbb C^k$、$u=Nw\in K_0$：
+$$P(\lambda)w=0\iff L(\lambda I-A)u=0\iff(\lambda I-A)u\in\ker L,\qquad \ker L=(\operatorname{row}L)^\perp .$$
 
 ## 做法
 
-### 引理（坏性的特征向量形式）
+### 引理（坏性的谱形式）
 
-> **引理.** 超平面层里，对任意 $\lambda\in\mathbb C$：
-> $$\operatorname{rank}P(\lambda)<\omega\iff
-> \exists u\in K_0:\ u\notin\operatorname{span}(v)\ \text{且}\ (\lambda I-A)u\in\ker L_0\cap\operatorname{span}(v,Av).$$
+> **引理.** 设 $v\in B$、$U=\operatorname{span}(v,Av)$，并设**行空间张满** $U^\perp$（即 $\operatorname{row}L=U^\perp$；
+> 若 $L$ 的行数 $q\ge n-\dim U$ 且取一般的行，这成立）。则对任意 $\lambda$：
+> $$\operatorname{rank}P(\lambda)<\omega\iff\exists u\in K_0:\ u\notin\operatorname{span}(v)\ \text{且}\ (\lambda I-A)u\in U .$$
 
-*证明.* $\operatorname{rank}P(\lambda)<\omega$ $\iff$（法秩为 $\omega=k-1$）$\dim\ker P(\lambda)\ge2$ $\iff$
-存在 $w\notin\ker H$ 使 $P(\lambda)w=0$。取 $u=Nw$（$w\mapsto u$ 是 $K_0$ 上的同构，$\ker H\leftrightarrow\operatorname{span}(v)$）：
+*证明.* $\operatorname{row}L=U^\perp\Rightarrow\ker L=U$。又 $\operatorname{rank}P(\lambda)<\omega=k-1\iff\dim\ker P(\lambda)\ge2\iff$
+存在 $w\notin\ker H$ 使 $P(\lambda)w=0$；而 $\ker H=\operatorname{span}(v)$（$121$ 的超平面层），
+$w\mapsto u=Nw$ 是 $K_0$ 上的同构。代入上式即得。$\square$
 
-- $P(\lambda)w=L(\lambda I-A)u$，故 $P(\lambda)w=0\iff(\lambda I-A)u\in\ker L$；
-- $\ker L=\ker L_0\cap U$（上式）；
-- $w\notin\ker H\iff u\notin\operatorname{span}(v)$。
+**只有一半时（$\operatorname{row}L\subsetneq U^\perp$）**：仍有 $\ker L\supseteq U$，引理给的是**充分**条件
+（$(5a)$ 的两个约束保证所有行消去 $v,Av$，这一步不依赖张成）。
 
-合并即得。$\square$
-
-（若自由行**没有**张满 $U^\perp$，则 $\ker L\supseteq\ker L_0\cap U$，引理给的是**充分**条件——
-这正是"按层抽样"里 $m\ge2$ 一般性假设要负责的地方。）
+（更正说明：初版写作"$\ker L=\ker L_0\cap U$"，隐含了 $Av\in K_0$ 且 $L_0$ 决定 $\ker L$，两者都不成立。）
 
 ### 它给出什么
 
-1. **坏性的见证**：一个坏点可由 $(\lambda,u)$ 当场验证——两条线性条件 + 一条"$u\notin\operatorname{span}(v)$"。
-   这比"$\gcd\neq1$"更好检验，也更好写进证书。
-2. **固定 $v$ 时是纯数值问题**：把 $\psi_\lambda:K_0\to\mathbb C^n/(\ker L_0\cap U)$、$u\mapsto(\lambda I-A)u$
-   看作仿射铅笔 $\psi_0+\lambda\psi_1$，则
-   $$\text{坏}\iff\exists\lambda:\ \operatorname{rank}(\psi_0+\lambda\psi_1)\le k-2 .$$
-   给定数值的 $v$，这是矩阵铅笔的秩跌落问题，**多项式时间**（Kronecker/gcd；无符号参数）。
-3. **与 $A$ 的特征结构挂钩**：条件形如"$\lambda$ 是 $A$ 在商空间 $\mathbb C^n/(\ker L_0\cap U)$ 上的一个特征值"，
-   把问题移到了 $A$ 的谱与 $U$ 的相互作用上——这正是 94 号建议的方向。
+1. **坏性的 $(\lambda,u)$ 证书**：一个坏点由两条线性条件 + "$u\notin\operatorname{span}(v)$" 当场验。
+2. **固定 $v$ 时是纯数值问题**：$\psi_\lambda:K_0\to\mathbb C^n/U$、$u\mapsto(\lambda I-A)u$ 是仿射铅笔
+   $\psi_0+\lambda\psi_1$，$\ker\psi_\lambda\ni$ 至少 $\operatorname{span}(v)$，故
+   $$\text{bad}\iff\exists\lambda:\ \operatorname{rank}(\psi_0+\lambda\psi_1)\le k-2 .$$
+   数值矩阵、无符号参数 ⟹ 多项式时间（Kronecker/子式 gcd）。
+3. **坏集 $\Lambda(v)$ 的显式描述**：记
+   $$\Lambda(v)=\{\lambda\in\mathbb C:\ \dim\{u\in K_0:(\lambda I-A)u\in U\}\ge2\},$$
+   它是 $(k-1)$-子式的 gcd 的零点集，**有限**（除非 $\psi_\lambda$ 恒降秩）。
 
-### 它**不**给什么
+### 遗留：$\lambda$ 随 $v$ 的三分
 
-- 判定仍要回答"**存在** $v\in B$ 使上面不成立"，即 $\exists v$ 的量词仍在。
-  由 324 的分量结构 + 闭性，这等价于"generic $v$ 上成立"，而"generic"的判定仍是 325 的 S3（PIT）。
-- 所以引理**不**消掉 S3；它把 S3 的被测对象从"$\binom{q}{\omega}$ 个 $\omega$-子式的 gcd"换成
-  "一个 $(n-\dim(\ker L_0\cap U))\times k$ 仿射铅笔的 $(k-1)$-子式 gcd"。哪个更小取决于 $n,q,\omega$ 的相对大小，
-  没有无条件优势。
+判定要回答"$\exists v\in B$：$\Lambda(v)=\varnothing$"。按 $\Lambda(v)$ 随 $v$ 的行为分三类：
+
+| 类 | 定义 | 现状 |
+|---|---|---|
+| **1 固定根** | $\exists\lambda_0$ 使 $\lambda_0\in\Lambda(v)$ 对**所有** $v$ 成立（等价于 $\lambda_0 I-A$ 的某个子式恒零） | 104 的 $Z^\circ$ 属此类（$\lambda_0=0$）；**已可判**（325 的 S2，精确除法） |
+| **2 覆盖型** | $\lambda$ 随 $v$ 变但 $\Lambda(v)$ 由一个与 $v$ 无关的有限集覆盖 | 未判；若能证，S3 退化为有限次数值检验 |
+| **3 真移动** | 否则（公共根真正随 $v$ 移动） | 未判；这一类才真正需要 S3 的 PIT |
 
 ## 进展
 
-- 引理及证明已给出（依赖"自由行张满 $U^\perp$"这个一般性假设，否则只给充分方向）。
-- 三个后果（坏性见证 / 固定 $v$ 数值可判 / 与谱结构挂钩）已明确。
-- 边界已写明：**不**消掉 S3。
+- 引理已更正（假设改为"行张满 $U^\perp$"，证明改为 $\ker L=U$）；初版的错误与该错误为何不成立已写明。
+- 三个后果（证书 / 固定 $v$ 数值可判 / $\Lambda(v)$ 的显式描述）成立。
+- 三分表已写出，作为 S3 的判定转接点。
 
 ## 最终结论
 
-1. 坏性有了一个**谱形式**的等价刻画（引理），它把"gcd 语言"换成"$\lambda$ 是某商空间上的特征值"。
-2. 对固定 $v$，判定是数值的、多项式时间的——所以 325 的 S2/S3 里"逐点检验"那一半是廉价的；
-   昂贵的一直是 **$\exists v$ 的 generic 判定**。
-3. 94 号说 Q2"可能绕过恒等测试"——本文件的判断是：**光靠这个等价不够**；要绕过 PIT，还需要
-   "商空间上的特征值随 $v$ 如何移动"的结构性结论（例如：$B^\circ$ 上特征值集合是常值 / 有限覆盖 /
-   或存在一个与 $v$ 无关的公共 $\lambda_0$）。这是一个明确的、可攻的命题。
+1. 坏性有**谱形式**（在行张成假设下双向；否则充分）。
+2. 逐点判定便宜（数值铅笔的秩跌落）；昂贵的仍是"$\exists v$"，即 325 的 S3。
+3. **下一步的靶子被精确化**：证明"类 2 覆盖"或给出"类 3"的实例。若所有超平面分量都落在 1/2 类，则 S3 可用有限检查代替 ⟹ 定理 C 有望。
 
 ## 放弃原因
 
-- 没有证明"特征值随 $v$ 的移动"的任何结构性结论（那是下一步的靶子）。
-- 没有处理自由行未张满 $U^\perp$ 的退化情形（此时引理只给充分方向）。
+- 没有证明三分中"类 2/类 3"的判别准则，也没有构造类 3 的实例。
+- 行张成假设在 $q<n-\dim U$ 时不成立，此时只有充分方向（未处理）。
 
 ## 残留价值
 
-- 一个可写进论文的等价刻画（谱形式），以及坏性的 $(\lambda,u)$ 证书格式；
-- 明确了"逐点便宜、generic 昂贵"的分界——这解释了为什么 123 的抽样在实践上有效而理论上不够；
-- 把 S3 的靶子具体化为"特征值随 $v$ 的移动"这一结构问题。
+- 一个更正后的、可写进论文的谱形式引理（含正确假设）；
+- $\Lambda(v)$ 的显式描述与三分表——把 S3 从"一个 PIT"进一步收窄成"类 2 vs 类 3"的结构判断；
+- 记录了初版坐标混淆的错误，避免后续会话沿用。
 
 ## 相关文件
 
 - [attempts/325](325_theorem_c_cost_model.md)（S3：唯一的 PIT）
 - [attempts/324](324_hyperplane_component_theorem.md)（分量结构）
-- [attempts/121](121_hyperplane_vector_bundle.md)（$U=\operatorname{span}(v,Av)$ 与 $\rho$）
-- [docs/05 Q9](../../../docs/05_open_questions.md)（分量与谱）
+- [attempts/121](121_hyperplane_vector_bundle.md)（$S=\ker\sigma$、$U=\operatorname{span}(v,Av)$、$\rho$）
+- [docs/05 Q9](../../../docs/05_open_questions.md)
 
 ## 状态
 
-- 引理：**[已证-纸面]**（在"自由行张满 $U^\perp$"下双向；否则充分）。
-- 结构性结论（特征值移动）：**[未做]**。
+- 引理：**[已证-纸面]**（行张成假设下双向；否则充分）。初版错误已更正。
+- 三分：**定义已给，判别未做**。
