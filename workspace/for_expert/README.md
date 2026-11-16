@@ -5,16 +5,13 @@
 
 ## 当前对外文档
 
-- **[93_left_inverse_degree_and_directions.md](93_left_inverse_degree_and_directions.md)** —— **待回复**。
-  三块前沿（超平面确定化、型控制、ARM 翻译）+ 两个新观察（左逆次数 $\omega-1$ 猜想、固定 $q$ 的变量账本）
-  + 六个请求（含"四件事怎么排序"与"是否已有可对照的问题类"）。
-
-（92 及以前已收到回复并归档。）
+（暂无待回复；93 已收到回复并归档。落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
 
 ## 已归档（提问与回复成对）
 
 | 编号 | 提问 | 回复 | 要点 |
 |---|---|---|---|
+| **93** | [93_left_inverse_degree_and_directions.md](archive/93_left_inverse_degree_and_directions.md) | [93_left_inverse_degree_and_directions-reply.md](archive/93_left_inverse_degree_and_directions-reply.md) | **总判断**：瓶颈已从"取上界"转到"无约束可行性的几何与复杂度"；三个中心问题（几何能否出精确算法 / 代数能否出 sound 归约 / 是否有更锐的左逆结构定理），建议按此重组，避免碎片化。**Q1** 最高优先的几何题：改用**齐次化极大子式** $Q(s,t)=sX-tG$（含无穷远点）、subresultant/系数矩阵秩条件表达 $Y_d$，再对例外轨迹**递归 generic-gcd**；警告**次数界≠多项式算法**（还须控分量数、表示复杂度、分解位复杂度、递归深度）。**Q2** 用 Kronecker 箭图语言，但箭图 **tame 而非有限表示型** ⟹ 必须区分离散剖面 / 连续模 / 嵌入数据，拆成三条陈述（有限剖面 / 代数分层 / 一致几何复杂度），从 $c=2$ 起。**Q3** $q1\in\mathrm{FPT}(q)$ **仍可能**：$\Theta(q^2)$ 变量只是当前 QE 编码的限制，**不是**任何算法的下界；暂不做 W[1]-hard。**Q4** 先证**全局秩解码翻译引理**（sound + complete，双向；仅"源见证⟹可行观测器"不够），弃局部乘法门；no-go 只作内部技术结果；不要假设固定秩 3 自动传递；$\mathcal T$ 的逐行同一是最可能的障碍。**Q5** 提到 **Hautus 形式 + 可观测性指标**并找内蕴刻画（据此本项目证得 $d_{\min}=\nu-1$，见 attempts/321）。**Q6** 优先序 Q5→Q1→Q4(平行)→Q2(长期)→Q3(缓)，投入约 60% 代数/几何、40% 全局硬度。**审计**：FPT 的多项式因子指数须**与 $\ell$ 无关**（否则退化为 XP）、FIND 位模型要先关、不得暗示 $\exists\mathbb R$-complete、DEC/OPT/FIND 三分。 |
 | **92** | [92_fpt_proof_reaudit.md](archive/92_fpt_proof_reaudit.md) | [92_fpt_proof_reaudit-reply.md](archive/92_fpt_proof_reaudit-reply.md) | **Verdict: not yet submission-ready as a bit-complexity theorem**，但数学架构强、不要改路线。**三处客观错误**：(1) $\sigma_{\omega+1}$ 的主子式数是 $\binom{\nu}{\omega+1}$ 而非 $\binom{\nu}{\omega}$；(2) 图矩阵须写成 $\nu\times2\ell$（换坐标之后），否则与 $\binom{\ell}{\omega}$ 不一致；(3) 分支剪枝须显式写出 $1\le\omega\le\ell$、$\omega\le\nu\le2\omega$。**核心缺口**：FIND 的位复杂度不能由“算术数 × 多项式位代价”推出（中间量位长无界），必须引**直接给位复杂度**的定理；输出还必须含**根指定**。**其它**：恢复 $R$ 用有理线性变换而非乘法表；预处理与多项式系统构造分开；$\ell=0$ 与 $\omega=0$ 分支单列；行槽模型写进标题或副标题（他偏好副标题）。**一处他自己记错**：称 BPR 第二版 Ch.13 是 CAD、Ch.15 是 $\exists\mathbb R$；实际目录为 Ch.11 CAD、Ch.13 Existential Theory、Ch.14 QE、Ch.15 Roadmaps，故 §13.1 Theorem 13.11 的引用无误 |
 | **88** | [88_genre_and_proof_detail.md](archive/88_genre_and_proof_detail.md) | [88_genre_and_proof_detail-reply.md](archive/88_genre_and_proof_detail-reply.md) | **体裁**：定位为 parameterized algorithms / complexity 论文（控制论只作动机）；**结构压缩为 headline，Cauchy–Binet 为关键算法技术**，二者分层而非并列。**六处证明**的处理与风险重排：系数位长（必须完整展开，专家列了 8 项链条）> Theorem 1 的指数吸收（写出 $B(q,k)\le\mathcal L^{2q}$ 等四行算式）> Lemma 2（显式写出 $\Phi$ 的核）> Lemma 5（显式系数映射与次数窗口）> Lemma 1(iii)、Lemma 3（各补证一两句）。另：摘要按"结构耦合 → 参数 → 两界 → Cauchy–Binet 作用"重写；正文按"算法描述 / 正确性 / 运行时间 / 参数依赖"四段；形式化措辞改为"若干关键抽象组件已形式化" |
 | **87** | [87_lean_coverage.md](archive/87_lean_coverage.md) | [87_lean_coverage-reply.md](archive/87_lean_coverage-reply.md) | 形式化顺序：先补矩阵压缩恒等式 $(\ast)$，再 **G2**（两个一般线性组合避开有限根集 → 直接调用两多项式 Bézout；不要对 gcd 归纳，否则次数膨胀）、**G3**（不要造矩形 adjugate，用 $S_I=\operatorname{adj}(Q_I)E_I$ 与方阵 `adjugate_mul`；$\deg S\le(\omega-1)+(\omega-1)$）；**G1** 有外部 Lean 4.30 成果 `ClassicalGaps.cauchy_binet_det` 可先移植；**G4** 留在论文做 Cramer/Hadamard 审计；**G5** 必须先排除"枚举列集 $J$ 导致指数级公式"——已核：本文编码不枚举 $J$，见论文 Theorem 3 证明 |

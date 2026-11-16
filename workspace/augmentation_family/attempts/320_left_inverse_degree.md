@@ -4,7 +4,7 @@
 > (i) 固定 $q$ 的编码能否压到 $O(q)$ 个变量（若能，$q$ 的 W[1]-hard 就被堵死）；
 > (ii) $r=0$ 判定所用的 Bézout 次数界 $\deg S\le2\omega-2$ 是否紧。
 > 验证脚本：[c330](../../../tools/verification/c330_certificate_degree.py)。
-> 送审件：[93](../../for_expert/93_left_inverse_degree_and_directions.md)。
+> 送审件：[93](../../for_expert/archive/93_left_inverse_degree_and_directions.md)。
 
 ## 目标
 
@@ -77,6 +77,9 @@ $d=0$ 需 $S_0G=-I_\omega$，故 $q-\omega\ge\omega$ 是常数左逆存在的必
 
 ## 最终结论
 
+> **注（321）**：下面第 2 条的猜想已解决——由 93 号提示（Hautus + 可观测性指标）得到
+> $d_{\min}=\nu-1$（[321](321_expert93_verdict_and_degree_theorem.md) 定理 1），故 $\le\omega-1$ 成立且被锐化。
+
 1. **账本**：固定 $q$ 的编码是 $\Theta(q^2)$ 变量；$GL_\omega$ 商掉后 $2q\omega-\omega^2$ 仍是 $\Theta(q^2)$，
    规范固定的图表代价 $\binom{q}{\omega}$ 对 XP 无害但不减变量。
    因此"把固定 $q$ 升级成 FPT($q$)"不是记账问题，而是需要新算法思想的问题（送审问题之一）。
@@ -118,9 +121,10 @@ $d=0$ 需 $S_0G=-I_\omega$，故 $q-\omega\ge\omega$ 是常数左逆存在的必
 - [attempts/312](312_fixed_q_proof_sketch.md)（变量账本的出处）
 - [attempts/317](317_85_verdict_r0.md)（$\deg S\le2\omega-2$ 与 $r=0$ 系统）
 - [c318](../../../tools/verification/c318_r0_linear_system.py)（同一线性系统构造）
-- 送审件：[93](../../for_expert/93_left_inverse_degree_and_directions.md)
+- 送审件：[93](../../for_expert/archive/93_left_inverse_degree_and_directions.md)
 
 ## 状态
 
 - 账本：**[已证-纸面]**（计数）+ **[精确验证]**（c330 (A)）。
-- 次数界：**[猜想]**，证据为 **[精确验证]**（c330 (B)(C)），无证明。
+- 次数界：**[已证-纸面]**（[321](321_expert93_verdict_and_degree_theorem.md) 定理 1：$d_{\min}=\nu-1$）
+  + **[精确验证]**（c330 (B)(C) 与 c331 255/255 + 构造 8/8）。本文件的猜想部分已被锐化为等式。
