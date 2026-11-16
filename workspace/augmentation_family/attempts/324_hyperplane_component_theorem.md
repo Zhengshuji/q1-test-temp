@@ -43,6 +43,10 @@ $$E=\bigcup_{\lambda}\ E_\lambda,\qquad E_\lambda=\mathbb P\bigl(K_0\cap\ker(A-\
 > （含 $\dim(V\cap K_0)=k-1$ 的条件）未必是向量丛。
 > 要补的是：把行空间入射簇及其 Grassmann 层显式化，证明**极限行空间构成可容许特征纤维的真闭子集**
 > （可用 Plücker 坐标），且族在常秩意义下是丛。**在这之前，本文只能声称计数上界，不能声称"这就是分量分解"。**
+>
+> **修复（[343](343_stratified_cover_fix.md)）**：判据其实**不需要分量**——只需有限个不可约块的**覆盖**。
+> 用 Grassmann 的有限仿射图卡切块，每块不可约 ⟹ 逐块 generic-gcd 判据照旧成立。
+> 所以本文的正确用途是"**有限不可约覆盖 + 计数上界**"，"分量"一词应撤掉。
 
 *证明.* (i) 覆盖：任取 $(\sigma,y)\in Z$；若 $\sigma\in B^\circ$ 则在开部，否则 $\sigma\in E_\lambda$ 某个，故在 $F_\lambda$。(ii) $Z^\circ$ 不可约：它是"不可约底 $B^\circ$ + 向量丛纤维"的全空间之闭包。(iii) $F_\lambda$ 不可约：$E_\lambda$ 是不可约射影子空间，$W_\sigma$ 在其上秩恒为 $d_0-1$，故是向量丛。(iv) 两两不可比：$Z^\circ$ 有底在 $B^\circ$ 上的点，故 $Z^\circ\not\subseteq F_\lambda$；反之 $F_\lambda$ 在 $\sigma\in E_\lambda$ 处的纤维是 $d_0-1$ 维，而 $Z^\circ$ 在该处的纤维是 $\{W_{\sigma'}\}$ 的极限——Grassmannian 里 $d_0-2$ 维子空间的极限仍是 $d_0-2$ 维（且含于 $W_\sigma$），故可取 $y\in F_\lambda\setminus Z^\circ$。$\square$
 > **（(iv) 已被 97 号指出有漏洞，见上方更正。）**
