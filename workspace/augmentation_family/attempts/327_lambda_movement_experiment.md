@@ -70,6 +70,22 @@ $v_7\mapsto\lambda^2+3\lambda/5$（根 $-3/5,0$）；$v_9\mapsto\lambda^2+2\lamb
 - [c334](../../../tools/verification/c334_spectral_form_check.py)（引理的实例核对）
 - [c335](../../../tools/verification/c335_lambda_movement.py)（本文件）
 
+## 补充：$\det M\equiv0$ 与次数恒为 2（结构原因）
+
+实测后又查了原因，结果比预期的干净：
+
+**命题（一行）.** 设 $Q$ 为 $U^\perp$ 的基（行），$M(\lambda)=Q(\lambda I-A)N$。则
+$$Qv=QAv=0\ \Longrightarrow\ M(\lambda)\,c_v=0\quad(\forall\lambda),$$
+其中 $c_v$ 是 $v$ 在 $N$ 下的坐标。故 $\det M\equiv0$。
+
+*证明.* $M(\lambda)c_v=Q(\lambda I-A)Nc_v=Q(\lambda v-Av)=\lambda Qv-QAv=0$。$\square$
+
+两个后果：
+1. $\operatorname{rank}M(\lambda)\le n-\dim U-1$ 恒成立；非特征层（$\dim U=2$、$\operatorname{row}L=U^\perp$）上
+   坏 $\iff\operatorname{rank}M(\lambda)\le\omega-1$，而 $M$ 恒有核方向 $c_v$ ⟹ 等价于**商掉 $c_v$ 后的 $(n-2)\times(k-1)$ 铅笔**的 rank $\le1$。
+2. **实测**：换 6 个**随机** $A$（不是伴随矩阵）复核，$\det M\equiv0$ 全部成立、$\deg\gcd$ **恒为 2**。
+   所以"次数为 2"不是 E3 那个 $A$ 的假象。
+
 ## 状态
 
 - 第 3 类存在：**[精确验证]**（10 个 $v$，8 个不同 gcd，根集各不相同）。

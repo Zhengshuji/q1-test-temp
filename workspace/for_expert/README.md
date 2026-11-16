@@ -5,8 +5,11 @@
 
 ## 当前对外文档
 
-（暂无待回复；94 已收到回复并归档。落实见 [attempts/323](../augmentation_family/attempts/323_expert94_verdict.md)。）
+- **[95_hyperplane_experiments_and_conjectures.md](95_hyperplane_experiments_and_conjectures.md)** —— **待回复**。
+  $c=1$ 层的实验记录（E1–E4：两支分解、$V=U^\perp$ 与谱形式的双向/单侧、根随 $v$ 移动、$\det M\equiv0$ 与次数恒为 2）
+  + 四条猜想（次数恒定 / 三分其实是二分 / 降维铅笔够用 / 特征纤维是好的）+ 四个请求。
 
+（94 已收到回复并归档，落实见 [attempts/323](../augmentation_family/attempts/323_expert94_verdict.md)。）
 （93 已收到回复并归档，落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
 
 ## 已归档（提问与回复成对）
