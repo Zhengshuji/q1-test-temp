@@ -91,7 +91,7 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 | 分量 | $Z=Z^\circ\cup\bigcup_\lambda F_\lambda$（一般闭包 + 各特征 locus 上的**满纤维**），$\#\le1+\delta$，每项显式参数化 | [324](workspace/augmentation_family/attempts/324_hyperplane_component_theorem.md) |
 | 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) |
 | 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/augmentation_family/attempts/325_theorem_c_cost_model.md) |
-| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**行空间张满 $U^\perp$ 时**双向，否则充分；初版的 $\ker L_0\cap U$ 形式已更正）；$\Lambda(v)$ 有限、三分（固定根 / 覆盖 / 真移动） | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
+| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**仅当行空间张满 $U^\perp$**；否则充分；初版的 $\ker L_0\cap U$ 形式已更正）。**适用性待核**：层条件 $\omega=k-1$ 与 $V\subseteq U^\perp$ 的秩记账未走通 | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
 
 > **注意**：现在**不能**说"$c=1\in\mathrm P$"。94 号拆的三定理里只有 **A（分量判据）、B（有限归约）可声称**，
 > **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/augmentation_family/attempts/323_expert94_verdict.md)）。
