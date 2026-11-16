@@ -5,8 +5,15 @@
 
 ## 当前对外文档
 
-（暂无待回复；97 已收到回复并归档。落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
+（暂无待回复；98 已收到回复并归档。落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
 
+- **[98_multiplication_gate_anatomy.md](98_multiplication_gate_anatomy.md)** —— **待回复**。
+  乘法门的解剖：$\lambda=0$ 上界（$\operatorname{rank}H\le\dim(A K_0)$）、**钉住引理**、
+  **钉住 ⟹ 只能线性**（Zariski 稠密）、**极大性引理**（加行必然制造公共根）、
+  逃逸分类（放大不可能 / 缩小唯一）、以及 ARM 侧的载体界 $d_0\le n-p$。
+  五问：两定理是否成立、极大性是否已知、"未钉住 + 极大"是否是唯一可造区、是否该转做 no-go、ARM 侧障碍是否已知。
+
+（97 是超平面审计，已归档；落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
 （96 已收到回复并归档，落实见 [attempts/335](../augmentation_family/attempts/335_expert96_verdict.md)。）
 （95 已收到回复并归档，落实见 [attempts/328](../augmentation_family/attempts/328_quotient_pencil_theorem.md)。）
 （94 已收到回复并归档，落实见 [attempts/323](../augmentation_family/attempts/323_expert94_verdict.md)。）
