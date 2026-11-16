@@ -46,7 +46,9 @@ $$\operatorname{finrank}(\operatorname{range}(f\circ g))
 =\operatorname{finrank}(\operatorname{range}g)-\operatorname{finrank}(\operatorname{range}g\sqcap\ker f).$$
 
 - **结果**：[`tools/lean/MyProof/PropC.lean`](../../../tools/lean/MyProof/PropC.lean) 编译通过（`lake env lean` **exit=0**），
-  两条声明 `propC_rank_identity`、`propC_consequence` 已登记 `tools/lean/STATEMENT_MAP.md`，`audit_lean_statements` 0 问题。
+  三条声明 `propC_rank_identity`、`propC_consequence`、`rank_drop_of_mem_common` 已登记
+  `tools/lean/STATEMENT_MAP.md`，`audit_lean_statements` 0 问题。
+  （第三条是 Prop D 的核心抽象形式：$v\ne0$ 同时在 $\operatorname{range}g$ 与 $\ker f$ 里 ⟹ 秩至少降一。）
 - **踩过的两个坑（值得记）**：
   1. 这个 Mathlib 是**部分预编译**的：`Mathlib.LinearAlgebra.FiniteDimensional` / `.Rank` / `.Dimension`
      **没有** `.olean`，必须用子模块名 `Mathlib.LinearAlgebra.Dimension.Finrank`、

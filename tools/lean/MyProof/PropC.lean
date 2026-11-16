@@ -58,3 +58,19 @@ theorem propC_consequence (g : U →ₗ[K] V) (f : V →ₗ[K] W)
   have hpos : 0 < Module.finrank K ↥(LinearMap.range g ⊓ LinearMap.ker f) := Module.finrank_pos
   have h := propC_rank_identity g f
   omega
+
+/-- **Prop D 的核心（抽象版）**：若某个 `v ≠ 0` 同时落在 `range g` 与 `ker f` 里，
+则复合的秩严格比 `range g` 的维数至少少一。
+
+论文里 `g = AN`（`range g = AK₀`）、`f = L`（`ker f = V^⊥`）、`v` 是核方向且 `v ∈ AK₀`，
+于是 `rank(LAN) + 1 ≤ dim(AK₀)`——这正是零频障碍（Prop C 的推论）的抽象形式。 -/
+theorem rank_drop_of_mem_common (g : U →ₗ[K] V) (f : V →ₗ[K] W) (v : V)
+    (hv : v ∈ LinearMap.range g) (hvker : v ∈ LinearMap.ker f) (hv0 : v ≠ 0) :
+    Module.finrank K ↥(LinearMap.range (f.comp g)) + 1 ≤
+      Module.finrank K ↥(LinearMap.range g) := by
+  refine propC_consequence g f ?_
+  intro hbot
+  have hmem : v ∈ LinearMap.range g ⊓ LinearMap.ker f := ⟨hv, hvker⟩
+  rw [hbot] at hmem
+  have hzero : v = 0 := by simpa using hmem
+  exact hv0 hzero

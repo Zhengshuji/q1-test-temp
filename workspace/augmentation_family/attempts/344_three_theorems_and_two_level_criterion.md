@@ -75,7 +75,10 @@ $\ker L=V^\perp$，得恒等式。再由 $V\subseteq v^\perp$（自由行的条�
 $AK_0=\operatorname{span}\{(2,0,0,0,0),(3,-3,0,0,0)\}$，$\dim(AK_0)=2=\omega$，且 $e_1\in AK_0\cap V^\perp$；
 由 Prop C，$\operatorname{rank}H_A\le1<\omega$ 对每个可容许 $V$。$\square$
 
-**等级**：`[已证-纸面]` + `[精确验证 40/40]`（c341/c343）。
+**等级**：`[已证-纸面]` + `[精确验证 40/40]`（M3）。**`[Lean]`（核心抽象形式）**：
+`rank_drop_of_mem_common`（[PropC.lean](../../../tools/lean/MyProof/PropC.lean)，`lake env lean` 退出码 0）——
+"$v\ne0$ 同时落在 $\operatorname{range}g$ 与 $\ker f$ ⟹ 复合秩至少降一"，取 $g=AN$、$f=L$ 即得
+$\operatorname{rank}(LAN)+1\le\dim(AK_0)$；具体矩阵 $A$ 的秩计算仍未形式化。
 
 ### 两级判据（框架）
 
