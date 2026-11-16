@@ -91,7 +91,8 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 | 分量 | $Z=Z^\circ\cup\bigcup_\lambda F_\lambda$（一般闭包 + 各特征 locus 上的**满纤维**），$\#\le1+\delta$，每项显式参数化 | [324](workspace/augmentation_family/attempts/324_hyperplane_component_theorem.md) |
 | 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) |
 | 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/augmentation_family/attempts/325_theorem_c_cost_model.md) |
-| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**非特征层自动 $V=U^\perp$，双向；特征层只充分**；初版的 $\ker L_0\cap U$ 形式已更正）。c334 实例核对通过；在 $Z^\circ$ 上可用更小的铅笔 $(n-2)\times k$ 替代 $q\times k$ | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
+| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**非特征层自动 $V=U^\perp$，双向；特征层只充分**；初版的 $\ker L_0\cap U$ 形式已更正）。c334/c335 核对通过；$Z^\circ$ 上可用 $(n-2)\times k$ 铅笔替代 $q\times k$ | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
+| 三分（$\lambda$ 随 $v$） | **第 3 类存在**（c335：10 个 $v$ 给出 8 个不同 gcd、零点各异）⟹ **S2 不能闭合定理 C**；新靶子 = "gcd 次数在分量上恒定" | [327](workspace/augmentation_family/attempts/327_lambda_movement_experiment.md) |
 
 > **注意**：现在**不能**说"$c=1\in\mathrm P$"。94 号拆的三定理里只有 **A（分量判据）、B（有限归约）可声称**，
 > **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/augmentation_family/attempts/323_expert94_verdict.md)）。
