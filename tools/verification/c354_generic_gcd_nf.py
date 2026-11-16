@@ -289,8 +289,13 @@ def decide(seed: int):
             continue
         coeffs = [int(fp.coeff_monomial(x**i)) for i in range(deg)] + [1]
         Fq = NF(coeffs)
-        Mf = [[Fq.elt(F(sp.Rational(M[i, j]).p), F(sp.Rational(M[i, j]).q)) for j in range(k)]
-              for i in range(k)]
+        Mf = []
+        for i in range(k):
+            row = []
+            for j in range(k):
+                r = sp.Rational(M[i, j])
+                row.append(Fq.elt(F(r.p, r.q)))
+            Mf.append(row)
         if deg == 1:
             mu = Fq.elt(F(-int(fp.coeff_monomial(1))))
         else:

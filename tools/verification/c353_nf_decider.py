@@ -52,9 +52,15 @@ def rank_over(Fq, rows):
 
 
 def to_field(Fq, mat):
-    """sympy 有理矩阵 -> 域元素矩阵（行列表）。"""
-    return [[Fq.elt(F(int(mat[i, j]))) if mat[i, j].is_Integer else Fq.elt(F(mat[i, j].p), F(mat[i, j].q))
-             for j in range(mat.cols)] for i in range(mat.rows)]
+    """sympy 有理矩阵 -> 域元素矩阵（行列表）。注意：有理数 p/q 对应**常数**域元素 p/q。"""
+    out = []
+    for i in range(mat.rows):
+        row = []
+        for j in range(mat.cols):
+            r = sp.Rational(mat[i, j])
+            row.append(Fq.elt(F(r.p, r.q)))
+        out.append(row)
+    return out
 
 
 def decide(seed: int, verbose=False):
