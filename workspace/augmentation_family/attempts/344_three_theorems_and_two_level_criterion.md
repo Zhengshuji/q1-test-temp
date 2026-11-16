@@ -41,6 +41,9 @@ $$n-2-p=n-3\le k-1 .$$
   故 $\deg\det(\lambda X'-G')=k-1\ge1$，在 $\mathbb C$ 上有根 ⟹ 该处降秩 ⟹ 坏。$\square$
 
 **等级**：`[已证-纸面]`（M3：96 号 + 97 号两轮确认；前提 $q=n-2$ 由 97 号指出）。
+**`[Lean]`（取根一步）**：`quadratic_has_root`（[Quad.lean](../../../tools/lean/MyProof/Quad.lean)，
+`lake env lean` 退出码 0）——代数闭域上非平凡二次必有根，即 $\det(\lambda X'-G')$ 首项系数可逆时的"必有复根"。
+矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"未形式化，已在 `STATEMENT_MAP` 的差异栏注明。
 
 *备注*：$k=1$（$\omega=0$）时论证空转，需另行处理；本项目的模式 $k=3$ 不受影响。
 

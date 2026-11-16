@@ -920,3 +920,9 @@
 - `propC_consequence` —— `range g ⊓ ker f ≠ ⊥` ⟹ $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop C 推论](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍 $v\in AK_0$ ⟹ $\operatorname{rank}H_A\le\dim(AK_0)-1$ 的抽象核。**差异**：无。
 
 - `rank_drop_of_mem_common` —— 若 `v ≠ 0` 同时落在 `range g` 与 `ker f`，则 $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop D 的核心](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍的抽象形式（$g=AN$、$f=L$、$v\in AK_0\cap V^\perp$ ⟹ $\operatorname{rank}(LAN)\le\dim(AK_0)-1$）。**差异**：无。
+
+### Quad.lean —— Theorem B 的取根一步（attempts/344）
+
+- `exists_sq_eq_of_isAlgClosed` —— 代数闭域上每个元素是完全平方。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：判别式的平方根。**差异**：无。
+
+- `quadratic_has_root` —— $a\ne0$ ⟹ $\exists x,\ a x^2+b x+c=0$（代数闭域上的非平凡二次必有根）。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：临界档 $\det(\lambda X'-G')$ 首项系数可逆 ⟹ 有复根 ⟹ 该处降秩。**差异**：矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"（展开与次数记账）**未形式化**。
