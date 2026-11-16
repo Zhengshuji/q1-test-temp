@@ -50,10 +50,19 @@ $\operatorname{row}H_q=\operatorname{span}\{e_1,(1,1,0)\}$。
 
 ## 一般判据：CLP $\iff$ 可行集被锁在**单个**行空间里
 
-上面的几何可以讲成一般情形。对固定的 $\omega$ 与每个 $\omega$ 维子空间 $W\subseteq\mathbb C^k$（含 $\operatorname{row}H_0$），令
-$$L_W=\{R:\ \text{所有行落在 }W\ \text{里且张满它}\}\quad(\text{一个线性空间}),$$
-则降秩层是**Grassmannian 上的并**：
-$$P_\omega=\bigcup_{W\in\mathrm{Gr}(\omega,k),\ W\supseteq\operatorname{row}H_0} L_W\cap(5a).$$
+> **更正（99 号 §1）**：原文写的
+> $$\{\operatorname{rank}H=\omega\}=\bigcup_W M_W\qquad\text{（$M_W=\{h_i,g_i\in W\}$）}$$
+> 是**错的**：$\operatorname{rank}H=\omega$ 只约束 $h_i$，不约束 $g_i$。
+> （$W_0=0$、$m=1$、$\omega=1$ 时取 $h\in W$、$g\notin W$：$\operatorname{rank}H=1$ 但点不在 $M_W$ 里。）
+> 正确形式是**可行**秩层的分解（在固定行协调 $\operatorname{row}H_{A,0}\subseteq W_0$ 下）：
+> $$\boxed{\mathcal F_\omega=\bigcup_{W\in\mathrm{Gr}(\omega,k),\ W\supseteq W_0}\Bigl[M_W\cap\{\operatorname{rank}H=\omega\}\cap\{(5b)\}\Bigr]}$$
+> **开集性不受影响**：$M_W$ 上恒有 $\operatorname{rank}H\le\omega$，故 $\{\operatorname{rank}H=\omega\}$ 是 $M_W$ 里的开集，
+> 与 $(5b)$ 的开集相交仍是开集。
+
+对固定的 $\omega$ 与每个 $\omega$ 维子空间 $W\subseteq\mathbb C^k$（含 $W_0=\operatorname{row}H_0$），
+$$L_W=\{R:\ h_i,g_i\in W\}\quad(\text{线性空间}),$$
+则**可行**集是 Grassmannian 上的并：
+$$\mathcal F_\omega=\bigcup_{W\supseteq W_0}L_W\cap\{\operatorname{rank}H=\omega\}\cap\{(5b)\}.$$
 
 > **判据.** 若可行集 $\mathcal F_\omega$ 中两个点的压缩行空间 **不同**（$W\ne W'$），且其中点秩 $>\omega$，
 > 则 CLP 的"闭包线性"读法为假。反之，若 $\mathcal F_\omega$ 只落在**一个** $W$ 里（即行空间被锁死），
@@ -75,15 +84,24 @@ $$P_\omega=\bigcup_{W\in\mathrm{Gr}(\omega,k),\ W\supseteq\operatorname{row}H_0}
 
 ## 最终结论
 
-1. **CLP 的"闭包是线性空间"形式在 $m=2$、$\omega=2$ 时为假**，有精确证书，而且**不需要不可约性**：
+1. **CLP 的"闭包是线性空间"形式在 $m=2$、$\omega=2$ 时为假**，有精确证书，而且**不需要不可约性**。
+   **论证按 99 号 §3.1 更正**（原文说"精确秩层是闭的"是错的——精确秩层只是局部闭）：
 
-   > 设 $\mathcal F$ 是可行集，$\overline{\mathcal F}$ 是它的 Zariski 闭包。若 $\overline{\mathcal F}$ 是线性空间 $L$，
-   > 则 $\mathcal F\subseteq L\subseteq P_\omega$（$P_\omega$ 闭）。但 $H_p,H_q\in\mathcal F\subseteq L$，
-   > 故其中点 $\in L\subseteq P_\omega$；而中点 $\det\ne0$，即中点 $\notin P_\omega$——矛盾。$\square$
+   > 每个可行点的 $\operatorname{rank}H=\omega=2$，故可行集的 Zariski 闭包含于**闭**行列式簇
+   > $D_2=\{H:\operatorname{rank}H\le2\}$。若闭包是线性空间 $L$，则 $H_p,H_q\in L$，故中点 $\in L$；
+   > 而 $H_m\notin D_2$（$\det=\tfrac14\ne0$）——矛盾。$\square$
 
-   **这一步是本轮的关键更正**：上一版说"分量级仍需 $C$ 的不可约性"，其实不必——
-   因为"闭包是线性空间"这个读法本身就把 $L$ 钉在 $P_\omega$ 里，而两个点一取中点就出界。
-2. **哪种读法为真、哪种为假**：
+2. **证书补全（99 号 §3.2 要求）**：两点连同 $H_A$ 与极大子式如下（$C=[I_3\ 0\ 0]$、
+   $A=\begin{pmatrix}0&0&I_3\\0&0&0\\0&I_3&0\end{pmatrix}$、$L_0=[0\,|\,e_1^{\mathsf T}\,|\,e_1^{\mathsf T}]$）：
+
+   | | $H$ | $H_A$ | 非零极大子式 | $\gcd$ |
+   |---|---|---|---|---|
+   | $p$ | $\begin{pmatrix}1&0&0\\-1&-1&-1\\-1&-1&-1\end{pmatrix}$ | $\begin{pmatrix}1&0&0\\-1&0&0\\0&-1&-1\end{pmatrix}$ | $-\lambda^2+\lambda,\ -\lambda^2+2\lambda-1,\ 1-2\lambda$ | $1$ |
+   | $q$ | $\begin{pmatrix}1&0&0\\-1&-1&0\\-1&0&0\end{pmatrix}$ | $\begin{pmatrix}1&0&0\\-1&0&0\\0&-1&0\end{pmatrix}$ | $-\lambda^2+\lambda,\ \lambda-1,\ -\lambda^2-\lambda+1$ | $1$ |
+
+   中点 $H_m=(H_p+H_q)/2$ 的 $\det=\tfrac14$。全部可复现：[c358](../../../tools/verification/c358_nonlinear_stratum_witness.py)
+   （脚本会打印 $H,H_A$、子式与 $\gcd$，并对 $\det$ 与 $\gcd$ 逐条断言）。
+3. **哪种读法为真、哪种为假**：
 
    | 读法 | 结论 |
    |---|---|
@@ -91,9 +109,9 @@ $$P_\omega=\bigcup_{W\in\mathrm{Gr}(\omega,k),\ W\supseteq\operatorname{row}H_0}
    | $\mathcal F_\omega$ 在某个线性子空间里稠密（且**含于**该子空间） | 同上，假 |
    | $\mathcal F_\omega$ 在某个更小的线性子空间里稠密（不要求含于） | 未被反驳，但这是弱到几乎无用的读法 |
 
-3. **这正是 98 号说的"同样有价值"的分支**：反例指出乘法的几何藏身处——
+4. **这正是 98 号说的"同样有价值"的分支**：反例指出乘法的几何藏身处——
    **降秩（行列式）层的奇异几何**，而不是线性开集。
-4. **一个几何判据（待写严）**：若中间层上存在两个可行点、其压缩行空间不同，则取中点常把秩抬高；
+5. **一个几何判据**：若中间层上存在两个可行点、其压缩行空间不同，则取中点常把秩抬高；
    而最高层（开）与最低层（$\operatorname{rank}H_0$，线性）没有这个自由度。
 
 ## 放弃原因

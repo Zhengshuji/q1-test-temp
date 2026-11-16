@@ -113,7 +113,21 @@ def main() -> None:
     Hm = (Ha + Hb) / 2
     print(f"  找到一对：p = #{a}、q = #{b}")
     print(f"    H_p = {Ha.tolist()}")
+    print(f"    (H_A)_p = {HAb.tolist()}")
     print(f"    H_q = {Hb.tolist()}")
+    print(f"    (H_A)_q = {HBb.tolist()}")
+    for tag, Hx, HAx in [("p", Ha, HAb), ("q", Hb, HBb)]:
+        P = sp.Matrix(Hx.rows, k, lambda i, j: lam * Hx[i, j] - HAx[i, j])
+        ms = []
+        for rows in itertools.combinations(range(P.rows), 2):
+            for cols in itertools.combinations(range(k), 2):
+                d = sp.expand(P.extract(list(rows), list(cols)).det())
+                if sp.simplify(d) != 0:
+                    ms.append(d)
+        g = ms[0]
+        for d in ms[1:]:
+            g = sp.gcd(g, d)
+        print(f"    {tag}: 非零极大子式 = {[sp.sstr(x) for x in ms]}, gcd = {sp.sstr(sp.Poly(g, lam).monic().as_expr())}")
     print(f"    det H_p = {sp.sstr(Ha.det())}, det H_q = {sp.sstr(Hb.det())}")
     print(f"    中点 H_m 的 det = {sp.sstr(sp.expand(Hm.det()))}（≠0 ⟹ rank 3）")
     assert Ha.det() == 0 and Hb.det() == 0 and Hm.det() != 0

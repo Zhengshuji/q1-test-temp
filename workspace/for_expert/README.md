@@ -5,11 +5,7 @@
 
 ## 当前对外文档
 
-- **[99_linear_decoding_exclusion.md](99_linear_decoding_exclusion.md)** —— **待回复**。
-  三条结果：① 秩层是 Grassmannian 上的线性层块之并，且在层块上 $(5a)$ 自动成立；② 候选线性原理：
-  $m=1$ 成立（定理，公共根 $=\alpha$），$m=2$ 有反例（两个可行点、中点秩 $\omega+1$）；
-  ③ **排除定理**：仿射线性解码下任何层都编不出非平凡乘法（含推论：ARM 翻译被同一论证排除）。
-  五问：定理是否正确、非线性解码是否有次数障碍、硬度是否必须换架构、哪条架构最有希望、对算法侧是否有用。
+（暂无待回复；99 已收到回复并归档。落实见 [attempts/360](../augmentation_family/attempts/360_expert99_audit.md)。）
 
 （暂无待回复；98 已收到回复并归档。落实见 [attempts/356](../augmentation_family/attempts/356_expert98_audit.md)。）
 
