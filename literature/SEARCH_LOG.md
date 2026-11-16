@@ -262,3 +262,32 @@ Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存
 
 **结论（加强）**：文献中的阶下界只有 $q_0=\sum_j\eta_j$（代数条件），且都属 fer26a/fer26b 这条 2026 线；
 由谱条件导出的阶下界未见于所查文献。论文按"to our knowledge"措辞陈述，不作强新颖性宣称。
+
+## 2026-11-16 — 多项式左逆的次数界是否已有明文（$d_{\min}=\nu-1$）
+
+**问题**：$Q(\lambda)=\lambda X-G$（$X$ 满列秩、$Q$ 处处满列秩）的多项式左逆最小次数 $d_{\min}$
+是否等于可观测性指标 $\nu$ 减 1？项目原用初等伴随–Bézout 界 $2\omega-2$；本轮由 93 号的提示
+（Hautus 形式 + 可观测性指标）得到一个自足证明。
+
+**查询**：
+- `polynomial matrix full column rank left inverse degree bound`
+- `minimal degree polynomial left inverse linear pencil matrix`
+- `Bezout identity degree observability index polynomial matrix`
+- `minimal degree left inverse [lambda I - A; C] observability index`
+- `polynomial observer Bezout identity degree bound observable pair n-1`
+
+**命中**：
+- **未命中**"$d_{\min}=\nu-1$"或"$[\,\lambda I-A;\,C\,]$ 的多项式左逆次数 $=$ 可观测性指标 $-1$"的明文陈述。
+- 两条接近的线：(i) **标量 Diophantine/Bézout 的次数界**（互素 $A,B$ 的 Bézout 解满足 $\deg D=n_A-1$，
+  见标准自适应控制讲义）；(ii) **最小次数多项式基与观测性指标**（多项式向量空间的最小次数基、
+  可观测性矩阵的零化矩阵，日文综述与 Kuijper 1992 一路）。
+- 一般多项式矩阵左逆的次数界：**Fabiano–Struppa 1990**（Multidim. Syst. Signal Process. 1(1):67–74），
+  论文已引用为"经典界"，但其公式覆盖一般情形，未见对本情形（一次铅笔）的特化。
+
+**结论**：新颖性按 **待核、倾向不新** 记（属"重新发现"一类）。本项目的贡献限定为：
+(i) 一个 8 行的自足证明（逐项比较 $\lambda$ 的幂，不依赖 Bézout/伴随）；
+(ii) 指出它把 $r=0$ 的系统规模从 $2\omega-1$ 降到 $\nu$；
+(iii) 精确验证 255/255 + 构造证书 8/8。
+**不得**当作独立新定理对外主张，不单独成节、不作里程碑。
+
+记录：`workspace/augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md`（§重要性评估）。

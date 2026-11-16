@@ -31,6 +31,7 @@
 | 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
 | 固定 $\ell=\operatorname{rank}(AN)$：bit-model FPT（所有 $r\ge0$），$\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)$；与 $r$ 无关；$r=0$ 由 Proposition 13 多项式判定 | 论文 Theorem 2 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
 | 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
+| 左逆证书的精确次数：$\deg S=\nu-1$（$\nu$ 为 $(G_1,G_2)$ 的可观测性指标），故 $\le\omega-1$；$r=0$ 系统规模 $(2\omega-1)q\omega\to\nu q\omega$ | [已证-纸面] + E 255/255 + 构造 8/8；**新颖性待核**，不影响 $q1$ | [321](workspace/augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md) |
 
 关键公式：
 \[
