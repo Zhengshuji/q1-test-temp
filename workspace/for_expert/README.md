@@ -5,6 +5,12 @@
 
 ## 当前对外文档
 
+- **[100_architecture_limits.md](100_architecture_limits.md)** —— **待回复**。
+  硬度归约的架构分析：**定理 A**（关系型 gadget 任意次数都不可能）、变量位置诊断、
+  字面门 / NOT（参数替换）/ **AND（锚定直和：两块已证 + 穷举 600，三块 8/8）**、
+  OR 与等式的两次失败，以及"本架构只给开条件 ⟹ 无硬度"这一根本限制。
+  五问：定理 A 是否正确、两块 soundness 与 $k$ 块猜想、开条件限制能否成定理、等式从哪来、是否应放弃 gadget 路线。
+
 （暂无待回复；99 已收到回复并归档。落实见 [attempts/360](../augmentation_family/attempts/360_expert99_audit.md)。）
 
 （暂无待回复；98 已收到回复并归档。落实见 [attempts/356](../augmentation_family/attempts/356_expert98_audit.md)。）
