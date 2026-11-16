@@ -64,11 +64,24 @@ function [C, A, L0] = direct_sum(x)
 end
 
 function good = symbolic_good(H, HA, w)
+  % NOTE: (5b) requires rank P(lam) = w for ALL lam.  That is TWO conditions:
+  %   (i)  rank P(lam) <= w identically  <=>  all (w+1)-minors vanish identically;
+  %   (ii) rank P(lam) >= w for every lam  <=>  the w-minors have no common root.
+  % Forgetting (i) is a real bug: a 3x2 pencil with w = 1 can have rank 2 everywhere.
   persistent lam
   if isempty(lam), lam = sym('lam'); end
   P = lam*sym(H) - sym(HA);
   [nr, nc] = size(P);
   if w > min(nr, nc), good = false; return; end
+  % (i) all (w+1)-minors must vanish identically
+  if w+1 <= min(nr, nc)
+    rs1 = nchoosek(1:nr, w+1); cs1 = nchoosek(1:nc, w+1);
+    for i = 1:size(rs1,1)
+      for j = 1:size(cs1,1)
+        if expand(det(P(rs1(i,:), cs1(j,:)))) ~= 0, good = false; return; end
+      end
+    end
+  end
   rs = nchoosek(1:nr, w); cs = nchoosek(1:nc, w);
   g = sym(0); first = true;
   for i = 1:size(rs,1)
