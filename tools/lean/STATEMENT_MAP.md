@@ -912,3 +912,9 @@
 - `rank_of_spectralCondition` —— 谱条件在 $z=0$ 给出 $\operatorname{rank}(HA)=\operatorname{rank}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（结构界证明）。
 
 - `rowSpace_eq` —— **第 3 条（矩阵形式）**：$\operatorname{rank}[H_A;H]=\operatorname{rank}H$ 加谱条件 ⟹ $\operatorname{row}H_A=\operatorname{row}H$。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节。
+
+### PropC.lean —— Prop C：复合映射的秩恒等式（attempts/344）
+
+- `propC_rank_identity` —— $\operatorname{finrank}(\operatorname{range}g)=\operatorname{finrank}(\operatorname{range}(f\circ g))+\operatorname{finrank}(\operatorname{range}g\sqcap\ker f)$。**出处**：[344 §Prop C](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：把 `Prelude.lean` 的 `finrank_map_add_finrank_inf_ker`（自同态版本）推广到任意余定义域；取 $g=AN$、$f=L$ 即 $\operatorname{rank}(LAN)=\dim(AK_0)-\dim(AK_0\cap\ker L)$。**差异**：无。
+
+- `propC_consequence` —— `range g ⊓ ker f ≠ ⊥` ⟹ $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop C 推论](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍 $v\in AK_0$ ⟹ $\operatorname{rank}H_A\le\dim(AK_0)-1$ 的抽象核。**差异**：无。

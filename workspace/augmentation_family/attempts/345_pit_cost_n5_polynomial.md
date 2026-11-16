@@ -39,23 +39,23 @@ $$\text{在 }(d+1)^{\,m}\ \text{个格点上逐一检验}\ R\ne0\ \Longleftright
   - 好实例 333：零频通过 359 个、两级通过 **300** 个 ⟹ 判定**可行**，见证法向 $(0,-2,-2,-2)$。
   与随机采样的结论一致，且全部是确定性整数运算。
 
-## Lean 尝试（未完成，如实记录）
+## Lean 尝试（**已完成**）
 
 目标：**Prop C 的秩恒等式**（抽象版）
 $$\operatorname{finrank}(\operatorname{range}(f\circ g))
 =\operatorname{finrank}(\operatorname{range}g)-\operatorname{finrank}(\operatorname{range}g\sqcap\ker f).$$
 
-- **环境**：WSL `~/WorkSpace/lean4/MyProof` 可用；`leanprover/lean4:v4.35.0`；
-  Mathlib 是**部分预编译**的——`Mathlib.LinearAlgebra.FiniteDimensional` / `LinearAlgebra.Rank` / `LinearAlgebra.Dimension`
-  **没有** `.olean`，必须用子模块名 `Mathlib.LinearAlgebra.Dimension.Finrank`、
-  `Mathlib.LinearAlgebra.FiniteDimensional.Basic/Lemmas`（项目已有 37/36/35 个文件在用）。
-- **卡点**：证明要把 $f$ 限制到 $W_g=\operatorname{range}g$ 上再用秩-零化度，关键一步是
-  $$\ker(f|_{W_g})\;\cong\;W_g\sqcap\ker f$$
-  的**显式线性等价**（`Submodule.finrank_comap_eq` 这个名字在 Mathlib 里不存在；我第一版用了 `simp`，
-  反而引入未解决的元变量）。半成品按规范已删除，未入库。
-- **下一步**：写 `hker : LinearMap.ker f' ≃ₗ[K] (Wg ⊓ LinearMap.ker f)`（`toFun := x ↦ ⟨x.1.1, …⟩`，
-  `invFun := x ↦ ⟨⟨x.1, …⟩, …⟩`），再用 `LinearEquiv.finrank_eq`；然后
-  `LinearMap.finrank_range_add_finrank_ker` 收尾。预计 1 轮可过。
+- **结果**：[`tools/lean/MyProof/PropC.lean`](../../../tools/lean/MyProof/PropC.lean) 编译通过（`lake env lean` **exit=0**），
+  两条声明 `propC_rank_identity`、`propC_consequence` 已登记 `tools/lean/STATEMENT_MAP.md`，`audit_lean_statements` 0 问题。
+- **踩过的两个坑（值得记）**：
+  1. 这个 Mathlib 是**部分预编译**的：`Mathlib.LinearAlgebra.FiniteDimensional` / `.Rank` / `.Dimension`
+     **没有** `.olean`，必须用子模块名 `Mathlib.LinearAlgebra.Dimension.Finrank`、
+     `Mathlib.LinearAlgebra.FiniteDimensional.Basic` / `.Lemmas`；
+  2. `Module.finrank K (A ⊓ B)` 会被解析成"先把 `A` 强制成类型再取 `⊓`"（报 `Min (Type _)`）——
+     必须写 `Module.finrank K ↥(A ⊓ B)`；另外 `set Wg := ...` 会把**目标**里的项也替换掉，
+     导致最后 `omega` 与 `have` 的等式对不上，去掉 `set` 即可。
+- **与已有引理的关系**：`Prelude.lean` 的 `finrank_map_add_finrank_inf_ker` 是同一思想的**自同态**版本；
+  本文件把它推广到任意余定义域（$g:U\to V$、$f:V\to W$），并在 `STATEMENT_MAP` 的"差异"栏写明"无"。`
 
 ## 进展
 

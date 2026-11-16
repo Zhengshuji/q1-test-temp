@@ -59,7 +59,11 @@ $$n-2-p=n-3\le k-1 .$$
 $\ker L=V^\perp$，得恒等式。再由 $V\subseteq v^\perp$（自由行的条件）得 $v\in V^\perp$；
 若 $v\in AK_0$ 则 $AK_0\cap V^\perp\ni v\ne0$，得 (2)。(3) 由 (2) 与 $v\in AK_0$。$\square$
 
-**等级**：`[已证-纸面]`（M3：97 号逐项核过，无需额外假设）。
+**等级**：`[已证-纸面]`（M3：97 号逐项核过，无需额外假设）。**`[Lean]`**：
+`propC_rank_identity` / `propC_consequence`（[PropC.lean](../../../tools/lean/MyProof/PropC.lean)，
+`lake env lean` 退出码 0；已登记 `tools/lean/STATEMENT_MAP.md` §PropC.lean）。
+抽象核：$\operatorname{finrank}(\operatorname{range}g)=\operatorname{finrank}(\operatorname{range}(f\circ g))
++\operatorname{finrank}(\operatorname{range}g\sqcap\ker f)$，取 $g=AN$、$f=L$ 即得。
 
 ### Proposition D（纤维充分性不成立）
 
