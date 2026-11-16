@@ -48,14 +48,53 @@ $\operatorname{row}H_q=\operatorname{span}\{e_1,(1,1,0)\}$。
 3. 几何机制被指认：**中间秩层是行列式（奇异）簇**。$\omega=\min(k,r_0+m)$ 与 $\omega=\operatorname{rank}H_0$
    这两层是线性的，中间的层不是。
 
+## 一般判据：CLP $\iff$ 可行集被锁在**单个**行空间里
+
+上面的几何可以讲成一般情形。对固定的 $\omega$ 与每个 $\omega$ 维子空间 $W\subseteq\mathbb C^k$（含 $\operatorname{row}H_0$），令
+$$L_W=\{R:\ \text{所有行落在 }W\ \text{里且张满它}\}\quad(\text{一个线性空间}),$$
+则降秩层是**Grassmannian 上的并**：
+$$P_\omega=\bigcup_{W\in\mathrm{Gr}(\omega,k),\ W\supseteq\operatorname{row}H_0} L_W\cap(5a).$$
+
+> **判据.** 若可行集 $\mathcal F_\omega$ 中两个点的压缩行空间 **不同**（$W\ne W'$），且其中点秩 $>\omega$，
+> 则 CLP 的"闭包线性"读法为假。反之，若 $\mathcal F_\omega$ 只落在**一个** $W$ 里（即行空间被锁死），
+> 则 $\mathcal F_\omega\subseteq L_W$，而 $L_W$ 线性——CLP 成立。
+
+**两端的对应**（这正是 354/355 的结论）：
+
+| 情形 | 行空间 | CLP |
+|---|---|---|
+| **钉住**（$\dim(A K_0)=\operatorname{rank}H_0$） | 被锁死 $W=W_0$ | **成立**（线性开集） |
+| $m=1$（$\omega=r$） | $h\in\operatorname{row}H_0$ | **成立**（定理 A，357） |
+| **未钉住的中间层** | 在 Grassmannian 上变化 | **假**（本文件的反例） |
+
+所以 CLP 不是"对所有秩层都成立"或"都不成立"，而是一条**分界线**：
+**行空间被锁 $\Rightarrow$ 线性；行空间能变 $\Rightarrow$ 非线性。**
+
+这条判据同时解释了 354 的 pinned no-go 为什么能成立（那里行空间被钉死），
+以及为什么"未钉住 + 中间层"才是乘法唯一可能的藏身处。
+
 ## 最终结论
 
-1. **CLP 的朴素形式（可行集的闭包是线性空间）在 $m=2$、$\omega=2$ 时为假**，有精确证书。
-2. **CLP 的分量级形式仍待定**：需要一个技术前提——$C:=\{\operatorname{rank}H=\omega\}\cap(5a)$ 是否不可约。
-   $\{\det H=0\}$ 本身不可约（$\det$ 是不可约多项式），但再交上 $(5a)$ 是否仍不可约未证。
-   若 $C$ 不可约且可行集在 $C$ 中稠密，则**分量级也假**。
-3. **这正是 98 号说的"同样有价值"的分支**：反例指出了乘法的几何藏身处——
+1. **CLP 的"闭包是线性空间"形式在 $m=2$、$\omega=2$ 时为假**，有精确证书，而且**不需要不可约性**：
+
+   > 设 $\mathcal F$ 是可行集，$\overline{\mathcal F}$ 是它的 Zariski 闭包。若 $\overline{\mathcal F}$ 是线性空间 $L$，
+   > 则 $\mathcal F\subseteq L\subseteq P_\omega$（$P_\omega$ 闭）。但 $H_p,H_q\in\mathcal F\subseteq L$，
+   > 故其中点 $\in L\subseteq P_\omega$；而中点 $\det\ne0$，即中点 $\notin P_\omega$——矛盾。$\square$
+
+   **这一步是本轮的关键更正**：上一版说"分量级仍需 $C$ 的不可约性"，其实不必——
+   因为"闭包是线性空间"这个读法本身就把 $L$ 钉在 $P_\omega$ 里，而两个点一取中点就出界。
+2. **哪种读法为真、哪种为假**：
+
+   | 读法 | 结论 |
+   |---|---|
+   | $\overline{\mathcal F_\omega}$ 是线性空间 | **假**（本文件的反例） |
+   | $\mathcal F_\omega$ 在某个线性子空间里稠密（且**含于**该子空间） | 同上，假 |
+   | $\mathcal F_\omega$ 在某个更小的线性子空间里稠密（不要求含于） | 未被反驳，但这是弱到几乎无用的读法 |
+
+3. **这正是 98 号说的"同样有价值"的分支**：反例指出乘法的几何藏身处——
    **降秩（行列式）层的奇异几何**，而不是线性开集。
+4. **一个几何判据（待写严）**：若中间层上存在两个可行点、其压缩行空间不同，则取中点常把秩抬高；
+   而最高层（开）与最低层（$\operatorname{rank}H_0$，线性）没有这个自由度。
 
 ## 放弃原因
 
