@@ -5,7 +5,12 @@
 
 ## 当前对外文档
 
-（暂无待回复；93 已收到回复并归档。落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
+- **[94_hyperplane_layer_cost.md](94_hyperplane_layer_cost.md)** —— **待回复**。
+  $c=1$ 层的**确定判据**（逐分量 generic gcd；闭性用 Bézout 矩阵秩条件三行证；104 的全空间两支分解），
+  加四个问题：generic gcd 的代价（结构化 PIT）、能否用"全坏分量"的结构刻画绕开它、
+  递归配方在分量闭性下是否必要、以及现在可以声称到什么程度。
+
+（93 已收到回复并归档，落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
 
 ## 已归档（提问与回复成对）
 
