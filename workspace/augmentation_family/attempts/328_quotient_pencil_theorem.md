@@ -25,7 +25,11 @@ $$M(\lambda)=\bigl[\widetilde M(\lambda)\ \ 0\bigr],\qquad
 ### 1. 商铅笔定理
 
 > **定理（商铅笔）.** 设 $v\in K_0$ 非特征（$\dim\operatorname{span}(v,Av)=2$），$Q$ 的行张成 $U^\perp$
-> （$U=\operatorname{span}(v,Av)$），$\hat N$ 为 $N$ 去掉 $v$ 那一列后的 $n\times(k-1)$ 矩阵。则
+> （$U=\operatorname{span}(v,Av)$），$\hat N$ 为 $N$ 去掉 $v$ 那一列后的 $n\times(k-1)$ 矩阵。
+>
+> **前提（97 号审计补充）**：本定理适用于**行空间取满**的情形 $V=\operatorname{row}L=U^\perp$
+> （等价于 $q=n-2$）。若 $V\subsetneq U^\perp$，则 $Q$ 只是**辅助铅笔**，$\operatorname{rank}(QN)=k-1$
+> 与"$C$ 的行在 $V$ 里"都不再自动成立，结论不能直接搬到观测器铅笔上。则
 > 1. $M(\lambda)=Q(\lambda I-A)N$ 的最后一列恒为零，故 $M=[\widetilde M\ 0]$，$\widetilde M=\lambda X-G$
 >    且 $X=Q\hat N$、$G=QA\hat N$；
 > 2. 若 $\operatorname{rank}X=k-1$（列满秩），则对一切 $\lambda$

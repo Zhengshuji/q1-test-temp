@@ -32,6 +32,11 @@ $$\operatorname{rank}H_A=\dim(A K_0)-\dim(A K_0\cap V^\perp).$$
 $$\text{可行}\ \Longrightarrow\ \dim(A K_0)\ge\omega+1=k .$$
 所以 $\operatorname{rank}(A|_{K_0})<k$ 的实例，**该层直接不可行**——无需任何谱计算。
 
+> **$v\notin A K_0$ 时的正确条件（97 号审计 §8）**：回到恒等式本身，
+> $$\dim(A K_0)-\dim(A K_0\cap V^\perp)=\omega .$$
+> 由此只得到 $\dim(A K_0)\ge\omega$（**必要不充分**）：$A K_0\cap V^\perp$ 仍可能非零。
+> 所以 "$v\in A K_0$" 是拿到更强下界 $\dim(A K_0)\ge\omega+1$ 的关键情形。
+
 ### 实验：$\operatorname{rank}(A|_{K_0})=k$ 是否就够？
 
 60 个随机实例（$Ae_1=\lambda_0e_1$，$\lambda_0\ne0$，$C=e_5^{\mathsf T}$），每个取 8 个随机层点：

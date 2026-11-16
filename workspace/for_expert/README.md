@@ -5,10 +5,7 @@
 
 ## 当前对外文档
 
-- **[97_hyperplane_audit_request.md](97_hyperplane_audit_request.md)** —— **待回复**。
-  **审计请求**：把 $c=1$ 这一整块的 **11 条断言连同证明**摊开（分量、闭性、generic-gcd 判据、商铅笔、
-  秩界、$p=1$ 定理、$\lambda=0$ 障碍与推论、两个反例、富余档可好），请专家逐条核对证明，
-  并对空白处（富余档"生成好"、特征纤维的判据）给证明。六个优先级问题。
+（暂无待回复；97 已收到回复并归档。落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
 
 （96 已收到回复并归档，落实见 [attempts/335](../augmentation_family/attempts/335_expert96_verdict.md)。）
 （95 已收到回复并归档，落实见 [attempts/328](../augmentation_family/attempts/328_quotient_pencil_theorem.md)。）

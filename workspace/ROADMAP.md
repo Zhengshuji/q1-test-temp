@@ -3,19 +3,18 @@
 > 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
 > 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
 
-> **当前优先级（专家 96 号裁决；取代 93/94/95 号的排序与本文 §5 的旧顺序）**：
-> ① **超平面层（临界模式）——负面侧已是定理**：$n=5,p=1,q=3,r_0=0$ 时非特征层点全部违反 $(5b)$
-> （[335](augmentation_family/attempts/335_expert96_verdict.md)：$C$ 进 $Q$ 的基使首行恒零、$K_0$ 基取 $[N_1\ v]$ 使末列恒零、
-> $\ker(QN)$ 是 $v$ 方向 ⟹ $X$ 可逆 ⟹ $\deg\det B=2$ ⟹ 必有复根）。
-> ② **下一步**：纤维充分性猜想已被**反例否定**（[336](augmentation_family/attempts/336_fibre_sufficiency_counterexample.md)：
-> $\dim(A K_0)=\omega$ 且 $v\in A K_0$ ⟹ $\operatorname{rank}H_A\le\omega-1$ ⟹ $\lambda=0$ 即失败）。
-> 所以现在的主线是**修正判据**：加入 $\lambda=0$ 的秩条件 $\operatorname{rank}H_A=\omega$
-> （等价于 $\dim(A K_0)-\dim(A K_0\cap V^\perp)=\omega$），再叠加谱条件。
-> ③ 高维特征空间（$\dim\ker(A-\lambda_0I)\cap K_0\ge2$）。
-> ④ $n=6,p=1,q=4$（可能进富余档 $n-2-p>k-1$，那里非特征点可能好、"特征向量"不再是必要条件）。
-> ⑤ 三 regime 的普遍表述：可行性 $\iff$ 某可容许层含一个**约简铅笔可观测**的点。
-> ⑥ 左逆次数（已完成，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)）；
-> ⑦ 全局秩解码翻译引理；⑧ 型控制（长期）。
+> **当前优先级（专家 97 号审计后；取代 93–96 号的排序与本文 §5 的旧顺序）**：
+> ① **修 Claim 1（分量分解）**：计数 $\le1+\delta$ 成立，但"每项是不可约分量"未证——
+> 要显式化行空间入射簇与其 Grassmann 层，证极限行空间构成**可容许特征纤维的真闭子集**（Plücker），
+> 且族在常秩意义下是丛。见 [342](augmentation_family/attempts/342_expert97_audit.md)。
+> ② **立 Theorem B**：$p=1$、$q=n-2$、$r_0=0$ 时非特征层点全部违反 $(5b)$（对 $A$ 一致）。
+> ③ **立 Prop D**（$K_0$ 含特征向量但整条纤维全坏的反例）与 **Prop C**（零频秩恒等式）。
+> ④ **把 Prop C 当预处理**：每个特征纤维先算 $\dim(AK_0)-\dim(AK_0\cap V^\perp)$，不满足直接丢弃。
+> ⑤ **特征纤维的两级判据**：零频秩 ＋ generic gcd（$\overline{\mathbb Q(Y)}[\lambda]$）。
+> ⑥ **富余档（Claim 11）**：无约束高铅笔的 codimension 论证是标准的；缺的是**结构族不落在坏铅笔簇内**
+> （用结构化系数映射 $\Phi_v:r\mapsto(rN,rAN)$，Step 3 未做）。
+> ⑦ 左逆次数（已完成，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)）；
+> ⑧ 全局秩解码翻译引理；⑨ 型控制（长期）。
 > 本文 §5 的"$k=\omega+1$ 投影定理…"是 2026-11-08 的旧排序，保留作历史，**不要**再按它排任务。
 
 ## 0. 一句话

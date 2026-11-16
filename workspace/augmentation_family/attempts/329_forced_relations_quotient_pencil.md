@@ -25,6 +25,10 @@ $\mathcal T$ 与 $K_0$ 都在 $C$ 的核里（$K_0=\ker[C;CA]$，故 $K_0\subset
 > 因此
 > $$\operatorname{rank}\widetilde M(\lambda)\le n-2-p\qquad\forall\lambda .$$
 
+> **适用性（97 号审计）**：秩界是对**辅助铅笔** $Q(\lambda I-A)N$（即行空间取满 $U^\perp$）证的。
+> 一般层点 $V\subsetneq U^\perp$ 时，$C$ 的行未必在 $V$ 里，$p$ 个零行就不出现，
+> **秩界不能直接搬到观测器铅笔上**。可用的情形是 $q=n-2$（此时 $V=U^\perp$ 被迫）。
+
 *证明.* $U\subseteq K_0\subseteq\ker C$ ⟹ $c\perp U$ ⟹ $c\in U^\perp=\operatorname{row}Q$ ✓。
 又 $\hat N$ 的列属于 $K_0=\ker[C;CA]$，故 $c\hat N=0$ 且 $cA\hat N=0$。于是
 $$y^{\mathsf T}\widetilde M=Q(\lambda I-A)\hat N\ \text{的对应组合}=c(\lambda I-A)\hat N=\lambda c\hat N-cA\hat N=0 .$$
