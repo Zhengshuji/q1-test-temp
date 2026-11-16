@@ -33,6 +33,18 @@ $L_t=\begin{bmatrix}Q_0\\Q_1\\Q_2+tQ_3\end{bmatrix}$（3 行），$H_t=L_tN$、$
 $$\gcd\bigl(m_I(t;\lambda)\bigr)\;=\;1 .$$
 即**整条 $\mathbb P^1$ 的每个有理 $t$（乃至每个 $t$）都给出好的铅笔**——不需要再"找点"。
 
+## 族级推广（c340）
+
+把 $A$ 也换掉：取 5 个随机 $A$（都满足 $A e_1=\lambda_0 e_1$、$\lambda_0\in\{2,3,-1,5\}$，
+$C=e_5^{\mathsf T}$），行空间取 $V_t=\langle e_2,e_3,e_4+t e_5\rangle$，**$t$ 仍为符号**。
+
+**5/5 个 $A$ 上，$\gcd\bigl(m_I(t;\lambda)\bigr)\equiv1$（在 $\mathbb Q(t)[\lambda]$ 上）。**
+
+一个结构上的旁证：$C=e_5\notin V_t$ 对**所有** $t$ 成立（因为 $e_4$ 的系数恒为 1），
+正好是 332 的"避开 $C$"条件——这条曲线整个落在"无强制关系"的区域里。
+
+**仍未证**：一般 $A$（把 $A$ 的条目也符号化）上的同一个恒等式；那是一个 $\mathbb Q(A,t)[\lambda]$ 上的 PIT。
+
 ## 最终结论
 
 1. **这个特征纤维的可行性有了符号证书**（不是采样）：一条 $\mathbb P^1$ 的行空间全部可行。
@@ -63,10 +75,10 @@ $$\gcd\bigl(m_I(t;\lambda)\bigr)\;=\;1 .$$
 
 ## 状态
 
-- 符号证书：**[精确验证]**（$\gcd=1$ 在 $\mathbb Q(t)[\lambda]$ 上；由 [c339](../../../tools/verification/c339_symbolic_eigen_certificate.py) 精确计算，
-  **不是采样**，但仍是"计算"而非手写证明——按 §4 记 `[精确验证]`）。
+- 符号证书（单实例）：**[精确验证]**（$\gcd=1$ 在 $\mathbb Q(t)[\lambda]$ 上；[c339](../../../tools/verification/c339_symbolic_eigen_certificate.py)）。
+- **族级**（5 个 $A$，各带符号 $t$）：**[精确验证 5/5]**（[c340](../../../tools/verification/c340_family_symbolic_certificate.py)）；一般 $A$ **未证**。
 - 全部 $V\in\mathbb P^3$ 都好：**[未证]**（只证了一条 $\mathbb P^1$）。
-- 其它实例：**[未做]**。
+- 高维特征空间：**[未做]**。
 
 ## 复现
 
