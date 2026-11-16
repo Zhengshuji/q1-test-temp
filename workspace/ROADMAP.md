@@ -3,24 +3,20 @@
 > 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
 > 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
 
-> **当前优先级（专家 94 号裁决；取代 93 号的排序与本文 §5 的旧顺序）**：
-> ① **generic-gcd 定理——已修好**：闭性用**射影入射簇 + 紧合**（旧稿的"秩不等式 ⟹ 闭"被专家反例否定），
-> 见 [322](augmentation_family/attempts/322_hyperplane_determinism_components.md) 附录与
-> [323](augmentation_family/attempts/323_expert94_verdict.md)。定理 A（分量判据）/ B（有限归约）可声称；
-> **定理 C（多项式时间）未证**。
-> ② **超平面分量定理——当前主线**：按"底空间分层 → 兼容秩分层 → 不可约分量"，要**显式参数化**，
-> 先 $\delta=1,2$。**已完成初版**：$\#$分量 $\le1+\delta$，且分量是"一般闭包 $Z^\circ$ + 各特征 locus 上的满纤维 $F_\lambda$"
-> （**不是**底片本身），见 [324](augmentation_family/attempts/324_hyperplane_component_theorem.md)；
-> 剩下的是正维 $E_\lambda$ 的细节、开条件的非空性、以及 $\delta=2$ 的第二个实例核对。
-> ③ 结构化 generic-gcd 复杂度（**不要**先去做 PIT 去随机化）。缺口已锁定为**一个 PIT**（S3），
-> 见 [325](augmentation_family/attempts/325_theorem_c_cost_model.md)：S1 分量（324）与 S2 Type I（精确除法）
-> 都已可判，只剩"移动根"的情形。
-> ④ 可观测性刻画（不可观测特征向量入射簇；与 left-prime 多项式矩阵文献对接）。
-> ⑤ 左逆次数 $d_{\min}=\nu-1$——**已完成**，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)；
-> 新颖性待核，影响仅限 $r=0$ 与证书规模。
-> ⑥ 全局秩解码翻译引理（平行）。
-> ⑦ 型控制（长期）。
-> 投入建议（94 号）：分量几何 35% / gcd 复杂度 25% / 可观测性 15% / 左逆 15% / 硬度 10%。
+> **当前优先级（专家 95 号裁决；取代 93/94 号的排序与本文 §5 的旧顺序）**：
+> ① **商铅笔定理——已完成**（[328](augmentation_family/attempts/328_quotient_pencil_theorem.md)）：非特征层上，基取最后一列 $\propto v$ 后
+> $M=[\widetilde M\ 0]$、$\widetilde M=\lambda X-G$、$\operatorname{rank}X=k-1$；坏 $\iff\exists\lambda:\operatorname{rank}\widetilde M<k-1$；
+> 处处满列秩 $\iff$ 归一化后 $(G_1,G_2)$ 可观测（Hautus）。**固定参数可判；generic 未决**。
+> ② **分量定理——已完成初版**（[324](augmentation_family/attempts/324_hyperplane_component_theorem.md)）：
+> $\#$分量 $\le1+\delta$，$Z^\circ$ + 各特征 locus 上的满纤维 $F_\lambda$，显式参数化。
+> ③ **H1a（generic 度数恒定）**：平凡真（上半连续）。**H1b（全分量恒定）不可只靠固定核方向**——
+> 95 号给了 $B_t$ 反例（$\gcd$ 从 $\lambda$ 跳到 $\lambda^2$）；要证 H1b 必须给结构解释。
+> ④ **H2′（根入射簇的投影结构）**：固定根截面 / 生成有限 / 正维纤维。本项目此前提的"三分"已作废。
+> ⑤ **H4（特征纤维是否 generically 好）**：先找**反例**，不要先证。
+> ⑥ **generic gcd 的复杂度**（=325 的 S3）：现已化归为"**参数化可观测性**"。
+> ⑦ 左逆次数（已完成，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)）；
+> ⑧ 全局秩解码翻译引理；⑨ 型控制（长期）。
+> 复杂度三分（95 号 §9）：固定参数可判 / generic 未决 / **有理可行性更远**——H3+H1a 也不解决有理 DEC。
 > 本文 §5 的"$k=\omega+1$ 投影定理…"是 2026-11-08 的旧排序，保留作历史，**不要**再按它排任务。
 
 ## 0. 一句话

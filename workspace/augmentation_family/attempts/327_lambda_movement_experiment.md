@@ -74,17 +74,22 @@ $v_7\mapsto\lambda^2+3\lambda/5$（根 $-3/5,0$）；$v_9\mapsto\lambda^2+2\lamb
 
 实测后又查了原因，结果比预期的干净：
 
-**命题（一行）.** 设 $Q$ 为 $U^\perp$ 的基（行），$M(\lambda)=Q(\lambda I-A)N$。则
+**命题（一行）.** 设 $Q$ 为 $U^\perp$ 的基（行），$M(\lambda)=Q(\lambda I-A)N$（**注意 $M$ 是 $(n-2)\times k$，未必方**）。则
 $$Qv=QAv=0\ \Longrightarrow\ M(\lambda)\,c_v=0\quad(\forall\lambda),$$
-其中 $c_v$ 是 $v$ 在 $N$ 下的坐标。故 $\det M\equiv0$。
+其中 $c_v$ 是 $v$ 在 $N$ 下的坐标。故 $\operatorname{rank}M(\lambda)\le k-1$ 对一切 $\lambda$ 成立。
 
 *证明.* $M(\lambda)c_v=Q(\lambda I-A)Nc_v=Q(\lambda v-Av)=\lambda Qv-QAv=0$。$\square$
 
+> **更正（专家 95 号）**：初版写"$\det M\equiv0$"。只有当 $n-2=k$（$M$ 是方阵，例如 E2 的 $3=3$）时才成立；
+> 一般应写**秩界** $\operatorname{rank}M\le k-1$。已按此改正。
+
 两个后果：
-1. $\operatorname{rank}M(\lambda)\le n-\dim U-1$ 恒成立；非特征层（$\dim U=2$、$\operatorname{row}L=U^\perp$）上
-   坏 $\iff\operatorname{rank}M(\lambda)\le\omega-1$，而 $M$ 恒有核方向 $c_v$ ⟹ 等价于**商掉 $c_v$ 后的 $(n-2)\times(k-1)$ 铅笔**的 rank $\le1$。
-2. **实测**：换 6 个**随机** $A$（不是伴随矩阵）复核，$\det M\equiv0$ 全部成立、$\deg\gcd$ **恒为 2**。
-   所以"次数为 2"不是 E3 那个 $A$ 的假象。
+1. 非特征层（$\dim U=2$、$\operatorname{row}L=U^\perp$）上坏 $\iff\operatorname{rank}M(\lambda)\le\omega-1$；
+   而 $M$ 恒有核方向 $c_v$ ⟹ 换成"最后一列是 $v$"的基之后 $M=[\widetilde M\ 0]$，
+   坏性等价于**商铅笔** $\widetilde M$ 的降秩（见 [328](328_quotient_pencil_theorem.md)）。
+2. **实测**：换 6 个**随机** $A$ 复核，秩界全部成立、$\deg\gcd$ **恒为 2**。
+   所以"次数为 2"不是 E3 那个 $A$ 的假象。（但**不能**据此推断"全分量次数恒定"——专家 95 号给了反例，
+   见 [328](328_quotient_pencil_theorem.md) §3(b)。）
 
 ## 状态
 
