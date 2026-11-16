@@ -12,7 +12,9 @@
 > 先 $\delta=1,2$。**已完成初版**：$\#$分量 $\le1+\delta$，且分量是"一般闭包 $Z^\circ$ + 各特征 locus 上的满纤维 $F_\lambda$"
 > （**不是**底片本身），见 [324](augmentation_family/attempts/324_hyperplane_component_theorem.md)；
 > 剩下的是正维 $E_\lambda$ 的细节、开条件的非空性、以及 $\delta=2$ 的第二个实例核对。
-> ③ 结构化 generic-gcd 复杂度（**不要**先去做 PIT 去随机化）。
+> ③ 结构化 generic-gcd 复杂度（**不要**先去做 PIT 去随机化）。缺口已锁定为**一个 PIT**（S3），
+> 见 [325](augmentation_family/attempts/325_theorem_c_cost_model.md)：S1 分量（324）与 S2 Type I（精确除法）
+> 都已可判，只剩"移动根"的情形。
 > ④ 可观测性刻画（不可观测特征向量入射簇；与 left-prime 多项式矩阵文献对接）。
 > ⑤ 左逆次数 $d_{\min}=\nu-1$——**已完成**，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)；
 > 新颖性待核，影响仅限 $r=0$ 与证书规模。
