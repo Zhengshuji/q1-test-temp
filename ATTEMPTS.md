@@ -474,3 +474,9 @@
 |---|---|---|---|---|
 | ALG-1 | 左逆证书次数 $\omega-1$ 猜想 + 固定 $q$ 的变量账本 | [320_left_inverse_degree.md](workspace/augmentation_family/attempts/320_left_inverse_degree.md) | 猜想已解决（见 ALG-2）+ [精确验证] | 固定 $q$ 的编码商掉 $GL_\omega$ 后仍是 $2q\omega-\omega^2=\Theta(q^2)$ 变量 ⟹ FPT($q$) 不可能由记账/QE 得到；Bézout 界 $2\omega-2$ 在 $\omega\le5$ 的 4724 个可行铅笔上**从未达到**。c330 PASS |
 | ALG-2 | 专家 93 号落实：$d_{\min}=\nu-1$ | [321_expert93_verdict_and_degree_theorem.md](workspace/augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md) | **[已证-纸面]** + [精确验证 255/255 + 构造 8/8]；**新颖性待核（倾向为经典结果的重新发现），影响仅限 $r=0$ 与证书规模，不单独成节** | 规范形后 $Q$ 满列秩 $\iff(G_1,G_2)$ 可观测；逐项比较 $\lambda$ 的幂得**存在次数 $\le d$ 的左逆 $\iff\operatorname{rank}[C;CA;\dots;CA^d]=\omega$**，故 $d_{\min}=\nu-1\le\omega-1$。$r=0$ 系统规模由 $2\omega-1$ 降到 $\nu$。93 号还改了优先级（Q5→Q1→Q4∥→Q2→缓 Q3）；`proof/` 卷宗与 `docs/02` 登记**暂缓**。c331 PASS |
+
+## 超平面情形（$c=1$）的确定化（新增）
+
+| # | 路线 | 文件 | 状态 | 一句话结论 |
+|---|---|---|---|---|
+| HY-1 | 逐分量 generic gcd ⟹ **确定判据**；"掉落轨迹"不是必需中间对象 | [322_hyperplane_determinism_components.md](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) | **[已证-纸面]**（闭性用 Bézout 矩阵秩条件三行证，见附录）+ [精确验证] | 分量上坏集闭 ⟹ generic gcd $=1$ 当且仅当该分量可行，故 123 的随机点可换成符号 generic point，**不需要** 44/45 的掉落轨迹递归。104 的"$\mathbb P^1$ 混合"是**底空间**假象：全空间拆成 $Z=\{b=0\}\cup\{y\propto V_0\}$，$Z_2$ 整支全坏（$\gcd=\lambda$）、$Z_1$ 一般点好，c332 PASS。剩下的是**全空间分量枚举**（按纤维/兼容秩分层）与 generic gcd 的 **PIT 代价**，不是几何 |

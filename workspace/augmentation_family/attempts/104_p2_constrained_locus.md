@@ -90,6 +90,11 @@ $k=3,d=1$ 与 $\mathbb P^1$ 可容许轨迹；各 8 个 $\sigma$ 的纤维粗扫
   这正是专家 51 号答复强调的"**按 compatibility 秩分层**"：Grassmannian 参数 $\sigma$ 本身不足以决定好坏，
   必须把纤维维数/兼容秩一起放进分层。
 * R-空间的逐分量定理仍然成立：好点所在的 R-分量上，好集是开稠密；但**从 $\mathbb P^1$ 直接读结论会错**。
+
+> **注（322）**：这里的"$\mathbb P^1$ 混合"是**底空间**层面的说法。全空间其实分成两支：
+> $\{b=0\}$（$\sigma=(1,0,0)$，$y$ 二维自由，一般点**好**）与 $\{y\propto V_0\}$（底空间是整个 $\mathbb P^1$，
+> $\gcd=\lambda$ 全**坏**）；乘积式 $b\,(-4y_2+y_3)=0$ 给出分解。逐分量看没有"混合"。
+> 验证见 [c332](../../../tools/verification/c332_104_component_split.py)、[attempts/322](322_hyperplane_determinism_components.md)。
 * **不是阶结论**：这只是 $q=3,\omega=2$ 的层；$\omega=1$ 层与 $q=2$ 仍可能可行（n=5 的教训）。
 
 ## 放弃原因
