@@ -18,15 +18,25 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 
 ## 做法与证明
 
-> **定理.** 设实例钉住：$\dim(A K_0)=\omega_0=\operatorname{rank}H_0$。记
+> **定理（pinned-instance no-go；98 号审计后的定稿）.** 设
+> 1. 实例钉住：$\dim(A K_0)=\omega_0=\operatorname{rank}H_0$；
+> 2. **固定行协调**：$\operatorname{row}H_{A,0}\subseteq W_0$（$W_0=\operatorname{row}H_0$）；
+> 3. 可行集非空；
+> 4. 编码变量是自由行参数的**仿射线性**函数。
+>
+> 记
 > $$\mathcal F=\{R:\ (5a)\wedge(5b)\ \text{成立}\}.$$
 > 则 $\mathcal F=\mathcal L\cap\mathcal O$，其中 $\mathcal L$ 是线性子空间、$\mathcal O$ 是 Zariski 开集。
 > 若 $\mathcal F\ne\varnothing$，则 $\mathcal F$ 在 $\mathcal L$ 中 Zariski 稠密；
-> 于是**任何**在 $\mathcal F$ 上恒为零的多项式都在整个 $\mathcal L$ 上恒为零。
+> 于是**任何**在 $\mathcal F$ 上恒为零的多项式（例如 $z-xy$）都在整个 $\mathcal L$ 上恒为零。
+>
+> **域**（98 号 §1.4）：$\mathcal F$ 指**复**可行点时，稠密性直接成立；若取**实**点，
+> 非空实可行集含 $\mathcal L(\mathbb R)$ 的非空欧氏开子集，结论相同；若取**有理**点，非空有理可行集足矣。
+> 注意"非空复开集"并**不**蕴含含有理点——所以必须条件在 $\mathcal F\ne\varnothing$ 上。
 
 *证明.*
-1. 由 353 的引理，每个可行 $R$ 满足 $\operatorname{row}H=W_0$；反之若每个自由行的对都落在
-   $\mathcal T\cap(W_0\times W_0)$，则 $\operatorname{row}H\subseteq W_0$、从而 $(5a)$ 成立。
+1. 由 353 的引理，每个可行 $R$ 满足 $\operatorname{row}H=W_0$；反之若固定行协调（假设 2）且每个自由行的对
+   都落在 $\mathcal T\cap(W_0\times W_0)$，则 $\operatorname{row}H\subseteq W_0$、从而 $(5a)$ 成立。
    所以 $(5a)$ 等价于 $R\in\mathcal L$，而 $\mathcal L$ 是线性子空间（$\mathcal T$、$W_0$ 都是线性空间）。
 2. $(5b)$ 的失败集 $\{\exists\lambda:\operatorname{rank}(\lambda H-H_A)<\omega_0\}$ 在 $\mathcal L$ 上闭
    （射影入射簇的紧合投影，见 322），故 $(5b)$ 给出 Zariski 开集 $\mathcal O$。
@@ -39,8 +49,9 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 
 **两个注**：
 - 这条与 353 的权衡合起来是完整的：**钉住 ⟹ 线性表达力**（而且这个"线性"是精确的、不只是"看起来线性"）；
-- 80 号 §5.2 的"force the intended rank stratum"在**仿射约束**方向仍然有用（那正是我们缺的），
-  但**不能**用来给乘法门钉层。
+- 80 号 §5.2 的"force the intended rank stratum"在**线性限制**方向仍然有用，
+  但**不能**用来给乘法门钉层。**（98 号 §6.2 更正）**：$\mathcal L$ 给的是**齐次线性**限制，
+  不是任意仿射约束；要模拟 $x_1+x_2=1$ 这类非齐次条件需要**单独构造**，不能从本定理推出。
 
 ## 进展
 
