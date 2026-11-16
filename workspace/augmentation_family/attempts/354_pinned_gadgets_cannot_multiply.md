@@ -1,6 +1,6 @@
-# 340 钉住不可能给乘法：可行集是线性空间的 Zariski 开集
+# 354 钉住不可能给乘法：可行集是线性空间的 Zariski 开集
 
-> 承接 339（钉住引理与权衡）。本文件把"钉住救乘法"这条道**证死**，
+> 承接 353（钉住引理与权衡）。本文件把"钉住救乘法"这条道**证死**，
 > 并据此把 sound 乘法门的必要条件收窄成一句可检验的话。
 > 这同时回答了 80 号 §5.2 建议（"force the intended rank stratum"）在乘法侧是否可行：**不可行**。
 
@@ -11,7 +11,7 @@
 
 ## 设想与理由
 
-339 已经证明钉住后 $(5a)$ 退化为线性条件、可行集落在
+353 已经证明钉住后 $(5a)$ 退化为线性条件、可行集落在
 $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operatorname{row}H_0$$
 里。剩下的问题是 $(5b)$ 还能提供什么。$(5b)$ 是"铅笔处处秩 $\omega_0$"，它的**补**是闭集（坏集），
 所以 $(5b)$ 本身是 **Zariski 开**条件。于是可行集 $=$ 线性空间 $\cap$ 开集。
@@ -25,7 +25,7 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 > 于是**任何**在 $\mathcal F$ 上恒为零的多项式都在整个 $\mathcal L$ 上恒为零。
 
 *证明.*
-1. 由 339 的引理，每个可行 $R$ 满足 $\operatorname{row}H=W_0$；反之若每个自由行的对都落在
+1. 由 353 的引理，每个可行 $R$ 满足 $\operatorname{row}H=W_0$；反之若每个自由行的对都落在
    $\mathcal T\cap(W_0\times W_0)$，则 $\operatorname{row}H\subseteq W_0$、从而 $(5a)$ 成立。
    所以 $(5a)$ 等价于 $R\in\mathcal L$，而 $\mathcal L$ 是线性子空间（$\mathcal T$、$W_0$ 都是线性空间）。
 2. $(5b)$ 的失败集 $\{\exists\lambda:\operatorname{rank}(\lambda H-H_A)<\omega_0\}$ 在 $\mathcal L$ 上闭
@@ -38,7 +38,7 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 所以钉住的实例只能表达"由 $\mathcal L$ 的线性条件推出"的关系。
 
 **两个注**：
-- 这条与 339 的权衡合起来是完整的：**钉住 ⟹ 线性表达力**（而且这个"线性"是精确的、不只是"看起来线性"）；
+- 这条与 353 的权衡合起来是完整的：**钉住 ⟹ 线性表达力**（而且这个"线性"是精确的、不只是"看起来线性"）；
 - 80 号 §5.2 的"force the intended rank stratum"在**仿射约束**方向仍然有用（那正是我们缺的），
   但**不能**用来给乘法门钉层。
 
@@ -54,9 +54,9 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 
 ## 最终结论
 
-1. **钉住救不了乘法**（本定理），这解释了 339 的权衡为什么是硬的。
+1. **钉住救不了乘法**（本定理），这解释了 353 的权衡为什么是硬的。
 2. 乘法门的唯一可能形态：**未钉住 + 用坏集惩罚加行**。惩罚机制尚未找到。
-3. 对 ARM 翻译（338）是**正面**的：钉住块能精确提供线性（仿射）约束，而且现在有定理保证它不会
+3. 对 ARM 翻译（352）是**正面**的：钉住块能精确提供线性（仿射）约束，而且现在有定理保证它不会
    意外引入别的关系——这比"求助于 $L_0$ 钉行"干净得多。
 
 ## 放弃原因
@@ -74,12 +74,12 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 
 ## 相关文件
 
-- [339](339_multiplication_pinning.md)（钉住引理与权衡）
+- [353](353_multiplication_pinning.md)（钉住引理与权衡）
 - [307](307_soundness_obligations.md)（三义务与 rank forcing 的失败）
 - [303](303_79_verdict_lifts.md)、[306](306_80_soundness_correction.md)（乘法门实现与反例）
 - [80 号答复](../../for_expert/archive/80_wiring_copy_gadget-answer.md)（§5.2 / §5.4）
 - [322](322_hyperplane_determinism_components.md)（坏集闭，本定理用到）
-- [338](338_arm_translation_analysis.md)（ARM 翻译缺仿射控制）
+- [352](352_arm_translation_analysis.md)（ARM 翻译缺仿射控制）
 
 ## 状态
 
