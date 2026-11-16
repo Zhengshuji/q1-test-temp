@@ -27,7 +27,7 @@
 
 ## 做法
 
-**1. 判据（闭性见附录，不依赖 113）。** 设 $Y$ 是 lifted incidence 的一个不可约分量、法秩为 $\omega$，
+**1. 判据（闭性见附录：射影入射簇 + 紧合）。** 设 $Y$ 是 lifted incidence 的一个不可约分量、法秩为 $\omega$，
 $\mathcal B_Y=\{y\in Y:\exists\lambda,\operatorname{rank}P_y(\lambda)<\omega\}$ 闭。则
 $$\boxed{Y\ \text{含好点}\iff \gcd\{m_I(y;\lambda)\}=1\ \text{在}\ \mathbb C(Y)[\lambda]\ \text{中}}$$
 即：在 $Y$ 的**函数域**上算 generic gcd。这就是确定性的（符号计算），不需要递归。
@@ -58,18 +58,33 @@ $Z_2$ 的 6 个实例 gcd 全为 $\lambda$，$Z_1$ 的 5 个一般实例 gcd 全
 - 104 的分解已显式化并验证（c332）。
 - 由此得到 Q1 的**正确子目标**：不是"枚举掉落轨迹"，而是"**枚举全空间的不可约分量**"。
 
-## 附录：闭性的三行证明（替代 properness）
+## 附录：闭性的证明（**已更正**）
 
-在分量 $Y$ 上取极大子式 $m_I(y;\cdot)$，设 $\deg_\lambda m_I\le d$。对每个 $D\ge0$，记 $L_D(y)$ 为线性映射
-$$\bigl\{u_I:\ \deg u_I\le D\bigr\}\longrightarrow\Bigl\{\text{次数}\le D+d\text{ 的多项式}\Bigr\},\qquad
-(u_I)\longmapsto\sum_I u_I\,m_I(y;\cdot)$$
-的系数矩阵（条目是 $y$ 的多项式）。则
-$$\gcd_I m_I(y;\cdot)\ne1\iff 1\notin(m_I)\iff \forall D:\ 1\notin\operatorname{im}L_D(y).$$
-右端每个条件 "$1\notin\operatorname{im}L_D$" 是秩条件
-$\operatorname{rank}L_D<\operatorname{rank}[L_D\mid e_0]$，故在每个 $D$ 上给出**闭**集；
-于是 $\{\gcd\ne1\}$ 是**任意多个闭集的交**，仍闭。$\square$
+> **更正（专家 94 号，2026-11-16 收到）**：本节初版写的是"$\operatorname{rank}L_D<\operatorname{rank}[L_D\mid e_0]$
+> 是秩条件 ⟹ 闭"，**这是错的**。专家反例：$L(x,y)=\binom{x}{y}$、$e_0=(1,0)$ 时
+> "$e_0\notin\operatorname{im}L$" 等于 $\{y\ne0\}\cup\{(0,0)\}$，**不闭**；矩阵**非**包含不是闭条件
+> （$L$ 的秩本身在变）。正确路线是**射影入射簇 + 紧合**，如下。
 
-（这条路不需要 $Y$ 紧合、也不需要齐次化；113 的 properness 论证可以退役。）
+**命题（坏集闭）.** 设 $Y$ 不可约、$Y$ 上处处 $\operatorname{rank}H(y)=\omega$。则
+$$\mathcal B=\{y\in Y:\ \exists\lambda\in\mathbb C,\ m_I(y;\lambda)=0\ \forall I\}$$
+是 $Y$ 中的 Zariski 闭集。
+
+*证明.* 齐次化：$M_I(y;s,t)=\det\bigl((sH(y)-tH_A(y))_{I}\bigr)$ 关于 $(s,t)$ 齐次、次数 $\omega$、
+在 $(y,s,t)$ 上正则。令
+$$\mathcal D=\bigl\{(y,[s:t])\in Y\times\mathbb P^1:\ M_I(y;s,t)=0\ \forall I\bigr\},$$
+是闭集。在 $t=0$ 处 $M_I(y;1,0)=\det H_I(y)$，而 $\operatorname{rank}H(y)=\omega$ 保证某个 $\det H_I(y)\ne0$，
+故 $\mathcal D\cap\{t=0\}=\varnothing$，于是 $\mathcal D=\{(y,[\lambda:1]):m_I(y;\lambda)=0\ \forall I\}$。
+投影 $\pi:Y\times\mathbb P^1\to Y$ 是 $\mathbb P^1\to\mathrm{pt}$ 的基变换，故**紧合**；紧合映射把闭集映成闭集，
+于是 $\pi(\mathcal D)=\mathcal B$ 闭。$\square$
+
+两个要点：
+- "满列秩 $\operatorname{rank}H=\omega$"是关键假设——它排除了**无穷远处的公共根**；
+- Bézout 矩阵仍有用，但只作**代数判据/证书**，**不**用于证明闭性（这正是初版出错的地方）。
+
+**域的问题（专家 94 号 §3、§6）.** 上述等价是在**代数闭域**（$\overline{\mathbb Q(Y)}$）上说的。
+非空 Zariski 开集不一定含 $\mathbb Q$ 点、也不一定含 $\mathbb R$ 点（$x^2+y^2=0$ 只有原点）。
+所以判据给出的是**复几何可行性**；有理/实可行性要另加论证（例如分量有有理参数化且含一个 $\mathbb Q$ 点
+$\Rightarrow$ 有理点 Zariski 稠密）。
 
 ## 4. 顺带发现的缺口：123 的一侧性论证不够
 
@@ -83,7 +98,9 @@ $\operatorname{rank}L_D<\operatorname{rank}[L_D\mid e_0]$，故在每个 $D$ 上
 
 ## 最终结论
 
-1. **确定性判据存在**：逐分量 generic gcd = 1 ⟺ 该分量可行。**掉落轨迹不是必需的中间对象**。
+1. **确定性判据存在**：逐分量 generic gcd = 1 ⟺ 该分量可行。**在完整分量分解可用的前提下**，
+   例外轨迹递归不是必需的中间对象（这是专家 94 号建议的精确措辞，比初版的"红鲱鱼"准确）。
+   域的限制：判据是**代数闭域**上的；$\mathbb Q$ / $\mathbb R$ 点要另论（见附录）。
 2. **104 的"混合"是底空间层面的**：分量层面是"一支全坏 + 一支好"（$Z=Z_1\cup Z_2$）。
    这解释了 44/45 的观察，也解释了为什么"候选集不完备"总也补不完——它补的是**跨分量**的东西。
 3. **剩下的是两件，都不是几何**：
@@ -119,7 +136,8 @@ $\operatorname{rank}L_D<\operatorname{rank}[L_D\mid e_0]$，故在每个 $D$ 上
 
 ## 状态
 
-- 判据：**[已证-纸面]**（闭性见附录的三行证明，不再条件于 113 的 properness）。
+- 判据：**[已证-纸面]**（闭性用射影入射簇 + 紧合，见附录；**代数闭域**版本，$\mathbb Q$ / $\mathbb R$ 点待论）。
 - 104 分解：**[已证-纸面 + 精确验证]**（c332；乘积式为一行代数）。
 - 123 的一侧性缺口：**[已记录]**（按层抽样不保证命中每个分量；104 只是运气好）。
 - 全空间分量枚举、PIT 代价、实点：**[未做]**。
+- **更正史**：初版的"秩条件 ⟹ 闭"证明被专家 94 号的反例否定，已替换；详见附录。
