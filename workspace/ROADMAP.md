@@ -3,20 +3,17 @@
 > 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
 > 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
 
-> **当前优先级（专家 95 号裁决；取代 93/94 号的排序与本文 §5 的旧顺序）**：
-> ① **商铅笔定理——已完成**（[328](augmentation_family/attempts/328_quotient_pencil_theorem.md)）：非特征层上，基取最后一列 $\propto v$ 后
-> $M=[\widetilde M\ 0]$、$\widetilde M=\lambda X-G$、$\operatorname{rank}X=k-1$；坏 $\iff\exists\lambda:\operatorname{rank}\widetilde M<k-1$；
-> 处处满列秩 $\iff$ 归一化后 $(G_1,G_2)$ 可观测（Hautus）。**固定参数可判；generic 未决**。
-> ② **分量定理——已完成初版**（[324](augmentation_family/attempts/324_hyperplane_component_theorem.md)）：
-> $\#$分量 $\le1+\delta$，$Z^\circ$ + 各特征 locus 上的满纤维 $F_\lambda$，显式参数化。
-> ③ **H1a（generic 度数恒定）**：平凡真（上半连续）。**H1b（全分量恒定）不可只靠固定核方向**——
-> 95 号给了 $B_t$ 反例（$\gcd$ 从 $\lambda$ 跳到 $\lambda^2$）；要证 H1b 必须给结构解释。
-> ④ **H2′（根入射簇的投影结构）**：固定根截面 / 生成有限 / 正维纤维。本项目此前提的"三分"已作废。
-> ⑤ **H4（特征纤维是否 generically 好）**：先找**反例**，不要先证。
-> ⑥ **generic gcd 的复杂度**（=325 的 S3）：现已化归为"**参数化可观测性**"。
-> ⑦ 左逆次数（已完成，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)）；
-> ⑧ 全局秩解码翻译引理；⑨ 型控制（长期）。
-> 复杂度三分（95 号 §9）：固定参数可判 / generic 未决 / **有理可行性更远**——H3+H1a 也不解决有理 DEC。
+> **当前优先级（专家 96 号裁决；取代 93/94/95 号的排序与本文 §5 的旧顺序）**：
+> ① **超平面层（临界模式）——负面侧已是定理**：$n=5,p=1,q=3,r_0=0$ 时非特征层点全部违反 $(5b)$
+> （[335](augmentation_family/attempts/335_expert96_verdict.md)：$C$ 进 $Q$ 的基使首行恒零、$K_0$ 基取 $[N_1\ v]$ 使末列恒零、
+> $\ker(QN)$ 是 $v$ 方向 ⟹ $X$ 可逆 ⟹ $\deg\det B=2$ ⟹ 必有复根）。
+> ② **下一步（96 号定的唯一主线）：纤维充分性**——在临界模式下，$E\ne\varnothing$ 是否总能找到可行的特征纤维？
+> 要**构造**，不要靠 PIT。成立 ⟹ 本模式判据 = "$K_0$ 含特征向量" ⟹ **多项式时间判定**。
+> ③ 高维特征空间（$\dim\ker(A-\lambda_0I)\cap K_0\ge2$）。
+> ④ $n=6,p=1,q=4$（可能进富余档 $n-2-p>k-1$，那里非特征点可能好、"特征向量"不再是必要条件）。
+> ⑤ 三 regime 的普遍表述：可行性 $\iff$ 某可容许层含一个**约简铅笔可观测**的点。
+> ⑥ 左逆次数（已完成，[321](augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)）；
+> ⑦ 全局秩解码翻译引理；⑧ 型控制（长期）。
 > 本文 §5 的"$k=\omega+1$ 投影定理…"是 2026-11-08 的旧排序，保留作历史，**不要**再按它排任务。
 
 ## 0. 一句话

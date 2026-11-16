@@ -122,9 +122,9 @@ $$B_t(\lambda)=\begin{bmatrix}\lambda&0\\0&\lambda\\0&t\end{bmatrix},\qquad
 
 ## 状态
 
-- 商铅笔定理：**[已证-纸面]**；前提 $\operatorname{rank}X=k-1$ 已在 5 个随机实例上**核对通过**
-  （[c336](../../../tools/verification/c336_quotient_pencil_check.py)：最后一列恒零、$\operatorname{rank}X=k-1$、
-  两种判定给出**相同**的 gcd）。
+- 商铅笔定理：**[已证-纸面]**；前提 $\operatorname{rank}X=k-1$ 已由专家 96 号**证明**
+  （$\ker(QN)$ 恰是 $v$ 的坐标方向，故 $QN$ 在补空间上单射），并在 5 个随机实例上核对
+  （[c336](../../../tools/verification/c336_quotient_pencil_check.py)）。见 [335](335_expert96_verdict.md)。
 - 三处更正：**[已落实]**。
 - H1a：**平凡真**（上半连续）；H1b：**未证，且不能只靠固定核方向**（95 号反例）。
 - H2′：**重述完成，未做**。
