@@ -146,8 +146,11 @@ def decide(seed: int, AC=None, verbose=False):
         rows = [[Fq.sub(Mf[i][j], mu) if i == j else Mf[i][j] for j in range(k)] for i in range(k)]
         ns = mat_nullspace(Fq, rows)
         if not ns:
-            out.append((sp.sstr(f), "无特征向量"))
+            out.append((sp.sstr(f), "无特征向量", True))
             continue
+        # 守卫（专家 101 号 §3.3）：若特征空间维数 > 1，方向集是 P^{d-1}（无穷多），
+        # 只取 ns[0] 会漏 ⟹ 结论标"不完备"。
+        multi_dir = len(ns) > 1
         c = ns[0]
         v = [Fq.zero() for _ in range(n)]
         for j in range(k):
@@ -189,7 +192,7 @@ def decide(seed: int, AC=None, verbose=False):
             out.append((sp.sstr(f), "生成好", False))
         else:
             tag = f"全坏（gcd 次数 {dg}）" if not is_eigen else f"切片全坏（gcd 次数 {dg}）"
-            out.append((sp.sstr(f), tag, is_eigen))
+            out.append((sp.sstr(f), tag, is_eigen or multi_dir))
     return out
 
 

@@ -5,17 +5,14 @@
 
 ## 当前对外文档
 
-- **[101_hyperplane_layer_complete.md](101_hyperplane_layer_complete.md)** —— **待回复**。
-  超平面层（$c=1$）的完整交代：本地判据（闭性 + generic gcd，且只需**有限不可约覆盖**）、
-  Theorem B（$p=1,q=n-2$ 非特征层恒坏）、Prop C（零频秩恒等式）、Prop D（特征向量不充分的反例）、
-  **Prop E（可容许 $v$ = 压缩矩阵的特征向量 ⟹ 层是有限个纤维）**、Prop F（左因子形式、
-  坏 = 入射）、**双向判定器**（数域 + 有理函数 gcd；实例：可行/可行/**不可行**）、
-  Prop G（固定 $p$ 时多项式），以及 Lean 覆盖与四次自我更正。五问。
-
-- **[102_disjunction_wall.md](102_disjunction_wall.md)** —— **待回复**。
+- **[102_disjunction_wall.md](102_disjunction_wall.md)** —— **待回复**（硬度线）。
   本架构的原语清单与**析取墙**：字面门 / 否定 / 合取（任意 $k$，已证）/ **等式门**（可行 $\iff t=0$，单层无遮蔽）都已成立；
   析取两条路线（层号内建析取、同一层两条件）都被算掉，并给出结构性解释（层按秩嵌套、高层几乎总可行）。
   五问：该解释能否成定理、层 2 遮蔽论证是否紧、$\dim(AK_0)$ 是否造成严格取舍、无析取时可对准哪类问题、若墙是真的该如何表述。
+
+（101 已收到回复并归档；落实见 [attempts/373](../augmentation_family/attempts/373_expert101_audit.md)。
+ 要点：A/B/C/D/F 成立；E 须扩展到特征情形；**层不是"有限个方向"**（重复特征值给 $\mathbb P^{d-1}$）；
+ 纤维是 Grassmannian（$q=k$ 时才是 $\mathbb P^r$）；**Prop G 降级为待证**（需两阶段）。）
 
 （暂无待回复；100 已收到回复并归档。落实见 [attempts/368](../augmentation_family/attempts/368_expert100_audit.md)。）
 

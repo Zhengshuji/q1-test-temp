@@ -17,9 +17,24 @@ $$\dim(K_0\cap U^\perp)=k-\operatorname{rank}\{\varphi_v,\varphi_{Av}\}.$$
 
 ## 做法与结果
 
-> **命题.** 超平面层（$\omega=k-1$）的可容许核方向 $v\in K_0$（非特征，$Av\notin K_0$）必满足
+> **命题（Prop E′，专家 101 号建议的加强版）.** 超平面层（$\omega=k-1$）的**任何**可容许核方向 $v\in K_0\setminus\{0\}$
+> （非特征或特征）都满足
 > $$\operatorname{proj}_{K_0}(Av)\in\operatorname{span}(v),$$
-> 即 $v$ 是**压缩矩阵** $M=(\pi|_{K_0})\circ A|_{K_0}$ 的特征向量（$K_0$ 上内积非退化时）。
+> 即 $v$ 是**压缩矩阵** $M=(\pi|_{K_0})\circ A|_{K_0}$ 的特征向量。
+>
+> *证明.* 非特征：由下（两泛函论证）。特征（$Av=\lambda_0v$）：$Mv=\pi_{K_0}(\lambda_0v)=\lambda_0v$，立得。$\square$
+
+> **两处必须的限定（101 号审计）**
+>
+> 1. **方向不必有限**：特征值有限，但若 $\dim E_\mu=d>1$，方向集是 $\mathbb P(E_\mu)\cong\mathbb P^{d-1}$（无穷多）。
+>    所以层 = $\bigcup_{\mu\in\operatorname{Spec}(M)}\mathbb P(\ker(M-\mu I))\times(\text{纤维})$，
+>    **不是**"有限个方向 × 纤维"。
+> 2. **纤维是 Grassmannian**：记 $D_v=K_0\cap U_v^\perp$（$\dim=k-1$），则 $V$ 由
+>    $V/D_v\subseteq U_v^\perp/D_v$ 决定，纤维是
+>    $$\operatorname{Gr}\bigl(d_V-(k-1),\ \dim(U_v^\perp/D_v)\bigr),$$
+>    只有 $q=k$（即 $V/D_v$ 一维）时才是 $\mathbb P^{r}$。本文件下文与实现都只覆盖 $q=k$。
+
+
 >
 > *证明.* 由上：$\dim(K_0\cap U^\perp)\ge k-1\iff\operatorname{rank}\{\varphi_v,\varphi_{Av}\}\le1$；
 > $\varphi_v\ne0$（$v\ne0$），故 $\varphi_{Av}$ 与 $\varphi_v$ 成比例；由 $K_0$ 上内积非退化，
