@@ -125,7 +125,8 @@ here once, so that the later sections can also be read out of order. (i) \emph{R
 Lemmas~\ref{lem:compression}--\ref{lem:attainable} compress the two conditions to the row space of
 $[H\ H_A]$, and Lemmas~\ref{lem:sandwich}--\ref{lem:W-conditions} make them depend on a subspace $W$
 alone, which is what makes the search finite. (ii) \emph{Structure}: Lemma~\ref{lem:struct} confines a
-feasible $W$ to $\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, and Lemma~\ref{lem:monotone} gives
+feasible $W$ to $\omega+1\le\dim W\le2\omega$, Section~\ref{sec:US} bounds $\omega$ by
+$\ell=\dim S$, and Lemma~\ref{lem:monotone} gives
 monotonicity. (iii) \emph{Certificate}: Lemma~\ref{lem:bezout} and Lemma~\ref{lem:window} turn the
 spectral condition into the Gram equation $Z^{\mathsf T}Zx=e_0$ of Proposition~\ref{prop:gram}, which is
 the object both algorithms test. Theorem~\ref{thm:fixedq} then counts the cost at fixed order and
@@ -307,11 +308,14 @@ With $H$, $H_A$ and $\omega$ as above, the following statements hold.
 
 (ii) If \eqref{eq:5a} holds, then there exists $F\in\mathbb R^{q\times q}$ such that $H_A=FH$.
 
-(iii) Assume \eqref{eq:5a}. Then \eqref{eq:5b} holds if and only if
+(iii) Condition \eqref{eq:5b} holds if and only if
 \begin{equation*}
 \operatorname{rank}(\lambda H-H_A)=\omega,\qquad \forall\lambda\in\mathbb C .
 \end{equation*}
-Equivalently, the $\omega\times\omega$ maximal minors of $P(\lambda)=\lambda H-H_A$ have no common complex root; equivalently, their greatest common divisor in $\mathbb C[\lambda]$ is a nonzero constant.
+This part uses only the rank identity. If in addition \eqref{eq:5a} holds, then
+$P(\lambda)=(\lambda I-F)H$ has rank at most $\omega$ everywhere, and the condition is equivalent to
+the $\omega\times\omega$ maximal minors of $P(\lambda)$ having no common complex root, equivalently to
+their greatest common divisor in $\mathbb C[\lambda]$ being a nonzero constant.
 
 (iv) If \eqref{eq:5a} and \eqref{eq:5b} hold, then $\operatorname{rank}H_A=\operatorname{rank}H$.
 \end{lem}
@@ -485,24 +489,39 @@ Let $W$ be feasible and $\omega=\dim\pi_1(W)>0$. Then
 \end{lem}
 
 \begin{proof}
-For the upper bound, $\operatorname{row}(L_0M)\subseteq W$ gives
-$W_0\subseteq\mathcal T$, and Lemma~\ref{lem:W-conditions} with $\lambda=0$ gives
+For the upper bound, Lemma~\ref{lem:W-conditions} with $\lambda=0$ gives
 $\dim\pi_0(W)=\dim\pi_1(W)=\omega$; since $\pi_0(W)=\pi_2(W)$ up to sign,
-$U:=\pi_2(W)=\pi_1(W)$ and $W\subseteq U\times U$, so $\dim W\le2\dim U=2\omega$. 
+$U:=\pi_2(W)=\pi_1(W)$ and $W\subseteq U\times U$, so $\dim W\le2\dim U=2\omega$. Also
+$\dim W\ge\dim\pi_1(W)=\omega$, which combines with the lower bound below.
 
 For the lower bound, if $\dim W=\omega$ then $\pi_1|_W$ and $\pi_2|_W$ are isomorphisms and $W$ is the
-graph of a linear $F:U\to U$, that is $g=Fh$ on $W$. Over $\mathbb C$, $F$ has an eigenvalue
-$\lambda_0$, and $\pi_{\lambda_0}(W)=(\lambda_0I-F)U$ has dimension $<\omega$, contradicting
-Lemma~\ref{lem:W-conditions}.
+graph of a linear $F:U\to U$, that is $g=Fh$ on $W$; the same conclusion follows from
+$\dim\pi_2(W)=\dim\pi_0(W)=\omega$, so this step does not depend on the previous paragraph. Over
+$\mathbb C$ the complexification $F_{\mathbb C}$ has an eigenvalue $\lambda_0$, and
+$\pi_{\lambda_0}(W)=(\lambda_0I-F)U$ has dimension $<\omega$, contradicting
+Lemma~\ref{lem:W-conditions}. The hypothesis $\omega>0$ is used exactly here, to have an eigenvalue;
+at $\omega=0$ feasibility forces $H=H_A=0$ and $\dim W=0$, so the bound does not survive.
 \end{proof}
 
+\paragraph*{The projection lies in $S$}\label{sec:US}
+For a feasible $W$, Lemma~\ref{lem:compression}(iv) gives
+$\operatorname{rank}H_A=\operatorname{rank}H$, while \eqref{eq:5a-1} gives
+$\operatorname{row}H_A\subseteq\operatorname{row}H$; the two spaces therefore coincide, and
+\begin{equation*}
+\pi_1(W)=\pi_2(W)=\operatorname{row}H_A\subseteq\operatorname{row}(AN)=S .
+\end{equation*}
+This is the inclusion that lets every feasible object be written in the $\ell$ coordinates of
+$S$: it is used for the Cauchy--Binet compression of Section~\ref{sec:cb} and for the chart
+coordinates of Section~\ref{sec:chartcoords}.
+
 \begin{lem}[Monotonicity]\label{lem:monotone}
-$\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$.
+$\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$ for $q<n$.
 \end{lem}
 
 \begin{proof}
-Adjoining a zero row to $R$ leaves $H$, $H_A$, and the ranks in \eqref{eq:5a} and \eqref{eq:5b}
-unchanged.
+Adjoining a zero row to $R$ adds a zero row to $L$, to $LA$ and to $\lambda L-LA$, so it leaves $H$,
+$H_A$ and the ranks in \eqref{eq:5a} and \eqref{eq:5b} unchanged; the augmented $R$ is admissible because
+$\mathrm{DEC}(q+1)$ does not restrict the free rows.
 \end{proof}
 
 \begin{remark}[Coordinate change to $S$]\label{rem:YS}
@@ -611,14 +630,14 @@ $\Gamma'=MM^{\mathsf T}+cc^{\mathsf T}$,
 \bigvee_{t=0}^{d_1}
 \left[e_t(\Gamma)>0\wedge e_{t+1}(\Gamma)=0\wedge e_{t+1}(\Gamma')=0\right],
 \end{equation*}
-where $d_1=\min(\text{rows},\text{cols})$ of $M$ and $e_j$ is the
-$j$-th elementary symmetric polynomial of the eigenvalues.
+where $d_1=\min(\text{rows},\text{cols})$ of $M$, and $e_j$ is the
+$j$-th elementary symmetric polynomial of the eigenvalues, with the convention $e_j=0$ whenever $j$
+exceeds the size of the matrix.
 \end{lem}
 
 \begin{proof}
-The equation $Mb=c$ is consistent if and only if $c\in\operatorname{im}M$, which is the classical
-consistency criterion for linear systems, $\operatorname{rank}[M\ c]=\operatorname{rank}M$
-\cite[Ch.~0]{hj13}. Since
+By the rank criterion for linear systems \cite[Ch.~0]{hj13}, $Mb=c$ has a solution if and only if
+$\operatorname{rank}[M\ c]=\operatorname{rank}M$. Since
 \begin{equation*}
 \begin{gathered}
 \operatorname{im}[M\ c]=\operatorname{im}M+\operatorname{span}\{c\},\qquad
@@ -658,7 +677,7 @@ vectors that avoid finitely many hyperplanes, and by invoking the two-polynomial
 $\mathbb R[\lambda]$.
 
 \begin{lem}[B\'ezout degree bound]\label{lem:bezout}\label{sec:bezout}
-Let $\omega\ge1$, and let $f_1,\ldots,f_s\in\mathbb R[\lambda]$ have
+Let $\omega\ge1$, let $s\ge1$, and let $f_1,\ldots,f_s\in\mathbb R[\lambda]$ have
 degree at most $\omega$ and no common complex root. Then there exist
 real polynomials $g_i$ with $\deg g_i<\omega$ such that
 \begin{equation*}
@@ -680,7 +699,7 @@ $\sum_i g_if_i=1$ with $\deg g_i<\omega$.
 \end{proof}
 
 \begin{lem}[Degree-windowed relations]\label{lem:window}
-Let $f_1,\dots,f_s\in\mathbb R[\lambda]$ have degree at most $\omega$,
+Let $\omega\ge1$. Let $f_1,\dots,f_s\in\mathbb R[\lambda]$ have degree at most $\omega$,
 let $c_{i,a}$ be the coefficient of $\lambda^a$ (with $c_{i,a}=0$ for
 $a<0$ or $a>\omega$), and let $Z$ be the matrix with rows $(i,j)$,
 $0\le j<\omega$, columns $t=0,\dots,2\omega-1$, and
@@ -720,7 +739,9 @@ $0\le a\le\omega$ makes the truncation automatic.
 \end{proof}
 
 \begin{prop}[Gram certificate]\label{prop:gram}\label{sec:gram}
-Let $\omega\ge1$, let $f_i$ be the maximal minors of $P(\lambda)$, and let $Z$ be the window
+Let $\omega=\operatorname{rank}H\ge1$, and assume \eqref{eq:5a}, so that
+$P(\lambda)=(\lambda I-F)H$ by Lemma~\ref{lem:compression}(ii). Let $f_i$ be the maximal minors of
+$P(\lambda)$, and let $Z$ be the window
 matrix of Lemma~\ref{lem:window} built from them, with $c_{i,a}$ the coefficient of $\lambda^a$
 in $f_i$; let $e_0=(1,0,\ldots,0)^{\mathsf T}\in\mathbb R^{2\omega}$. Then
 \begin{equation*}
@@ -751,7 +772,7 @@ $Z^{\mathsf T}Zx=e_0$ has a real solution.
 \paragraph*{Cauchy--Binet compression}\label{sec:cb}
 Work in the coordinates of Remark~\ref{rem:YS}, in which the first $\ell$ vectors are a basis of
 $S=\operatorname{row}(AN)$ and the remaining $k-\ell$ ones span a complement. For a feasible $W$ the
-two projections coincide and lie in $S$ (Lemma~\ref{lem:struct}), so every row of $H=LN$ and of
+two projections coincide and lie in $S$ (Section~\ref{sec:US}), so every row of $H=LN$ and of
 $H_A=LAN$ belongs to $S$; hence in these coordinates the last $k-\ell$ columns of $P(\lambda)=\lambda
 H-H_A$ vanish, and a nonzero minor uses only the $\ell$ columns of $S$. Accordingly define
 \begin{equation*}
@@ -832,9 +853,6 @@ order-by-order procedure of \cite{fer26b} number $d(m_L-d)=(n-p-q)(q-r)$ and
 still grow linearly in $n$ when $q$ is fixed; the compression of
 Section~\ref{sec:compressed} is what removes that dependence.
 
-% --- the formula tested by the algorithm, defined here so that the algorithm stays short ---
-% (inserted below, before the algorithm; see PHI)
-
 The inner test of Algorithm~\ref{alg:fixed-q} is the only step that is not
 elementary, and it is worth stating separately. For a branch $(\omega,J)$ the unknown is a triple
 $(X,G,x)$ of real matrices, and the branch is the system
@@ -897,26 +915,26 @@ remaining three conditions of $\Phi_{\omega,J}$ are $e_\omega(X^{\mathsf T}X)>0$
 $Z^{\mathsf T}Zx=e_0$ for \eqref{eq:5b} by Proposition~\ref{prop:gram}. Conversely, if $\Phi_{\omega,J}$
 holds, Lemma~\ref{lem:rankcons} gives $B$ with $B_{:,J}=I_\omega$, and $H=XB$, $H_A=GB$ reproduce the
 prescribed rows and place the others in $\mathcal T$, so that $H=LN$ and $H_A=LAN$ for $L=[L_0;R]$ with
-those rows; since $X$ has a left inverse $U$, $H_A=GB=(GU)XB$, which is \eqref{eq:5a} by
+those rows; since $X$ has a left inverse $X_L$, $H_A=GB=(GX_L)XB$, which is \eqref{eq:5a} by
 Lemma~\ref{lem:compression}(i), and $Z^{\mathsf T}Zx=e_0$ is \eqref{eq:5b} by
 Proposition~\ref{prop:gram}. Hence $\bigvee_{\omega,J}\Phi_{\omega,J}$ holds exactly when a feasible $L$
 exists, which is the test performed by Algorithm~\ref{alg:fixed-q}.
 
-\emph{(ii) Count.} With $\omega\le k$ and $N=2q\omega+2\omega$,
-\begin{align}
+\emph{(ii) Count.} With $\omega\le k$ and $N_{\rm var}=2q\omega+2\omega$ real variables,
+\begin{align*}
 N &= 2q\omega+2\omega\le 2q^2+2q,\\
-s &= O(k)\cdot O(k)+O(1)=O(k^2),\\
+s &= O(k)\cdot O(k)+O(k)=O(k^2),\\
 D &= \max\{O(k),\,2\omega+1\}=O(k)\le O(n),\\
 \beta &= \operatorname{poly}(n,\mathcal L),
-\end{align}
+\end{align*}
 where the two factors of $s$ count the rank-consistency branches
 $t\le\min\{\text{rows},\text{cols}\}(M)$, at most $O(k)$ of them, and the
 $O(k)$ polynomials of degree $O(k)$ carried by each branch, while $2\omega+1$
 is the degree of the Gram and certificate constraints; the last line is the
-coefficient-size lemma of Section~\ref{sec:fpt}. Renegar's Part II bound
-$\beta(\log\beta)(\log\log\beta)(sD)^{O(N)}$ therefore gives, per chart,
+coefficient-size lemma of Appendix~\ref{app:bits}. Renegar's Part II bound
+$\beta(\log\beta)(\log\log\beta)(sD)^{O(N_{\rm var})}$ therefore gives, per chart,
 \begin{equation*}
-\beta(\log \beta)(\log\log \beta)(sD)^{O(N)}
+\beta(\log \beta)(\log\log \beta)(sD)^{O(N_{\rm var})}
 =\operatorname{poly}(n)^{O(q^2)}
 =\mathcal L^{O(q^2)},
 \end{equation*}
@@ -983,10 +1001,27 @@ and contains the $r_0$ rows of $L_0$.
 By Lemma~\ref{lem:sandwich} a feasible observer corresponds to a subspace $W$ with
 $W_0\subseteq W\subseteq\mathcal T$ and $\dim(W/W_0)\le r$, and by Lemma~\ref{lem:W-conditions} the
 two conditions depend on $W$ alone. Lemma~\ref{lem:struct} confines the feasible $W$ to
-$\omega+1\le\dim W\le2\omega$ with $\omega\le\ell$, and Remark~\ref{rem:YS} puts every object in
+$\omega+1\le\dim W\le2\omega$, Section~\ref{sec:US} bounds $\omega$ by $\ell=\dim S$, and
+Remark~\ref{rem:YS} puts every object in
 $\mathbb R^\ell$. Algorithm~\ref{alg:fpt} does this: it quantifies over a chart of a Grassmannian of dimension at most
 $2\ell$ and over the $2\omega$ certificate variables, and the only non-polynomial factor
 is the parameter $\ell=\operatorname{rank}(AN)$, which by \eqref{eq:ell} does not involve $r$.
+
+\paragraph*{Charts and their coordinates}\label{sec:chartcoords}
+The charts of Algorithm~\ref{alg:fpt} are written with two fixed matrices. With $W_0$ and
+$\mathcal V$ as in the algorithm, put $s_0=\dim W_0$ and $m'=\dim\mathcal V-s_0$. Let
+$E_0\in\mathbb R^{s_0\times2k}$ be a matrix whose rows are a basis of $W_0$, and let
+$E_Q\in\mathbb R^{m'\times2k}$ be a matrix whose rows complete that basis to a basis of $\mathcal V$;
+both have rational entries and are computed once per instance. The point of the chart of
+$\mathrm{Gr}(t,m')$ indexed by $Y\in\mathbb R^{t\times(m'-t)}$ is the row space of
+\begin{equation*}
+Z_{\rm ch}(Y)=[E_0;\,[I_t\mid Y]E_Q]\in\mathbb R^{(s_0+t)\times2k},
+\end{equation*}
+which contains $W_0$ by construction. In the coordinates of Remark~\ref{rem:YS}, in which every row
+of $H$ and $H_A$ lies in $S$ (Section~\ref{sec:US}), the two blocks of $\ell$ columns of this matrix
+are the matrices called $H(Y)$ and $G(Y)$ below: the \emph{complete} $H=LN$ and $H_A=LAN$, that is,
+including the $s_0$ rows contributed by $L_0$, so that \eqref{eq:5a} is tested on all rows of $H$ and
+$H_A$ and not on the $t$ free rows alone.
 
 \begin{algorithm}[!t]
 \caption{Deciding $\mathrm{DEC}(q)$ in time $f(\ell)\operatorname{poly}(\mathcal L)$}
@@ -1013,14 +1048,15 @@ $\mathcal V\gets\mathcal T\cap(S\times S)$
 \State $s_0\gets\dim W_0$;\quad $m'\gets\dim\mathcal V-s_0$
 \For{$t=0$ \textbf{to} $\min(r,2\ell)$}
   \For{each chart of $\mathrm{Gr}(t,m')$ with chart coordinates $Y\in\mathbb R^{t\times(m'-t)}$}
-    \State $H(Y),G(Y)\gets$ the two $t\times\ell$ blocks of the chart matrix
-             $[E_0;\,[I_t\mid Y]E_Q]$
+    \State $H(Y),G(Y)\gets$ the two $(s_0+t)\times\ell$ blocks of the chart matrix
+             $Z_{\rm ch}(Y)=[E_0;\,[I_t\mid Y]E_Q]$; write $H,G$ for them
+    \Statex \quad \Comment{$H=LN$ and $G=LAN$, including the $s_0$ rows of $L_0$}
     \For{$\omega=1$ \textbf{to} $\ell$}
       \State form $\Psi_{t,\omega}(Y,x)$ with
-      \Statex \quad (i) $\sigma_\omega(HH^{\mathsf T})>0$ and
-               $\sigma_{\omega+1}\bigl([H;G][H;G]^{\mathsf T}\bigr)=0$;
+      \Statex \quad (i) $e_\omega(HH^{\mathsf T})>0$ and
+               $e_{\omega+1}\bigl([H;G][H;G]^{\mathsf T}\bigr)=0$;
       \Statex \quad (ii) $Z(Y)^{\mathsf T}Z(Y)x=e_0$, with $Z(Y)$ the window matrix of
-               Lemma~\ref{lem:window} for $\lambda H(Y)-H_A(Y)$, computed from $K(\lambda,\mu)$ by
+               Lemma~\ref{lem:window} for $\lambda H-G$, computed from $K(\lambda,\mu)$ by
                Cauchy--Binet over the $\ell$ columns of $S$.
       \If{$\Psi_{t,\omega}$ is real-feasible}
         \State \Return \textsc{feasible}
@@ -1044,33 +1080,36 @@ free rows. For $r=0$ the bound sharpens to $\operatorname{poly}(\mathcal L)$.
 \begin{proof}
 The case $r=0$ is Proposition~\ref{prop:zero}. For $r\ge1$ the argument has six steps.
 
-\emph{(i) Reduction to a subspace.} By Lemma~\ref{lem:sandwich} a feasible free block exists if and
+\emph{(i) The bounds $\omega\le\ell$ and $t\le2\ell$.} By Section~\ref{sec:US} a feasible $W$ has
+$\pi_1(W)=\pi_2(W)=U\subseteq S$, so $\omega=\dim U\le\dim S=\ell$; by Lemma~\ref{lem:struct}
+$\dim W\le2\omega\le2\ell$, so the quotient dimension $t=\dim(W/W_0)\le\dim W\le2\ell$ as well.
+These are the ranges $t\le\min(r,2\ell)$ and $\omega\le\ell$ of the algorithm.
+
+\emph{(ii) Reduction to a subspace.} By Lemma~\ref{lem:sandwich} a feasible free block exists if and
 only if some feasible $W$ satisfies $W_0\subseteq W\subseteq\mathcal T$ and
 $\dim(W/W_0)\le r$, and by Lemma~\ref{lem:monotone} the bound $r$ can be saturated; it is therefore
 enough to range $t=\dim(W/W_0)$ over $0,\dots,\min(r,2\ell)$ and to test each $t$ once.
 
-\emph{(ii) The inclusion test is necessary.} If $\pi_1(W)=\pi_2(W)=U\subseteq S$
-(Lemma~\ref{lem:struct}), then $W\subseteq U\times U\subseteq S\times S$, and $W\subseteq\mathcal T$
+\emph{(iii) The inclusion test is necessary.} If $\pi_1(W)=\pi_2(W)=U\subseteq S$
+(Section~\ref{sec:US}), then $W\subseteq U\times U\subseteq S\times S$, and $W\subseteq\mathcal T$
 by Lemma~\ref{lem:sandwich}; hence $W_0\subseteq W\subseteq\mathcal V=\mathcal T\cap(S\times S)$.
 The test at the head of the algorithm therefore rejects no feasible instance, and it is what makes
 $m'=\dim\mathcal V-s_0$ a nonnegative number.
 
-\emph{(iii) The bound $\omega\le\ell$ and $t\le2\ell$.} Since $U\subseteq S$ we have
-$\omega=\dim U\le\ell$, and by Lemma~\ref{lem:struct} $\dim W\le2\omega\le2\ell$, so
-$t\le2\ell$.
-
 \emph{(iv) The charts exhaust the candidates.} Every $W$ with
-$W_0\subseteq W\subseteq\mathcal V$ maps to a subspace $W/W_0$ of $\mathcal V/W_0$ of dimension
-$t$, hence lies in one of the charts of $\mathrm{Gr}(t,m')$ that the algorithm enumerates.
+$W_0\subseteq W\subseteq\mathcal V$ and $\dim(W/W_0)=t$ maps to the subspace $W/W_0$ of
+$\mathcal V/W_0$ of dimension $t$, hence lies in one of the charts of $\mathrm{Gr}(t,m')$ that the
+algorithm enumerates.
 
 \emph{(v) The formula characterizes the two conditions.} Within a chart, $\Psi_{t,\omega}$ is
-satisfiable exactly when the row space of $Z(Y)$ satisfies \eqref{eq:5a} with
-$\operatorname{rank}H=\omega$ and \eqref{eq:5b}, by Lemma~\ref{lem:compression} and
-Lemma~\ref{lem:window}.
+satisfiable exactly when the blocks $(H(Y),G(Y))$ of the chart matrix $Z_{\rm ch}(Y)$ satisfy
+\eqref{eq:5a} with $\operatorname{rank}H(Y)=\omega$ and \eqref{eq:5b}, by
+Lemma~\ref{lem:compression} and Lemma~\ref{lem:window}.
 
 Fix $t$. By Lemma~\ref{lem:struct} and Remark~\ref{rem:YS} a feasible $W$ of quotient dimension
 $t$ is a point of the Grassmannian $\mathrm{Gr}(t,m')$ with $m'\le2\ell-s_0$, written in the chart
-coordinates $Y\in\mathbb R^{t\times(m'-t)}$ as the row space of $Z(Y)=[E_0;[I_t\mid Y]E_Q]$, which
+coordinates $Y\in\mathbb R^{t\times(m'-t)}$ as the row space of
+$Z_{\rm ch}(Y)=[E_0;[I_t\mid Y]E_Q]$ of Section~\ref{sec:chartcoords}, which
 contains $W_0$ by construction. The chart count is
 \begin{equation}\label{eq:charts}
 \sum_{t}\binom{m'}{t}=2^{m'}\le4^{\ell}.
@@ -1080,26 +1119,39 @@ Within a chart and for a fixed $\omega$, the quantified variables are $Y$ and th
 $x\in\mathbb R^{2\omega}$, and the data of the real-feasibility problem are
 \begin{equation}\label{eq:nvar}
 \begin{gathered}
-N=t(m'-t)+2\omega\le\tfrac{m'^2}{4}+2\omega\le\ell^2+2\ell,\\
+N_{\rm var}=t(m'-t)+2\omega\le\tfrac{m'^2}{4}+2\omega\le\ell^2+2\ell,\\
 s=2\omega+O(1)\le2\ell+O(1),\qquad D=O(\ell),\\
 \beta=\operatorname{poly}(\mathcal L),
 \end{gathered}
 \end{equation}
 where the discrete choices of $t$, of the chart and of $\omega$ are finite disjunctions rather
 than real variables, and $\beta$ is the coefficient bit length of Lemma~\ref{lem:coeff}. The
-polynomials are those of Lemma~\ref{lem:window}: $\sigma_\omega(HH^{\mathsf T})>0$ and
-$\sigma_{\omega+1}([H;G][H;G]^{\mathsf T})=0$ encode \eqref{eq:5a} together with
-$\operatorname{rank}H=\omega$ (Lemma~\ref{lem:compression}), and
+polynomials are those of Lemma~\ref{lem:window}: $e_\omega(H(Y)H(Y)^{\mathsf T})>0$ and
+$e_{\omega+1}\bigl([H(Y);G(Y)][H(Y);G(Y)]^{\mathsf T}\bigr)=0$ encode \eqref{eq:5a} together with
+$\operatorname{rank}H(Y)=\omega$ (Lemma~\ref{lem:compression}), and
 $Z(Y)^{\mathsf T}Z(Y)x=e_0$ encodes \eqref{eq:5b}. Substituting \eqref{eq:nvar} into \eqref{eq:rengar} gives, per
 chart,
 \begin{equation*}
 \begin{gathered}
-T\le\beta(\log\beta)(\log\log\beta)(sD)^{O(N)}\\
+T\le\beta(\log\beta)(\log\log\beta)(sD)^{O(N_{\rm var})}\\
 =\operatorname{poly}(\mathcal L)\exp\bigl(O(\ell^2\log(\ell+2))\bigr),
 \end{gathered}
 \end{equation*}
 and multiplying by the chart count \eqref{eq:charts} absorbs $\exp(O(\ell))$ into the same
 exponential. The total is \eqref{eq:fpt-l}; Table~\ref{tab:fptcount} collects the sources.
+
+\emph{(vi) Conclusion.} The algorithm has four exits, and each is correct. If $r=0$ it returns the
+exact test of Section~\ref{sec:zero}, correct by Proposition~\ref{prop:zero}. If $q<q_0$ it returns
+\textsc{infeasible}, correct by the algebraic lower bound \eqref{eq:range}, which every feasible $L$
+satisfies. If $W_0=0$ it returns \textsc{feasible}, because then $W=0$ is admissible and is realized
+by the zero free block. Otherwise $r\ge1$, $q\ge q_0$ and $W_0\ne0$, and steps (i)--(v) show that the
+loop over $t$, over the charts and over $\omega$ accepts exactly when a feasible $W$ with
+$t=\dim(W/W_0)\le\min(r,2\ell)$ exists. If it does, the converse half of Lemma~\ref{lem:sandwich}
+realizes $W$ by a free block with exactly $t$ rows, and Lemma~\ref{lem:monotone}, applied
+$q-r_0-t$ times, pads that block with zero rows, so the observer has exactly $q$ rows; if it does
+not, Lemma~\ref{lem:sandwich} excludes every feasible $L$. Hence the algorithm accepts if and only
+if a feasible observer exists.
+\end{proof}
 
 \begin{table}[!t]
 \centering
@@ -1110,21 +1162,16 @@ exponential. The total is \eqref{eq:fpt-l}; Table~\ref{tab:fptcount} collects th
 \toprule
 Source & Bound \\
 \midrule
-quotient dimension $t$ (one per candidate order) & at most $2\ell+1$ \\
+quotient dimension $t$ (one per order) & at most $2\ell+1$ \\
 Grassmann charts for $t$ & $\sum_t\binom{m'}{t}=2^{m'}\le4^{\ell}$ \\
 rank $\omega$ of the compressed block & at most $\ell$ \\
 real variables of the chart and certificate & $\ell^2+2\ell$ \\
-polynomials per branch & $O(\ell^2)$ \\
+polynomials per branch & $s=2\omega+O(1)\le2\ell+O(1)$ \\
 maximum degree & $O(\ell)$ \\
 coefficient bit length & $\operatorname{poly}(\mathcal L)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\emph{(vi) Conclusion.} By (iv) every feasible $W$ is reached, and by (v) the formula accepts exactly
-those $W$ that satisfy the two conditions, so the algorithm accepts if and only if a feasible observer
-exists.
-\end{proof}
 
 \begin{cor}\label{cor:arith}
 The same algorithm uses $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$
@@ -1327,11 +1374,9 @@ For every fixed $q$, $\mathrm{DEC}(q)\in\exists\mathbb R$. Consequently the thre
 \end{thm}
 
 \begin{proof}
-Appendix~\ref{app:encoding} constructs, for each $\omega=0,\dots,\min(q,k)$, an existential formula $\Phi_\omega$ with
-\begin{equation*}
-O(q\omega+\omega k+\omega q+(2\omega-1)\omega q)=O(n^3)
-\end{equation*}
-real variables and $O(n^3)$ equations of degree at most two, and with no enumeration of column sets. The disjunction
+Appendix~\ref{app:encoding} constructs, for each $\omega=0,\dots,\min(q,k)$, an existential formula
+$\Phi_\omega$ whose size is counted there: $O(n^3)$ real variables and $O(n^3)$ equations of degree at
+most two, with no enumeration of column sets. The disjunction
 \begin{equation}\label{eq:existsr-disj}
 \Phi=\bigvee_{\omega=0}^{\min(q,k)}\Phi_\omega
 \end{equation}
@@ -1342,7 +1387,11 @@ has $O(k)$ branches of polynomial size, is built in polynomial time from the inp
 &\iff\exists\,L=[L_0;R]\ \text{satisfying}\ \eqref{eq:5a}\ \text{and}\ \eqref{eq:5b}.
 \end{aligned}
 \end{equation*}
-Thus $\Phi$ is a polynomial-time reduction to the existential theory of the reals, so $\mathrm{DEC}(q)\in\exists\mathbb R$. Decidability of the target theory is a separate classical result and is not used here. For $\mathrm{MINDEC}(Q)$ take the finite disjunction \eqref{eq:mindec} over $q=r_0,\dots,Q$, which is a polynomial-time reduction of the same kind; hence $\mathrm{MINDEC}(Q)\in\exists\mathbb R$ for every $Q$.
+Thus $\Phi$ is a polynomial-time reduction to the existential theory of the reals, so
+$\mathrm{DEC}(q)\in\exists\mathbb R$; membership is a statement about the reduction, and decidability of
+the target theory is not used. For $\mathrm{MINDEC}(Q)$ take the finite disjunction \eqref{eq:mindec}
+over $q=r_0,\dots,\min(Q,n)$, which is a reduction of the same kind; hence $\mathrm{MINDEC}(Q)\in
+\exists\mathbb R$ for every $Q$.
 \end{proof}
 
 \begin{cor}\label{cor:time}
@@ -1363,8 +1412,9 @@ T&\le\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)
 \end{aligned}
 \end{equation*}
 and both algorithms decide the same language, so either may be run and the smaller bound applies.
-For $r=0$ the second bound is $\operatorname{poly}(\mathcal L)$ by the test of
-Section~\ref{sec:zero}.
+The exponent in the second bound does not shrink when $r=0$, since $\ell$ does not involve $r$; what
+happens for $r=0$ is that Section~\ref{sec:zero} supplies a third algorithm, of cost
+$\operatorname{poly}(\mathcal L)$, so the minimum in the statement is polynomial there.
 \end{proof}
 
 
@@ -1396,7 +1446,7 @@ Two items remain outside the verified core.
 \item \textbf{The $r=0$ branch: resolved, with a residual audit.} For $r=0$ the two conditions reduce to a constant-rank test and to the constancy of the rank of the degree-one pencil $\lambda X-G$. Section~\ref{sec:zero} decides the latter by an exact, deterministic rational linear system of
 polynomial size, read off the degree bound $2\omega-2$; it returns an explicit witness. What remains
 is the line-by-line audit of the Hadamard and elimination constants in its bit bound.
-\item \textbf{Coefficient bounds.} The coefficient-size lemma in Section~\ref{sec:fpt} is paper-level; its constants have not been independently audited.
+\item \textbf{Coefficient bounds.} The coefficient-size lemma in Appendix~\ref{app:bits} is paper-level; its constants have not been independently audited.
 \end{enumerate}
 
 \subsection{The size of the parameter}\label{sec:paramsize}
@@ -1433,9 +1483,9 @@ changing the spectrum would be invalid. We do not know whether one exists.
 \end{enumerate}
 
 \paragraph*{Growth of the parameter-dependent factor}
-Renegar's bound is $(sD)^{O(N)}$ with
+Renegar's bound is $(sD)^{O(N_{\rm var})}$ with
 \begin{equation*}
-sD=O(\ell^2),\qquad N=\ell^2+2\ell ,
+sD=O(\ell^2),\qquad N_{\rm var}=\ell^2+2\ell ,
 \end{equation*}
 so $f(\ell)=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)$. The result is primarily structural: it
 identifies an invariant of the instance, independent of how many free rows are allowed, that
@@ -1520,10 +1570,10 @@ $\operatorname{poly}(\mathcal L)$ bit operations, and leaves an output matrix wi
 We therefore assume $p\le n$ in what follows. Renegar's Part II bit bound
 \cite{ren92} has the form
 \begin{equation}\label{eq:rengar}
-\beta(\log\beta)(\log\log\beta)(sD)^{O(N)},
+\beta(\log\beta)(\log\log\beta)(sD)^{O(N_{\rm var})},
 \end{equation}
-for integer-coefficient input, where $N,s,D,\beta$ are the number of real variables, the number of
-polynomials, the maximum degree and the maximum coefficient bit length. Only $(sD)^{O(N)}$ is
+for integer-coefficient input, where $N_{\rm var},s,D,\beta$ are the number of real variables, the number of
+polynomials, the maximum degree and the maximum coefficient bit length. Only $(sD)^{O(N_{\rm var})}$ is
 exponential; the dependence on $\beta$ is polynomial in $\log\beta$. We apply \eqref{eq:rengar} in the
 following normalization, used throughout: every system is cleared of denominators (the solution set
 and the degree are unchanged and $\beta$ is inflated by the common denominator only); equations and
@@ -1607,7 +1657,7 @@ $n\le\mathcal L$. Then:
 $H,H_A,\Gamma_H,\Gamma_S$ have bit length $\operatorname{poly}(n,\mathcal L)$;
 \emph{(ii)} every maximal minor $f_i$ of $P(\lambda)=\lambda H-H_A$, and every
 coefficient of $f_i$, has bit length $\operatorname{poly}(n,\mathcal L)$;
-\emph{(iii)} the entries of $Z^{\mathsf T}Z$ and of $\sigma_j(\Gamma_H),\sigma_j(\Gamma_S)$ for
+\emph{(iii)} the entries of $Z^{\mathsf T}Z$ and of $e_j(\Gamma_H),e_j(\Gamma_S)$ for
 $j\le2\ell$ have bit length $f(\ell)\operatorname{poly}(\mathcal L)$.
 \end{lem}
 
@@ -1666,7 +1716,7 @@ sum of $T$ terms of bit length $b$ has bit length $b+\log T$, hence
 \begin{aligned}
 \operatorname{bits}(Z^{\mathsf T}Z)_{ij}
 &\le2\operatorname{poly}(n,\mathcal L)+\ell,\\
-\operatorname{bits}\sigma_j(\Gamma_H),\ \operatorname{bits}\sigma_j(\Gamma_S)
+\operatorname{bits}e_j(\Gamma_H),\ \operatorname{bits}e_j(\Gamma_S)
 &\le\operatorname{poly}(n,\mathcal L)+2\ell\log(2\ell),
 \end{aligned}
 \end{equation*}

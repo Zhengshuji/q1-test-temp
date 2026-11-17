@@ -301,6 +301,11 @@ H-H_A)$, while $\operatorname{rank}[L;CA;C]=\operatorname{rank}P+\operatorname{r
 and $(\lambda H-H_A)=(\lambda I-F)H$ shows that $\operatorname{rank}P(\lambda)\le\omega$ always, so
 \eqref{eq:pencil} asks for equality. Equivalently, the $\omega\times\omega$ maximal minors of
 $P(\lambda)=\lambda H-H_A$ have no common complex root \cite[Ch.~IV]{lan02}.
+\item If \eqref{eq:5a} and \eqref{eq:5b} both hold, then $\operatorname{rank}H_A=\operatorname{rank}H$:
+\eqref{eq:5a} gives $\operatorname{row}H_A\subseteq\operatorname{row}H$ and \eqref{eq:pencil} at
+$\lambda=0$ gives $\operatorname{rank}H_A=\operatorname{rank}H$. A feasible $W$ therefore satisfies
+$\pi_1(W)=\pi_2(W)=\operatorname{row}H_A$, and since $\operatorname{row}(LAN)\subseteq
+\operatorname{row}(AN)=S$, its projections lie in $S$.
 \end{itemize}
 
 The rest of the paper uses \eqref{eq:pencil} rather than \eqref{eq:5b}.
@@ -428,9 +433,9 @@ is feasible. Then $q_{\min}=r_0+t_{\min}$ and $t_{\min}\le2\ell$.
 \begin{proof}
 Lemma~\ref{lem:sandwich} identifies feasibility with the existence of a feasible $W$ of
 quotient dimension $\le r$, and Lemma~\ref{lem:monotone} shows that the smallest such $r$ is
-$t_{\min}$. For the bound, a feasible $W$ satisfies $W\subseteq U\times U$ with
-$U\subseteq S$, so $\dim U=\omega\le\ell$ and $\dim W\le2\omega\le2\ell$; hence
-$t_{\min}\le\dim W-s_0\le2\ell$.
+$t_{\min}$. For the bound, a feasible $W$ satisfies $W\subseteq U\times U$ with $U=\pi_1(W)=\pi_2(W)$, and by
+Section~\ref{sec:compression} $U=\operatorname{row}H_A\subseteq S$; hence $\dim U=\omega\le\ell$ and
+$\dim W\le2\omega\le2\ell$, that is $t_{\min}\le\dim W-s_0\le2\ell$.
 \end{proof}
 
 \begin{prop}[A computable lower bound]\label{prop:lowerbound}
@@ -608,7 +613,8 @@ and it is a citation rather than a description.
 succeeds. This returns $Y$ and $x$ as exact real algebraic numbers, with the arithmetic bound of
 \cite[Ch.~13]{bpr06}. We neither describe that algorithm nor bound its bit cost
 (Remark~\ref{rem:find-bit}).
-\item Form $W=\operatorname{row}Z(Y)$, choose a basis $w_1,\dots,w_t$ of $W/W_0$, and solve the
+\item Form $W=\operatorname{row}[XB\ \ GB]$ from the solution of $\Psi_{t,\omega}$, choose a basis
+$w_1,\dots,w_t$ of $W/W_0$, and solve the
 linear systems $u_iM=w_i$ for $i=1,\dots,t$, whose coefficient matrix $M$ is rational while the
 right-hand side is algebraic; this costs $\operatorname{poly}(\mathcal L)$ arithmetic operations in the
 arithmetic model, as the bit-size estimates of the companion paper show.
@@ -841,6 +847,16 @@ zero row (\texttt{rank\_fromRows\_zero}), which is the content of Lemma~\ref{lem
 declaration is checked by the kernel against only (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}). The interface of Section~\ref{sec:compute} and the counting arguments are
 paper-level, so this is not a formal verification of the complexity statements.
+
+Two statements lie outside the Lean core, and both are paper-level here. The first is the lower half
+$\omega+1\le\dim W$ of the structural bound, which rests on the eigenvalue argument of
+Lemma~\ref{lem:struct}. The second is Proposition~\ref{prop:tight}, whose proof needs, in addition to
+that lower half, the rank--nullity argument that makes $\ker\pi_1|_W$ one-dimensional and the
+Popov--Belevitch--Hautus criterion for a single-input pair; the artifact contains no controllability
+theory, so the equivalence with controllability is proved on paper only. What the artifact does cover of
+Proposition~\ref{prop:tight} is the dimensional half: the inclusions $U_0\subseteq\pi_1(W)$ and
+$V_0\subseteq\pi_2(W)$, and hence $\operatorname{rank}[U_0;V_0]\le\dim\pi_1(W)$, follow from
+\texttt{mem\_pi1}, \texttt{mem\_pi2} and monotonicity of \texttt{finrank}.
 \item \emph{Exact rational arithmetic.} The instance of Section~\ref{sec:example} is verified by exact
 rational computation, not by numerical evaluation: the two rank equalities of \eqref{eq:5a}, the
 vanishing of the determinant of the $8\times8$ pencil together with the nonzero $7\times7$ minors and
