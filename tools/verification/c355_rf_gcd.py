@@ -160,19 +160,21 @@ def decide(seed: int, verbose=False):
                 if A[i, j] != 0:
                     acc = Fq.add(acc, Fq.mul(Fq.elt(F(int(A[i, j]))), v[j]))
             Av.append(acc)
-        if g.rank_rows(Fq, [v, Av]) != 2:
-            out.append((sp.sstr(f), "特征方向（跳过）"))
+        ks = g.rank_rows(Fq, [v, Av])
+        if ks not in (1, 2):
+            out.append((sp.sstr(f), "秩异常", True))
             continue
+        is_eigen = (ks == 1)      # v 也是 A 的特征向量：此时只算一个"切片"，结论对 NO 不完备
         polys = g.fibre_polys(A, N, v, Fq, None)
         if not polys:
-            out.append((sp.sstr(f), "无子式"))
+            out.append((sp.sstr(f), "无子式", True))
             continue
         # 转成 RF 系数的 lambda-多项式
         P = [[RF(cc) for cc in Pi] for Pi in polys]
         P = [poly_trim_rf(Q) for Q in P]
         P = [Q for Q in P if poly_deg_rf(Q) >= 0]
         if not P:
-            out.append((sp.sstr(f), "无子式"))
+            out.append((sp.sstr(f), "无子式", True))
             continue
         gg = P[0]
         for Q in P[1:]:
@@ -180,13 +182,17 @@ def decide(seed: int, verbose=False):
             if poly_deg_rf(gg) == 0:
                 break
         dg = poly_deg_rf(gg)
-        out.append((sp.sstr(f), "生成好" if dg == 0 else f"全坏（gcd 次数 {dg}）"))
+        if dg == 0:
+            out.append((sp.sstr(f), "生成好", False))
+        else:
+            tag = f"全坏（gcd 次数 {dg}）" if not is_eigen else f"切片全坏（gcd 次数 {dg}）"
+            out.append((sp.sstr(f), tag, is_eigen))
     return out
 
 
 def main() -> None:
     print("=" * 74)
-    print("K(x)[lambda] 上的 gcd：纤维 YES/NO")
+    print("K(x)[lambda] 上的 gcd：纤维 YES/NO（含可靠性标记）")
     print("=" * 74)
     for seed in (4242, 4245, 4246):
         res = decide(seed)
@@ -194,8 +200,21 @@ def main() -> None:
             print(f"  seed {seed}: 构造失败")
             continue
         print(f"  seed {seed}:")
-        for f, r in res:
-            print(f"     因子 {f}: {r}")
+        any_good = False
+        undetermined = False
+        for item in res:
+            f, r, incomplete = item
+            print(f"     因子 {f}: {r}" + ("（不完备：切片）" if incomplete and "生成好" not in r else ""))
+            if "生成好" in r:
+                any_good = True
+            elif incomplete:
+                undetermined = True
+        if any_good:
+            print("     => **可行**")
+        elif undetermined:
+            print("     => 未判定（有切片/未覆盖的方向）")
+        else:
+            print("     => **不可行**（所有方向全坏）")
 
 
 if __name__ == "__main__":
