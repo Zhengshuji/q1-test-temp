@@ -3,6 +3,19 @@
 > 承接 373（101 号审计：方向不必有限、纤维是 Grassmannian、实 vs 复）。
 > 本文件给出那个"完整参数化定理"及其证明，并说明它对 Prop G 的意义（Stage 1 只在**单谱**时成立）。
 
+> **专家 103 号审计后的更正（必须与本文件同时读）**：
+> 1. **漏了预设行**：原问题要求 $V_0=\operatorname{row}L_0\subseteq V$ 且 $L_0v=L_0Av=0$。
+>    正确的底是 $E_\mu^0=E_\mu\cap\ker L_0\cap\ker(L_0A)$，正确的纤维是
+>    $$\operatorname{Gr}\bigl(s-\delta,\ \mathcal Q_v/\overline V_{0,v}\bigr),\qquad \delta=\dim V_0-\dim(V_0\cap K_0),$$
+>    维数 $(s-\delta)(r(v)-s)$，非空 $\iff\delta\le s\le r(v)$。本文件写的 $\operatorname{Gr}(s,r)$ 是 $\delta=0$（$L_0$ 为空）的特例。
+> 2. **相对 Graßmannian，不是乘积**：$\mathcal Q_v=U_v^\perp/D_v$ 随 $v$ 变、未必全局平凡，不能写成 $\mathbb P\times\operatorname{Gr}$。
+> 3. **特征层维数**：底是 $\mathbb P(E_\mu\cap\ker A_{21})$，维数 $h_\mu-1$（**不是** $d_\mu-1$）：
+>    $\dim X_{\text{eig}}=h_\mu-1+s(\rho-s)$，$\dim X_{\text{non}}=d_\mu-1+s(\rho-1-s)$。
+> 4. **非退化假设多余**：标准欧氏内积正定 ⟹ 自动成立。
+> 5. **全行秩归一化**：$q$ 是行数；存在性可假设满行秩（当 $q\le\dim U_v^\perp$）。
+>
+> 详见 [377](377_expert103_audit.md)。
+
 ## 目标
 
 对压缩 $M=\pi_{K_0}A|_{K_0}$ 的每个**实**特征值 $\mu$，刻画 $\mathbb P(E_\mu)$ 上**完整**的可容许行空间族

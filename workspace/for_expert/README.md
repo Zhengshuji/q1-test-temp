@@ -5,7 +5,9 @@
 
 ## 当前对外文档
 
-（103 已收到回复并归档；它是超平面参数化那条线，落实见 [attempts/103](../augmentation_family/attempts/103_constrained_all_bad_proof.md)。）
+（103 已收到回复并归档；它是**超平面参数化**那条线，落实见 [attempts/377](../augmentation_family/attempts/377_expert103_audit.md)。
+ 要点：核心几何被确认；**三处必须修**——漏了预设行 $L_0$（底应为 $E_\mu^0$、纤维为 $\operatorname{Gr}(s-\delta,\mathcal Q_v/\overline V_{0,v})$）、
+ 应是**相对** Graßmannian、特征层维数应为 $h_\mu-1$。另：非退化假设多余、"单谱"改"几何单谱"、Theorem 2 是 promise-class。）
 
 
 （暂无待回复；104 已收到回复并归档。落实见 [attempts/379](../augmentation_family/attempts/379_expert104_audit.md)。
