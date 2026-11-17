@@ -1,3 +1,6 @@
+> **专家复核（102 号）**：结论"可行 $\iff t=0$"**正确**；本文初版的 $H_A$ 显示有误（漏了两列自由部分相同），
+> 证明已改为行空间论证。**该定理对任意特征零域上的有理 $t$ 成立**，故下面的五点数值检查只是调试，不是证据。
+
 # 371 可用的等式门：可行 $\iff t=0$（且只有一层，不被遮蔽）
 
 > 承接 370（等式门 + 层量词遮蔽）。本文件给出**避开遮蔽**的构造：把参数放进 $L_0$，
@@ -28,14 +31,18 @@ AN=[Ae_1,Ae_2]=[e_3,e_3],$$
 
 $$H_0=L_0N=[t,\ 0],\qquad (H_A)_0=L_0AN=[1,\ 1].$$
 
-加一行自由行 $r$ 后
-$$H=\begin{pmatrix}t&0\\ u_1&u_2\end{pmatrix},\qquad
-H_A=\begin{pmatrix}1&1\\ w_1&w_2\end{pmatrix}.$$
+> **更正（专家 102 号 §2）**：$A$ 的第 3 行是 $(1,1,0,0)$，故 $AN=[e_3,e_3]$，
+> 一行自由行 $r$ 给 $rAN=(r_3,r_3)$——**两列的自由部分相同**。正确的显示是
+> $$H=\begin{pmatrix}t&0\\ u_1&u_2\end{pmatrix},\qquad
+> H_A=\begin{pmatrix}1&1\\ w&w\end{pmatrix}$$
+> （不是 $w_1,w_2$ 独立）。结论不变，但证明要按他给的行空间论证写（见下）。
 
-**层 1 的分析**：$\operatorname{rank}H=1$。$H$ 第二列的第一坐标恒为 $0$，而第一列的是 $t$。
-若 $t\ne0$，两者成比例要求比例系数为 $0$ ⟹ 第一列 $=0$ ⟹ 与 $t\ne0$ 矛盾 ⟹ **不可行**。
-若 $t=0$：两列第一坐标都是 0，取 $u_2=u_1$ 使秩为 1；此时 $\ker H=\operatorname{span}\{(1,-1)\}$，
-核等式引理要求 $\ker H_A$ 相同，取 $w_1=w_2$ 即可 ✓。铅笔条件随之成立 ✓。
+**证明（专家 102 号的行空间论证，更干净）**：$\dim(AK_0)=1$ ⟹ $\operatorname{rank}H=\operatorname{rank}H_A\le1$。
+而 $\operatorname{row}H_A=\operatorname{span}\{(1,1)\}$（$H_A$ 的两列相同、第一项为 1），
+故可行要求 $\operatorname{row}H=\operatorname{span}\{(1,1)\}$。
+但 $H$ 的第一行是 $(t,0)$，它属于 $\operatorname{span}\{(1,1)\}$ **当且仅当 $t=0$**。
+反向：$t=0$ 取 $u_1=u_2=u\ne0$，则 $P(\lambda)=\begin{pmatrix}-1&-1\\ \lambda u-w&\lambda u-w\end{pmatrix}$
+两列相等且第一项恒为 $-1\ne0$ ⟹ 秩恒为 1 ✓。
 
 > **定理.** 该实例可行 $\iff t=0$。
 
