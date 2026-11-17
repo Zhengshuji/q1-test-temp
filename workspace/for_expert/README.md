@@ -5,13 +5,7 @@
 
 ## 当前对外文档
 
-- **[103_hyperplane_parameterization.md](103_hyperplane_parameterization.md)** —— **待回复**。
-  101 号审计要求的三件事：**完整参数化定理**（层 = 有限个不可约 **Grassmann 丛**，
-  $\mathbb P(E_\mu)\times\operatorname{Gr}(q-k+1,r)$，含特征/非特征两支、维数公式、非空条件）、
-  **固定 $p$ 多项式的两阶段证明**（Stage 1 几何计数 + Stage 2 位复杂度；单谱时成立）、
-  以及**重特征值的具体反例**（同一 $E_\mu$ 里方向 $(1,1)$ 生成好、其余全坏 ⟹ 方向参数不可丢）。
-  五问：$E_\mu$ 上有没有可归一化的群作用、简单谱能否经扰动/退化推广、重复情形下随机化 YES 是否可接受、
-  参数化能否写成无坐标形式、与 Paper II 的 $W$ 描述如何统一。
+（103 已收到回复并归档；它是超平面参数化那条线，落实见 [attempts/103](../augmentation_family/attempts/103_constrained_all_bad_proof.md)。）
 
 
 （暂无待回复；104 已收到回复并归档。落实见 [attempts/379](../augmentation_family/attempts/379_expert104_audit.md)。
