@@ -5,7 +5,9 @@
 
 ## 当前对外文档
 
-- **[100_architecture_limits.md](100_architecture_limits.md)** —— **待回复**。
+（暂无待回复；100 已收到回复并归档。落实见 [attempts/368](../augmentation_family/attempts/368_expert100_audit.md)。）
+
+- ~~100_architecture_limits.md~~ —— 已归档（见 archive/）。
   硬度归约的架构分析：**定理 A**（关系型 gadget 任意次数都不可能）、变量位置诊断、
   字面门 / NOT（参数替换）/ **AND（锚定直和：两块已证 + 穷举 600，三块 8/8）**、
   OR 与等式的两次失败，以及"本架构只给开条件 ⟹ 无硬度"这一根本限制。
