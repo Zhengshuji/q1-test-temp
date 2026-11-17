@@ -134,7 +134,12 @@ def resultant(Fq, f, g):
 
 # ---------- 判定 ----------
 def fibre_polys(A, N, v, Fq, x_coeffs):
-    """构造该 v 与 x-符号（系数 x_coeffs）下的铅笔子式（λ-多项式，系数是 x-多项式）。"""
+    """构造该 v 与 x-符号（系数 x_coeffs）下的铅笔子式（λ-多项式，系数是 x-多项式）。
+
+    纤维参数个数 r = dim(U^⊥) - ω，其中 dim U = rank{v, Av}：
+    非特征（dim U = 2）时 r = ρ-1；特征（dim U = 1）时 r = ρ。二者都只依赖 p。
+    """
+    global NV
     n = A.rows
     k = N.cols
     om = k - 1
@@ -167,6 +172,11 @@ def fibre_polys(A, N, v, Fq, x_coeffs):
                 acc = Fq.add(acc, Fq.mul(Fq.elt(F(int(A[i, j]))), v[j]))
         Av.append(acc)
     Qm = mat_nullspace(Fq, [v, Av])
+    # 纤维参数个数：dim(U^⊥) - ω = (n - dim U) - ω
+    dimU = rank_rows(Fq, [v, Av])
+    NV = (n - dimU) - om
+    if NV < 0:
+        return None
     sel = []
     cur = list(W0)
     for Qrow in Qm:

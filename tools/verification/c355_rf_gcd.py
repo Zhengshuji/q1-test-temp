@@ -36,7 +36,7 @@ class RF:
 
     def __init__(self, num, den=None):
         self.num = num
-        self.den = den if den is not None else {(0, 0, 0): Fq_one[0].one()}
+        self.den = den if den is not None else {(0,) * g.NV: Fq_one[0].one()}
 
     # 下面用全局 Fq（在运行时设置）
 
@@ -106,9 +106,12 @@ def poly_gcd_rf(A, B):
     return poly_trim_rf(A)
 
 
-def decide(seed: int, verbose=False):
+def decide(seed: int, AC=None, verbose=False):
     global Fq_one
-    A, C = d.build_instance(seed)
+    if AC is None:
+        A, C = d.build_instance(seed)
+    else:
+        A, C = AC
     n = A.rows
     W = sp.Matrix.vstack(C, C * A)
     if W.rank() != 4:
