@@ -36,7 +36,7 @@ $$(5a)\ \operatorname{row}H_A\subseteq\operatorname{row}H,\qquad (5b)\ \operator
 | 13 | **方阵铅笔障碍**：$r=k=\omega$ ⟹ 谱条件不可能 | 已证 | [411](attempts/411_expert102_audit.md) |
 | 14 | **$\omega=0$ 平凡层**：$L_0[N\ AN]=0$ ⟹ 恒可行 ⟹ $r_0=0$ 的实例对归约无用 | 已证 | [422](attempts/422_trivial_layer.md) |
 | 15 | **$\omega=1$ 钉死**：非零固定 $h^0$ 把 $W$ 钉成唯一点 | 已证 | [421](attempts/421_omega1_excluded.md) |
-| 16 | **$\omega<\min(k,r)$ 必退化**：铅笔须恒降秩 | 已证 | [427](attempts/427_criterion_validated.md) |
+| 16 | $(5a)\Rightarrow\operatorname{rank}P(\lambda)\le\omega$ **自动**；方阵 $r=k=\omega$ 必坏（FTA） | 已证 | [427](attempts/427_criterion_validated.md) |
 | 17 | **活跃子空间判据**（专家 104）：可行 $\iff\exists W$ 满足相容 + 秩补全 + 生成铅笔 $\gcd=1$ | 已证（判据形式） | [417](attempts/417_expert104_audit.md) |
 | 18 | **单 $W$ 判据**（左零空间参数化，$T_W=\mathcal S\cap(W\oplus W)$） | 精确验证 | [426](attempts/426_retract_multi_active.md)、[427](attempts/427_criterion_validated.md) |
 | 19 | 活跃集**离散且受参数控制**；布尔值 $\leftrightarrow$ $\mathbb P^1$ 的两个坐标点 | 精确验证 | [419](attempts/419_active_set_discrete.md) |
@@ -53,6 +53,7 @@ $$(5a)\ \operatorname{row}H_A\subseteq\operatorname{row}H,\qquad (5b)\ \operator
 | 3 | **Route A（层 2 遮蔽）** | $2\times2$ 铅笔在层 2 必坏；该实例每层都不可行 | [411](attempts/411_expert102_audit.md) |
 | 4 | 硬度线"收束"（源变量两侧都不通） | 错在把"约束自动成立"当成"归约不可能" | [415](attempts/415_hardness_line_closure.md) → [416](attempts/416_selfcheck_closure_retracted.md) |
 | 5 | $\operatorname{Gr}(2,3)$ 上"2 个活跃 $W$" | **采样假象**：自由行没落在 $T_W$ 里 | [425](attempts/425_multi_active_found.md) → [426](attempts/426_retract_multi_active.md) |
+| 7 | "$\omega<k$ 的层本质退化"（解释搜索全空） | $\operatorname{rank}P\le\omega$ 由 $(5a)$ **自动**成立，不是额外退化；全空原因**未查明** | [427](attempts/427_criterion_validated.md) |
 | 6 | "$r_0=0$ 情形未定" | 解决：正是平凡层 ⟹ 恒可行 | [421](attempts/421_omega1_excluded.md) → [422](attempts/422_trivial_layer.md) |
 
 ---
