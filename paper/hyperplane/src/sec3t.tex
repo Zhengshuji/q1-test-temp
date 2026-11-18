@@ -1,4 +1,4 @@
-% Section 3: geometry and parameterization of the hyperplane layer (compact version).
+﻿% Section 3: geometry and parameterization of the hyperplane layer (compact version).
 % Uses the shared theorem counters and the macros \row, \rank, \Ann, \Gr, \poly of the main file.
 
 \section{Geometry and parameterization of the hyperplane layer}
@@ -16,24 +16,14 @@ prescribed rows restrict it to a linear subspace of that eigenspace
 spaces form a Grassmannian whose rank is read off from the eigen/non-eigen stratification
 (Sections~\ref{sec3:sub:constrank}--\ref{sec3:sub:fibre}).
 
-\subsection{Notation and conventions}
+\subsection{Notation added here}
 \label{sec3:sub:notation}
-The data are $A\in\mathbb{R}^{n\times n}$, $C\in\mathbb{R}^{p\times n}$,
-$L_0\in\mathbb{R}^{r_0\times n}$; a design is a full-row-rank stacking
-$\mathcal{L}=\binom{L_0}{R}\in\mathbb{R}^{q\times n}$, and $V=\row\mathcal{L}$, $V_0=\row L_0$. Put
-$K_0=\ker\binom{C}{CA}$, $k=\dim K_0$, $\rho=\rank\binom{C}{CA}=n-k$, let $N$ have as columns a basis
-of $K_0$, and put $H=\mathcal{L}N$, $H_A=\mathcal{L}AN$, $\omega=\rank H$,
-$P(\lambda)=\lambda H-H_A$. We treat the \emph{hyperplane layer} $c:=k-\omega=1$, i.e.\
-$\omega=k-1$; note that $\rho$ is the rank of the observable space while $c$ is the layer index (in
-\cite{companion1,companion2} $\rho$ denotes the layer index). With $\pi_{K_0},\pi_{K_0^\perp}$ the
-orthogonal projections put $M=\pi_{K_0}A|_{K_0}$ and $A_{21}=\pi_{K_0^\perp}A|_{K_0}$, so that
-$Au=Mu+A_{21}u$ for $u\in K_0$; for $\mu\in\mathbb{R}$ let $E_\mu=\ker(M-\mu I)$ be the eigenspace of
-$M$ at $\mu$, and let $\operatorname{Spec}_{\mathbb{R}}(M)$ be the set of real eigenvalues. For
-$v\in K_0\setminus\{0\}$ put $U_v=\operatorname{span}\{v,Av\}$, $D_v=K_0\cap U_v^\perp$,
-$\mathcal{Q}_v=U_v^\perp/D_v$, and set $s=q-k+1$,
-$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$, $d_\mu^0=\dim E_\mu^0$,
-$h_\mu^0=\dim(E_\mu^0\cap\ker A_{21})$, $\delta=\dim V_0-\dim(V_0\cap K_0)$. For a vector space $Z$,
-$\Gr(m,Z)$ denotes the Grassmannian of its $m$-dimensional subspaces.
+Section~\ref{sec:prelim} fixes $K_0$, $k$, $\rho$, $N$, $H$, $H_A$, $\omega$, $c$, $M$, $A_{21}$,
+$E_\mu$, $E_\mu^0$, $U_v$, $D_v$, $\mathcal Q_v$, $V_0$, $\delta$, $s$. Three symbols are added:
+$\operatorname{Spec}_{\mathbb R}(M)$ for the set of real eigenvalues of $M$,
+$h_\mu^0=\dim(E_\mu^0\cap\ker A_{21})$, $d_\mu^0=\dim E_\mu^0$, and $\Gr(m,Z)$ for the Grassmannian of
+$m$-dimensional subspaces of a vector space $Z$. The inner product is the standard Euclidean one on
+$\mathbb R^n$ \cite{hj13}.
 
 \noindent\emph{Standing assumption.} $\rank L_0=r_0$, which is forced by feasibility
 (Proposition~\ref{sec3:prop:rankcheck}).
@@ -358,13 +348,3 @@ Since $\ker\Phi=(K_0+AK_0)^\perp$ is in general nonzero, the compressed formulat
 for deciding feasibility, while the ambient one retains what the prescribed rows and the row count need;
 a lift is an extra condition (Proposition~\ref{sec3:prop:fibres}).
 \end{remark}
-
-\subsection{Role of this section}
-\label{sec3:sub:role}
-The parameter space is thus a finite union of irreducible varieties
-(Theorem~\ref{sec3:thm:param}) with rational real charts (Remark~\ref{sec3:rem:realpoints}), and the
-layer is nonempty if and only if some point makes its pencil satisfy \eqref{eq:5b}; one function-field
-computation per chart then decides it (Section~\ref{sec4}), the bound $\le p^2$ of
-Remark~\ref{sec3:rem:dimension} underlies Section~\ref{sec5}, and
-Corollary~\ref{sec3:cor:empty} with Proposition~\ref{sec3:prop:rankcheck} excludes instances
-beforehand.
