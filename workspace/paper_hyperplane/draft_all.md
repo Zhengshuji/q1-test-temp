@@ -1,5 +1,7 @@
 ﻿# 超平面层的函数型观测器可行性：结构参数化、精确判定与固定参数复杂度
 
+> 英文标题（暂定）：Functional-Observer Feasibility in the Hyperplane Layer: Structural Parameterization, Exact Decision, and Fixed-Parameter Complexity
+
 # 1 引言
 
 ## 1.1 问题
@@ -190,7 +192,7 @@ $\operatorname{Gr}(m,Z)$ 表示向量空间 $Z$ 的 $m$ 维子空间构成的 Gr
 条件 (S3) 来自原问题的定义（预设行必须保留）；(S2) 与 (S1) 一起给出 $V\cap K_0=D_v$。下述引理说明 $v$ 与 (S1) 是压缩条件的必然推论，(S2) 是层内设计的定义性正规化（与既有文献对超平面层的处理一致）。
 
 > **引理 3.1（核方向与结构条件）.** 设 $\mathcal{L}$ 是满足 $c=1$ 且满足 $(5a)$ 的设计。则
-> $$\ker\bigl(\mathcal{L}|_{K_0}\bigr)=K_0\cap V^\perp=\mathbb{C} v$$
+> $$\ker\bigl(\mathcal{L}|_{K_0}\bigr)=K_0\cap V^\perp=\mathbb R v$$
 > 对某个唯一的（相差非零倍数）$v\in K_0\setminus\{0\}$ 成立，并且
 > $$\mathcal{L}v=0,\qquad \mathcal{L}Av=0,\qquad\text{即}\quad V\subseteq U_v^\perp .$$
 > 若另外 $V_0\subseteq V$，则 $L_0v=L_0Av=0$。
@@ -215,12 +217,12 @@ $$\dim(V\cap K_0)\le\omega .$$
 
 ## 3.2 方向定理
 
-> **定理 3.3（方向定理）.** 设 $v\in K_0\setminus\{0\}$。则 $v$ 是层内可能出现的核方向（即存在满足 (S1) 的 $V$ 使 $\ker(\mathcal{L}|_{K_0})=\mathbb{C}v$）当且仅当 $v$ 是压缩算子 $M$ 的特征向量：
+> **定理 3.3（方向定理）.** 设 $v\in K_0\setminus\{0\}$。则 $v$ 是层内可能出现的核方向（即存在满足 (S1) 的 $V$ 使 $\ker(\mathcal{L}|_{K_0})=\mathbb R v$）当且仅当 $v$ 是压缩算子 $M$ 的特征向量：
 > $$Mv=\mu v\quad\text{对某个 }\mu\in\mathbb{R}.$$
 
 *证明.* **（充分性）** 设 $Mv=\mu v$。则对一切 $u\in K_0$，
 $$\varphi_{Av}(u)=\langle u,Av\rangle=\langle u,\pi_{K_0}(Av)\rangle=\langle u,Mv\rangle=\mu\langle u,v\rangle=\mu\,\varphi_v(u),$$
-故 $\varphi_{Av}=\mu\varphi_v$，两泛函的秩为 $1$（因 $v\ne0$ 且内积正定给出 $\varphi_v\ne0$）。由引理 3.2，$\dim D_v=k-1$。取 $q$ 维子空间 $V$ 使 $D_v\subseteq V\subseteq U_v^\perp$（存在性需 $k-1\le q\le\dim U_v^\perp$，见引理 3.13 的非空条件）。此时 $\pi_{K_0}(V)\subseteq K_0\cap U_v^\perp=D_v$ 且 $\pi_{K_0}(V)\supseteq\pi_{K_0}(D_v)=D_v$，故 $\pi_{K_0}(V)=D_v$，于是 $\omega=\dim\pi_{K_0}(V)=k-1$，即 $c=1$；并且 $\ker(\mathcal{L}|_{K_0})=K_0\cap V^\perp=\mathbb{C}v$。故 $v$ 可作为层内设计的核方向。
+故 $\varphi_{Av}=\mu\varphi_v$，两泛函的秩为 $1$（因 $v\ne0$ 且内积正定给出 $\varphi_v\ne0$）。由引理 3.2，$\dim D_v=k-1$。取 $q$ 维子空间 $V$ 使 $D_v\subseteq V\subseteq U_v^\perp$（存在性需 $k-1\le q\le\dim U_v^\perp$，见引理 3.13 的非空条件）。此时 $\pi_{K_0}(V)\subseteq K_0\cap U_v^\perp=D_v$ 且 $\pi_{K_0}(V)\supseteq\pi_{K_0}(D_v)=D_v$，故 $\pi_{K_0}(V)=D_v$，于是 $\omega=\dim\pi_{K_0}(V)=k-1$，即 $c=1$；并且 $\ker(\mathcal{L}|_{K_0})=K_0\cap V^\perp=\mathbb R v$。故 $v$ 可作为层内设计的核方向。
 
 **（必要性）** 设 $v$ 是某个层内设计的核方向。由引理 3.1 及结构条件 (S1)、(S2)，$V\subseteq U_v^\perp$ 且 $\dim(V\cap K_0)=k-1$。又 $V\cap K_0\subseteq K_0\cap U_v^\perp=D_v$，故 $\dim D_v\ge k-1$；结合引理 3.2，$\operatorname{rank}\{\varphi_v,\varphi_{Av}\}\le1$。由于 $\varphi_v\ne0$，存在 $\mu\in\mathbb{R}$ 使 $\varphi_{Av}=\mu\varphi_v$，即对一切 $u\in K_0$ 有 $\langle u,Av-\mu v\rangle=0$，从而 $Av-\mu v\in K_0^\perp$。另一方面，$Av-\mu v=(Mv-\mu v)+A_{21}v$，其中 $Mv-\mu v\in K_0$、$A_{21}v\in K_0^\perp$，故 $Av-\mu v$ 的 $K_0$ 分量是 $Mv-\mu v$；由 $Av-\mu v\in K_0^\perp$ 得 $Mv-\mu v=0$，即 $Mv=\mu v$。
 
@@ -393,7 +395,7 @@ $$
 
 | 编号 | 内容 | 状态 |
 |---|---|---|
-| 引理 3.1 | 核方向与结构条件（$\ker(\mathcal{L}|_{K_0})=\mathbb{C}v$，$V\subseteq U_v^\perp$） | 已证（本工作） |
+| 引理 3.1 | 核方向与结构条件（$\ker(\mathcal{L}|_{K_0})=\mathbb R v$，$V\subseteq U_v^\perp$） | 已证（本工作） |
 | 注 3.1.1 | (S2) 的确切含义：$\dim(V\cap K_0)=\omega$ | 已证（本工作） |
 | 引理 3.2 | $D_v$ 的维数公式 | 已证（本工作） |
 | 定理 3.3 | 方向定理：可容许方向 $\iff$ $M$ 的实特征向量 | 已证（本工作） |
@@ -422,7 +424,7 @@ $$
 | 注 3.21 | 压缩表述与环境表述不可互相替代 | 已证（本工作） |
 | 注 3.22 | $\dim W$ 与 Paper II 维数界的关系 | 已证（本工作） |
 
-**结构条件的来源。** (S3) 来自原问题的定义；(S1) 与核方向 $\mathbb{C}v$ 由压缩条件 $c=1$ 与 $(5a)$ 推出（引理 3.1）；(S2)（等价于 $\dim(V\cap K_0)=k-1$）是超平面层内设计的定义性正规化，与既有文献对压缩问题的处理一致；引理 3.14 说明在 $q\le\dim U_v^\perp$ 时可以把行空间补到 $q$ 维而不破坏可行性。
+**结构条件的来源。** (S3) 来自原问题的定义；(S1) 与核方向 $\mathbb R v$ 由压缩条件 $c=1$ 与 $(5a)$ 推出（引理 3.1）；(S2)（等价于 $\dim(V\cap K_0)=k-1$）是超平面层内设计的定义性正规化，与既有文献对压缩问题的处理一致；引理 3.14 说明在 $q\le\dim U_v^\perp$ 时可以把行空间补到 $q$ 维而不破坏可行性。
 
 # 4 精确代数判定
 
@@ -819,13 +821,13 @@ $$\binom{q}{s}\le\sum_{j\le 2p}\binom{n}{j}=n^{O(p)},$$
 
 正确的工具是**子结式**（subresultant）链。
 
-**引理 5.6（子结式 gcd）.** 设 $f,g\in K[X][\lambda]$，$\deg_\lambda f,\deg_\lambda g\le\omega$，$X$ 有 $d$ 个变量，系数的高度 $\le H$。则：
+**引理 5.6（子结式 gcd）.** 设 $f,g\in K[X][\lambda]$，$\deg_\lambda f,\deg_\lambda g\le\omega$，$X$ 有 $d$ 个变量，系数的高度 $\le\beta$（$\beta$ 为比特长，不是铅笔矩阵 $H$）。则：
 
 1. 它们在 $K(X)[\lambda]$ 上的 gcd 的**本原部分**（对 $X$ 取内容后）可以用子结式 PRS 算出；
-2. 该计算是**无分数**的：所有中间量都是 Sylvester 矩阵的子式，因此是 $X$ 的多项式，且系数比特长受 $\mathrm{poly}(\omega,H)$ 控制；
-3. 计算代价是 $\mathrm{poly}(D,H)$，其中
-$$D=\omega\binom{d+\omega}{d}=n^{O(p^{2})}$$
-是"$\lambda$ 次数 $\le\omega$、$X$ 次数 $\le\omega$、$d$ 个变量"的多项式的稠密规模。
+2. 该计算是**无分数**的：所有中间量都是 Sylvester 矩阵的子式，因此是 $X$ 的多项式，且系数比特长受 $\mathrm{poly}(\omega,\beta)$ 控制；
+3. 计算代价是 $\mathrm{poly}(D,\beta)$，其中
+$$D=\binom{d+2\omega^{2}}{d}=n^{O(p^{2})}$$
+是子结式的稠密规模（$X$ 次数界 $2\omega^2$、$d$ 个变量）；它也是"$\lambda$ 次数 $\le\omega$、$X$ 次数 $\le\omega$"的多项式稠密规模的上界。
 
 *证明.* 子结式 $S_j$ 是 $(2\omega-j)\times(2\omega-j)$ 的 Sylvester 子矩阵的行列式，其元素是 $f,g$ 在 $\lambda$ 上的系数，即 $X$ 的多项式（次数 $\le\omega$、高度 $\le H$）。子结式序列满足
 $$S_{j+1}=\operatorname{prem}(S_{j-1},S_{j})\quad(\text{至多差符号与首项系数的幂}),$$
@@ -853,7 +855,7 @@ $$\mathrm{poly}(n,\tau)\quad\text{（具体为 }n^{O(p^{2})}\text{）}$$
 3. **方向**：几何单谱下 $E_\mu$ 是一维，$E_\mu^0$ 是它的子空间，故每个 $\mu$ 至多一条待检方向。取特征向量与 $E_\mu^0$ 的判定由引理 5.4，代价 $\mathrm{poly}(n,\tau)$。
 4. **纤维**：$D_v$、$U_v^\perp$、$\mathcal Q_v/\overline V_{0,v}$ 的基由引理 5.4 给出，$\mathrm{poly}(n,\tau)$。
 5. **图卡**：由引理 5.5，参数个数 $d_{\mathrm{chart}}\le p^{2}$（$p$ 固定，故为常数），图卡数 $\le2^{2p}$，子式个数 $n^{O(p)}$，次数 $\le\omega\le n$。
-6. **判定**：在每个图卡上算子结式 gcd（引理 5.6、5.7），代价 $\mathrm{poly}(D,H)$，其中 $D=n^{O(p^{2})}$、$H=\mathrm{poly}(n,\tau)$。由于 $p$ 固定，$D=n^{O(p^{2})}$ 是 $n$ 的多项式。
+6. **判定**：在每个图卡上算子结式 gcd（引理 5.6、5.7），代价 $\mathrm{poly}(D,\beta)$，其中 $D=n^{O(p^{2})}$、$\beta=\mathrm{poly}(n,\tau)$ 是系数比特长。由于 $p$ 固定，$D=n^{O(p^{2})}$ 是 $n$ 的多项式。
 7. **判定规则**：由第 4 节的满秩首项系数引理，$\operatorname{rank}H\equiv\omega$ 在每个图卡上成立，于是"$K(X)[\lambda]$ 上 gcd 次数为零"$\iff$"该图卡每个点都生成好"。因此逐图卡的结果合起来给出层的可行性的完整回答：只要有一个图卡生成好，就可行；若全部图卡全坏，就不可行。
 
 总代价是上述各项之和。块数 $\le k\cdot2^{2p}$，各项都是 $\mathrm{poly}(n,\tau)$ 或 $n^{O(p^{2})}$，故总量为 $n^{O(p^{2})}$。$\square$
@@ -1331,4 +1333,388 @@ $$\gcd_I\, m_I(x_0,\lambda)=1,$$
 5. 对好方向，把 $x$ 取成 $x_0$，验证 $\gcd=1$。
 
 所有步骤只用有理算术；本附录的矩阵与第 6 节表格逐项一致。
+
+# 附录 B 高度与算术界
+
+本附录给第 5 节各引理的**可核对细节**：每一步的比特长如何被 $\mathrm{poly}(n,\tau)$ 控制。记号与第 2、5 节一致：$A\in\mathbb R^{n\times n}$、$C\in\mathbb R^{p\times n}$、$L_0\in\mathbb R^{r_0\times n}$、$\mathcal L=[L_0;R]$（$q$ 行、行满秩）、$K_0=\ker[C;CA]$、$k=\dim K_0$、$\rho=\operatorname{rank}[C;CA]=n-k$、$N\in\mathbb R^{n\times k}$ 为 $K_0$ 的基、$M=(N^{\mathsf T}N)^{-1}N^{\mathsf T}AN$、$\omega=\operatorname{rank}H$（$H=\mathcal L N$）、$s=q-k+1$、$\delta=\dim V_0-\dim(V_0\cap K_0)$。$\tau$ 为输入 $(A,C,L_0)$ 与 $q$ 的二进制编码长度，即所有整数分子与分母的最大比特长。
+
+**约定.** 对整数或分数 $x$，记 $\beta(x)$ 为其分子与分母比特长的最大值，即 $\beta(x)=\lceil\log_2|x|\rceil+1$（整数情形即通常的比特长）。对矩阵 $X$ 记 $\beta(X)=\max_{i,j}\beta(X_{ij})$，$\|X\|_\infty=\max_{i,j}|X_{ij}|$。所有对数以 2 为底。本附录的界**不追求最优常数**，只要求形状为 $\mathrm{poly}(n,\tau)$。
+
+**为什么需要这份附录.** 第 5 节的证明依赖"所有中间量都不大"。这种话在三条路径上都可能失效，本附录逐一封住：
+
+1. **分母**：清分母之后矩阵是整数，但清分母本身可能引入巨大的公共因子（B.1 处理）；
+2. **子式**：核基、特征向量、伴随矩阵的元素都是子式之比，子式可以比原矩阵大得多（Hadamard 界，B.1–B.2 处理）；
+3. **求逆与 gcd**：$(N^{\mathsf T}N)^{-1}$ 与 $K(X)[\lambda]$ 上的 gcd 都可能让分子分母爆炸（B.2 用 $\det\ge1$ 处理前者，第 5.6 节用子结式处理后者，B.5.2 补充结式的情形）。
+
+三者都有界之后，第 5 节定理的"$\mathrm{poly}(n,\tau)$"才是一个可核对的断言，而不是一句估计。
+
+---
+
+## B.1 压缩基的规范化
+
+第 2.1 节引用了"$K_0$ 的一个基 $N$"，这里把取法定死，并给出它的比特长。共四步。
+
+**第 1 步：清分母.** 把 $[C;CA]\in\mathbb R^{2p\times n}$ 的每个元素写成既约分数。设其分母的最小公倍数为 $D_0$，令
+$$\widehat W:=D_0\begin{bmatrix}C\\ CA\end{bmatrix}\in\mathbb Z^{2p\times n}.$$
+$[C;CA]$ 共有 $2pn$ 个元素，每个分母的比特长 $\le\tau$，故
+$$\beta(D_0)\le 2pn\tau,\qquad \beta(\widehat W)\le \tau+2pn\tau=:\beta_W .$$
+（用乘积而非最小公倍数代替 $D_0$ 得到同样的量级，本附录不追求 $D_0$ 的最优。）
+
+**第 2 步：无分数消元求核.** 对 $\widehat W$ 作 Bareiss（无分数）消元。Bareiss 的关键性质是：所有中间量都是 $\widehat W$ 的**子式**，不产生分数。于是中间量的比特长受子式界控制。对任意 $j\times j$ 子矩阵，Hadamard 界给出
+$$|\det|\le\prod_{i=1}^{j}\|\text{row}_i\|_2\le\bigl(\sqrt{j}\,\|\widehat W\|_\infty\bigr)^{j},$$
+故
+$$\log_2|\det|\le \tfrac{j}{2}\log_2 j+j\,\beta_W\le \tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W ,$$
+其中 $j\le\rho$（$[C;CA]$ 的秩）。这一步的算术次数是 $O(p\,n\,\min(p,n))$，每个运算作用在 $\mathrm{poly}(n,\tau)$ 位的整数上，故位时间为 $\mathrm{poly}(n,\tau)$。
+
+**第 3 步：核基与清分母.** 消元后读出 $K_0$ 的基：每个坐标是一个 $\rho\times\rho$ 子式与一个非零 $\rho\times\rho$ 主子式之比，故
+
+$$\beta(\text{坐标})\le 2\Bigl(\tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W\Bigr)=:2\beta_K .$$
+
+把每列乘以各分母的最小公倍数，得到**整数**列。
+
+**第 4 步：本原化.** 对整数列的每个列向量，除以它所有分量的最大公约数 $g$。因为 $g\ge1$ 是整数，除以它只会**减小**每个分量的绝对值，故比特长不增加：$\beta(N)\le 2\beta_K$。
+
+**引理 B.1（压缩基）.**
+$$\beta(N)\le 2\beta_K=2\Bigl(\tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W\Bigr),\qquad \beta_W=\tau+2pn\tau .$$
+基 $N$ 可在 $\mathrm{poly}(n,\tau)$ 位时间内算出。
+
+*说明.* 四步的算术次数都是 $n$ 的多项式；每步的每个运算作用在 $\mathrm{poly}(n,\tau)$ 位的整数上；位时间等于"算术次数 × 单位运算的位代价"，故为 $\mathrm{poly}(n,\tau)$。$\square$
+
+**为什么本原化是必要的一步.** 若不清分母、不除公约数，$N$ 的列可能带有公共的有理因子，使 $N^{\mathsf T}N$ 的行列式变成极小的分数，进而让 $M$ 的分子分母同时膨胀。本原化把 $\det(N^{\mathsf T}N)$ 拉回整数（见 B.2），这是后文所有界的基础。
+
+**B.1.1 为什么 Bareiss 的中间量是子式.** 无分数消元在第 $t$ 步把元素更新为
+$$a^{(t+1)}_{ij}=\frac{a^{(t)}_{tt}a^{(t)}_{ij}-a^{(t)}_{it}a^{(t)}_{tj}}{a^{(t-1)}_{t-1,t-1}},$$
+分母恰是上一步的枢轴。归纳可见：$a^{(t)}_{ij}$ 等于"由前 $t$ 行与第 $i$ 行、前 $t$ 列与第 $j$ 列组成的 $(t+1)$ 阶子式"除以"前 $t-1$ 步的枢轴乘积"。因此**每个中间量都是子式（至多差一个已知的整数因子）**，其比特长由 Hadamard 界统一控制，而不需要逐步估计增长。这正是用 Bareiss 而不用带分数的高斯消元的原因。
+
+**B.1.2 算术次数.** 消元是 $O(\rho^{2}n)$ 次域运算；读核基、清分母、求每列最大公约数各是 $O(nk)$ 次整数运算；最大公约数用欧几里得算法，代价是操作数比特长的多项式。总计 $\mathrm{poly}(n)$ 次算术。
+
+---
+
+## B.2 压缩矩阵的高度
+
+**引理 B.2（压缩矩阵）.**
+$$\beta(N^{\mathsf T}N)\le 2\beta(N)+\log_2 n,\qquad \beta(N^{\mathsf T}AN)\le 2\beta(N)+\tau+2\log_2 n,$$
+且 $M$ 的元素满足
+$$\beta(M)\le (k-1)\Bigl(\tfrac12\log_2 k+\beta(N^{\mathsf T}N)\Bigr)+\beta(N^{\mathsf T}AN)+\beta\bigl(\det(N^{\mathsf T}N)\bigr),$$
+右端是 $\mathrm{poly}(n,\tau)$。
+
+*证明.* (i) $N^{\mathsf T}N$ 的元素是 $\sum_{l=1}^{n}N_{li}N_{lj}$，共 $n$ 项，每项 $\le 2^{2\beta(N)}$，故比特长 $\le 2\beta(N)+\log_2 n$。
+
+(ii) $N^{\mathsf T}AN$ 的元素是 $\sum_{l,m}N_{li}A_{lm}N_{mj}$，共 $n^{2}$ 项，每项 $\le 2^{2\beta(N)+\tau}$，故比特长 $\le 2\beta(N)+\tau+2\log_2 n$。
+
+(iii) $\det(N^{\mathsf T}N)$ 是**正整数**：$N$ 是实矩阵且列满秩，$N^{\mathsf T}N$ 正定；又 $N$ 是整数矩阵，故 $N^{\mathsf T}N$ 是整数矩阵、行列式为正整数，于是
+$$\det(N^{\mathsf T}N)\ge 1 .$$
+这条下界是关键的：它说明 $(N^{\mathsf T}N)^{-1}=\operatorname{adj}(N^{\mathsf T}N)/\det(N^{\mathsf T}N)$ 的分母不会把分子"挤小"，分子只需由伴随矩阵的界控制。
+
+(iv) $M=\operatorname{adj}(N^{\mathsf T}N)\,N^{\mathsf T}AN/\det(N^{\mathsf T}N)$。伴随矩阵的元素是 $k-1$ 阶子式，由 Hadamard 界
+$$\beta\bigl(\operatorname{adj}(N^{\mathsf T}N)\bigr)\le (k-1)\Bigl(\tfrac12\log_2 k+\beta(N^{\mathsf T}N)\Bigr).$$
+乘上 $N^{\mathsf T}AN$、再以 $\det(N^{\mathsf T}N)$ 为分母，比特长是三者之和，即所述。$\square$
+
+**推论 B.2.1.** $M$ 的元素的比特长是 $\mathrm{poly}(n,\tau)$；特别地，存在常数 $c_1$ 使
+$$\beta(M)\le c_1\bigl(n^{3}\tau+n^{2}\log_2 n\bigr).$$
+（本附录不优化 $c_1$；重要的是它是 $n$ 与 $\tau$ 的多项式。）
+
+---
+
+## B.3 特征多项式与根高度
+
+**引理 B.3（特征多项式）.**
+$$\beta(\chi_M)\le k\bigl(\beta(M)+\tfrac12\log_2 k\bigr)+\beta(M)+k=\mathrm{poly}(n,\tau),$$
+其中 $\beta(\chi_M)$ 指清分母并取本原部分后系数的比特长。
+
+*证明.* $\chi_M(t)=t^{k}+\sum_{i=1}^{k}(-1)^{i}\sigma_i(M)\,t^{k-i}$，$\sigma_i$ 是 $i$ 阶主子式之和。每个 $i$ 阶子式由 Hadamard 界控制在 $(\sqrt{i}\|M\|_\infty)^{i}$ 以内；求和至多 $\binom{k}{i}$ 项，只增加 $\log_2\binom{k}{i}\le k$ 位。清分母引入 $M$ 各元素分母的乘积，其对数同样是 $\mathrm{poly}(n,\tau)$。计算可用 Faddeev–LeVerrier 或插值法，算术次数 $\mathrm{poly}(n)$。$\square$
+
+**引理 B.4（根的高度与次数）.** 设 $\mu$ 是 $\chi_M$ 的任一复根。则
+$$[\mathbb Q(\mu):\mathbb Q]\le k\le n,\qquad h(\mu)\le \beta(\chi_M)+\tfrac12\log_2(k+1)+\log_2 2,$$
+其中 $h$ 是对数绝对高度
+$$h(\mu)=\frac{1}{[\mathbb Q(\mu):\mathbb Q]}\sum_{\sigma}\log^{+}|\sigma(\mu)|,\qquad \log^{+}x=\max\{0,\log x\},$$
+求和跑遍 $\mu$ 的全部共轭。
+
+*证明.* 次数不超过 $\deg\chi_M=k$。高度：$\mu$ 是整系数多项式 $\chi_M$ 的根，系数比特长 $\beta(\chi_M)$；Cauchy 界给出
+$$|\mu|\le 1+\max_{i}\frac{|a_i|}{|a_k|}\le 1+2^{\beta(\chi_M)}\le 2^{\beta(\chi_M)+1},$$
+于是每个共轭的 $\log^{+}|\sigma(\mu)|\le\beta(\chi_M)+1$；再除以次数，得所述界。$\square$
+
+**推论 B.4.1.** $h(\mu)=\mathrm{poly}(n,\tau)$；实根可用精确实根隔离在 $\mathrm{poly}(n,\tau)$ 位时间内分离为互不相交的有理区间。
+
+**注 B.3.1.** 引理 B.4 的界对**有理**根同样成立（此时 $h(\mu)=\log\max\{1,|\mu|\}$），故下文对有理与无理特征值用同一套估计，不需要分支。
+
+**B.3.2 这些界是不是空的.** 取最坏但常见的量级：$\tau=1$（$0/1$ 输入）、$n=8$、$\rho=4$、$p=2$。则
+
+$$\beta_W\le 1+2\cdot2\cdot8\cdot1=33,\qquad \beta_K\le \tfrac{4}{2}\log_2 4+4\cdot33=4+132=136,\qquad \beta(N)\le 272 .$$
+
+接着 $\beta(N^{\mathsf T}N)\le 2\cdot272+\log_2 8=547$，$\beta(M)$ 是 §B.2 的三项之和，量级在 $4\times10^{3}$ 比特以内。也就是说：对 $n=8$ 的实例，所有中间量都在几千比特的量级，完全可算。这些界的作用不是给出可行规模，而是证明"不随输入规模指数爆炸"。
+
+---
+
+## B.4 特征向量与纤维基
+
+**引理 B.5（$K$ 上的基）.** 设 $\mu$ 是 $\chi_M$ 的实根、$K=\mathbb Q(\mu)$、$d=[K:\mathbb Q]\le n$。则：
+
+1. $E_\mu=\ker(M-\mu I)$ 在 $K$ 上有一个本原向量 $a$，其坐标（$K$ 元素的坐标表示）的比特长 $\le \beta_K':=2\bigl(\tfrac{k}{2}\log_2 k+k(\beta(M)+\beta(\mu))\bigr)$；
+2. $E_\mu^0$、$U_v^\perp$、$D_v=K_0\cap U_v^\perp$、$\mathcal Q_v/\overline V_{0,v}$ 的基都可在 $K$ 上算出，比特长同为 $\mathrm{poly}(n,\tau)$；
+3. 全部计算的位时间为 $\mathrm{poly}(n,\tau)\cdot\mathrm{poly}(d,\beta_K')=\mathrm{poly}(n,\tau)$。
+
+*证明.* (1) $a$ 是 $(M-\mu I)\in K^{k\times k}$ 的核，用 Cramer 法则：其坐标是 $(k-1)$ 阶子式（在 $K$ 上）与非零 $(k-1)$ 阶主子式之比。$K$ 元素的算术代价是 $\mathrm{poly}(d,\beta(\mu))$ 位（标准事实 (S3)），子式的界由 Hadamard 与 $\beta(M)$、$\beta(\mu)$ 给出，故坐标为 $K$ 元素、其坐标表示的比特长为所述。清分母、除公约数后得到本原向量。
+
+(2) 四者分别是 $K$ 上矩阵的核、像、和与商：$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ 是两个线性条件的交；$U_v^\perp=\{x:\langle x,v\rangle=\langle x,Av\rangle=0\}$；$D_v$ 是 $K_0$ 上两条泛函的公共核；$\mathcal Q_v/\overline V_{0,v}$ 是商空间的一组补基。四者的矩阵规模都 $\le n$，用同一套无分数消元，中间量是子式，故比特长同上。
+
+(3) $K$ 上每次算术 $\mathrm{poly}(d,\beta)$ 位，消元的算术次数是 $n$ 的多项式，$d\le n$。$\square$
+
+**注 B.4.1（必须在 $K$ 上算）.** 当 $\mu\notin\mathbb Q$ 时，$E_\mu$ 是 $K$ 上的一条直线，而不是 $\mathbb Q$ 上的一维空间：它在 $\mathbb Q$ 上的"迹"是 $d$ 个共轭直线的直和，维数 $d$。若在 $\mathbb Q$ 上算核，会把一条方向错误地拆成 $d$ 条共轭方向，随后的纤维构造与铅笔都会变。因此方向枚举与纤维构造必须与 $\mu$ 落在同一个 $K$ 里。
+
+**注 B.4.2（标量积与范数）.** 上述空间都在 $\mathbb R^n$ 里，正交补与投影按标准欧氏内积取；$v$ 是 $K$ 上的向量，但 $\langle\cdot,\cdot\rangle$ 的值落在 $K$ 里（因为 $A$、$C$、$L_0$ 都取有理数，$\mu$ 是 $\chi_M$ 的根）。故 $D_v$、$U_v^\perp$ 的方程系数在 $K$ 里，无需扩域。
+
+**B.4.3 $K$ 上算术的代价，具体写出来.** 设 $K=\mathbb Q[\mu]/(f)$，$f$ 是 $\mu$ 的极小多项式，次数 $d\le n$、系数比特长 $\beta(f)\le\beta(\chi_M)$。元素用坐标 $(c_0,\dots,c_{d-1})$ 表示，$c_i$ 是比特长 $\le\beta_K'$ 的有理数。则：
+
+- 加法：$d$ 次基域加法，代价 $O(d\beta_K')$；
+- 乘法：先做 $d^{2}$ 次基域乘法（代价 $O(d^{2}\beta_K'^{2})$），再把 $2d-2$ 次的结果模 $f$ 约化（$d$ 次多项式除法，代价 $O(d^{2}\beta_K'^{2})$）；
+- 求逆：扩展欧几里得，代价 $O(d^{2}\beta_K'^{2})$。
+
+三者都是 $\mathrm{poly}(d,\beta_K')$ 位，与引理 B.5 (3) 一致。**关键点**：这些代价里没有"随 $\mu$ 与有理数距离"增长的量——$K$ 的算术是精确的代数运算，不需要把 $\mu$ 数值化。
+
+---
+
+## B.5 图卡的规模
+
+固定一个实特征值 $\mu$、一条方向 $[v]\in\mathbb P(E_\mu^0)$ 与纤维
+$$\operatorname{Gr}\bigl(m,\ \mathcal Q_v/\overline V_{0,v}\bigr),\qquad m=s-\delta .$$
+记商丛的秩 $\widetilde r:=r(v)-\delta$，其中 $r(v)=\rho$（特征方向）或 $\rho-1$（非特征方向），$\delta=\dim V_0-\dim(V_0\cap K_0)$。
+
+**引理 B.6（图卡规模）.**
+
+1. **参数个数.** $d_{\mathrm{chart}}=m(\widetilde r-m)\le \widetilde r^{2}/4\le p^{2}$。
+2. **次数.** 图卡行 $\mathrm{comp}_i+\sum_{j}X_{ij}\mathrm{comp}_{m+j}$ 对 $X$ 仿射；铅笔 $\lambda H-H_A$ 对 $\lambda$ 线性；故 $\omega\times\omega$ 极大子式对 $X$ 与 $\lambda$ 的次数都 $\le\omega$。
+3. **子式个数.** $\binom{q}{\omega}\binom{k}{\omega}=k\binom{q}{s}$，且
+$$k\binom{q}{s}\le n\sum_{j=0}^{2p+1}\binom{n}{j}=n^{O(p)} .$$
+4. **图卡数.** $\mathrm{Gr}(m,\widetilde r)$ 的标准图卡数为 $\binom{\widetilde r}{m}\le 2^{\widetilde r}\le 2^{2p}$。
+5. **块数.** 实特征值至多 $k\le n$ 个，每个至多一条方向（几何单谱），故总图卡数 $\le n\cdot 2^{2p}$。
+6. **稠密规模.** 每个子式是"$\lambda$ 次数 $\le\omega$、$X$ 次数 $\le\omega$、$d_{\mathrm{chart}}$ 个变量"的多项式，其稠密规模为
+$$D=\omega\binom{d_{\mathrm{chart}}+\omega}{d_{\mathrm{chart}}}\le n\binom{n+p^{2}}{p^{2}}=n^{O(p^{2})}.$$
+
+*证明.* (1) $\widetilde r\le r(v)\le\rho\le 2p$；$x\mapsto x(\widetilde r-x)$ 在 $x=\widetilde r/2$ 取最大，故 $d_{\mathrm{chart}}\le\widetilde r^{2}/4\le p^{2}$。
+
+(3) $\omega=k-1$，故 $\binom{k}{\omega}=k$；非空条件 $s\le r(v)\le\rho\le2p$，故 $\binom{q}{s}\le\sum_{j\le2p}\binom{n}{j}$；乘以 $k\le n$ 得所述。
+
+(4) $\binom{\widetilde r}{m}\le\sum_{j}\binom{\widetilde r}{j}=2^{\widetilde r}$。
+
+(6) 把 $D$ 展开：$\binom{d+\omega}{d}\le (e(d+\omega)/d)^{d}$，其中 $d\le p^{2}$ 是常数（$p$ 固定），$\omega\le n$，故 $D\le n\cdot(\text{常数})^{p^{2}}\cdot n^{p^{2}}=n^{O(p^{2})}$。$\square$
+
+**注 B.5.1（$p$ 固定时 $D$ 是多项式）.** $D=n^{O(p^{2})}$ 的指数含 $p^{2}$，但 $p$ 固定，故 $D$ 是 $n$ 的多项式。这正是本文"固定 $p$"的含义；若 $p$ 随 $n$ 增长，$D$ 不再是多项式。
+
+**B.5.2 结式的比特长（供第 4 节的充分判据使用）.** 第 4 节的"结式判据"用一对 $\omega$ 次 $\lambda$-多项式的结式作为"生成好"的**充分**条件。它的比特长也是 $\mathrm{poly}(n,\tau)$：结式是 $2\omega$ 阶 Sylvester 矩阵的行列式，元素是 $X$ 的多项式（次数 $\le\omega$、系数高度 $\le H$）；由 Hadamard 界，
+$$\beta(\operatorname{Res})\le 2\omega\bigl(\tfrac12\log_2(2\omega)+\beta_{\min}\bigr),$$
+其中 $\beta_{\min}$ 是 Sylvester 元素（作为 $X$ 的多项式系数）的比特长。于是"某个结式不恒为零"这个判据的验证代价与 B.5 (6) 同量级。**注意**：结式判据只是充分的；它的否定不构成"全坏"的证书（见第 4 节的反例）。
+
+---
+
+## B.6 汇总与依赖
+
+| 条目 | 量 | 界 | 依据 |
+|---|---|---|---|
+| B.1 | $\beta(N)$ | $2\bigl(\tfrac{\rho}{2}\log_2\rho+\rho\beta_W\bigr)$ | Bareiss + Hadamard |
+| B.2 | $\beta(M)$ | $\mathrm{poly}(n,\tau)$（推论 B.2.1） | 伴随矩阵 + $\det\ge1$ |
+| B.3 | $\beta(\chi_M)$ | $\mathrm{poly}(n,\tau)$ | 主子式之和 |
+| B.4 | $h(\mu)$、$[K:\mathbb Q]$ | $\le\beta(\chi_M)+O(\log k)$、$\le n$ | Cauchy 界 |
+| B.5 | $\beta(\text{特征向量与基})$ | $\mathrm{poly}(n,\tau)$ | Cramer + (S3) |
+| B.6 | $d_{\mathrm{chart}}$、子式数、图卡数、$D$ | $\le p^{2}$、$n^{O(p)}$、$\le2^{2p}$、$n^{O(p^{2})}$ | 组合计数 |
+
+**标准事实（引用，不在本文证明）：**
+
+- **(S1)** 整系数多项式分解（LLL 型），$\mathrm{poly}(N,\beta)$ 位。
+- **(S2)** 实根隔离，$\mathrm{poly}(N,\beta)$ 位。
+- **(S3)** 代数数域 $K=\mathbb Q[\mu]/(f)$ 的算术：加减乘求逆是 $\mathrm{poly}(d,h)$ 位，零判定精确。
+- **(S4)** 子结式：给出分式域上 gcd 的本原部分，中间量是 Sylvester 子矩阵的行列式，比特长受输入次数与高度的多项式控制。
+
+**本附录自己算的：**
+
+- 清分母与 Bareiss 的具体比特长（B.1）；
+- $\det(N^{\mathsf T}N)\ge1$ 及其对逆矩阵分子分母的控制（B.2）；
+- $\chi_M$ 系数与根高度的显式界（B.3）；
+- 特征向量与纤维基在 $K$ 上的比特长（B.4）；
+- 图卡规模与稠密规模 $D$ 的计数（B.5）。
+
+**未声称的：** 本附录不给最优常数，也不给"$K$ 上算术"的最优位复杂度；这两者都不影响第 5 节定理的形状。
+
+**B.6.1 与第 5 节的对应表.**
+
+| 第 5 节 | 用到的本附录条目 |
+|---|---|
+| 引理 5.1（压缩高度） | 引理 B.1、引理 B.2、推论 B.2.1 |
+| 引理 5.2（特征多项式高度） | 引理 B.3 |
+| 引理 5.3（根高度与次数） | 引理 B.4、推论 B.4.1、注 B.4.2 |
+| 引理 5.4（特征向量与纤维基） | 引理 B.5、注 B.4.1、注 B.4.2、B.4.3 |
+| 引理 5.5（图卡规模） | 引理 B.6、注 B.5.1 |
+| 引理 5.6、5.7（子结式与多多项式 gcd） | 第 5.6 节（标准事实 (S4)）；本附录 B.5.1 补结式的比特长 |
+| 定理 5.1 | 以上全部 |
+
+**B.6.2 界之间的关系.** 文中的界按如下顺序逐层建立，后一层用前一层：
+
+$$\beta(\widehat W)\ \longrightarrow\ \beta(N)\ \longrightarrow\ \beta(N^{\mathsf T}N),\ \beta(N^{\mathsf T}AN)\ \longrightarrow\ \beta(M)\ \longrightarrow\ \beta(\chi_M)\ \longrightarrow\ h(\mu),\ [K:\mathbb Q]\ \longrightarrow\ \beta(\text{特征向量与基}).$$
+
+每一层的界都只依赖前一层与输入参数 $(n,p,\tau)$，没有循环。这是本附录可以独立核对的原因。
+
+# 附录 C 子结式与多多项式 gcd 的复杂度
+
+本附录补上第 5 节引理 5.6 与 5.7 的细节：为什么"在 $K(X)[\lambda]$ 上直接做欧几里得"不构成多项式时间算法，子结式链为什么是无分数的，以及多多项式情形为什么仍然只有多项式代价。全篇记号与第 2、4、5 节一致：$K$ 是数域（$\mathbb Q(\mu)$），$X=(X_1,\dots,X_d)$ 是图卡参数，$m_1,\dots,m_\ell\in K[X][\lambda]$ 是极大子式，$\deg_\lambda\le\omega$，$X$-次数 $\le\omega$，系数高度 $\le H$。
+
+本附录只讨论"如何算出 gcd 以及它的代价"，**不**讨论"gcd 的次数为正为什么能判整张图表坏"——后者是第 4 节引理 4.6 的内容，本附录 C.5 只作提醒。
+
+---
+
+## C.1 朴素欧几里得为什么不行
+
+在 $K[X][\lambda]$ 上直接做带余除法是**错误**的做法：除法的商落在 $K(X)[\lambda]$ 中，于是从第二步起，被除的对象就已经是有理函数，而不是多项式。每一步都会把除数的首项系数"乘进分母"，而下一次除法又要对它取倒数——**分母的次数在每一步都可能翻倍**。
+
+### C.1.1 一个具体例子
+
+取 $K=\mathbb Q$、单参数 $X$：
+
+$$f=\lambda^{3}+X,\qquad g=\lambda^{2}+X\lambda+1 .$$
+
+两者在 $\mathbb Q(X)[\lambda]$ 上互素（见下），我们照样把欧几里得跑完。
+
+**第一步**：$\deg f=3>\deg g=2$。商的最高项 $\dfrac{\lambda^{3}}{\lambda^{2}}=\lambda$，于是
+
+$$q_1=\lambda-X,\qquad r_1=f-q_1g=\lambda^{3}+X-(\lambda-X)(\lambda^{2}+X\lambda+1)=(X^{2}-1)\lambda+2X .$$
+
+这一步没有任何分母：$r_1\in\mathbb Q[X][\lambda]$。
+
+**第二步**：用 $r_1$（$\lambda$-次数 1）除 $g$（$\lambda$-次数 2）。商的最高项
+
+$$\frac{\lambda^{2}}{(X^{2}-1)\lambda}=\frac{\lambda}{X^{2}-1},$$
+
+它已经是**有理函数**；除完整个 $g$ 之后，
+
+$$r_2=g-q_2r_1=\frac{-X^{4}+4X^{2}+1}{(X^{2}-1)^{2}},\qquad q_2=\frac{\lambda}{X^{2}-1}+\frac{X^{3}-3X}{(X^{2}-1)^{2}} .$$
+
+$r_2$ 是非零常数（对 $\lambda$ 而言），故 $\gcd(f,g)=1$。
+
+注意两件事：
+
+1. 分母从**没有**（第一步）跳到 $(X^{2}-1)^{2}$（次数 4）——一步之内就出现了；
+2. 分子的 $-X^{4}+4X^{2}+1$ 恰好是结式 $\operatorname{Res}_\lambda(f,g)$；这不是巧合，见 C.2。
+
+### C.1.2 观察
+
+| 步 | 商 | 余式 | 分母次数 |
+|---|---|---|---|
+| 1 | $\lambda-X$ | $(X^{2}-1)\lambda+2X$ | 0 |
+| 2 | $\dfrac{\lambda}{X^{2}-1}+\dfrac{X^{3}-3X}{(X^{2}-1)^{2}}$ | $\dfrac{-X^{4}+4X^{2}+1}{(X^{2}-1)^{2}}$ | 4 |
+
+**增长机制.** 第 $i$ 步的商里含 $\dfrac{1}{\operatorname{lc}_\lambda(r_{i-1})}$，而 $\operatorname{lc}_\lambda(r_{i-1})$ 本身是上一步留下的有理函数。于是分母的次数按**乘积**累积：若每步的首项系数都带分母，$\omega$ 步之后分母的次数可达 $2^{\Omega(\omega)}$ 量级。由于 $\omega\le n$，这已经是输入规模的指数，**不是**多项式界。
+
+再给一个更小的例子作对照：$f=\lambda^{2}+1$、$g=X\lambda^{2}+X\lambda+1$ 时，第一步的余式就是 $-\lambda+\dfrac{X-1}{X}$（分母 $X$），第二步得到常数 $\dfrac{2X^{2}-2X+1}{X}$，其分子同样是结式 $2X^{2}-2X+1$。
+
+结论：在 $K(X)[\lambda]$ 上直接做欧几里得，即使 $d$ 与 $\omega$ 都固定，其系数规模也不能被 $\mathrm{poly}(n,\tau)$ 界定。第 5 节的复杂度定理不能建立在它上面。
+
+---
+
+## C.2 子结式链
+
+正确的工具是**子结式**（subresultant）。它的全部优点来自一个事实：子结式是**行列式**，而行列式是多项式环内的运算，不产生分母。
+
+### C.2.1 定义
+
+设 $f,g\in K[X][\lambda]$，$\deg_\lambda f=m$，$\deg_\lambda g=n$，$m,n\ge1$。把 $f$ 的系数写成 $\lambda$ 的降幂：$f=\sum_{i=0}^{m}f_i\lambda^{m-i}$，$g=\sum_{i=0}^{n}g_i\lambda^{n-i}$，其中 $f_i,g_j\in K[X]$。
+
+**Sylvester 矩阵** $\operatorname{Syl}(f,g)$ 是 $(m+n)\times(m+n)$ 的矩阵：上面 $n$ 行是 $f$ 的系数右移 $0,1,\dots,n-1$ 位（左端补零），下面 $m$ 行是 $g$ 的系数右移 $0,1,\dots,m-1$ 位。其行列式就是**结式** $\operatorname{Res}(f,g)$。
+
+对 $0\le j< \min(m,n)$，**第 $j$ 个子结式** $S_j$ 定义为 $\operatorname{Syl}(f,g)$ 删去
+- $f$ 块的最后 $j$ 行、
+- $g$ 块的最后 $j$ 行、
+- 最后 $2j$ 列
+
+之后所剩的 $(m+n-2j)\times(m+n-2j)$ 子矩阵的行列式。于是 $S_0=\operatorname{Res}(f,g)$。
+
+### C.2.2 三条性质
+
+**性质 1（无分母）.** 每个 $S_j$ 是 $K[X][\lambda]$ 的元素：它是 $K[X]$ 中元素的行列式。特别地 $S_j$ 是 $X$ 的**多项式**，不是有理函数。这是子结式相对欧几里得的关键优势。
+
+**性质 2（次数）.** $\deg_\lambda S_j\le j$。
+
+**性质 3（gcd 的次数）.** 设 $j^{*}=\max\{j:\ S_j\ne0\}$，则
+
+$$\deg_\lambda\gcd_{K(X)[\lambda]}(f,g)=j^{*}.$$
+
+等价地："$f,g$ 在 $K(X)[\lambda]$ 上互素" $\iff$ $S_0=\operatorname{Res}(f,g)\ne0$。当 $j^{*}\ge1$ 时，$S_{j^{*}}$ 的 $\lambda$-次数为 $j^{*}$，且在 $K(X)$ 内它与 gcd 只差一个非零因子——即 $S_{j^{*}}$ 与 gcd 相差一个 $K[X]$ 中的元素。对本文的判据（次数是否为零）只需 $\deg_\lambda$ 这一条。
+
+### C.2.3 规模界
+
+在本文的场合 $m,n\le\omega$，故：
+
+1. Sylvester 矩阵至多 $(2\omega)\times(2\omega)$；
+2. 其元素是 $f_i,g_j$，即 $X$-次数 $\le\omega$、高度 $\le\beta$ 的多项式；
+3. 每个 $S_j$ 是 $(2\omega)\times(2\omega)$ 矩阵的行列式，由 Hadamard 界，其
+
+$$X\text{-次数}\le 2\omega\cdot\omega=2\omega^{2},\qquad\text{系数高度}\le \mathrm{poly}(\omega,H);$$
+
+4. 因此 $S_j$ 的稠密规模至多 $\binom{d+2\omega^{2}}{d}=O(\omega^{2d})$，对固定的 $d\le p^{2}$ 是 $n^{O(p^{2})}$，与第 5 节引理 5.6 的 $D=n^{O(p^{2})}$ 相容（那里用的是较松的 $X$-次数 $\omega$）。
+
+**注 C.1.** 第 3 条里的 $2\omega^{2}$ 是对"单个子结式"的界。整个链只需算到第一个零为止，故链的长度 $\le\min(m,n)\le\omega$，不改变量级。
+
+---
+
+## C.3 多多项式情形
+
+**命题 C.2（迭代）.** 设 $m_1,\dots,m_\ell\in K[X][\lambda]$。则
+
+$$\gcd(m_1,\dots,m_\ell)=\gcd\bigl(\gcd(m_1,\dots,m_{\ell-1}),\,m_\ell\bigr),$$
+
+且按下标顺序迭代，每一步的两个自变量都满足 C.2 的次数与高度界。
+
+*证明.* gcd 的结合律；次数上 $\deg_\lambda\gcd(m_1,\dots,m_{\ell-1})\le\deg_\lambda m_1\le\omega$，$X$-次数与高度同理。$\square$
+
+**命题 C.3（代价）.** 设 $\ell$ 个多项式的 $X$-次数 $\le\omega$、高度 $\le\beta$。则迭代算法在
+
+$$\mathrm{poly}\bigl(\ell,\,D,\,\beta\bigr),\qquad D=\binom{d+2\omega^{2}}{d}$$
+
+内算出 gcd；判据"次数为正"与"全部 $\ell$ 个同时有非常数公因子"一致。
+
+*证明.* 共 $\ell-1$ 步；每步用 C.2 的子结式链，代价由 C.2.3 控制；每步之后 $X$-次数与高度不增。$\square$
+
+**注 C.4（为什么"两两结式非零"不能代替全体 gcd）.** 若只检查两两结式，会漏掉"每一对都有公因子、但全体没有公共公因子"的情形。取
+
+$$f_1=\lambda(\lambda-1),\qquad f_2=\lambda(\lambda-2),\qquad f_3=(\lambda-1)(\lambda-2).$$
+
+两两的结式都为零（任意两个都有非常数公因子），但 $\gcd(f_1,f_2,f_3)=1$。所以**结式只能作单侧（充分）判据**：结式非零 ⟹ 互素；结式为零 ⟹ 不确定。第 4 节命题 4.11 用的是这一侧。
+
+---
+
+## C.4 与本文实现的关系
+
+第 5 节的复杂度定理按**子结式链**计数（C.2、C.3）。本文的实现用的是另一条路径：把系数当作 $\mathbb Q(X)$ 上的有理函数，在 $\mathbb Q(X)[\lambda]$ 上做带余除法。对小规模实例（$\omega\le3$、$d\le4$）这是可行的，且实现里对分母做了规范化，所以不会触发 C.1 的爆炸。
+
+两者算的是**同一个对象**——$K(X)[\lambda]$ 上的 gcd；判据"次数是否为零"是这个对象的不变量（去掉内容不影响它）。因此：**实现的输出可以作为正确性的证据，但复杂度的计数必须以 C.2 的子结式算法为准**。第 5 节引理 5.6、5.7 与定理 5.1 用的正是后者。
+
+**注 C.5.** 若把实现直接用于大规模实例，代价会按 C.1 的方式增长；这不是定理的问题，而是实现选择的限制。
+
+---
+
+## C.5 "次数为正 ⟹ 整张图表坏"需要第 4 节
+
+本附录只解决"怎么算 gcd、代价多少"。**从 gcd 到判定**还差一步：一般族上，"函数域上的 gcd 次数为正"**并不**推出"每个特化点都有公因子"（$m(X,\lambda)=X\lambda+1$ 在 $X=0$ 退化为常数 1）。
+
+使这一步成立的是第 4 节引理 4.6：在**图表上** $\operatorname{rank}H\equiv\omega$ 成立，于是每个点至少有一个极大子式的 $\lambda$-次数恰为 $\omega$，从而去掉内容后的公因子不会在任何点退化为非零常数。因此：
+
+$$\bigl(\text{gcd 次数}>0\bigr)\ \wedge\ \bigl(\operatorname{rank}H\equiv\omega\bigr)\ \Longrightarrow\ \text{该图表的每个点都坏}.$$
+
+两件事——**算 gcd**（本附录）与**用 gcd 判整张图表**（第 4 节）——必须分开陈述。
+
+---
+
+## C.6 状态
+
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| C.1 | 朴素欧几里得的分母增长；具体例子 | 初等推导（本附录） |
+| C.2.1 | Sylvester 矩阵与子结式 $S_j$ 的定义 | 标准（引用） |
+| C.2.2 | 三条性质（无分母、$\deg\le j$、$\deg\gcd=\max\{j:S_j\ne0\}$） | 标准（引用） |
+| C.2.3 | 规模界 $(2\omega)\times(2\omega)$、$X$-次数 $\le2\omega^{2}$、高度 $\mathrm{poly}(\omega,H)$ | 由 Hadamard 界推得（本附录） |
+| C.3 | 多多项式迭代与代价 | 初等（本附录）；注 C.4 的单侧性为标准 |
+| C.4 | 实现用有理函数欧几里得、定理按子结式计数 | 说明性 |
+| C.5 | 判据需第 4 节引理 4.6 | 引用第 4 节 |
+
+**引用来源.** C.2 的三条性质属于子结式理论的标准内容（Brown 的子结式 PRS、以及任意符号计算教材中"子结式链给出 gcd 的本原部分"一节）；本文不重新证明，只把它们写成与本文记号一致的形式，并补上本文需要的规模界（C.2.3）与多多项式版本（C.3）。
+
+**本附录不声称的.** 具体常数、最优的位复杂度常数、以及"子结式链是实现该 gcd 的最优算法"——本文只需要"存在多项式时间的无分数算法"这一层面。
 

@@ -130,13 +130,13 @@ $$\binom{q}{s}\le\sum_{j\le 2p}\binom{n}{j}=n^{O(p)},$$
 
 正确的工具是**子结式**（subresultant）链。
 
-**引理 5.6（子结式 gcd）.** 设 $f,g\in K[X][\lambda]$，$\deg_\lambda f,\deg_\lambda g\le\omega$，$X$ 有 $d$ 个变量，系数的高度 $\le H$。则：
+**引理 5.6（子结式 gcd）.** 设 $f,g\in K[X][\lambda]$，$\deg_\lambda f,\deg_\lambda g\le\omega$，$X$ 有 $d$ 个变量，系数的高度 $\le\beta$（$\beta$ 为比特长，不是铅笔矩阵 $H$）。则：
 
 1. 它们在 $K(X)[\lambda]$ 上的 gcd 的**本原部分**（对 $X$ 取内容后）可以用子结式 PRS 算出；
-2. 该计算是**无分数**的：所有中间量都是 Sylvester 矩阵的子式，因此是 $X$ 的多项式，且系数比特长受 $\mathrm{poly}(\omega,H)$ 控制；
-3. 计算代价是 $\mathrm{poly}(D,H)$，其中
-$$D=\omega\binom{d+\omega}{d}=n^{O(p^{2})}$$
-是"$\lambda$ 次数 $\le\omega$、$X$ 次数 $\le\omega$、$d$ 个变量"的多项式的稠密规模。
+2. 该计算是**无分数**的：所有中间量都是 Sylvester 矩阵的子式，因此是 $X$ 的多项式，且系数比特长受 $\mathrm{poly}(\omega,\beta)$ 控制；
+3. 计算代价是 $\mathrm{poly}(D,\beta)$，其中
+$$D=\binom{d+2\omega^{2}}{d}=n^{O(p^{2})}$$
+是子结式的稠密规模（$X$ 次数界 $2\omega^2$、$d$ 个变量）；它也是"$\lambda$ 次数 $\le\omega$、$X$ 次数 $\le\omega$"的多项式稠密规模的上界。
 
 *证明.* 子结式 $S_j$ 是 $(2\omega-j)\times(2\omega-j)$ 的 Sylvester 子矩阵的行列式，其元素是 $f,g$ 在 $\lambda$ 上的系数，即 $X$ 的多项式（次数 $\le\omega$、高度 $\le H$）。子结式序列满足
 $$S_{j+1}=\operatorname{prem}(S_{j-1},S_{j})\quad(\text{至多差符号与首项系数的幂}),$$
@@ -164,7 +164,7 @@ $$\mathrm{poly}(n,\tau)\quad\text{（具体为 }n^{O(p^{2})}\text{）}$$
 3. **方向**：几何单谱下 $E_\mu$ 是一维，$E_\mu^0$ 是它的子空间，故每个 $\mu$ 至多一条待检方向。取特征向量与 $E_\mu^0$ 的判定由引理 5.4，代价 $\mathrm{poly}(n,\tau)$。
 4. **纤维**：$D_v$、$U_v^\perp$、$\mathcal Q_v/\overline V_{0,v}$ 的基由引理 5.4 给出，$\mathrm{poly}(n,\tau)$。
 5. **图卡**：由引理 5.5，参数个数 $d_{\mathrm{chart}}\le p^{2}$（$p$ 固定，故为常数），图卡数 $\le2^{2p}$，子式个数 $n^{O(p)}$，次数 $\le\omega\le n$。
-6. **判定**：在每个图卡上算子结式 gcd（引理 5.6、5.7），代价 $\mathrm{poly}(D,H)$，其中 $D=n^{O(p^{2})}$、$H=\mathrm{poly}(n,\tau)$。由于 $p$ 固定，$D=n^{O(p^{2})}$ 是 $n$ 的多项式。
+6. **判定**：在每个图卡上算子结式 gcd（引理 5.6、5.7），代价 $\mathrm{poly}(D,\beta)$，其中 $D=n^{O(p^{2})}$、$\beta=\mathrm{poly}(n,\tau)$ 是系数比特长。由于 $p$ 固定，$D=n^{O(p^{2})}$ 是 $n$ 的多项式。
 7. **判定规则**：由第 4 节的满秩首项系数引理，$\operatorname{rank}H\equiv\omega$ 在每个图卡上成立，于是"$K(X)[\lambda]$ 上 gcd 次数为零"$\iff$"该图卡每个点都生成好"。因此逐图卡的结果合起来给出层的可行性的完整回答：只要有一个图卡生成好，就可行；若全部图卡全坏，就不可行。
 
 总代价是上述各项之和。块数 $\le k\cdot2^{2p}$，各项都是 $\mathrm{poly}(n,\tau)$ 或 $n^{O(p^{2})}$，故总量为 $n^{O(p^{2})}$。$\square$

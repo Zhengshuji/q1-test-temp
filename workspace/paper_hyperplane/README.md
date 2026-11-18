@@ -16,10 +16,10 @@
 | 6 重复特征值反例 | [sec6_counterexample.md](sec6_counterexample.md) | 303 | 初稿（子 agent，已与 c357 逐项核对） |
 | 7 与既有压缩表述的关系 | [sec7_relation.md](sec7_relation.md) | ~45 | 初稿 |
 | 附录 A 完整数据与证书 | [appA_data.md](appA_data.md) | ~90 | 初稿 |
-| 附录 B 高度与算术界 | （待写） | — | 未开始 |
-| 附录 C 子结式估计 | （待写） | — | 可选 |
+| 附录 B 高度与算术界 | [appB_heights.md](appB_heights.md) | 218 | 初稿（子 agent） |
+| 附录 C 子结式估计 | [appC_subresultant.md](appC_subresultant.md) | 164 | 初稿（子 agent，含手算例） |
 
-**合订本**：[draft_all.md](draft_all.md)（1334 行，按 1→7→附录 A 顺序拼接）。
+**合订本**：[draft_all.md](draft_all.md)（**1720 行**，按 1→7→附录 A→B→C 顺序拼接；`$$` 配平 298 个）。
 
 ## 装配记录
 

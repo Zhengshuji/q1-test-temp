@@ -66,7 +66,7 @@ $\operatorname{Gr}(m,Z)$ 表示向量空间 $Z$ 的 $m$ 维子空间构成的 Gr
 条件 (S3) 来自原问题的定义（预设行必须保留）；(S2) 与 (S1) 一起给出 $V\cap K_0=D_v$。下述引理说明 $v$ 与 (S1) 是压缩条件的必然推论，(S2) 是层内设计的定义性正规化（与既有文献对超平面层的处理一致）。
 
 > **引理 3.1（核方向与结构条件）.** 设 $\mathcal{L}$ 是满足 $c=1$ 且满足 $(5a)$ 的设计。则
-> $$\ker\bigl(\mathcal{L}|_{K_0}\bigr)=K_0\cap V^\perp=\mathbb{C} v$$
+> $$\ker\bigl(\mathcal{L}|_{K_0}\bigr)=K_0\cap V^\perp=\mathbb R v$$
 > 对某个唯一的（相差非零倍数）$v\in K_0\setminus\{0\}$ 成立，并且
 > $$\mathcal{L}v=0,\qquad \mathcal{L}Av=0,\qquad\text{即}\quad V\subseteq U_v^\perp .$$
 > 若另外 $V_0\subseteq V$，则 $L_0v=L_0Av=0$。
@@ -91,12 +91,12 @@ $$\dim(V\cap K_0)\le\omega .$$
 
 ## 3.2 方向定理
 
-> **定理 3.3（方向定理）.** 设 $v\in K_0\setminus\{0\}$。则 $v$ 是层内可能出现的核方向（即存在满足 (S1) 的 $V$ 使 $\ker(\mathcal{L}|_{K_0})=\mathbb{C}v$）当且仅当 $v$ 是压缩算子 $M$ 的特征向量：
+> **定理 3.3（方向定理）.** 设 $v\in K_0\setminus\{0\}$。则 $v$ 是层内可能出现的核方向（即存在满足 (S1) 的 $V$ 使 $\ker(\mathcal{L}|_{K_0})=\mathbb R v$）当且仅当 $v$ 是压缩算子 $M$ 的特征向量：
 > $$Mv=\mu v\quad\text{对某个 }\mu\in\mathbb{R}.$$
 
 *证明.* **（充分性）** 设 $Mv=\mu v$。则对一切 $u\in K_0$，
 $$\varphi_{Av}(u)=\langle u,Av\rangle=\langle u,\pi_{K_0}(Av)\rangle=\langle u,Mv\rangle=\mu\langle u,v\rangle=\mu\,\varphi_v(u),$$
-故 $\varphi_{Av}=\mu\varphi_v$，两泛函的秩为 $1$（因 $v\ne0$ 且内积正定给出 $\varphi_v\ne0$）。由引理 3.2，$\dim D_v=k-1$。取 $q$ 维子空间 $V$ 使 $D_v\subseteq V\subseteq U_v^\perp$（存在性需 $k-1\le q\le\dim U_v^\perp$，见引理 3.13 的非空条件）。此时 $\pi_{K_0}(V)\subseteq K_0\cap U_v^\perp=D_v$ 且 $\pi_{K_0}(V)\supseteq\pi_{K_0}(D_v)=D_v$，故 $\pi_{K_0}(V)=D_v$，于是 $\omega=\dim\pi_{K_0}(V)=k-1$，即 $c=1$；并且 $\ker(\mathcal{L}|_{K_0})=K_0\cap V^\perp=\mathbb{C}v$。故 $v$ 可作为层内设计的核方向。
+故 $\varphi_{Av}=\mu\varphi_v$，两泛函的秩为 $1$（因 $v\ne0$ 且内积正定给出 $\varphi_v\ne0$）。由引理 3.2，$\dim D_v=k-1$。取 $q$ 维子空间 $V$ 使 $D_v\subseteq V\subseteq U_v^\perp$（存在性需 $k-1\le q\le\dim U_v^\perp$，见引理 3.13 的非空条件）。此时 $\pi_{K_0}(V)\subseteq K_0\cap U_v^\perp=D_v$ 且 $\pi_{K_0}(V)\supseteq\pi_{K_0}(D_v)=D_v$，故 $\pi_{K_0}(V)=D_v$，于是 $\omega=\dim\pi_{K_0}(V)=k-1$，即 $c=1$；并且 $\ker(\mathcal{L}|_{K_0})=K_0\cap V^\perp=\mathbb R v$。故 $v$ 可作为层内设计的核方向。
 
 **（必要性）** 设 $v$ 是某个层内设计的核方向。由引理 3.1 及结构条件 (S1)、(S2)，$V\subseteq U_v^\perp$ 且 $\dim(V\cap K_0)=k-1$。又 $V\cap K_0\subseteq K_0\cap U_v^\perp=D_v$，故 $\dim D_v\ge k-1$；结合引理 3.2，$\operatorname{rank}\{\varphi_v,\varphi_{Av}\}\le1$。由于 $\varphi_v\ne0$，存在 $\mu\in\mathbb{R}$ 使 $\varphi_{Av}=\mu\varphi_v$，即对一切 $u\in K_0$ 有 $\langle u,Av-\mu v\rangle=0$，从而 $Av-\mu v\in K_0^\perp$。另一方面，$Av-\mu v=(Mv-\mu v)+A_{21}v$，其中 $Mv-\mu v\in K_0$、$A_{21}v\in K_0^\perp$，故 $Av-\mu v$ 的 $K_0$ 分量是 $Mv-\mu v$；由 $Av-\mu v\in K_0^\perp$ 得 $Mv-\mu v=0$，即 $Mv=\mu v$。
 
@@ -269,7 +269,7 @@ $$
 
 | 编号 | 内容 | 状态 |
 |---|---|---|
-| 引理 3.1 | 核方向与结构条件（$\ker(\mathcal{L}|_{K_0})=\mathbb{C}v$，$V\subseteq U_v^\perp$） | 已证（本工作） |
+| 引理 3.1 | 核方向与结构条件（$\ker(\mathcal{L}|_{K_0})=\mathbb R v$，$V\subseteq U_v^\perp$） | 已证（本工作） |
 | 注 3.1.1 | (S2) 的确切含义：$\dim(V\cap K_0)=\omega$ | 已证（本工作） |
 | 引理 3.2 | $D_v$ 的维数公式 | 已证（本工作） |
 | 定理 3.3 | 方向定理：可容许方向 $\iff$ $M$ 的实特征向量 | 已证（本工作） |
@@ -298,4 +298,4 @@ $$
 | 注 3.21 | 压缩表述与环境表述不可互相替代 | 已证（本工作） |
 | 注 3.22 | $\dim W$ 与 Paper II 维数界的关系 | 已证（本工作） |
 
-**结构条件的来源。** (S3) 来自原问题的定义；(S1) 与核方向 $\mathbb{C}v$ 由压缩条件 $c=1$ 与 $(5a)$ 推出（引理 3.1）；(S2)（等价于 $\dim(V\cap K_0)=k-1$）是超平面层内设计的定义性正规化，与既有文献对压缩问题的处理一致；引理 3.14 说明在 $q\le\dim U_v^\perp$ 时可以把行空间补到 $q$ 维而不破坏可行性。
+**结构条件的来源。** (S3) 来自原问题的定义；(S1) 与核方向 $\mathbb R v$ 由压缩条件 $c=1$ 与 $(5a)$ 推出（引理 3.1）；(S2)（等价于 $\dim(V\cap K_0)=k-1$）是超平面层内设计的定义性正规化，与既有文献对压缩问题的处理一致；引理 3.14 说明在 $q\le\dim U_v^\perp$ 时可以把行空间补到 $q$ 维而不破坏可行性。
