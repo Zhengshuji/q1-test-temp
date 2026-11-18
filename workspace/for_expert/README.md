@@ -10,7 +10,7 @@
  应是**相对** Graßmannian、特征层维数应为 $h_\mu-1$。另：非退化假设多余、"单谱"改"几何单谱"、Theorem 2 是 promise-class。）
 
 
-（暂无待回复；104 已收到回复并归档。落实见 [attempts/379](../augmentation_family/attempts/417_expert104_audit.md)。
+（暂无待回复；104 已收到回复并归档。落实见 [attempts/417](../augmentation_family/attempts/417_expert104_audit.md)。
 
   **104 的结论**：撤回被认可；**活跃子空间刻画**（$\mathcal T_W=\operatorname{row}[N\ AN]\cap(W\oplus W)$，
   三条判据 + 生成铅笔 $\gcd$）成为新中心定理；布尔性要从输入系数搬到 **$W$ 的 Grassmann 坐标**。）
@@ -22,7 +22,7 @@
  要点：A/B/C/D/F 成立；E 须扩展到特征情形；**层不是"有限个方向"**（重复特征值给 $\mathbb P^{d-1}$）；
  纤维是 Grassmannian（$q=k$ 时才是 $\mathbb P^r$）；**Prop G 降级为待证**（需两阶段）。）
 
-（暂无待回复；100 已收到回复并归档。落实见 [attempts/368](../augmentation_family/attempts/406_expert100_audit.md)。）
+（暂无待回复；100 已收到回复并归档。落实见 [attempts/406](../augmentation_family/attempts/406_expert100_audit.md)。）
 
 - ~~100_architecture_limits.md~~ —— 已归档（见 archive/）。
   硬度归约的架构分析：**定理 A**（关系型 gadget 任意次数都不可能）、变量位置诊断、
@@ -30,9 +30,9 @@
   OR 与等式的两次失败，以及"本架构只给开条件 ⟹ 无硬度"这一根本限制。
   五问：定理 A 是否正确、两块 soundness 与 $k$ 块猜想、开条件限制能否成定理、等式从哪来、是否应放弃 gadget 路线。
 
-（暂无待回复；99 已收到回复并归档。落实见 [attempts/360](../augmentation_family/attempts/398_expert99_audit.md)。）
+（暂无待回复；99 已收到回复并归档。落实见 [attempts/398](../augmentation_family/attempts/398_expert99_audit.md)。）
 
-（暂无待回复；98 已收到回复并归档。落实见 [attempts/356](../augmentation_family/attempts/394_expert98_audit.md)。）
+（暂无待回复；98 已收到回复并归档。落实见 [attempts/394](../augmentation_family/attempts/394_expert98_audit.md)。）
 
 （97 是超平面审计，已归档；落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
 （96 已收到回复并归档，落实见 [attempts/335](../augmentation_family/attempts/335_expert96_verdict.md)。）
