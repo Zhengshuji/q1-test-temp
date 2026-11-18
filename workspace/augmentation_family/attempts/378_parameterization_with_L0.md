@@ -3,6 +3,18 @@
 > 承接 377（103 号审计：漏了预设行 $L_0$、相对 Graßmannian、特征层维数）。
 > 本文件把 374 的定理**补全并改正**，给出带 $V_0=\operatorname{row}L_0$ 的版本。
 
+> **专家 105 号审计后的两处更正（必须与本文件同时读）**：
+> 1. **$L_0$ 的秩**：记 $t_0=\operatorname{rank}L_0$，则 $\dim V\le t_0+(q-r_0)$。所以除非 $\operatorname{rank}L_0=r_0$，
+>    行空间**达不到** $q$ 维——**引理 7（全行秩归一化）的前提不足**。修法：
+>    **Route A** 把 $\operatorname{rank}L_0=r_0$ 写成显式假设；**Route B** 用
+>    $$q_{\mathrm{eff}}=t_0+q-r_0,\qquad s_{\mathrm{eff}}=q_{\mathrm{eff}}-(k-1),\qquad
+>    \text{纤维}=\operatorname{Gr}\bigl(s_{\mathrm{eff}}-\delta,\ \mathcal Q_v/\overline V_{0,v}\bigr).$$
+> 2. **满秩首项系数引理**：图表上 $\operatorname{rank}H\equiv\omega$ ⟹ 每点至少有一个极大子式的 $\lambda$-次数恰为 $\omega$；
+>    于是函数域 gcd 次数为正 ⟹ **每个特化点**都有非平凡公因子 ⟹ 整图卡全坏。
+>    这是"generic gcd 正次数 ⟹ 整图卡坏"的**唯一正确理由**。
+>
+> 详见 [384](384_expert105_audit.md)。
+
 ## 目标
 
 把 374 的参数化定理改成**原问题**（有预设行）的正确版本。
