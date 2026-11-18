@@ -1,0 +1,453 @@
+\section{Heights and arithmetic bounds}\label{appB}
+
+This appendix supplies the \emph{verifiable details} behind the lemmas of Section~\ref{sec5}: how the
+bit length of every intermediate quantity is controlled by $\poly(n,\tau)$. The notation is that of
+Sections~2 and~\ref{sec5}: $A\in\mathbb{R}^{n\times n}$, $C\in\mathbb{R}^{p\times n}$,
+$L_0\in\mathbb{R}^{r_0\times n}$, $\mathcal{L}=[L_0;R]$ with $q$ rows of full row rank,
+$K_0=\ker[C;CA]$, $k=\dim K_0$, $\rho=\rank[C;CA]=n-k$, $N\in\mathbb{R}^{n\times k}$ a basis of $K_0$,
+$M=(N^{\mathsf T}N)^{-1}N^{\mathsf T}AN$, $\omega=\rank H$ with $H=\mathcal{L}N$, $s=q-k+1$, and
+$\delta=\dim V_0-\dim(V_0\cap K_0)$. The symbol $\tau$ denotes the binary encoding length of
+$(A,C,L_0)$ and $q$, i.e.\ the maximum bit length of the integer numerators and denominators.
+
+\paragraph{Convention} For an integer or rational number $x$, let $\beta(x)$ be the maximum of the bit
+lengths of its numerator and denominator, that is, $\beta(x)=\lceil\log_2|x|\rceil+1$ (for integers this
+is the usual bit length). For a matrix $X$ let $\beta(X)=\max_{i,j}\beta(X_{ij})$ and
+$\|X\|_\infty=\max_{i,j}|X_{ij}|$. All logarithms are to base $2$. The bounds below \emph{are not
+optimized for constants}; only the shape $\poly(n,\tau)$ matters.
+
+\paragraph{Why this appendix is needed} The proof of Section~\ref{sec5} rests on the assertion that no
+intermediate quantity becomes large. That assertion can fail along three routes, each closed below.
+
+\begin{enumerate}
+\item \emph{Denominators.} After clearing denominators the matrix is integral, but the clearing itself
+may introduce a huge common factor (treated in Section~\ref{appB:sub:norm}).
+\item \emph{Minors.} Kernel bases, eigenvectors and adjugates consist of ratios of minors, and minors can
+be far larger than the matrix itself (Hadamard's inequality; Sections~\ref{appB:sub:norm}
+and~\ref{appB:sub:comp}).
+\item \emph{Inversion and gcd.} Both $(N^{\mathsf T}N)^{-1}$ and the gcd over $K(X)[\lambda]$ can inflate
+numerators and denominators (the former is handled in Section~\ref{appB:sub:comp} using
+$\det\ge1$, the latter by subresultants in Section~\ref{sec5:sub:subres}, with the resultant case in
+Section~\ref{appB:sub:res}).
+\end{enumerate}
+
+Once all three are bounded, the ``$\poly(n,\tau)$'' of the main theorem becomes a verifiable assertion
+rather than an estimate.
+
+\subsection{Normalization of the compression basis}\label{appB:sub:norm}
+
+Section~2.1 refers to ``a basis $N$ of $K_0$''; here the choice is fixed and its bit length is bounded.
+There are four steps.
+
+\paragraph{Step 1: clearing denominators} Write every entry of $[C;CA]\in\mathbb{R}^{2p\times n}$ as a
+reduced fraction, let $D_0$ be the least common multiple of the denominators, and set
+\[
+\widehat W:=D_0\begin{bmatrix}C\\ CA\end{bmatrix}\in\mathbb{Z}^{2p\times n}.
+\]
+Since $[C;CA]$ has $2pn$ entries, each denominator of bit length at most $\tau$,
+\[
+\beta(D_0)\le2pn\tau,\qquad \beta(\widehat W)\le\tau+2pn\tau=:\beta_W .
+\]
+(Replacing $D_0$ by the product of the denominators gives the same order; no optimality of $D_0$ is
+sought.)
+
+\paragraph{Step 2: fraction-free elimination} Compute the kernel of $\widehat W$ by Bareiss
+(fraction-free) elimination. The key property of Bareiss is that every intermediate quantity is a
+\emph{minor} of $\widehat W$, so no fractions arise and the bit lengths are controlled by the minor
+bounds. For any $j\times j$ submatrix, Hadamard's inequality gives
+\[
+|\det|\le\prod_{i=1}^{j}\|\text{row}_i\|_2\le\bigl(\sqrt{j}\,\|\widehat W\|_\infty\bigr)^{j},
+\]
+hence
+\[
+\log_2|\det|\le\tfrac{j}{2}\log_2 j+j\,\beta_W\le\tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W ,
+\]
+where $j\le\rho$ is the rank of $[C;CA]$. The arithmetic count of this step is
+$O(p\,n\,\min(p,n))$, and every operation acts on integers of $\poly(n,\tau)$ bits, so the bit
+complexity is $\poly(n,\tau)$.
+
+\paragraph{Step 3: kernel basis and clearing denominators} Read off a basis of $K_0$: each coordinate is
+the ratio of a $\rho\times\rho$ minor to a nonzero $\rho\times\rho$ principal minor, so
+\[
+\beta(\text{coordinate})\le2\Bigl(\tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W\Bigr)=:2\beta_K .
+\]
+Multiplying each column by the least common multiple of its denominators yields \emph{integral} columns.
+
+\paragraph{Step 4: primitive normalization} For each integral column, divide by the greatest common
+divisor $g$ of its entries. Since $g\ge1$ is an integer, this can only \emph{decrease} the absolute value
+of every entry, so the bit length does not increase: $\beta(N)\le2\beta_K$.
+
+\begin{lem}[Compression basis]\label{appB:lem:norm}
+\[
+\beta(N)\le2\beta_K=2\Bigl(\tfrac{\rho}{2}\log_2\rho+\rho\,\beta_W\Bigr),\qquad
+\beta_W=\tau+2pn\tau .
+\]
+The basis $N$ can be computed in bit complexity $\poly(n,\tau)$.
+\end{lem}
+
+\begin{proof}
+The arithmetic count of each of the four steps is polynomial in $n$, and every operation acts on
+integers of $\poly(n,\tau)$ bits; the bit complexity equals the arithmetic count times the bit cost of
+one operation, hence is $\poly(n,\tau)$.
+\end{proof}
+
+\paragraph{Why primitive normalization is necessary} Without clearing denominators and dividing out the
+common divisor, the columns of $N$ could carry a common rational factor, making $\det(N^{\mathsf T}N)$ a
+very small rational number and inflating both numerator and denominator of the entries of $M$. Primitive
+normalization brings $\det(N^{\mathsf T}N)$ back to an integer (see Section~\ref{appB:sub:comp}); this is
+the basis of every subsequent bound.
+
+\paragraph{Bareiss intermediate quantities are minors} Fraction-free elimination updates the entries at
+step $t$ by
+\[
+a^{(t+1)}_{ij}=\frac{a^{(t)}_{tt}a^{(t)}_{ij}-a^{(t)}_{it}a^{(t)}_{tj}}{a^{(t-1)}_{t-1,t-1}},
+\]
+whose denominator is exactly the pivot of the previous step. By induction, $a^{(t)}_{ij}$ equals the
+$(t+1)$-minor formed by the first $t$ rows together with row $i$ and the first $t$ columns together with
+column $j$, divided by the product of the pivots of the first $t-1$ steps. Hence \emph{every
+intermediate quantity is a minor}, up to a known integral factor, and its bit length is controlled
+uniformly by Hadamard's inequality without a step-by-step growth estimate. This is the reason for using
+Bareiss rather than Gaussian elimination with fractions.
+
+\paragraph{Arithmetic count} The elimination performs $O(\rho^{2}n)$ field operations; reading the
+kernel basis, clearing denominators and computing the columnwise greatest common divisors cost $O(nk)$
+integer operations each, the gcd being computed by the Euclidean algorithm at a cost polynomial in the
+bit lengths of the operands. The total is $\poly(n)$ arithmetic operations.
+
+\subsection{Height of the compression matrix}\label{appB:sub:comp}
+
+\begin{lem}[Compression matrix]\label{appB:lem:comp}
+\[
+\beta(N^{\mathsf T}N)\le2\beta(N)+\log_2 n,
+\]
+\[
+\beta(N^{\mathsf T}AN)\le2\beta(N)+\tau+2\log_2 n,
+\]
+and the entries of $M$ satisfy
+\[
+\begin{aligned}
+\beta(M)\le{}&(k-1)\Bigl(\tfrac12\log_2 k+\beta(N^{\mathsf T}N)\Bigr)\\
+&+\beta(N^{\mathsf T}AN)+\beta\bigl(\det(N^{\mathsf T}N)\bigr),
+\end{aligned}
+\]
+the right-hand side being $\poly(n,\tau)$.
+\end{lem}
+
+\begin{proof}
+(i) The entries of $N^{\mathsf T}N$ are $\sum_{l=1}^{n}N_{li}N_{lj}$, a sum of $n$ terms each of size at
+most $2^{2\beta(N)}$; the bit length is at most $2\beta(N)+\log_2 n$.
+
+(ii) The entries of $N^{\mathsf T}AN$ are $\sum_{l,m}N_{li}A_{lm}N_{mj}$, a sum of $n^{2}$ terms each of
+size at most $2^{2\beta(N)+\tau}$; the bit length is at most $2\beta(N)+\tau+2\log_2 n$.
+
+(iii) $\det(N^{\mathsf T}N)$ is a \emph{positive integer}: $N$ is real of full column rank, so
+$N^{\mathsf T}N$ is positive definite, and $N$ is integral, so $N^{\mathsf T}N$ is an integer matrix
+with positive determinant. Hence
+\[
+\det(N^{\mathsf T}N)\ge1 .
+\]
+This lower bound is essential: it shows that the denominator of
+$(N^{\mathsf T}N)^{-1}=\operatorname{adj}(N^{\mathsf T}N)/\det(N^{\mathsf T}N)$ does not ``shrink'' the
+numerator, so the numerator needs only the adjugate bound.
+
+(iv) $M=\operatorname{adj}(N^{\mathsf T}N)\,N^{\mathsf T}AN/\det(N^{\mathsf T}N)$. The entries of the
+adjugate are $(k-1)$-minors, bounded via Hadamard's inequality by
+\[
+\beta\bigl(\operatorname{adj}(N^{\mathsf T}N)\bigr)\le(k-1)\Bigl(\tfrac12\log_2 k+\beta(N^{\mathsf T}N)\Bigr).
+\]
+Multiplying by $N^{\mathsf T}AN$ and dividing by $\det(N^{\mathsf T}N)$ gives a bit length equal to the
+sum of the three terms, as claimed. The inequalities used (Hadamard's, positive definiteness, the
+adjugate formula) are standard \cite{hj13}.
+\end{proof}
+
+\begin{cor}\label{appB:cor:comp}
+The entries of $M$ have bit length $\poly(n,\tau)$; in particular there is a constant $c_1$ with
+\[
+\beta(M)\le c_1\bigl(n^{3}\tau+n^{2}\log_2 n\bigr).
+\]
+\end{cor}
+
+\noindent The constant $c_1$ is not optimized; what matters is that it is polynomial in $n$ and $\tau$.
+
+\subsection{Characteristic polynomial and root heights}\label{appB:sub:charpoly}
+
+\begin{lem}[Characteristic polynomial]\label{appB:lem:charpoly}
+\[
+\beta(\chi_M)\le k\bigl(\beta(M)+\tfrac12\log_2 k\bigr)+\beta(M)+k=\poly(n,\tau),
+\]
+where $\beta(\chi_M)$ denotes the bit length of the coefficients after clearing denominators and taking
+the primitive part.
+\end{lem}
+
+\begin{proof}
+$\chi_M(t)=t^{k}+\sum_{i=1}^{k}(-1)^{i}\sigma_i(M)\,t^{k-i}$, where $\sigma_i$ is the sum of the
+principal $i$-minors. Each $i$-minor is bounded by $(\sqrt{i}\|M\|_\infty)^{i}$ via Hadamard's
+inequality; summing at most $\binom{k}{i}$ terms adds at most $\log_2\binom{k}{i}\le k$ bits. Clearing
+denominators introduces the product of the denominators of the entries of $M$, whose logarithm is again
+$\poly(n,\tau)$. The computation proceeds by the Faddeev--LeVerrier method or by interpolation, with a
+polynomial arithmetic count.
+\end{proof}
+
+\begin{lem}[Height and degree of the roots]\label{appB:lem:root}
+Let $\mu$ be any complex root of $\chi_M$. Then
+\[
+[\mathbb{Q}(\mu):\mathbb{Q}]\le k\le n,
+\]
+\[
+h(\mu)\le\beta(\chi_M)+\tfrac12\log_2(k+1)+\log_2 2,
+\]
+where $h$ is the logarithmic absolute height
+\[
+h(\mu)=\frac{1}{[\mathbb{Q}(\mu):\mathbb{Q}]}\sum_{\sigma}\log^{+}|\sigma(\mu)|,
+\]
+with $\log^{+}x=\max\{0,\log x\}$, the sum running over all conjugates of $\mu$.
+\end{lem}
+
+\begin{proof}
+The degree is at most $\deg\chi_M=k$. For the height: $\mu$ is a root of the integer polynomial
+$\chi_M$ whose coefficients have bit length $\beta(\chi_M)$; Cauchy's bound gives
+\[
+|\mu|\le1+\max_{i}\frac{|a_i|}{|a_k|}\le1+2^{\beta(\chi_M)}\le2^{\beta(\chi_M)+1},
+\]
+so every conjugate satisfies $\log^{+}|\sigma(\mu)|\le\beta(\chi_M)+1$; dividing by the degree yields the
+stated bound \cite{hj13}.
+\end{proof}
+
+\begin{cor}\label{appB:cor:root}
+$h(\mu)=\poly(n,\tau)$, and the real roots can be separated into pairwise disjoint rational intervals in
+bit complexity $\poly(n,\tau)$.
+\end{cor}
+
+\begin{remark}\label{appB:rem:rat}
+The bound of Lemma~\ref{appB:lem:root} applies to \emph{rational} roots as well (then
+$h(\mu)=\log\max\{1,|\mu|\}$), so the same estimates serve for rational and irrational eigenvalues and no
+case distinction is needed.
+\end{remark}
+
+\paragraph{Are these bounds vacuous?} Take a worst but typical order of magnitude: $\tau=1$ (a $0/1$
+input), $n=8$, $\rho=4$, $p=2$. Then
+\[
+\beta_W\le1+2\cdot2\cdot8\cdot1=33,
+\]
+\[
+\beta_K\le\tfrac{4}{2}\log_2 4+4\cdot33=4+132=136,\qquad\beta(N)\le272 .
+\]
+Next, $\beta(N^{\mathsf T}N)\le2\cdot272+\log_2 8=547$, and $\beta(M)$ is the sum of the three terms of
+Section~\ref{appB:sub:comp}, of order $4\times10^{3}$ bits at most. That is: for an instance with
+$n=8$, every intermediate quantity is of the order of a few thousand bits and entirely computable. The
+role of these bounds is not to describe a practical size limit but to prove that nothing grows
+exponentially with the input size.
+
+\subsection{Eigenvectors and fibre bases}\label{appB:sub:eigvec}
+
+\begin{lem}[Bases over $K$]\label{appB:lem:bases}
+Let $\mu$ be a real root of $\chi_M$, $K=\mathbb{Q}(\mu)$ and $d=[K:\mathbb{Q}]\le n$. Then:
+\begin{enumerate}
+\item $E_\mu=\ker(M-\mu I)$ has, over $K$, a primitive vector $a$ whose coordinates (in the coordinate
+representation of elements of $K$) have bit length at most
+\[
+\beta_K':=2\bigl(\tfrac{k}{2}\log_2 k+k(\beta(M)+\beta(\mu))\bigr);
+\]
+\item bases of $E_\mu^0$, of $U_v^\perp$, of $D_v=K_0\cap U_v^\perp$ and of
+$\mathcal{Q}_v/\overline{V}_{0,v}$ can be computed over $K$, with bit length $\poly(n,\tau)$;
+\item the bit complexity of all these computations is
+$\poly(n,\tau)\cdot\poly(d,\beta_K')=\poly(n,\tau)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) $a$ spans the kernel of $(M-\mu I)\in K^{k\times k}$. By Cramer's rule its coordinates are ratios of
+$(k-1)$-minors over $K$ to a nonzero principal $(k-1)$-minor. Arithmetic in $K$ costs
+$\poly(d,\beta(\mu))$ bits (standard fact (S3)), and the minor bounds follow from Hadamard's inequality
+together with $\beta(M)$ and $\beta(\mu)$; hence the coordinates are elements of $K$ with the stated bit
+length. Clearing denominators and dividing by the common divisor gives a primitive vector.
+
+(2) The four spaces are respectively a kernel, an image, a sum and a quotient of matrices over $K$:
+$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ is the intersection of two linear conditions;
+$U_v^\perp=\{x:\langle x,v\rangle=\langle x,Av\rangle=0\}$; $D_v$ is the common kernel of two functionals
+on $K_0$; and $\mathcal{Q}_v/\overline{V}_{0,v}$ is a complementary basis of a quotient. All four involve
+matrices of size at most $n$, the same fraction-free elimination applies, and the intermediate
+quantities are minors, so the bit length is as stated.
+
+(3) Each arithmetic operation in $K$ costs $\poly(d,\beta)$ bits, the arithmetic count of the elimination
+is polynomial in $n$, and $d\le n$.
+\end{proof}
+
+\begin{remark}[The computation must be carried out over $K$]\label{appB:rem:mustK}
+When $\mu\notin\mathbb{Q}$, $E_\mu$ is a line over $K$ and not a one-dimensional space over
+$\mathbb{Q}$: its ``trace'' over $\mathbb{Q}$ is the direct sum of $d$ conjugate lines, of dimension $d$.
+Computing the kernel over $\mathbb{Q}$ would incorrectly split one direction into $d$ conjugate
+directions, changing the subsequent fibre construction and the pencil. Direction enumeration and fibre
+construction must therefore take place in the same field $K$ that contains $\mu$.
+\end{remark}
+
+\begin{remark}[Inner products and norms]\label{appB:rem:inner}
+These spaces live in $\mathbb{R}^n$, and orthogonal complements and projections are taken with respect to
+the standard Euclidean inner product. The vector $v$ is defined over $K$, and the values
+$\langle\cdot,\cdot\rangle$ lie in $K$ (since $A$, $C$ and $L_0$ are rational and $\mu$ is a root of
+$\chi_M$); hence the equations defining $D_v$ and $U_v^\perp$ have coefficients in $K$, and no field
+extension is required.
+\end{remark}
+
+\paragraph{Cost of arithmetic in $K$, explicitly} Let $K=\mathbb{Q}[\mu]/(f)$, where $f$ is the minimal
+polynomial of $\mu$, of degree $d\le n$ and coefficient bit length
+$\beta(f)\le\beta(\chi_M)$. Represent elements by coordinates $(c_0,\dots,c_{d-1})$ with $c_i$ rational of
+bit length at most $\beta_K'$. Then:
+\begin{itemize}
+\item addition: $d$ additions in the base field, cost $O(d\beta_K')$;
+\item multiplication: $d^{2}$ multiplications in the base field (cost $O(d^{2}\beta_K'^{2})$), followed
+by reduction of the result of degree $2d-2$ modulo $f$ (division of polynomials of degree $d$, cost
+$O(d^{2}\beta_K'^{2})$);
+\item inversion: extended Euclidean algorithm, cost $O(d^{2}\beta_K'^{2})$.
+\end{itemize}
+All three are $\poly(d,\beta_K')$ bits, in agreement with
+Lemma~\ref{appB:lem:bases}(3). The key point is that none of these costs grows with the distance between
+$\mu$ and the rationals: arithmetic in $K$ is exact algebraic computation, and $\mu$ never has to be
+turned into a number.
+
+\subsection{Size of the charts}\label{appB:sub:chart}
+
+Fix a real eigenvalue $\mu$, a direction $[v]\in\mathbb{P}(E_\mu^0)$ and the fibre
+\[
+\Gr\bigl(m,\ \mathcal{Q}_v/\overline{V}_{0,v}\bigr),\qquad m=s-\delta .
+\]
+Write $\widetilde r:=r(v)-\delta$ for the rank of the quotient bundle, where $r(v)=\rho$ for eigen
+directions and $r(v)=\rho-1$ for non-eigen directions, and $\delta=\dim V_0-\dim(V_0\cap K_0)$.
+
+\begin{lem}[Size of the charts]\label{appB:lem:chart}
+\begin{enumerate}
+\item \emph{Number of parameters:} $d_{\mathrm{chart}}=m(\widetilde r-m)\le\widetilde r^{2}/4\le p^{2}$.
+\item \emph{Degrees:} a chart row $\mathrm{comp}_i+\sum_{j}X_{ij}\mathrm{comp}_{m+j}$ is affine in $X$;
+the pencil $\lambda H-H_A$ is linear in $\lambda$; hence an $\omega\times\omega$ maximal minor has degree
+at most $\omega$ in each of $X$ and $\lambda$.
+\item \emph{Number of minors:} $\binom{q}{\omega}\binom{k}{\omega}=k\binom{q}{s}$, and
+\[
+k\binom{q}{s}\le n\sum_{j=0}^{2p+1}\binom{n}{j}=n^{O(p)} .
+\]
+\item \emph{Number of charts:} the standard chart cover of $\Gr(m,\widetilde r)$ has
+$\binom{\widetilde r}{m}\le2^{\widetilde r}\le2^{2p}$ elements.
+\item \emph{Number of pieces:} there are at most $k\le n$ real eigenvalues, each contributing at most one
+direction (geometric simplicity), so the total number of charts is at most $n\cdot2^{2p}$.
+\item \emph{Dense size:} each minor is a polynomial in $\lambda$ of degree $\le\omega$ and in $X$ of
+degree $\le\omega$ with $d_{\mathrm{chart}}$ variables, whose dense size is
+\[
+D_{\mathrm{minor}}=\omega\binom{d_{\mathrm{chart}}+\omega}{d_{\mathrm{chart}}}
+\le n\binom{n+p^{2}}{p^{2}}=n^{O(p^{2})}.
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) $\widetilde r\le r(v)\le\rho\le2p$, and $x\mapsto x(\widetilde r-x)$ is maximal at
+$x=\widetilde r/2$, so $d_{\mathrm{chart}}\le\widetilde r^{2}/4\le p^{2}$.
+
+(3) Since $\omega=k-1$, $\binom{k}{\omega}=k$; the nonemptiness condition $s\le r(v)\le\rho\le2p$ gives
+$\binom{q}{s}\le\sum_{j\le2p}\binom{n}{j}$, and multiplying by $k\le n$ yields the claim.
+
+(4) $\binom{\widetilde r}{m}\le\sum_{j}\binom{\widetilde r}{j}=2^{\widetilde r}$.
+
+(6) Expand: $\binom{d+\omega}{d}\le(e(d+\omega)/d)^{d}$ with $d\le p^{2}$ a constant ($p$ being fixed)
+and $\omega\le n$; hence $D_{\mathrm{minor}}\le n\cdot(\text{const})^{p^{2}}\cdot n^{p^{2}}=n^{O(p^{2})}$.
+\end{proof}
+
+\begin{remark}[$D$ is polynomial once $p$ is fixed]\label{appB:rem:poly}
+The exponent of $n^{O(p^{2})}$ involves $p^{2}$, but $p$ is fixed, so $D$ is a polynomial in $n$. This is
+the precise meaning of ``fixed $p$''; if $p$ grew with $n$, $D$ would no longer be polynomial.
+\end{remark}
+
+\subsection{Bit length of the resultants}\label{appB:sub:res}
+The resultant criterion of the decision section uses the resultant of a pair of $\lambda$-polynomials of
+degree $\omega$ as a \emph{sufficient} condition for a chart being generically good. Its bit length is
+also $\poly(n,\tau)$: the resultant is the determinant of a Sylvester matrix of order $2\omega$, whose
+entries are polynomials in $X$ (degree $\le\omega$, coefficient height $\le\beta$); by Hadamard's
+inequality,
+\[
+\beta(\operatorname{Res})\le2\omega\bigl(\tfrac12\log_2(2\omega)+\beta_{\min}\bigr),
+\]
+where $\beta_{\min}$ is the bit length of the entries of the Sylvester matrix, viewed as coefficients of
+polynomials in $X$. Hence verifying ``some resultant is not identically zero'' costs the same order as
+item (6) above. Note that the resultant criterion is only \emph{sufficient}: its failure is not a
+certificate that the chart is entirely bad (see the counterexample of the decision section).
+
+\subsection{Summary and dependencies}\label{appB:sub:summary}
+
+\begin{table*}[t]
+\centering
+\caption{Bounds proved in this appendix.}
+\label{appB:tab:bounds}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Item & Quantity & Bound & Basis \\
+\midrule
+Lem.~\ref{appB:lem:norm} & $\beta(N)$ & $2\bigl(\tfrac{\rho}{2}\log_2\rho+\rho\beta_W\bigr)$ & Bareiss + Hadamard \\
+Lem.~\ref{appB:lem:comp} & $\beta(M)$ & $\poly(n,\tau)$ (Cor.~\ref{appB:cor:comp}) & adjugate + $\det\ge1$ \\
+Lem.~\ref{appB:lem:charpoly} & $\beta(\chi_M)$ & $\poly(n,\tau)$ & sum of principal minors \\
+Lem.~\ref{appB:lem:root} & $h(\mu)$, $[K:\mathbb{Q}]$ & $\le\beta(\chi_M)+O(\log k)$, $\le n$ & Cauchy bound \\
+Lem.~\ref{appB:lem:bases} & $\beta(\text{eigenvector and bases})$ & $\poly(n,\tau)$ & Cramer + (S3) \\
+Lem.~\ref{appB:lem:chart} & $d_{\mathrm{chart}}$, minors, charts, $D$ & $\le p^{2}$, $n^{O(p)}$, $\le2^{2p}$,
+$n^{O(p^{2})}$ & combinatorial counting \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Standard facts (quoted, not proved here)}
+\begin{itemize}
+\item[(S1)] Factorization of integer polynomials (LLL type), $\poly(N,\beta)$ bits \cite{vzgg03}.
+\item[(S2)] Real root isolation, $\poly(N,\beta)$ bits \cite{bpr06}.
+\item[(S3)] Arithmetic in an algebraic number field $K=\mathbb{Q}[\mu]/(f)$: addition, subtraction,
+multiplication and inversion cost $\poly(d,h)$ bits, and the zero test is exact \cite{lan02,vzgg03}.
+\item[(S4)] Subresultants: they yield the primitive part of the gcd over the fraction field, the
+intermediate quantities being determinants of Sylvester submatrices whose bit length is polynomially
+controlled by the input degrees and heights \cite{vzgg03}.
+\end{itemize}
+
+\paragraph{What this appendix proves itself}
+\begin{itemize}
+\item the explicit bit lengths of denominator clearing and of Bareiss elimination
+(Section~\ref{appB:sub:norm});
+\item $\det(N^{\mathsf T}N)\ge1$ and its control of numerator and denominator of the inverse
+(Section~\ref{appB:sub:comp});
+\item explicit bounds for the coefficients of $\chi_M$ and for the root heights
+(Section~\ref{appB:sub:charpoly});
+\item bit lengths of eigenvectors and fibre bases over $K$ (Section~\ref{appB:sub:eigvec});
+\item counting of chart sizes and of the dense size $D$ (Section~\ref{appB:sub:chart}).
+\end{itemize}
+
+\paragraph{What is not asserted} This appendix gives neither optimal constants nor an optimal bit
+complexity for arithmetic in $K$; neither affects the shape of the theorem of Section~\ref{sec5}.
+
+\paragraph{Correspondence with Section~\ref{sec5}}
+
+\begin{table*}[t]
+\centering
+\caption{Which items of this appendix support which lemma of Section~\ref{sec5}.}
+\label{appB:tab:corresp}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Section~\ref{sec5} & Items of this appendix \\
+\midrule
+Lem.~\ref{sec5:lem:height} (compression height) & Lem.~\ref{appB:lem:norm}, Lem.~\ref{appB:lem:comp},
+Cor.~\ref{appB:cor:comp} \\
+Lem.~\ref{sec5:lem:charpoly} (characteristic polynomial) & Lem.~\ref{appB:lem:charpoly} \\
+Lem.~\ref{sec5:lem:roots} (root height and degree) & Lem.~\ref{appB:lem:root}, Cor.~\ref{appB:cor:root},
+Rem.~\ref{appB:rem:inner} \\
+Lem.~\ref{sec5:lem:eigvec} (eigenvectors and fibre bases) & Lem.~\ref{appB:lem:bases},
+Rem.~\ref{appB:rem:mustK}, Rem.~\ref{appB:rem:inner} \\
+Lem.~\ref{sec5:lem:chart} (chart size) & Lem.~\ref{appB:lem:chart}, Rem.~\ref{appB:rem:poly} \\
+Lems.~\ref{sec5:lem:subres} and~\ref{sec5:lem:multigcd} (subresultants) & Section~\ref{sec5:sub:subres}
+(standard fact (S4)); Section~\ref{appB:sub:res} supplies the resultant bit length \\
+Thm.~\ref{sec5:thm:poly} & all of the above \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{How the bounds depend on each other} The bounds are established layer by layer, each using
+the previous one:
+\begin{align*}
+&\beta(\widehat W)\ \longrightarrow\ \beta(N)\ \longrightarrow\
+\beta(N^{\mathsf T}N),\ \beta(N^{\mathsf T}AN)\\
+&\qquad\longrightarrow\ \beta(M)\ \longrightarrow\ \beta(\chi_M)\\
+&\qquad\longrightarrow\ h(\mu),\ [K:\mathbb{Q}]\ \longrightarrow\
+\beta(\text{eigenvector and bases}).
+\end{align*}
+Every layer depends only on the previous one and on the input parameters $(n,p,\tau)$; there is no
+circularity. This is what makes the appendix independently checkable.

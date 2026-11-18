@@ -1,0 +1,130 @@
+\section{Complete data and exact certificates}
+\label{appA}\label{app:data}
+
+This appendix collects the complete input and the exact certificates for the counterexample of the
+final section, so that it can be reproduced independently. All arithmetic is over the rationals, with
+no rounding.
+
+\subsection{Input}
+\label{appA:input}
+
+Take $n=8$, $p=2$, $q=4$ rows, and $L_0$ empty ($r_0=0$). The output matrix is
+\begin{equation}
+\label{appA:eq:C}
+C=\begin{bmatrix}1&0&0&0&0&0&0&0\\0&1&0&0&0&0&0&0\end{bmatrix},
+\end{equation}
+and the state matrix is
+\begin{equation}
+\label{appA:eq:A}
+A=\begin{bmatrix}
+0&0&1&0&0&0&0&0\\
+0&0&0&1&0&0&0&0\\
+1&-2&1&0&-1&1&1&-1\\
+-1&2&1&0&2&-2&-1&2\\
+0&0&0&0&1&0&0&0\\
+0&0&0&0&0&1&0&0\\
+0&0&0&0&0&0&2&0\\
+0&0&0&0&0&0&0&3
+\end{bmatrix}.
+\end{equation}
+
+\subsection{Derived quantities}
+\label{appA:derived}
+
+For the data of \eqref{appA:eq:C}--\eqref{appA:eq:A},
+\begin{equation}
+\label{appA:eq:rank}
+\rank\begin{bmatrix}C\\ CA\end{bmatrix}=4,\qquad k=4,\qquad \rho=4,\qquad \omega=3,
+\end{equation}
+and a basis of $K_0$ together with the compression are
+\begin{gather}
+\label{appA:eq:N}
+N=\begin{bmatrix}
+0&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\\
+1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1
+\end{bmatrix},\\
+M=(N^{\mathsf T}N)^{-1}N^{\mathsf T}AN=\operatorname{diag}(1,1,2,3).
+\end{gather}
+The characteristic polynomial and the complementary block are
+\begin{gather}
+\label{appA:eq:chi}
+\chi_M(t)=(t-3)(t-2)(t-1)^2,\\
+A_{21}=\begin{bmatrix}
+0&0&0&0\\0&0&0&0\\-1&1&1&-1\\2&-2&-1&2\\
+0&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&0
+\end{bmatrix}.
+\end{gather}
+Two rows of $A_{21}$ are nonzero; this is precisely the map that distinguishes eigen directions from
+non-eigen directions in the parameterization.
+
+\subsection{Directions and fibres}
+\label{appA:directions}
+
+The eigenspace of $\mu=1$ is $E_1=\operatorname{span}\{e_1,e_2\}\subseteq\mathbb R^4$ in $K_0$
+coordinates, so $\mathbb P(E_1)\cong\mathbb P^1$. For a direction $v=N(c_1,c_2,0,0)$ we have:
+
+\begin{itemize}
+\item $A_{21}(c_1,c_2,0,0)^{\mathsf T}=0$ if and only if $c_1=c_2$ (by the first two columns of
+$A_{21}$); hence $(1,1)$ is an \emph{eigen} direction and the remaining directions are \emph{non-eigen};
+\item the fibre of an eigen direction is $\Gr(1,\rho)=\mathbb P^3$, since $s=1$ and $\delta=0$; the
+fibre of a non-eigen direction is $\Gr(1,\rho-1)=\mathbb P^2$.
+\end{itemize}
+
+\subsection{The six directions}
+\label{appA:six}
+
+\begin{table}[t]
+\centering
+\caption{Generic gcd degree and verdict for six directions in the two-dimensional eigenspace $E_1$.}
+\label{appA:tab:dirs}
+\small
+\begin{tabular}{@{}c c c l@{}}
+\toprule
+Direction $(c_1,c_2)$ & Type & $\deg_\lambda\gcd$ & Verdict \\
+\midrule
+$(1,0)$ & non-eigen & 2 & entirely bad \\
+$(0,1)$ & non-eigen & 2 & entirely bad \\
+$(1,1)$ & \textbf{eigen} & \textbf{0} & \textbf{generically good} \\
+$(1,2)$ & non-eigen & 2 & entirely bad \\
+$(2,-1)$ & non-eigen & 2 & entirely bad \\
+$(3,1)$ & non-eigen & 2 & entirely bad \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Certificates}
+\label{appA:certificates}
+
+\emph{Bad directions.} Take $(1,0)$ as an example. Let $g(x,\lambda)$ be the common factor computed
+over the function field, of $\lambda$-degree $2$. The certificate is
+\begin{equation}
+\label{appA:eq:certbad}
+g\mid m_I(x,\lambda)\qquad\text{for every maximal minor }m_I,
+\end{equation}
+verified one by one over the rational function field $\mathbb Q(x)[\lambda]$ (the remainder of the
+division is zero). The same holds for the other bad directions: $(1,2)$, $(2,-1)$ and $(3,1)$ each
+have $4$ nonzero maximal minors, while $(1,0)$ and $(0,1)$ each have $2$.
+
+\emph{The good direction.} For $(1,1)$ the fibre is $\mathbb P^3$ and the parameter point
+$x_0=(1,2,3,4)$ satisfies
+\begin{equation}
+\label{appA:eq:certgood}
+\gcd_I\, m_I(x_0,\lambda)=1 .
+\end{equation}
+Hence that point is feasible; by the density of real points and the openness of the good set
+(Proposition~\ref{sec4:prop:realpoints}) the whole fibre is generically good.
+
+\subsection{Reproduction}
+\label{appA:reproduction}
+
+\begin{enumerate}
+\item Compute a basis $N$ of $K_0$ and the compression $M$ from $A$ and $C$ by rational elimination.
+\item Factor $\chi_M$ and take the eigenspace of $\mu=1$.
+\item For every direction $c$: build $D_v$ and $\mathcal Q_v$, choose a chart of the fibre, and compute
+the maximal minors of the pencil $P(\lambda)=\lambda H-H_A$.
+\item Compute the gcd over $\mathbb Q(x)[\lambda]$ by a fraction-free subresultant algorithm; this
+reproduces Table~\ref{appA:tab:dirs}.
+\item For the good direction, substitute $x=x_0$ and verify \eqref{appA:eq:certgood}.
+\end{enumerate}
+Every step uses rational arithmetic only; the matrices above agree entry by entry with the table of the
+final section.

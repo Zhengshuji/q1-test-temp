@@ -1,0 +1,288 @@
+\section{Subresultants and multi-polynomial gcd complexity}\label{app:subresultant}
+
+This appendix supplies the details behind the gcd lemmas of Section~\ref{sec:complexity}: why
+performing the Euclidean algorithm directly over $K(X)[\lambda]$ does not give a polynomial-time
+algorithm, why the subresultant chain is fraction-free, and why the multi-polynomial case still costs
+only a polynomial amount. The notation agrees with that of the rest of the paper: $K$ is a number field
+($K=\mathbb{Q}(\mu)$), $X=(X_1,\dots,X_d)$ are the chart parameters,
+$m_1,\dots,m_\ell\in K[X][\lambda]$ are the maximal minors, $\deg_\lambda\le\omega$, the
+$X$-degree is at most $\omega$, and $\beta$ denotes a bound on the coefficient bit length.
+
+The appendix is concerned only with \emph{how the gcd is computed and what it costs}. It deliberately
+does not address the question of why a positive degree of that gcd certifies that an entire chart is
+bad; that is the content of the full-rank leading-coefficient lemma of Section~\ref{sec:decision}. The
+division of labour between the two is recalled only at the end of the appendix.
+
+\subsection{Why naive Euclid fails}\label{appC:sub:naive}
+
+Carrying out division with remainder directly in $K[X][\lambda]$ is the wrong procedure: the
+quotients live in $K(X)[\lambda]$, so from the second step onwards the objects being divided are
+rational functions rather than polynomials. Every step multiplies the leading coefficient of the
+divisor into the denominator, and the next step takes the reciprocal of that coefficient again; the
+degree of the denominator can therefore \emph{double at every step}.
+
+\subsubsection{A concrete example}
+
+Take $K=\mathbb{Q}$ and a single parameter $X$, and let
+\begin{equation}\label{appC:eq:fg}
+f=\lambda^{3}+X,\qquad g=\lambda^{2}+X\lambda+1 .
+\end{equation}
+The two polynomials are coprime over $\mathbb{Q}(X)[\lambda]$ (see below); we nevertheless run the
+Euclidean algorithm to the end.
+
+\textbf{First step.} Since $\deg f=3>\deg g=2$, the leading term of the quotient is
+$\lambda^{3}/\lambda^{2}=\lambda$, and hence
+\begin{equation}\label{appC:eq:r1}
+\begin{aligned}
+q_1&=\lambda-X,\\
+r_1&=f-q_1g=\lambda^{3}+X-(\lambda-X)(\lambda^{2}+X\lambda+1)\\
+   &=(X^{2}-1)\lambda+2X .
+\end{aligned}
+\end{equation}
+No denominator occurs at this step: $r_1\in\mathbb{Q}[X][\lambda]$.
+
+\textbf{Second step.} Divide $g$ (of $\lambda$-degree $2$) by $r_1$ (of $\lambda$-degree $1$). The
+leading term of the quotient is
+\begin{equation}\label{appC:eq:q2lead}
+\frac{\lambda^{2}}{(X^{2}-1)\lambda}=\frac{\lambda}{X^{2}-1},
+\end{equation}
+which is already a \emph{rational function}. Dividing the whole of $g$ gives
+\begin{equation}\label{appC:eq:r2}
+\begin{aligned}
+q_2&=\frac{\lambda}{X^{2}-1}+\frac{X^{3}-3X}{(X^{2}-1)^{2}},\\
+r_2&=g-q_2r_1=\frac{-X^{4}+4X^{2}+1}{(X^{2}-1)^{2}} .
+\end{aligned}
+\end{equation}
+Since $r_2$ is a nonzero constant as far as $\lambda$ is concerned, $\gcd(f,g)=1$.
+
+Two facts deserve attention. First, the denominator jumps from \emph{none} at the first step to
+$(X^{2}-1)^{2}$, of degree $4$, at the second: it appears within a single step. Second, the numerator
+$-X^{4}+4X^{2}+1$ is exactly the resultant $\operatorname{Res}_\lambda(f,g)$; this is no accident, as
+the subresultant chain discussed below shows.
+
+\subsubsection{The growth mechanism}
+
+The two steps are summarized in Table~\ref{appC:tab:euclid}.
+
+\begin{table*}[t]
+\centering
+\caption{The Euclidean chain of \eqref{appC:eq:fg}. The denominator degree grows from $0$ to $4$ in
+one step; the numerator of the last remainder is the resultant.}
+\label{appC:tab:euclid}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Step & Quotient & Remainder & Denominator degree\\
+\midrule
+$1$ & $\lambda-X$ & $(X^{2}-1)\lambda+2X$ & $0$\\
+$2$ & $\dfrac{\lambda}{X^{2}-1}+\dfrac{X^{3}-3X}{(X^{2}-1)^{2}}$ &
+      $\dfrac{-X^{4}+4X^{2}+1}{(X^{2}-1)^{2}}$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The quotient at step $i$ contains the factor $1/\operatorname{lc}_\lambda(r_{i-1})$, and
+$\operatorname{lc}_\lambda(r_{i-1})$ is itself a rational function left over from the previous step.
+The degrees of the denominators therefore accumulate multiplicatively: if every leading coefficient
+carries a denominator, after $\omega$ steps the denominator degree can reach the order of
+$2^{\Omega(\omega)}$. Since $\omega\le n$, this is already exponential in the input size and
+\emph{not} a polynomial bound.
+
+A second, even smaller example illustrates the same point: for $f=\lambda^{2}+1$ and
+$g=X\lambda^{2}+X\lambda+1$, the first remainder is already $-\lambda+(X-1)/X$, with denominator $X$,
+and the second step produces the constant $(2X^{2}-2X+1)/X$, whose numerator is again the resultant.
+
+We conclude that running the Euclidean algorithm directly over $K(X)[\lambda]$ cannot bound the
+coefficient size by $\poly(n,\tau)$, even when $d$ and $\omega$ are fixed. The complexity theorem of
+Section~\ref{sec:complexity} cannot be based on it.
+
+\subsection{The subresultant chain}\label{appC:sub:chain}
+
+The correct tool is the \emph{subresultant}. All of its advantages derive from one fact: a subresultant
+is a \emph{determinant}, and determinants are computed inside the polynomial ring, so no denominators
+are created.
+
+\subsubsection{Definition}
+
+Let $f,g\in K[X][\lambda]$ with $\deg_\lambda f=m$, $\deg_\lambda g=n$, $m,n\ge1$, and write the
+coefficients in descending powers of $\lambda$:
+$f=\sum_{i=0}^{m}f_i\lambda^{m-i}$ and $g=\sum_{i=0}^{n}g_i\lambda^{n-i}$, with $f_i,g_j\in K[X]$.
+
+The \textbf{Sylvester matrix} $\operatorname{Syl}(f,g)$ is the $(m+n)\times(m+n)$ matrix whose first
+$n$ rows are the coefficient vector of $f$ shifted right by $0,1,\dots,n-1$ positions (with zeros
+inserted on the left), and whose last $m$ rows are the coefficient vector of $g$ shifted right by
+$0,1,\dots,m-1$ positions. Its determinant is the \textbf{resultant} $\operatorname{Res}(f,g)$.
+
+For $0\le j<\min(m,n)$, the \textbf{$j$-th subresultant} $S_j$ is the determinant of the
+$(m+n-2j)\times(m+n-2j)$ submatrix of $\operatorname{Syl}(f,g)$ obtained by deleting
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item the last $j$ rows of the $f$ block,
+\item the last $j$ rows of the $g$ block,
+\item the last $2j$ columns.
+\end{itemize}
+In particular $S_0=\operatorname{Res}(f,g)$.
+
+\subsubsection{Three properties}
+
+\textbf{Property 1 (fraction-free).} Every $S_j$ is an element of $K[X][\lambda]$: it is the
+determinant of a matrix with entries in $K[X]$. In particular $S_j$ is a \emph{polynomial} in $X$, not a
+rational function. This is the decisive advantage over the Euclidean algorithm.
+
+\textbf{Property 2 (degree).} $\deg_\lambda S_j\le j$.
+
+\textbf{Property 3 (degree of the gcd).} Let $j^{*}=\max\{j:\ S_j\neq0\}$. Then
+\begin{equation}\label{appC:eq:gcddeg}
+\deg_\lambda\gcd_{K(X)[\lambda]}(f,g)=j^{*}.
+\end{equation}
+Equivalently, $f$ and $g$ are coprime over $K(X)[\lambda]$ if and only if
+$S_0=\operatorname{Res}(f,g)\neq0$. When $j^{*}\ge1$, the $\lambda$-degree of $S_{j^{*}}$ is $j^{*}$
+and, inside $K(X)$, it differs from the gcd by a nonzero factor; that is, $S_{j^{*}}$ and the gcd
+differ by an element of $K[X]$. For the criterion of this paper, which only asks whether the degree is
+zero, the single quantity $\deg_\lambda$ suffices.
+
+\subsubsection{Size bounds}
+
+In the situation of this paper $m,n\le\omega$, so:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=1pt,topsep=2pt]
+\item the Sylvester matrix is at most $(2\omega)\times(2\omega)$;
+\item its entries are the $f_i,g_j$, that is, polynomials of $X$-degree at most $\omega$ and height at
+      most $\beta$;
+\item each $S_j$ is the determinant of a $(2\omega)\times(2\omega)$ matrix whose entries have
+      $X$-degree at most $\omega$, so by Hadamard's inequality
+\begin{equation}\label{appC:eq:sizebound}
+X\text{-degree}\le 2\omega\cdot\omega=2\omega^{2},
+\qquad
+\text{height}\le \poly(\omega,\beta),
+\end{equation}
+\item hence the dense size of $S_j$ is at most
+\begin{equation}\label{appC:eq:dense}
+D=\binom{d+2\omega^{2}}{d}=O(\omega^{2d}),
+\end{equation}
+which for fixed $d\le p^{2}$ is $n^{O(p^{2})}$. This is compatible with the bound $D=n^{O(p^{2})}$ used
+in the gcd lemma of Section~\ref{sec:complexity}, where the slightly looser $X$-degree bound $\omega$
+is used.
+\end{enumerate}
+
+\begin{remark}\label{appC:rem:single}
+The bound $2\omega^{2}$ in item~(3) concerns a \emph{single} subresultant. The chain only has to be
+computed up to the first vanishing entry, so its length is at most $\min(m,n)\le\omega$ and does not
+change the order of magnitude.
+\end{remark}
+
+\subsection{The multi-polynomial case}\label{appC:sub:multi}
+
+\begin{prop}[iteration]\label{appC:prop:iter}
+Let $m_1,\dots,m_\ell\in K[X][\lambda]$. Then
+\begin{equation}\label{appC:eq:iter}
+\gcd(m_1,\dots,m_\ell)=\gcd\bigl(\gcd(m_1,\dots,m_{\ell-1}),\,m_\ell\bigr),
+\end{equation}
+and iterating in the order of the indices, both arguments at every step satisfy the degree and height
+bounds established above.
+\end{prop}
+
+\begin{proof}
+The identity is the associativity of the gcd. For the degrees,
+$\deg_\lambda\gcd(m_1,\dots,m_{\ell-1})\le\deg_\lambda m_1\le\omega$, and the same argument applies to
+the $X$-degree and to the height.
+\end{proof}
+
+\begin{prop}[cost]\label{appC:prop:cost}
+Suppose that $\ell$ polynomials have $X$-degree at most $\omega$ and height at most $\beta$. Then the
+iterated algorithm computes their gcd within
+\begin{equation}\label{appC:eq:cost}
+\poly\bigl(\ell,\,D,\,\beta\bigr),\qquad D=\binom{d+2\omega^{2}}{d},
+\end{equation}
+and the test ``the degree is positive'' agrees with ``all $\ell$ polynomials have a nontrivial common
+factor''.
+\end{prop}
+
+\begin{proof}
+There are $\ell-1$ steps. Each step uses the subresultant chain described above, whose cost is
+controlled by the bounds established there; after each step neither the
+$X$-degree nor the height increases.
+\end{proof}
+
+\begin{remark}[why pairwise resultants do not suffice]\label{appC:rem:pairwise}
+Testing only pairwise resultants misses the situation in which every pair has a common factor but the
+whole family has none. Take
+\begin{equation}\label{appC:eq:three}
+f_1=\lambda(\lambda-1),\qquad f_2=\lambda(\lambda-2),\qquad f_3=(\lambda-1)(\lambda-2).
+\end{equation}
+Every pairwise resultant vanishes, since any two of them have a nontrivial common factor, yet
+$\gcd(f_1,f_2,f_3)=1$. A resultant is therefore only a \emph{one-sided} (sufficient) test: a nonzero
+resultant implies coprimality, while a vanishing one is inconclusive. The resultant criterion of
+Section~\ref{sec:decision} uses exactly this sufficient side.
+\end{remark}
+
+\subsection{Relation to the implementation}\label{appC:sub:impl}
+
+The complexity theorem of Section~\ref{sec:complexity} is counted for the subresultant chain described
+above, including its multi-polynomial version. The implementation used to produce the exact
+certificates of Appendix~\ref{app:data} follows a different route: it treats the coefficients as
+rational functions over $\mathbb{Q}(X)$ and performs division with remainder in $\mathbb{Q}(X)[\lambda]$.
+For instances of small size ($\omega\le3$, $d\le4$) this is feasible, and the denominators are
+normalized in the implementation, so the blow-up described above does not occur in
+practice.
+
+Both procedures compute the \emph{same object}, the gcd in $K(X)[\lambda]$, and the test ``is the
+degree zero'' is an invariant of that object, unaffected by removing the content. Hence the output of
+the implementation may serve as evidence of correctness, whereas the complexity count must be based on
+the subresultant algorithm described above. The gcd lemmas and the complexity theorem
+of Section~\ref{sec:complexity} use precisely the latter.
+
+\begin{remark}\label{appC:rem:implscale}
+Applying the implementation directly to large instances would make the cost grow as described above;
+this is a limitation of the implementation choice, not of the theorem.
+\end{remark}
+
+\subsection{Division of labour with the full-rank lemma}\label{appC:sub:fullrank}
+
+This appendix settles only how the gcd is computed and what it costs. One further step is needed to
+pass from the gcd to a decision: over a general family, a positive degree of the gcd over the function
+field does \emph{not} imply that every specialization has a common factor, since the common factor may
+degenerate to a nonzero constant --- for instance $m(X,\lambda)=X\lambda+1$ degenerates to the constant
+$1$ at $X=0$.
+
+What makes the step valid is the full-rank leading-coefficient lemma of Section~\ref{sec:decision}: on
+a chart, $\rank H\equiv\omega$, so at every point at least one maximal minor has $\lambda$-degree
+exactly $\omega$, and consequently the common factor, after its content has been removed, cannot
+degenerate to a nonzero constant anywhere. Hence
+\begin{equation}\label{appC:eq:implication}
+\begin{aligned}
+&\bigl(\text{gcd degree}>0\bigr)\ \wedge\ \bigl(\rank H\equiv\omega\bigr)\\
+&\qquad\Longrightarrow\ \text{every point of the chart is bad}.
+\end{aligned}
+\end{equation}
+The two matters --- \emph{computing the gcd} (this appendix) and \emph{using the gcd to judge an entire
+chart} (Section~\ref{sec:decision}) --- must be stated separately.
+
+\subsection{Status}\label{appC:sub:status}
+
+Table~\ref{appC:tab:status} records what is standard and what is derived here.
+
+\begin{table*}[t]
+\centering
+\caption{Status of the items of this appendix.}
+\label{appC:tab:status}
+\begin{tabular}{@{}l p{6.4cm} p{6.2cm}@{}}
+\toprule
+Item & Content & Status\\
+\midrule
+Naive Euclid & denominator growth of naive Euclid; explicit example & elementary derivation (here)\\
+Definition & Sylvester matrix and subresultants $S_j$ & standard \cite{vzgg03}\\
+Properties & fraction-free; $\deg\le j$; $\deg\gcd=\max\{j:S_j\neq0\}$ & standard \cite{vzgg03}\\
+Bounds & $(2\omega)\times(2\omega)$; $X$-degree $\le2\omega^{2}$; height $\poly$ & from Hadamard's inequality (here)\\
+Multi-polynomial & iteration and cost & elementary (here); one-sidedness of the resultant is standard\\
+Implementation & rational-function Euclid; the theorem counts subresultants & explanatory\\
+Full-rank lemma & the criterion needs the full-rank lemma & quoted from Section~\ref{sec:decision}\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{References.} The three properties of the subresultant chain are standard material of
+subresultant theory (Brown's subresultant PRS, and the chapter on subresultant chains in any textbook
+on computer algebra, e.g.\ \cite{vzgg03}). They are not reproved here; they are only rewritten in the
+notation of this paper, and supplemented with the size bounds needed here and with the
+multi-polynomial version.
+
+\textbf{What this appendix does not claim.} Explicit constants, an optimal bit-complexity constant, or
+the assertion that the subresultant chain is the optimal algorithm for this gcd: the paper only needs
+the existence of a fraction-free algorithm of polynomial cost.

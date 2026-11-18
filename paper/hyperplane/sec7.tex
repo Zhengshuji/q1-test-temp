@@ -1,0 +1,81 @@
+﻿\section{Relation to the compressed formulations}
+\label{sec:relation}
+
+The results of this paper build on the compressed formulations of the two companion manuscripts. This
+section separates what is inherited from what is new, in order to avoid restating known material.
+
+\subsection{Inherited from the companion manuscripts}
+\label{sec:relation:inherited}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{The compressed form itself.} Rewriting \eqref{eq:5a}--\eqref{eq:5b} as a rank condition on
+a $q\times k$ pencil by means of a basis of $K_0=\ker[C;CA]$ is the form introduced and used in
+\cite{companion1}. Lemma~\ref{lem:gcd} only restates it as a common-root condition, so that it matches
+the parameterization of Section~\ref{sec3}.
+\item \emph{The rank bookkeeping.} The quantities $\rho=\rank[C;CA]$, $k=n-\rho$, $\omega=\rank H$ and
+the identity $\omega=\dim(V\cap K_0)$ are established in \cite{companion1}. The symbol $c=k-\omega$ of
+this paper merely names their difference.
+\item \emph{The subspace formulation of feasibility.} In \cite{companion2} a feasible design is
+described through its compressed row-pair space $W$, together with the order bound
+$\omega+1\le\dim W\le 2\omega$. The duality proposition of Section~\ref{sec3} is exactly the
+dictionary between that description and the present one.
+\item \emph{Common-root testing as a spectral criterion.} The greatest-common-divisor test on maximal
+minors is the method of \cite{companion1}. It is used in Section~\ref{sec4}, where the missing
+part---its correctness on an entire chart---is supplied by the full-rank leading-coefficient lemma.
+\end{itemize}
+
+\subsection{New in this paper}
+\label{sec:relation:new}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{The direction theorem}: the admissible directions are exactly the real eigenvectors of the
+compression $M$; with prescribed rows they are the directions in $E_\mu^0$. The companion manuscripts
+contain only the beginning of a necessary condition; the equivalence, together with compatibility with
+the prescribed rows, is proved in Section~\ref{sec3}.
+\item \emph{The relative Grassmann parameterization}: the parameter space of the layer is a finite
+union of relative bundles with fibres $\Gr(s-\delta,\mathcal Q_v/\overline V_{0,v})$ and with explicit
+dimensions. The subspace formulation of \cite{companion2} does not contain this parameterization.
+\item \emph{Correctness of the exact decision on entire charts}: closedness, the finite-cover
+principle, the full-rank leading-coefficient lemma, and the density of real points. These are what turn
+common-root testing from a criterion that can be evaluated on a chart into an algorithm that decides
+the whole layer.
+\item \emph{Bit complexity for fixed $p$}: the polynomial bound on the geometrically simple subclass,
+Section~\ref{sec5}.
+\item \emph{The repeated-eigenspace counterexample}, Section~\ref{sec:counterexample}.
+\item \emph{The direction duality proposition} at the end of Section~\ref{sec3}, namely
+$[a]=\mathbb P(\Ann(U))$ and $U=a^\circ$, through which the subspace formulation and the present
+projective-direction formulation are translated into one another.
+\end{itemize}
+
+\subsection{Summary of the division}
+\label{sec:relation:table}
+
+\begin{table*}[t]
+  \centering
+  \caption{Inherited results and new contributions.}
+  \label{tab:relation}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Item & Source & Role in this paper \\
+    \midrule
+    Compressed pencil $H,H_A$, $\omega$, $\rho$, $k$ & \cite{companion1} & notation, starting point \\
+    \eqref{eq:5bp} $\Leftrightarrow$ no common root & \cite{companion1} & decision tool \\
+    Feasibility via $W$, $\omega+1\le\dim W\le2\omega$ & \cite{companion2} & other side of the duality \\
+    \midrule
+    Admissible directions $=$ compression eigenvectors & this paper & Section~\ref{sec3} \\
+    Prescribed-row-compatible space $E_\mu^0$ & this paper & Section~\ref{sec3} \\
+    Relative Grassmann parameterization and dimensions & this paper & Section~\ref{sec3} \\
+    Decision correct on entire charts & this paper & Section~\ref{sec4} \\
+    Fixed-$p$ bit complexity & this paper & Section~\ref{sec5} \\
+    Repeated-eigenspace counterexample & this paper & Section~\ref{sec:counterexample} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Relation to minimum order}
+\label{sec:relation:minorder}
+
+This paper does not compute the minimum order; it decides whether a \emph{given} layer is feasible.
+Computing the minimum order requires a search over the whole order spectrum and lies outside the scope
+of the paper. What is provided here is a complete description of the smallest non-trivial layer, an
+exact decision procedure on it, and a complexity statement on a subclass.

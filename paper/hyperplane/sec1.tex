@@ -1,0 +1,134 @@
+﻿\section{Introduction}
+\label{sec:intro}
+
+\subsection{The problem}
+\label{sec:intro:problem}
+
+Given $A\in\mathbb R^{n\times n}$, $C\in\mathbb R^{p\times n}$ and a prescribed block of functional
+rows $L_0\in\mathbb R^{r_0\times n}$, we ask for the least number of rows $q$ for which there exists
+$R\in\mathbb R^{(q-r_0)\times n}$ such that $\mathcal L=[L_0;R]$ has $q$ rows, has full row rank, and
+satisfies
+\begin{equation}
+  \label{eq:5a}
+  \rank\left[\begin{smallmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{smallmatrix}\right]
+  =\rank\left[\begin{smallmatrix}\mathcal L\\ CA\\ C\end{smallmatrix}\right],
+\end{equation}
+\begin{equation}
+  \label{eq:5b}
+  \rank\left[\begin{smallmatrix}\lambda\mathcal L-\mathcal LA\\ CA\\ C\end{smallmatrix}\right]
+  =\rank\left[\begin{smallmatrix}\mathcal L\\ CA\\ C\end{smallmatrix}\right]
+  \qquad\text{for all }\lambda\in\mathbb C .
+\end{equation}
+These are the feasibility conditions for a functional observer: condition \eqref{eq:5a} is structural,
+whereas \eqref{eq:5b} is spectral and is equivalent to the constant rank of a compressed pencil. This
+paper treats only the first layer of that problem.
+
+\subsection{Why the hyperplane layer}
+\label{sec:intro:layer}
+
+After compression, the question becomes: find a row space $V$ spanned by $q$ rows such that
+\begin{equation}
+  \label{eq:compressed}
+  \begin{aligned}
+    H&=LN,\qquad H_A=LAN,\\
+    \row H_A&\subseteq\row H,\qquad \rank(\lambda H-H_A)=\omega\quad\text{for all }\lambda,
+  \end{aligned}
+\end{equation}
+where $N$ is a basis of $K_0=\ker[C;CA]$, $k=\dim K_0$ and $\omega=\rank H$. Write the gap as
+\begin{equation}
+  \label{eq:layer}
+  c:=k-\omega,\qquad \omega=\dim(V\cap K_0).
+\end{equation}
+For $c=0$ no direction has to be retained. For $c\ge 1$ the kernel of $H$ is nonzero, so $V$ must lie
+in its orthogonal complement, and geometry begins to matter. The case $c=1$ is the smallest
+non-trivial one: the kernel of $H$ is a line, and $V$ is confined to a subspace of codimension two.
+This paper describes that layer completely.
+
+\subsection{Motivation: a tempting reduction that fails}
+\label{sec:intro:motivation}
+
+Once the compression $M=\pi_{K_0}A|_{K_0}$ has been computed, a natural idea is to select one
+eigenvector for each distinct real eigenvalue and to test these directions one at a time. Exact
+computation shows that this reduction fails: inside a single repeated eigenspace, some directions
+yield a feasible observer while others are infeasible everywhere. This is the content of
+Section~\ref{sec:counterexample}, and it is also the reason why the whole projective eigenspace, and
+not a single representative, has to be retained as a parameter.
+
+We stress that the example refutes only the reduction just described. It does not show that the
+repeated-eigenvalue case is hard, and it does not show that geometric simplicity is necessary for
+polynomial-time solvability.
+
+\subsection{Contributions}
+\label{sec:intro:contributions}
+
+The paper contains four groups of results.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item[\textbf{(A)}] \textbf{Structure: admissible directions are compression eigenvectors.} In the
+hyperplane layer, $v$ is admissible if and only if $Mv=\mu v$ for some real eigenvalue $\mu$; with
+prescribed rows the directions are further restricted to
+\[
+  E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN).
+\]
+This converts the continuous problem of choosing a row space into a two-step problem: first choose a
+direction, then choose a fibre over it.
+
+\item[\textbf{(B)}] \textbf{Parameterization and exact decision.} The parameter space of the layer is
+a finite union of \emph{relative Grassmann bundles} with fibres
+\[
+  \Gr\bigl(s-\delta,\ \mathcal Q_v/\overline V_{0,v}\bigr),
+\]
+whose dimensions are given explicitly. On this
+parameterization, feasibility of the layer is decided by exact algebraic computation, chart by chart:
+the bad locus is closed, and on an irreducible piece ``generically good'' is equivalent to the maximal
+minors having no common root over the function field; a full-rank leading-coefficient lemma converts a
+positive-degree function-field divisor into a certificate that an entire chart is bad.
+
+\item[\textbf{(C)}] \textbf{Bit complexity for fixed $p$.} For fixed $p$, and on inputs whose real
+spectrum is geometrically simple (every real eigenvalue has a one-dimensional eigenspace), the
+decision runs in time polynomial in the input bit length, with an exponent depending on $p^2$. This is
+a promise-class result: outside that subclass the paper makes no complexity assertion.
+
+\item[\textbf{(D)}] \textbf{A counterexample.} The instance of
+Section~\ref{sec:intro:motivation}, with complete data and exact certificates.
+\end{itemize}
+
+One further result connects the two viewpoints: in the hyperplane layer the projective direction and
+the common projection of the compressed-subspace formulation are dual to each other, namely
+$[a]=\mathbb P(\Ann(U))$ and $U=a^\circ$.
+
+\subsection{Three claims of different strength}
+\label{sec:intro:claims}
+
+The paper contains assertions of three different strengths, and they are labelled as such throughout.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=2pt]
+\item \emph{Exact decision for the whole layer} (Section~\ref{sec4}): for every input the
+answer returned is correct, but the cost is that of exact arithmetic; no polynomial-time bound is
+claimed.
+\item \emph{Polynomial time on the geometrically simple subclass}
+(Section~\ref{sec5}): a promise-class statement. Outside the subclass the procedure reports
+that the input is out of scope rather than reporting infeasibility.
+\item \emph{The counterexample} (Section~\ref{sec:counterexample}): it refutes the class of reductions
+described in Section~\ref{sec:intro:motivation} and nothing more.
+\end{enumerate}
+
+\subsection{Notation and conventions}
+\label{sec:intro:notation}
+
+The standard Euclidean inner product is used throughout, so restrictions to subspaces are
+nondegenerate and no additional hypothesis is required. Input matrices are rational, and the design
+matrix $\mathcal L$ has full row rank by definition. All remaining notation is collected in
+Section~\ref{sec:prelim}.
+
+\subsection{Organization}
+\label{sec:intro:organization}
+
+Section~\ref{sec:prelim} states the compressed formulation and the decision criterion;
+Section~\ref{sec3} develops the geometry and the parameterization of the layer;
+Section~\ref{sec4} gives the exact decision procedure;
+Section~\ref{sec5} gives the bit complexity;
+Section~\ref{sec:counterexample} gives the counterexample;
+Section~\ref{sec:relation} relates the results to the compressed formulations of the companion
+manuscripts; the appendices contain the complete data, the height estimates and the details of the
+subresultant computation.
