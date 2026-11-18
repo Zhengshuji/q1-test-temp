@@ -88,10 +88,10 @@ ORDER = [
     "sec2.tex",
     "sec3t.tex",
     "sec4u.tex",
-    "sec5s.tex",
+    "sec5v.tex",
     "sec6t.tex",
     "appAs.tex",
-    "appBCt.tex",
+    "appBCv.tex",
 ]
 
 

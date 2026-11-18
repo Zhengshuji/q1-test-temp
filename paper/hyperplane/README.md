@@ -2,19 +2,20 @@
 
 **标题**：*Functional-Observer Feasibility in the Hyperplane Layer*
 
-**成品**：`hyperplane_layer.tex`（自包含，2063 行）→ `hyperplane_layer.pdf`（**17 页**，IEEEtran 两栏）。
+**成品**：`hyperplane_layer.tex`（自包含，1822 行）→ PDF（**15 页**，IEEEtran 两栏）。
+（`hyperplane_layer.pdf` 若被查看器锁定，最新构建在 `hl_new.pdf`，关闭查看器后用 `Copy-Item hl_new.pdf hyperplane_layer.pdf -Force` 替换。）
 
 ## 结构
 
 ```
-I     Introduction（问题 / 贡献 / 三条主张的分层 / 与两篇姊妹稿的关系）
-II    Preliminaries and the compressed formulation
-III   Geometry and parameterization of the hyperplane layer
-IV    Exact algebraic decision procedure
-V     Fixed-p bit complexity
+I     Introduction（与姊妹稿划界 / 五条新结果 / 三条主张的分层）
+II    Preliminaries and the compressed formulation（判据引自姊妹稿）
+III   Geometry and parameterization（方向定理、E_μ^0、纤维、相对丛、对偶）
+IV    Exact algebraic decision procedure（继承工具 + 图卡 + 满秩引理 + 证书 + 算法）
+V     Fixed-p bit complexity（引理陈述在此，证明在附录）
 VI    A repeated-eigenspace counterexample
 A     Complete data and exact certificates
-B     Heights, subresultants, and the gcd cost
+B     Proofs of the height and subresultant bounds
 ```
 
 ## 构建
