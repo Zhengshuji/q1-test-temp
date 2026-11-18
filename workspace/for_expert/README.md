@@ -10,11 +10,15 @@
   另记六原语、四条结构性事实（含 $(5a)\Rightarrow\operatorname{rank}P\le\omega$ 自动）、四条撤回。五问。
 
 
-- **[105_hyperplane_prescribed_rows_and_complexity.md](105_hyperplane_prescribed_rows_and_complexity.md)** —— **待回复**。
+- ~~105_hyperplane_prescribed_rows_and_complexity.md~~ —— **已归档**（见 archive/）。
   **（1）报告 103 号审计后的修正**：带预设行的定理 1′（底 $E_\mu^0$、纤维 $\operatorname{Gr}(s-\delta,\mathcal Q_v/\overline V_{0,v})$、
   维数 $h_\mu^0-1$ / $d_\mu^0-1$、相对丛、全行秩引理）；图卡化判定（任意 $m$，双向，两套实现互相验证）；
   反例的完整证书；数域方向筛（并观察到"预设行会削掉整个特征空间"）；两处自我更正。
   **（2）请专家做两件事**：审核定理 1′（Q2），以及给出**位复杂度**的界（Q1：高度界与 gcd 的系数增长）。
+  **105 号回复的结论**：核心三步链被确认（"most valuable result"）；**$L_0$ 的秩是硬错误**（除非 $\operatorname{rank}L_0=r_0$，
+  否则达不到 $q$ 维；Route A/B）；**缺"满秩首项系数引理"**（$\operatorname{rank}H\equiv\omega$ ⟹ 每点某子式 $\lambda$-次数恰为 $\omega$
+  ⟹ generic gcd 正次数 ⟹ 每点都坏）；结式**充分非必要**；实现只到有理特征值 ⟹ 定理范围更窄。
+  落实见 [attempts/384](../augmentation_family/attempts/384_expert105_audit.md)。
   另问重复谱的分类（Q3）、与 Paper II 的对偶是否该立为定理（Q4）、一般的否定证书（Q5）。
 
 （103 已收到回复并归档；它是**超平面参数化**那条线，落实见 [attempts/377](../augmentation_family/attempts/377_expert103_audit.md)。
