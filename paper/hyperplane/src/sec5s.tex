@@ -1,0 +1,336 @@
+﻿\section{Fixed-\texorpdfstring{$p$}{p} bit complexity}\label{sec5}\label{sec:complexity}
+
+This section turns the geometry and the decision procedure into a \emph{bit complexity} statement: for
+fixed output dimension $p$ and \emph{geometrically simple real spectrum}, deciding feasibility in the
+hyperplane layer takes time polynomial in the bit size of the input. This is the only complexity result
+of the paper and the only one carrying a promise; its boundaries are spelled out in
+Section~\ref{sec5:sub:scope}. Throughout, $\tau$ denotes the binary encoding length of $(A,C,L_0)$
+together with $q$, and all arithmetic is exact.
+
+\subsection{Geometric simplicity of the real spectrum}\label{sec5:sub:gsimple}
+
+\begin{defn}[Geometrically simple real spectrum]\label{sec5:def:gsimple}
+Let $M=\pi_{K_0}A|_{K_0}$ be the compression. We say that $M$ has a \emph{geometrically simple real
+spectrum} if for every real eigenvalue $\mu$ of $M$,
+\[
+\dim\ker(M-\mu I)=1 .
+\]
+\end{defn}
+
+That is, each real eigenvalue contributes exactly \emph{one} projective direction. The condition is
+weaker than algebraic simplicity: an eigenvalue may have algebraic multiplicity $>1$ while its
+eigenspace remains one-dimensional (with a Jordan block), and it still contributes a single direction,
+the base $\mathbb{P}(E_\mu)$ being a point. Conversely, as soon as some real eigenvalue has
+$d_\mu=\dim E_\mu\ge2$, the base has dimension $d_\mu-1$ and the number of parameters grows with $n$;
+this is the point of failure examined in Section~\ref{sec5:sub:scope}.
+
+The prescribed rows enter as follows: the enumerable directions are not all of $E_\mu$ but the subspace
+$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$. Under geometric simplicity each real eigenvalue therefore
+corresponds to \emph{at most one} candidate direction, and an eigenvalue with $E_\mu^0=\{0\}$ is excluded
+outright; the algorithm enumerates directions in $E_\mu^0$, not all eigenvectors of $M$. These facts are
+immediate consequences of the prescribed-row compatibility lemma and of the parameterization theorem of
+Section~3.
+
+\subsection{Height of the compression}\label{sec5:sub:height}
+
+All subsequent estimates rest on the fact that the compressed matrix $M$ and the basis $N$ are not
+``large''.
+
+\begin{lem}[Height of the compression]\label{sec5:lem:height}
+Let the entries of the input have bit length at most $\tau$. Then there is an algorithm of bit
+complexity $\poly(n,\tau)$ that outputs a primitive integer basis $N$ of $K_0$ and the compression
+$M=(N^{\mathsf T}N)^{-1}N^{\mathsf T}AN$, and the entries of both $N$ and $M$ have bit length
+$\poly(n,\tau)$.
+\end{lem}
+
+\begin{proof}
+In four steps.
+
+\emph{(i) Clearing denominators.} Write each entry of $[C;CA]$ as a reduced fraction and multiply by
+the least common multiple of all denominators, obtaining an integer matrix $\widehat W$ whose entries
+have bit length at most $2\tau+\lceil\log n\rceil$.
+
+\emph{(ii) Fraction-free elimination.} Compute the kernel of $\widehat W$ by Bareiss (fraction-free)
+elimination. The intermediate quantities of Bareiss are minors of $\widehat W$, so by Hadamard's
+inequality every $k\times k$ minor satisfies
+\[
+|\det|\le\bigl(\sqrt{k}\,\|\widehat W\|_\infty\bigr)^{k},
+\]
+that is, $\log|\det|\le\tfrac{k}{2}\log k+k(2\tau+\log n)$. Hence each coordinate of the kernel basis is
+a minor (up to a common denominator) and has bit length $\poly(n,\tau)$.
+
+\emph{(iii) Primitive normalization.} For each column of the kernel basis, clear denominators and then
+divide by the greatest common divisor of the entries of that column; this yields primitive integer
+columns and cannot increase the bit length.
+
+\emph{(iv) Compression.} The entries of $N^{\mathsf T}N$ and $N^{\mathsf T}AN$ are quadratic forms in
+the entries of $N$, with bit length at most $2\poly(n,\tau)+\log n$. The entries of $M$ are ratios of
+cofactors of $\det(N^{\mathsf T}N)$ times $N^{\mathsf T}AN$; fraction-free elimination again produces
+minors as intermediate quantities, so the entries of $M$ have bit length $\poly(n,\tau)$.
+
+The arithmetic count of each step is polynomial in $n$ and every operation acts on integers of
+$\poly(n,\tau)$ bits, so the total bit complexity is $\poly(n,\tau)$.
+\end{proof}
+
+\subsection{Characteristic polynomial and eigenvalue heights}\label{sec5:sub:charpoly}
+
+\begin{lem}[Height of the characteristic polynomial]\label{sec5:lem:charpoly}
+Let $\chi_M(t)=\det(tI-M)$. After clearing denominators of its coefficients and taking the primitive
+part, the coefficients are integers of bit length $\poly(n,\tau)$, and $\chi_M$ can be computed in bit
+complexity $\poly(n,\tau)$.
+\end{lem}
+
+\begin{proof}
+The coefficient of $t^{k-i}$ is the sum of the principal $i\times i$ minors of $M$. By
+Lemma~\ref{sec5:lem:height} the entries of $M$ have bit length $\poly(n,\tau)$; each $i\times i$ minor
+is bounded by $(k^{1/2}2^{\poly(n,\tau)})^{k}$ via Hadamard's inequality; summing at most $\binom{k}{i}$
+terms adds at most $\log\binom{k}{i}\le k$ bits. Clearing denominators introduces only the product of
+the denominators of the entries of $M$, whose logarithm is again $\poly(n,\tau)$. The computation can be
+carried out by the Faddeev--LeVerrier method or by interpolation, with a polynomial arithmetic count.
+\end{proof}
+
+\begin{lem}[Height and degree of the roots]\label{sec5:lem:roots}
+Let $\mu$ be any complex root of $\chi_M$. Then
+\[
+[\mathbb{Q}(\mu):\mathbb{Q}]\le k\le n,\qquad h(\mu)\le\poly(n,\tau),
+\]
+where $h$ is the logarithmic absolute height. Moreover, the real roots of $\chi_M$ can be separated, and
+enclosed in rational intervals of any prescribed accuracy, in bit complexity $\poly(n,\tau)$.
+\end{lem}
+
+\begin{proof}
+The degree is at most $\deg\chi_M=k$. For the height: $\mu$ is a root of the integer polynomial $\chi_M$
+furnished by Lemma~\ref{sec5:lem:charpoly}, whose coefficients have bit length
+$\beta=\poly(n,\tau)$; the standard root-height bound gives
+\[
+h(\mu)\le\beta+\tfrac12\log(k+1)+\log 2,
+\]
+hence $h(\mu)=\poly(n,\tau)$. For real root isolation, the continued-fraction
+(Vincent--Collins--Akritas) and Descartes methods are of polynomial bit complexity for integer
+polynomials \cite{bpr06}; the output consists of pairwise disjoint rational intervals, each containing
+exactly one real root.
+\end{proof}
+
+\subsection{Eigenvectors and bases of the quotient bundles}\label{sec5:sub:eigvec}
+
+\begin{lem}[Heights of eigenvectors and fibre bases]\label{sec5:lem:eigvec}
+Assume Definition~\ref{sec5:def:gsimple}. Then for every real eigenvalue $\mu$:
+\begin{enumerate}
+\item $E_\mu$ has a primitive vector $a$ whose coordinates lie in $K=\mathbb{Q}(\mu)$ and have bit
+length $\poly(n,\tau)$;
+\item bases of $E_\mu^0$, of $U_v^\perp$, of $D_v=K_0\cap U_v^\perp$ and of the quotient
+$\mathcal{Q}_v/\overline{V}_{0,v}$ can be computed over the same number field $K$, with bit length
+$\poly(n,\tau)$;
+\item the total bit complexity of these computations is $\poly(n,\tau)\cdot\poly(\deg)$, where
+$\deg=[K:\mathbb{Q}]\le n$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) $a$ spans the kernel of $(M-\mu I)$; fraction-free elimination over $K$ gives the kernel vector with
+coordinates equal to ratios of $(k-1)$-minors (Cramer's rule), and by
+Lemmas~\ref{sec5:lem:height} and~\ref{sec5:lem:roots} the numerators and denominators have bit length
+$\poly(n,\tau)$; primitive normalization yields a primitive vector.
+
+(2) $E_\mu^0$ is the intersection of $E_\mu$ with two linear conditions; $U_v^\perp$ is the kernel of
+$\{x:\langle x,v\rangle=\langle x,Av\rangle=0\}$; $D_v$ is the common kernel of two linear functionals on
+$K_0$; and $\mathcal{Q}_v/\overline{V}_{0,v}$ is a complementary basis of a quotient. All four are
+kernels, images, sums or quotients of matrices over $K$ of size at most $n$; the same fraction-free
+elimination applies and the intermediate quantities are minors.
+
+(3) Each arithmetic operation in $K$ costs $\poly(\deg,\beta)$ bits, and the arithmetic count of the
+elimination is polynomial in $n$.
+\end{proof}
+
+\begin{remark}[The bases must be computed over $K$]\label{sec5:rem:sameK}
+These bases \emph{must} be computed over $K$ and not over $\mathbb{Q}$. When $\mu\notin\mathbb{Q}$,
+$E_\mu$ is a line over $K$ rather than over $\mathbb{Q}$; computing over $\mathbb{Q}$ would incorrectly
+decompose it into the direct sum of its conjugate components. The decision procedure therefore carries
+out both the direction enumeration and the fibre construction inside the same field $K$.
+\end{remark}
+
+\subsection{Size of the charts}\label{sec5:sub:chart}
+
+Fix a real eigenvalue $\mu$, a direction $[v]\in\mathbb{P}(E_\mu^0)$ and an affine chart of the fibre
+$\Gr(s-\delta,\mathcal{Q}_v/\overline{V}_{0,v})$, where $s=q-k+1$, $\delta=\dim V_0-\dim(V_0\cap K_0)$
+and $V_0=\row L_0$. Write
+\[
+\widetilde r:=r(v)-\delta=r(v)-\bigl(\dim V_0-\dim(V_0\cap K_0)\bigr)
+\]
+for the rank of the quotient bundle. A chart is then given by a symbolic
+$d_{\mathrm{chart}}\times(\widetilde r-d_{\mathrm{chart}})$ matrix $X$; here $\widetilde r$ has nothing to
+do with the free block $R$ of the design matrix, which no longer appears.
+
+\begin{lem}[Size of the charts]\label{sec5:lem:chart}
+In the above notation:
+\begin{enumerate}
+\item \emph{number of parameters:} $d_{\mathrm{chart}}=(s-\delta)(r(v)-s)\le p^{2}$;
+\item \emph{degrees:} every chart row is affine in $X$, and every maximal minor has degree $\le\omega$ in
+$X$ and degree $\le\omega$ in $\lambda$;
+\item \emph{number of minors:} $\binom{q}{\omega}\binom{k}{\omega}=k\binom{q}{s}=n^{O(p)}$ for fixed
+$p$;
+\item \emph{number of charts:} each fibre is covered by
+$\binom{\widetilde r}{s-\delta}=\binom{r(v)-\delta}{s-\delta}=O(1)^{p}$ charts;
+\item \emph{number of pieces:} there are at most $k\le n$ eigenvalues, each contributing at most one
+direction.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) $r(v)\in\{\rho,\rho-1\}$ and $\rho\le2p$; the map $m\mapsto m(\widetilde r-m)$ is maximal at
+$m=\widetilde r/2$, hence
+\[
+\begin{aligned}
+d_{\mathrm{chart}}&=(s-\delta)\bigl(\widetilde r-(s-\delta)\bigr)\\
+&\le\frac{\widetilde r^{2}}{4}\le\frac{(2p)^{2}}{4}=p^{2}.
+\end{aligned}
+\]
+
+(2) A chart row is $\mathrm{comp}_i+\sum_j X_{ij}\mathrm{comp}_{m+j}$, which is affine in $X$; the pencil
+$\lambda H-H_A$ is linear in $\lambda$; an $\omega\times\omega$ determinant therefore has degree at most
+$\omega$ in each of $X$ and $\lambda$.
+
+(3) A maximal minor is an ``$\omega$ rows by $\omega$ columns'' determinant, with $\binom{q}{\omega}$
+choices of rows and $\binom{k}{\omega}=k$ choices of columns; by $s\le r(v)\le\rho\le2p$,
+\[
+\binom{q}{s}\le\sum_{j\le2p}\binom{n}{j}=n^{O(p)},
+\]
+and multiplying by $k\le n$ preserves the order.
+
+(4) The standard chart cover of $\Gr(m,\widetilde r)$ has
+$\binom{\widetilde r}{m}\le\binom{\rho}{\lfloor\rho/2\rfloor}\le2^{\rho}\le2^{2p}$ elements.
+
+(5) The characteristic polynomial has degree $k$. This item (1) uses only the fibre dimension, not the
+full-rank leading-coefficient lemma of the decision section.
+\end{proof}
+
+\subsection{Fraction-free subresultants}\label{sec5:sub:subres}
+
+A chart is generically good exactly when the maximal minors $m_1,\dots,m_\ell$, viewed in
+$K[X][\lambda]$, have a gcd of degree zero over $K(X)[\lambda]$. Implementing this gcd by the Euclidean
+algorithm over $K(X)[\lambda]$ is \emph{not} an option: each step multiplies in a denominator, the
+degrees of numerator and denominator can double at every step, and after $\omega$ steps the growth is
+doubly exponential. The correct tool is the chain of \emph{subresultants}.
+
+\begin{lem}[Subresultant gcd]\label{sec5:lem:subres}
+Let $f,g\in K[X][\lambda]$ with $\deg_\lambda f,\deg_\lambda g\le\omega$, let $X$ have $d$ variables, and
+let the coefficients have height at most $\beta$ (a bit length; this is not the pencil matrix $H$). Then:
+\begin{enumerate}
+\item the primitive part (after taking the content with respect to $X$) of their gcd over
+$K(X)[\lambda]$ can be computed by the subresultant PRS;
+\item the computation is \emph{fraction-free}: every intermediate quantity is a minor of a Sylvester
+matrix, hence a polynomial in $X$, and the coefficient bit length is controlled by
+$\poly(\omega,\beta)$;
+\item the cost is $\poly(D,\beta)$, where
+\[
+D=\binom{d+2\omega^{2}}{d}=n^{O(p^{2})}
+\]
+is the dense size of the subresultants ($X$-degree bound $2\omega^2$ in $d$ variables); it also bounds
+the dense size of polynomials of $\lambda$-degree $\le\omega$ and $X$-degree $\le\omega$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+The subresultant $S_j$ is the determinant of a $(2\omega-j)\times(2\omega-j)$ Sylvester submatrix whose
+entries are the coefficients of $f$ and $g$ with respect to $\lambda$, i.e.\ polynomials in $X$ of degree
+at most $\omega$ and height at most $\beta$. The subresultant sequence satisfies
+\[
+S_{j+1}=\operatorname{prem}(S_{j-1},S_{j})
+\]
+up to sign and powers of the leading coefficient, where $\operatorname{prem}$ denotes the
+pseudo-remainder (multiplication by a power of the leading coefficient, which introduces no
+denominators). Every step is thus an operation inside the polynomial ring; at termination the last
+nonzero subresultant is the primitive part of the gcd up to a nonzero constant, which does not affect the
+test ``is the degree zero?''. For the bit length: each coefficient of such a determinant is a sum of at
+most $(2\omega)!$ terms, each a product of $\omega$ coefficients, giving a bound of order
+$\poly(\omega)\cdot\beta$. For the cost: each pseudo-remainder is a determinant-type computation of size
+$(2\omega)\times(2\omega)$ acting on dense objects of size $D$, and there are at most $\omega$ steps.
+\end{proof}
+
+\begin{lem}[Greatest common divisor of several polynomials]\label{sec5:lem:multigcd}
+Let $m_1,\dots,m_\ell\in K[X][\lambda]$ with $\ell=n^{O(p)}$, each of the degree and height of
+Lemma~\ref{sec5:lem:subres}. Then the gcd of the $\ell$ polynomials over $K(X)[\lambda]$ can be computed
+in $\poly(\ell,D,\beta)$, and the test ``its degree is positive'' agrees with the result of iterating the
+gcd.
+\end{lem}
+
+\begin{proof}
+Iterate $g_1=m_1$ and $g_{i+1}=\gcd(g_i,m_{i+1})$. At each step $\deg_\lambda g_{i+1}\le\deg_\lambda g_i$,
+so the degree is monotonically non-increasing and decreases genuinely at most $\omega$ times; the
+remaining steps return $g_i$ directly. Each step costs $\poly(D,\beta)$ by
+Lemma~\ref{sec5:lem:subres}, hence the total cost is $\poly(\ell,D,\beta)$.
+\end{proof}
+
+\subsection{Main theorem}\label{sec5:sub:main}
+
+\begin{thm}[Fixed $p$, geometrically simple spectrum]\label{sec5:thm:poly}
+Let $p$ be fixed. On inputs with geometrically simple real spectrum
+(Definition~\ref{sec5:def:gsimple}), deciding feasibility in the hyperplane layer ($c=1$) can be carried
+out in
+\[
+\poly(n,\tau)\qquad\text{(concretely }n^{O(p^{2})}\text{)}
+\]
+bit operations, using exact arithmetic throughout.
+\end{thm}
+
+\begin{proof}
+The algorithm and the cost of its steps are as follows.
+\begin{enumerate}
+\item \emph{Compression:} $\poly(n,\tau)$ by Lemma~\ref{sec5:lem:height}.
+\item \emph{Factorization and real roots:} factor $\chi_M$ into irreducible factors (fact (S1) below,
+$\poly(n,\tau)$); for each factor extract the real roots by real root isolation ((S2)), at cost
+$\poly(n,\tau)$. By Lemma~\ref{sec5:lem:roots} each real root $\mu$ satisfies $[K:\mathbb{Q}]\le n$ and
+$h(\mu)=\poly(n,\tau)$.
+\item \emph{Directions:} under geometric simplicity $E_\mu$ is one-dimensional and $E_\mu^0$ is a subspace
+of it, so each $\mu$ yields at most one candidate direction; obtaining the eigenvector and deciding
+membership in $E_\mu^0$ costs $\poly(n,\tau)$ by Lemma~\ref{sec5:lem:eigvec}.
+\item \emph{Fibres:} bases of $D_v$, $U_v^\perp$ and $\mathcal{Q}_v/\overline{V}_{0,v}$ are furnished by
+Lemma~\ref{sec5:lem:eigvec} at cost $\poly(n,\tau)$.
+\item \emph{Charts:} by Lemma~\ref{sec5:lem:chart} the number of parameters satisfies
+$d_{\mathrm{chart}}\le p^{2}$ (a constant, $p$ being fixed), the number of charts is $\le2^{2p}$, the
+number of minors is $n^{O(p)}$, and the degrees are $\le\omega\le n$.
+\item \emph{Decision:} on each chart compute the subresultant gcd
+(Lemmas~\ref{sec5:lem:subres} and~\ref{sec5:lem:multigcd}) at cost $\poly(D,\beta)$ with $D=n^{O(p^{2})}$
+and $\beta=\poly(n,\tau)$; since $p$ is fixed, $D$ is polynomial in $n$.
+\item \emph{Decision rule:} by the full-rank leading-coefficient lemma of the decision section,
+$\rank H\equiv\omega$ holds on every chart, so ``the gcd over $K(X)[\lambda]$ has degree zero'' is
+equivalent to ``every point of the chart is generically good''. Hence if some chart is generically good
+the layer is feasible, and if every chart is entirely bad it is infeasible.
+\end{enumerate}
+There are at most $k\cdot2^{2p}$ pieces, and each term is either $\poly(n,\tau)$ or $n^{O(p^{2})}$, so the
+total is $n^{O(p^{2})}$.
+\end{proof}
+
+\paragraph{Strength and boundaries} This is a \emph{promise-class} result, not a complexity
+classification of the general problem. The first step checks Definition~\ref{sec5:def:gsimple}; if some
+real eigenvalue has eigenspace dimension $\ge2$, the algorithm reports \emph{out of scope}, not
+\emph{infeasible}. The counterexample of the repeated-eigenspace section shows that the promise cannot be
+dropped freely, but it does \emph{not} show that the general case is hard; its complexity is open here.
+
+\subsection{Scope and limitations}\label{sec5:sub:scope}
+
+\paragraph{Repeated eigenvalues make the base dimension grow with $n$} If some real eigenvalue $\mu$ has
+$d_\mu=\dim E_\mu\ge2$, the base at $\mu$ has dimension $d_\mu-1$ and the number of chart parameters
+becomes $(d_\mu-1)+(s-\delta)(r(v)-s)$: the second term is still $\le p^{2}$ but the first grows with $n$,
+so the dense size $D$ becomes $n^{O(d_\mu+p^{2})}$, which is no longer polynomial for fixed $p$:
+\emph{the route of this section fails here}. Three failures must be kept apart: the geometry survives
+(the parameterization holds for arbitrary $d_\mu$), the exact decision survives (the chartwise
+computation is correct for arbitrary $d_\mu$), and only the \emph{complexity bound} fails.
+
+\paragraph{Other cases not covered} Layers with $c\ge2$ admit no corresponding direction--fibre
+decomposition and are outside the scope of this paper. The design matrix $\mathcal{L}$ is assumed to have
+full row rank, in accordance with the definition of the problem; this implies $\rank L_0=r_0$ as a
+necessary condition for feasibility, used as a zero-cost precondition. Real points cause no difficulty,
+each parameter chart being a rational real chart with Zariski-dense real points.
+
+\subsection{Standard facts used}\label{sec5:sub:facts}
+
+The results rest on four facts, quoted and not reproved: \emph{(S1)} factorization of integer polynomials
+into irreducibles in bit complexity $\poly(N,\beta)$ (LLL type) \cite{vzgg03}; \emph{(S2)} real root
+isolation into pairwise disjoint rational intervals at the same cost \cite{bpr06}; \emph{(S3)} arithmetic
+in an algebraic number field $K=\mathbb{Q}[\mu]/(f)$ of degree $d$ and height $h$ at cost
+$\poly(d,h)$ bits with an exact zero test \cite{lan02,vzgg03}; \emph{(S4)} the subresultant chain yields
+the primitive part of the gcd over the fraction field, every intermediate quantity being a Sylvester
+minor with polynomially controlled bit length \cite{vzgg03}. The dependence is only on the existence of
+polynomial-time algorithms, not on constants.
+

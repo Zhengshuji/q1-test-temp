@@ -1,0 +1,97 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{sec:intro:problem}
+
+Given $A\in\mathbb R^{n\times n}$, $C\in\mathbb R^{p\times n}$ and a prescribed block
+$L_0\in\mathbb R^{r_0\times n}$, the smallest order $q$ for which there is $R$ such that
+$\mathcal L=[L_0;R]$ has $q$ independent rows and satisfies
+\begin{equation}\label{eq:5a}
+\rank\begin{bmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{bmatrix}
+=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix},
+\end{equation}
+\begin{equation}\label{eq:5b}
+\rank\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\ CA\\ C\end{bmatrix}
+=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix}
+\qquad\forall\lambda\in\mathbb C ,
+\end{equation}
+is the minimum-order functional-observer problem. Condition \eqref{eq:5a} is structural and
+\eqref{eq:5b} is spectral; the complexity of the decision version is studied in \cite{companion1},
+and the minimum order and its construction in \cite{companion2}.
+
+This paper treats the \emph{hyperplane layer}: the smallest order at which the structural condition
+forces a direction. Compressing with a basis $N$ of $K_0=\ker[C;CA]$ gives a pencil
+$\lambda H-H_A$ with $H=\mathcal LN$, $H_A=\mathcal LAN$, and $\omega=\rank H$; the layer index is
+$c=k-\omega$ with $k=\dim K_0$. For $c=1$ the kernel of $H$ is a line, and the whole design family is
+governed by that line. Layers with $c\ge2$ are not treated.
+
+\subsection{Contributions}\label{sec:intro:contributions}
+
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\item \emph{Directions.} The admissible kernel directions are exactly the real eigenvectors of the
+orthogonal compression $M=\pi_{K_0}A|_{K_0}$, restricted by the prescribed rows to
+$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ (Theorem~\ref{sec3:thm:direction},
+Lemma~\ref{sec3:lem:prescribed}). The design family is therefore a finite union of \emph{relative
+Grassmann bundles} over projective eigenspaces, with explicit fibre dimensions and explicit
+nonemptiness conditions (Theorem~\ref{sec3:thm:param}).
+\item \emph{Decision.} Feasibility is decided on this parameterization by exact algebra: the bad locus
+is closed, a generic gcd test settles each irreducible piece, and a full-rank leading-coefficient
+lemma converts a positive-degree function-field divisor into a certificate that an entire chart is
+bad (Theorems~\ref{sec4:thm:closed}, \ref{sec4:thm:generic}, Lemma~\ref{sec4:lem:fullrank}).
+\item \emph{Complexity.} For fixed $p$ and geometrically simple real spectrum, the decision runs in
+polynomial bit complexity (Theorem~\ref{sec5:thm:poly}). This is a promise-class statement.
+\item \emph{A counterexample.} In a repeated eigenspace feasibility varies with the direction, with
+complete data and exact certificates (Section~\ref{sec:counterexample}). It rules out selecting one
+eigenvector per eigenvalue; it does not assert hardness of the repeated case.
+\end{enumerate}
+
+A duality proposition identifies the projective direction with the annihilator of the common
+projection used in the compressed-subspace formulation of \cite{companion2}
+(Proposition~\ref{sec3:prop:duality}).
+
+\subsection{Three claims of different strength}\label{sec:intro:claims}
+
+The paper makes three logically distinct statements, marked as such throughout: (i) an exact
+decision procedure for the whole layer, with exact arithmetic and no complexity claim
+(Section~\ref{sec4}); (ii) polynomial-time decidability on the geometrically simple subclass, as a
+promise-class result whose algorithm reports that the input is outside its scope rather than
+declaring infeasibility (Section~\ref{sec5}); and (iii) a counterexample that refutes one specific
+reduction (Section~\ref{sec:counterexample}). No claim is made about the complexity of the repeated
+case.
+
+\subsection{Relation to the companion formulations}\label{sec:intro:relation}
+
+Inherited from \cite{companion1,companion2}: the compression itself, the ledger $\rho,k,\omega$, the
+maximal-minor gcd test for \eqref{eq:5b}, and the subspace formulation of feasible designs with the
+order bound $\omega+1\le\dim W\le 2\omega$. New here: the direction theorem with its prescribed-row
+refinement, the relative Grassmann parameterization with dimensions, the correctness of the gcd test
+on entire charts (closedness, finite cover, full-rank lemma, real-point density), the fixed-$p$
+complexity theorem, the counterexample, and the duality proposition. Table~\ref{tab:relation}
+separates the two.
+
+\begin{table*}[t]
+\centering
+\caption{What is inherited and what is new.}
+\label{tab:relation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Content & Source & Role here \\
+\midrule
+Compressed pencil $H,H_A$, $\omega$, $\rho$, $k$ & \cite{companion1,companion2} & notation and starting point \\
+\eqref{eq:5b} $\iff$ no common root of maximal minors & \cite{companion1} & decision tool (Section~\ref{sec4}) \\
+subspace $W$ and $\omega+1\le\dim W\le 2\omega$ & \cite{companion2} & other side of Proposition~\ref{sec3:prop:duality} \\
+admissible direction $=$ compression eigenvector & here & Section~\ref{sec3} \\
+prescribed-row space $E_\mu^0$ and $\delta$ & here & Section~\ref{sec3} \\
+relative Grassmann parameterization and dimensions & here & Section~\ref{sec3} \\
+correctness of the chartwise gcd test & here & Section~\ref{sec4} \\
+fixed-$p$ bit complexity & here & Section~\ref{sec5} \\
+repeated-eigenspace counterexample & here & Section~\ref{sec:counterexample} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Notation and organization}\label{sec:intro:notation}
+
+The standard Euclidean inner product on $\mathbb R^n$ is used throughout, so restrictions to
+subspaces are nondegenerate. Inputs are rational and $\mathcal L$ has independent rows. The following
+sections give the setting, the geometry, the decision procedure, the complexity and the
+counterexample; the appendices contain the data and the arithmetic bounds.

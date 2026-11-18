@@ -1,0 +1,450 @@
+\section{Exact algebraic decision procedure}
+\label{sec4}\label{sec:decision}
+
+This section turns the parameterization of the preceding section into an executable decision procedure;
+all tools are exact, with no floating-point approximation. The decision has two layers. The first is
+\emph{geometric}: the bad locus is closed, so a piece contains a good point if and only if its generic
+point is good. The second is \emph{algebraic}: on a chart the generic point is tested by the gcd of the
+maximal minors over the function field, and the reason the ``positive degree'' branch extends to the
+whole chart is the rank invariant $\rank H\equiv\omega$, specific to the hyperplane layer. The compressed
+criterion and the maximal-minor gcd test are those of \cite{companion1}; new here is the passage from a
+generic point to a chart. What is given is an \emph{exact decision procedure for the entire layer}
+(Theorems~\ref{sec4:thm:closed} and~\ref{sec4:thm:generic},
+Propositions~\ref{sec4:prop:cover} and~\ref{sec4:prop:correct}, Lemma~\ref{sec4:lem:fullrank}): once all
+charts are enumerated and computed the verdict is determined. \emph{No complexity assertion is made
+here}; polynomial time on the geometrically simple subclass is the content of the following section.
+
+\subsection{Notation and conventions}
+\label{sec4:notation}
+
+We follow the preceding section. Let $A\in\mathbb R^{n\times n}$, $C\in\mathbb R^{p\times n}$,
+$L_0\in\mathbb R^{r_0\times n}$ be the prescribed rows, $\mathcal L=\binom{L_0}{R}$, $V=\row\mathcal L$
+with $q$ rows, and $V_0=\row L_0$. Let $K_0=\ker[C;CA]$, $k=\dim K_0$, and let $N$ be an $n\times k$
+basis of $K_0$. Put
+\[
+\begin{aligned}
+H&=LN,\qquad H_A=LAN,\\
+\omega&=\rank H,\qquad \rho=\rank[C;CA]=n-k .
+\end{aligned}
+\]
+The hyperplane layer is $\omega=k-1$. Write $s=q-k+1$,
+\[
+\delta=\dim V_0-\dim(V_0\cap K_0),\qquad m=s-\delta,\qquad \widetilde r=r(v)-\delta,
+\]
+where $r(v)=\rho$ for an eigen direction and $r(v)=\rho-1$ for a non-eigen one. By the fibre lemma of
+the preceding section, for a fixed direction $[v]$ the space $V$ is admissible if and only if
+$V_0+D_v\subseteq V\subseteq U_v^\perp$ with $\dim V=q$; its image in $\mathcal Q_v=U_v^\perp/D_v$ is an
+$s$-dimensional subspace containing $\overline V_{0,v}$, so the fibre is $\Gr(m,\widetilde r)$.
+
+For a parameter point $X$ let $L(X)$ be the corresponding row matrix and put
+\[
+\begin{gathered}
+P(X,\lambda)=\lambda H(X)-H_A(X),\qquad H(X)=L(X)N,\\
+H_A(X)=L(X)AN .
+\end{gathered}
+\]
+$P$ is a $q\times k$ pencil with $\omega=k-1$. The index $I$ ranges over pairs consisting of $\omega$
+rows and $\omega$ columns, and $m_I(X,\lambda)$ is the corresponding $\omega\times\omega$ maximal minor.
+
+\begin{remark}[Charts]
+Throughout, a \emph{chart} $\mathcal X$ is a parameter chart of the layer: every one of its points
+satisfies $\rank H=\omega$. Since the layer is defined by $c=k-\omega=1$, this is part of the definition
+and not an extra hypothesis; in the parameterization it is a determinantal condition, and charts are
+taken by imposing it as a filter.
+\end{remark}
+
+\begin{defn}[Good and bad points]
+\label{sec4:defn:goodbad}
+A parameter point $X$ is \emph{good} if $\rank P(X,\lambda)=\omega$ for every $\lambda\in\mathbb C$, and
+\emph{bad} otherwise; the set of bad points is $\mathcal B\subseteq\mathcal X$.
+\end{defn}
+
+Equivalently, $X$ is bad if and only if some $\lambda_0\in\mathbb C$ annihilates all maximal minors:
+$\rank P(X,\lambda)<\omega$ holds if and only if every $\omega\times\omega$ minor vanishes at $\lambda$.
+
+\subsection{Closedness of the bad locus}
+\label{sec4:closed}
+
+\begin{thm}[Closedness]
+\label{sec4:thm:closed}
+Let $\mathcal X$ be a parameter chart of the layer. Then $\mathcal B\subseteq\mathcal X$ is Zariski
+closed.
+\end{thm}
+
+\begin{proof}
+\emph{Step 1: homogenization.} Regard $\lambda$ as a homogeneous coordinate $[u:v]$ on $\mathbb P^1$,
+$\lambda=u/v$, and set $P^{\mathrm{hom}}(X,u,v)=uH(X)-vH_A(X)$. Since $\deg_\lambda m_I\le\omega$, the
+homogenization $m_I^{\mathrm{hom}}(X,u,v)$ is homogeneous of degree $\omega$ in $(u,v)$, and
+$m_I^{\mathrm{hom}}(X,u,0)$ is exactly the $\omega\times\omega$ minor of $H(X)$ indexed by $I$.
+
+\emph{Step 2: the incidence set.} Let
+\[
+\mathcal I=\Bigl\{(X,[u:v])\in\mathcal X\times\mathbb P^1:\ m_I^{\mathrm{hom}}(X,u,v)=0\
+\text{for all }I\Bigr\}.
+\]
+It is defined by polynomial equations, hence closed in $\mathcal X\times\mathbb P^1$.
+
+\emph{Step 3: no common root at infinity.} By the convention on charts $\rank H(X)=\omega$ at every
+point, so some minor $m_{I_0}(X)\ne0$, whence $m_{I_0}^{\mathrm{hom}}(X,1,0)=m_{I_0}(X)\ne0$. Thus
+$[u:v]=[1:0]$ lies in no fibre $\mathcal I_X$: a common root cannot escape to infinity, restricting to
+$v=1$ loses no point, and $\mathcal B=\pi_{\mathcal X}(\mathcal I)$ with
+$\pi_{\mathcal X}\colon\mathcal X\times\mathbb P^1\to\mathcal X$.
+
+\emph{Step 4: the projection is closed.} $\mathbb P^1$ is proper, so $\pi_{\mathcal X}$ is a closed map
+\cite{bpr06}; the image of a closed set is closed, hence $\mathcal B$ is closed.
+\end{proof}
+
+\begin{remark}
+Step 3 is the key point: without $\rank H\equiv\omega$ a common root may escape to infinity and
+$\mathcal B$ need only be constructible, so the generic-point criterion would fail. The same rank
+invariant is used again, in a different role, in Lemma~\ref{sec4:lem:fullrank}.
+\end{remark}
+
+\subsection{Function-field criterion on an irreducible piece}
+\label{sec4:generic}
+
+\begin{thm}[Generic-point criterion]
+\label{sec4:thm:generic}
+Let $\mathcal S\subseteq\mathcal X$ be an irreducible parameter piece with $\rank H\equiv\omega$, and let
+$K=\overline{\mathbb Q(\mathcal S)}$ be its function field. Then
+\[
+\mathcal S\ \text{contains a good point}\iff \deg_\lambda\gcd_I m_I=0\ \text{ in }\ K[\lambda].
+\]
+In words: a piece contains a good point if and only if its generic point is good.
+\end{thm}
+
+\begin{proof}
+($\Leftarrow$) If $\gcd_I m_I=1$ in $K[\lambda]$, Bézout gives $a_I\in K[\lambda]$ with
+$\sum_I a_I m_I=1$ \cite{lan02}. The $a_I$ have finitely many poles, so on a nonempty Zariski open
+$U\subseteq\mathcal S$ they are defined, and specializing at $X\in U$ gives
+$\sum_I a_I(X,\lambda)m_I(X,\lambda)=1$, so $X$ is good.
+
+($\Rightarrow$) Let $X_0\in\mathcal S$ be good. By Theorem~\ref{sec4:thm:closed}, $\mathcal B\cap
+\mathcal S$ is a proper closed subset of $\mathcal S$; since $\mathcal S$ is irreducible, its generic
+point lies outside it, hence is good, which means $\gcd_I m_I=1$ in $K[\lambda]$ \cite{bpr06}.
+\end{proof}
+
+\begin{remark}
+The criterion needs only $\rank H\equiv\omega$ and irreducibility of $\mathcal S$, not that $\mathcal S$
+be an irreducible component of $\mathcal X$; this is what makes Proposition~\ref{sec4:prop:cover} work.
+The function field is taken over the algebraic closure because a common root may be a non-real algebraic
+number, consistently with the definition of badness ($\exists\lambda\in\mathbb C$).
+\end{remark}
+
+\subsection{The finite-cover principle}
+\label{sec4:cover}
+
+\begin{prop}[A finite cover suffices]
+\label{sec4:prop:cover}
+Let $\mathcal X=\bigcup_{j=1}^{M}\mathcal S_j$ be a finite cover of the layer, each $\mathcal S_j$
+irreducible with $\rank H\equiv\omega$. Then
+\[
+\begin{aligned}
+&\mathcal X\ \text{contains a good point}\\
+&\iff \exists\,j:\ \deg_\lambda\gcd_I m_I^{(j)}=0\
+\text{in}\ \overline{\mathbb Q(\mathcal S_j)}[\lambda],
+\end{aligned}
+\]
+where $m_I^{(j)}$ is the restriction of the maximal minor to $\mathcal S_j$.
+\end{prop}
+
+\begin{proof}
+($\Leftarrow$) Theorem~\ref{sec4:thm:generic} applied to the $j$-th piece.
+($\Rightarrow$) Let $X_0\in\mathcal S_j$ be good. By Theorem~\ref{sec4:thm:closed},
+$\mathcal B\cap\mathcal S_j$ is a proper closed subset of $\mathcal S_j$; irreducibility puts the
+generic point outside it, and Theorem~\ref{sec4:thm:generic} gives $\deg_\lambda\gcd=0$.
+\end{proof}
+
+\begin{remark}[Where the cover comes from]
+The parameterization of the preceding section supplies it directly: one piece per real eigenvalue $\mu$,
+per affine chart of the admissible direction space, and per standard affine chart of the fibre
+$\Gr(m,\widetilde r)$; if the layer is empty the cover is empty and the verdict is infeasible. An
+earlier formulation required a decomposition into irreducible components; that is both difficult
+(components are rarely explicit) and unnecessary, since Grassmann charts are affine spaces and hence
+irreducible.
+\end{remark}
+
+\subsection{Grassmann charts and maximal minors}
+\label{sec4:charts}
+
+\begin{defn}[Affine charts of the fibre]
+\label{sec4:defn:charts}
+Fix an admissible direction $[v]\in\mathbb P(E_\mu^0)$ and a basis $e_1,\dots,e_{\widetilde r}$ of
+$\mathcal Q_v/\overline V_{0,v}$. Take $I\subseteq\{1,\dots,\widetilde r\}$ with $|I|=m$ and
+$J=\{1,\dots,\widetilde r\}\setminus I$. The corresponding chart is
+$\mathcal X_I=\bigl\{X=(X_{ij})_{i\in I,\ j\in J}\bigr\}\cong\mathbb C^{m\times(\widetilde r-m)}$, and
+the row space attached to $X$ has rows
+\[
+\row_i=e_i+\sum_{j\in J}X_{ij}\,e_j,\qquad i\in I .
+\]
+Together with the base rows (a basis of $V_0+D_v$, of which there are $(k-1)+\delta$) these make
+$(k-1)+\delta+m=(k-1)+s=q$ rows, forming $L(X)$. The number of charts is
+$\binom{\widetilde r}{m}$ and the number of parameters is
+\[
+d=m(\widetilde r-m)=(s-\delta)\bigl(r(v)-s\bigr)\le p^2 .
+\]
+As $X$ ranges over $\mathbb C^d$ the rows range over all $m$-dimensional subspaces of the chart; for
+$m=0$ the fibre is a single point.
+\end{defn}
+
+\begin{lem}[Minor count and degrees]
+\label{sec4:lem:minorcount}
+On every chart of Definition~\ref{sec4:defn:charts} the entries of $L(X)$, hence of $H(X)$ and
+$H_A(X)$, are affine in $X$, and every maximal minor satisfies $\deg_X m_I\le\omega$ and
+$\deg_\lambda m_I\le\omega$. The number of maximal minors is
+\[
+\binom{q}{\omega}\binom{k}{\omega}=\binom{q}{k-1}k=k\binom{q}{s},
+\]
+using $\binom{k}{k-1}=k$ and $\binom{q}{k-1}=\binom{q}{q-k+1}=\binom{q}{s}$.
+\end{lem}
+
+\begin{proof}
+$H(X)=L(X)N$ is affine in $X$ since $N$ is constant; $m_I$ is an $\omega\times\omega$ determinant,
+multilinear in its columns, hence of degree at most $\omega$ in $X$ and in $\lambda$. The count is the
+number of ways of choosing $\omega$ rows and $\omega$ columns.
+\end{proof}
+
+\begin{remark}[Direction parameters must be counted]
+Definition~\ref{sec4:defn:charts} is carried out at a \emph{fixed} direction. When $\dim E_\mu^0>1$
+(repeated eigenvalues) the direction is itself a parameter, and over $\mathbb P(E_\mu^0)$ the layer is a
+relative Grassmann bundle; a chart cover must then cover the base as well and carry a local
+trivialization of the quotient bundle, so that the parameters comprise both direction and fibre
+coordinates. The counterexample of the final section shows that a single representative direction can
+give a wrong answer.
+\end{remark}
+
+\subsection{Full-rank leading-coefficient lemma}
+\label{sec4:fullrank}
+
+The coefficient of $\lambda^\omega$ in $m_I(X,\lambda)$ is the corresponding $\omega\times\omega$ minor
+of $H(X)$. Since $\rank H(X)=\omega$ on the chart, at least one such minor is nonzero, so
+\begin{equation}
+\label{sec4:eq:fullrank}
+\text{for every }X\in\mathcal X_I\text{ there is }I\text{ with }\deg_\lambda m_I(X,\cdot)=\omega .
+\end{equation}
+This looks like bookkeeping; it is the entire reason the generic-point criterion extends to a chart.
+
+\begin{lem}[Full-rank leading coefficient]
+\label{sec4:lem:fullrank}
+Let $K$ be a field, $X=(X_1,\dots,X_d)$, and let $m_1,\dots,m_t\in K[X,\lambda]$ satisfy
+$\deg_\lambda m_i\le\omega$ and \eqref{sec4:eq:fullrank}. If $\deg_\lambda\gcd(m_1,\dots,m_t)>0$ in
+$K(X)[\lambda]$, then for \emph{every} $X_0$ the specialized polynomials $m_i(X_0,\cdot)$ have a
+nontrivial common factor.
+\end{lem}
+
+\begin{proof}
+Let $g$ be the gcd in $K(X)[\lambda]$, of positive degree. By Gauss's lemma, after removing the content
+$g$ may be taken in $K[X][\lambda]$, primitive and of positive degree, with $g\mid m_i$ in
+$K[X][\lambda]$ for every $i$ \cite{lan02}; write $m_i=g\,h_i$.
+
+Fix $X_0$. If $g(X_0,\cdot)\equiv0$ then $m_i(X_0,\cdot)\equiv0$ for all $i$, contradicting
+\eqref{sec4:eq:fullrank}. If $g(X_0,\cdot)$ is a nonzero constant then
+$\deg_\lambda m_i(X_0,\cdot)\le\deg_\lambda h_i\le\omega-\deg_\lambda g<\omega$ for every $i$, again
+contradicting \eqref{sec4:eq:fullrank}. Hence $g(X_0,\cdot)$ is nonzero and non-constant, and is a
+nontrivial common factor of all $m_i(X_0,\cdot)$.
+\end{proof}
+
+\begin{cor}[Dichotomy on a chart]
+\label{sec4:cor:dichotomy}
+On a chart $\mathcal X_I$ of the layer exactly one of the following holds:
+\begin{enumerate}
+\item $\deg_\lambda\gcd_I m_I=0$: the chart contains a good point, and the good points form a nonempty
+Zariski open subset;
+\item $\deg_\lambda\gcd_I m_I>0$: \emph{every} point of the chart is bad.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+For $\deg=0$ use Theorem~\ref{sec4:thm:generic}; for $\deg>0$ use Lemma~\ref{sec4:lem:fullrank}, whose
+hypothesis \eqref{sec4:eq:fullrank} holds by the convention on charts.
+\end{proof}
+
+\begin{remark}[Why the lemma fails for a general family]
+Without \eqref{sec4:eq:fullrank} the implication ``positive-degree common factor at the generic point
+implies every point is bad'' is false. The one-parameter family $m(X,\lambda)=X\lambda+1$ has gcd $m$ of
+degree $1>0$ over $K(X)[\lambda]$, but at $X_0=0$ it specializes to the constant $1$
+\eqref{sec4:eq:fullrank} fails at $X_0=0$ (the $\lambda$-degree there is $0$, not $1$), and the
+conclusion fails with it. Thus the lemma is not a general property of gcds; it rests on the invariant
+$\rank H\equiv\omega$.
+\end{remark}
+
+\begin{remark}[Unification with the closedness theorem]
+The same invariant acts twice: Theorem~\ref{sec4:thm:closed} uses it to exclude common roots at
+infinity, which gives closedness, while Lemma~\ref{sec4:lem:fullrank} uses it to exclude degeneration of
+a common factor to a constant, which gives the certificate that a whole chart is bad. The decision
+procedure is therefore a consequence of the geometry of the layer, not an imported symbolic trick.
+\end{remark}
+
+\subsection{Real points}
+\label{sec4:real}
+
+The preceding results concern generic, hence algebraic, points; turning them into ``there exists a
+\emph{real} admissible design'' needs a density step.
+\begin{prop}[Density of real points]
+\label{sec4:prop:realpoints}
+Every chart $\mathcal X_I\cong\mathbb C^d$ of Definition~\ref{sec4:defn:charts} carries the standard
+real structure $\mathbb R^d$, and the affine charts of $\mathbb P(E_\mu^0)$ likewise carry one, since
+$\mu$ is real and $E_\mu^0$ is defined by real linear equations. Then:
+\begin{enumerate}
+\item the real points of every chart are Zariski dense;
+\item if the good set on a chart is a nonempty Zariski open subset, it contains a real point, that is, a
+real admissible design;
+\item if $\deg_\lambda\gcd>0$ on a chart, then every \emph{real} point of that chart is bad.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) The zero set of a nonzero polynomial has empty interior in $\mathbb R^d$, so its complement is dense
+\cite{bpr06}. (2) The good set is the non-vanishing set of a nonzero polynomial, hence contains a real
+point by (1), and the corresponding $L(X)$ is a real matrix whose row space is a real subspace. (3) The
+conclusion of Lemma~\ref{sec4:lem:fullrank} holds at every point, hence at every real point.
+\end{proof}
+
+\begin{remark}
+The proposition cannot be omitted: a good generic point yields only a good algebraic point, whereas a
+design must be real. By (1)--(2) the implication ``nonempty open good set implies real feasibility''
+holds on every chart, so the criterion of Proposition~\ref{sec4:prop:cover} is equally valid for the
+real problem.
+\end{remark}
+
+\subsection{Certificates}
+\label{sec4:certificates}
+
+We distinguish four kinds of certificates, in decreasing logical strength.
+
+\subsubsection{Direction sieve: a free negative certificate}
+
+\begin{prop}[Direction sieve]
+\label{sec4:prop:sieve}
+If $E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)=\{0\}$ for every real eigenvalue $\mu$ of
+$M=\pi_{K_0}A|_{K_0}$, then the layer is infeasible.
+\end{prop}
+
+\begin{proof}
+Every admissible direction belongs to some $E_\mu^0$; if none exists, no row space can be constructed.
+\end{proof}
+
+\begin{remark}
+This uses real linear algebra only (a null space over $\mathbb Q(\mu)$), with no minor and no gcd, which
+makes it the cheapest negative certificate; it also shows that the prescribed rows can cut away an
+entire eigenspace.
+\end{remark}
+
+\subsubsection{Fibre dimension inequalities}
+
+\begin{prop}[Necessary condition for a nonempty fibre]
+\label{sec4:prop:dimineq}
+If the fibre over some direction $[v]\in\mathbb P(E_\mu^0)$ is nonempty, then $\delta\le s\le r(v)$. If
+the inequality fails on both branches ($\delta>s$ or $s>\rho$ on the eigen branch, $\delta>s$ or
+$s>\rho-1$ on the non-eigen branch), the layer is infeasible.
+\end{prop}
+
+\begin{proof}
+The fibre is $\Gr(m,\widetilde r)$ with $m=s-\delta$ and $\widetilde r=r(v)-\delta$, nonempty exactly
+when $0\le m\le\widetilde r$, that is, $\delta\le s\le r(v)$.
+\end{proof}
+
+\begin{remark}
+This is a structural negative certificate requiring no pencil computation; with
+Proposition~\ref{sec4:prop:sieve} it forms the first two filters of the procedure.
+\end{remark}
+
+\subsubsection{Resultants: a one-sided certificate}
+
+\begin{prop}[The resultant test is sufficient]
+\label{sec4:prop:resultant}
+If for some pair $I,J$ one has $\operatorname{Res}_\lambda(m_I,m_J)\not\equiv0$ in $K[X]$, then
+$\deg_\lambda\gcd_I m_I=0$, so the chart and hence the layer is feasible.
+\end{prop}
+
+\begin{proof}
+A nonzero resultant means $m_I$ and $m_J$ are coprime in $K(X)[\lambda]$, hence have no common root over
+the algebraic closure, so the gcd of the whole family is $1$.
+\end{proof}
+
+\begin{remark}[The resultant test is not necessary]
+The converse fails: the three polynomials
+\[
+f_1=\lambda(\lambda-1),\qquad f_2=\lambda(\lambda-2),\qquad f_3=(\lambda-1)(\lambda-2)
+\]
+have every pair sharing a nontrivial factor (respectively $\lambda$, $\lambda-1$, $\lambda-2$), yet
+$\gcd(f_1,f_2,f_3)=1$. Hence a nonzero resultant is a usable \emph{positive} certificate, failure to
+find one is \emph{not} a negative certificate, and an exact decision must compute the gcd of \emph{all}
+minors.
+\end{remark}
+
+\subsubsection{Exact algebraic certificates}
+
+\begin{prop}[Form of a certificate]
+\label{sec4:prop:cert}
+A complete decision certificate consists of: (i) the factorization of $\chi_M$ together with a basis of
+$E_\mu^0$ over each irreducible factor, or the statement that $E_\mu^0=0$; (ii) for every admissible
+direction and every chart, the number of charts and parameters; (iii) for every chart either a
+\emph{good} alternative---a Bézout identity $\sum_I a_I(X,\lambda)m_I(X,\lambda)=1$ with
+$a_I\in K[X][\lambda]$, verified by one multiplication---or a \emph{bad} alternative---a non-constant
+$g\in K[X][\lambda]$ with division identities $g\,h_I=m_I$ for every $I$. If some chart reports
+``good'', the layer is feasible; if every chart reports ``bad'', then by
+Corollary~\ref{sec4:cor:dichotomy} and Proposition~\ref{sec4:prop:cover} the layer is infeasible.
+\end{prop}
+
+\begin{proof}
+The good alternative certifies that the gcd is $1$ without any gcd computation. For the bad
+alternative, Lemma~\ref{sec4:lem:fullrank} shows that $g$ is non-constant and divides every minor, so
+every point of the chart is bad; the cover is finite, so if every piece is bad there is no good point.
+\end{proof}
+
+\subsection{The decision algorithm}
+\label{sec4:algorithm}
+
+\begin{algo}[Exact decision for the entire layer]
+\label{sec4:algo:decide}
+\begin{enumerate}
+\item \emph{Pre-check.} If $\rank L_0<r_0$, output ``infeasible'' and stop ($\mathcal L$ is required to
+have full row rank, so $\rank L_0=r_0$ is necessary).
+\item Compute $K_0$, $N$ and $M=\pi_{K_0}A|_{K_0}$; factor $\chi_M$ and keep its real irreducible
+factors.
+\item For every real irreducible factor and every admissible direction $[v]\in\mathbb P(E_\mu^0)$:
+compute $\delta,s,m,\widetilde r$; if $\delta>s$ or $s>r(v)$, skip the direction
+(Proposition~\ref{sec4:prop:dimineq}).
+\item For every direction and chart $\mathcal X_I$ (there are $\binom{\widetilde r}{m}$): build $L(X)$
+over $K=\mathbb Q(\mu)$ as in Definition~\ref{sec4:defn:charts}, compute the $k\binom{q}{s}$ maximal
+minors, and compute their gcd over $K(X)[\lambda]$ by the subresultant algorithm \cite{vzgg03}.
+\item If some chart has $\deg_\lambda\gcd=0$, output ``feasible'' and stop.
+\item If every chart has $\deg_\lambda\gcd>0$, output ``infeasible''.
+\item If the computation cannot be completed, output ``undecided''---never ``infeasible''.
+\end{enumerate}
+\end{algo}
+
+\begin{prop}[Correctness]
+\label{sec4:prop:correct}
+Whenever steps 1--6 are completed, the verdict of Algorithm~\ref{sec4:algo:decide} is correct.
+\end{prop}
+
+\begin{proof}
+Step 1 is the problem definition and step 3 is Proposition~\ref{sec4:prop:dimineq}. Step 5: a chart with
+$\deg=0$ contains a good point by Theorem~\ref{sec4:thm:generic}. Step 6: by
+Corollary~\ref{sec4:cor:dichotomy} every chart is entirely bad and the cover is finite, so there is no
+good point. The ``undecided'' output of step 7 is not a verdict.
+\end{proof}
+
+\begin{remark}[Conjugate roots and consistency of the field]
+Step 3 enumerates irreducible factors rather than roots: the eigenspaces of conjugate roots are Galois
+conjugate and conjugation preserves the $\lambda$-degree of the gcd, so one factor is computed once.
+All linear algebra in step 4 (bases of $E_\mu^0$, $D_v$, $U_v^\perp$, $\mathcal Q_v/\overline V_{0,v}$,
+chart rows) must be carried out over the \emph{same} field $K=\mathbb Q(\mu)$; when $\mu\notin\mathbb Q$
+these bases have no rational coordinates, and only a single coefficient field makes the chain ``chart
+rows, minors, function-field gcd'' correct.
+\end{remark}
+
+\subsection{What this section does not claim}
+\label{sec4:scope}
+
+Three statements of different strength must be kept apart. \textbf{(i)} This section gives an exact
+decision for the \emph{entire layer} (Algorithm~\ref{sec4:algo:decide},
+Proposition~\ref{sec4:prop:correct}); it is correct for every input but makes \emph{no} complexity
+assertion. \textbf{(ii)} ``Polynomial time on the geometrically simple subclass'' belongs to the
+following section; it assumes in addition that every real eigenspace is one-dimensional, and an input
+outside that subclass can only be answered ``undecided''. \textbf{(iii)} The counterexample of the final
+section refutes the reduction ``take one representative direction per eigenvalue''; it does \emph{not}
+prove that the repeated case is hard, nor that geometric simplicity is necessary for polynomial
+solvability. None of the three may be substituted for another.
