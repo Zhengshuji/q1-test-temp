@@ -96,10 +96,10 @@ $$0=\text{二次部分}(z-xy)=-\dot x\cdot\dot y .$$
 
 ## 相关文件
 
-- [358](358_clp_counterexample.md)（Grassmannian 分解与判据）
-- [354](354_pinned_gadgets_cannot_multiply.md)（pinned no-go，本定理的特例）
-- [357](357_clp_single_row.md)（$m=1$ 的 CLP，本定理的特例）
-- [356](356_expert98_audit.md)（98 号建议的 tiered no-go）
+- [358](396_clp_counterexample.md)（Grassmannian 分解与判据）
+- [354](392_pinned_gadgets_cannot_multiply.md)（pinned no-go，本定理的特例）
+- [357](395_clp_single_row.md)（$m=1$ 的 CLP，本定理的特例）
+- [356](394_expert98_audit.md)（98 号建议的 tiered no-go）
 - [322](322_hyperplane_determinism_components.md)（坏集闭）
 
 ## 状态

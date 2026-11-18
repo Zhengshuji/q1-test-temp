@@ -128,9 +128,9 @@ $$\mathcal F_\omega=\bigcup_{W\supseteq W_0}L_W\cap\{\operatorname{rank}H=\omega
 
 ## 相关文件
 
-- [357](357_clp_single_row.md)（$m=1$ 的 CLP：成立）
-- [356](356_expert98_audit.md)（98 号把 CLP 定为下一步）
-- [355](355_maximality_lemma.md)（极大性引理）
+- [357](395_clp_single_row.md)（$m=1$ 的 CLP：成立）
+- [356](394_expert98_audit.md)（98 号把 CLP 定为下一步）
+- [355](393_maximality_lemma.md)（极大性引理）
 - [c358](../../../tools/verification/c358_nonlinear_stratum_witness.py)
 
 ## 状态

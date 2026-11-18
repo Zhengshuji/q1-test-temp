@@ -70,8 +70,8 @@ $$\text{层 }1\ \text{可行}\iff t=0;\qquad \text{层 }2\ \text{可行}\iff t\n
 
 ## 相关文件
 
-- [369](369_mixed_anchor_equations.md)（等式可表达；本文件修正其中一处）
-- [368](368_expert100_audit.md)（核等式引理、$k$ 块定理）
+- [369](407_mixed_anchor_equations.md)（等式可表达；本文件修正其中一处）
+- [368](406_expert100_audit.md)（核等式引理、$k$ 块定理）
 - [c371](../../../tools/verification/c371_offset_anchor_equation.m)
 
 ## 状态

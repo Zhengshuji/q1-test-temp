@@ -96,7 +96,7 @@ $K_0$ 会被耦合（$k=4$、$H_0=[1,1,0,0]$、样本 $\gcd\equiv\lambda^3$）�
 
 ## 相关文件
 
-- [361](361_relation_gadgets_impossible.md)（架构诊断：变量进实例数据）
+- [361](399_relation_gadgets_impossible.md)（架构诊断：变量进实例数据）
 - [303](303_79_verdict_lifts.md)（303C 输入非零门）
 - [297](297_direct_sum_gadgets.md)（旧范式的"直和 unsound"——本文件说明它不适用于新范式）
 - [c362](../../../tools/verification/c362_direct_sum_and_composition.py)

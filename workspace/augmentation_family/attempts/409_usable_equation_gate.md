@@ -84,9 +84,9 @@ $k=2$、$\dim(AK_0)=1$（脚本打印确认），**只有层 1**，无遮蔽 ✓
 
 ## 相关文件
 
-- [370](370_equation_gate_layer_masking.md)（等式门 + 遮蔽）
-- [369](369_mixed_anchor_equations.md)（最初的尝试，结论已更正）
-- [368](368_expert100_audit.md)（核等式引理、合取定理）
+- [370](408_equation_gate_layer_masking.md)（等式门 + 遮蔽）
+- [369](407_mixed_anchor_equations.md)（最初的尝试，结论已更正）
+- [368](406_expert100_audit.md)（核等式引理、合取定理）
 - [c371](../../../tools/verification/c371_equation_gate_v2.py)
 
 ## 状态

@@ -64,9 +64,9 @@ $$\text{活跃集}=(\text{闭})\cap(\text{开})\cap(\text{开}),$$
 
 ## 相关文件
 
-- [383](383_omega1_excluded.md)（$\omega=1$ 的钉死结论）
-- [382](382_multiactive_tension.md)（活跃集是构造性集）
-- [379](379_expert104_audit.md)（三判据）
+- [383](421_omega1_excluded.md)（$\omega=1$ 的钉死结论）
+- [382](420_multiactive_tension.md)（活跃集是构造性集）
+- [379](417_expert104_audit.md)（三判据）
 
 ## 状态
 

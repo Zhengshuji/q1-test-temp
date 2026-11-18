@@ -85,9 +85,9 @@ $(1,1,1)$、$m=2$ 的见证：$R=\begin{pmatrix}1&-2&1&0&2&1&0&2&2\\-2&-2&2&0&0&
 
 ## 相关文件
 
-- [364](364_two_block_soundness.md)（两块证明）
-- [363](363_and_soundness.md)（关块/匹配）
-- [362](362_and_composition.md)（AND 组合实验）
+- [364](402_two_block_soundness.md)（两块证明）
+- [363](401_and_soundness.md)（关块/匹配）
+- [362](400_and_composition.md)（AND 组合实验）
 - [c365](../../../tools/verification/c365_three_block_patterns.m)
 
 ## 状态

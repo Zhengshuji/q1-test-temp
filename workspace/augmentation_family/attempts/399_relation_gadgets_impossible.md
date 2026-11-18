@@ -4,7 +4,7 @@
 > 但**谱条件可以"挑哪些纤维是活的"**，而线性空间之并可以非线性。
 > 而且模型里**本来就有**多项式关系：取 $S=[H;H_A]$，可行点上 $\operatorname{rank}S=\omega$，
 > 故所有 $(\omega+1)$-子式为零——这是自由参数的多项式关系，且未必恒零。
-> 详见 [368](368_expert100_audit.md)。
+> 详见 [368](406_expert100_audit.md)。
 > （另：定理的域也要写明——$\mathbb C$ 上自动稠密，$\mathbb R$ 上需非空，$\mathbb Q$ 上还需存在有理可行点。）
 
 # 361 关系型 gadget 的一般不可能（任意次数）；以及"变量该放在哪"的架构问题
@@ -95,10 +95,10 @@ $$\boxed{\text{源实例可满足}\iff\text{由它算出的 }(A,C,L_0)\text{ 所
 
 ## 相关文件
 
-- [359](359_no_go_all_strata.md)（仿射线性特例）
-- [360](360_expert99_audit.md)（99 号审计与"不用乘法门"的建议）
-- [358](358_clp_counterexample.md)（可行秩层分解 (B)）
-- [354](354_pinned_gadgets_cannot_multiply.md)（pinned 特例）
+- [359](397_no_go_all_strata.md)（仿射线性特例）
+- [360](398_expert99_audit.md)（99 号审计与"不用乘法门"的建议）
+- [358](396_clp_counterexample.md)（可行秩层分解 (B)）
+- [354](392_pinned_gadgets_cannot_multiply.md)（pinned 特例）
 
 ## 状态
 

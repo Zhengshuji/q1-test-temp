@@ -80,9 +80,9 @@ $$\boxed{\omega<\min(k,r)\ \Longrightarrow\ \text{铅笔必须恒降秩（} (\om
 
 ## 相关文件
 
-- [388](388_retract_multi_active.md)（判据来源与 387 的撤回）
-- [387](387_multi_active_found.md)（已撤回）
-- [379](379_expert104_audit.md)（三判据）
+- [388](426_retract_multi_active.md)（判据来源与 387 的撤回）
+- [387](425_multi_active_found.md)（已撤回）
+- [379](417_expert104_audit.md)（三判据）
 
 ## 状态
 

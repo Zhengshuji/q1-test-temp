@@ -76,9 +76,9 @@ $$\Phi(r)=(rN,rAN),\qquad \mathcal S_{A,C}=\operatorname{im}\Phi=\operatorname{r
 
 ## 相关文件
 
-- [379](379_expert104_audit.md)（104 号审计与活跃子空间刻画）
-- [374](374_booleanity_gate.md)（布尔性门，被本文件用作已知答案的检验场）
-- [376](376_witness_side_vacuous.md)（纤维级刚性）
+- [379](417_expert104_audit.md)（104 号审计与活跃子空间刻画）
+- [374](412_booleanity_gate.md)（布尔性门，被本文件用作已知答案的检验场）
+- [376](414_witness_side_vacuous.md)（纤维级刚性）
 - [c374](../../../tools/verification/c374_active_subspace_criterion.py)
 
 ## 状态

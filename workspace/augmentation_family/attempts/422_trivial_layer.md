@@ -74,8 +74,8 @@ $$L_0N=0,\qquad L_0AN=0 .$$
 
 ## 相关文件
 
-- [383](383_omega1_excluded.md)（"未定"已由本文件解决）
-- [379](379_expert104_audit.md)（层表纪律）
+- [383](421_omega1_excluded.md)（"未定"已由本文件解决）
+- [379](417_expert104_audit.md)（层表纪律）
 - [c374](../../../tools/verification/c374_active_subspace_criterion.py)（扫描漏了 $\omega=0$）
 
 ## 状态

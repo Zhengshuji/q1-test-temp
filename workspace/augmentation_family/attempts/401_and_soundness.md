@@ -83,9 +83,9 @@ $$\operatorname{col}(H_1)\subseteq\operatorname{col}(H_{A,2})\ \text{(大致如�
 
 ## 相关文件
 
-- [362](362_and_composition.md)（AND 组合的实验）
+- [362](400_and_composition.md)（AND 组合的实验）
 - [297](297_direct_sum_gadgets.md)（旧范式的"直和 unsound"）
-- [361](361_relation_gadgets_impossible.md)（架构诊断）
+- [361](399_relation_gadgets_impossible.md)（架构诊断）
 - [363 脚本](../../../tools/verification/c363_direct_sum_soundness.m)
 
 ## 状态

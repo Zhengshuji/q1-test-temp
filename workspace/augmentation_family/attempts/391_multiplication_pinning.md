@@ -97,7 +97,7 @@ $$\{(h_i,g_i)\}_{i}\in\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m}\ \text{再�
 - [303](303_79_verdict_lifts.md)、[306](306_80_soundness_correction.md)、[307](307_soundness_obligations.md)、[308](308_soundness_expressiveness.md)、[309](309_port_rigidity.md)
 - [80 号答复](../../for_expert/archive/80_wiring_copy_gadget-answer.md)
 - [315](315_83_verdict_roadmap.md)（83 号：停局部门、转 ARM）
-- [352](352_arm_translation_analysis.md)（ARM 翻译缺线性/仿射控制）
+- [352](390_arm_translation_analysis.md)（ARM 翻译缺线性/仿射控制）
 - [337](337_lambda0_obstruction.md)（$\lambda=0$ 障碍，即本引理用到的上界）
 
 ## 状态

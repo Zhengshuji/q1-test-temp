@@ -69,9 +69,9 @@ $$t\in\{0,\tfrac12,1,2,-1,\tfrac13,3,-2,\tfrac32\}\ \text{的}\ W_t=\operatornam
 
 ## 相关文件
 
-- [380](380_active_subspace_first_check.md)（首测 3/3）
-- [379](379_expert104_audit.md)（104 号审计与三个判据）
-- [374](374_booleanity_gate.md)（布尔性门）
+- [380](418_active_subspace_first_check.md)（首测 3/3）
+- [379](417_expert104_audit.md)（104 号审计与三个判据）
+- [374](412_booleanity_gate.md)（布尔性门）
 - [c374](../../../tools/verification/c374_active_subspace_criterion.py)
 
 ## 状态

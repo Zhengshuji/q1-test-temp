@@ -1,6 +1,6 @@
 > **更正（370 号轮）**：本文"层 1 $\iff t_2=0$"的结论**是采样假象**——该设计里 $(H_A)$ 的列 2 是 $t_2(0;w_2)$，
 > 第一坐标恒 0，所以"列消失"可以靠 $w_2=0$ 实现而**不必** $t_2=0$（需要 $u_2=w_2=0$ 同时成立，随机整数几乎撞不上）。
-> 真正的等式门要把锚定位置挪到 $L_0$ 的**第二项**（见 [370](370_equation_gate_layer_masking.md)）。
+> 真正的等式门要把锚定位置挪到 $L_0$ 的**第二项**（见 [370](408_equation_gate_layer_masking.md)）。
 
 # 369 混合锚定：**等式可以表达**；但布尔性（两个等式的析取）还不行
 
@@ -96,9 +96,9 @@ $$\text{层 }1\ \text{可行}\iff t_1\ne0\ \wedge\ t_2=0;\qquad
 
 ## 相关文件
 
-- [368](368_expert100_audit.md)（100 号审计：核等式引理、$k$ 块定理）
-- [367](367_layer_separation_and_equations.md)（"只给开条件"已撤回）
-- [365](365_k_block_soundness.md)（$k$ 块合取）
+- [368](406_expert100_audit.md)（100 号审计：核等式引理、$k$ 块定理）
+- [367](405_layer_separation_and_equations.md)（"只给开条件"已撤回）
+- [365](403_k_block_soundness.md)（$k$ 块合取）
 - [c369](../../../tools/verification/c369_mixed_anchor_branches.m)、[c370](../../../tools/verification/c370_booleanity_gate.m)
 
 ## 状态

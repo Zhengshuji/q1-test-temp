@@ -83,9 +83,9 @@ $$\text{源可满足}\iff\text{该实例的 q1 可行},$$
 
 ## 相关文件
 
-- [377](377_hardness_line_closure.md)（结论已撤回）
-- [376](376_witness_side_vacuous.md)（命题本身仍成立，但含义被更正）
-- [375](375_equation_conjunction_and_mismatch.md)（等式合取仍成立；"错位"表述已两次更正）
+- [377](415_hardness_line_closure.md)（结论已撤回）
+- [376](414_witness_side_vacuous.md)（命题本身仍成立，但含义被更正）
+- [375](413_equation_conjunction_and_mismatch.md)（等式合取仍成立；"错位"表述已两次更正）
 
 ## 状态
 

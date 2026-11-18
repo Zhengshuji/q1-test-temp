@@ -91,8 +91,8 @@ gadget 设计真正需要的是**秩极大**，而引理 3 给的是**扩展极�
 
 ## 相关文件
 
-- [353](353_multiplication_pinning.md)（钉住引理）
-- [354](354_pinned_gadgets_cannot_multiply.md)（钉住 ⟹ 线性）
+- [353](391_multiplication_pinning.md)（钉住引理）
+- [354](392_pinned_gadgets_cannot_multiply.md)（钉住 ⟹ 线性）
 - [307](307_soundness_obligations.md)（三义务，本文件落实"惩罚"）
 - [303](303_79_verdict_lifts.md)、[306](306_80_soundness_correction.md)
 - [80 号答复](../../for_expert/archive/80_wiring_copy_gadget-answer.md)（§5.4 第六步）

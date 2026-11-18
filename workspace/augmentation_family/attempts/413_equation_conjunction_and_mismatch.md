@@ -1,6 +1,6 @@
 > **表述修正（376）**：本文"错位墙"的写法**过强**。准确的说法是：
 > 见证侧的约束**筛不掉点**（纤维级刚性），所以"由见证上的等式产生可行/不可行区分"这条路为空；
-> 而 soundness 反而**自动成立**。详见 [376](376_witness_side_vacuous.md)。
+> 而 soundness 反而**自动成立**。详见 [376](414_witness_side_vacuous.md)。
 
 # 375 等式合取成立（$x=0\wedge y=0$）；但 0–1 路线撞上"见证侧只能开"的墙
 
@@ -98,9 +98,9 @@ $$\boxed{\text{本架构的等式只能落在实例数据上；而源的存在�
 
 ## 相关文件
 
-- [374](374_booleanity_gate.md)（布尔性门）
-- [373](373_expert102_audit.md)（102 号审计：不要悄悄把实例参数当见证变量）
-- [361](361_relation_gadgets_impossible.md)（纤维级刚性）
+- [374](412_booleanity_gate.md)（布尔性门）
+- [373](411_expert102_audit.md)（102 号审计：不要悄悄把实例参数当见证变量）
+- [361](399_relation_gadgets_impossible.md)（纤维级刚性）
 - [c373](../../../tools/verification/c373_equation_conjunction.py)
 
 ## 状态

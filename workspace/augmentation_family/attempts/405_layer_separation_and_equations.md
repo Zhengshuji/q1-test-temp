@@ -7,7 +7,7 @@ e$ 可解（SAT 本身就是存在多项式系统，解集可构造而 SAT 是 N
 > 保留的部分：可行轨迹的显式描述
 > $$\mathcal F_\omega=\{\operatorname{rank}H=\omega,\ \operatorname{rank}[H;H_A]\le\omega\}\cap\mathcal O_\omega$$
 > 以及层分离那次计算（层 1 非空 $\iff x
-otin\{0,1\}$）。详见 [368](368_expert100_audit.md)。
+otin\{0,1\}$）。详见 [368](406_expert100_audit.md)。
 
 # 367 层分离也走不通；以及"等式从哪来"这个根本问题
 
@@ -108,10 +108,10 @@ $P(\lambda)=[\lambda c-t_1w_1\mid\lambda c-t_2w_2]$，$w_i=(0;v_i)$。
 
 ## 相关文件
 
-- [366](366_or_not.md)（OR/NOT）
-- [365](365_k_block_soundness.md)（AND 的结构）
-- [361](361_relation_gadgets_impossible.md)（定理 A）
-- [360](360_expert99_audit.md)（99 号审计与"不用乘法门的归约"）
+- [366](404_or_not.md)（OR/NOT）
+- [365](403_k_block_soundness.md)（AND 的结构）
+- [361](399_relation_gadgets_impossible.md)（定理 A）
+- [360](398_expert99_audit.md)（99 号审计与"不用乘法门的归约"）
 
 ## 状态
 

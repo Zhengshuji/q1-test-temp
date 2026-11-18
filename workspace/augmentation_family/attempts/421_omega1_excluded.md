@@ -69,9 +69,9 @@ $\omega=1$ 时 $W$ 是一条线，所以每个非零的 $h_i^0$（或 $g_i^0$）
 
 ## 相关文件
 
-- [382](382_multiactive_tension.md)（活跃集是构造性集）
-- [381](381_active_set_discrete.md)（$\omega=1$ 的实测）
-- [379](379_expert104_audit.md)（判据）
+- [382](420_multiactive_tension.md)（活跃集是构造性集）
+- [381](419_active_set_discrete.md)（$\omega=1$ 的实测）
+- [379](417_expert104_audit.md)（判据）
 
 ## 状态
 

@@ -110,10 +110,10 @@ $\lambda\notin\{d_i\}$ 时 $\lambda I-D$ 可逆；$\lambda=d_j$ 时 $\ker(\lambd
 ## 相关文件
 
 - [100](../../for_expert/archive/100_architecture_limits.md)、[100-reply](../../for_expert/archive/100_architecture_limits-reply.md)
-- [361](361_relation_gadgets_impossible.md)（已改称纤维级刚性）
-- [366](366_or_not.md)（关块失败的解释已更正；布尔性缺口已记）
-- [367](367_layer_separation_and_equations.md)（"只给开条件"已撤回）
-- [365](365_k_block_soundness.md)（$k$ 块：猜想 → 定理）
+- [361](399_relation_gadgets_impossible.md)（已改称纤维级刚性）
+- [366](404_or_not.md)（关块失败的解释已更正；布尔性缺口已记）
+- [367](405_layer_separation_and_equations.md)（"只给开条件"已撤回）
+- [365](403_k_block_soundness.md)（$k$ 块：猜想 → 定理）
 
 ## 状态
 

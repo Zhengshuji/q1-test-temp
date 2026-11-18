@@ -76,9 +76,9 @@ $$\det\begin{pmatrix}x&0\\ 1&x-1\end{pmatrix}=x(x-1).$$
 
 ## 相关文件
 
-- [373](373_expert102_audit.md)（102 号审计；布尔性门是本轮建议）
-- [371](371_usable_equation_gate.md)（等式门）
-- [368](368_expert100_audit.md)（合取门、核等式引理）
+- [373](411_expert102_audit.md)（102 号审计；布尔性门是本轮建议）
+- [371](409_usable_equation_gate.md)（等式门）
+- [368](406_expert100_audit.md)（合取门、核等式引理）
 - [c372](../../../tools/verification/c372_booleanity_gate.py)
 
 ## 状态

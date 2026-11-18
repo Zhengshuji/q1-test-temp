@@ -114,8 +114,8 @@ $M_W$ 同时约束 $h_i$ 与 $g_i$，其并是 $\operatorname{rank}\begin{bmatri
 ## 相关文件
 
 - [99](../../for_expert/archive/99_linear_decoding_exclusion.md)、[99-reply](../../for_expert/archive/99_linear_decoding_exclusion-reply.md)
-- [358](358_clp_counterexample.md)（分解已改、闭包论证已改、证书已补）
-- [359](359_no_go_all_strata.md)（全局析取、非退化定义、范围收窄）
+- [358](396_clp_counterexample.md)（分解已改、闭包论证已改、证书已补）
+- [359](397_no_go_all_strata.md)（全局析取、非退化定义、范围收窄）
 - [c358](../../../tools/verification/c358_nonlinear_stratum_witness.py)
 
 ## 状态

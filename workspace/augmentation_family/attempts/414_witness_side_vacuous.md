@@ -1,6 +1,6 @@
 > **含义更正（378 自查）**：下表的最后一行（"见证上等式强行产生可行性区分"被堵）
 > **不推出**"归约不可能"。归约要的是"可行性 $\iff$ 可满足性"，而可行性是**实例数据**的条件；
-> 约束在见证上自动成立对 soundness 无碍。详见 [378](378_selfcheck_closure_retracted.md)。
+> 约束在见证上自动成立对 soundness 无碍。详见 [378](416_selfcheck_closure_retracted.md)。
 
 # 376 见证侧只能开：正式命题、对归约的确切含义、以及 375 需要修正的地方
 
@@ -90,10 +90,10 @@ $q$ 在其上为零 ⟹ 在 $M_W$ 上为零。$\square$
 
 ## 相关文件
 
-- [375](375_equation_conjunction_and_mismatch.md)（等式合取；本文修正其表述）
-- [374](374_booleanity_gate.md)（布尔性门）
-- [368](368_expert100_audit.md)（核等式引理、合取定理）
-- [361](361_relation_gadgets_impossible.md)（纤维级刚性）
+- [375](413_equation_conjunction_and_mismatch.md)（等式合取；本文修正其表述）
+- [374](412_booleanity_gate.md)（布尔性门）
+- [368](406_expert100_audit.md)（核等式引理、合取定理）
+- [361](399_relation_gadgets_impossible.md)（纤维级刚性）
 
 ## 状态
 

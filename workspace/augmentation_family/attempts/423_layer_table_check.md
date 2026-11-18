@@ -68,8 +68,8 @@
 
 ## 相关文件
 
-- [384](384_trivial_layer.md)（平凡层的刻画）
-- [379](379_expert104_audit.md)（层表纪律）
+- [384](422_trivial_layer.md)（平凡层的刻画）
+- [379](417_expert104_audit.md)（层表纪律）
 - [c375](../../../tools/verification/c375_layer_table.py)
 
 ## 状态

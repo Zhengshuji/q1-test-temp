@@ -125,10 +125,10 @@ $$\operatorname{row}H_{A,0}\subseteq W_0$$
 ## 相关文件
 
 - [98](../../for_expert/archive/98_multiplication_gate_anatomy.md)、[98-reply](../../for_expert/archive/98_multiplication_gate_anatomy-reply.md)
-- [352](352_arm_translation_analysis.md)（ARM 载体界，结论已收窄）
-- [353](353_multiplication_pinning.md)（钉住引理；仿射→线性已更正）
-- [354](354_pinned_gadgets_cannot_multiply.md)（钉住不能乘法；已加假设并升级为 pinned no-go）
-- [355](355_maximality_lemma.md)（极大性；已改"扩展极大"）
+- [352](390_arm_translation_analysis.md)（ARM 载体界，结论已收窄）
+- [353](391_multiplication_pinning.md)（钉住引理；仿射→线性已更正）
+- [354](392_pinned_gadgets_cannot_multiply.md)（钉住不能乘法；已加假设并升级为 pinned no-go）
+- [355](393_maximality_lemma.md)（极大性；已改"扩展极大"）
 
 ## 状态
 

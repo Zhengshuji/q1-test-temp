@@ -88,9 +88,9 @@ $$\operatorname{rank}P(\lambda)=\omega\ \ \forall\lambda,$$
 
 ## 相关文件
 
-- [363](363_and_soundness.md)（问题的提出与关块攻击）
-- [362](362_and_composition.md)（AND 组合的实验）
-- [361](361_relation_gadgets_impossible.md)（架构诊断）
+- [363](401_and_soundness.md)（问题的提出与关块攻击）
+- [362](400_and_composition.md)（AND 组合的实验）
+- [361](399_relation_gadgets_impossible.md)（架构诊断）
 - [c363](../../../tools/verification/c363_direct_sum_soundness.m)
 
 ## 状态

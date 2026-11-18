@@ -85,12 +85,12 @@ $$\mathcal L:=\bigl(\mathcal T\cap(W_0\times W_0)\bigr)^{m},\qquad W_0=\operator
 
 ## 相关文件
 
-- [353](353_multiplication_pinning.md)（钉住引理与权衡）
+- [353](391_multiplication_pinning.md)（钉住引理与权衡）
 - [307](307_soundness_obligations.md)（三义务与 rank forcing 的失败）
 - [303](303_79_verdict_lifts.md)、[306](306_80_soundness_correction.md)（乘法门实现与反例）
 - [80 号答复](../../for_expert/archive/80_wiring_copy_gadget-answer.md)（§5.2 / §5.4）
 - [322](322_hyperplane_determinism_components.md)（坏集闭，本定理用到）
-- [352](352_arm_translation_analysis.md)（ARM 翻译缺仿射控制）
+- [352](390_arm_translation_analysis.md)（ARM 翻译缺仿射控制）
 
 ## 状态
 

@@ -104,9 +104,9 @@ OR 需要相反的行为：**失败块不许拖累其它块**。但失败块的 
 
 ## 相关文件
 
-- [365](365_k_block_soundness.md)（AND 的结构与猜想）
-- [364](364_two_block_soundness.md)（两块 soundness 证明）
-- [361](361_relation_gadgets_impossible.md)（定理 A）
+- [365](403_k_block_soundness.md)（AND 的结构与猜想）
+- [364](402_two_block_soundness.md)（两块 soundness 证明）
+- [361](399_relation_gadgets_impossible.md)（定理 A）
 - [c366](../../../tools/verification/c366_or_not_gates.m)
 
 ## 状态

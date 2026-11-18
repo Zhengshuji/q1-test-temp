@@ -1,7 +1,7 @@
 > **结论已撤回（378 自查）**：本文的"两侧都不通 ⟹ 归约不可能"**不成立**。
 > 错在两处：(A) 是稻草人（归约从不需要把变量放进数据，它放的是**系数**）；
 > 更要紧的是把"约束自动成立"当成"归约不可能"——那一步没有蕴含，
-> 自动成立对 soundness **恰恰是好事**。正确的状态见 [378](378_selfcheck_closure_retracted.md)。
+> 自动成立对 soundness **恰恰是好事**。正确的状态见 [378](416_selfcheck_closure_retracted.md)。
 
 # 377 硬度线收束：源变量只能放在两侧，而两侧都不通
 
@@ -88,11 +88,11 @@ $$\boxed{\text{源变量放数据侧}=>\text{归约要预知解};\qquad \text{�
 
 ## 相关文件
 
-- [376](376_witness_side_vacuous.md)（见证侧只能开）
-- [375](375_equation_conjunction_and_mismatch.md)（等式合取）
-- [374](374_booleanity_gate.md)（布尔性门）
-- [368](368_expert100_audit.md)（核等式引理、合取定理）
-- [361](361_relation_gadgets_impossible.md)（纤维级刚性）
+- [376](414_witness_side_vacuous.md)（见证侧只能开）
+- [375](413_equation_conjunction_and_mismatch.md)（等式合取）
+- [374](412_booleanity_gate.md)（布尔性门）
+- [368](406_expert100_audit.md)（核等式引理、合取定理）
+- [361](399_relation_gadgets_impossible.md)（纤维级刚性）
 
 ## 状态
 

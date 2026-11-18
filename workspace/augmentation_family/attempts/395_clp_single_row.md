@@ -100,9 +100,9 @@ $(5b)$ 失败。所以 $\mathcal F_{r+1}=\varnothing$。$\square$
 
 ## 相关文件
 
-- [356](356_expert98_audit.md)（98 号裁决与四阶段路线）
-- [355](355_maximality_lemma.md)（极大性引理，本定理的工具）
-- [354](354_pinned_gadgets_cannot_multiply.md)（pinned no-go）
+- [356](394_expert98_audit.md)（98 号裁决与四阶段路线）
+- [355](393_maximality_lemma.md)（极大性引理，本定理的工具）
+- [354](392_pinned_gadgets_cannot_multiply.md)（pinned no-go）
 - [322](322_hyperplane_determinism_components.md)（坏集闭）
 - [c357](../../../tools/verification/c357_single_row_clp.py)
 

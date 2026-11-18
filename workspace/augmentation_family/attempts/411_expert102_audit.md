@@ -109,9 +109,9 @@ $P(\lambda)=\begin{pmatrix}-1&-1\\ \lambda u-w&\lambda u-w\end{pmatrix}$ 两列�
 ## 相关文件
 
 - [102](../../for_expert/archive/102_disjunction_wall.md)、[102-reply](../../for_expert/archive/102_disjunction_wall-reply.md)
-- [371](371_usable_equation_gate.md)（等式门：显示与证明已改）
-- [372](372_disjunction_obstruction.md)（Route A 已撤回）
-- [368](368_expert100_audit.md)（合取定理、核等式引理）
+- [371](409_usable_equation_gate.md)（等式门：显示与证明已改）
+- [372](410_disjunction_obstruction.md)（Route A 已撤回）
+- [368](406_expert100_audit.md)（合取定理、核等式引理）
 
 ## 状态
 

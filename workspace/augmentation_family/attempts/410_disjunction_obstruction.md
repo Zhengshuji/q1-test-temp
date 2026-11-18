@@ -4,7 +4,7 @@
 > 但 $H$ 的第一行是 $(t,t-1)$，需 $t=t-1$ ✗。**所以该实例对每个 $t$ 都不可行**——不是"析取塌缩成真"。
 > ② 本文的"Observation"（层按秩嵌套、高层更易）**部分不准确**：精确秩层是**互不相交**的，嵌套的是行列式集 $\{\operatorname{rank}H\le\omega\}$。
 > ③ 正确的障碍是**方阵铅笔**：$r=k=\omega$ ⟹ 谱条件不可能（但**不能**推广成"每个可行层都要 $\omega+1$ 行"）。
-> 详见 [373](373_expert102_audit.md)。本文的 Route B（同一层给合取）仍作为**失败的构造**保留。
+> 详见 [373](411_expert102_audit.md)。本文的 Route B（同一层给合取）仍作为**失败的构造**保留。
 
 # 372 析取的结构障碍：秩条件是合取，而层号的"或"会被高层吃掉
 
@@ -86,9 +86,9 @@ $H=\begin{pmatrix}t&t-1\\u_1&u_2\end{pmatrix}$、$H_A=\begin{pmatrix}1&1\\w_1&w_
 
 ## 相关文件
 
-- [371](371_usable_equation_gate.md)（等式门）
-- [368](368_expert100_audit.md)（合取定理、核等式引理）
-- [370](370_equation_gate_layer_masking.md)（层遮蔽）
+- [371](409_usable_equation_gate.md)（等式门）
+- [368](406_expert100_audit.md)（合取定理、核等式引理）
+- [370](408_equation_gate_layer_masking.md)（层遮蔽）
 
 ## 状态
 

@@ -114,9 +114,9 @@ $z_i(1-z_i)=0$ 与 $Bz=b$ 由"活跃子空间的条件"强加。
 ## 相关文件
 
 - [104](../../for_expert/archive/104_what_a_reduction_requires.md)、[104-reply](../../for_expert/archive/104_what_a_reduction_requires-reply.md)
-- [378](378_selfcheck_closure_retracted.md)（自查与撤回）
-- [376](376_witness_side_vacuous.md)（纤维级刚性）
-- [368](368_expert100_audit.md)（核等式引理）
+- [378](416_selfcheck_closure_retracted.md)（自查与撤回）
+- [376](414_witness_side_vacuous.md)（纤维级刚性）
+- [368](406_expert100_audit.md)（核等式引理）
 
 ## 状态
 
