@@ -41,22 +41,23 @@ PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 
 ABSTRACT = r"""
 \begin{abstract}
-For a linear system with a prescribed block of functional rows, feasibility of a functional observer
-of a given order is characterized by a pair of rank conditions on a compressed pencil. This paper
-treats the smallest non-trivial layer, in which the kernel of the compressed pencil has dimension one.
-The admissible kernel directions are exactly the real eigenvectors of the orthogonal compression of
-the state matrix to the unobservable subspace, restricted by the prescribed rows; consequently the
-design family is a finite union of relative Grassmann bundles over projective eigenspaces, with
-explicit fibre dimensions and nonemptiness conditions. On this parameterization feasibility is decided
-by exact algebra: the bad locus is closed, a generic greatest-common-divisor test settles each
-irreducible piece, and a full-rank leading-coefficient lemma turns a positive-degree function-field
-divisor into a certificate that an entire chart is bad. When the output dimension is fixed and every
-real eigenvalue of the compression is geometrically simple, the decision runs in polynomial bit
-complexity. A repeated-eigenspace example, with complete data and exact certificates, shows that
-feasibility need not be constant on a projective eigenspace, so selecting one eigenvector per
-eigenvalue is not a valid reduction; it does not assert hardness of the repeated case. A duality
-proposition identifies the projective direction with the annihilator of the common projection of the
-compressed-subspace formulation.
+The companion papers decide whether a functional observer of a prescribed order exists, and compute the
+minimum order. Neither describes the admissible designs. This paper does, for the smallest layer in
+which a direction exists: the case in which the kernel of the compressed pencil has dimension one.
+Six results are given. The admissible kernel directions are exactly the real eigenvectors of the
+orthogonal compression of the state matrix to the unobservable subspace, further restricted by the
+prescribed rows to a linear subspace of each eigenspace. Consequently the design family is a finite
+union of relative Grassmann bundles over projective eigenspaces, with explicit fibre dimensions and
+explicit nonemptiness conditions, and with a dichotomy between eigen and non-eigen directions. A
+single greatest-common-divisor computation over the function field of a chart decides every point of
+that chart, not merely a generic one; the step from the generic point to the whole chart is a
+full-rank leading-coefficient lemma, and without it the generic test is unsound as a chart test. When
+the output dimension is fixed and every real eigenvalue of the compression is geometrically simple,
+the decision runs in polynomial bit complexity. A repeated-eigenspace example, with complete rational
+data and exact certificates, shows that feasibility need not be constant on a projective eigenspace,
+so selecting one eigenvector per eigenvalue is not a valid reduction; no hardness statement for the
+repeated case is claimed. Finally, the projective direction is identified with the annihilator of the
+common projection used in the compressed-subspace formulation of the companion papers.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -86,7 +87,7 @@ ORDER = [
     "sec1s.tex",
     "sec2.tex",
     "sec3t.tex",
-    "sec4s.tex",
+    "sec4u.tex",
     "sec5s.tex",
     "sec6t.tex",
     "appAs.tex",

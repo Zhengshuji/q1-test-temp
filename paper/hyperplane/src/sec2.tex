@@ -36,25 +36,11 @@ if
   \label{eq:5bp}
   \rank(\lambda H-H_A)=\omega\qquad\text{for all }\lambda\in\mathbb C .
 \end{equation}
-This is the equivalent form in the compressed variables: \eqref{eq:5ap} yields \eqref{eq:5a}, the
-number $\omega$ agrees with $\rank[\mathcal L;CA;C]$, and \eqref{eq:5bp} is the statement that the
-pencil has constant rank. Condition \eqref{eq:5ap} is used only to confine the problem to a parameter
-space; it is not itself the object of study. The spectral condition is reformulated as follows.
-
-\begin{lem}
-  \label{lem:gcd}
-  Let $P(\lambda)=\lambda H-H_A$ be a $q\times k$ pencil and $\omega=\rank H$. If
-  $\row H_A\subseteq\row H$, then \eqref{eq:5bp} holds if and only if the maximal minors of order
-  $\omega$ of $P$ have no common complex root.
-\end{lem}
-
-\begin{proof}
-  Since $\row H_A\subseteq\row H$ implies $\row P(\lambda)\subseteq\row H$ for every $\lambda$, one has
-  $\rank P(\lambda)\le\omega$ everywhere. If $\lambda_0$ is a common root of all maximal minors of
-  order $\omega$, then $\rank P(\lambda_0)<\omega$, so \eqref{eq:5bp} fails. Conversely, if
-  \eqref{eq:5bp} holds, then at every $\lambda$ some maximal minor of order $\omega$ is nonzero, so
-  there is no common root.
-\end{proof}
+This equivalence, the identity $\omega=\rank[\mathcal L;CA;C]$, and the reformulation of
+\eqref{eq:5bp} as the absence of a common root of the maximal minors of the pencil are established in
+\cite{companion1}; they are used here and not re-proved. Condition \eqref{eq:5ap} only confines the
+problem to a parameter space. What this paper adds to the criterion is a statement about \emph{which
+points} a generic test covers, which is Lemma~\ref{sec4:lem:fullrank}.
 
 \subsection{Standing assumptions}
 \label{sec:prelim:assumptions}
