@@ -11,7 +11,7 @@
   以及五个框架问题（结构 vs 算法的次序、反例放开头还是单列一节、条件性复杂度能否作头条、
   与 Paper II 的对偶立为定理还是注记、哪些技术性改进可删）。
 
-- ~~105_active_subspace_tests.md~~ —— **已归档**（硬度线；见 archive/）。
+- ~~105_active_subspace_tests.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/428](../augmentation_family/attempts/428_expert105_audit.md)。
   活跃子空间三判据的**类型**问题：相容=闭、(ii) 秩补全=开、(iii) 生成铅笔=**未知**；
   若 (iii) 开则活跃集只能"空/单点/正维"，孤立多点不存在 ⟹ "用 $W$ 编码离散选择"需要**分量编号**而非孤立点。
   另记六原语、四条结构性事实（含 $(5a)\Rightarrow\operatorname{rank}P\le\omega$ 自动）、四条撤回。五问。
