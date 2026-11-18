@@ -4,6 +4,11 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
+- **[105_active_subspace_tests.md](105_active_subspace_tests.md)** —— **待回复**（硬度线）。
+  活跃子空间三判据的**类型**问题：相容=闭、(ii) 秩补全=开、(iii) 生成铅笔=**未知**；
+  若 (iii) 开则活跃集只能"空/单点/正维"，孤立多点不存在 ⟹ "用 $W$ 编码离散选择"需要**分量编号**而非孤立点。
+  另记六原语、四条结构性事实（含 $(5a)\Rightarrow\operatorname{rank}P\le\omega$ 自动）、四条撤回。五问。
+
 
 - **[105_hyperplane_prescribed_rows_and_complexity.md](105_hyperplane_prescribed_rows_and_complexity.md)** —— **待回复**。
   **（1）报告 103 号审计后的修正**：带预设行的定理 1′（底 $E_\mu^0$、纤维 $\operatorname{Gr}(s-\delta,\mathcal Q_v/\overline V_{0,v})$、
