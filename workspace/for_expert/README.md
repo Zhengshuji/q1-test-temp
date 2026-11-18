@@ -5,11 +5,11 @@
 
 ## 当前对外文档
 
-- **[106_paper_structure.md](106_paper_structure.md)** —— **待回复**（超平面线）。
-  **论文框架提案**：这篇文章要声称什么（七条定理包）、不声称什么、
-  按节的结构（引言 / 预备 / 层的几何 / 判定 / 复杂度 / 反例 / 与两篇的关系 / 精确计算附录），
-  以及五个框架问题（结构 vs 算法的次序、反例放开头还是单列一节、条件性复杂度能否作头条、
-  与 Paper II 的对偶立为定理还是注记、哪些技术性改进可删）。
+- ~~106_paper_structure.md~~ —— **已归档**（超平面线；见 archive/）。
+  **论文框架提案的结论**：框架通过（"ready to guide a full manuscript"）；**结构在前**；
+  四条贡献；**三条主张必须分清**（整层精确判定 / 几何单谱多项式 / 反例只否定某约化）；
+  复杂度用"实谱的几何单谱"；对偶立为命题；闭性与满秩引理统一；实点稠密性要明写。
+  落实见 [attempts/388](../augmentation_family/attempts/388_expert106_structure.md)。
 
 - ~~105_active_subspace_tests.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/428](../augmentation_family/attempts/428_expert105_audit.md)。
   活跃子空间三判据的**类型**问题：相容=闭、(ii) 秩补全=开、(iii) 生成铅笔=**未知**；
