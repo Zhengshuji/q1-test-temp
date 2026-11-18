@@ -5,15 +5,14 @@
 
 > **专家 105 号审计后的两处更正（必须与本文件同时读）**：
 > 1. **$L_0$ 的秩**：记 $t_0=\operatorname{rank}L_0$，则 $\dim V\le t_0+(q-r_0)$。所以除非 $\operatorname{rank}L_0=r_0$，
->    行空间**达不到** $q$ 维——**引理 7（全行秩归一化）的前提不足**。修法：
->    **Route A** 把 $\operatorname{rank}L_0=r_0$ 写成显式假设；**Route B** 用
->    $$q_{\mathrm{eff}}=t_0+q-r_0,\qquad s_{\mathrm{eff}}=q_{\mathrm{eff}}-(k-1),\qquad
->    \text{纤维}=\operatorname{Gr}\bigl(s_{\mathrm{eff}}-\delta,\ \mathcal Q_v/\overline V_{0,v}\bigr).$$
+>    行空间**达不到** $q$ 维——**引理 7（全行秩归一化）的前提不足**。
+>    **已解决（385）**：问题定义要求 $\mathcal L$ 行满秩 ⟹ $t_0=r_0$ 是**可行性必要条件**（否则任何 $q$ 都不可行）。
+>    所以这是**前置检查**，不是额外假设；Route B 不需要。
 > 2. **满秩首项系数引理**：图表上 $\operatorname{rank}H\equiv\omega$ ⟹ 每点至少有一个极大子式的 $\lambda$-次数恰为 $\omega$；
 >    于是函数域 gcd 次数为正 ⟹ **每个特化点**都有非平凡公因子 ⟹ 整图卡全坏。
 >    这是"generic gcd 正次数 ⟹ 整图卡坏"的**唯一正确理由**。
 >
-> 详见 [384](384_expert105_audit.md)。
+> 详见 [384](384_expert105_audit.md)、[385](385_L0_rank_resolution.md)。
 
 ## 目标
 
