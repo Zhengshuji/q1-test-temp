@@ -1,9 +1,17 @@
-﻿\section{Proofs of the estimates}\label{appBC}\label{appB}\label{app:subresultant}
+\section{Proofs of the estimates}\label{appBC}\label{appB}\label{app:subresultant}
 
 This appendix proves the bounds that Section~\ref{sec5} states in $\poly$ form, recording the explicit
 estimates. Notation is that of Sections~\ref{sec:prelim} and~\ref{sec5}; $\tau$ is the encoding length
 of $(A,C,L_0,q)$; $\beta(x)$ is the largest bit length of the numerator and denominator of a rational
 $x$, extended entrywise to matrices; logarithms are to base $2$; constants are not optimized.
+
+Every field that occurs below is a number field in the representation of
+Definition~\ref{sec5:def:model}: $K=\mathbb{Q}[\theta]/(f_K)$ with $f_K\in\mathbb{Z}[\theta]$
+primitive of degree $d_K\le n$ and height $\beta_K=\poly(n,\tau)$, elements represented by coordinate
+vectors in the power basis, and the \emph{size} of an element meaning the largest bit length of those
+coordinates. Thus a statement such as ``height at most $\beta$'' always refers to that representation,
+and every bound below is uniform in the field because $d_K$ and $\beta_K$ are themselves bounded by
+$\poly(n,\tau)$ (Lemma~\ref{appBC:lem:bases}).
 
 \subsection{Proof of Lemma~\ref{sec5:lem:height}: heights}\label{appBC:sub:norm}
 
@@ -41,17 +49,20 @@ controlled by the adjugate bound alone, whose entries are $(k-1)$-minors bounded
 \end{proof}
 
 \begin{lem}[explicit form of Lemma~\ref{sec5:lem:height}(b)--(d)]\label{appBC:lem:charpoly}\label{appBC:lem:root}\label{appBC:cor:root}\label{appBC:lem:bases}\label{appBC:sub:roots}
-With $K=\mathbb{Q}(\mu)$ and $d=[K:\mathbb{Q}]\le n$:
+Let $K=\mathbb{Q}(\mu)$ be represented as in Definition~\ref{sec5:def:model}, with
+$d_K=[K:\mathbb{Q}]\le n$ and $\beta_K=\beta(f_K)$.
 \begin{enumerate}[label=(\roman*),leftmargin=*]
 \item after clearing denominators and taking the primitive part,
 $\beta(\chi_M)\le k\bigl(\beta(M)+\tfrac12\log_2 k\bigr)+\beta(M)+k=\poly(n,\tau)$;
-\item every root $\mu$ of $\chi_M$ satisfies $d\le k\le n$ and
-$h(\mu)\le\beta(\chi_M)+\tfrac12\log_2(k+1)+1$, and the real roots are separable into pairwise
-disjoint rational intervals in bit complexity $\poly(n,\tau)$ \cite{bpr06};
+\item every root $\mu$ of $\chi_M$ satisfies $d_K\le k\le n$ and
+$h(\mu)\le\beta(\chi_M)+\tfrac12\log_2(k+1)+1$, so $\beta_K\le\beta(\chi_M)+\tfrac12\log_2(k+1)+1$;
+the real roots are separable into pairwise disjoint rational intervals in bit complexity
+$\poly(n,\tau)$ \cite{bpr06};
 \item $E_\mu=\ker(M-\mu I)$ has over $K$ a primitive vector $a$ with
-$\beta(a)\le2\bigl(\tfrac k2\log_2 k+k(\beta(M)+\beta(\mu))\bigr)$, bases of $E_\mu^0$,
+$\beta(a)\le2\bigl(\tfrac k2\log_2 k+k(\beta(M)+\beta_K)\bigr)$, bases of $E_\mu^0$,
 $U_v^\perp$, $D_v=K_0\cap U_v^\perp$ and $\mathcal{Q}_v/\overline{V}_{0,v}$ are computable over $K$
-with bit length $\poly(n,\tau)$, and the bit complexity of all these computations is $\poly(n,\tau)$.
+with element sizes $\poly(n,\tau)$, and the bit complexity of all these computations is
+$\poly(n,\tau)$.
 \end{enumerate}
 \end{lem}
 
@@ -63,9 +74,9 @@ adds $\poly(n,\tau)$ bits, and Faddeev--LeVerrier or interpolation gives a polyn
 satisfies $\log^{+}|\sigma(\mu)|\le\beta(\chi_M)+1$, and dividing by the degree gives the height bound
 \cite{hj13}. (iii) The vector $a$ spans $\ker(M-\mu I)$ over $K$ and its coordinates are ratios of
 $(k-1)$-minors over $K$ to a nonzero principal one, bounded by Hadamard together with
-$\beta(M),\beta(\mu)$; each of the four spaces is a kernel, image, sum or quotient of matrices over $K$
-of size at most $n$, and all inner products lie in $K$; the complexity follows from $d\le n$, a
-polynomial arithmetic count, and arithmetic in $K$ at cost $\poly(d,\beta(\mu))$ bits
+$\beta(M),\beta_K$; each of the four spaces is a kernel, image, sum or quotient of matrices over $K$
+of size at most $n$, and all inner products lie in $K$; the complexity follows from $d_K\le n$, a
+polynomial arithmetic count, and arithmetic in $K$ at cost $\poly(d_K,\beta_K)$ bits
 \cite{lan02,vzgg03}.
 \end{proof}
 
@@ -92,9 +103,12 @@ With $d_{\mathrm{chart}}=m(\widetilde r-m)$:
 $\binom q\omega\binom k\omega=k\binom qs\le n\sum_{j\le2p+1}\binom nj=n^{O(p)}$;
 \item the chart cover of $\Gr(m,\widetilde r)$ has $\binom{\widetilde r}{m}\le2^{\widetilde r}\le2^{2p}$
 elements, with at most $k\le n$ pieces, hence at most $n\cdot2^{2p}$ charts;
-\item the dense size satisfies
-$D_{\mathrm{minor}}=\omega\binom{d_{\mathrm{chart}}+\omega}{d_{\mathrm{chart}}}\le n\binom{n+p^{2}}{p^{2}}=n^{O(p^{2})}$,
-which is a polynomial in $n$ once $p$ is fixed, the exponent involving $p^{2}$ only.
+\item the dense size of a maximal minor, and of every subresultant below, is
+\begin{equation}\label{appBC:eq:denseminor}
+D=\binom{d_{\mathrm{chart}}+2\omega^{2}}{d_{\mathrm{chart}}},\qquad d_{\mathrm{chart}}\le p^{2},
+\end{equation}
+so $D\le\binom{p^{2}+2n^{2}}{p^{2}}=n^{O(p^{2})}$, a polynomial in $n$ once $p$ is fixed, the exponent
+involving $p^{2}$ only.
 \end{enumerate}
 \end{lem}
 
@@ -148,20 +162,52 @@ $2j$ columns, so $S_0=\operatorname{Res}(f,g)$. Three properties matter: each $S
 $K[X][\lambda]$ (\emph{fraction-free}, the decisive advantage over Euclid), $\deg_\lambda S_j\le j$
 (\emph{degree}), and with $j^{*}=\max\{j:S_j\neq0\}$ one has
 $\deg_\lambda\gcd_{K(X)[\lambda]}(f,g)=j^{*}$ (\emph{gcd degree}), so $f,g$ are coprime if and only if
-$S_0\neq0$. Here $m,n\le\omega$, so $\operatorname{Syl}(f,g)$ is at most $(2\omega)\times(2\omega)$
-with entries of $X$-degree $\le\omega$ and height $\le\beta$; each $S_j$ has $X$-degree at most
-$2\omega^{2}$ and height $\poly(\omega,\beta)$, and dense size
-$D=\binom{d+2\omega^{2}}d=O(\omega^{2d})=n^{O(p^{2})}$ for fixed $d\le p^{2}$, compatible with the
-looser bound of Lemma~\ref{sec5:lem:subres}. The chain is computed only up to the first vanishing
-entry, so its length is at most $\omega$.
+$S_0\neq0$. The sizes are as follows. The inputs satisfy
+\begin{equation}\label{appBC:eq:sizesin}
+\begin{gathered}
+\deg_\lambda f,\ \deg_\lambda g\le\omega,\qquad
+\deg_X f,\ \deg_X g\le\omega,\\
+\text{coefficient size}\le\beta ,
+\end{gathered}
+\end{equation}
+where $X$ carries $d\le p^{2}$ parameters and $\beta$ is measured in the representation of $K$. Hence
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\operatorname{Syl}(f,g)$ has order $m+n\le2\omega$, and each of its entries is a coefficient of
+$f$ or $g$, so of $X$-degree $\le\omega$ and size $\le\beta$;
+\item the chain has $m+1\le\omega+1$ members $S_0,\dots,S_m$, and it is computed only up to the first
+vanishing member, so its length is at most $\omega$;
+\item each $S_j$ is a $(2\omega-j)\times(2\omega-j)$ determinant of such entries, hence
+\begin{equation}\label{appBC:eq:sizesout}
+\begin{gathered}
+\deg_X S_j\le2\omega^{2},\\
+\text{coefficient size}\le\beta_S,\\
+\beta_S:=2\omega\bigl(\beta+\omega\log_2(2\omega)\bigr)+\poly(d_K,\beta_K),
+\end{gathered}
+\end{equation}
+by Hadamard's inequality applied to the $2\omega$ rows;
+\item the dense size of such an object is
+\begin{equation}\label{appBC:eq:dense}
+\begin{gathered}
+D=\binom{d+2\omega^{2}}{d}=\binom{p^{2}+2\omega^{2}}{p^{2}},\\
+D=n^{O(p^{2})}\ \text{for fixed } p,
+\end{gathered}
+\end{equation}
+since $d\le p^{2}$ and $\omega\le n$; note that $D$ is polynomial in $n$ once $p$ is fixed, the
+exponent depending on $p^{2}$ only.
+\end{enumerate}
+The cost of the fraction-free chain is $\poly(D,\beta_S)$, i.e.\ polynomial in the number of
+coefficients and in their bit length, by (S4).
 
 \begin{prop}[iteration and cost]\label{appBC:prop:iter}\label{appBC:prop:cost}\label{appBC:rem:pairwise}
-Let $m_1,\dots,m_\ell\in K[X][\lambda]$ have $X$-degree at most $\omega$ and height at most $\beta$.
-Then
+Let $K$ be a number field in the representation of Definition~\ref{sec5:def:model}, and let
+$m_1,\dots,m_\ell\in K[X][\lambda]$ satisfy \eqref{appBC:eq:sizesin} with $\ell=n^{O(p)}$. Then:
 \begin{enumerate}[label=(\roman*),leftmargin=*]
 \item $\gcd(m_1,\dots,m_\ell)=\gcd\bigl(\gcd(m_1,\dots,m_{\ell-1}),m_\ell\bigr)$, and iterating in the
-order of the indices keeps every argument within the degree and height bounds;
-\item the iterated algorithm computes the gcd within $\poly(\ell,D,\beta)$, and the test ``degree
+order of the indices never increases the $\lambda$-degree or the $X$-degree;
+\item the coefficient size of every iterated primitive gcd, and of every intermediate subresultant, is
+at most $\beta_S$ of \eqref{appBC:eq:sizesout}, \emph{uniformly} over the iteration; it is bounded by
+the input data, not decreased by the iteration;
+\item the iterated algorithm computes the gcd within $\poly(\ell,D,\beta_S)$, and the test ``degree
 positive'' agrees with ``all $\ell$ polynomials have a nontrivial common factor'';
 \item a test based on \emph{pairwise} resultants would not do: for $f_1=\lambda(\lambda-1)$,
 $f_2=\lambda(\lambda-2)$, $f_3=(\lambda-1)(\lambda-2)$ every pairwise resultant vanishes, yet
@@ -170,10 +216,15 @@ $\gcd(f_1,f_2,f_3)=1$.
 \end{prop}
 
 \begin{proof}
-(i) Associativity of the gcd, and the degrees do not increase because
-$\deg_\lambda\gcd(m_1,\dots,m_{\ell-1})\le\deg_\lambda m_1\le\omega$, the same holding for the
-$X$-degree and the height. (ii) There are $\ell-1$ steps, each using the subresultant chain above, and
-neither the $X$-degree nor the height increases. (iii) Direct verification: $\lambda$ divides $f_1$,
+(i) Associativity of the gcd; a gcd in $K[X][\lambda]$, taken primitive, divides its arguments in
+$K[X][\lambda]$, so its $\lambda$-degree and its $X$-degree are bounded by those of the arguments and
+never increase along the iteration. (ii) The primitive gcd of a step divides one of its arguments in
+the UFD $K[X][\lambda]$ (Gauss's lemma), so by the factor-height bound (S5) its coefficient size is at
+most the size bound attached to that argument, namely $\beta_S$ of \eqref{appBC:eq:sizesout}; the same
+bound applies to every intermediate subresultant by item (a) of the description of the chain. The bound
+is therefore uniform, but it is \emph{not} claimed to decrease from step to step: a gcd can be as
+large, in coefficient size, as the input it divides. (iii) There are $\ell-1$ steps, each costing
+$\poly(D,\beta_S)$ by (S4), and the total follows. (iv) Direct verification: $\lambda$ divides $f_1$,
 $f_2$; $\lambda-1$ divides $f_1,f_3$; $\lambda-2$ divides $f_2,f_3$; no factor divides all three.
 \end{proof}
 
