@@ -45,7 +45,7 @@ $$\text{在 }(d+1)^{\,m}\ \text{个格点上逐一检验}\ R\ne0\ \Longleftright
 $$\operatorname{finrank}(\operatorname{range}(f\circ g))
 =\operatorname{finrank}(\operatorname{range}g)-\operatorname{finrank}(\operatorname{range}g\sqcap\ker f).$$
 
-- **结果**：[`tools/lean/MyProof/PropC.lean`](../../../tools/lean/MyProof/PropC.lean) 编译通过（`lake env lean` **exit=0**），
+- **结果**：[`tools/lean/MyProof/PropC.lean`](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/PropC.lean) 编译通过（`lake env lean` **exit=0**），
   三条声明 `propC_rank_identity`、`propC_consequence`、`rank_drop_of_mem_common` 已登记
   `tools/lean/STATEMENT_MAP.md`，`audit_lean_statements` 0 问题。
   （第三条是 Prop D 的核心抽象形式：$v\ne0$ 同时在 $\operatorname{range}g$ 与 $\ker f$ 里 ⟹ 秩至少降一。）

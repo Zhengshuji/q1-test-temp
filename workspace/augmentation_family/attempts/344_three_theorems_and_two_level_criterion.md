@@ -41,7 +41,7 @@ $$n-2-p=n-3\le k-1 .$$
   故 $\deg\det(\lambda X'-G')=k-1\ge1$，在 $\mathbb C$ 上有根 ⟹ 该处降秩 ⟹ 坏。$\square$
 
 **等级**：`[已证-纸面]`（M3：96 号 + 97 号两轮确认；前提 $q=n-2$ 由 97 号指出）。
-**`[Lean]`（取根一步）**：`quadratic_has_root`（[Quad.lean](../../../tools/lean/MyProof/Quad.lean)，
+**`[Lean]`（取根一步）**：`quadratic_has_root`（[Quad.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/Quad.lean)，
 `lake env lean` 退出码 0）——代数闭域上非平凡二次必有根，即 $\det(\lambda X'-G')$ 首项系数可逆时的"必有复根"。
 矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"未形式化，已在 `STATEMENT_MAP` 的差异栏注明。
 
@@ -63,7 +63,7 @@ $\ker L=V^\perp$，得恒等式。再由 $V\subseteq v^\perp$（自由行的条�
 若 $v\in AK_0$ 则 $AK_0\cap V^\perp\ni v\ne0$，得 (2)。(3) 由 (2) 与 $v\in AK_0$。$\square$
 
 **等级**：`[已证-纸面]`（M3：97 号逐项核过，无需额外假设）。**`[Lean]`**：
-`propC_rank_identity` / `propC_consequence`（[PropC.lean](../../../tools/lean/MyProof/PropC.lean)，
+`propC_rank_identity` / `propC_consequence`（[PropC.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/PropC.lean)，
 `lake env lean` 退出码 0；已登记 `tools/lean/STATEMENT_MAP.md` §PropC.lean）。
 抽象核：$\operatorname{finrank}(\operatorname{range}g)=\operatorname{finrank}(\operatorname{range}(f\circ g))
 +\operatorname{finrank}(\operatorname{range}g\sqcap\ker f)$，取 $g=AN$、$f=L$ 即得。
@@ -79,7 +79,7 @@ $AK_0=\operatorname{span}\{(2,0,0,0,0),(3,-3,0,0,0)\}$，$\dim(AK_0)=2=\omega$�
 由 Prop C，$\operatorname{rank}H_A\le1<\omega$ 对每个可容许 $V$。$\square$
 
 **等级**：`[已证-纸面]` + `[精确验证 40/40]`（M3）。**`[Lean]`（核心抽象形式）**：
-`rank_drop_of_mem_common`（[PropC.lean](../../../tools/lean/MyProof/PropC.lean)，`lake env lean` 退出码 0）——
+`rank_drop_of_mem_common`（[PropC.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/PropC.lean)，`lake env lean` 退出码 0）——
 "$v\ne0$ 同时落在 $\operatorname{range}g$ 与 $\ker f$ ⟹ 复合秩至少降一"，取 $g=AN$、$f=L$ 即得
 $\operatorname{rank}(LAN)+1\le\dim(AK_0)$；具体矩阵 $A$ 的秩计算仍未形式化。
 

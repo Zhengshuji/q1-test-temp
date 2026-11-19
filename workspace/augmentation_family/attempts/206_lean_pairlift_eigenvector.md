@@ -15,7 +15,7 @@
 
 ## 做法
 
-文件：[tools/lean/MyProof/InvarianceKernel.lean](../../../tools/lean/MyProof/InvarianceKernel.lean)
+文件：[tools/lean/MyProof/InvarianceKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/InvarianceKernel.lean)
 
 ```lean
 theorem pairLift_annihilator (A : V →ₗ[K] V) (V₀ : Submodule K V) :
@@ -73,7 +73,7 @@ EXIT:0
 ## 相关文件
 
 * [attempts/201](201_pair_lift_theorem.md)、[attempts/205](205_AinvK0_impossible.md)
-* [tools/lean/MyProof/InvarianceKernel.lean](../../../tools/lean/MyProof/InvarianceKernel.lean)
+* [tools/lean/MyProof/InvarianceKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/InvarianceKernel.lean)
 * [tools/lean/STATEMENT_MAP.md](../../../tools/lean/STATEMENT_MAP.md) §B.27
 
 ## 状态

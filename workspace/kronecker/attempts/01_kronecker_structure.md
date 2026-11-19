@@ -97,7 +97,7 @@ $\operatorname{rank}Q_L=j+\operatorname{rank}Q_{\rm quot}$（17 个 $\lambda$ �
 
 - [kron_t4b_search.py](../../../tools/verification/kron_t4b_search.py)：搜 $n=6,7,8,9,10$（每维 6 seed），
   **260 个合法铅笔、188 个可行**，T4-b 两种等价形式**全部成立**，**反例 0 个**；
-- **B.6 的 Lean 内核**：[tools/lean/MyProof/KronCoeff.lean](../../../tools/lean/MyProof/KronCoeff.lean)
+- **B.6 的 Lean 内核**：[tools/lean/MyProof/KronCoeff.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronCoeff.lean)
   （`RowContains` / `kron_coeff_chain_strong` / `kron_coeff_chain` / `kron_coeff_const` / `kron_coeff_mem_N`），
   `check_lean.sh` 51/51 OK，STATEMENT_MAP 144 声明 / 132 条 / 0 问题。
 

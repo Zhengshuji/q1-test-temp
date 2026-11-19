@@ -33,9 +33,9 @@ $$q_0=\sum_{j=1}^r\eta_j\qquad(\text{P1 Theorem 2}),$$
 | [`01_描述与意义.md`](01_描述与意义.md) | $(5a)$ 是什么、三种等价形式、控制论意义、与 $(5b)$/q1 的关系 |
 | [`02_证明.md`](02_证明.md) | T1、核条件、Lean 链（`ABridge`/`Factor`）、T3/T4、$q_0$、q2、q3 |
 | [`03_验证.md`](03_验证.md) | 如何跑、测试结果、局限 |
-| [`lean/ABridge.lean`](lean/ABridge.lean) | Lean：$(A)$ 的秩形式 $\iff$ 分解 |
-| [`lean/Factor.lean`](lean/Factor.lean) | Lean：分解 $\iff$ 三重核条件；`tuple_apply` |
-| [`lean/DimCount.lean`](lean/DimCount.lean) | Lean：维数计数（阈值侧的辅助） |
+| [`lean/ABridge.lean`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/ABridge.lean) | Lean：$(A)$ 的秩形式 $\iff$ 分解 |
+| [`lean/Factor.lean`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/Factor.lean) | Lean：分解 $\iff$ 三重核条件；`tuple_apply` |
+| [`lean/DimCount.lean`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/DimCount.lean) | Lean：维数计数（阈值侧的辅助） |
 | [`scripts/verify_5a.py`](scripts/verify_5a.py) | 独立检查：三种等价形式 + `p1` 的 $q_0$ |
 
 > `lean/` 下是 `scripts/lean/` 的副本，便于归档查阅；编译以 `scripts/lean/` / WSL 工程
@@ -45,9 +45,9 @@ $$q_0=\sum_{j=1}^r\eta_j\qquad(\text{P1 Theorem 2}),$$
 
 | 内容 | 状态 | 依据 |
 |---|---|---|
-| $(5a)\iff$ 4 块 $\iff\operatorname{row}(LA)\subseteq\operatorname{row}(L,CA,C)$ | ✅ 已证 | T1；[`ABridge`](lean/ABridge.lean) |
-| $(A)\iff$ 分解 $LA=\Lambda L+G_0C+G_1CA$ | ✅ 已证（Lean） | [`ABridge.decomp_iff_rank`](lean/ABridge.lean) |
-| 分解 $\iff$ 核条件 $\ker[L;CA;C]\subseteq\ker(LA)$ | ✅ 已证（Lean） | [`Factor.decomp_iff_ker`](lean/Factor.lean) |
+| $(5a)\iff$ 4 块 $\iff\operatorname{row}(LA)\subseteq\operatorname{row}(L,CA,C)$ | ✅ 已证 | T1；[`ABridge`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/ABridge.lean) |
+| $(A)\iff$ 分解 $LA=\Lambda L+G_0C+G_1CA$ | ✅ 已证（Lean） | [`ABridge.decomp_iff_rank`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/ABridge.lean) |
+| 分解 $\iff$ 核条件 $\ker[L;CA;C]\subseteq\ker(LA)$ | ✅ 已证（Lean） | [`Factor.decomp_iff_ker`](../../trash/lean_removed_2026-11-19/proof/5a_archive/lean/Factor.lean) |
 | $(A)$ 的精确阈值 $k+\dim(E+\operatorname{row}B_{A,T})\ge d_C$ | ✅ 已证 | T3/T4，[FINAL](../../archive/paper_drafts/FINAL.md#L146-L155) |
 | 只要求 $(A)$ 的最小行数 $q_0=\sum\eta_j$ | ✅ 定理（P1 Thm 2） | 项目**未独立证明** ⚠️ |
 | 候选行族约束不增加硬度（q2） | ✅ 已证 | [q2.md](../../archive/problem_statements/q2.md#L35-L52) |

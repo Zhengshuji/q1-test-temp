@@ -37,11 +37,11 @@ $$\underbrace{\operatorname{rank}(\lambda H-F)\le h}_{\text{上界：免费，�
 | [`02_证明.md`](02_证明.md) | 数学证明（原始 4 块形式 + 约化铅笔形式）+ Lean 形式化说明 |
 | [`03_验证.md`](03_验证.md) | 本次修正了什么、如何复现、测试结果、遗留问题 |
 | [`lean/README.md`](lean/README.md) | Lean 归档说明：依赖链、如何编译 |
-| [`lean/MyProof/Theorems/UpperBound.lean`](lean/MyProof/Theorems/UpperBound.lean) | 本次新增的 5 条上界定理 |
-| [`lean/MyProof/Theorems/Pencil.lean`](lean/MyProof/Theorems/Pencil.lean) | T5′ 恒等式（依赖） |
-| [`lean/MyProof/Theorems/Factor.lean`](lean/MyProof/Theorems/Factor.lean) | `tuple` / `tuple_apply` / `decomp_iff_ker`（依赖） |
-| [`lean/MyProof/Theorems/ABridge.lean`](lean/MyProof/Theorems/ABridge.lean) | $(A)$ 秩形式 $\iff$ 分解（依赖） |
-| [`lean/MyProof/Theorems.lean`](lean/MyProof/Theorems.lean) | 归档用的**最小**根文件（只 import 上面四个模块） |
+| [`lean/MyProof/Theorems/UpperBound.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems/UpperBound.lean) | 本次新增的 5 条上界定理 |
+| [`lean/MyProof/Theorems/Pencil.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems/Pencil.lean) | T5′ 恒等式（依赖） |
+| [`lean/MyProof/Theorems/Factor.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems/Factor.lean) | `tuple` / `tuple_apply` / `decomp_iff_ker`（依赖） |
+| [`lean/MyProof/Theorems/ABridge.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems/ABridge.lean) | $(A)$ 秩形式 $\iff$ 分解（依赖） |
+| [`lean/MyProof/Theorems.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems.lean) | 归档用的**最小**根文件（只 import 上面四个模块） |
 | [`scripts/verify_upper_bound.py`](scripts/verify_upper_bound.py) | 数值/符号验证脚本（含 `cond_5b` 回归） |
 
 > **Lean 不是“一个文件”**：`UpperBound.lean` 依赖 `Pencil.lean`、`Factor.lean`、`ABridge.lean` 和 `Mathlib`。
@@ -61,7 +61,7 @@ $$\underbrace{\operatorname{rank}(\lambda H-F)\le h}_{\text{上界：免费，�
 
 | 问题 | 修正 |
 |---|---|
-| Lean 里 **没有** 上界定理 | 新增 [`UpperBound.lean`](lean/MyProof/Theorems/UpperBound.lean)：矩阵形式、线性映射形式、原始 4 块形式、端到端（抽象 (5a) ⟹ 上界） |
+| Lean 里 **没有** 上界定理 | 新增 [`UpperBound.lean`](../../trash/lean_removed_2026-11-19/proof/5b_upper_bound/lean/MyProof/Theorems/UpperBound.lean)：矩阵形式、线性映射形式、原始 4 块形式、端到端（抽象 (5a) ⟹ 上界） |
 | Lean 的 `T2_pencil_rank` 只是同义反复（两边是同一矩阵） | 保留为恒等式辅助引理；真正的内容移到 `UpperBound.lean`，并在 `03_验证.md` 说明 |
 | `exact_gcd.cond_5b` **只查下界**（$\rho$ 阶子式 gcd），会假阳性 | `cond_5b` 现在同时检查 $(ρ+1)$ 阶子式（上界）与 $\rho$ 阶子式 gcd（下界）；$\rho=0$ 时等价于 $F=0$ |
 | 缺少回归用例 | 新增假阳性用例、$\rho=0$ 用例、合法 $(5b)$ 用例 |

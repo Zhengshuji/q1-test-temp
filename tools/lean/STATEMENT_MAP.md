@@ -83,7 +83,7 @@
 
 
 
-> 源文件归档在 [proof/xw_decomposition/lean/MyProof/ProjW.lean](../../proof/xw_decomposition/lean/MyProof/ProjW.lean)。
+> 源文件归档在 [proof/xw_decomposition/lean/MyProof/ProjW.lean](../../trash/lean_removed_2026-11-19/proof/xw_decomposition/lean/MyProof/ProjW.lean)。
 
 
 
@@ -109,7 +109,7 @@
 
 
 
-> 源文件归档在 [proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean](../../proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean)。
+> 源文件归档在 [proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean](../../trash/lean_removed_2026-11-19/proof/h2_dim_arithmetic/lean/MyProof/DimArithmetic.lean)。
 
 
 
@@ -129,7 +129,7 @@
 
 
 
-> 源文件 [tools/lean/MyProof/KronCoeff.lean](MyProof/KronCoeff.lean)；纸面证明见 [proof/kron_null_module/theorem.md](../../proof/kron_null_module/theorem.md)（docs/02 B.6）。
+> 源文件 [tools/lean/MyProof/KronCoeff.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronCoeff.lean)；纸面证明见 [proof/kron_null_module/theorem.md](../../proof/kron_null_module/theorem.md)（docs/02 B.6）。
 
 
 
@@ -155,7 +155,7 @@
 
 
 
-> 源文件 [tools/lean/MyProof/KronFactor.lean](MyProof/KronFactor.lean)；纸面证明见
+> 源文件 [tools/lean/MyProof/KronFactor.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronFactor.lean)；纸面证明见
 
 > [proof/t4b_infinite_divisors/theorem.md](../../proof/t4b_infinite_divisors/theorem.md) 与
 
@@ -179,7 +179,7 @@
 
 
 
-> 源文件归档在 [proof/p_is_polynomial/lean/MyProof/D1Core.lean](../../proof/p_is_polynomial/lean/MyProof/D1Core.lean)。
+> 源文件归档在 [proof/p_is_polynomial/lean/MyProof/D1Core.lean](../../trash/lean_removed_2026-11-19/proof/p_is_polynomial/lean/MyProof/D1Core.lean)。
 
 
 
@@ -201,7 +201,7 @@
 
 
 
-> 源文件归档在 [proof/top_layer_observability/lean/MyProof/PBH.lean](../../proof/top_layer_observability/lean/MyProof/PBH.lean)。
+> 源文件归档在 [proof/top_layer_observability/lean/MyProof/PBH.lean](../../trash/lean_removed_2026-11-19/proof/top_layer_observability/lean/MyProof/PBH.lean)。
 
 
 
@@ -227,7 +227,7 @@
 
 
 
-> 源文件归档在 [proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean](../../proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean)。
+> 源文件归档在 [proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean](../../trash/lean_removed_2026-11-19/proof/cyclic_vector_criterion/lean/MyProof/CyclicVector.lean)。
 
 
 
@@ -263,7 +263,7 @@
 
 
 
-> 源文件归档在 [proof/b4_full_space/lean/MyProof/B4FullSpace.lean](../../proof/b4_full_space/lean/MyProof/B4FullSpace.lean)。
+> 源文件归档在 [proof/b4_full_space/lean/MyProof/B4FullSpace.lean](../../trash/lean_removed_2026-11-19/proof/b4_full_space/lean/MyProof/B4FullSpace.lean)。
 
 
 
@@ -405,7 +405,7 @@
 
 
 
-> 源文件已归档到 [proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean](../../proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean)。
+> 源文件已归档到 [proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean](../../trash/lean_removed_2026-11-19/proof/quotient_equivalence/lean/MyProof/QuotientEquivalence.lean)。
 
 
 
@@ -439,7 +439,7 @@
 
 
 
-> 源文件已归档到 [proof/d0_boundary/lean/MyProof/D0Boundary.lean](../../proof/d0_boundary/lean/MyProof/D0Boundary.lean)。
+> 源文件已归档到 [proof/d0_boundary/lean/MyProof/D0Boundary.lean](../../trash/lean_removed_2026-11-19/proof/d0_boundary/lean/MyProof/D0Boundary.lean)。
 
 
 

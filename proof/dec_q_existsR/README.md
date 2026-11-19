@@ -21,7 +21,7 @@ $$(A)\ \operatorname{rank}[Z,AZR_Z]=d,\qquad (S)\ \operatorname{rank}P_\Theta(\l
 
 **引理 1**：$Z\subseteq W=\ker C$ 时 $\ker(CAZ)=Z\cap\mathcal V=S$，故 $\operatorname{rank}(CAZ)=d-\dim S$，且
 $$(A)\iff A(S)\subseteq Z .$$
-**等级**：**[Lean]** —— [tools/lean/MyProof/CoreLemma.lean](../../tools/lean/MyProof/CoreLemma.lean)（$\ker$ 部分，退出码 0）。
+**等级**：**[Lean]** —— [tools/lean/MyProof/CoreLemma.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/CoreLemma.lean)（$\ker$ 部分，退出码 0）。
 
 **引理 2（多项式左逆）**：$P(\lambda)=\lambda E-F$、$\operatorname{rank}E=t$。则
 $$\operatorname{rank}P(\lambda)=t\ \forall\lambda\in\mathbb C\iff\exists X(\lambda):\ X(\lambda)P(\lambda)=I_t,\ \deg X\le t-1 .$$

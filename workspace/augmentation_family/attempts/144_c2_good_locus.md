@@ -70,7 +70,7 @@ $$\boxed{A^{\mathsf T}x=\lambda x,\qquad B^{\mathsf T}x=0.}$$
 
 * [attempts/143](143_c2_rigorous_parameterization.md)（可容许层）
 * [attempts/122](122_invariant_eigenspace_obstruction.md)（特征空间障碍）
-* [lean/BlockIff](../lean/BlockIff.md)（块判据的 Lean 形式）
+* [lean/BlockIff](../../../trash/lean_removed_2026-11-19/augmentation_lean/BlockIff.md)（块判据的 Lean 形式）
 * [attempts/121](121_hyperplane_vector_bundle.md)（$c=1$ 的对照）
 
 ## 状态

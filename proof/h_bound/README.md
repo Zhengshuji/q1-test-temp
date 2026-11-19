@@ -124,7 +124,7 @@ T_\lambda:\ \mathcal V/S\to\ker C/Z,\quad T_\lambda(v+S)=(\lambda I-A)v+Z .$$
 下降到 $\mathcal V/S$。而 $P$ 的列是 $(\lambda I-A)\mathcal V$ 与 $Z$，故
 $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\lambda$ ✓。
 
-**等级**：**部分 [Lean]** —— [tools/lean/MyProof/QuotientPencil.lean](../../tools/lean/MyProof/QuotientPencil.lean)
+**等级**：**部分 [Lean]** —— [tools/lean/MyProof/QuotientPencil.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/QuotientPencil.lean)
 机器验证了第一步：`range_coprod_eq`（$[T\mid Z]$ 的像 $=\operatorname{range}T\sqcup Z$），退出码 0（2026-10-30）。
 **第二步**（$\operatorname{finrank}(\operatorname{range}T\sqcup Z)=\operatorname{finrank}Z+\operatorname{finrank}(\operatorname{range}(q_Z\circ T))$）
 仍是纸面。**2026-10-30 的 Lean 尝试**（草稿 [trash/lean_scratch/QuotientPencil2.lean](../../trash/lean_scratch/QuotientPencil2.lean)）：
@@ -146,7 +146,7 @@ $\operatorname{rank}P=\dim((\lambda I-A)\mathcal V+Z)=d+\operatorname{rank}T_\la
   是次数 $t>0$ 的**首一**多项式 ⟹ 有复根 ⟹ 该处奇异 ⟹ 失败；
 - $q>t$：无维数障碍。$\square$
 
-**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremD.lean](../../tools/lean/MyProof/TheoremD.lean)，
+**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremD.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/TheoremD.lean)，
 `lake env lean MyProof/TheoremD.lean` 退出码 0（2026-10-30 实测）。Lean 陈述：
 `theoremD_dim_lt`（$\dim W<\dim V$ ⟹ 任何 $V\to W$ 的线性映射都不单射）与
 `theoremD_dim_eq`（$\dim V=\dim W$、$\iota$ 单射、$K$ 代数闭 ⟹ $\exists\,lam$ 使 $lam\cdot\iota-A$ 不单射）。
@@ -282,7 +282,7 @@ $\dim\{v\in\mathcal V:(\lambda_0I-A)v\in Z\}>d$ ⟹ $\operatorname{rank}P(\lambd
 **实例**（$n=6$、$p=1$、$q=2$、$V=\ker[C;CA]$、$Z=\ker[C;L_0]$、$AZ\subseteq Z$、$A\mathcal V\subseteq\mathcal V$）：
 精确 gcd 次数 $=1$ ⟹ $(S)$ 失败 ✓ 与定理一致。
 
-**等级**：**[Lean]**（端同态核心）—— [tools/lean/MyProof/TheoremC.lean](../../tools/lean/MyProof/TheoremC.lean)，
+**等级**：**[Lean]**（端同态核心）—— [tools/lean/MyProof/TheoremC.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/TheoremC.lean)，
 `lake env lean` 退出码 0（2026-10-30）。Lean 陈述：
 `theoremC_endomorphism [IsAlgClosed K] [FiniteDimensional K U] [Nontrivial U] (B : U →ₗ[K] U) :
 ∃ lam, ¬ Function.Injective (lam • id - B)`。
@@ -482,7 +482,7 @@ $$a,\quad b,\quad c,\quad a\lambda+1 .$$
 *证明*：设 $T_\lambda x=0$。若 $\lambda\ne0$，则 $\lambda\iota(x)=\bar A(x)\in\operatorname{im}\iota\cap\operatorname{im}\bar A=0$ ⟹ $\iota(x)=0$ ⟹ $x=0$；
 若 $\lambda=0$，则 $T_0=-\bar A$ 单射 ✓。$\square$
 
-**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremE.lean](../../tools/lean/MyProof/TheoremE.lean)，
+**等级**：**[Lean]** —— [tools/lean/MyProof/TheoremE.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/TheoremE.lean)，
 `lake env lean MyProof/TheoremE.lean` 退出码 0（2026-10-30 实测）。
 Lean 陈述：`theoremE (ι : V →ₗ[K] W) (A : V →ₗ[K] W) (hA : Function.Injective A)
 (hdisj : Disjoint (LinearMap.range A) (LinearMap.range ι)) : ∀ lam, Function.Injective (lam • ι - A)`。

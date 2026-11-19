@@ -71,8 +71,8 @@ $$\operatorname{rank}[P;Q]=\delta-\dim\ker[P;Q]=\delta-2+\operatorname{rank}[v,A
 
 * [attempts/121](121_hyperplane_vector_bundle.md)（秩恒等式）
 * [attempts/122](122_invariant_eigenspace_obstruction.md)（Lean 内核 1）
-* [RankQFormula](../lean/RankQFormula.md)（Lean $\operatorname{rank}Q$）
-* [Splitting](../lean/Splitting.md)（Lean 分裂）
+* [RankQFormula](../../../trash/lean_removed_2026-11-19/augmentation_lean/RankQFormula.md)（Lean $\operatorname{rank}Q$）
+* [Splitting](../../../trash/lean_removed_2026-11-19/augmentation_lean/Splitting.md)（Lean 分裂）
 
 ## 更正（2026-11-08）
 

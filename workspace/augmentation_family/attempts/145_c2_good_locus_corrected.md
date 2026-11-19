@@ -135,7 +135,7 @@ $A$ 不变的充分情形包括 $A(K)\subseteq K$ 且提升只改 $W'$-分量；
 * [attempts/143](143_c2_rigorous_parameterization.md)（可容许层）
 * [attempts/144](144_c2_good_locus.md)（上一版，含维度错误，本文件更正）
 * [attempts/121](121_hyperplane_vector_bundle.md)（$c=1$）
-* [lean/BlockIff](../lean/BlockIff.md)（块判据的 Lean 形式，针对 $q\times\omega$ 的列堆叠）
+* [lean/BlockIff](../../../trash/lean_removed_2026-11-19/augmentation_lean/BlockIff.md)（块判据的 Lean 形式，针对 $q\times\omega$ 的列堆叠）
 
 ## 状态
 

@@ -145,7 +145,7 @@
 ## 2. 本轮（2026-11-01）新增的 Lean
 
 > **2026-11-01 第 12 轮清理**：维数引理以前在 7 个文件里各抄一份证明。现在抽到
-> [`tools/lean/MyProof/Prelude.lean`](../tools/lean/MyProof/Prelude.lean)
+> [`tools/lean/MyProof/Prelude.lean`](../trash/lean_removed_2026-11-19/tools/lean/MyProof/Prelude.lean)
 > （`finrank_inter_add_finrank_map_mkQ`、`finrank_map_add_finrank_inf_ker`、`finrank_pos_of_ne_bot`），
 > 其余文件 `import MyProof.Prelude`，本地保留**一行别名**（`:= finrank_inter_add_finrank_map_mkQ T B`），
 > 证明只有一份。`check_lean.sh` 先 `lake build MyProof.Prelude` 生成 `.olean`，再逐文件 `lake env lean`。

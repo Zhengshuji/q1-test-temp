@@ -437,7 +437,7 @@ $$\boxed{\ \textbf{定理 12}【已证-纸面】+【Lean】（因式分解部分
 
 ### 19.2 验证
 
-**Lean**（[tools/lean/Theorem12.lean](../../tools/lean/Theorem12.lean)，`lean` 退出码 0 ✓，3 条）：
+**Lean**（[tools/lean/Theorem12.lean](../../trash/lean_removed_2026-11-19/tools/lean/Theorem12.lean)，`lean` 退出码 0 ✓，3 条）：
 `smul_sub_mul_transpose`（$\lambda\bullet U-U T^{\mathsf T}=U(\lambda I-T^{\mathsf T})$）、
 `det_smul_sub_mul_transpose`（行列式因式分解 ✓）、`det_smul_sub_mul_transpose_eq_zero`（$\det U=0$ 时恒零 ✓）。
 **未形式化**："非零三次必有根"（FTA）✗ —— 由下面的精确验证覆盖 ✓。

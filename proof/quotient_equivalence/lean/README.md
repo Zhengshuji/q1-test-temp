@@ -9,7 +9,7 @@
 |---|---|
 | `MyProof/QuotientEquivalence.lean` | Theorem Q 的四条：`qe_colspace`、`qe_finrank`、`qe_well_defined`、`qe_full` |
 
-依赖共享引理 `MyProof.Prelude`（`finrank_inter_add_finrank_map_mkQ`），见 [tools/lean/MyProof/Prelude.lean](../../../tools/lean/MyProof/Prelude.lean)。
+依赖共享引理 `MyProof.Prelude`（`finrank_inter_add_finrank_map_mkQ`），见 [tools/lean/MyProof/Prelude.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/Prelude.lean)。
 
 ## 2. 编译
 

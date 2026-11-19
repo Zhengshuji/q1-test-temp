@@ -15,7 +15,7 @@
 
 ## 做法
 
-文件：[tools/lean/MyProof/BuvKernel.lean](../../../tools/lean/MyProof/BuvKernel.lean)（WSL 树同名文件已编译）。
+文件：[tools/lean/MyProof/BuvKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/BuvKernel.lean)（WSL 树同名文件已编译）。
 
 两条声明：
 ```lean
@@ -70,7 +70,7 @@ EXIT:0
 ## 相关文件
 
 * [attempts/171](171_Buv_rank_strata.md)（$B_{u,v}$ 理论）
-* [tools/lean/MyProof/BuvKernel.lean](../../../tools/lean/MyProof/BuvKernel.lean)
+* [tools/lean/MyProof/BuvKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/BuvKernel.lean)
 * [tools/lean/STATEMENT_MAP.md](../../../tools/lean/STATEMENT_MAP.md) §B.26
 
 ## 状态

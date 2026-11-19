@@ -54,6 +54,15 @@ def lean_files():
 
 
 def main():
+    # 2026-11-19: the Lean sources were consolidated into two WSL trees
+    # (~/WorkSpace/lean4/Q1Paper for the papers, ~/WorkSpace/lean4/MyProof for
+    # proof work). With no .lean files in this repository the map cannot be
+    # cross-checked here, so state that explicitly instead of reporting every
+    # entry as stale.
+    if not lean_files():
+        print('[lean] 本仓库不含 Lean 源（已收敛到 WSL: ~/WorkSpace/lean4/{Q1Paper,MyProof}）；'
+              'STATEMENT_MAP.md 仅作记录，跳过本闸门。')
+        return 0
     issues = []
     decls = {}
     defs = set()

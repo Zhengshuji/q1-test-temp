@@ -12,7 +12,7 @@ $$Q_L(\lambda)=\begin{bmatrix}\lambda L-LA\\ CA\\ C\end{bmatrix}$$
 
 ## 状态
 
-**[已证-纸面]** + **[Lean 内核]**（[tools/lean/MyProof/KronCoeff.lean](../../tools/lean/MyProof/KronCoeff.lean)：`kron_coeff_chain_strong` / `kron_coeff_mem_N`，登记在 STATEMENT_MAP；**差异**：多项式翻译与 Kronecker 结论在纸面） + **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
+**[已证-纸面]** + **[Lean 内核]**（[tools/lean/MyProof/KronCoeff.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronCoeff.lean)：`kron_coeff_chain_strong` / `kron_coeff_mem_N`，登记在 STATEMENT_MAP；**差异**：多项式翻译与 Kronecker 结论在纸面） + **[精确验证 150/150]**（$n=6,7,8$，每维 50 个满足 $(5a)$ 的铅笔）。
 
 ## 文件
 

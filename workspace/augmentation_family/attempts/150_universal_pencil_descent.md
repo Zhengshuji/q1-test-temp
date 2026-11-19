@@ -67,7 +67,7 @@ $(\lambda I-A_*)y=0$、$B_*y=0$。$\square$
 
 * [attempts/144](144_c2_good_locus.md)（$t=2$ 特例）
 * [attempts/145](145_c2_good_locus_corrected.md)（两分支，已降级）
-* [lean/BlockIff](../lean/BlockIff.md)（块判据的 Lean 形式）
+* [lean/BlockIff](../../../trash/lean_removed_2026-11-19/augmentation_lean/BlockIff.md)（块判据的 Lean 形式）
 
 ## 状态
 

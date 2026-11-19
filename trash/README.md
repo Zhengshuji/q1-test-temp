@@ -72,3 +72,20 @@
 | 2026-11-18 | `texput.log` | 仓库根 | 一次 pdflatex 在根目录误运行产生的空日志（`**hyperplane_layer.tex` 未找到），无内容价值 |
 | 2026-11-19 | `hyperplane_src/{appBCt,appBCv,sec3t,sec4s,sec4u,sec5s,sec5v}.tex` | `paper/hyperplane/src/` | 论文合并命题时的中间版本（合并后由 sec3w/sec4w/sec5w/appBCw 取代），保留以便回溯 |
 | 2026-11-19 | `hyperplane_chk.pdf` | `paper/hyperplane/` | 子 agent 编译检查留下的临时 PDF（内容与 hyperplane_layer.pdf 相同，非交付物） |
+
+## lean_removed_2026-11-19
+
+Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论文用，唯一源）与
+\~/WorkSpace/lean4/MyProof\（项目推进中的证明验证）。Windows 侧的重复副本按用户指示移入此处：
+
+| 原路径 | 内容 | 数量 |
+|---|---|---|
+| \paper/lean/\ | Q1Paper 的逐字节镜像（29 模块 + 聚合文件） | 30 |
+| \rchive/old_scripts/lean/\ | Q1Paper 的旧快照 | 29 |
+| \	ools/lean/**\ | 旧 MyProof 树的部分备份与探针（保留 \	ools/lean\ 下的 \.md\/\.sh\ 工具） | 99 |
+| \proof/**/lean/**\ | 早期按命题组织的验证文件 | 18 |
+| \workspace/augmentation_family/lean/\ | 增广族方向的实验 | 13 |
+| \workspace/_scratch/**/*.lean\ | 一次性探针 | 42 |
+
+各处 markdown 中指向这些文件的链接已改写为指向本目录。GitHub artifact 仓库根目录的
+\Q1Paper/\ 不在清理范围内：它是论文 Lean 的对外交付副本。

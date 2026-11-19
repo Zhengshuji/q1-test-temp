@@ -16,7 +16,7 @@ $$(\ker f)^{\circ}=\operatorname{range}f^{\mathsf T},$$
 
 ## 做法
 
-文件：[tools/lean/MyProof/BuvKernel.lean](../../../tools/lean/MyProof/BuvKernel.lean)
+文件：[tools/lean/MyProof/BuvKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/BuvKernel.lean)
 
 ```lean
 theorem mem_range_dualMap_iff {K V W : Type*} [Field K]
@@ -62,7 +62,7 @@ EXIT:0
 
 * [attempts/165](165_c2_forced_plane_criterion.md)（判据）
 * [attempts/172](172_forced_certificates.md)（证书）
-* [tools/lean/MyProof/BuvKernel.lean](../../../tools/lean/MyProof/BuvKernel.lean)
+* [tools/lean/MyProof/BuvKernel.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/BuvKernel.lean)
 
 ## 状态
 

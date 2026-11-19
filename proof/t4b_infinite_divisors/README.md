@@ -16,7 +16,7 @@ $$\sum_j\varepsilon_j=\operatorname{rank}L-d_{\rm fin},$$
 
 ## 状态
 
-**[已证-纸面]**（[theorem.md](theorem.md)）+ **[Lean 内核]**（`KronFactor.kron_block_factor`，见 [tools/lean/MyProof/KronFactor.lean](../../tools/lean/MyProof/KronFactor.lean)）+ **[精确验证 151/151]**（[verify.py](verify.py)，
+**[已证-纸面]**（[theorem.md](theorem.md)）+ **[Lean 内核]**（`KronFactor.kron_block_factor`，见 [tools/lean/MyProof/KronFactor.lean](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronFactor.lean)）+ **[精确验证 151/151]**（[verify.py](verify.py)，
 $n=6,7,8,9,10$，其中 108 个可行）。验证现在核对四条：$d_\infty=h-\operatorname{rank}L$、
 $\sum\varepsilon=\operatorname{rank}L-d_{\rm fin}$、恒等式、以及 $(5b)$ 时的 $\sum\varepsilon=\operatorname{rank}L$。
 

@@ -363,7 +363,7 @@ $$\boxed{\ \mu=2:\ T\ \text{有 }\perp E\text{ 的特征向量}\ \Longrightarrow
 
 ### 13.1 Lean 化【Lean】
 
-[tools/lean/Perturbation.lean](../../tools/lean/Perturbation.lean) 新增
+[tools/lean/Perturbation.lean](../../trash/lean_removed_2026-11-19/tools/lean/Perturbation.lean) 新增
 `perturb2_eigen_of_mem_ker`（秩二版本 ✓）—— 与引理 6 逐字对应 ✓，`lean` 退出码 0 ✓。
 Lean 总数：26 → **27** ✓。
 

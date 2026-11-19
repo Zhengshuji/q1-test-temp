@@ -34,7 +34,7 @@
 
 ## 机器验证的内容（40 个文件，`check_lean.sh` 全部退出码 0）
 
-> **共享引理**：[`Prelude.lean`](MyProof/Prelude.lean)——`finrank_inter_add_finrank_map_mkQ`、
+> **共享引理**：[`Prelude.lean`](../../trash/lean_removed_2026-11-19/tools/lean/MyProof/Prelude.lean)——`finrank_inter_add_finrank_map_mkQ`、
 > `finrank_map_add_finrank_inf_ker`、`finrank_pos_of_ne_bot`。其余文件 `import MyProof.Prelude`，
 > 本地只留一行别名（证明只有一份）。`check_lean.sh` 先用 `lake build MyProof.Prelude` 生成 `.olean`。
 
