@@ -217,6 +217,15 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 
 ## 6. 工具与环境
 
+- **Git（Windows 侧）**：**`C:\Program Files\Git\cmd\git.exe`**（v2.49.0.windows.1，已在 PATH 上，
+  直接 `git` 即可；2026-11-19 核实）。`git config --global`：`user.name=Zhengshuji`、
+  `user.email=2607430020@qq.com`、`core.autocrlf=false`（与 §11.1 一致）。
+  **SSH 已配置并验证**：`ssh -T git@github.com` 返回 `Hi Zhengshuji! You've successfully authenticated`
+  （密钥在 `%USERPROFILE%\.ssh\`，`id_rsa`/`id_dsa` 与 `known_hosts` 都在），因此
+  **artifact 仓库可以推送**：`git@github.com:Zhengshuji/q1-functional-observer.git`；
+  该仓库本地副本在 `C:\Users\26074\Desktop\工作 学习（待办）\q1-functional-observer`（WSL 的
+  `~/WorkSpace/lean4/Q1Paper` 是其工作源，仓库 `Q1Paper/` 必须与它逐字节一致）。
+  推送前先在 WSL 侧跑 `bash scripts/check.sh`（构建 + 公理审计），再把文件同步过去再 commit/push。
 - Python：`python <path>`（Windows 侧）。**默认解释器是 conda base**（`C:\ProgramData\anaconda3-updata\python.exe`，3.12.7），
   其中 **sympy 1.13.2 可用**（2026-11-03 核实）。约定：
   * 常规脚本仍用 `fractions.Fraction` 纯 Python（保证可移植）；
