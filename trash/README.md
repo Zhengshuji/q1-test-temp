@@ -70,3 +70,4 @@
 3. 会话结束清空该目录，仍有用的部分移进 `proof/<条目>/`。
 - `06_glossary.md` — 2026-11-09 合并进 `docs/01_notation.md`（docs 精简）。
 | 2026-11-18 | `texput.log` | 仓库根 | 一次 pdflatex 在根目录误运行产生的空日志（`**hyperplane_layer.tex` 未找到），无内容价值 |
+| 2026-11-19 | `hyperplane_src/{appBCt,appBCv,sec3t,sec4s,sec4u,sec5s,sec5v}.tex` | `paper/hyperplane/src/` | 论文合并命题时的中间版本（合并后由 sec3w/sec4w/sec5w/appBCw 取代），保留以便回溯 |

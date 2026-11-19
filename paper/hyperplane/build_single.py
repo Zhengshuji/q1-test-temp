@@ -1,4 +1,4 @@
-"""把分节 tex 合并成单一 hyperplane_layer.tex（覆盖旧的重定向式主文件）。"""
+﻿"""把分节 tex 合并成单一 hyperplane_layer.tex（覆盖旧的重定向式主文件）。"""
 import io
 import os
 
@@ -86,12 +86,12 @@ BIB = r"""
 ORDER = [
     "sec1s.tex",
     "sec2.tex",
-    "sec3t.tex",
-    "sec4u.tex",
-    "sec5v.tex",
+    "sec3w.tex",
+    "sec4w.tex",
+    "sec5w.tex",
     "sec6t.tex",
     "appAs.tex",
-    "appBCv.tex",
+    "appBCw.tex",
 ]
 
 
