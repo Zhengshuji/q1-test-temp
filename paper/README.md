@@ -39,12 +39,16 @@ bibliography lists only the entries it cites. The dependency map between the two
 Requires TeX Live (tested with TeX Live 2024). From `paper/`:
 
 ```text
-pdflatex q1_parametric_algorithms.tex
-pdflatex q1_parametric_algorithms.tex
+pdflatex paper_I_dec.tex
+pdflatex paper_I_dec.tex
+pdflatex paper_II_minorder.tex
+pdflatex paper_II_minorder.tex
 ```
 
-or `latexmk -pdf q1_parametric_algorithms.tex`. Two passes are needed for the
-cross-references and the citation numbers.
+or `latexmk -pdf paper_I_dec.tex` (and likewise for Paper II). Two passes are needed for
+the cross-references and the citation numbers. The pre-split baseline
+`current/q1_parametric_algorithms.tex` is **not** built any more and is not mirrored to the
+artifact repository; it stays here only as the historical record.
 
 From 2026-11-10 the `.tex` is the only source; the Markdown file was retired and the
 `build/md2tex.py` converter moved to `trash/` (the migration commit is in the history).
