@@ -52,8 +52,9 @@ nondegenerate;
 \item input matrices are rational;
 \item the design matrix $\mathcal L$ has full row rank, hence $\rank L_0=r_0$; otherwise no admissible
 $\mathcal L$ exists at all, see Proposition~\ref{prop:rankprecheck};
-\item the parameterization requires a basis of $K_0$; two bases give pencils that differ by left
-multiplication with an invertible matrix, so feasibility is unaffected.
+\item the parameterization requires a basis of $K_0$; if $N'=NT$ with $T\in\operatorname{GL}_k(\mathbb R)$
+is another basis, then $H'=HT$ and $H_A'=H_AT$, so $\lambda H'-H_A'=(\lambda H-H_A)T$. The change is
+\emph{right} multiplication by an invertible matrix, which preserves ranks and hence feasibility.
 \end{enumerate}
 
 \begin{prop}
@@ -113,6 +114,10 @@ directions.
 \label{sec:prelim:charts}
 
 The parameter space is taken to be a finite union of \emph{affine charts}: affine charts of projective
-spaces for the direction, and affine charts of Grassmannians for the fibre. Every chart is a real
-affine space defined over $\mathbb Q$, and its real points are Zariski dense in it. This convention is
-used in Section~\ref{sec4} to pass from a generic algebraic point to a realizable real design.
+spaces for the direction, affine charts of Grassmannians for the fibre, and -- when
+$\dim E_\mu^0>1$ -- affine charts of the direction base as well, combined with local trivializations of
+the quotient bundle. For a real algebraic eigenvalue $\mu$ these charts are constructed over the number
+field $K=\mathbb Q(\mu)$ equipped with the real embedding that selects $\mu$; their scalar extensions to
+$\mathbb R$ are affine spaces whose real points are Zariski dense. All chart polynomials and
+function-field gcd computations are performed over $K$. This convention is used in
+Section~\ref{sec4} to pass from a generic algebraic point to a realizable real design.

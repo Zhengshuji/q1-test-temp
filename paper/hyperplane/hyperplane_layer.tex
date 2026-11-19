@@ -32,115 +32,142 @@
 \maketitle
 
 \begin{abstract}
-The companion papers decide whether a functional observer of a prescribed order exists, and compute the
-minimum order. Neither describes the admissible designs. This paper does, for the smallest layer in
-which a direction exists: the case in which the kernel of the compressed pencil has dimension one.
-Six results are given. The admissible kernel directions are exactly the real eigenvectors of the
-orthogonal compression of the state matrix to the unobservable subspace, further restricted by the
-prescribed rows to a linear subspace of each eigenspace. Consequently the design family is a finite
-union of relative Grassmann bundles over projective eigenspaces, with explicit fibre dimensions and
-explicit nonemptiness conditions, and with a dichotomy between eigen and non-eigen directions. A
-single greatest-common-divisor computation over the function field of a chart decides every point of
-that chart, not merely a generic one; the step from the generic point to the whole chart is a
-full-rank leading-coefficient lemma, and without it the generic test is unsound as a chart test. When
-the output dimension is fixed and every real eigenvalue of the compression is geometrically simple,
-the decision runs in polynomial bit complexity. A repeated-eigenspace example, with complete rational
-data and exact certificates, shows that feasibility need not be constant on a projective eigenspace,
-so selecting one eigenvector per eigenvalue is not a valid reduction; no hardness statement for the
-repeated case is claimed. Finally, the projective direction is identified with the annihilator of the
-common projection used in the compressed-subspace formulation of the companion papers.
+The companion papers decide whether a functional observer of a prescribed order exists and compute the
+minimum order; neither describes the admissible designs. This paper does, for the smallest layer in
+which the kernel of the compressed pencil is one-dimensional. The admissible kernel directions are
+exactly the real eigenvectors of the orthogonal compression of the state matrix to the unobservable
+subspace, further restricted by the prescribed rows. The design family is therefore a finite union of
+relative Grassmann bundles over locally closed algebraic strata of projective eigenspaces, with
+explicit fibre dimensions and nonemptiness conditions. Feasibility in the layer is decided exactly by
+algebraic computation on these bundles, and a full-rank leading-coefficient lemma lets a single
+computation per chart settle every point of it rather than a generic one. For fixed output dimension
+and geometrically simple real spectrum the decision is polynomial in the input bit size. A certified
+repeated-eigenspace example shows that feasibility need not be constant on a projective eigenspace, so
+one eigenvector per eigenvalue is not a valid reduction; no hardness statement is claimed. A duality
+identifies the projective direction with the annihilator of the common projection of the compressed
+formulation.
 \end{abstract}
 
 \begin{IEEEkeywords}
 Functional observers, feasibility, compressed pencil, Grassmannian, exact algorithms,
 parameterized complexity.
 \end{IEEEkeywords}
-\section{Introduction}\label{sec:intro}
+﻿\section{Introduction}\label{sec:intro}
 
-\subsection{What the companions settle, and what they leave open}\label{sec:intro:problem}
+\subsection{Problem, and what the companion papers settle}\label{sec:intro:problem}
 
-For a linear system $(A,C)$ with a prescribed block $L_0$ of functional rows, the two feasibility
-conditions are
+For a linear system $(A,C)$ with a prescribed block $L_0$ of functional rows, a design is a matrix
+$\mathcal L=[L_0;R]$ with $q$ independent rows, and it is feasible when
 \begin{equation}\label{eq:5a}
 \rank\begin{bmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{bmatrix}
 =\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix},
 \end{equation}
 \begin{equation}\label{eq:5b}
 \rank\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\ CA\\ C\end{bmatrix}
-=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix}\ \ \forall\lambda\in\mathbb C ,
+=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix}\ \ \forall\lambda\in\mathbb C .
 \end{equation}
-where $\mathcal L=[L_0;R]$ has $q$ independent rows.
-
-The companion papers settle two questions about \eqref{eq:5a}--\eqref{eq:5b}. The first
-\cite{companion1} compresses the free rows to a subspace of a compressed row-pair space and decides
-feasibility for a prescribed order, with a finite algebraic certificate and parameterized upper
-bounds. The second \cite{companion2} computes the minimum order and constructs a minimum-order
-observer from a subspace $W$ of that compressed space, with the structural bound
+The companion papers settle the questions one usually asks about \eqref{eq:5a}--\eqref{eq:5b}. The
+first \cite{companion1} decides feasibility for a prescribed order, after compressing the free rows to
+a subspace of a compressed row-pair space; the second \cite{companion2} computes the minimum order and
+constructs a minimum-order observer from a subspace $W$ of that space, with the structural bound
 $\omega+1\le\dim W\le 2\omega$.
 
-Neither companion describes the \emph{designs themselves}: which kernel directions can occur, what the
-set of admissible designs looks like as a variety, when the spectral test can be performed in
-polynomial time, and whether a cheap reduction is legitimate. Those are the questions of this paper,
-and they are answered here for the smallest layer in which a direction exists at all.
+Neither asks what the designs themselves look like. This paper describes them for the smallest layer
+in which a direction exists, that is, when the kernel of the compressed pencil is one-dimensional. We
+call the set of all admissible designs of that layer its \emph{algebraic parameter space}, and we
+describe it as a finite union of fibre bundles; each bundle sits over a \emph{locally closed algebraic
+stratum} of a projective eigenspace, and its fibres are Grassmannians. No single closed subvariety
+describes the whole parameter space, and the non-eigen stratum in particular is open rather than
+closed, so the stratum-by-stratum statement is the natural one.
 
-\subsection{The layer and the question}\label{sec:intro:layer}
-
-Compressing with a basis $N$ of $K_0=\ker[C;CA]$ turns \eqref{eq:5a}--\eqref{eq:5b} into conditions on
-$H=\mathcal LN$ and $H_A=\mathcal LAN$; write $\omega=\rank H$ and $k=\dim K_0$. The \emph{layer index}
-is $c=k-\omega$, so $c=\dim(V\cap K_0)$ measures how much of the unobservable subspace the design must
-retain. For $c=0$ the pencil has full column rank and no direction is involved. For $c\ge1$ the kernel
-of $H$ is nonzero and the design must lie in its orthogonal complement; $c=1$ is the first case in
-which a single direction governs the entire design family. This paper treats $c=1$ completely and
-says nothing about $c\ge2$.
-
-\subsection{What is new here}\label{sec:intro:contributions}
+\subsection{Contributions}\label{sec:intro:contributions}
 
 \begin{enumerate}[label=(\Alph*),leftmargin=*]
-\item \emph{The direction is an eigenvector.} The kernel line of $H$ is not free: it must be a real
-eigenvector of the orthogonal compression $M=\pi_{K_0}A|_{K_0}$, and with prescribed rows it must lie
-in $E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ (Theorem~\ref{sec3:thm:direction},
-Lemma~\ref{sec3:lem:prescribed}). This converts "choose $q$ rows" into "choose a direction, then a
-subspace over it", and it is the reason the design family is a union of bundles rather than an
-arbitrary semialgebraic set.
-\item \emph{The family is a finite union of relative Grassmann bundles.} Over each projective
-eigenspace the admissible designs form a Grassmann bundle whose fibre dimension and nonemptiness
-condition are explicit, with a dichotomy between eigen and non-eigen directions
-(Theorem~\ref{sec3:thm:param}). The dimensions are $(s-\delta)(\rho-s)$, where $s$ is the number of
-free rows beyond the compulsory ones and $\delta$ measures the prescribed rows modulo $K_0$.
-\item \emph{The whole chart is decided by one gcd, not one point.} On a chart of the parameter space
-the maximal minors have no common root over the function field if and only if every point of that
-chart is feasible; a full-rank leading-coefficient lemma is what makes the converse implication hold
-(Lemma~\ref{sec4:lem:fullrank}). Without it the generic test only tests a generic point, which is the
-mistake that the counterexample below punishes.
-\item \emph{Fixed-$p$ tractability, and where it stops.} If the output dimension $p$ is fixed and the
-real spectrum of the compression is geometrically simple, the decision is polynomial in the input bit
-size (Theorem~\ref{sec5:thm:poly}). The exponent depends on $p^2$; the hypothesis cannot be dropped
-for free, as the counterexample shows, although no hardness statement is claimed.
-\item \emph{A counterexample with certificates.} Inside a two-dimensional eigenspace, one direction is
-feasible and five others are not, with exact data and exact certificates
+\item \emph{The kernel direction is an eigenvector.} The kernel line of $H=\mathcal LN$ is not free: it
+is generated by a real eigenvector $v=Na$ of the orthogonal compression $M=\pi_{K_0}A|_{K_0}$, where
+$a\in\mathbb R^k$ collects the coordinates of the direction in the basis $N$ of $K_0$. With prescribed
+rows the admissible directions are further restricted to
+$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ (Theorem~\ref{sec3:thm:direction},
+Lemma~\ref{sec3:lem:prescribed}). This turns "choose $q$ rows" into "choose a direction, then a
+subspace over it".
+\item \emph{The algebraic parameter space is a finite union of relative Grassmann bundles.} Over each
+locally closed stratum of each projective eigenspace --- the eigen directions and the non-eigen
+directions --- the admissible designs form a relative Grassmann bundle whose fibre dimension and
+nonemptiness condition are explicit (Theorem~\ref{sec3:thm:param}). The fibre dimension is
+$(s-\delta)(r(v)-s)$, where $s$ is the number of rows beyond the compulsory $k-1$, $r(v)\in\{\rho,\rho-1\}$
+is the rank of the quotient bundle, and $\delta$ measures the prescribed rows modulo $K_0$.
+\item \emph{One computation per chart, valid at every point of it.} On a chart of the parameter space,
+the maximal minors have no common root over the function field if and only if \emph{every} point of
+that chart is feasible. The step from a generic point to the whole chart is a full-rank
+leading-coefficient lemma (Lemma~\ref{sec4:lem:fullrank}); without it a generic test certifies only a
+generic point. This is what makes the chartwise computation a decision procedure rather than a
+sampling heuristic, and it is the property that the counterexample below would otherwise violate.
+\item \emph{Fixed-$p$ tractability, and where it stops.} For fixed output dimension $p$ and a
+geometrically simple real spectrum of $M$, the decision is polynomial in the input bit size
+(Theorem~\ref{sec5:thm:poly}), with the exponent depending on $p^2$. The hypothesis governs the
+dimension of the direction parameter, and it cannot simply be dropped; no hardness statement for the
+repeated case is claimed.
+\item \emph{A certified counterexample.} Inside a two-dimensional eigenspace one direction is feasible
+and five others are not, with complete rational data and exact certificates
 (Section~\ref{sec:counterexample}). Hence "one eigenvector per eigenvalue" is not a valid reduction.
+\item \emph{A duality with the compressed formulation.} In this layer the projective direction is the
+annihilator of the common projection used in \cite{companion2}: with $U=\pi_1(W)=\pi_2(W)$ one has
+$U=a^\circ$ and $[a]=\mathbb P(\Ann U)$ (Proposition~\ref{sec3:prop:duality}).
 \end{enumerate}
 
-A by-product is a duality: in this layer the projective direction is the annihilator of the common
-projection used in \cite{companion2}, that is, $[a]=\mathbb P(\Ann(U))$ with $U=a^\circ$
-(Proposition~\ref{sec3:prop:duality}).
+\subsection{Strength of the claims}\label{sec:intro:claims}
 
-\subsection{Three claims of different strength}\label{sec:intro:claims}
-
-Three statements of different logical strength are made, and they are marked as such throughout:
-(i) an exact decision procedure for the whole layer, in exact arithmetic, with no complexity claim
+Three statements of different strength are made, and they are kept apart throughout: (i) an exact
+decision procedure for the whole layer, in exact arithmetic and with no complexity claim
 (Section~\ref{sec4}); (ii) polynomial-time decidability on the geometrically simple subclass, as a
-promise-class result whose algorithm reports that the input is outside its scope rather than declaring
-infeasibility (Section~\ref{sec5}); and (iii) a counterexample refuting one specific reduction
+promise-class result whose algorithm reports that an input is outside its scope rather than declaring
+infeasibility (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
 (Section~\ref{sec:counterexample}). Nothing is claimed about the complexity of the repeated case.
 
 \subsection{Notation}\label{sec:intro:notation}
 
 The standard Euclidean inner product on $\mathbb R^n$ is used throughout, so restrictions to subspaces
-are nondegenerate; inputs are rational and $\mathcal L$ has independent rows. Notation introduced
-before use: $K_0$, $k$, $\rho=n-k$, $N$, $H$, $H_A$, $\omega$, $c$, $M$, $A_{21}$, $E_\mu$, $E_\mu^0$,
-$U_v$, $D_v$, $\mathcal Q_v$, $V_0$, $\delta$, $s$. The setting is recalled in Section~\ref{sec:prelim}
-in the minimum needed here; all inherited material is cited, not re-proved.
+are nondegenerate; inputs are rational and $\mathcal L$ has independent rows. Table~\ref{tab:notation}
+collects the symbols; it is repeated nowhere else and is used as the reference for the whole paper.
+Two points of the table deserve emphasis. First, $v$ is an ambient vector in $K_0\subseteq\mathbb R^n$
+while $a\in\mathbb R^k$ is its coordinate vector, $v=Na$; the kernel direction is a line in the first
+space and a projective point in the second, and it is the second that appears in the duality of
+contribution~(F). Second, $\rho=\rank[C;CA]$ is the rank of the compressed data and is not the layer
+index, which is $c=k-\omega$.
+
+\begin{table*}[t]
+\centering
+\caption{Symbols used throughout, in two blocks read row by row. The third cell of each block gives
+the space and its dimension; ``---'' marks a scalar or an index.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Symbol & Object & Space, dimension & Symbol & Object & Space, dimension \\
+\midrule
+$K_0$ & $\ker[C;CA]$, unobservable subspace & $\mathbb R^n$, $k$ &
+$E_\mu$ & $\ker(M-\mu I)$, $\mu$ real & $K_0$, $d_\mu$ \\
+$k$ & $\dim K_0$ & --- &
+$E_\mu^0$ & $E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ & $K_0$, $d_\mu^0$ \\
+$\rho$ & $\rank[C;CA]=n-k$ & --- &
+$v$, $a$ & direction and coordinates, $v=Na$ & $K_0$ resp.\ $\mathbb R^k$ \\
+$N$ & basis matrix of $K_0$ & $\mathbb R^{n\times k}$ &
+$U_v$ & $\operatorname{span}\{v,Av\}$ & $\mathbb R^n$, $1$ or $2$ \\
+$H$, $H_A$ & $\mathcal LN$, $\mathcal LAN$ & $\mathbb R^{q\times k}$ &
+$D_v$ & $K_0\cap U_v^\perp$ & $K_0$, $k-1$ \\
+$\omega$ & $\rank H=\dim(V\cap K_0)$ & --- &
+$\mathcal Q_v$ & $U_v^\perp/D_v$ & quotient, $r(v)$ \\
+$c$ & layer index $k-\omega$ & --- &
+$V_0$ & $\row L_0$, prescribed rows & $\mathbb R^n$, $r_0$ \\
+$M$ & $\pi_{K_0}A|_{K_0}$ & $\operatorname{End}K_0$, $k\times k$ &
+$\delta$ & $\dim V_0-\dim(V_0\cap K_0)$ & --- \\
+$A_{21}$ & $\pi_{K_0^\perp}A|_{K_0}$ & $K_0\to K_0^\perp$ &
+$s$ & $q-k+1$, rows beyond $k-1$ & --- \\
+$r(v)$ & $\rho$ (eigen), $\rho-1$ (non-eigen) & --- &
+$\widetilde r$ & $r(v)-\delta$, rank left for free rows & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section{Preliminaries and the compressed formulation}
 \label{sec:prelim}
@@ -196,8 +223,9 @@ nondegenerate;
 \item input matrices are rational;
 \item the design matrix $\mathcal L$ has full row rank, hence $\rank L_0=r_0$; otherwise no admissible
 $\mathcal L$ exists at all, see Proposition~\ref{prop:rankprecheck};
-\item the parameterization requires a basis of $K_0$; two bases give pencils that differ by left
-multiplication with an invertible matrix, so feasibility is unaffected.
+\item the parameterization requires a basis of $K_0$; if $N'=NT$ with $T\in\operatorname{GL}_k(\mathbb R)$
+is another basis, then $H'=HT$ and $H_A'=H_AT$, so $\lambda H'-H_A'=(\lambda H-H_A)T$. The change is
+\emph{right} multiplication by an invertible matrix, which preserves ranks and hence feasibility.
 \end{enumerate}
 
 \begin{prop}
@@ -257,9 +285,13 @@ directions.
 \label{sec:prelim:charts}
 
 The parameter space is taken to be a finite union of \emph{affine charts}: affine charts of projective
-spaces for the direction, and affine charts of Grassmannians for the fibre. Every chart is a real
-affine space defined over $\mathbb Q$, and its real points are Zariski dense in it. This convention is
-used in Section~\ref{sec4} to pass from a generic algebraic point to a realizable real design.
+spaces for the direction, affine charts of Grassmannians for the fibre, and -- when
+$\dim E_\mu^0>1$ -- affine charts of the direction base as well, combined with local trivializations of
+the quotient bundle. For a real algebraic eigenvalue $\mu$ these charts are constructed over the number
+field $K=\mathbb Q(\mu)$ equipped with the real embedding that selects $\mu$; their scalar extensions to
+$\mathbb R$ are affine spaces whose real points are Zariski dense. All chart polynomials and
+function-field gcd computations are performed over $K$. This convention is used in
+Section~\ref{sec4} to pass from a generic algebraic point to a realizable real design.
 
 % Section 3: geometry and parameterization of the hyperplane layer (merged).
 % Seven theorem-like environments; all historical labels are preserved so that external \ref's resolve.
@@ -449,9 +481,11 @@ content of Lemma~\ref{sec3:lem:constantrank}.
 \label{sec3:lem:constantrank}
 \label{sec3:lem:fibre}
 \label{sec3:lem:fullrank}
-Over $\mathbb{P}(E_\mu^0)$ the maps $v\mapsto D_v$ and $v\mapsto\mathcal{Q}_v=U_v^\perp/D_v$ are
-vector bundles of constant rank, equal to $k-1$ and to
-$r(v)=\rho$ on the eigen stratum and $r(v)=\rho-1$ on the non-eigen stratum. For a fixed direction
+Over $\mathbb{P}(E_\mu^0)$ the assignment $v\mapsto D_v$ is a vector bundle of constant rank $k-1$. The
+quotient $\mathcal{Q}_v=U_v^\perp/D_v$ is \emph{not} of constant rank over all of $\mathbb{P}(E_\mu^0)$:
+its rank is $\rho$ on the eigen stratum $\mathbb{P}(E_\mu^0\cap\ker A_{21})$ and $\rho-1$ on the
+non-eigen stratum, and it is a vector bundle of that constant rank on each stratum separately. For a
+fixed direction
 $[v]$, the row spaces satisfying \ref{sec3:S1}--\ref{sec3:S3} with $\dim V=q$ are exactly
 $\{V:\ V_0+D_v\subseteq V\subseteq U_v^\perp,\ \dim V=q\}$, and $V\mapsto V/D_v$ identifies this set
 with $\Gr\bigl(s-\delta,\ \mathcal{Q}_v/\overline{V}_{0,v}\bigr)$, of dimension
@@ -619,10 +653,19 @@ cover has a gcd of $\lambda$-degree zero.
 \end{enumerate}
 \end{thm}
 
-Closedness in \cite{companion1} is obtained by homogenizing $\lambda$ to $[u{:}v]\in\mathbb P^1$ and
-projecting the incidence set of common roots, which is closed because $\mathbb P^1$ is proper
-\cite{bpr06}; the generic criterion then follows from closedness and irreducibility together with a
-Bézout identity \cite{lan02}, and the finite-cover statement is the specialization to a finite union.
+Closedness in \cite{companion1} is obtained as follows. Homogenize $\lambda=u/v$ to
+$[u{:}v]\in\mathbb P^1$ and let
+$\mathcal I=\{(X,[u{:}v]):\ m_I(X,u,v)=0\ \text{for all}\ I\}\subseteq\mathcal X\times\mathbb P^1$ be
+the incidence set of common roots, where $m_I(X,u,v)$ is the homogenization of $m_I$. Since every
+$m_I$ is polynomial in $(X,u,v)$ and equations are closed, $\mathcal I$ is closed; its image under the
+projection $\mathcal X\times\mathbb P^1\to\mathcal X$ is closed because $\mathbb P^1$ is proper
+\cite{bpr06}; and a common root at infinity, $[u{:}v]=[1{:}0]$, would force every leading coefficient,
+i.e.\ every $\omega\times\omega$ minor of $H(X)$, to vanish at $X$, which $\rank H=\omega$ excludes.
+Hence the image of $\mathcal I$ is exactly the locus where a finite common root exists, which is the
+bad locus $\mathcal B$. If $\mathcal X$ is irreducible, $\mathcal B$ is closed and distinct from
+$\mathcal X$ unless the gcd over the function field has positive degree; a nonzero $\gcd$ of positive
+degree gives a common factor, and a Bézout identity over the function field gives the converse
+\cite{lan02}, which is (b). The finite-cover statement (c) is the specialization to a finite union.
 Two consequences are used below: no decomposition into irreducible components is needed, because the
 charts of Section~\ref{sec4:charts} are affine spaces covering the layer by
 Theorem~\ref{sec3:thm:param}; and the criterion speaks of the \emph{generic} point only, which is the
@@ -651,12 +694,61 @@ $\binom{\widetilde r}{m}$, the parameter count is
 $d=m(\widetilde r-m)=(s-\delta)(r(v)-s)\le p^2$, and for $m=0$ the chart is a single point.
 \end{defn}
 
-The charts are \emph{affine} and \emph{explicitly} parameterized: the rows are affine in $X$, so the
-minors are polynomials a computer can form, and each chart is irreducible by construction, so
-Theorem~\ref{sec4:thm:generic} applies without any decomposition. The price is that $[v]$ is held
-fixed; if $\dim E_\mu^0>1$ the direction is itself a parameter, the cover must also cover
-$\mathbb P(E_\mu^0)$, and a local trivialization of $\mathcal Q_v$ is required --- the naive
-alternative fails already on the instance of Section~\ref{sec:counterexample}.
+The charts above are \emph{affine} and \emph{explicitly} parameterized: the rows are affine in $X$, so
+the minors are polynomials a computer can form, and each chart is irreducible by construction, so
+Theorem~\ref{sec4:thm:generic} applies without any decomposition. What they do not yet provide is a
+cover of the \emph{total} parameter space: when $\dim E_\mu^0>1$ the direction is itself a parameter and
+the rows of $L$ depend on it through $D_v$ and through a basis of the quotient. The next definition
+supplies the missing charts, so that the algorithm of Section~\ref{sec4:algorithm} enumerates a finite
+list rather than the points of a continuum.
+
+\begin{defn}[Charts of the total parameter space]
+\label{sec4:defn:totcharts}
+Fix a real eigenvalue $\mu$ with $K=\mathbb Q(\mu)$ and the real embedding selecting $\mu$, let
+$d_\mu^0=\dim E_\mu^0$, $h_\mu^0=\dim(E_\mu^0\cap\ker A_{21})$, and fix a $K$-basis
+$e_1,\dots,e_{d_\mu^0}$ of $E_\mu^0$. A chart of the total parameter space is a product of three
+factors, each a principal open subset of an affine space over $K$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Direction chart.} If $d_\mu^0=1$ the factor is a point. Otherwise, for each
+$j\in\{1,\dots,d_\mu^0\}$ let $v_j(x)=e_j+\sum_{i\ne j}x_i e_i$ with coordinates $x\in K^{d_\mu^0-1}$;
+these $d_\mu^0$ charts cover $\mathbb P(E_\mu^0)$. The eigen stratum
+$\mathbb P(E_\mu^0\cap\ker A_{21})$ is a projective subspace of dimension $h_\mu^0-1$; it is covered by
+the $h_\mu^0$ charts obtained in the same way from a $K$-basis of $E_\mu^0\cap\ker A_{21}$. The non-eigen
+stratum is covered by the intersections of the $v_j$-charts with the opens
+$\{(A_{21}v_j(x))_q\ne0\}$, one for each row index $q$ of $A_{21}$; the factors
+$\{(A_{21}v_j(x))_q\}$ are the pivot conditions of the trivialization.
+\item \emph{Trivialization chart.} On each direction chart the two functionals $\varphi_v,\varphi_{Av}$
+have entries that are affine in $x$, so $D_v=K_0\cap U_v^\perp$, $U_v^\perp$ and the quotient
+$\mathcal Q_v/\overline V_{0,v}$ are obtained by Gaussian elimination over $K(x)$; the pivots are
+specified minors of the $2\times k$ matrix $[\varphi_v;\varphi_{Av}]$ and of the analogous
+$2\times n$ matrix, and each choice of pivots gives a basis whose entries are rational functions of $x$
+with denominators equal to those minors. Refining the direction chart by those nonvanishing conditions
+gives a locally closed affine chart on which the basis is polynomial after clearing denominators.
+\item \emph{Fibre chart and rank chart.} On the trivialized chart, add a Grassmann chart of
+Definition~\ref{sec4:defn:charts} for the fibre, and refine by the condition that a specified
+$\omega\times\omega$ minor $\Delta$ of $H$ is nonzero; on that open set $\rank H=\omega$ identically.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}[The total charts cover, and are finitely many]\label{sec4:lem:cover}
+Every admissible point of the layer lies in at least one chart of Definition~\ref{sec4:defn:totcharts};
+the number of charts is finite, and on each of them the entries of $L$, $H$ and $H_A$ are rational
+functions of the joint coordinates whose denominators are the pivot and rank minors, while
+$\rank H\equiv\omega$ holds identically.
+\end{lem}
+
+\begin{proof}
+An admissible point determines a real eigenvalue $\mu$, a direction $[v]\in\mathbb P(E_\mu^0)$, a point
+of the fibre over $[v]$ and a positive value of $\rank H$ equal to $\omega$; the direction lies in one
+of the direction charts, the elimination pivots are those of its own trivialization, some
+$\omega$-minor $\Delta$ of $H$ is nonzero there, and the fibre point lies in one Grassmann chart. Hence
+the point lies in the corresponding product chart. Finiteness follows because each of the three factors
+is indexed by a finite set: $d_\mu^0$ (or $h_\mu^0$) projective charts, finitely many pivot choices,
+finitely many $\omega$-minors and $\binom{\widetilde r}{m}$ Grassmann charts, and there are at most $k$
+real eigenvalues. The rationality statement is the content of (ii) and (iii): the elimination is
+performed over $K(x)$, so the basis entries are ratios of minors, and clearing denominators makes them
+polynomial on the refined open set; $\rank H=\omega$ is imposed by $\Delta\ne0$.
+\end{proof}
 
 \begin{lem}[Size of a chart]
 \label{sec4:lem:minorcount}
@@ -780,13 +872,16 @@ the whole chart is bad, and the cover is finite.
 full row rank, so $\rank L_0=r_0$ is necessary.
 \item Compute $K_0$, $N$ and $M=\pi_{K_0}A|_{K_0}$; factor $\chi_M$ and keep its real irreducible
 factors.
-\item For every real irreducible factor and every admissible direction $[v]\in\mathbb P(E_\mu^0)$:
-compute $\delta,s,m,\widetilde r$; if $\delta>s$ or $s>r(v)$, skip the direction by
-Proposition~\ref{sec4:prop:dimineq}.
-\item For every direction and every chart $\mathcal X_I$, of which there are
-$\binom{\widetilde r}{m}$: build $L(X)$ over $K=\mathbb Q(\mu)$ as in
-Definition~\ref{sec4:defn:charts}, form the $k\binom{q}{s}$ maximal minors, and compute their gcd over
-$K(X)[\lambda]$ by the subresultant algorithm \cite{vzgg03}.
+\item For every real irreducible factor, enumerate the charts of Definition~\ref{sec4:defn:totcharts}:
+first the direction charts of \ref{sec4:defn:totcharts}(i), taking the eigen charts when
+$h_\mu^0\ge1$ and the non-eigen charts when $h_\mu^0<d_\mu^0$, and compute $\delta,s,m,\widetilde r$ on
+each; if $\delta>s$ or $s>r(v)$, skip that chart by Proposition~\ref{sec4:prop:dimineq}. This
+enumeration is finite by Lemma~\ref{sec4:lem:cover} and does \emph{not} sample individual directions.
+\item For every chart produced in step 3: trivialize the quotient as in
+Definition~\ref{sec4:defn:totcharts}(ii), attach a fibre chart \ref{sec4:defn:totcharts}(iii), build
+$L(X)$ over $K(x)$ with $x$ the joint coordinates, clear the denominators of the pivot and rank minors,
+form the $k\binom{q}{s}$ maximal minors of $P(X,\lambda)$, and compute their gcd over $K(x)[\lambda]$
+by the subresultant algorithm \cite{vzgg03}.
 \item If some chart has $\deg_\lambda\gcd=0$, output ``feasible'' and stop.
 \item If every chart has $\deg_\lambda\gcd>0$, output ``infeasible''.
 \item If the computation cannot be completed, output ``undecided'', never ``infeasible''.
@@ -799,8 +894,9 @@ Whenever steps 1--6 are completed, the verdict of Algorithm~\ref{sec4:algo:decid
 \end{prop}
 
 \begin{proof}
-Step 1 is the problem definition and step 3 is Proposition~\ref{sec4:prop:dimineq}. In step 5 a chart
-with $\deg=0$ contains a good point by Theorem~\ref{sec4:thm:generic}; in step 6
+Step 1 is the problem definition and step 3 is Proposition~\ref{sec4:prop:dimineq}. Step 3 is finite by
+Lemma~\ref{sec4:lem:cover}, and its charts cover the whole parameter space, so no admissible design is
+lost. In step 5 a chart with $\deg=0$ contains a good point by Theorem~\ref{sec4:thm:generic}; in step 6
 Lemma~\ref{sec4:cor:dichotomy} makes every chart entirely bad, and the cover is finite, so no good
 point exists. The ``undecided'' output of step 7 is not a verdict. Two implementation points belong to
 the proof as well: step 2 enumerates irreducible factors rather than roots, since eigenspaces of
@@ -845,9 +941,44 @@ $E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$: the enumerable directions are thos
 under geometric simplicity each real eigenvalue yields at most one candidate, and an eigenvalue with
 $E_\mu^0=\{0\}$ is excluded outright.
 
+\subsection{Arithmetic model for the number field}\label{sec5:sub:model}
+
+All exact computations of the decision procedure take place in the number field generated by an
+eigenvalue, and the bit bounds below refer to a fixed representation of that field. The representation
+is chosen once and for all.
+
+\begin{defn}[Effective representation of $K$]\label{sec5:def:model}
+Let $\mu$ be a real eigenvalue of $M$ and let $f_K\in\mathbb{Z}[\theta]$ be the minimal polynomial of
+$\mu$ over $\mathbb{Q}$, taken primitive with positive leading coefficient. Put
+$d_K=\deg f_K\le k\le n$ and let $\beta_K$ be the largest bit length of the coefficients of $f_K$. The
+field is $K=\mathbb{Q}(\mu)\cong\mathbb{Q}[\theta]/(f_K)$, and an element of $K$ is represented by its
+coordinate vector in the power basis $(1,\theta,\dots,\theta^{d_K-1})$, each coordinate a rational.
+The \emph{size} of an element is the largest bit length of its coordinates and is written $\beta$.
+\end{defn}
+
+Three points make this representation usable in a bit model.
+
+\emph{(i) Field parameters.} By Lemma~\ref{sec5:lem:height}(c) below, $d_K\le n$ and
+$\beta_K=\poly(n,\tau)$: $f_K$ is a factor of the integer polynomial $\chi_M$, and the height of a
+factor is bounded by the height and the degree of the polynomial it divides.
+
+\emph{(ii) Cost of arithmetic.} Addition and multiplication are polynomial arithmetic in
+$\mathbb{Q}[\theta]$ followed by reduction modulo $f_K$: $O(d_K^{2})$ coefficient products, each on
+rationals of bit length $\poly(d_K,\beta_K)$, hence bit cost $\poly(d_K,\beta_K)$. Inversion uses the
+extended Euclidean algorithm in $\mathbb{Q}[\theta]$, of the same order. The zero test is the exact
+test on coordinates; no tolerance or numerical approximation enters.
+
+\emph{(iii) The real embedding.} The element $\mu$ is a real root of $\chi_M$, isolated by exact real
+root isolation (S2) into a rational interval $I$ that contains no other root. The embedding
+$\sigma\colon K\to\mathbb{R}$ sends $\theta$ to that root; it is used only to decide \emph{which} real
+root of $f_K$ a direction corresponds to, never to evaluate arithmetic, which stays in $K$. If $f_K$
+has several real roots, they are Galois-conjugate and the corresponding instances are conjugate as well,
+so the verdict is the same for all of them and the choice of $I$ does not affect it.
+
+
 \subsection{The bounds}\label{sec5:sub:height}\label{sec5:sub:charpoly}\label{sec5:sub:eigvec}
 
-\begin{lem}[Heights of the data and of the roots]\label{sec5:lem:height}\label{sec5:lem:charpoly}\label{sec5:lem:roots}\label{sec5:lem:eigvec}
+\begin{lem}[Heights of the data, of the roots and of the field]\label{sec5:lem:height}\label{sec5:lem:charpoly}\label{sec5:lem:roots}\label{sec5:lem:eigvec}
 Let the entries of the input have bit length at most $\tau$.
 \begin{enumerate}[label=(\alph*),leftmargin=*]
 \item \emph{Compression.} A primitive integer basis $N$ of $K_0$ and the compression
@@ -856,14 +987,16 @@ entries of both have bit length $\poly(n,\tau)$.
 \item \emph{Characteristic polynomial.} After clearing denominators of $\chi_M(t)=\det(tI-M)$ and
 taking the primitive part, the coefficients are integers of bit length $\poly(n,\tau)$, computable in
 bit complexity $\poly(n,\tau)$.
-\item \emph{Roots.} Every root $\mu$ of $\chi_M$ satisfies $[\mathbb{Q}(\mu):\mathbb{Q}]\le k\le n$ and
-$h(\mu)\le\poly(n,\tau)$, where $h$ is the logarithmic absolute height; the real roots can be isolated
-into rational intervals of any prescribed accuracy in bit complexity $\poly(n,\tau)$.
+\item \emph{Roots and field parameters.} Every root $\mu$ of $\chi_M$ satisfies
+$[\mathbb{Q}(\mu):\mathbb{Q}]\le k\le n$ and $h(\mu)\le\poly(n,\tau)$, where $h$ is the logarithmic
+absolute height; the real roots can be isolated into rational intervals of any prescribed accuracy in
+bit complexity $\poly(n,\tau)$. The defining polynomial of Definition~\ref{sec5:def:model} satisfies
+$d_K\le k\le n$ and $\beta_K=\poly(n,\tau)$, and is obtained in bit complexity $\poly(n,\tau)$.
 \item \emph{Eigenvectors and fibre bases.} Under Definition~\ref{sec5:def:gsimple}, for every real
-eigenvalue $\mu$ the space $E_\mu$ has a primitive vector with coordinates in $K=\mathbb{Q}(\mu)$ of bit
-length $\poly(n,\tau)$, and bases of $E_\mu^0$, $U_v^\perp$, $D_v=K_0\cap U_v^\perp$ and
+eigenvalue $\mu$ the space $E_\mu$ has a primitive vector whose coordinates in $K$ have size
+$\poly(n,\tau)$, and bases of $E_\mu^0$, $U_v^\perp$, $D_v=K_0\cap U_v^\perp$ and
 $\mathcal{Q}_v/\overline{V}_{0,v}$ can be computed over the same field $K$, in bit complexity
-$\poly(n,\tau)$, with coordinates of bit length $\poly(n,\tau)$.
+$\poly(n,\tau)$, with element sizes $\poly(n,\tau)$.
 \end{enumerate}
 \end{lem}
 
@@ -872,10 +1005,11 @@ $\poly(n,\tau)$, with coordinates of bit length $\poly(n,\tau)$.
 Hadamard's inequality controls every intermediate minor. (b) The coefficients are signed sums of
 principal minors. (c) The degree is at most $\deg\chi_M=k$, and Cauchy's bound turns the coefficient
 size of $\chi_M$ into a bound on $h(\mu)$; real root isolation is polynomial-time for integer
-polynomials. (d) Each of the four spaces is a kernel, image, sum or quotient of matrices of size at
-most $n$ over $K$, so fraction-free elimination over $K$ produces its basis, the coordinates being
-ratios of minors. The explicit bounds and their derivations are in Appendix~\ref{appBC},
-Lemmas~\ref{appBC:lem:norm}--\ref{appBC:lem:bases}.
+polynomials. The factor $f_K$ of the integer polynomial $\chi_M$ has height bounded by the height and
+degree of $\chi_M$, which gives $\beta_K=\poly(n,\tau)$. (d) Each of the four spaces is a kernel, image,
+sum or quotient of matrices of size at most $n$ over $K$, so fraction-free elimination over $K$
+produces its basis, the coordinates being ratios of minors. The explicit bounds and their derivations
+are in Appendix~\ref{appBC}, Lemmas~\ref{appBC:lem:norm}--\ref{appBC:lem:bases}.
 \end{proof}
 
 \begin{remark}[the bases must be computed over $K$]\label{sec5:rem:sameK}
@@ -906,31 +1040,54 @@ fixed $p$;
 Each item is a count: $x\mapsto x(\widetilde r-x)$ is maximal at $x=\widetilde r/2$ with
 $\widetilde r\le\rho\le2p$; the chart rows are affine in $X$ and the pencil is linear in $\lambda$;
 $\binom{k}{\omega}=k$ because $\omega=k-1$, and $\binom{q}{s}\le\sum_{j\le2p}\binom{n}{j}$ because
-$s\le\rho\le2p$. The counts and the dense-size bound $D_{\mathrm{minor}}=n^{O(p^{2})}$ are in
-Appendix~\ref{appBC}, Lemma~\ref{appBC:lem:chart}.
+$s\le\rho\le2p$. The counts and the dense-size bound $D=n^{O(p^{2})}$ are in Appendix~\ref{appBC},
+Lemma~\ref{appBC:lem:chart}.
 \end{proof}
 
 \begin{lem}[Cost of the gcd]\label{sec5:sub:subres}\label{sec5:lem:subres}\label{sec5:lem:multigcd}
-Let $f,g\in K[X][\lambda]$ have $\deg_\lambda\le\omega$, let $X$ have $d$ variables, and let the
-coefficients have height at most $\beta$ (a bit length, not the pencil matrix $H$).
+Let $K$ be a number field in the representation of Definition~\ref{sec5:def:model}, with parameters
+$d_K\le n$ and $\beta_K=\poly(n,\tau)$. Let $f,g\in K[X][\lambda]$ with $\deg_\lambda\le\omega$ and
+$\deg_X\le\omega$ in each of the $d$ parameters, $d\le p^{2}$, and coefficient size at most $\beta$ (in
+the sense of Definition~\ref{sec5:def:model}). Put
+\begin{equation}\label{sec5:eq:sizes}
+\begin{gathered}
+\beta_S:=2\omega\bigl(\beta+\omega\log_2(2\omega)\bigr)+\poly(d_K,\beta_K),\\
+D:=\binom{d+2\omega^{2}}{d}.
+\end{gathered}
+\end{equation}
+Then:
 \begin{enumerate}[label=(\alph*),leftmargin=*]
-\item The primitive part of their gcd over $K(X)[\lambda]$ can be computed by the subresultant PRS,
-which is fraction-free: every intermediate quantity is a minor of a Sylvester matrix, hence a
-polynomial in $X$, with coefficient bit length $\poly(\omega,\beta)$, and the cost is
-$\poly(D,\beta)$ where $D=\binom{d+2\omega^{2}}{d}=n^{O(p^{2})}$.
-\item For $m_1,\dots,m_\ell\in K[X][\lambda]$ with $\ell=n^{O(p)}$ and the same degree and height
-bounds, the gcd of the $\ell$ polynomials can be computed in $\poly(\ell,D,\beta)$, and the test ``its
-degree is positive'' agrees with the result of iterating the gcd.
+\item \emph{Sizes.} $\operatorname{Syl}(f,g)$ is a $(2\omega)\times(2\omega)$ matrix; the chain has at
+most $\omega+1$ subresultants $S_0,\dots,S_\omega$; each $S_j$ lies in $K[X][\lambda]$, has
+$\deg_\lambda S_j\le j$, $\deg_X S_j\le 2\omega^{2}$, and coefficient size at most $\beta_S$.
+\item \emph{Gcd.} The primitive part of the gcd over $K(X)[\lambda]$ is $S_{j^{*}}$ up to a unit of
+$K[X]$, where $j^{*}=\max\{j:S_j\neq0\}$; hence it has $\deg_\lambda=j^{*}$ and coefficient size at
+most $\beta_S$. In particular the test ``$\deg_\lambda\gcd>0$'' is the test $j^{*}>0$.
+\item \emph{Cost.} The chain is computed by the fraction-free subresultant algorithm in bit complexity
+$\poly(D,\beta_S)$, and $D=n^{O(p^{2})}$ once $p$ is fixed.
+\item \emph{Several polynomials.} For $m_1,\dots,m_\ell\in K[X][\lambda]$ with $\ell=n^{O(p)}$ and the
+same degree and size bounds, the iterated gcd $\gcd(\dots\gcd(m_1,m_2),\dots,m_\ell)$ costs
+$\poly(\ell,D,\beta_S)$ and has coefficient size at most $\beta_S$ at every step. The size is
+\emph{bounded}, not necessarily decreasing: the primitive gcd is a factor of the current input, so it
+satisfies the same factor-height bound as that input, and every intermediate subresultant satisfies the
+subresultant bound of item (a). The number of non-trivial steps is at most $\omega$, since the
+$\lambda$-degree strictly decreases whenever the gcd is non-trivial.
 \end{enumerate}
 \end{lem}
 
 \begin{proof}
-(a) The subresultant chain lies in $K[X][\lambda]$ and satisfies
-$\deg_\lambda\gcd=\max\{j:S_j\ne0\}$; the size estimates are in Appendix~\ref{appBC},
-Section~\ref{appBC:sub:subres}. That the naive Euclidean algorithm fails here is shown on an explicit
-example in Section~\ref{appBC:sub:naive}. (b) Iterate $g_{i+1}=\gcd(g_i,m_{i+1})$; the degree is
-non-increasing, so at most $\omega$ steps are non-trivial (Appendix~\ref{appBC},
-Propositions~\ref{appBC:prop:iter} and~\ref{appBC:prop:cost}).
+(a) Each entry of the Sylvester matrix is a coefficient of $f$ or $g$, of $X$-degree $\le\omega$ and
+size $\beta$; a $(2\omega)\times(2\omega)$ determinant has $X$-degree at most $2\omega^{2}$ and, by
+Hadamard's inequality applied to the $2\omega$ rows, coefficient size at most $\beta_S$ as in
+\eqref{sec5:eq:sizes}. (b) The subresultant chain satisfies $\deg_\lambda\gcd=\max\{j:S_j\neq0\}$ and
+$S_j\in K[X][\lambda]$; the primitive gcd divides the subresultant, hence obeys the same bound. (c) The
+dense representation of a polynomial with $\lambda$-degree $\le\omega$ and $X$-degree $\le 2\omega^{2}$
+in $d$ variables has $D=\binom{d+2\omega^{2}}{d}$ coefficients, and the algorithm performs $O(\omega)$
+pseudo-remainder steps on such objects. (d) By Gauss's lemma over the UFD $K[X]$, the primitive gcd is a
+factor of $m_1$ in $K[X][\lambda]$, so by the factor-height bound (S5) its coefficient size is at most
+$\beta_S$; the iteration therefore stays within the bound rather than shrinking it. The counts are in
+Appendix~\ref{appBC}, Propositions~\ref{appBC:prop:iter} and~\ref{appBC:prop:cost}, and the failure of
+the naive Euclidean algorithm is shown there on an explicit example.
 \end{proof}
 
 \subsection{Main theorem}\label{sec5:sub:main}
@@ -946,9 +1103,10 @@ throughout.
 The steps and their costs are as follows.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
 \item \emph{Compression:} $\poly(n,\tau)$ by Lemma~\ref{sec5:lem:height}(a).
-\item \emph{Factorization and real roots:} factor $\chi_M$ into irreducibles by (S1) and isolate the
-real roots by (S2), both $\poly(n,\tau)$; by Lemma~\ref{sec5:lem:height}(c) each real root $\mu$
-satisfies $[K:\mathbb{Q}]\le n$ and $h(\mu)=\poly(n,\tau)$.
+\item \emph{Factorization, field and real roots:} factor $\chi_M$ into irreducibles by (S1), build $K$
+as in Definition~\ref{sec5:def:model}, and isolate the real roots by (S2), all $\poly(n,\tau)$; by
+Lemma~\ref{sec5:lem:height}(c) each real root $\mu$ satisfies $[K:\mathbb{Q}]\le n$,
+$h(\mu)=\poly(n,\tau)$ and $\beta_K=\poly(n,\tau)$.
 \item \emph{Directions:} under geometric simplicity $E_\mu$ is one-dimensional and $E_\mu^0$ is a
 subspace of it, so each $\mu$ yields at most one candidate direction; the eigenvector and the test for
 membership in $E_\mu^0$ cost $\poly(n,\tau)$ by Lemma~\ref{sec5:lem:height}(d).
@@ -958,32 +1116,39 @@ Lemma~\ref{sec5:lem:height}(d).
 $n^{O(p)}$ maximal minors, and degrees $\le\omega\le n$, while $d_{\mathrm{chart}}\le p^{2}$ is a
 constant because $p$ is fixed.
 \item \emph{Decision:} on each chart compute the subresultant gcd by
-Lemma~\ref{sec5:lem:subres}(a)--(b), at cost $\poly(D,\beta)$ with $D=n^{O(p^{2})}$ and
-$\beta=\poly(n,\tau)$; $D$ is polynomial in $n$ since $p$ is fixed.
+Lemma~\ref{sec5:lem:subres}(a)--(d), at cost $\poly(D,\beta_S)$ with $D=n^{O(p^{2})}$ and
+$\beta_S=\poly(n,\tau)$ by \eqref{sec5:eq:sizes}; $D$ is polynomial in $n$ since $p$ is fixed.
 \item \emph{Decision rule:} by the full-rank leading-coefficient lemma of Section~\ref{sec4},
 $\rank H\equiv\omega$ on every chart, so ``the gcd over $K(X)[\lambda]$ has degree zero'' is equivalent
 to ``every point of the chart is good''. Hence the layer is feasible if some chart is generically
 good, and infeasible if every chart is entirely bad.
 \end{enumerate}
 There are at most $k\cdot2^{2p}$ pieces and each term is either $\poly(n,\tau)$ or $n^{O(p^{2})}$, so
-the total is $n^{O(p^{2})}$.
+the total is $n^{O(p^{2})}$; the arithmetic in $K$ costs $\poly(d_K,\beta_K)$ per operation, which is
+absorbed in the same bound.
 \end{proof}
 
-\paragraph{Strength and boundaries} The theorem is a \emph{promise-class} result, not a complexity
-classification of the general problem: the first step checks Definition~\ref{sec5:def:gsimple}, and if
+\paragraph{Promise class} The theorem is a \emph{promise-class} result, not a complexity
+classification of the general problem: its first step checks Definition~\ref{sec5:def:gsimple}, and if
 some real eigenvalue has eigenspace dimension $\ge2$ the algorithm reports \emph{out of scope}, not
-\emph{infeasible}. The counterexample of Section~\ref{sec:counterexample} shows that the promise cannot
-be dropped freely, but it does not show that the general case is hard.
+\emph{infeasible}. The theorem asserts nothing about inputs outside the promise.
 
-\subsection{Scope and limitations}\label{sec5:sub:scope}
+\subsection{The repeated case: what the counterexample does and does not show}\label{sec5:sub:scope}
 
-\paragraph{Repeated eigenvalues make the base dimension grow with $n$} If some real eigenvalue has
+\paragraph{Why the promise cannot be dropped \emph{for free}} If some real eigenvalue has
 $d_\mu=\dim E_\mu\ge2$, the base at $\mu$ has dimension $d_\mu-1$ and the number of chart parameters
 becomes $(d_\mu-1)+(s-\delta)(r(v)-s)$; the second term is still $\le p^{2}$, but the first grows with
 $n$, so the dense size becomes $n^{O(d_\mu+p^{2})}$, which is not polynomial for fixed $p$. Three
-failures must be kept apart: the geometry survives (the parameterization holds for arbitrary $d_\mu$),
+things must be kept apart: the geometry survives (the parameterization holds for arbitrary $d_\mu$),
 the exact decision survives (the chartwise computation is correct for arbitrary $d_\mu$), and only the
 \emph{complexity bound} fails.
+
+\paragraph{What the example of Section~\ref{sec:counterexample} proves} It proves that inside a
+repeated eigenspace the verdict can depend on the projective direction, so that selecting one
+eigenvector per eigenvalue is not a valid reduction. It does \emph{not} prove that the repeated case is
+computationally hard, and it does not prove that geometric simplicity is necessary for polynomial-time
+solvability: no lower bound of any kind is asserted here. The complexity of the general
+(repeated-spectrum) case is left open.
 
 \paragraph{Other cases not covered} Layers with $c\ge2$ admit no corresponding direction--fibre
 decomposition and are outside the scope of this paper. The design matrix is assumed to have full row
@@ -993,13 +1158,16 @@ Zariski-dense real points.
 
 \subsection{Standard facts used}\label{sec5:sub:facts}
 
-Four facts are quoted and not reproved: \emph{(S1)} factorization of integer polynomials into
+Five facts are quoted and not reproved: \emph{(S1)} factorization of integer polynomials into
 irreducibles in bit complexity $\poly(N,\beta)$ \cite{vzgg03}; \emph{(S2)} real root isolation into
 pairwise disjoint rational intervals at the same cost \cite{bpr06}; \emph{(S3)} arithmetic in a number
 field $K=\mathbb{Q}[\mu]/(f)$ of degree $d$ and height $h$ in $\poly(d,h)$ bits with an exact zero
 test \cite{lan02,vzgg03}; \emph{(S4)} the subresultant chain yields the primitive part of the gcd over
 the fraction field, every intermediate quantity being a Sylvester minor with polynomially controlled
-bit length \cite{vzgg03}. Only the existence of polynomial-time algorithms is used, not the constants.
+bit length \cite{vzgg03}; \emph{(S5)} the height of a factor of a polynomial is bounded by a polynomial
+in the degree and the height of that polynomial (the factor-height, or Mignotte, bound), so the gcd of
+a family of polynomials is no larger, in the sense of coefficient size, than the polynomials it divides
+\cite{vzgg03,lan02}. Only the existence of polynomial-time algorithms is used, not the constants.
 
 \section{A repeated-eigenspace counterexample}\label{sec:counterexample}
 
@@ -1227,14 +1395,32 @@ g=x_2\,(\lambda-1)(\lambda-3).
 Its $\lambda$-part is $(\lambda-1)(\lambda-3)$; the factor $x_2$ comes from the parameters, the locus
 $x_2=0$ being the degenerate locus where $\rank H<\omega$, which is not part of the chart.
 
+\textbf{What the fibre computation covers: the affine cone, not one chart.} The fibre over a direction
+is a projective space $\mathbb P^{\tilde r}$, and the computation is \emph{not} performed on a single
+affine chart of it. The parameter is a nonzero vector $x\in\mathbb R^{\tilde r}$, $\tilde r=r(v)$, that is,
+the affine cone with the origin removed; projective points are the equivalence classes
+$[x]=\{tx:\ t\ne0\}$. Each maximal minor $m_I(x,\lambda)$ is homogeneous of degree $\omega$ in $x$, so
+the condition ``there is $\lambda$ with $m_I(x,\lambda)=0$ for all $I$'' is invariant under
+$x\mapsto tx$ and defines a property of $[x]$ alone. The gcd is taken in $K(x_1,\dots,x_{\tilde r})[\lambda]$,
+the rational function field of the cone; $\deg_\lambda\gcd=0$ there says that no common root exists at
+a \emph{general} cone point, and the full-rank lemma upgrades this to \emph{every} cone point. Hence the
+conclusion concerns the whole projective fibre, as claimed, and not one chart or one sample point.
+
+\textbf{Three assertions, and which certificate supports which.} One must distinguish
+(a) \emph{some point of the fibre is feasible}; (b) \emph{a dense open subset of it is feasible};
+(c) \emph{the whole fibre is infeasible}. A single point with $\gcd=1$ establishes (a); openness of the
+good set then gives (b); a positive-degree gcd together with the full-rank leading-coefficient lemma
+establishes (c). The counterexample uses (a) for the direction $(1\!:\!1)$ and (c) for the five
+non-eigen directions; the contrast between (a) and (c) \emph{is} the non-constancy of feasibility on
+$E_1$.
+
 \textbf{Why divisibility suffices for the whole fibre.} For a general family of polynomials a positive
 degree of the gcd over the function field does \emph{not} imply that every specialization has a common
 root, since the common factor may specialize to a nonzero constant. What licenses the conclusion is the
-full-rank leading-coefficient lemma of Section~\ref{sec:decision}: at every point of the chart
+full-rank leading-coefficient lemma of Section~\ref{sec:decision}: at every point of the cone
 $\rank H=\omega$, hence some maximal minor has $\lambda$-degree exactly $\omega$, so a nonconstant $g$
 cannot specialize to a nonzero constant; every specialization therefore carries a nontrivial common
-factor. Since $s=1$, this covers \emph{every nondegenerate point} of the fibre, not one chart or one
-sample point. Concretely, $g\mid m_I$ is the family of divisions
+factor. Concretely, $g\mid m_I$ is the family of divisions
 \begin{equation}\label{sec6:eq:division}
 m_I=g\cdot q_I+r_I,\qquad \deg_\lambda r_I<\deg_\lambda g,
 \end{equation}
@@ -1243,21 +1429,17 @@ quotients are of moderate size and the expanded identities are collected in Appe
 The computation is carried out in the polynomial ring $\mathbb{Q}(x_0,x_1,x_2)[\lambda]$ with
 $\lambda$-degree at most $3$, so neither the gcd nor the divisions require any algebraic extension.
 
-\textbf{Three meanings of ``bad''.} One must distinguish: (1) \emph{a particular row space is bad};
-(2) \emph{the whole fibre over a particular direction is bad}; (3) \emph{all directions of an eigenspace
-are bad}. For the five non-eigen directions the conclusion is of type (2); for $(1\!:\!1)$ it is the
-existence of a good point. Type (3) does \emph{not} hold, and that is the content of the counterexample.
-
 \textbf{The feasible direction.} For the eigen direction $[1\!:\!1]$, at the rational point
 \begin{equation}\label{sec6:eq:x0}
-x_0=(1,2,3,4)
+\xi_0=(1,2,3,4)
 \end{equation}
-of the fibre $\mathbb{P}^{3}$ the greatest common divisor of all maximal minors is
-$\gcd_I m_I(x_0,\lambda)=1$, i.e.\ there exist polynomials $u_I(\lambda)$ with
-$\sum_I u_I(\lambda)\,m_I(x_0,\lambda)=1$. The row space $\mathcal{L}=[\ell_1;\ell_2;\ell_3;x_0]$ is
-then a \emph{concrete feasible design}: it satisfies both structural conditions and the spectral
-condition. A single point suffices for a good direction, since feasibility is open; for a bad direction
-the whole fibre must be covered, as above.
+of the cone over the fibre $\mathbb{P}^{3}$ the greatest common divisor of all maximal minors is
+$\gcd_I m_I(\xi_0,\lambda)=1$; Appendix~\ref{app:data} gives the specialized minors and an explicit
+Bezout combination $\sum_I u_I(\lambda)\,m_I(\xi_0,\lambda)=1$. The chart construction of
+Section~\ref{sec:decision} turns $\xi_0$ into a concrete row space, which is then a feasible design: it
+satisfies both structural conditions and the spectral condition. A single point suffices for a good
+direction by (a)$\Rightarrow$(b) above; for a bad direction the whole fibre must be covered, which is
+(c).
 
 \subsection{The precise wording of the conclusion}\label{sec6:sub:conclusion}
 
@@ -1296,7 +1478,7 @@ row-space parameters.
 
 
 \appendices
-\section{Complete data and exact certificates}
+﻿\section{Complete data and exact certificates}
 \label{appA}\label{app:data}
 This appendix gives the complete input and the exact certificates for the counterexample of the
 preceding section; all arithmetic is over the rationals, with no rounding.
@@ -1341,46 +1523,86 @@ Two rows of $A_{21}$ are nonzero; this is the map that distinguishes eigen from 
 The eigenspace of $\mu=1$ is $E_1=\operatorname{span}\{e_1,e_2\}\subseteq\mathbb R^4$ in $K_0$
 coordinates, so $\mathbb P(E_1)\cong\mathbb P^1$; $(1,1)$ is the unique eigen direction
 ($A_{21}(c_1,c_2,0,0)^{\mathsf T}=0\iff c_1=c_2$), and its fibre $\mathbb P^3$ has one parameter more
-than the fibres $\mathbb P^2$ of the other directions.
+than the fibres $\mathbb P^2$ of the other directions. The six directions and their verdicts are listed
+in Table~\ref{appA:tab:dirs}.
+\subsection{Chart variables, and the certificates in expanded form}
+\label{appA:certificates}
+For a non-eigen direction the fibre is $\mathbb P^2$ with homogeneous coordinates $(x_0\!:\!x_1\!:\!x_2)$;
+for the eigen direction $(1\!:\!1)$ it is $\mathbb P^3$ with $(x_0\!:\!x_1\!:\!x_2\!:\!x_3)$. Below,
+every maximal minor is written as a polynomial in $\lambda$ whose coefficients are polynomials in those
+coordinates with integer coefficients, so that each identity can be checked by expansion. All
+coefficients lie in $\mathbb Q$.
+
+\emph{Bad directions.} In each of the five non-eigen directions the maximal minors share the factor
+\begin{equation}\label{appA:eq:g}
+g(x,\lambda)=x_2(\lambda-1)(\lambda-3)=x_2\lambda^2-4x_2\lambda+3x_2 .
+\end{equation}
+For $(1\!:\!0)$ the two nonzero maximal minors are, explicitly,
+\begin{align}
+m_1(x,\lambda)&=(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6,
+\label{appA:eq:m1}\\
+m_2(x,\lambda)&=x_2(\lambda-1)(\lambda-3)=x_2\lambda^2-4x_2\lambda+3x_2,
+\label{appA:eq:m2}
+\end{align}
+and division in $\mathbb Q(x)[\lambda]$ gives, with zero remainders in both cases,
+\begin{equation}\label{appA:eq:divcert}
+m_1=g\cdot\frac{\lambda-2}{x_2},\qquad m_2=g\cdot 1 .
+\end{equation}
+For the remaining non-eigen directions the same factor $g$ occurs; the counts and the outcome of the
+divisions are collected in Table~\ref{appA:tab:cert}.
+
 \begin{table}[t]
 \centering
-\caption{Generic gcd degree and verdict for six directions in the two-dimensional eigenspace $E_1$.}
-\label{appA:tab:dirs}
-\begin{tabular}{@{}c c c l@{}}
+\caption{Divisibility certificate per direction. ``Minors'' is the number of maximal minors that are not
+identically zero; ``division'' records whether $g\mid m_I$ with zero remainder for every one of them.}
+\label{appA:tab:cert}\label{appA:tab:dirs}
+\begin{tabular}{@{}c c c c l@{}}
 \toprule
-Direction $(c_1,c_2)$ & Type & $\deg_\lambda\gcd$ & Verdict \\
+Direction & Minors & $\deg_\lambda g$ & Division & Verdict \\
 \midrule
-$(1,0)$ & non-eigen & 2 & entirely bad \\
-$(0,1)$ & non-eigen & 2 & entirely bad \\
-$(1,1)$ & \textbf{eigen} & \textbf{0} & \textbf{generically good} \\
-$(1,2)$ & non-eigen & 2 & entirely bad \\
-$(2,-1)$ & non-eigen & 2 & entirely bad \\
-$(3,1)$ & non-eigen & 2 & entirely bad \\
+$(1,0)$  & 2 & 2 & yes & entirely bad \\
+$(0,1)$  & 2 & 2 & yes & entirely bad \\
+$(1,1)$  & 8 & 0 & --- ($\gcd=1$) & good at $\xi_0$ \\
+$(1,2)$  & 4 & 2 & yes & entirely bad \\
+$(2,-1)$ & 4 & 2 & yes & entirely bad \\
+$(3,1)$  & 4 & 2 & yes & entirely bad \\
 \bottomrule
 \end{tabular}
 \end{table}
-\subsection{Certificates}
-\label{appA:certificates}
-\emph{Bad directions.} For $(1,0)$ the common factor over the function field is $g(x,\lambda)$, of
-$\lambda$-degree $2$, and the certificate is
-\begin{equation}\label{appA:eq:certbad}
-g\mid m_I(x,\lambda)\qquad\text{for every maximal minor }m_I,
+
+\emph{The good direction.} At the rational point
+\begin{equation}\label{appA:eq:xipoint}
+\xi_0=(1,2,3,4)\in\mathbb P^3
 \end{equation}
-verified one by one over $\mathbb Q(x)[\lambda]$ by division with remainder (remainder zero); the same
-holds for the other four bad directions.
-\emph{The good direction.} For $(1,1)$ the fibre is $\mathbb P^3$ and $x_0=(1,2,3,4)$ satisfies
-\begin{equation}\label{appA:eq:certgood}
-\gcd_I\, m_I(x_0,\lambda)=1 ;
+of the fibre over $(1\!:\!1)$ the eight nonzero maximal minors specialize to
+\begin{gather}
+-(\lambda-1)(\lambda-2)(\lambda-3),\quad +(\lambda-1)(\lambda-2)(\lambda-3),\notag\\
+5(\lambda-1)(\lambda-2),\quad -5(\lambda-1)(\lambda-2),\notag\\
+(\lambda-1)(\lambda-3),\quad -(\lambda-1)(\lambda-3),\notag\\
+-5(\lambda-2)(\lambda-3),\quad 5(\lambda-2)(\lambda-3),\label{appA:eq:spec}
+\end{gather}
+in the order $m_1,\dots,m_8$, and the Bezout identity
+\begin{equation}\label{appA:eq:bezout}
+\frac{\lambda-4}{10}\,m_4+\frac{\lambda-4}{2}\,m_5-\frac{1}{10}\,m_7=1
 \end{equation}
-that point is feasible, and by the density of real points and the openness of the good set
-(Proposition~\ref{sec4:prop:realpoints}) the whole fibre is generically good.
+holds. Its left-hand side is
+$\frac{1}{2}\bigl[-(\lambda-4)(\lambda-1)(\lambda-2)+(\lambda-4)(\lambda-1)(\lambda-3)+(\lambda-2)(\lambda-3)\bigr]
+=\frac{1}{2}\bigl[-(\lambda^2-5\lambda+4)+(\lambda^2-5\lambda+6)\bigr]=1$,
+so \eqref{appA:eq:bezout} is an identity in $\mathbb Q[\lambda]$. Consequently
+$\gcd_I m_I(\xi_0,\lambda)=1$, and $\xi_0$ is a feasible point of that fibre.
+
+\emph{What these certificates establish.} Identities \eqref{appA:eq:divcert} and
+\eqref{appA:eq:bezout} are finite rational identities: expanding either side and cancelling verifies
+them in any exact arithmetic system, with no algebraic extension and no rounding. Together with the
+full-rank leading-coefficient lemma of Section~\ref{sec:decision} they give the two conclusions used in
+Section~\ref{sec:counterexample}: the fibres over the five non-eigen directions are entirely bad, and
+the fibre over $(1\!:\!1)$ contains a feasible design.
 \subsection{Reproduction}
 \label{appA:reproduction}
-
 Compute $N$, $M$, $\chi_M$, $A_{21}$ from $A$ and $C$ by rational elimination; for each direction build
-$D_v$, $\mathcal Q_v$ and the maximal minors of $P(\lambda)=\lambda H-H_A$; compute $\gcd_I m_I$ over
-$\mathbb Q(x)[\lambda]$ by a fraction-free subresultant algorithm, reproducing
-Table~\ref{appA:tab:dirs}; then substitute $x=x_0$ and verify \eqref{appA:eq:certgood}.
+$D_v$, $\mathcal Q_v$ and the maximal minors of $P(\lambda)=\lambda H-H_A$; divide them by $g$ in
+$\mathbb Q(x)[\lambda]$ (fraction-free subresultants) to reproduce Table~\ref{appA:tab:cert}; substitute
+$\xi_0$ and expand to verify \eqref{appA:eq:spec} and \eqref{appA:eq:bezout}.
 
 \section{Proofs of the estimates}\label{appBC}\label{appB}\label{app:subresultant}
 

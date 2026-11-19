@@ -1,86 +1,116 @@
-\section{Introduction}\label{sec:intro}
+﻿\section{Introduction}\label{sec:intro}
 
-\subsection{What the companions settle, and what they leave open}\label{sec:intro:problem}
+\subsection{Problem, and what the companion papers settle}\label{sec:intro:problem}
 
-For a linear system $(A,C)$ with a prescribed block $L_0$ of functional rows, the two feasibility
-conditions are
+For a linear system $(A,C)$ with a prescribed block $L_0$ of functional rows, a design is a matrix
+$\mathcal L=[L_0;R]$ with $q$ independent rows, and it is feasible when
 \begin{equation}\label{eq:5a}
 \rank\begin{bmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\end{bmatrix}
 =\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix},
 \end{equation}
 \begin{equation}\label{eq:5b}
 \rank\begin{bmatrix}\lambda\mathcal L-\mathcal LA\\ CA\\ C\end{bmatrix}
-=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix}\ \ \forall\lambda\in\mathbb C ,
+=\rank\begin{bmatrix}\mathcal L\\ CA\\ C\end{bmatrix}\ \ \forall\lambda\in\mathbb C .
 \end{equation}
-where $\mathcal L=[L_0;R]$ has $q$ independent rows.
-
-The companion papers settle two questions about \eqref{eq:5a}--\eqref{eq:5b}. The first
-\cite{companion1} compresses the free rows to a subspace of a compressed row-pair space and decides
-feasibility for a prescribed order, with a finite algebraic certificate and parameterized upper
-bounds. The second \cite{companion2} computes the minimum order and constructs a minimum-order
-observer from a subspace $W$ of that compressed space, with the structural bound
+The companion papers settle the questions one usually asks about \eqref{eq:5a}--\eqref{eq:5b}. The
+first \cite{companion1} decides feasibility for a prescribed order, after compressing the free rows to
+a subspace of a compressed row-pair space; the second \cite{companion2} computes the minimum order and
+constructs a minimum-order observer from a subspace $W$ of that space, with the structural bound
 $\omega+1\le\dim W\le 2\omega$.
 
-Neither companion describes the \emph{designs themselves}: which kernel directions can occur, what the
-set of admissible designs looks like as a variety, when the spectral test can be performed in
-polynomial time, and whether a cheap reduction is legitimate. Those are the questions of this paper,
-and they are answered here for the smallest layer in which a direction exists at all.
+Neither asks what the designs themselves look like. This paper describes them for the smallest layer
+in which a direction exists, that is, when the kernel of the compressed pencil is one-dimensional. We
+call the set of all admissible designs of that layer its \emph{algebraic parameter space}, and we
+describe it as a finite union of fibre bundles; each bundle sits over a \emph{locally closed algebraic
+stratum} of a projective eigenspace, and its fibres are Grassmannians. No single closed subvariety
+describes the whole parameter space, and the non-eigen stratum in particular is open rather than
+closed, so the stratum-by-stratum statement is the natural one.
 
-\subsection{The layer and the question}\label{sec:intro:layer}
-
-Compressing with a basis $N$ of $K_0=\ker[C;CA]$ turns \eqref{eq:5a}--\eqref{eq:5b} into conditions on
-$H=\mathcal LN$ and $H_A=\mathcal LAN$; write $\omega=\rank H$ and $k=\dim K_0$. The \emph{layer index}
-is $c=k-\omega$, so $c=\dim(V\cap K_0)$ measures how much of the unobservable subspace the design must
-retain. For $c=0$ the pencil has full column rank and no direction is involved. For $c\ge1$ the kernel
-of $H$ is nonzero and the design must lie in its orthogonal complement; $c=1$ is the first case in
-which a single direction governs the entire design family. This paper treats $c=1$ completely and
-says nothing about $c\ge2$.
-
-\subsection{What is new here}\label{sec:intro:contributions}
+\subsection{Contributions}\label{sec:intro:contributions}
 
 \begin{enumerate}[label=(\Alph*),leftmargin=*]
-\item \emph{The direction is an eigenvector.} The kernel line of $H$ is not free: it must be a real
-eigenvector of the orthogonal compression $M=\pi_{K_0}A|_{K_0}$, and with prescribed rows it must lie
-in $E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ (Theorem~\ref{sec3:thm:direction},
-Lemma~\ref{sec3:lem:prescribed}). This converts "choose $q$ rows" into "choose a direction, then a
-subspace over it", and it is the reason the design family is a union of bundles rather than an
-arbitrary semialgebraic set.
-\item \emph{The family is a finite union of relative Grassmann bundles.} Over each projective
-eigenspace the admissible designs form a Grassmann bundle whose fibre dimension and nonemptiness
-condition are explicit, with a dichotomy between eigen and non-eigen directions
-(Theorem~\ref{sec3:thm:param}). The dimensions are $(s-\delta)(\rho-s)$, where $s$ is the number of
-free rows beyond the compulsory ones and $\delta$ measures the prescribed rows modulo $K_0$.
-\item \emph{The whole chart is decided by one gcd, not one point.} On a chart of the parameter space
-the maximal minors have no common root over the function field if and only if every point of that
-chart is feasible; a full-rank leading-coefficient lemma is what makes the converse implication hold
-(Lemma~\ref{sec4:lem:fullrank}). Without it the generic test only tests a generic point, which is the
-mistake that the counterexample below punishes.
-\item \emph{Fixed-$p$ tractability, and where it stops.} If the output dimension $p$ is fixed and the
-real spectrum of the compression is geometrically simple, the decision is polynomial in the input bit
-size (Theorem~\ref{sec5:thm:poly}). The exponent depends on $p^2$; the hypothesis cannot be dropped
-for free, as the counterexample shows, although no hardness statement is claimed.
-\item \emph{A counterexample with certificates.} Inside a two-dimensional eigenspace, one direction is
-feasible and five others are not, with exact data and exact certificates
+\item \emph{The kernel direction is an eigenvector.} The kernel line of $H=\mathcal LN$ is not free: it
+is generated by a real eigenvector $v=Na$ of the orthogonal compression $M=\pi_{K_0}A|_{K_0}$, where
+$a\in\mathbb R^k$ collects the coordinates of the direction in the basis $N$ of $K_0$. With prescribed
+rows the admissible directions are further restricted to
+$E_\mu^0=E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ (Theorem~\ref{sec3:thm:direction},
+Lemma~\ref{sec3:lem:prescribed}). This turns "choose $q$ rows" into "choose a direction, then a
+subspace over it".
+\item \emph{The algebraic parameter space is a finite union of relative Grassmann bundles.} Over each
+locally closed stratum of each projective eigenspace --- the eigen directions and the non-eigen
+directions --- the admissible designs form a relative Grassmann bundle whose fibre dimension and
+nonemptiness condition are explicit (Theorem~\ref{sec3:thm:param}). The fibre dimension is
+$(s-\delta)(r(v)-s)$, where $s$ is the number of rows beyond the compulsory $k-1$, $r(v)\in\{\rho,\rho-1\}$
+is the rank of the quotient bundle, and $\delta$ measures the prescribed rows modulo $K_0$.
+\item \emph{One computation per chart, valid at every point of it.} On a chart of the parameter space,
+the maximal minors have no common root over the function field if and only if \emph{every} point of
+that chart is feasible. The step from a generic point to the whole chart is a full-rank
+leading-coefficient lemma (Lemma~\ref{sec4:lem:fullrank}); without it a generic test certifies only a
+generic point. This is what makes the chartwise computation a decision procedure rather than a
+sampling heuristic, and it is the property that the counterexample below would otherwise violate.
+\item \emph{Fixed-$p$ tractability, and where it stops.} For fixed output dimension $p$ and a
+geometrically simple real spectrum of $M$, the decision is polynomial in the input bit size
+(Theorem~\ref{sec5:thm:poly}), with the exponent depending on $p^2$. The hypothesis governs the
+dimension of the direction parameter, and it cannot simply be dropped; no hardness statement for the
+repeated case is claimed.
+\item \emph{A certified counterexample.} Inside a two-dimensional eigenspace one direction is feasible
+and five others are not, with complete rational data and exact certificates
 (Section~\ref{sec:counterexample}). Hence "one eigenvector per eigenvalue" is not a valid reduction.
+\item \emph{A duality with the compressed formulation.} In this layer the projective direction is the
+annihilator of the common projection used in \cite{companion2}: with $U=\pi_1(W)=\pi_2(W)$ one has
+$U=a^\circ$ and $[a]=\mathbb P(\Ann U)$ (Proposition~\ref{sec3:prop:duality}).
 \end{enumerate}
 
-A by-product is a duality: in this layer the projective direction is the annihilator of the common
-projection used in \cite{companion2}, that is, $[a]=\mathbb P(\Ann(U))$ with $U=a^\circ$
-(Proposition~\ref{sec3:prop:duality}).
+\subsection{Strength of the claims}\label{sec:intro:claims}
 
-\subsection{Three claims of different strength}\label{sec:intro:claims}
-
-Three statements of different logical strength are made, and they are marked as such throughout:
-(i) an exact decision procedure for the whole layer, in exact arithmetic, with no complexity claim
+Three statements of different strength are made, and they are kept apart throughout: (i) an exact
+decision procedure for the whole layer, in exact arithmetic and with no complexity claim
 (Section~\ref{sec4}); (ii) polynomial-time decidability on the geometrically simple subclass, as a
-promise-class result whose algorithm reports that the input is outside its scope rather than declaring
-infeasibility (Section~\ref{sec5}); and (iii) a counterexample refuting one specific reduction
+promise-class result whose algorithm reports that an input is outside its scope rather than declaring
+infeasibility (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
 (Section~\ref{sec:counterexample}). Nothing is claimed about the complexity of the repeated case.
 
 \subsection{Notation}\label{sec:intro:notation}
 
 The standard Euclidean inner product on $\mathbb R^n$ is used throughout, so restrictions to subspaces
-are nondegenerate; inputs are rational and $\mathcal L$ has independent rows. Notation introduced
-before use: $K_0$, $k$, $\rho=n-k$, $N$, $H$, $H_A$, $\omega$, $c$, $M$, $A_{21}$, $E_\mu$, $E_\mu^0$,
-$U_v$, $D_v$, $\mathcal Q_v$, $V_0$, $\delta$, $s$. The setting is recalled in Section~\ref{sec:prelim}
-in the minimum needed here; all inherited material is cited, not re-proved.
+are nondegenerate; inputs are rational and $\mathcal L$ has independent rows. Table~\ref{tab:notation}
+collects the symbols; it is repeated nowhere else and is used as the reference for the whole paper.
+Two points of the table deserve emphasis. First, $v$ is an ambient vector in $K_0\subseteq\mathbb R^n$
+while $a\in\mathbb R^k$ is its coordinate vector, $v=Na$; the kernel direction is a line in the first
+space and a projective point in the second, and it is the second that appears in the duality of
+contribution~(F). Second, $\rho=\rank[C;CA]$ is the rank of the compressed data and is not the layer
+index, which is $c=k-\omega$.
+
+\begin{table*}[t]
+\centering
+\caption{Symbols used throughout, in two blocks read row by row. The third cell of each block gives
+the space and its dimension; ``---'' marks a scalar or an index.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Symbol & Object & Space, dimension & Symbol & Object & Space, dimension \\
+\midrule
+$K_0$ & $\ker[C;CA]$, unobservable subspace & $\mathbb R^n$, $k$ &
+$E_\mu$ & $\ker(M-\mu I)$, $\mu$ real & $K_0$, $d_\mu$ \\
+$k$ & $\dim K_0$ & --- &
+$E_\mu^0$ & $E_\mu\cap\ker(L_0N)\cap\ker(L_0AN)$ & $K_0$, $d_\mu^0$ \\
+$\rho$ & $\rank[C;CA]=n-k$ & --- &
+$v$, $a$ & direction and coordinates, $v=Na$ & $K_0$ resp.\ $\mathbb R^k$ \\
+$N$ & basis matrix of $K_0$ & $\mathbb R^{n\times k}$ &
+$U_v$ & $\operatorname{span}\{v,Av\}$ & $\mathbb R^n$, $1$ or $2$ \\
+$H$, $H_A$ & $\mathcal LN$, $\mathcal LAN$ & $\mathbb R^{q\times k}$ &
+$D_v$ & $K_0\cap U_v^\perp$ & $K_0$, $k-1$ \\
+$\omega$ & $\rank H=\dim(V\cap K_0)$ & --- &
+$\mathcal Q_v$ & $U_v^\perp/D_v$ & quotient, $r(v)$ \\
+$c$ & layer index $k-\omega$ & --- &
+$V_0$ & $\row L_0$, prescribed rows & $\mathbb R^n$, $r_0$ \\
+$M$ & $\pi_{K_0}A|_{K_0}$ & $\operatorname{End}K_0$, $k\times k$ &
+$\delta$ & $\dim V_0-\dim(V_0\cap K_0)$ & --- \\
+$A_{21}$ & $\pi_{K_0^\perp}A|_{K_0}$ & $K_0\to K_0^\perp$ &
+$s$ & $q-k+1$, rows beyond $k-1$ & --- \\
+$r(v)$ & $\rho$ (eigen), $\rho-1$ (non-eigen) & --- &
+$\widetilde r$ & $r(v)-\delta$, rank left for free rows & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}

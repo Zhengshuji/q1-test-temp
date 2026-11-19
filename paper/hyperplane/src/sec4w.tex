@@ -47,10 +47,19 @@ cover has a gcd of $\lambda$-degree zero.
 \end{enumerate}
 \end{thm}
 
-Closedness in \cite{companion1} is obtained by homogenizing $\lambda$ to $[u{:}v]\in\mathbb P^1$ and
-projecting the incidence set of common roots, which is closed because $\mathbb P^1$ is proper
-\cite{bpr06}; the generic criterion then follows from closedness and irreducibility together with a
-Bézout identity \cite{lan02}, and the finite-cover statement is the specialization to a finite union.
+Closedness in \cite{companion1} is obtained as follows. Homogenize $\lambda=u/v$ to
+$[u{:}v]\in\mathbb P^1$ and let
+$\mathcal I=\{(X,[u{:}v]):\ m_I(X,u,v)=0\ \text{for all}\ I\}\subseteq\mathcal X\times\mathbb P^1$ be
+the incidence set of common roots, where $m_I(X,u,v)$ is the homogenization of $m_I$. Since every
+$m_I$ is polynomial in $(X,u,v)$ and equations are closed, $\mathcal I$ is closed; its image under the
+projection $\mathcal X\times\mathbb P^1\to\mathcal X$ is closed because $\mathbb P^1$ is proper
+\cite{bpr06}; and a common root at infinity, $[u{:}v]=[1{:}0]$, would force every leading coefficient,
+i.e.\ every $\omega\times\omega$ minor of $H(X)$, to vanish at $X$, which $\rank H=\omega$ excludes.
+Hence the image of $\mathcal I$ is exactly the locus where a finite common root exists, which is the
+bad locus $\mathcal B$. If $\mathcal X$ is irreducible, $\mathcal B$ is closed and distinct from
+$\mathcal X$ unless the gcd over the function field has positive degree; a nonzero $\gcd$ of positive
+degree gives a common factor, and a Bézout identity over the function field gives the converse
+\cite{lan02}, which is (b). The finite-cover statement (c) is the specialization to a finite union.
 Two consequences are used below: no decomposition into irreducible components is needed, because the
 charts of Section~\ref{sec4:charts} are affine spaces covering the layer by
 Theorem~\ref{sec3:thm:param}; and the criterion speaks of the \emph{generic} point only, which is the
@@ -79,12 +88,61 @@ $\binom{\widetilde r}{m}$, the parameter count is
 $d=m(\widetilde r-m)=(s-\delta)(r(v)-s)\le p^2$, and for $m=0$ the chart is a single point.
 \end{defn}
 
-The charts are \emph{affine} and \emph{explicitly} parameterized: the rows are affine in $X$, so the
-minors are polynomials a computer can form, and each chart is irreducible by construction, so
-Theorem~\ref{sec4:thm:generic} applies without any decomposition. The price is that $[v]$ is held
-fixed; if $\dim E_\mu^0>1$ the direction is itself a parameter, the cover must also cover
-$\mathbb P(E_\mu^0)$, and a local trivialization of $\mathcal Q_v$ is required --- the naive
-alternative fails already on the instance of Section~\ref{sec:counterexample}.
+The charts above are \emph{affine} and \emph{explicitly} parameterized: the rows are affine in $X$, so
+the minors are polynomials a computer can form, and each chart is irreducible by construction, so
+Theorem~\ref{sec4:thm:generic} applies without any decomposition. What they do not yet provide is a
+cover of the \emph{total} parameter space: when $\dim E_\mu^0>1$ the direction is itself a parameter and
+the rows of $L$ depend on it through $D_v$ and through a basis of the quotient. The next definition
+supplies the missing charts, so that the algorithm of Section~\ref{sec4:algorithm} enumerates a finite
+list rather than the points of a continuum.
+
+\begin{defn}[Charts of the total parameter space]
+\label{sec4:defn:totcharts}
+Fix a real eigenvalue $\mu$ with $K=\mathbb Q(\mu)$ and the real embedding selecting $\mu$, let
+$d_\mu^0=\dim E_\mu^0$, $h_\mu^0=\dim(E_\mu^0\cap\ker A_{21})$, and fix a $K$-basis
+$e_1,\dots,e_{d_\mu^0}$ of $E_\mu^0$. A chart of the total parameter space is a product of three
+factors, each a principal open subset of an affine space over $K$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Direction chart.} If $d_\mu^0=1$ the factor is a point. Otherwise, for each
+$j\in\{1,\dots,d_\mu^0\}$ let $v_j(x)=e_j+\sum_{i\ne j}x_i e_i$ with coordinates $x\in K^{d_\mu^0-1}$;
+these $d_\mu^0$ charts cover $\mathbb P(E_\mu^0)$. The eigen stratum
+$\mathbb P(E_\mu^0\cap\ker A_{21})$ is a projective subspace of dimension $h_\mu^0-1$; it is covered by
+the $h_\mu^0$ charts obtained in the same way from a $K$-basis of $E_\mu^0\cap\ker A_{21}$. The non-eigen
+stratum is covered by the intersections of the $v_j$-charts with the opens
+$\{(A_{21}v_j(x))_q\ne0\}$, one for each row index $q$ of $A_{21}$; the factors
+$\{(A_{21}v_j(x))_q\}$ are the pivot conditions of the trivialization.
+\item \emph{Trivialization chart.} On each direction chart the two functionals $\varphi_v,\varphi_{Av}$
+have entries that are affine in $x$, so $D_v=K_0\cap U_v^\perp$, $U_v^\perp$ and the quotient
+$\mathcal Q_v/\overline V_{0,v}$ are obtained by Gaussian elimination over $K(x)$; the pivots are
+specified minors of the $2\times k$ matrix $[\varphi_v;\varphi_{Av}]$ and of the analogous
+$2\times n$ matrix, and each choice of pivots gives a basis whose entries are rational functions of $x$
+with denominators equal to those minors. Refining the direction chart by those nonvanishing conditions
+gives a locally closed affine chart on which the basis is polynomial after clearing denominators.
+\item \emph{Fibre chart and rank chart.} On the trivialized chart, add a Grassmann chart of
+Definition~\ref{sec4:defn:charts} for the fibre, and refine by the condition that a specified
+$\omega\times\omega$ minor $\Delta$ of $H$ is nonzero; on that open set $\rank H=\omega$ identically.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}[The total charts cover, and are finitely many]\label{sec4:lem:cover}
+Every admissible point of the layer lies in at least one chart of Definition~\ref{sec4:defn:totcharts};
+the number of charts is finite, and on each of them the entries of $L$, $H$ and $H_A$ are rational
+functions of the joint coordinates whose denominators are the pivot and rank minors, while
+$\rank H\equiv\omega$ holds identically.
+\end{lem}
+
+\begin{proof}
+An admissible point determines a real eigenvalue $\mu$, a direction $[v]\in\mathbb P(E_\mu^0)$, a point
+of the fibre over $[v]$ and a positive value of $\rank H$ equal to $\omega$; the direction lies in one
+of the direction charts, the elimination pivots are those of its own trivialization, some
+$\omega$-minor $\Delta$ of $H$ is nonzero there, and the fibre point lies in one Grassmann chart. Hence
+the point lies in the corresponding product chart. Finiteness follows because each of the three factors
+is indexed by a finite set: $d_\mu^0$ (or $h_\mu^0$) projective charts, finitely many pivot choices,
+finitely many $\omega$-minors and $\binom{\widetilde r}{m}$ Grassmann charts, and there are at most $k$
+real eigenvalues. The rationality statement is the content of (ii) and (iii): the elimination is
+performed over $K(x)$, so the basis entries are ratios of minors, and clearing denominators makes them
+polynomial on the refined open set; $\rank H=\omega$ is imposed by $\Delta\ne0$.
+\end{proof}
 
 \begin{lem}[Size of a chart]
 \label{sec4:lem:minorcount}
@@ -208,13 +266,16 @@ the whole chart is bad, and the cover is finite.
 full row rank, so $\rank L_0=r_0$ is necessary.
 \item Compute $K_0$, $N$ and $M=\pi_{K_0}A|_{K_0}$; factor $\chi_M$ and keep its real irreducible
 factors.
-\item For every real irreducible factor and every admissible direction $[v]\in\mathbb P(E_\mu^0)$:
-compute $\delta,s,m,\widetilde r$; if $\delta>s$ or $s>r(v)$, skip the direction by
-Proposition~\ref{sec4:prop:dimineq}.
-\item For every direction and every chart $\mathcal X_I$, of which there are
-$\binom{\widetilde r}{m}$: build $L(X)$ over $K=\mathbb Q(\mu)$ as in
-Definition~\ref{sec4:defn:charts}, form the $k\binom{q}{s}$ maximal minors, and compute their gcd over
-$K(X)[\lambda]$ by the subresultant algorithm \cite{vzgg03}.
+\item For every real irreducible factor, enumerate the charts of Definition~\ref{sec4:defn:totcharts}:
+first the direction charts of \ref{sec4:defn:totcharts}(i), taking the eigen charts when
+$h_\mu^0\ge1$ and the non-eigen charts when $h_\mu^0<d_\mu^0$, and compute $\delta,s,m,\widetilde r$ on
+each; if $\delta>s$ or $s>r(v)$, skip that chart by Proposition~\ref{sec4:prop:dimineq}. This
+enumeration is finite by Lemma~\ref{sec4:lem:cover} and does \emph{not} sample individual directions.
+\item For every chart produced in step 3: trivialize the quotient as in
+Definition~\ref{sec4:defn:totcharts}(ii), attach a fibre chart \ref{sec4:defn:totcharts}(iii), build
+$L(X)$ over $K(x)$ with $x$ the joint coordinates, clear the denominators of the pivot and rank minors,
+form the $k\binom{q}{s}$ maximal minors of $P(X,\lambda)$, and compute their gcd over $K(x)[\lambda]$
+by the subresultant algorithm \cite{vzgg03}.
 \item If some chart has $\deg_\lambda\gcd=0$, output ``feasible'' and stop.
 \item If every chart has $\deg_\lambda\gcd>0$, output ``infeasible''.
 \item If the computation cannot be completed, output ``undecided'', never ``infeasible''.
@@ -227,8 +288,9 @@ Whenever steps 1--6 are completed, the verdict of Algorithm~\ref{sec4:algo:decid
 \end{prop}
 
 \begin{proof}
-Step 1 is the problem definition and step 3 is Proposition~\ref{sec4:prop:dimineq}. In step 5 a chart
-with $\deg=0$ contains a good point by Theorem~\ref{sec4:thm:generic}; in step 6
+Step 1 is the problem definition and step 3 is Proposition~\ref{sec4:prop:dimineq}. Step 3 is finite by
+Lemma~\ref{sec4:lem:cover}, and its charts cover the whole parameter space, so no admissible design is
+lost. In step 5 a chart with $\deg=0$ contains a good point by Theorem~\ref{sec4:thm:generic}; in step 6
 Lemma~\ref{sec4:cor:dichotomy} makes every chart entirely bad, and the cover is finite, so no good
 point exists. The ``undecided'' output of step 7 is not a verdict. Two implementation points belong to
 the proof as well: step 2 enumerates irreducible factors rather than roots, since eigenspaces of

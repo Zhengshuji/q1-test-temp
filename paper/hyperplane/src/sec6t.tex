@@ -224,14 +224,32 @@ g=x_2\,(\lambda-1)(\lambda-3).
 Its $\lambda$-part is $(\lambda-1)(\lambda-3)$; the factor $x_2$ comes from the parameters, the locus
 $x_2=0$ being the degenerate locus where $\rank H<\omega$, which is not part of the chart.
 
+\textbf{What the fibre computation covers: the affine cone, not one chart.} The fibre over a direction
+is a projective space $\mathbb P^{\tilde r}$, and the computation is \emph{not} performed on a single
+affine chart of it. The parameter is a nonzero vector $x\in\mathbb R^{\tilde r}$, $\tilde r=r(v)$, that is,
+the affine cone with the origin removed; projective points are the equivalence classes
+$[x]=\{tx:\ t\ne0\}$. Each maximal minor $m_I(x,\lambda)$ is homogeneous of degree $\omega$ in $x$, so
+the condition ``there is $\lambda$ with $m_I(x,\lambda)=0$ for all $I$'' is invariant under
+$x\mapsto tx$ and defines a property of $[x]$ alone. The gcd is taken in $K(x_1,\dots,x_{\tilde r})[\lambda]$,
+the rational function field of the cone; $\deg_\lambda\gcd=0$ there says that no common root exists at
+a \emph{general} cone point, and the full-rank lemma upgrades this to \emph{every} cone point. Hence the
+conclusion concerns the whole projective fibre, as claimed, and not one chart or one sample point.
+
+\textbf{Three assertions, and which certificate supports which.} One must distinguish
+(a) \emph{some point of the fibre is feasible}; (b) \emph{a dense open subset of it is feasible};
+(c) \emph{the whole fibre is infeasible}. A single point with $\gcd=1$ establishes (a); openness of the
+good set then gives (b); a positive-degree gcd together with the full-rank leading-coefficient lemma
+establishes (c). The counterexample uses (a) for the direction $(1\!:\!1)$ and (c) for the five
+non-eigen directions; the contrast between (a) and (c) \emph{is} the non-constancy of feasibility on
+$E_1$.
+
 \textbf{Why divisibility suffices for the whole fibre.} For a general family of polynomials a positive
 degree of the gcd over the function field does \emph{not} imply that every specialization has a common
 root, since the common factor may specialize to a nonzero constant. What licenses the conclusion is the
-full-rank leading-coefficient lemma of Section~\ref{sec:decision}: at every point of the chart
+full-rank leading-coefficient lemma of Section~\ref{sec:decision}: at every point of the cone
 $\rank H=\omega$, hence some maximal minor has $\lambda$-degree exactly $\omega$, so a nonconstant $g$
 cannot specialize to a nonzero constant; every specialization therefore carries a nontrivial common
-factor. Since $s=1$, this covers \emph{every nondegenerate point} of the fibre, not one chart or one
-sample point. Concretely, $g\mid m_I$ is the family of divisions
+factor. Concretely, $g\mid m_I$ is the family of divisions
 \begin{equation}\label{sec6:eq:division}
 m_I=g\cdot q_I+r_I,\qquad \deg_\lambda r_I<\deg_\lambda g,
 \end{equation}
@@ -240,21 +258,17 @@ quotients are of moderate size and the expanded identities are collected in Appe
 The computation is carried out in the polynomial ring $\mathbb{Q}(x_0,x_1,x_2)[\lambda]$ with
 $\lambda$-degree at most $3$, so neither the gcd nor the divisions require any algebraic extension.
 
-\textbf{Three meanings of ``bad''.} One must distinguish: (1) \emph{a particular row space is bad};
-(2) \emph{the whole fibre over a particular direction is bad}; (3) \emph{all directions of an eigenspace
-are bad}. For the five non-eigen directions the conclusion is of type (2); for $(1\!:\!1)$ it is the
-existence of a good point. Type (3) does \emph{not} hold, and that is the content of the counterexample.
-
 \textbf{The feasible direction.} For the eigen direction $[1\!:\!1]$, at the rational point
 \begin{equation}\label{sec6:eq:x0}
-x_0=(1,2,3,4)
+\xi_0=(1,2,3,4)
 \end{equation}
-of the fibre $\mathbb{P}^{3}$ the greatest common divisor of all maximal minors is
-$\gcd_I m_I(x_0,\lambda)=1$, i.e.\ there exist polynomials $u_I(\lambda)$ with
-$\sum_I u_I(\lambda)\,m_I(x_0,\lambda)=1$. The row space $\mathcal{L}=[\ell_1;\ell_2;\ell_3;x_0]$ is
-then a \emph{concrete feasible design}: it satisfies both structural conditions and the spectral
-condition. A single point suffices for a good direction, since feasibility is open; for a bad direction
-the whole fibre must be covered, as above.
+of the cone over the fibre $\mathbb{P}^{3}$ the greatest common divisor of all maximal minors is
+$\gcd_I m_I(\xi_0,\lambda)=1$; Appendix~\ref{app:data} gives the specialized minors and an explicit
+Bezout combination $\sum_I u_I(\lambda)\,m_I(\xi_0,\lambda)=1$. The chart construction of
+Section~\ref{sec:decision} turns $\xi_0$ into a concrete row space, which is then a feasible design: it
+satisfies both structural conditions and the spectral condition. A single point suffices for a good
+direction by (a)$\Rightarrow$(b) above; for a bad direction the whole fibre must be covered, which is
+(c).
 
 \subsection{The precise wording of the conclusion}\label{sec6:sub:conclusion}
 

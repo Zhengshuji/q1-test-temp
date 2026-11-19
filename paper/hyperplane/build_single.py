@@ -1,4 +1,4 @@
-﻿"""把分节 tex 合并成单一 hyperplane_layer.tex（覆盖旧的重定向式主文件）。"""
+"""把分节 tex 合并成单一 hyperplane_layer.tex（覆盖旧的重定向式主文件）。"""
 import io
 import os
 
@@ -41,23 +41,20 @@ PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 
 ABSTRACT = r"""
 \begin{abstract}
-The companion papers decide whether a functional observer of a prescribed order exists, and compute the
-minimum order. Neither describes the admissible designs. This paper does, for the smallest layer in
-which a direction exists: the case in which the kernel of the compressed pencil has dimension one.
-Six results are given. The admissible kernel directions are exactly the real eigenvectors of the
-orthogonal compression of the state matrix to the unobservable subspace, further restricted by the
-prescribed rows to a linear subspace of each eigenspace. Consequently the design family is a finite
-union of relative Grassmann bundles over projective eigenspaces, with explicit fibre dimensions and
-explicit nonemptiness conditions, and with a dichotomy between eigen and non-eigen directions. A
-single greatest-common-divisor computation over the function field of a chart decides every point of
-that chart, not merely a generic one; the step from the generic point to the whole chart is a
-full-rank leading-coefficient lemma, and without it the generic test is unsound as a chart test. When
-the output dimension is fixed and every real eigenvalue of the compression is geometrically simple,
-the decision runs in polynomial bit complexity. A repeated-eigenspace example, with complete rational
-data and exact certificates, shows that feasibility need not be constant on a projective eigenspace,
-so selecting one eigenvector per eigenvalue is not a valid reduction; no hardness statement for the
-repeated case is claimed. Finally, the projective direction is identified with the annihilator of the
-common projection used in the compressed-subspace formulation of the companion papers.
+The companion papers decide whether a functional observer of a prescribed order exists and compute the
+minimum order; neither describes the admissible designs. This paper does, for the smallest layer in
+which the kernel of the compressed pencil is one-dimensional. The admissible kernel directions are
+exactly the real eigenvectors of the orthogonal compression of the state matrix to the unobservable
+subspace, further restricted by the prescribed rows. The design family is therefore a finite union of
+relative Grassmann bundles over locally closed algebraic strata of projective eigenspaces, with
+explicit fibre dimensions and nonemptiness conditions. Feasibility in the layer is decided exactly by
+algebraic computation on these bundles, and a full-rank leading-coefficient lemma lets a single
+computation per chart settle every point of it rather than a generic one. For fixed output dimension
+and geometrically simple real spectrum the decision is polynomial in the input bit size. A certified
+repeated-eigenspace example shows that feasibility need not be constant on a projective eigenspace, so
+one eigenvector per eigenvalue is not a valid reduction; no hardness statement is claimed. A duality
+identifies the projective direction with the annihilator of the common projection of the compressed
+formulation.
 \end{abstract}
 
 \begin{IEEEkeywords}
