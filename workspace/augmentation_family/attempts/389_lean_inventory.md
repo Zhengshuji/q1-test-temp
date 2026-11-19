@@ -1,4 +1,12 @@
-# 389 Lean 现状盘点：本文、两篇姊妹稿、与 WSL 的 Q1Paper
+# 389 Lean 现状盘点：本文、两篇姊妹稿、与 GitHub artifact 仓库
+
+> **2026-11-19 更新（用户指认后核实）**：GitHub artifact 仓库是
+> `C:\Users\26074\Desktop\工作 学习（待办）\q1-functional-observer`
+> （remote `git@github.com:Zhengshuji/q1-functional-observer.git`）。WSL 的
+> `~/WorkSpace/lean4/Q1Paper` 是它的**工作源**，仓库 `Q1Paper/` 是**逐字节镜像**（29 模块，实测一致）。
+> 该仓库覆盖**两篇姊妹稿（Paper I / II）**；本文（超平面层）**不在其中**。
+> 另：仓库内 `tools/lean/MyProof/` 已清空，253 个文件移入 `trash/lean_removed_2026-11-19/`
+> （按 CLAUDE.md §6 的"Lean 只存在 WSL"）。
 
 ## 目标
 
@@ -20,6 +28,24 @@
 3. 读它的 `lakefile.toml`、`lean-toolchain`、`Audit.lean`、各模块 docstring，抽出命名约定。
 4. 与仓库内 `tools/lean/MyProof` 及 `STATEMENT_MAP.md` 对账，判断本文的结果覆盖情况。
 5. 用关键词（`Grassmann`、`parameteriz`、`fullRank`、`eigen`）在 `Q1Paper` 里检索本文的核心概念。
+
+### GitHub artifact 仓库（已核实）
+
+`q1-functional-observer` 的 `paper/` 里是 `paper_I_dec.tex/pdf`、`paper_II_minorder.tex/pdf`、
+`q1_parametric_algorithms.tex/pdf` 与 `paper/LEAN_MAP.md`（映射 + gap 清单）；`verification/` 是
+`c311–c329` 有限精确检查脚本 + 一张"脚本 → 论文位置"表；`.github/workflows/build.yml` 三个 job
+（lean: build + axiom audit；paper: 编译 `q1_parametric_algorithms.tex`；verify: 跑三个脚本）；
+LICENSE 双许可（代码 MIT / 论文 CC BY 4.0）。
+
+**约定五条**：① Lean 源在 WSL、仓库只做镜像（必须逐字节一致）；② 一模块一条论文引理，
+namespace 用 `Q1Paper`/`Q1Subspace`/`KappaObs`；③ `Audit.lean` 做 `#print axioms`（52 条声明，
+只有 `propext`/`Classical.choice`/`Quot.sound`）；④ verification 脚本命名 `cNNN_topic.py`，
+先打印实例并断言不变量，README 表同步论文编号；⑤ README 的 "What is verified, and how" 表 +
+`paper/LEAN_MAP.md` 是"证据 → 论文位置"的登记处。
+
+**本文并入该仓库所需**：`paper/hyperplane_layer.tex` + pdf；`Q1Paper/HyperplaneDirection.lean`
+与 `HyperplanePrescribed.lean`（若形式化）；`verification/c330_*.py`（把 c356/c357 的证书搬过去）；
+README 表与 `LEAN_MAP.md` 加 Paper III 一节；CI 的 paper job 增加一次编译。
 
 ## 进展
 
