@@ -225,9 +225,10 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 - **Lean 4 + Mathlib 在 WSL**：**WSL 里就是本项目的 Lean 树**（2026-11-04 核实：`~/WorkSpace/lean4/MyProof/MyProof/` 有 **107 个 `.lean`**，含 `proof/*/lean/` 归来的文件与 `Foundations/`、`Chk*.lean` 等）。
   * **Windows 侧可直接读写它**（UNC 已验证可访问）：
     `\\wsl$\Ubuntu-22.04\home\zsj\WorkSpace\lean4\MyProof\MyProof\` —— 读写都不必先拷进临时目录；
-  * `tools/lean/MyProof/`（31 个文件）是**部分备份**（入 git 的那部分，⊂ WSL 树，无"仅在 Windows"的文件）；
-    两边改动的规则：**改 WSL 里的文件后，把同名文件 `Copy-Item` 回 `tools/lean/MyProof/`**；
-    千万别只改 Windows 备份再跑 `check_lean.sh`（它的第 0 步会 `cp tools/lean/MyProof/*.lean → WSL`，把 WSL 的改动覆盖掉）；
+* **Lean 只存在 WSL，不再有 Windows 备份**（2026-11-19 收敛）：论文用 `~/WorkSpace/lean4/Q1Paper/`
+  （唯一源），项目推进中的证明检查用 `~/WorkSpace/lean4/MyProof/`。仓库内原有的
+  `tools/lean/MyProof/`、`paper/lean/`、`proof/*/lean/` 等副本已移入 `trash/lean_removed_2026-11-19/`；
+  `tools/lean/` 下只保留 `check_lean.sh`、`STATEMENT_MAP.md` 一类工具与记录。修改一律直接在 WSL 里进行，不再来回拷贝。
   * 工具链 `leanprover/lean4:v4.35.0`，Mathlib 已预构建。单文件编译（已验证）：
     `wsl -e bash -lc 'cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH" && lake env lean MyProof/X.lean'`
   * 被 `import` 的模块（如 `MyProof.RowSpace`）必须先 `lake build MyProof.RowSpace` 生成 `.olean`，
