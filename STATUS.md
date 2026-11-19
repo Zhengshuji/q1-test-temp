@@ -160,7 +160,8 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 - 论文：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/q1_parametric_algorithms.pdf)（12 页；`pdflatex` 就地编译）；
 - 论文台账：[paper/CLAIMS.md](paper/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
-- Lean 工程：`paper/lean/Q1Paper/`，WSL `~/WorkSpace/lean4/Q1Paper`；
+- Lean 工程：WSL `~/WorkSpace/lean4/Q1Paper`（唯一源，论文用）；验证工作树 WSL
+  `~/WorkSpace/lean4/MyProof`（项目推进中的证明检查）；本仓库与 GitHub artifact 均不再保存本地副本。
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>
   —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](paper/REVISION_PLAN.md)；
 - 当前 Lean：27 个模块，lake build Q1Paper 9081 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；

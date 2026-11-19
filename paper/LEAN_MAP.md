@@ -3,7 +3,8 @@
 ## Project
 
 - WSL source: `/home/zsj/WorkSpace/lean4/Q1Paper`
-- Mirror: `paper/lean/Q1Paper/` (this is what the artifact repository publishes)
+- Source: WSL `~/WorkSpace/lean4/Q1Paper/` — the only copy. This repository no longer mirrors
+  it; the artifact repository publishes it at its root `Q1Paper/`.
 - Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `56a0058` (tag v4.35.0)
 - Namespace: `Q1Paper` (statements of the current paper), `Q1Subspace` (the
   subspace-reduction lemmas, ported from the older `MyProof` tree) and `KappaObs` (the

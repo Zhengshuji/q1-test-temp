@@ -32,7 +32,7 @@ bibliography lists only the entries it cites. The dependency map between the two
 | `verification_log.md` | exact scripts and Lean build/axiom outputs |
 | `COMPLEXITY_AUDIT.md` | structural audit of the fixed-\(q\) and FPT bounds; Renegar dependence |
 | `FREEZE_CHECKLIST.md` | theorem/lemma inventory, cross-references, external-reference checks, freeze conditions |
-| `lean/Q1Paper/` | mirror of the WSL Lean project |
+| WSL `~/WorkSpace/lean4/Q1Paper/` | the paper's Lean — only copy; the repository no longer mirrors it |
 
 ## PDF build
 

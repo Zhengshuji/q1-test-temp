@@ -89,7 +89,7 @@ $$\boxed{\ \text{两种结局都算 }q1\text{ 的答案：NP-hard；或 }\exists
 
 **（a'）已取得的上界（2026-10-31）**：$\mathrm{DEC}(q)\in\exists\mathbb R$ —— chart-free 编码，
 变量与方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 的分支，见 [proof/dec_q_existsR/](proof/dec_q_existsR/README.md)。
-其中核心引理 $\ker(CAZ)=Z\cap\mathcal V$ 与"左逆 ⟹ 单射"已 **Lean 验证**（[tools/lean/MyProof/](tools/lean/MyProof/)）。
+其中核心引理 $\ker(CAZ)=Z\cap\mathcal V$ 与"左逆 ⟹ 单射"已 **Lean 验证**（`~/WorkSpace/lean4/MyProof/` (WSL)）。
 **注意**：这是**上界**，不是 $q1$ 的答案；下界（硬度）或多项式算法仍未知。
 
 **（b）底域：$\mathbb C$ 还是 $\mathbb Q$？**
