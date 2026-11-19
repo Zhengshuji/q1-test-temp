@@ -926,3 +926,19 @@
 - `exists_sq_eq_of_isAlgClosed` —— 代数闭域上每个元素是完全平方。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：判别式的平方根。**差异**：无。
 
 - `quadratic_has_root` —— $a\ne0$ ⟹ $\exists x,\ a x^2+b x+c=0$（代数闭域上的非平凡二次必有根）。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：临界档 $\det(\lambda X'-G')$ 首项系数可逆 ⟹ 有复根 ⟹ 该处降秩。**差异**：矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"（展开与次数记账）**未形式化**。
+
+### HyperplaneDirection.lean —— 论文 Theorem 3（方向定理，Paper III）
+
+- `compression_eq_of_proportional` —— 设 $Av=w+z$，$w\in K$、$z\in K^\perp$，且 $u\mapsto\langle u,Av\rangle$ 在 $K$ 上是 $u\mapsto\langle u,v\rangle$ 的 $\mu$ 倍；则 $w=\mu v$（压缩把 $v$ 送到 $v$ 的倍数）。**出处**：论文 Theorem 3，本仓库 [paper/hyperplane/hyperplane_layer.tex](../../paper/hyperplane/hyperplane_layer.tex)。**意义**：把"选行空间"化为"选特征向量 + 在方向上选子空间"的代数内核。
+
+- `proportional_of_compression` —— 反向：$w=\mu v$ ⟹ 两泛函成比例。
+
+- `direction_iff` —— 上述两条的等价形式：两泛函成比例 $\iff$ $w=\mu v$。**出处**：论文 Theorem 3。
+
+### HyperplanePrescribed.lean —— 论文 Lemma 4（预设行，Paper III）
+
+- `le_orthogonal_span_pair` —— 若 $V_0$ 的每行都消去 $v$ 与 $Av$，则 $V_0\le\operatorname{span}\{v,Av\}^\perp$。**出处**：论文 Lemma 4 的"自动正交性"。
+
+- `inf_inf_orthogonal_eq` —— 若 $V_0\le U^\perp$，则 $V_0\sqcap(K\sqcap U^\perp)=V_0\sqcap K$。**出处**：论文 Lemma 4 的 $\delta=\dim V_0-\dim(V_0\cap K_0)$ 与方向无关。
+
+- 说明：上述五条在 `-~/WorkSpace/lean4/Q1Paper` 构建并通过 `Audit.lean` 的 `#print axioms`（只有 `propext`、`Classical.choice`、`Quot.sound`）；镜像在 artifact 仓库 `q1-functional-observer` 的 `Q1Paper/`。
