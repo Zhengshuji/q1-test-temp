@@ -942,3 +942,11 @@
 - `inf_inf_orthogonal_eq` —— 若 $V_0\le U^\perp$，则 $V_0\sqcap(K\sqcap U^\perp)=V_0\sqcap K$。**出处**：论文 Lemma 4 的 $\delta=\dim V_0-\dim(V_0\cap K_0)$ 与方向无关。
 
 - 说明：上述五条在 `-~/WorkSpace/lean4/Q1Paper` 构建并通过 `Audit.lean` 的 `#print axioms`（只有 `propext`、`Classical.choice`、`Quot.sound`）；镜像在 artifact 仓库 `q1-functional-observer` 的 `Q1Paper/`。
+
+### HyperplaneFibre.lean —— 论文 Lemma 2 的数值部分（Paper III）
+
+- `mem_orthogonal_span_pair_iff` —— $w\perp\operatorname{span}\{v,Av\}\iff\langle w,v\rangle=0\wedge\langle w,Av\rangle=0$。
+
+- `Dv_eq_ker` —— 比例性下 $D_v=K\sqcap\operatorname{span}\{v,Av\}^\perp$ 等于 $u\mapsto\langle u,v\rangle$ 在 $K$ 上的核。
+
+- `finrank_Dv` —— $\operatorname{finrank}D_v+1=\operatorname{finrank}K$（即命题里的 $k-1$）。**出处**：论文 Lemma 2。**意义**：纤维的公共核是 $K$ 的超平面；这条给后面"纤维 $=\operatorname{Gr}(s-\delta,\cdot)$ 的维数 $(s-\delta)(r-s)$"提供了 $k-1$ 这一步。

@@ -50,14 +50,25 @@
 
 ## 最终结论
 
-论文中"可以 Lean 的"两部分**已形式化并接入审计**；其余部分**明确不形式化**（已在 LEAN_MAP 的 F 节写明）。
+论文中"可以 Lean 的"三部分**已形式化并接入审计**：Theorem 3（方向定理）、Lemma 4（预设行）、
+Lemma 2 的数值部分（$\dim D_v=k-1$）。其余部分**明确不形式化**（已在 LEAN_MAP 的 F 节写明）。
 artifact 仓库现在覆盖三篇 paper 的 Lean + 证据表。
+
+### 补充：第三个模块 `HyperplaneFibre.lean`（Lemma 2 的数值部分）
+
+- `mem_orthogonal_span_pair_iff`：$w\perp\operatorname{span}\{v,Av\}\iff \langle w,v\rangle=\langle w,Av\rangle=0$；
+- `Dv_eq_ker`：比例性下 $D_v=K\sqcap\operatorname{span}\{v,Av\}^\perp$ 就是 $\langle\cdot,v\rangle|_K$ 的核；
+- `finrank_Dv`：**$\operatorname{finrank}D_v+1=\operatorname{finrank}K$**（即 $k-1$），
+  用 `Module.Dual.finrank_ker_add_one_of_ne_zero` 加 `Submodule.equivMapOfInjective` 的维数换算。
+
+又踩到两个坑（已记）：
+5. `finrank ℝ (K ⊓ Uᗮ)` 会被解析成**类型层的 min**，必须写 `finrank ℝ ↥(K ⊓ Uᗮ)`；
+6. `open Module` 是必须的（`finrank` 的记法在 `Module` 命名空间下）；
+7. PowerShell 的 `Set-Content`/`-replace` 处理含 Unicode 的 `.lean` 会毁文件——一律用 `edit`/`write`。
 
 ## 放弃原因
 
-- 引理 2 的**数值部分**（$\dim D_v=k-1$）没有做：需要 `Module.Dual.finrank_ker_add_one_of_ne_zero`
-  加 `Submodule.map`/`finrank` 的换算，且与"$D_v$ 是 $\langle\cdot,v\rangle$ 的核"的表述要先对齐；
-  纸面证明只有两行，收益/成本不划算。
+- ~~Lemma 2 的数值部分（$\dim D_v=k-1$）~~：**已完成**（`HyperplaneFibre.lean`，见上）。
 - 满秩首项系数引理、图卡覆盖、位复杂度：需要相对丛/多项式次数/位模型，Mathlib 无对应对象。
 
 ## 残留价值
