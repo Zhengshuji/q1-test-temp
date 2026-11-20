@@ -79,10 +79,10 @@ $Q(\lambda)=1$ 是正则铅笔、带一个无穷初等因子，但它在每个�
 
 ### 4. 台账同步
 
-* [CLAIMS](../../../paper/CLAIMS.md)：新增 Lemma G（铅笔测试），F/3/4 改为全 $r\ge0$；
-* [FREEZE_CHECKLIST](../../../paper/FREEZE_CHECKLIST.md)：新增 Prop 3c 与 Lemma G，勾选项与开放项 5 改写，参考文献加 Beelen–Van Dooren；
+* [CLAIMS](../../../trash/paper_root_2026-11-21/CLAIMS.md)：新增 Lemma G（铅笔测试），F/3/4 改为全 $r\ge0$；
+* [FREEZE_CHECKLIST](../../../trash/paper_root_2026-11-21/FREEZE_CHECKLIST.md)：新增 Prop 3c 与 Lemma G，勾选项与开放项 5 改写，参考文献加 Beelen–Van Dooren；
 * [LEAN_MAP](../../../paper/LEAN_MAP.md)：Lemma G 记为 paper-only 缺口（Mathlib 无多项式矩阵 Bézout）；
-* [verification_log](../../../paper/verification_log.md)、[STATUS](../../../STATUS.md)、[ATTEMPTS](../../../ATTEMPTS.md) 同步。
+* [verification_log](../../../trash/paper_root_2026-11-21/verification_log.md)、[STATUS](../../../STATUS.md)、[ATTEMPTS](../../../ATTEMPTS.md) 同步。
 
 ## 进展
 
@@ -128,9 +128,9 @@ $Q(\lambda)=1$ 是正则铅笔、带一个无穷初等因子，但它在每个�
 
 * [85 答复](../../for_expert/archive/85_r0_exact_kronecker-answer.md)（已归档）
 * [85 送审件](../../for_expert/archive/85_r0_exact_kronecker.md)（已归档）
-* [论文](../../../paper/q1_parametric_algorithms.md) §8、§8.1、§9、§10.1、A.5、A.5.1、附录 C
+* [论文](../../../trash/paper_root_2026-11-21/q1_parametric_algorithms.md) §8、§8.1、§9、§10.1、A.5、A.5.1、附录 C
 * [c318](../../../tools/verification/c318_r0_linear_system.py)
-* [CLAIMS](../../../paper/CLAIMS.md) · [FREEZE_CHECKLIST](../../../paper/FREEZE_CHECKLIST.md) · [LEAN_MAP](../../../paper/LEAN_MAP.md)
+* [CLAIMS](../../../trash/paper_root_2026-11-21/CLAIMS.md) · [FREEZE_CHECKLIST](../../../trash/paper_root_2026-11-21/FREEZE_CHECKLIST.md) · [LEAN_MAP](../../../paper/LEAN_MAP.md)
 * [STATUS](../../../STATUS.md)
 
 ## 专家复核意见（裁决）

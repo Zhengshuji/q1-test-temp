@@ -2,7 +2,7 @@
 
 > 用途：写/改论文时，按这张表查"这句话的证明在哪、能不能复用、引哪篇、有没有机器检查"。
 > 只列**已存在的东西**；不存在的一律标 ❌，不要凭印象写。
-> 唯一事实来源：`paper/current/q1_parametric_algorithms.tex`（论文）+ `workspace/q1_subspace/PROOF_fpt_ell.md`（完整纸面证明）。
+> 唯一事实来源：`paper/current/others/q1_parametric_algorithms.tex`（论文）+ `workspace/q1_subspace/PROOF_fpt_ell.md`（完整纸面证明）。
 
 ---
 
@@ -10,7 +10,7 @@
 
 | 文档 | 作用 | 状态 |
 |---|---|---|
-| `paper/current/q1_parametric_algorithms.tex` | 论文（IEEEtran，13 页） | 已编译 0/0/0；**尚未并入本轮 FPT$(\ell)$ 的结论** |
+| `paper/current/others/q1_parametric_algorithms.tex` | 论文（IEEEtran，13 页） | 已编译 0/0/0；**尚未并入本轮 FPT$(\ell)$ 的结论** |
 | `workspace/q1_subspace/PROOF_fpt_ell.md` | 完整纸面证明（引理 1–10） | 已闭合到"FIND 算术 FPT"，位复杂度待补 |
 | `workspace/q1_subspace/AUDIT_fpt_k.md` | 审计过程（$k$ 版），含专家修正 | 历史记录，结论已被 PROOF 取代 |
 

@@ -56,7 +56,7 @@ Lemma 8.1 与 Corollary 2a 环境。
 
 ### 4. 工具问题（记录）
 
-`paper/current/q1_parametric_algorithms.pdf` 被预览进程独占，`Copy-Item`/`del` 均被拒绝。
+`paper/current/others/q1_parametric_algorithms.pdf` 被预览进程独占，`Copy-Item`/`del` 均被拒绝。
 用 `git hash-object -w` + `git update-index --cacheinfo` 把新 PDF 直接写入索引并提交
 （HEAD 中的 blob 已是新版，373046 字节）；worktree 里的旧文件暂时保留并标
 `--assume-unchanged`，待锁释放后 `git checkout -- <pdf>` 同步。
@@ -95,7 +95,7 @@ Lemma 8.1 与 Corollary 2a 环境。
 
 ## 相关文件
 
-* [论文](../../../paper/current/q1_parametric_algorithms.tex) · [PDF](../../../paper/current/q1_parametric_algorithms.pdf)
-* [REVIEW_NOTES](../../../paper/REVIEW_NOTES.md)（第一轮风险说明，仍有效）
+* [论文](../../../paper/current/others/q1_parametric_algorithms.tex) · [PDF](../../../paper/current/others/q1_parametric_algorithms.pdf)
+* [REVIEW_NOTES](../../../trash/paper_root_2026-11-21/REVIEW_NOTES.md)（第一轮风险说明，仍有效）
 * [86 号报告](../../for_expert/archive/86_referee_report_paper.md)（上一轮）
 * [STATUS](../../../STATUS.md)

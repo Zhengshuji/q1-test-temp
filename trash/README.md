@@ -89,3 +89,19 @@ Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论�
 
 各处 markdown 中指向这些文件的链接已改写为指向本目录。GitHub artifact 仓库根目录的
 \Q1Paper/\ 不在清理范围内：它是论文 Lean 的对外交付副本。
+
+## paper_root_2026-11-21
+
+\paper/\ 根目录整理：合并版（16 页）时代的旧台账、旧草稿与编译产物移入此处。
+现 \paper/\ 只保留 \README.md\、\LEAN_MAP.md\、\current/\（三篇论文源）与 \hyperplane/\（Paper III 的原始草稿与构建脚本）。
+
+| 类别 | 文件 |
+|---|---|
+| 旧台账（已重编号，留此会误导） | \CLAIMS.md\、\COMPLEXITY_AUDIT.md\、\FREEZE_CHECKLIST.md\、\REVIEW_NOTES.md\、\REVISION_PLAN.md\、\erification_log.md\、\display_math_audit.md\ |
+| 旧草稿 | \lgorithms_draft.tex\、\ront_matter_v3.tex\、\lit_review_draft.tex\、\2_test.tex\、\q1_parametric_algorithms.md\ |
+| 编译产物 | \q1_parametric_algorithms.{aux,log,out,synctex.gz}\ |
+
+## paper_build_2026-11-21
+
+\paper/current/\ 下的编译中间产物（\.aux\、\.log\、\.out\、\.synctex.gz\，两篇各一套，共 6 个）。
+\.tex\ 与 \.pdf\ 仍在原位；这些是 \pdflatex\ 的可再生副产物。

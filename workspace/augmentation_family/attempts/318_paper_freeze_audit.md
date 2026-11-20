@@ -6,7 +6,7 @@
 
 ## 目标
 
-把 [FREEZE_CHECKLIST](../../../paper/FREEZE_CHECKLIST.md) 的 "Main open checks" 逐条落实，
+把 [FREEZE_CHECKLIST](../../../trash/paper_root_2026-11-21/FREEZE_CHECKLIST.md) 的 "Main open checks" 逐条落实，
 并判断"论文是否已经可以完成/冻结"。
 
 ## 设想与理由
@@ -113,7 +113,7 @@ c319 PASS：
 
 ## 相关文件
 
-* [论文](../../../paper/q1_parametric_algorithms.md) §6、§7、§7.1、Appendix B、附录 C
-* [FREEZE_CHECKLIST](../../../paper/FREEZE_CHECKLIST.md) · [CLAIMS](../../../paper/CLAIMS.md)
+* [论文](../../../trash/paper_root_2026-11-21/q1_parametric_algorithms.md) §6、§7、§7.1、Appendix B、附录 C
+* [FREEZE_CHECKLIST](../../../trash/paper_root_2026-11-21/FREEZE_CHECKLIST.md) · [CLAIMS](../../../trash/paper_root_2026-11-21/CLAIMS.md)
 * [c319](../../../tools/verification/c319_encoding_and_rowspace.py) · [c317](../../../tools/verification/c317_cauchy_binet_random.py) · [c318](../../../tools/verification/c318_r0_linear_system.py)
 * [consistency_checks](../../../tools/verification/consistency_checks.py)

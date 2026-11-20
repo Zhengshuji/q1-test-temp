@@ -6,7 +6,7 @@
 > **论文阶段（2026-11-15 拆分）**：合并稿已按研究问题拆成两篇，各自独立编译、独立文献表：
 > - **Paper I** [paper/current/paper_I_dec.tex](paper/current/paper_I_dec.tex)（14 页，9 节 + 2 附录）：判定问题——压缩、有限证书、固定阶 XP、FPT in $\ell$、zero-free-row 特例、$\exists\mathbb R$。
 > - **Paper II** [paper/current/paper_II_minorder.tex](paper/current/paper_II_minorder.tex)（8 页，7 节）：最小阶与构造——单调/饱和、$q_{\min}=r_0+t_{\min}$、**谱条件下界**、接口定理（OPT/FIND）、以及对一个已发表 $\nu_{\min}$ 的纠正（$q_{\min}=4$）。
-> - 合并稿 [paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex) **冻结为历史基线**，不再编辑。
+> - 合并稿 [paper/current/others/q1_parametric_algorithms.tex](paper/current/others/q1_parametric_algorithms.tex) **冻结为历史基线**，不再编辑。
 > 拆分方案、依赖图与复用策略见 [workspace/paper_split/README.md](workspace/paper_split/README.md)。
 
 ---
@@ -158,12 +158,12 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 ## 5. 论文与 Lean
 
-- 论文：[paper/current/q1_parametric_algorithms.tex](paper/current/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/q1_parametric_algorithms.pdf)（12 页；`pdflatex` 就地编译）；
-- 论文台账：[paper/CLAIMS.md](paper/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
+- 论文：[paper/current/others/q1_parametric_algorithms.tex](paper/current/others/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/others/q1_parametric_algorithms.pdf)（12 页；`pdflatex` 就地编译）；
+- 论文台账：[paper/CLAIMS.md](trash/paper_root_2026-11-21/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
 - Lean 工程：WSL `~/WorkSpace/lean4/Q1Paper`（唯一源，论文用）；验证工作树 WSL
   `~/WorkSpace/lean4/MyProof`（项目推进中的证明检查）；本仓库与 GitHub artifact 均不再保存本地副本。
 - **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>
-  —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](paper/REVISION_PLAN.md)；
+  —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](trash/paper_root_2026-11-21/REVISION_PLAN.md)；
 - 当前 Lean：27 个模块，lake build Q1Paper 9081 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；
 - 论文只含算法与结构；硬度/gadget 不进入论文。
 

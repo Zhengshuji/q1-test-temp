@@ -7,7 +7,7 @@
 
 | 文件 | 内容 | 状态 |
 |---|---|---|
-| `paper/current/q1_parametric_algorithms.tex` | 合并版（16 页，当前唯一事实源） | **保留为历史基线**，拆分完成后移入 `archive/paper_drafts/` |
+| `paper/current/others/q1_parametric_algorithms.tex` | 合并版（16 页，当前唯一事实源） | **保留为历史基线**，拆分完成后移入 `archive/paper_drafts/` |
 | `paper/current/paper_I_dec.tex` | Paper I：判定复杂度 | 新建（剪裁自合并版） |
 | `paper/current/paper_II_minorder.tex` | Paper II：最小阶与构造 | 新建（剪裁自合并版） |
 

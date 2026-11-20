@@ -144,9 +144,9 @@ Theorem 3/A.5 的变量数从
 ## 相关文件
 
 * [84 答复](../../for_expert/archive/84_paper_status_and_questions-answer.md)
-* [paper/q1_parametric_algorithms.md](../../../paper/q1_parametric_algorithms.md)
-* [paper/COMPLEXITY_AUDIT.md](../../../paper/COMPLEXITY_AUDIT.md)
-* [paper/FREEZE_CHECKLIST.md](../../../paper/FREEZE_CHECKLIST.md)
+* [paper/q1_parametric_algorithms.md](../../../trash/paper_root_2026-11-21/q1_parametric_algorithms.md)
+* [paper/COMPLEXITY_AUDIT.md](../../../trash/paper_root_2026-11-21/COMPLEXITY_AUDIT.md)
+* [paper/FREEZE_CHECKLIST.md](../../../trash/paper_root_2026-11-21/FREEZE_CHECKLIST.md)
 
 ## 状态
 

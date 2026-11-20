@@ -120,8 +120,8 @@ VIII（文献）、IX（总结）。其中属"修订"而非"研究"的部分本�
 ## 相关文件
 
 * [86 报告](../../for_expert/archive/86_referee_report_paper.md)
-* [论文](../../../paper/q1_parametric_algorithms.md) §2.1、§3、§6.3、§7、§8、§8.1、§10.2、Appendix B
-* [REVIEW_NOTES](../../../paper/REVIEW_NOTES.md)
+* [论文](../../../trash/paper_root_2026-11-21/q1_parametric_algorithms.md) §2.1、§3、§6.3、§7、§8、§8.1、§10.2、Appendix B
+* [REVIEW_NOTES](../../../trash/paper_root_2026-11-21/REVIEW_NOTES.md)
 * [STATUS](../../../STATUS.md)
 
 ## 专家复核意见（裁决）
