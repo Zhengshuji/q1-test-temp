@@ -118,9 +118,9 @@ $U=a^\circ$ and $[a]=\mathbb P(\Ann U)$ (Proposition~\ref{sec3:prop:duality}).
 
 Three statements of different strength are made, and they are kept apart throughout: (i) an exact
 decision procedure for the whole layer, in exact arithmetic and with no complexity claim
-(Section~\ref{sec4}); (ii) polynomial-time decidability on the geometrically simple subclass, as a
-promise-class result whose algorithm reports that an input is outside its scope rather than declaring
-infeasibility (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
+(Section~\ref{sec4}); (ii) a polynomial bound on the \emph{cost} of that same procedure on the
+geometrically simple subclass, a promise-class statement about running time rather than about which
+inputs are decided (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
 (Appendix~\ref{app:example}). Nothing is claimed about the complexity of the repeated case.
 
 
@@ -171,10 +171,10 @@ by a pivot factorization, a rank-consistency test (Claim~8) and its Gram-matrix 
 (Claim~11), of a size governed by $\omega\le\ell$. This paper forms the minors instead --- in the layer
 there are few of them --- but keeps the reading of the criterion on which that certificate rests.
 
-The purpose of this step is to fix what is inherited and what is proved here; it is used in
-Section~\ref{sec4}.
+The purpose of this step is to fix which statements used here are standard and which are proved here; it
+is used in Section~\ref{sec4}.
 
-\begin{claim}[Inherited tools; \cite{companion1}]
+\begin{claim}[Standard tools: bad locus, generic point, finite cover]
 \label{sec4:thm:closed}
 \label{sec4:thm:generic}
 \label{sec4:prop:cover}
@@ -191,7 +191,17 @@ cover has a gcd of $\lambda$-degree zero.
 \end{claim}
 
 
-The three statements are quoted as black boxes; their proofs are in \cite{companion1}.
+These statements are elementary facts about a family of polynomials over an irreducible base; none of them
+is taken from \cite{companion1}, which contains no closedness result, and the parts that are not immediate
+are proved in this paper. Statement (a) is
+the closedness of the projection to $\mathcal X$ of the incidence set
+$\{(X,(\lambda:\mu)):\tilde m_I(X,\lambda,\mu)=0\ \forall I\}\subseteq\mathcal X\times\mathbb P^1$, and it
+is proved for the charts of the layer in Appendix~\ref{appBC}, paragraph \emph{Why the bad locus is
+closed}. Statement (c) is immediate from (b) and the finiteness of the cover.
+Statement (b) splits: the implication from $\deg_\lambda\gcd=0$ to the existence of a good
+point is immediate, since a gcd of $\lambda$-degree zero is a unit; the converse --- a good point forces
+$\deg_\lambda\gcd=0$ --- is Claim~\ref{sec4:lem:fullrank} below, and it is proved there from
+$\rank H\equiv\omega$. For the general statements on gcds over a function field see \cite{lan02,vzgg03}.
 
 We follow Sections~\ref{sec:prelim} and~\ref{sec3}. Let $\mathcal L=\binom{L_0}{R}$ have $q$ rows and
 $V=\row\mathcal L$, let $V_0=\row L_0$, $N$ be a basis of $K_0$, and
@@ -456,19 +466,26 @@ $\dim(V\cap K_0)\le\omega=k-1$; equality holds if and only if $D_v\subseteq V$, 
 \end{proof}
 
 
-The direction cannot be an arbitrary line of $K_0$, and the next statement says which lines occur.
+The direction cannot be an arbitrary line of $K_0$, and the next statement says which lines occur as
+kernel directions of row spaces satisfying \ref{sec3:S1}--\ref{sec3:S2}; the prescribed rows
+\ref{sec3:S3} are a further condition and are treated separately in Claim~\ref{sec3:lem:prescribed}.
 
 \begin{thm}[Direction theorem]
 \label{sec3:thm:direction}
 \label{sec3:rem:direction-set}
 \label{sec3:rem:equiv}
-Let $v\in K_0\setminus\{0\}$. Then $v$ is a kernel direction occurring in the layer, i.e.\ there is
-$V$ satisfying \ref{sec3:S1} with $\ker(\mathcal{L}|_{K_0})=\mathbb{R} v$, if and only if $v$ is an
-eigenvector of the compression: $Mv=\mu v$ for some $\mu\in\mathbb{R}$. Consequently the set of
-possible directions is the union of the projective eigenspaces
-$\mathbb{P}(E_\mu)$, $\mu\in\operatorname{Spec}_{\mathbb{R}}(M)$, and admissibility of $v$ is
-equivalent to each of: $Mv\in\mathbb{R} v$; $\varphi_{Av}\in\mathbb{R}\varphi_v$; $Av-\mu v\in K_0^\perp$
-for some real $\mu$.
+Let $v\in K_0\setminus\{0\}$. Then there is a $q$-dimensional row space $V$ satisfying
+\ref{sec3:S1}--\ref{sec3:S2}, that is, $V\subseteq U_v^\perp$ and $V\cap K_0=D_v$, whose kernel direction
+is $\ker(\mathcal{L}|_{K_0})=\mathbb{R} v$, if and only if $v$ is an eigenvector of the compression:
+$Mv=\mu v$ for some $\mu\in\mathbb{R}$. Consequently the set of directions satisfying
+\ref{sec3:S1}--\ref{sec3:S2} is the union of the projective eigenspaces
+$\mathbb{P}(E_\mu)$, $\mu\in\operatorname{Spec}_{\mathbb{R}}(M)$, and this structural admissibility of $v$
+is equivalent to each of: $Mv\in\mathbb{R} v$; $\varphi_{Av}\in\mathbb{R}\varphi_v$; $Av-\mu v\in K_0^\perp$
+for some real $\mu$. The theorem characterizes \ref{sec3:S1}--\ref{sec3:S2} only: \ref{sec3:S3}
+($V_0\subseteq V$) is an extra condition. Claim~\ref{sec3:lem:prescribed} shows that it restricts the
+admissible directions to $\mathbb{P}(E_\mu^0)$, and Claim~\ref{sec3:lem:constantrank} adds the fibre
+condition $\delta\le s\le r(v)$; a direction satisfying \ref{sec3:S1}--\ref{sec3:S2} but lying outside
+$E_\mu^0$ is therefore not a kernel direction occurring in the layer with the prescribed rows.
 \end{thm}
 \begin{proof}
 \emph{(Sufficiency.)} If $Mv=\mu v$ then, for every $u\in K_0$,
@@ -485,9 +502,10 @@ $\pi_{K_0}(V)\subseteq K_0\cap U_v^\perp=D_v$ and $\pi_{K_0}(V)\supseteq\pi_{K_0
 $\pi_{K_0}(V)=D_v$ and $\omega=k-1$, that is, $c=1$, while
 $\ker(\mathcal{L}|_{K_0})=K_0\cap V^\perp=\mathbb{R} v$.
 
-\emph{(Necessity.)} If $v$ is the kernel direction of a design in the layer, then
-$V\subseteq U_v^\perp$ and $\dim(V\cap K_0)=k-1$ by Claim~\ref{sec3:lem:direction} and
-\ref{sec3:S1}--\ref{sec3:S2}. Since $V\cap K_0\subseteq K_0\cap U_v^\perp=D_v$, we get
+\emph{(Necessity.)} If $v$ is the kernel direction of a $V$ with \ref{sec3:S1}--\ref{sec3:S2}, then
+$V\subseteq U_v^\perp$ and $\dim(V\cap K_0)=k-1$ by
+\ref{sec3:S1}--\ref{sec3:S2} and Claim~\ref{sec3:lem:direction}(iv). Since
+$V\cap K_0\subseteq K_0\cap U_v^\perp=D_v$, we get
 $\dim D_v\ge k-1$; combined with Claim~\ref{sec3:lem:direction}(iii) this gives
 $\rank\{\varphi_v,\varphi_{Av}\}\le1$. As
 $\varphi_v\neq0$ there is $\mu\in\mathbb{R}$ with $\varphi_{Av}=\mu\varphi_v$, i.e.\
@@ -656,10 +674,13 @@ locally closed real algebraic base}, of dimension
 $\dim X_\mu^{\mathrm{eig}}=h_\mu^0-1+(s-\delta)(\rho-s)$ and
 $\dim X_\mu^{\mathrm{non}}=d_\mu^0-1+(s-\delta)(\rho-1-s)$, with nonemptiness conditions
 $\delta\le s\le\rho$ on the eigen stratum and $\delta\le s\le\rho-1$ on the non-eigen stratum. Every
-nonempty stratum is irreducible, its real points are Zariski dense, and its parameter dimension is
-$\le p^2$: a fibre has $(s-\delta)(r(v)-s)\le r(v)^2/4\le p^2$ parameters, and the base adds $d_\mu^0-1$
-(or $h_\mu^0-1$), which is zero in the geometrically simple case of Section~\ref{sec5} and grows with
-$n$ otherwise. Emptiness is decided by $(\delta,s,\rho,h_\mu^0,d_\mu^0)$ alone: if $h_\mu^0=0$ the eigen
+nonempty stratum is irreducible and its real points are Zariski dense. The dimension displayed above is
+the sum of a base term and a fibre term: the fibre term is
+$(s-\delta)(r(v)-s)\le r(v)^2/4\le p^2$, and the base term is $d_\mu^0-1$ (or $h_\mu^0-1$), which
+vanishes exactly in the geometrically simple case $d_\mu^0=1$
+(respectively $h_\mu^0=1$) of Section~\ref{sec5}. The total is therefore $\le p^2$ under that promise;
+without it the base term grows with $n$ and no bound in $p$ alone is claimed. Emptiness is decided by
+$(\delta,s,\rho,h_\mu^0,d_\mu^0)$ alone: if $h_\mu^0=0$ the eigen
 stratum is empty, and if $d_\mu^0=0$ both are.
 \end{thm}
 \begin{proof}
@@ -730,12 +751,15 @@ point to every point of the chart.
 
 The compressed criterion of Section~\ref{sec:prelim} is decided by a greatest-common-divisor test on
 the maximal minors. The closedness of the bad locus, the generic-point criterion and the finite-cover
-principle that accompany it are results of \cite{companion1}, recalled below as black boxes. What they
-do not supply, and what this section develops, is the passage from a \emph{generic} point to an
-\emph{entire chart}, so that one computation per chart gives a verdict valid at every point of it. In
-the hyperplane layer that passage is supplied by a single invariant, $\rank H\equiv\omega$, which keeps
-a common factor from degenerating to a constant (Claim~\ref{sec4:lem:fullrank}) --- the counterpart of
-its inherited use, which keeps common roots from escaping to infinity. No complexity assertion is made
+principle that accompany it are standard facts about a family of polynomials over an irreducible base,
+recalled below and \emph{not} taken from \cite{companion1}: the closedness is proved in
+Appendix~\ref{appBC} and the step from a generic point to the whole chart is Claim~\ref{sec4:lem:fullrank}
+here. What they do not supply on their own, and what this section develops, is the passage from a
+\emph{generic} point to an \emph{entire chart}, so that one computation per chart gives a verdict valid at
+every point of it. In the hyperplane layer that passage is supplied by a single invariant,
+$\rank H\equiv\omega$, which keeps a common factor from degenerating to a constant
+(Claim~\ref{sec4:lem:fullrank}) --- the counterpart, in the chart, of the use of the same invariant to keep
+common roots from escaping to infinity. No complexity assertion is made
 here; that is the content of Section~\ref{sec5}.
 
 
@@ -1002,8 +1026,9 @@ The procedure is exact and complete for the layer; what it does not say is how l
 
 
 This section prices the procedure: a bit model for the number field, the size bounds it needs, and the
-fixed-$p$ theorem. The exponent depends on $p$ only, and the promise is what keeps the direction
-parameter finite-dimensional.
+fixed-$p$ theorem. The exponent depends on $p$ only, and the promise is what reduces the direction
+parameter from a projective eigenspace to a finite list of points; the procedure itself is the exact one
+of Section~\ref{sec4} and is defined on every input.
 
 This section turns the geometry and the decision procedure into a \emph{bit complexity} statement: for
 fixed output dimension $p$ and a \emph{geometrically simple real spectrum}, deciding feasibility in the
@@ -1229,10 +1254,16 @@ the total is $n^{O(p^{2})}$; the arithmetic in $K$ costs $\poly(d_K,\beta_K)$ pe
 absorbed in the same bound.
 \end{proof}
 
-\paragraph{Promise class} The theorem is a \emph{promise-class} result, not a complexity
-classification of the general problem: its first step checks Definition~\ref{sec5:def:gsimple}, and if
-some real eigenvalue has eigenspace dimension $\ge2$ the algorithm reports \emph{out of scope}, not
-\emph{infeasible}. The theorem asserts nothing about inputs outside the promise.
+\paragraph{Promise class} The theorem is a \emph{promise-class} statement about \emph{cost}, not about
+decidability: the procedure it prices is Algorithm~\ref{sec4:algo:decide}, which is defined on every input
+and, as Theorem~\ref{sec4:prop:correct} states, decides each input on which it terminates; no step of
+Section~\ref{sec4} assumes geometric simplicity, and the algorithm has no test that could report an input
+as outside its scope. The hypothesis of Definition~\ref{sec5:def:gsimple} enters at one point only, in
+step 3 of the proof of Theorem~\ref{sec5:thm:poly}, where it makes the direction parameter a finite list
+instead of a projective eigenspace; that is what turns the estimate into $n^{O(p^{2})}$. On an input that
+violates the promise the same algorithm still returns a correct verdict, but the dense size becomes
+$n^{O(d_\mu+p^{2})}$ (the closing paragraph of this section), so no bound in $p$ alone follows and the
+theorem asserts nothing about the running time outside the promise.
 
 Five facts are quoted and not reproved: \emph{(S1)} factorization of integer polynomials into
 irreducibles in bit complexity $\poly(N,\beta)$ \cite{vzgg03}; \emph{(S2)} real root isolation into
@@ -1286,17 +1317,17 @@ appendices carry the proofs of the estimates and the certified counterexample.
 
 Three statements of different strength are made, and they are kept apart throughout: (i) an exact
 decision procedure for the whole layer, in exact arithmetic and with no complexity claim
-(Section~\ref{sec4}); (ii) polynomial-time decidability on the geometrically simple subclass, as a
-promise-class result whose algorithm reports that an input is outside its scope rather than declaring
-infeasibility (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
+(Section~\ref{sec4}); (ii) a polynomial bound on the \emph{cost} of that same procedure on the
+geometrically simple subclass, a promise-class statement about running time rather than about which
+inputs are decided (Section~\ref{sec5}); (iii) a counterexample refuting one specific reduction
 (Appendix~\ref{app:example}). Nothing is claimed about the complexity of the repeated case.
 
 \textbf{Limitations.} The conclusion does \emph{not} prove that the repeated-eigenspace case is
 computationally hard (it refutes a particular reduction, not the existence of a general algorithm); it
-does \emph{not} show that geometric simplicity of the real spectrum is necessary for polynomial-time
-decidability (that hypothesis controls the dimension of the direction parameter, and the example only
-shows that this dimension cannot be ignored); and it asserts nothing about the untested directions of
-$E_1$.
+does \emph{not} show that geometric simplicity of the real spectrum is necessary for the polynomial bound
+of Theorem~\ref{sec5:thm:poly} (that hypothesis controls the dimension of the direction parameter, and the
+example only shows that this dimension cannot be ignored); and it asserts nothing about the untested
+directions of $E_1$.
 
 
 \subsection{Reproducibility and evidence}
@@ -1598,6 +1629,24 @@ degenerate anywhere:
 \emph{Computing} the gcd (this appendix) and \emph{using} it to judge a whole chart
 (Section~\ref{sec4}) are thus two separate matters.
 
+\paragraph{Why the bad locus is closed}\label{appBC:sub:closed}
+This is statement (a) of the Claim of Section~\ref{sec:prelim}, quoted there and not used elsewhere in the
+paper; it is proved here for completeness. Fix a chart $\mathcal X$ and let $m_I$, with $I$ running over
+the index pairs of Section~\ref{sec:prelim}, be its maximal minors, of $\lambda$-degree at most $\omega$ and
+polynomial in $X$. Homogenize them to degree $\omega$ in
+$(\lambda:\mu)$ and put
+\[
+Z=\bigl\{(X,(\lambda:\mu))\in\mathcal X\times\mathbb P^1:\ \tilde m_I(X,\lambda,\mu)=0\ \text{for all }I\bigr\}.
+\]
+$Z$ is closed in $\mathcal X\times\mathbb P^1$, and the second projection $\mathcal X\times\mathbb P^1\to
+\mathcal X$ is proper, so its image is closed; equivalently, the image is the variety of the elimination
+ideal of $Z$ in $K[X]$, which can be computed by resultants. On a chart $\rank H\equiv\omega$, so some
+maximal minor of $H$ is nonzero and the corresponding $m_I$ has $\lambda$-degree exactly $\omega$; its
+leading coefficient does not vanish, so $(\lambda:\mu)=(1:0)$ is not a point of $Z$ at any $X$ and the
+image is exactly the bad locus $\mathcal B=\{X:\deg_\lambda\gcd_I m_I(X,\cdot)>0\}$. Hence $\mathcal B$ is
+Zariski closed. Nothing here uses a companion paper, and the only hypothesis beyond polynomiality is the
+non-vanishing of one leading coefficient, which is what $\rank H\equiv\omega$ provides.
+
 
 \section{A repeated-eigenspace counterexample}\label{app:example}\label{sec:counterexample}\label{appA}\label{app:data}
 
@@ -1774,7 +1823,7 @@ Direction $(c_1\!:\!c_2)$ & Type & Fibre & Nonzero maximal minors & $\deg_\lambd
 \midrule
 $(1\!:\!0)$ & non-eigen & $\mathbb{P}^{2}$ & $2$ & $2$ & entire fibre infeasible\\
 $(0\!:\!1)$ & non-eigen & $\mathbb{P}^{2}$ & $2$ & $2$ & entire fibre infeasible\\
-$(1\!:\!1)$ & \textbf{eigen} & $\mathbb{P}^{3}$ & $4$ & $\mathbf{0}$ & \textbf{a feasible point exists}\\
+$(1\!:\!1)$ & \textbf{eigen} & $\mathbb{P}^{3}$ & $8$ & $\mathbf{0}$ & \textbf{a feasible point exists}\\
 $(1\!:\!2)$ & non-eigen & $\mathbb{P}^{2}$ & $4$ & $2$ & entire fibre infeasible\\
 $(2\!:\!-1)$ & non-eigen & $\mathbb{P}^{2}$ & $4$ & $2$ & entire fibre infeasible\\
 $(3\!:\!1)$ & non-eigen & $\mathbb{P}^{2}$ & $4$ & $2$ & entire fibre infeasible\\
@@ -1784,8 +1833,8 @@ $(3\!:\!1)$ & non-eigen & $\mathbb{P}^{2}$ & $4$ & $2$ & entire fibre infeasible
 
 \textbf{Observation.} Inside one and the same two-dimensional eigenspace, the fibre over $(1\!:\!1)$
 contains a feasible row space, whereas every fibre over the other five directions is infeasible, so
-feasibility on $\mathbb{P}(E_1)$ is \emph{not constant}. The differing numbers of nonzero minors ($2$
-versus $4$) are a consequence of the particular directions and do not affect the decision, which uses
+feasibility on $\mathbb{P}(E_1)$ is \emph{not constant}. The differing numbers of nonzero minors ($2$,
+$4$ and $8$) are a consequence of the particular directions and do not affect the decision, which uses
 the gcd of \emph{all} minors.
 
 \textbf{Why the eigen direction is the good one.} The two phenomena are related but not equivalent: the
@@ -1829,12 +1878,15 @@ is \emph{not} a classification of all directions of $\mathbb{P}(E_1)$.
 over the function field $\mathbb{Q}(x_1,\dots,x_{r(v)-1})$ the exact computation gives
 $\deg_\lambda g=2$ and $g\mid m_I$ for every maximal minor $I$, divisibility being verified by division
 with remainder over that field (the remainder is zero). For $(1\!:\!0)$, with homogeneous coordinates
-$(x_0\!:\!x_1\!:\!x_2)$ on the fibre, the gcd is exactly
+$(x_0\!:\!x_1\!:\!x_2)$ on the fibre, the gcd over $\mathbb{Q}(x)[\lambda]$ is defined only up to a unit
+of that ring, and $x_2$ is such a unit; the representative used below is
 \begin{equation}\label{sec6:eq:gexplicit}
-g=x_2\,(\lambda-1)(\lambda-3).
+g=x_2\,(\lambda-1)(\lambda-3),
 \end{equation}
-Its $\lambda$-part is $(\lambda-1)(\lambda-3)$; the factor $x_2$ comes from the parameters, the locus
-$x_2=0$ being the degenerate locus where $\rank H<\omega$, which is not part of the chart.
+so the statement is that the gcd equals this $g$ \emph{up to a unit}; its normalized representative, monic
+in $\lambda$, is the $\lambda$-part $(\lambda-1)(\lambda-3)=g/x_2$. The factor $x_2$ comes from the
+parameters, the locus $x_2=0$ being the degenerate locus where $\rank H<\omega$, which is not part of the
+chart.
 
 \textbf{What the fibre computation covers: the affine cone, not one chart.} The fibre over a direction
 is a projective space $\mathbb P^{\tilde r}$, and the computation is \emph{not} performed on a single
@@ -1980,6 +2032,10 @@ coefficients lie in $\mathbb Q$.
 \begin{equation}\label{appA:eq:g}
 g(x,\lambda)=x_2(\lambda-1)(\lambda-3)=x_2\lambda^2-4x_2\lambda+3x_2 .
 \end{equation}
+With $\deg_\lambda g=2=\deg_\lambda\gcd$ and $g\mid m_I$ for every $I$, the gcd is $g$ up to a unit of
+$\mathbb Q(x)[\lambda]$, and $x_2$ is such a unit; the normalized (monic in $\lambda$) representative is
+$(\lambda-1)(\lambda-3)=g/x_2$, and the $\lambda$-degree, which is what the decision uses, is the same for
+both normalizations.
 For $(1\!:\!0)$ the two nonzero maximal minors are, explicitly,
 \begin{align}
 m_1(x,\lambda)&=(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6,
