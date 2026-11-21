@@ -42,10 +42,17 @@ $$\operatorname{row}\bigl(\lambda H-H_A\bigr)=\operatorname{row}\bigl(\lambda H_
 其中 $H_K,(H_A)_K$ 是 $D^{\perp_{K_0}}$ 那 $(k-c)$ 行给出的块；
 3. 因而 $\operatorname{rank}(\lambda H-H_A)=\omega\ \forall\lambda$ **只通过 $\Phi(W)$ 依赖 $W$**。
 
-*证明.* (1) 对 $d\in D$：$\varphi_w(d)=\langle w,A_{21}d\rangle=0$，因 $w\in T_D\subseteq(A_{21}D)^\perp$ ✓。
+*证明（要点；**完整一般形式见 [412](412_rowspace_identity_proof.md)**）.*
+(1) 对 $d\in D$：$\varphi_w(d)=\langle w,A_{21}d\rangle=0$，因 $w\in T_D\subseteq(A_{21}D)^\perp$ ✓。
 (2) $H$ 的 $W$ 行是 $w^{\mathsf T}N=\langle w,N\cdot\rangle=0$（$w\perp K_0$）；
 $H_A$ 的 $W$ 行是 $w^{\mathsf T}AN=w^{\mathsf T}MN+w^{\mathsf T}A_{21}N=0+\varphi_w$（$w\perp K_0\ni MN$）✓。
-(3) 行空间只由两块决定，第二块就是 $\Phi(W)$ ✓。$\square$
+(3) 行空间只由两块决定（堆叠矩阵的行空间 = 各块行空间之和），第二块就是 $\Phi(W)$ ✓。$\square$
+
+**412 补充**：这条恒等式已在**一般情形**下证完——
+$A=M+A_{21}$（$E=K_0\perp K_0^\perp$ 的分解）、$h_v(x)=\langle v,Nx\rangle$、$h^A_v(x)=\langle v,ANx\rangle$、
+$\Psi_\lambda=\lambda h_\cdot-h^A_\cdot$；则引理 1 给 $W$ 行的两块、引理 2 给行空间对直和的加性，
+于是 $\Psi_\lambda(V)=\Psi_\lambda(P)+\Phi(W)$ 对一切 $\lambda$ 成立，**不依赖具体实例**。
+符号为 $-\varphi_w$（$\Psi_\lambda$ 在 $W$ 上恒等于 $-\varphi_\cdot$），不影响张成空间。
 
 ### 推论（$\exists W$ 的化简）
 
