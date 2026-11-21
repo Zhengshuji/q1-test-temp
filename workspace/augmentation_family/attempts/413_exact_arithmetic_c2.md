@@ -19,20 +19,44 @@
 
 ## 做法与进展
 
-### (1) $D$ 的精确表示
+### (1) $D$ 的精确表示——**分两个谱分支**（专家 110 号 §5.1 的必修）
 
-设 $m_M(t)=\prod_i f_i(t)$ 是 $M$ 在 $\mathbb{Q}[t]$ 上的最小多项式分解（单谱 ⟹ 各 $f_i$ 互异、且各自无重根）。
-则 $\mathbb{R}$ 上的特征直线集为
-$$\bigsqcup_i \operatorname{Roots}_{\mathbb R}(f_i)\quad(\alpha\mapsto \ell_\alpha=\ker(M-\alpha I)),$$
-对 $\alpha\in\operatorname{Roots}_{\mathbb R}(f_i)$，$v_\alpha$ 由**精确线性代数**在 $L_i=\mathbb{Q}(\alpha)$ 上算出
-（$M-\alpha I$ 的核，用 Cramer/子式，分母是 $f_i'(\alpha)$ 型的量，非零因为单谱 ⟹ $f_i$ 无重根）。
+> **更正**：原来只按"实根 $\alpha,\beta$"描述，**漏了共轭复特征值**。专家给的反例说明
+> "simple spectrum（复谱互异）"**不等于** "real simple spectrum"：
+> $M=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 有特征值 $\pm i$、无实特征向量，
+> 但其不变 2-子空间是 $D=\mathbb R^2$。
 
-于是任取两个不同的直线 $\alpha,\beta$（可以来自同一 $f_i$，此时 $D=\ker f_i(M)$ 是 $\mathbb{Q}$-定义的），
-$$D=\operatorname{span}\{v_\alpha,v_\beta\}\quad\text{定义在 } L=\mathbb{Q}(\alpha,\beta),\ \ [L:\mathbb{Q}]\le d_{f_i}d_{f_j}\le k^2.$$
-**Dedup**：同一 $D$ 的不同 $(\alpha,\beta)$ 表示只算一次（用 $L$ 上的基比较，见 (3)）。
+设 $m_M(t)=\prod_i f_i(t)$ 是 $M$ 在 $\mathbb{Q}[t]$ 上的最小多项式分解（单谱 ⟹ 各 $f_i$ 互异、无重根）。
 
-共轭对（$f_i$ 无实根）的情形：$D=\ker f_i(M)$（$\mathbb{Q}$-定义、2 维），**不需要**实数；它的实性由
-$\dim_\mathbb{Q}\ker f_i(M)=2$ 保证（对应两个共轭复直线合成的实 2-平面）✓。
+**分支 R（$f_i$ 有实根，两个不同的实特征直线）**：
+$$\alpha\in\operatorname{Roots}_{\mathbb R}(f_i),\ \beta\in\operatorname{Roots}_{\mathbb R}(f_j),\quad
+D=\operatorname{span}_{\mathbb R}\{v_\alpha,v_\beta\},\quad
+L=\mathbb{Q}(\alpha,\beta),\quad [L:\mathbb{Q}]\le d_id_j\le k^2 .$$
+$v_\alpha=\ker(M-\alpha I)$ 在 $L$ 上精确算（Cramer，分母 $f_i'(\alpha)\ne0$ 由单谱保证）。
+
+**分支 C（$f_i$ 无实根，共轭复特征值）**：取复根 $\alpha$、复特征向量 $z=u+iw$（$u,w\in\mathbb R^k$），则
+$$D=\operatorname{span}_{\mathbb R}\{u,w\}.$$
+两条路线等价，取**不需要数域**的那条：
+- $f$ 不可约二次时 $\dim_\mathbb{Q}\ker f(M)=2$，故 $D=\ker f(M)$ 是 $\mathbb{Q}$-定义的、唯一 ✓；
+- $f$ 次数 $2m>2$（重数 $m>1$）：不变 2-平面的族是 $\mathbb P$ 型的正维族（393 定理 3 的第三类），
+  算法侧按 $M|_D$ 的实 Jordan 型分层处理；**本轮的单谱定理只用到 $m=1$**。
+
+**关于"只在实域里算"的说明**（专家 §5.2 要求写清）：
+- 分支 R：$L=\mathbb{Q}(\alpha,\beta)\subset\mathbb R$，**本身就是实域**，取恒等嵌入；
+- 分支 C：计算 $z$ 时用 $L_\mathbb{C}=\mathbb{Q}[t]/(f)$ 的**复嵌入**，但**输出 $D$ 是 $\mathbb{Q}$-定义的**
+  （$f$ 不可约二次时 $D=\ker f(M)$），故后续所有线性代数可在 $\mathbb Q$ 上做——**不需要在复域里算**。
+  两件事必须分开说：*中间量*（$z$、$u$、$w$）在复嵌入下算出，*最终对象*（$D$ 及其后的 $T_D,\varphi,\Phi_0$）是 $\mathbb Q$-定义的。
+
+**数域次数与高度（专家 §5.3 要求的形式）**：
+
+> **引理（不变平面枚举的算术复杂度，单谱）.** 设 $M\in\mathbb{Q}^{k\times k}$ 单谱、输入位长 $\tau$。则
+> $$\#\{D\}=\binom{k_{\mathbb R}}{2}+\#\{\text{共轭对}\}\le k^2,\qquad d_L\le k^2,\qquad
+> h(L)\le \mathrm{poly}(n,\tau),$$
+> 且每个 $D$ 的基（在 $L$ 上）、$D^{\perp_{K_0}}$、$T_D$、$\varphi$、$\Phi_0$、$\lambda H-H_A$ 的条目高度
+> $\le\mathrm{poly}(n,\tau)$。
+
+（**"次数 $\le k^2$"与"系数位长 $=\mathrm{poly}$"是两个独立命题**，专家 §5.3 明确要求分开陈述；
+本文件只给量级，**论文附录必须按他列的八步逐项补常数**。）
 
 ### (2) 高度增长（逐项）
 

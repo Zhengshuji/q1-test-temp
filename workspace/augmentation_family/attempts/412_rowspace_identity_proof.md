@@ -22,19 +22,22 @@ $$\operatorname{row}\bigl(\lambda H-H_A\bigr)=\operatorname{row}\bigl(\lambda H_
 
 ## 做法
 
-### 记号（坐标自由的写法）
+### 记号（按专家 110 号 §3.1 修正后的写法）
 
 固定：
 - 内积空间 $E$、子空间 $K_0\le E$、基 $N:\mathbb R^k\xrightarrow{\ \sim\ }K_0$（线性同构）；
-- $M=\pi_{K_0}\bigl(A|_{K_0}\bigr)$、$A_{21}=\pi_{K_0^\perp}\bigl(A|_{K_0}\bigr)$，于是
-  $$\boxed{A x=Mx+A_{21}x\quad(x\in K_0)}$$
-  （$E=K_0\perp K_0^\perp$ 的分解）；
-- 对 $v\in E$，记两个泛函
-  $$h_v:K_0\to\mathbb R,\ \ h_v(x)=\langle v,Nx\rangle;\qquad
-  h^A_v:K_0\to\mathbb R,\ \ h^A_v(x)=\langle v,ANx\rangle .$$
-  它们是 $H$ 与 $H_A$ 的"行"（把行当作 $K_0^*$ 的元素；矩阵只是选基后的坐标，见 411 §F 的坐标识别）；
+- **$A$ 在 $K_0$ 上的分解**（两个投影，值域不同）：
+  $$A|_{K_0}=P_{K_0}A|_{K_0}+P_{K_0^\perp}A|_{K_0}=:M+A_{21},$$
+  即 $M=P_{K_0}A|_{K_0}$（值域 $\subseteq K_0$）、$A_{21}=P_{K_0^\perp}A|_{K_0}$（值域 $\subseteq K_0^\perp$）。
+  **不能**把 $M$ 与 $A_{21}$ 当作同一空间上的普通矩阵相加；记号 $Ax=Mx+A_{21}x$（$x\in K_0$）只在
+  直和 $E=K_0\perp K_0^\perp$ 的意义下成立；
+- **两个泛函先定义在 $K_0$ 上**（不预先识别 $K_0^*$ 与 $\mathbb R^k$）：
+  $$h_v:K_0\to\mathbb R,\ \ h_v(x)=\langle v,x\rangle;\qquad
+  h^A_v:K_0\to\mathbb R,\ \ h^A_v(x)=\langle v,Ax\rangle .$$
+  再**事后**用 $N$ 搬成 $\mathbb R^k$ 上的行向量：$H$ 的第 $v$ 行 $=h_v\circ N$、$H_A$ 的第 $v$ 行 $=h^A_v\circ N$。
+  这一步是 $K_0^*\simeq\mathbb R^k$ 的唯一识别处（对应矩阵的"行"约定）；
 - 对 $\lambda\in\mathbb R$，$\Psi_\lambda(v):=\lambda h_v-h^A_v\in K_0^*$——即 $\lambda H-H_A$ 的行泛函；
-- $\Phi(W):=\operatorname{span}\{\varphi_w:w\in W\}$，其中 $\varphi_w(x)=\langle w,A_{21}Nx\rangle$；
+- $\Phi(W):=\operatorname{span}\{\varphi_w:w\in W\}$，其中 $\varphi_w(x)=\langle w,A_{21}x\rangle$（$x\in K_0$）；
 - $V=D^{\perp_{K_0}}\oplus W$（$K_0$-split 假设），记 $P:=D^{\perp_{K_0}}$。
 
 ### 引理 1（$W$ 行的两块）
