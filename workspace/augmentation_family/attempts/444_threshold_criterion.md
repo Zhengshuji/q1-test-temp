@@ -1,3 +1,5 @@
+> **判据已更正（448）**：见 [448](448_criterion_corrected.md)。
+
 # 444 阈值数据支持判据：可行 $\iff\mathcal T_W=W\oplus W$（$\mathcal S\supseteq W\oplus W$）
 
 > 承接 443（灰色带可行侧非空，$\dim\mathcal T_W=4=2\omega$）。本轮测阈值，

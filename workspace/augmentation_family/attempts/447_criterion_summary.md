@@ -1,3 +1,6 @@
+> **判据已更正（448）**："$\dim\mathcal T_W=2\omega$"**假**——存在解析反例（$\dim=2\omega-1$ 且 $(E)$ 成立）。
+> 正确判据是 $(E)$ + 行数（$m\ge\dim\mathcal T_W$）。见 [448](448_criterion_corrected.md)。
+
 # 447 判据汇总：$\mathcal T_W=W\oplus W$（$21/21$ 数据一致，仍未证明）
 
 > 收束 444 的判据。用修好的构造性判定（$m=\dim\mathcal T_W$，见 446）补测一批，

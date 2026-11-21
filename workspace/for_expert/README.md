@@ -4,6 +4,11 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
+- **[107_layer_decision.md](107_layer_decision.md)** —— **待回复**（硬度线）。
+  层判定的**更正后**图景：中间层可行 $\iff$ $E_\lambda(\mathcal T_W)=W$ 对一切 $\lambda$（且 $m\ge\dim\mathcal T_W$），
+  判据是**子式 $\gcd$**（可算）；附**解析反例**说明"$\dim=2\omega$"这类简化不成立；
+  顶层与 $\omega=0$ 的判据；五条更正记录。五问。
+
 
 - ~~108_c2_layer.md~~ —— **已归档**（见 archive/，含回复）。裁决："substantial improvement … credible foundation"，
   但"not yet ready to support its full algorithmic and complexity conclusions"。**要修三处**：预设行底条件
