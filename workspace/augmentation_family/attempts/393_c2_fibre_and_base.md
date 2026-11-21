@@ -36,10 +36,19 @@ $$\mathcal F_D=\Big\{V\in\operatorname{Gr}(q,U_D^\perp):\ V_0\subseteq V,\ K\cap
 
 $$V\cap K=D^{\perp_K},\qquad V=D^{\perp_K}\oplus W,\qquad W\subseteq T_D:=K^\perp\cap(A_{21}D)^\perp,$$
 
-$$\boxed{\ \mathcal F_D^{\rm split}\cong\operatorname{Gr}\bigl(t-w_0,\ T_D/W_0\bigr),\qquad W_0:=P_{K^\perp}(V_0),\ w_0:=\dim W_0\ }$$
+$$\boxed{\ \mathcal F_D^{\rm split}\cong\operatorname{Gr}\bigl(t-w_0,\ T_D/W_0\bigr)\ }$$
+
+**但必须先把底限制到满足预设行的方向**（专家 108 号更正）：
+
+$$\mathcal B_{\rm pres}=\{D\in\mathcal I_c(M):\ P_K(V_0)\subseteq D^{\perp_K}\}\quad(\text{等价于 } D\perp P_K(V_0)),$$
+
+并要求 $W_0=P_{K^\perp}(V_0)\subseteq T_D$。即 $V_0\subseteq V$ 是**两个**独立条件，缺一不可：
+
+$$P_K(V_0)\subseteq D^{\perp_K}\quad\text{（底条件，限制分量）},\qquad W_0\subseteq W\quad\text{（纤维条件，商掉 }W_0).$$
 
 维数 $(t-w_0)(\rho_{\rm amb}-r(D)-t)$，非空 $\iff w_0\le t\le\rho_{\rm amb}-r(D)$。
-（**注意**：这里用 $\rho_{\rm amb}:=n-k=\dim K^\perp$，**不是** $\rho:=\rank H$；见 400 的更正。）
+（**注意**：这里用 $\rho_{\rm amb}:=n-k=\dim K^\perp$，**不是** $\rho:=\rank H$；见 400 的更正；
+预设行条件与底限制见 404 与专家 108 号 §3。）
 
 *证明.* (i) $V\cap K=\{x\in K: x\perp V\}^\perp_K$：由 $K$-split，$V^\perp\cap K=(V\cap K)^\perp\cap K=D^{\perp_K}$ ✓。
 (ii) $V\subseteq U_D^\perp$：对 $d\in D$，$\langle d,V\rangle=\langle d,D^{\perp_K}\rangle+\langle d,W\rangle=0+\langle d,W\rangle$（$d\perp D^{\perp_K}$ 因两者都在 $K$）；
@@ -51,16 +60,21 @@ $V\perp AD\iff W\perp A_{21}D\iff W\subseteq T_D$ ✓。
 
 ### Phase 4：$\mathcal I_2(M)$ 的三种谱情形
 
-**定理 3（底几何）.** 设 $M$ 在 $K$ 上的实 Jordan（或 Frobenius）分解为
-$K=\bigoplus_\lambda K_\lambda\oplus\bigoplus_{\text{共轭对 }\{\mu,\bar\mu\}}K_{\mu}$。则 $M$-不变 2-子空间恰为：
+**定理 3（底几何）——按专家 108 号 §4 重写为"主分量分类".** 设 $M$ 在 $K$ 上的实主分解为
+$K=\bigoplus_{\lambda\in\mathbb R}K_\lambda\oplus\bigoplus_{\{\mu,\bar\mu\}}K_{\{\mu,\bar\mu\}}$。
+不变子空间按主分量分解，故 $M$-不变 2-平面必为下列三类之一：
 
-1. **同一块内**：Jordan 链的**前两段** $\operatorname{span}\{e_1,e_2\}$（每个块至多一个，且是孤立点）；
-   若该块对应的实特征值特征空间维数 $d_\lambda\ge2$ 且块半单，则得到整块 $\operatorname{Gr}(2,K_\lambda)$，维数 $2(d_\lambda-2)$；
-2. **两块之间**：$\mathbb P(K_\lambda)\times\mathbb P(K_\mu)$（$\lambda\ne\mu$），维数 $(d_\lambda-1)+(d_\mu-1)$；
-3. **共轭对**：每对 $\{\mu,\bar\mu\}$ 贡献**一个孤立**实 2-平面（realification），维数 0
-   ——**前提**是该对的复特征空间在 $\mathbb C$ 上为**一维**；若重数 $>1$（同一不可约二次因子的多块），
-   则这些 2-平面构成**正维族**（同构于该复特征空间上的 Grassmannian 的 realification），
-   此时孤立点计数要换成族（本文件不处理该情形）。
+1. **含于一个实主分量**的 2 维不变子空间（其结构由该分量的 Jordan 分划决定：**单个** Jordan 块内
+   只有链的前两段；**多个** Jordan 块时还取决于特征向量与广义特征向量的**相对位置**，不只是链前缀）；
+2. **两个不同实主分量**的不变直线之和，$\mathbb P(K_\lambda)\times\mathbb P(K_\mu)$，
+   维数 $(d_\lambda-1)+(d_\mu-1)$；
+3. **不可约二次主分量**（共轭对 $\{\mu,\bar\mu\}$）：由复特征空间 $E_\mu$ 中的**复特征直线**给出，
+   族为 $\mathbb P_{\mathbb C}(E_\mu)\cong\mathbb{CP}^{g_\mu-1}$，**实维数 $2(g_\mu-1)$**，
+   其中 $g_\mu=\dim_{\mathbb C}E_\mu$ 是**几何**重数（不是代数重数）。
+   $g_\mu=1$ 时退化为一个孤立点。
+
+（旧版写"共轭对贡献一个孤立点""Jordan 块只给链前缀"，在多重 Jordan 块与 $g_\mu>1$ 时**不完整**；
+以本定理为准。见 404。）
 
 于是
 

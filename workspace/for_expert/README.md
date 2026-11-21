@@ -5,16 +5,12 @@
 
 ## 当前对外文档
 
-- **[108_c2_layer.md](108_c2_layer.md)** —— **待回复**（层程序：$c=2$ 的完整包）。
-  Part II：**1)** 两个纤维公式（full 的精确核条件 $K_0\cap(D+AD)=D$；$K_0$-split 的
-  $\operatorname{Gr}(t-w_0,T_D/W_0)$、$\dim T_D=(n-k)-r$），其中 (b) 的**集合/维数部分已 Lean 化并过公理审计**
-  （三条引理：$V\cap K_0=K_0\cap D^\perp$、不交性、$\dim V=\dim(K_0\cap D^\perp)+\dim W$）；
-  **2)** 底几何 $\mathcal I_2(M)$ 三情形（含共轭对重数的限定）；**3)** 单谱 ⟹ 有限可判；
-  **4)** 总图卡与算法，附"gcd 次数非不变量、正性才是"的方法论备注；
-  **5)** **层号不单调反例**（同阶 $q=3$：$c=2$ 可行、$c=1$ 不可行；后者是符号计算覆盖整条 $\mathbb P^1$）；
-  **6)** 统一形式（$\exists c\exists D\exists W\forall\lambda$）与图表路线的 $n^{O(c^2)}$ 障碍；
-  **7)** 与 pair formulation 的字典（$c=k-\dim U$）。
-  Part III 三条更正（$\rho$ 重载、共轭对计数、上一轮纤维写反）。Part IV 五问（纤维、底、反例、次数 vs 正性、方向）。
+- ~~108_c2_layer.md~~ —— **已归档**（见 archive/，含回复）。裁决："substantial improvement … credible foundation"，
+  但"not yet ready to support its full algorithmic and complexity conclusions"。**要修三处**：预设行底条件
+  $P_{K_0}(V_0)\subseteq D^{\perp_{K_0}}$ 缺失、底分类在多重 Jordan 块与 $g_\mu>1$ 时不完整、$n^{O(c^2)}$ 不成立；
+  **要补两处证据**：$c=1$ 的缺失射影点、$c=2$ 的完整证书；**新增待证命题**：实一般点判据（三值算法语义）。
+  建议下一条论文级命题 =「$K_0$-split $c=2$ 的完整结构」，随后问「$W$ 能否消掉」。
+  落实见 [attempts/404](../augmentation_family/attempts/404_expert108_audit.md)。
 
 - ~~107_c_ge_2_roadmap.md~~ —— **已归档**（见 archive/，含回复）。要点：三个量的区分（$\omega=\rank H=\rho$、
   $c_{\rm new}=k-\rho$、$c_{\rm old}=t=q-\rho$、$\dim(V\cap K_0)$ 是第三量）；$c\ge2$ 方向定理需维度假设；
