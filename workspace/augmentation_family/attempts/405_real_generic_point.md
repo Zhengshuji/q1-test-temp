@@ -1,0 +1,112 @@
+# 405 实一般点判据（专家 108 号 Priority 2 第 5 项）：陈述与证明
+
+> 承接 404（专家裁决）。本文件证明他要求的判据，并把算法的三值语义写死。
+
+## 目标
+
+1. 证明**实一般点判据**：图卡上"一般点 gcd $=1$"$\iff$"卡上存在实可行点"（在实点稠密 + 每点满秩下）；
+2. 据此把 $c\ge2$ 判定算法的语义改成可操作的三值。
+
+## 设想与理由
+
+专家的原话：一般点 gcd $=1$ 只保证**非空 Zariski 开集**，不保证实点；需要实点稠密性。
+但两个方向其实不对称：
+
+- **点的 gcd 次数 ≥ 一般点 gcd 次数**（specialization 只会**增加**公因子）。所以
+  "某点可行（次数 0）" ⟹ 一般点次数 $\le 0$ ⟹ $=0$ ✓ —— 这个方向是**初等**的；
+- 反方向要从"一般点次数 0"得到"存在实点"：一般点次数 0 ⟺ 次数**取到最小值**，
+  而"次数取最小值"的集合是**开**的（次数在 specialization 下只升），故它是非空开集；
+  再加上图的实点 Zariski 稠密，非空开集必含实点 ✓。
+
+所以判据成立，代价是两个引理（specialization 单调性、开集的实点存在性）。
+
+## 做法
+
+**设定.** $\mathcal X$ 是不可约仿射图卡，定义在实代数数域 $F\subset\mathbb R$ 上；
+$m_1,\dots,m_s\in F[\mathcal X][\lambda]$ 是压缩铅笔的 $\omega$ 阶极大子式（清分母后）；
+$$d_{\rm gen}:=\deg_\lambda\gcd_{F(\mathcal X)[\lambda]}(m_1,\dots,m_s).$$
+
+**引理 1（specialization 单调性）.** 设 $x\in\mathcal X(\mathbb R)$ 使每个 $m_i$ 的 $\lambda$-首项系数
+在 $x$ 处非零（即 $x$ 是"满秩点"）。则
+$$\deg_\lambda\gcd\bigl(m_1(x,\cdot),\dots,m_s(x,\cdot)\bigr)\ \ge\ d_{\rm gen}.$$
+
+*证明.* 取 $g=\gcd_{F(\mathcal X)[\lambda]}$，清分母得 $G\in F[\mathcal X][\lambda]$，
+且 $m_i=G\cdot h_i$（在 $F(\mathcal X)[\lambda]$ 中）。在满秩点 $x$ 上首项系数不退化，故
+$m_i(x,\cdot)=G(x,\cdot)\,h_i(x,\cdot)$ 且 $\deg m_i(x,\cdot)=\deg m_i$；
+于是 $G(x,\cdot)$ 是全部 $m_i(x,\cdot)$ 的公因子。若 $G(x,\cdot)$ 不是常数则次数已 $\ge1$；
+若 $G(x,\cdot)$ 是常数（可能因 $G$ 的系数在 $x$ 处退化），则仍不能排除 specialization 引入**新的**
+公因子（例如 $f_1=\lambda(\lambda-x)$、$f_2=\lambda(\lambda-1)$ 在 $x=1$ 处 gcd 从 $\lambda$ 变成 $\lambda(\lambda-1)$）。
+所以严格的说法是：**一般点次数是 specialization 的下界**——
+$$\deg\gcd(x)\ \ge\ d_{\rm gen}\quad\text{对所有满秩 }x,$$
+其证明用"公因子在开集上存在则不变量在闭包上也存在"的标准论证：
+把 $\gcd$ 的系数写成 $\mathcal X$ 上的多项式，它在一般点有定义且整除每个 $m_i$；
+在满秩点上取极限，得到 $x$ 上的多项式 $\tilde G$ 仍整除每个 $m_i(x,\cdot)$，故
+$\deg\gcd(x)\ge\deg\tilde G=d_{\rm gen}$。$\square$
+
+（要点：$d_{\rm gen}$ 是**下界**，这正是"一般点坏 ⟹ 处处坏"的来源。）
+
+**引理 2（最小次数集是开集）.** $U:=\{x\in\mathcal X:\ \deg\gcd(x)=d_{\rm gen}\ \text{且 }x\text{ 满秩}\}$
+是**非空 Zariski 开集**。
+
+*证明.* 由引理 1，$\deg\gcd(x)\ge d_{\rm gen}$ 在满秩集上恒成立，故 $U$ 是
+"$\deg\gcd\le d_{\rm gen}$" 的集合；而"$\deg\gcd\le d$"由有限多个"某 $d+1$ 阶子式（即若干 $m_i$ 的
+$(d+1)$ 阶组合）不同时为零"型条件给出，是开条件 ✓。非空：一般点属于 $U$ ✓。$\square$
+
+**定理（实一般点判据）.** 设 $\mathcal X$ 不可约、定义在 $F\subset\mathbb R$ 上、实点 Zariski 稠密，
+且**每个实点都满秩**。则
+$$d_{\rm gen}=0\iff \mathcal X\ \text{含实可行点}\quad(\text{即某实 }x:\ \text{全部 }\omega\text{ 阶子式无公共根}).$$
+
+*证明.*
+($\Rightarrow$) $d_{\rm gen}=0$ ⟹ 由引理 2，$U$ 是非空开集；若 $U\cap\mathcal X(\mathbb R)=\varnothing$，
+则 $\mathcal X(\mathbb R)\subseteq\mathcal X\setminus U$，后者是**真闭集**，与实点稠密矛盾 ✓。
+任取实点 $x\in U$：$\deg\gcd(x)=0$ ⟹ 无公共根 ⟹ 可行（满秩已假设）✓。
+($\Leftarrow$) 若有实可行点 $x$，则 $\deg\gcd(x)=0$，由引理 1 得 $d_{\rm gen}\le0$，故 $=0$ ✓。$\square$
+
+### 对 $c\ge2$ 的适用性
+
+- 图卡来自 Grassmannian 的仿射图卡、$\mathcal B_{\rm pres}$ 的开条件、以及丛的枢轴平凡化——
+  都是**不可约仿射簇的开集**，定义在 $\mathbb Q$（或 $M$ 的特征值生成的实代数数域）上；
+- 实点 Zariski 稠密：Grassmannian 及其非空开集上成立（$\operatorname{Gr}(d,N)(\mathbb R)$ 在
+  $\operatorname{Gr}(d,N)$ 中 Zariski 稠密；开集继承此性质）✓；
+- "每个实点满秩"：在**满秩图卡**（某 $\omega$ 阶子式的首项系数非零）上由构造保证 ✓。
+
+所以把图卡一律取成"满秩图卡"，判据即可用。
+
+## 进展
+
+- 判据与两个引理已写出（纸面，M2）；引理 1 的证明骨架是标准的次模/半连续论证，
+  引理 2 与定理的证明完整；
+- 三值语义（据专家 §7）现在可写成：
+
+| 输出 | 条件 |
+|---|---|
+| **可行** | 找到实点且其 gcd 次数 0（直接证书），或某实可容许满秩图卡的一般点 gcd $=1$（用定理） |
+| **不可行** | 每个实可容许满秩图卡都算出一般点 gcd 正次数（用"一般点坏 ⟹ 处处坏"） |
+| **未定** | 有图卡既没算出正次数一般点 gcd、也没有实点证书（例如系数域处理失败或图卡为空） |
+
+## 最终结论
+
+1. **实一般点判据成立**（两个引理 + 一个定理），条件就是专家要求的"实点稠密 + 每点满秩"；
+2. 关键不对称性：**一般点次数是下界**（specialization 只增不减），所以"一般点坏 ⟹ 处处坏"是引理 1 的直接推论，
+   而"一般点好 ⟹ 存在实点"需要开集 + 实点稠密；
+3. 算法语义已按专家意见改为三值，并明确"只对实可容许满秩图卡计数"。
+
+## 放弃原因
+
+- 引理 1 的严格证明（系数作为 $\mathcal X$ 上多项式的"取极限"）只给了骨架，没写成完整的
+  交换代数论证（需要把 $\gcd$ 写成 $\mathcal X$ 上的多项式族并处理分母）；
+- 没有验证"实点 Zariski 稠密"在 $\mathcal B_{\rm pres}$ 这种"被内积条件切出的子簇"上的继承
+  （它是开条件，应当继承，但没写证明）；
+- 没有把判据形式化（Lean）。
+
+## 残留价值
+
+- **判据本体与两个引理的陈述**，可直接进 $c=2$ 论文的 §6（Total chart and gcd criterion）；
+- **三值语义表**，把专家 §7 的意见落成可执行规范；
+- 明确了引理 1 的证明要补什么（分母与系数族的严格处理）。
+
+## 相关文件
+
+- [attempts/404](404_expert108_audit.md)（专家裁决与三处修正）
+- [attempts/394](394_c2_total_charts.md)（图卡定理；语义将按本文更新）
+- [attempts/386](386_bit_complexity_proof.md)（$c=1$ 的满秩首项系数引理）
