@@ -8,7 +8,11 @@
 
 证 444 的未证方向；结果：**先要解决一个内部矛盾**。
 
-## 设想与理由：一条简单的论证
+## 设想与理由
+
+写证明时先做了一次量级检查，得到一条简单论证（见下）。
+
+## 做法：一条简单的论证
 
 设 $(E)$ 成立：$E_\lambda(\mathcal T_W)=W$ 对一切 $\lambda$。
 取 $\mathcal T_W$ 的一组基 $p_1,\dots,p_D$，把它们**全部**作为自由行（需要 $m\ge D=\dim\mathcal T_W$；
@@ -19,6 +23,8 @@ $$\operatorname{rank}P(\lambda)=\omega\quad\text{对一切 }\lambda .$$
 $$\boxed{(E)\ \wedge\ m\ge\dim\mathcal T_W\ \Longrightarrow\ (F)}$$
 
 也就是说：**$(E)$ 与 $(F)$ 之差只可能是行数不够**（$m<\dim\mathcal T_W$）。
+
+## 进展
 
 ## 与数据的冲突
 
