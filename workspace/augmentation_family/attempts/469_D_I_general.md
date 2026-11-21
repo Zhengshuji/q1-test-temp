@@ -8,6 +8,12 @@
 2. 证明 $\mathcal T_{W_X}/(\mathcal S\cap(U\oplus U))\cong\ker D_I(X)$；
 3. 在最小模型上核对，并指出秩跳变 = $\det D_I$ 的零点。
 
+## 做法
+
+从 $\mathcal S$、$U$ 与图空间约束出发写出 $C(X)$ 与 $D_I(X)=C(X)B_0$；用商映射 $\bar\pi$ 把"是否落在 $W_X\oplus W_X$"化成线性方程，再由正合列读出维数公式；最后在最小模型上核对。
+
+## 进展
+
 ## 设想与理由
 
 记号：$V=\mathbb Q^{1\times k}$、$U\subseteq V$（$\dim=d$）、$\bar V=V/U$、$b=k-d$、$a=\omega-d$；
