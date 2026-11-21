@@ -1,6 +1,6 @@
 # 461 移植 Paper III 的 Claim 8：一次计算覆盖**整卡**——修掉我 454/456 的"泛型点"错误
 
-> 读 [Paper III](../../paper/current/paper_III_hyperplane.pdf)（超平面层）发现它的
+> 读 [Paper III](../../../paper/current/paper_III_hyperplane.pdf)（超平面层）发现它的
 > **Claim 8（满秩首项系数引理）** 正是我 454/456 缺的机制。本文件把该机制移植到我的 (R)(E$'$) 框架。
 
 ## 目标
@@ -19,6 +19,12 @@ Paper III 的表述（原文）：
 $$a(\lambda;\mathbf t)\,m_1+\cdots+b(\lambda;\mathbf t)\,m_s=1 .$$
 这个恒等式在参数的**每个**特化点（分母不为零处）仍有意义 ⟹ 特化后 $1$ 落在理想里 ⟹ 子式在该点**没有公共根** ✓。
 ——所以"函数域上 $\gcd=1$"给出的是**整卡**结论，不只是泛型点 ✓✓。
+
+## 做法
+
+抽出 Claim 8 的陈述与证明机制（Bézout 恒等式），再看我的两个条件是否同型。
+
+## 进展
 
 ## 移植到我的框架
 
@@ -70,7 +76,7 @@ $$\text{我的随机点与网格点落在\textbf{不同的坐标卡}}$$
 
 ## 相关文件
 
-- [Paper III](../../paper/current/paper_III_hyperplane.pdf)（Claim 8）
+- [Paper III](../../../paper/current/paper_III_hyperplane.pdf)（Claim 8）
 - [457](457_constructible.md)（构造性集）
 - [456](456_generic_fails.md)（泛型点失败，本文件给出正确解释）
 - [454](454_open_not_closed.md)（已撤回）
