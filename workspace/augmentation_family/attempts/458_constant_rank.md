@@ -14,7 +14,11 @@ $$r\in\ker M(q)\iff q^{\mathsf T}(rN)=0\ \wedge\ q^{\mathsf T}(rAN)=0,\qquad
 M(q)=\begin{pmatrix}q^{\mathsf T}N\\ q^{\mathsf T}AN\end{pmatrix}\ (2\times n).$$
 $M(q)$ 的极大子式是 $2\times2$ 子式（$q$ 的二次式）；它们的公共零点集合给出"$M$ 降秩"的 $q$。
 
-## 做法与结果
+## 做法
+
+把 $M(q)$ 写成符号矩阵，算全部 $2\times2$ 子式并因式分解，判断它们是否有公共零点。
+
+## 进展
 
 随机实例（$n=5$、$p=1$、$k=3$）：
 
