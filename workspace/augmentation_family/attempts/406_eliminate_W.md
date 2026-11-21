@@ -54,12 +54,28 @@ $$\exists W\ \bigl(W_0\subseteq W\subseteq T_D,\ \dim W=t\bigr)\text{ 使 }(5b)\
 
 使 (5b) 成立；且对同一 $\Phi$ 的**任意**代表元 $W$，结论相同。
 
-**可实现性**是线性的：$\Phi\subseteq\varphi(T_D)$、$\varphi(W_0)\subseteq\Phi$，且存在 $W$ 维数 $t$ 满足
-$\varphi(W)=\Phi$（$\ker\varphi|_{T_D}$ 的维数条件）。
+**可实现性（精确版，专家 109 号 §2.2 要求；见 [411](411_expert109_audit.md) 定理 3）.** 记
+$\Phi_0:=\varphi(W_0)$、$w_0=\dim W_0$、$\bar\varphi:T_D/W_0\to D^\circ/\Phi_0$ 为诱导映射。则存在
+$W$ 使 $W_0\subseteq W\subseteq T_D$、$\dim W=t$、$\varphi(W)=\Phi$ **当且仅当**
 
-**$c=2$ 时**：$\operatorname{Gr}(\le2,D^\circ)$ 只有**三类**——$\{0\}$、**直线（$\mathbb P^1$ 族）**、$D^\circ$ 本身。
-于是纤维量化从 $\operatorname{Gr}(t-w_0,T_D/W_0)$（维数可到 $O(n^2)$）坍缩为**最多一条 $\mathbb P^1$**
-（两张图卡），每张卡一次 gcd。
+$$\boxed{\ \Phi_0\subseteq\Phi\subseteq\varphi(T_D),\qquad
+\dim\Phi-\dim\Phi_0\ \le\ t-w_0\ \le\ \dim\ker\bar\varphi+\dim\Phi-\dim\Phi_0\ }$$
+
+（只写"$\Phi_0\subseteq\Phi\subseteq\varphi(T_D)$ + 维数记账"是**不完整**的；上下两个不等式决定哪些
+$\Phi$ 真能被 $t$ 维 $W$ 实现。）
+
+**$c=2$ 时**：$\operatorname{Gr}(\le2,D^\circ)$ 只有三类——$\{0\}$、直线（$\mathbb P^1$ 族）、$D^\circ$ 本身。
+但正确的是"**至多一个射影直线分量**"（专家 109 号 §2.3）：
+
+| $\dim\Phi_0$ | 可能的 $\Phi$ |
+|---|---|
+| 0 | $\{0\}$、任一过原点的直线、$D^\circ$ |
+| 1 | 只有 $\Phi_0$ 本身，或 $D^\circ$ |
+| 2 | 只有 $D^\circ$ |
+
+再加 $\Phi\subseteq\varphi(T_D)$ 与上面的维数不等式，可能进一步缩小。
+所以有效 $\Phi$-空间是 $\{0\}\cup\mathbb P(D^\circ)\cup\{D^\circ\}$ 的**子集**，
+不是"总有一条 $\mathbb P^1$ 可用"。
 
 ### 精确核对（`c406`）
 
@@ -102,12 +118,14 @@ $\varphi(W)=\Phi$（$\ker\varphi|_{T_D}$ 的维数条件）。
 
 ## 最终结论
 
-1. **$c=2$ 的 $\exists W$ 可以消掉**：只通过 $\Phi(W)\subseteq D^\circ$（$\dim\le2$）起作用，
-   量化空间从可能高维的 Grassmannian 变成**至多 $\mathbb P^1$**；
-2. 这正是专家 §14 要的"structural elimination of the fibre variable"，
-   并且给出了 $c=2$ 论文的**第二个定理**；
-3. 一般 $c$ 时有效纤维是 $\operatorname{Gr}(\le c,D^\circ)$（维 $\le c^2$），底仍 $O(cn)$，
-   所以**一致复杂度不可能由此得到**——瓶颈在底，这与专家 §13 的判断一致。
+1. **像约化（split-layer image reduction）成立**：铅笔只通过 $\Phi(W)\subseteq D^\circ$（$\dim\le c$）依赖 $W$；
+   **注意**：这是 **$K_0$-split 层**的定理，**不**自动适用于非 split 设计（专家 109 号 §7 的命名要求）；
+2. $c=2$ 时有效 $\Phi$-空间是 $\{0\}\cup\mathbb P(D^\circ)\cup\{D^\circ\}$ 的**子集**（"至多一个射影直线分量"）；
+3. **精确可实现性**（定理 3，见 411）给出上下两个维数不等式，缺了它就不是完整等价；
+4. **约化可行性判据**（定理 4，见 411）：$\exists W$ ⟺ $\exists$ 可实现的 $\Phi$ 使
+   $\dim(\operatorname{row}P_D(\lambda)+\Phi)=\omega\ \forall\lambda$；
+5. 一般 $c$ 时有效纤维维数 $\le\lfloor c^2/4\rfloor$（比 $O(c^2)$ 更准），底仍 $O(cn)$，
+   所以**一致复杂度不可能由此得到**——瓶颈在底。
 
 ## 放弃原因
 

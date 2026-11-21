@@ -26,17 +26,23 @@
 $m_1,\dots,m_s\in F[\mathcal X][\lambda]$ 是压缩铅笔的 $\omega$ 阶极大子式（清分母后）；
 $$d_{\rm gen}:=\deg_\lambda\gcd_{F(\mathcal X)[\lambda]}(m_1,\dots,m_s).$$
 
-**引理 1（specialization 单调性：一般点次数是下界）.** 设 $x\in\mathcal X(\mathbb R)$ 使每个 $m_i$ 的
-$\lambda$-首项系数在 $x$ 处非零（即 $x$ 是"满秩点"）。则
+**引理 1（specialization 单调性：一般点次数是下界）.** 设 $x\in\mathcal X(\mathbb R)$ 是**可接受点**：
+**某个**极大子式在 $x$ 处保持其一般 $\lambda$-次数（铅笔情形下等价于 $\rank H(x)=\omega$）。则
 $$\deg_\lambda\gcd\bigl(m_1(x,\cdot),\dots,m_s(x,\cdot)\bigr)\ \ge\ d_{\rm gen}.$$
 
-*证明（严格版，用 Gauss 引理）.* 记 $A=F[\mathcal X]$（UFD）。
+（**专家 109 号 §3.2 的收紧**：原写"每个 $m_i$ 的首项系数都非零"过强——有些极大子式可能恒为零、
+不同子式次数也可能不同；只需**一个**保持次数。理由见下面第 3 步。）
+
+*证明（严格版，用 Gauss 引理）.* 记 $A=F[\mathcal X]$。
+**假设（专家 109 号 §3.1 要求）**：$\mathcal X$ 是**有理图卡**，即 $A=F[x_1,\dots,x_d]_S$（多项式环的局部化），
+此时 $A$ 是 UFD。（一般不可约仿射簇的坐标环**不一定**是 UFD，不能默认。）
 1. **去内容**：把每个 $m_i$ 写成 $m_i=c_i\tilde m_i$，$c_i\in A$ 是内容、$\tilde m_i\in A[\lambda]$ 本原。
    在 $\operatorname{Frac}(A)[\lambda]$ 中 $\gcd$ 与内容无关，故可设 $m_i$ 本原。
 2. **Gauss**：$\gcd_{F(\mathcal X)[\lambda]}(m_1,\dots,m_s)$ 可取为本原的
    $G\in A[\lambda]$，且由 Gauss 引理 $G\mid m_i$ **在 $A[\lambda]$ 中**（无需清分母、无例外点）。
    于是 $\operatorname{lc}_\lambda(m_i)=\operatorname{lc}_\lambda(G)\cdot\operatorname{lc}_\lambda(q_i)$，其中 $m_i=Gq_i$。
-3. **首项不消失**：若 $\operatorname{lc}_\lambda(G)(x)=0$ 则 $\operatorname{lc}_\lambda(m_i)(x)=0$，与满秩假设矛盾；
+3. **首项不消失**：若 $\operatorname{lc}_\lambda(G)(x)=0$ 则**所有** $\operatorname{lc}_\lambda(m_i)(x)=0$
+   （因为 $\operatorname{lc}(m_i)=\operatorname{lc}(G)\operatorname{lc}(q_i)$），与"某个子式保持一般次数"矛盾；
    故 $\deg_\lambda G(x,\cdot)=\deg_\lambda G=d_{\rm gen}$。
 4. **整除**：$G\mid m_i$ 在 $A[\lambda]$ 中 ⟹ 在 $x$ 处 $G(x,\cdot)\mid m_i(x,\cdot)$ ⟹
    $G(x,\cdot)$ 是全部 $m_i(x,\cdot)$ 的公因子且次数为 $d_{\rm gen}$ ⟹ $\deg\gcd(x)\ge d_{\rm gen}$。$\square$
@@ -45,18 +51,20 @@ $$\deg_\lambda\gcd\bigl(m_1(x,\cdot),\dots,m_s(x,\cdot)\bigr)\ \ge\ d_{\rm gen}.
 若去掉"满秩"假设则结论**假**：$m_1=x\lambda-1$、$m_2=(x\lambda-1)(\lambda-1)$ 在 $x=0$ 处
 gcd 从 $\lambda$ 掉到 $1$，而 $m_1$ 的首项系数恰在 $x=0$ 消失。）
 
-**引理 2（最小次数集是开集）.** $U:=\{x\in\mathcal X:\ \deg\gcd(x)=d_{\rm gen}\ \text{且 }x\text{ 满秩}\}$
+**引理 2（最小次数集是开集）.** $U:=\{x\in\mathcal X:\ \deg\gcd(x)=d_{\rm gen}\ \text{且 }x\text{ 可接受}\}$
 是**非空 Zariski 开集**。
 
 *证明.* 两部分：
-1. **$\{\deg\gcd\ge d\}$ 是闭集**（$d\ge1$）：$\deg\gcd\ge d$ 等价于"全部 $\omega$ 阶子式在
-   $\lambda$ 上有次数 $\ge d$ 的公因子"，由**子结式**的消失给出（子结式是系数们的多项式），
-   故是闭条件 ✓；
-2. 由引理 1，满秩集上 $\deg\gcd\ge d_{\rm gen}$ 恒成立，故
-   $U=\{\deg\gcd\le d_{\rm gen}\}\cap\{\text{满秩}\}$ 是开集 ✓；非空：一般点属于 $U$ ✓（$d_{\rm gen}$ 的定义）。$\square$
+1. **$\{\deg\gcd\ge d\}$ 是闭集**（$d\ge1$）：在**固定次数**的轨迹上（所有 $m_i$ 的 $\lambda$-次数固定），
+   $\deg\gcd\ge d$ 等价于相关**子结式**的同时消失（子结式是系数们的多项式），故是闭条件；
+   **专家 109 号 §3.3 的提醒**：若不固定次数、首项系数可能消失使次数下降，朴素陈述会出问题，
+   所以这一步要么限定在固定次数轨迹上，要么用齐次化多项式陈述 ✓；
+2. 由引理 1，可接受点上 $\deg\gcd\ge d_{\rm gen}$ 恒成立，故
+   $U=\{\deg\gcd\le d_{\rm gen}\}\cap\{\text{可接受}\}$ 是开集 ✓；非空：一般点属于 $U$ ✓。$\square$
 
-**定理（实一般点判据）.** 设 $\mathcal X$ 不可约、定义在 $F\subset\mathbb R$ 上、实点 Zariski 稠密，
-且**每个实点都满秩**。则
+**定理（实一般点判据）.** 设 $\mathcal X$ 是不可约**有理图卡**（坐标环为多项式环的局部化）、
+定义在 $F\subset\mathbb R$ 上、实点 Zariski 稠密，
+且**每个实点都可接受**（专家 109 号 §3.2 的加强版）。则
 $$d_{\rm gen}=0\iff \mathcal X\ \text{含实可行点}\quad(\text{即某实 }x:\ \text{全部 }\omega\text{ 阶子式无公共根}).$$
 
 *证明.*

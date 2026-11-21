@@ -5,16 +5,13 @@
 
 ## 当前对外文档
 
-- **[109_c2_package.md](archive/109_c2_package.md)** —— **待回复**（$c=2$ 的合并报告：108 之后的所有进展与更正的账）。
-  Part II 七节：**1)** 纤维（含预设行底条件 $\mathcal B_{\rm pres}$ 与 $W_0\subseteq T_D$）；
-  **2)** 底几何（主分量三分法，$\mathbb{CP}^{g_\mu-1}$ 的实维 $2(g_\mu-1)$，几何重数）；
-  **3)** **实一般点判据**（Gauss 证明的引理 1 + 子结式的开性 + 定理，附"去掉满秩就不成立"的反例）；
-  **4)** **$W$-消去定理**（铅笔只通过 $\Phi(W)\subseteq D^\circ$ 依赖 $W$，$c=2$ 时坍缩到至多 $\mathbb P^1$），
-  三条相关陈述**已 Lean 化并过公理审计**（行空间恒等式本身未形式化，附单卡数值核对）；
-  **5)** 图卡用 $\mathbb Q$ 而非数域（主分解代替特征值）；
-  **6)** **固定 $c=2$ 的复杂度定理**（单谱 ⟹ $\mathrm{poly}(n,\tau)$）与两条本质边界；
-  **7)** 一般 $c$ 的三个结构问题（Q-A 分量数、Q-B 消 $\Phi$、Q-C 对偶换层号）。
-  Part III 六条更正；Part IV 四问。
+- ~~109_c2_package.md~~ —— **已归档**（见 archive/，含回复）。裁决："real advance over 108"；
+  **$W\mapsto\Phi(W)$ 的像约化是"strongest new result"，应作为项目中心**。**两处必修**：
+  **(1)** 可实现性缺**精确维数不等式**（$\dim\Phi-\dim\Phi_0\le t-w_0\le\dim\ker\bar\varphi+\dim\Phi-\dim\Phi_0$）；
+  **(2)** II.5 的有理主分解图卡**不成立**（Jordan 块、$\deg f\ge3$ 全实根两个反例）。
+  另六处收紧：UFD 图卡、可接受点改 $\rank H(x)=\omega$、固定次数的子结式、$\deg_s\le1$ 只对**像直线**参数化、
+  $c=2$ 只能说"至多一个射影直线分量"、命名 **split-layer image reduction theorem**。
+  落实见 [attempts/411](../augmentation_family/attempts/411_expert109_audit.md)。
 
 - ~~107_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/449](../augmentation_family/attempts/449_expert107_audit.md)。
   层判定的**更正后**图景：中间层可行 $\iff$ $E_\lambda(\mathcal T_W)=W$ 对一切 $\lambda$（且 $m\ge\dim\mathcal T_W$），

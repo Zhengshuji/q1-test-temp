@@ -23,9 +23,9 @@ $\dim D^\circ=c$ 是常数。其余（纤维分解、预设行限制、图卡、
 | 底几何：主分量三分法 | 完全同形（不变子空间 = 链段直和） | 分量维数 $c(d_\lambda-c)$ |
 | 纤维 $\operatorname{Gr}(t-w_0,T_D/W_0)$ | 同形 | $\dim T_D=(n-k)-r(D)$，$r(D)=\rank(A_{21}|_D)\in\{0,\dots,c\}$ |
 | 预设行底条件 $P_{K_0}(V_0)\subseteq D^{\perp_{K_0}}$ | 同形 | 无 |
-| **$W$-消去**：铅笔只通过 $\Phi(W)\subseteq D^\circ$ | **同形** | $\dim D^\circ=c$；有效纤维 $\operatorname{Gr}(\le c,D^\circ)$，维 $\le c^2$ |
+| **$W$-消去**：铅笔只通过 $\Phi(W)\subseteq D^\circ$ | **同形** | $\dim D^\circ=c$；有效纤维 $\operatorname{Gr}(r,D^\circ)$，维数 $\max_r r(c-r)=\lfloor c^2/4\rfloor$（专家 109 号 §6 的更准界） |
 | 单谱 ⟹ 底有限 | 同形 | 孤立点数 \(\binom{k}{c}\)（指数！） |
-| 固定 $c$ 的复杂度 $\mathrm{poly}$ | 同形（固定 $c$） | 每卡变量数 $\le c^2$ |
+| 固定 $c$ 的复杂度 $\mathrm{poly}$ | 同形（固定 $c$） | 每卡变量数 $\le\lfloor c^2/4\rfloor$ |
 
 **结论**：结构定理（393/404/406/407）对一般 $c$ **逐字成立**，只要把"2"换成"$c$"、
 把"$r\in\{0,1,2\}$"换成"$r\in\{0,\dots,c\}$"。这是 $c=2$ 工作的最大价值——它不是特例的技巧。
@@ -34,7 +34,7 @@ $\dim D^\circ=c$ 是常数。其余（纤维分解、预设行限制、图卡、
 
 - 底图卡：$\operatorname{Gr}(c,E_\lambda)$ 的标准图卡数 $\binom{d_\lambda}{c}$；
 - 有效纤维图卡：$\operatorname{Gr}(\le c,D^\circ)$ 的图卡数 $\le\sum_{s\le c}\binom{c}{s}$（有限但随 $c$ 涨）；
-- 每卡变量数：底 $c(d_\lambda-c)$ + 有效纤维 $\le c^2$。
+- 每卡变量数：底 $c(d_\lambda-c)$ + 有效纤维 $\le\lfloor c^2/4\rfloor$。
 
 所以"**固定 $c$ 可判**"照旧；只是常数随 $c$ 变大。
 

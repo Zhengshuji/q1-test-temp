@@ -30,14 +30,16 @@ $H$、$H_A$ 的条目同理。所有"高度"都是 $\mathrm{poly}(n,\tau)$——
 $$N_{\rm charts}\le 3\cdot 2\cdot\Bigl(\binom{k_{\mathbb R}}{2}+\#\{\text{共轭对}\}\Bigr)\le 3k^2$$
 张总图卡（每个底点 × 3 个 $\Phi$-类 × $\mathbb P^1$ 的 2 张卡；$\Phi=\pm$ 的类只需 1 张）。
 
-**引理 2（每张卡的变量数与次数）.** 每张图卡恰有 **1** 个自由变量 $s$（$\mathbb P^1$ 的坐标）；
-清分母后，$\lambda H-H_A$ 的条目是 $\mathbb{Q}[s,\lambda]$ 中
-$$\deg_s\le 1,\qquad \deg_\lambda\le 1$$
-的多项式：$H$ 的 $W$ 行**全为零**（与 $s$ 无关），$H_A$ 的 $W$ 行是
-$\varphi_{w_0}+s\varphi_{w_1}$（对 $s$ 线性），$D$ 部分与 $s$ 无关。
-故 $\omega$ 阶子式满足
+**引理 2（每张卡的变量数与次数）.** 每张图卡恰有 **1** 个自由变量 $s$，并且**参数化的是像直线**
+$\Phi(s)=\operatorname{span}(\phi_0+s\phi_1)$（不是任意的 $W$ 提升）。此时 $\Phi(s)$ 只贡献**一行**，
+且该行对 $s$ 仿射线性；$D^{\perp_{K_0}}$ 的行与 $s$ 无关。于是 $\lambda H-H_A$ 的每个
+$\omega$ 阶子式对**行**多线性、而只有一行随 $s$ 变，故
 $$\deg_\lambda\le\omega\le k,\qquad \deg_s\le 1,$$
 高度 $\mathrm{poly}(n,\tau)$。
+
+**专家 109 号 §5.1 的限定**：$\deg_s\le1$ 是**像约化定理给的**性质（只有一行变），
+**不是**原 Grassmannian 纤维的通用性质——若直接参数化 $W$，可能多行同时随 $s$ 变，次数界不成立。
+论文必须写明这一点。
 
 *核对*（`c409`，$n=8,k=4$ 的一个具体图卡，$T_D$ 维 3）：
 $H$ 与 $s$ 无关 ✓、$\max\deg_s H_A=1$ ✓；
