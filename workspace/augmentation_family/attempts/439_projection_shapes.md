@@ -24,7 +24,11 @@ $$\mathcal T_W=\{(x,Bx):x\in W,\ Bx\in W\},\qquad
 $$\boxed{\pi_1(\mathcal T_W)=W\iff BW\subseteq W\iff W\ \text{是 }B\text{-不变的}}$$
 （$\pi_2$ 同理，$B$ 可逆时等价于同一条件）。
 
-## 做法与结果
+## 做法
+
+把 $\pi_1(\mathcal T_W)$ 用 $\mathcal S$ 的显式形式算出，并在移位族与图族上分别定出该条件的类型。
+
+## 进展
 
 | 族 | $\mathcal T_W$ | $\pi_1=\pi_2=W$ 等价于 | 类型 |
 |---|---|---|---|
