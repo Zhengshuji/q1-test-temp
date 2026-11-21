@@ -16,7 +16,11 @@ $$\mathcal T_W=\{0\}\oplus W\ \Longrightarrow\ E_\lambda(\mathcal T_W)=W\ \foral
 于是 $H$ 的第一分量全零 ⟹ $\operatorname{rank}H=0<\omega$ ⟹ **不可行**。
 所以 $(E)$ 能"全靠第二分量"成立，与秩补全**独立**。
 
-## 做法与结果（他给的正确命题）
+## 做法
+
+复核他给的反例与命题证明。
+
+## 进展
 
 > **命题（固定纤维，$m\ge D_W=\dim\mathcal T_W$）.** 层 $\omega$ 在 $W$ 的纤维上可行 $\iff$
 > $$\textbf{(R)}\ \operatorname{span}\bigl(\{h_i^0\}\cup\pi_1(\mathcal T_W)\bigr)=W,
