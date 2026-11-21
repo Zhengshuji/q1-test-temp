@@ -5,6 +5,15 @@
 
 ## 当前对外文档
 
+- **[107_c_ge_2_roadmap.md](107_c_ge_2_roadmap.md)** —— **待回复**（层程序：从 $c=1$ 进入 $c\ge2$）。
+  Part II 记录三件事：**(1)** 三个量在 $c=1$ 时重合、一般不等（$\omega=\rank H=\rho$；
+  $c_{\rm new}=k-\rho$；$c_{\rm old}=q-\rho$；$\dim(V\cap K_0)$ 是第三个量，附精确表）；
+  **(2)** $c\ge2$ 的方向定理（$M(\ker H)\subseteq\ker H$）**需要维度假设**，否则有精确反例；
+  **(3)** 项目已有的 $c>1$ 材料（$\mathcal D_s$ 退化轨迹、受限 pair 的 Kronecker 型、固定 $(\mathcal U,\mathcal H)$ 判据）。
+  Part III 六问：层号该用哪个定义、方向定理是否是正确入口、$c=2$ 的底（$M$-不变的 2-子空间簇）是否正确、
+  纤维是否仍是 Grassmann 丛、$\mathcal D_s$ 的分量/次数是否已知（以及 $c\ge2$ 的复杂度）、
+  并请专家**核对 $c\ge2$ 的内容**是否有错。
+
 - ~~106_paper_structure.md~~ —— **已归档**（超平面线；见 archive/）。
   **论文框架提案的结论**：框架通过（"ready to guide a full manuscript"）；**结构在前**；
   四条贡献；**三条主张必须分清**（整层精确判定 / 几何单谱多项式 / 反例只否定某约化）；

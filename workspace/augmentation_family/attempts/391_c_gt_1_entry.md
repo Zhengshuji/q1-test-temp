@@ -40,19 +40,38 @@ $K_0=\operatorname{span}\{e_5,\dots,e_8\}$、$k=4$、$n=8$。构造：取 $D\le 
 2. 由此 **论文的 (S2)（$\dim(V\cap K_0)=k-1$）也不是自动的**：它是**额外假设**，不是 $(5a)$ 的推论。
    $c=1$ 的实例里（$q=k$、$V=D_v\oplus$ 一条自由行）它恰好成立，所以早期没有暴露。
 
-### 1.6 两套语言的对齐表（步骤 2）
+### 1.6 两套语言的对齐表（步骤 2，已用 `c392` 精确核对修正）
+
+**先记三个不同的量**（$q$ = 行数、$k=\dim K_0$、$\rho=\dim\pi_{K_0}(V)$）：
+
+$$\boxed{\ \rho=\rank(LN),\qquad c_{\rm new}:=k-\rho=\dim(K_0\cap V^\perp),\qquad
+c_{\rm old}:=q-\rho=\dim(V\cap K_0^\perp).\ }$$
+
+`c392` 的精确表（4242，$n=8,k=4$）：
+
+| $q$ | $\rank H$ | $c_{\rm new}=k-\rho$ | $\rho$ | $c_{\rm old}=q-\rho$ | $\dim(V\cap K_0)$ |
+|---|---|---|---|---|---|
+| 3 | 3 | 1 | 3 | 0 | 0 |
+| 4 | 3 | 1 | 3 | 1 | 0 |
+| 5 | 4 | 0 | 4 | 1 | **2** |
+| 6 | 4 | 0 | 4 | 2 | 2 |
+
+要点：
+- **$\rho=\rank H$ 恒成立**（压缩后的秩 = 投影维数），所以"$\omega:=\rank H$"就是旧框架的 $\rho$；
+- $c_{\rm new}$ 与 $c_{\rm old}$ **相差 $q-k$**，只在 $q=k$ 时相等 —— $c=1$ 的论文正好是 $q=k$，所以没暴露；
+- $\dim(V\cap K_0)$ 是**第三个**量（表里 $q=5$ 那行给出 2，既不等于 $c_{\rm new}=0$ 也不等于 $c_{\rm old}=1$）。
 
 | 旧框架（环境语言） | 新框架（压缩语言） | 关系 |
 |---|---|---|
-| $\mathcal J=\ker[C;CA]$ | $K_0$ | 同一个空间 |
-| $\mathcal V=\operatorname{row}\mathcal L$ | $V$ | 同一个空间 |
-| $c=\dim(\mathcal V\cap\mathcal J)$ | $c=\dim\ker H=\dim(K_0\cap V^\perp)$ | **同一个量**（见 §2 的核对）|
-| $\rho=\dim\pi(\mathcal V)$ | $\rho=\rank[C;CA]=n-k$（层的"环境"侧） | 不同记号，注意别混 |
-| $q=\rho+c$ | $q=\rank H+c$? —— **待定**：新框架里 $q$ 是行数、$\rank H=k-c$ | 需要一行算式对齐 |
-| $\mathcal D_s=\{V:\dim(V+AV)\le s\}$（degeneracy locus） | $\{D:\dim(D+AD)\le s\}$，$D=\ker H$ | 同一分层，$s$ 从 $c$ 到 $\min(2c,k)$ |
-| 最低层 $\dim(V+AV)=c\iff AV\subseteq V$ | $D$ 是 $A$-不变（强于 $M$-不变：还要 $A_{21}D=0$） | 新框架更细：$M$-不变即可 |
-| $W_0=\beta(\mathcal H)$、$\tau$、$Q_{\mathcal V}(\lambda)$ | $H$、$H_A$、$\lambda H-H_A$ | 同一铅笔的不同参数化 |
-| 固定 $(\mathcal U,\mathcal H)$ 判据（§29）：容器唯一 $\iff\dim\beta(\mathcal H)=\rho-1$ | 纤维非空 $\iff\delta\le s\le r(v)$（$c=1$） | 旧判据的"容器唯一"= 新的"纤维是单点" |
+| $\mathcal J=\operatorname{row}[C;CA]$ | $K_0^\perp$（即 $K_0=\mathcal J^\perp$） | 互为对偶 |
+| $\mathcal V=\operatorname{row}\mathcal L$ | $V$ | 同一空间 |
+| $\rho=\dim\pi(\mathcal V)$ | $\rank H=\dim(LK_0)=\dim\pi_{K_0}(V)$ | **同一个量** |
+| $c=\dim(\mathcal V\cap\mathcal J)$ | $c_{\rm old}=q-\rho=\dim(V\cap K_0^\perp)$ | **同一个量** |
+| $q=\rho+c$ | $q=\rho+c_{\rm old}$ | 同一恒等式 |
+| — | $c_{\rm new}=k-\omega=\dim(K_0\cap V^\perp)$ | 新框架独有；$q=k$ 时 $=c_{\rm old}$ |
+| $\mathcal D_s=\{V:\dim(V+AV)\le s\}$ | $\{D:\dim(D+AD)\le s\}$，$D=\ker H$ | 同一分层（$s$ 从 $c$ 到 $\min(2c,k)$）|
+| 最低层 $\iff AV\subseteq V$（$A$-不变） | $M$-不变（**更细**：不要求 $A_{21}D=0$） | 新框架更强 |
+| 固定 $(\mathcal U,\mathcal H)$："容器唯一 $\iff\dim\beta(\mathcal H)=\rho-1$" | $c=1$ 的"纤维是单点" | 同一件事 |
 
 ### 1.7 $c=2$ 的参数化（步骤 3，草案）
 
