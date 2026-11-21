@@ -21,6 +21,49 @@ $\ker H$ 是**一条直线**。$c\ge2$ 时 $\ker H$ 是 $c$ 维，直觉上的�
 
 ## 进展
 
+### 1.5 修正后的 c=2 精确核查（`c391` v2，已跑）
+
+实例：4242 的 $A$、$K_0$ 块换成 $\operatorname{diag}(1,1,2,3)$，故 $M=\operatorname{diag}(1,1,2,3)$、
+$K_0=\operatorname{span}\{e_5,\dots,e_8\}$、$k=4$、$n=8$。构造：取 $D\le K_0$，令 $U=D+AD$、$V=U^\perp$（行空间）。
+
+| $D$ | $\dim D$ | $\dim U$ | $\dim V(=q)$ | $c=\dim(K_0\cap V^\perp)$ | $\dim(V\cap K_0)$ | $k-c$ | (5a) | $M(D)\subseteq D$ |
+|---|---|---|---|---|---|---|---|---|
+| $\operatorname{span}\{e_1,e_2\}$（不变，$\mu=1$） | 2 | 3 | 5 | **2** | 2 | 2 ✓ | ✓ | **✓** |
+| $\operatorname{span}\{e_1,e_4\}$（不变，$\mu=1,3$） | 2 | 3 | 5 | **2** | 2 | 2 ✓ | ✓ | **✓** |
+| $\operatorname{span}\{e_1,e_1+e_3\}$（其实是 $\operatorname{span}\{e_1,e_3\}$，仍不变） | 2 | 4 | 4 | 2 | 2 | 2 ✓ | ✓ | ✓ |
+| $\operatorname{span}\{e_1+e_2,e_3+e_4\}$（**非**不变） | 2 | 3 | 5 | 2 | **1** | 2 ✗ | ✓ | **✗** |
+
+**两条结论**：
+
+1. **横截前提不是自动的**：最后一行 (5a) 成立、$c=2$，但 $\dim(V\cap K_0)=1\ne k-c=2$。
+   此时 $\ker H=D$ 而 $M(D)\not\subseteq D$ —— 所以"$M(\ker H)\subseteq\ker H$"**离开横截前提是假的**。
+2. 由此 **论文的 (S2)（$\dim(V\cap K_0)=k-1$）也不是自动的**：它是**额外假设**，不是 $(5a)$ 的推论。
+   $c=1$ 的实例里（$q=k$、$V=D_v\oplus$ 一条自由行）它恰好成立，所以早期没有暴露。
+
+### 1.6 两套语言的对齐表（步骤 2）
+
+| 旧框架（环境语言） | 新框架（压缩语言） | 关系 |
+|---|---|---|
+| $\mathcal J=\ker[C;CA]$ | $K_0$ | 同一个空间 |
+| $\mathcal V=\operatorname{row}\mathcal L$ | $V$ | 同一个空间 |
+| $c=\dim(\mathcal V\cap\mathcal J)$ | $c=\dim\ker H=\dim(K_0\cap V^\perp)$ | **同一个量**（见 §2 的核对）|
+| $\rho=\dim\pi(\mathcal V)$ | $\rho=\rank[C;CA]=n-k$（层的"环境"侧） | 不同记号，注意别混 |
+| $q=\rho+c$ | $q=\rank H+c$? —— **待定**：新框架里 $q$ 是行数、$\rank H=k-c$ | 需要一行算式对齐 |
+| $\mathcal D_s=\{V:\dim(V+AV)\le s\}$（degeneracy locus） | $\{D:\dim(D+AD)\le s\}$，$D=\ker H$ | 同一分层，$s$ 从 $c$ 到 $\min(2c,k)$ |
+| 最低层 $\dim(V+AV)=c\iff AV\subseteq V$ | $D$ 是 $A$-不变（强于 $M$-不变：还要 $A_{21}D=0$） | 新框架更细：$M$-不变即可 |
+| $W_0=\beta(\mathcal H)$、$\tau$、$Q_{\mathcal V}(\lambda)$ | $H$、$H_A$、$\lambda H-H_A$ | 同一铅笔的不同参数化 |
+| 固定 $(\mathcal U,\mathcal H)$ 判据（§29）：容器唯一 $\iff\dim\beta(\mathcal H)=\rho-1$ | 纤维非空 $\iff\delta\le s\le r(v)$（$c=1$） | 旧判据的"容器唯一"= 新的"纤维是单点" |
+
+### 1.7 $c=2$ 的参数化（步骤 3，草案）
+
+- **底**：$\{D\in\operatorname{Gr}(2,K_0): M(D)\subseteq D\}$（$M$-不变的 2-子空间簇；$c=1$ 时就是论文的
+  "有限个 $\mathbb P(E_\mu)$ 的并"，因为不变直线 = 特征向量）；
+- **分层**：按 $\dim(D+AD)\in\{2,3,4\}$ 分三层（旧框架的 $\mathcal D_s$）；
+- **纤维**：$V$ 满足 $V_0+D\subseteq$…、$V\subseteq(D+AD)^\perp$、$\dim V=q$ ⟹ 是
+  $\operatorname{Gr}(q-\cdot,\ (D+AD)^\perp/(\ldots))$；维数与 $c=1$ 的 $(s-\delta)(r-s)$ 同型但多一个"$D$ 变化"的底维；
+- **横截条件**必须**显式作为图卡条件**（否则定理不成立），即要求
+  $\dim(V\cap K_0)=k-2$，等价于某个秩条件，可在图卡上用"某子式非零"实现。
+
 ### 1. 项目已有的 $c>1$ 工作（**相当多**）
 
 | 位置 | 内容 |
@@ -84,8 +127,9 @@ $$\dim(K_0\cap V^\perp)=k-\rank H,\qquad \dim(V\cap K_0)=q+k-\rank[V;K_0].$$
 
 ## 放弃原因
 
-- 本轮的 c=2 数值核查（`c391`）用错了对象（把 $V$ 与其正交补混了），结论作废，待用正确构造重跑；
-- 没有把环境语言与压缩语言的对齐表做完。
+- 对齐表只做了第一版（§1.6），`q` 与 `ρ` 那一行还没对齐；
+- $c=2$ 的参数化只写了草案，没有证明纤维维数与横截条件的可实现性；
+- 横截前提的必要性只在 4 个例子上核对，没有一般论证。
 
 ## 残留价值
 

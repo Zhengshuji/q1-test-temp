@@ -1,20 +1,25 @@
-"""c391 — c>=2 的方向定理：ker H 必须是压缩 M 的不变子空间（精确核查）。
+"""c391 — c>=2 的方向定理：ker H 必须是压缩 M 的不变子空间（精确核查，v2）。
 
-构造：A,C 取自 4242（n=8, p=2, k=4, rho=4）。对给定的 c 维子空间 D <= K0：
-  U = D + A D,  V = U^perp（若 dim V = q）,  检查
-    (i) (5a): 每行 x in V 使 x^T A v = 0 对所有 v in ker H 成立；
-    (ii) ker H = K0 ∩ V^perp 的维数是否恰为 c；
-    (iii) M(D) ⊆ D ?
-预期：当 D 是 M-不变的、(ii) 取等号时 (iii) 成立；当 D 不不变时，
-ker H 严格大于 D（即该设计落在**更高**的层），从而 c=2 的型不可能由非不变 D 实现。
+构造（这台机器上 n=8, p=2, k=4, M = diag(1,1,2,3)，实例同 c357 的反例）：
+  取 D <= K0（dim c = 2），令 U = D + A D，V = U^perp（行空间）。
+  这是"把 D 当核方向"的**自然设计**：V 的行消去 D 与 A D，故 (5a) 自动成立。
+
+  量：
+    c      = dim(K0 ∩ V^⊥) = dim(K0 ∩ U)          （核方向维数）
+    ω      = rank(LN) = k - c
+    tr     = dim(V ∩ K0)                           （横截前提：应为 k - c）
+    (5a)   : V ⟂ A D
+    inv    : M(D) ⊆ D
+
+  预期：
+    * D 是 M-不变  ⟹ c = dim D, tr = k-c, inv ✓；
+    * D 不是 M-不变 ⟹ c = dim(K0 ∩ U) > dim D（设计落到**更高**的层），inv ✗。
 """
 
 from __future__ import annotations
 
-import itertools
 import os
 import sys
-from fractions import Fraction as F
 
 import sympy as sp
 
@@ -26,71 +31,69 @@ import c335_lambda_movement as m  # noqa: E402
 import c352_number_field_decider as d  # noqa: E402
 
 
-def setup():
+def instance():
     A, C = d.build_instance(4242)
     A = sp.Matrix(A)
+    B = sp.diag(1, 1, 2, 3)
+    for i in range(4):
+        for j in range(4):
+            A[4 + i, 4 + j] = B[i, j]
     W = sp.Matrix.vstack(C, C * A)
     N = m.ker_basis(W)
     k = N.cols
-    G = N.T * N
-    M = sp.Matrix(G.inv() * (N.T * A * N))
-    M = sp.simplify(M)
-    return A, C, N, M, k
-
-
-def analyse(A, N, M, k, D_K):
-    """D_K: 列向量列表（K 坐标）。返回 (dim kerH, invariant?, notes)。"""
     n = A.rows
-    D = sp.Matrix.hstack(*D_K)
-    c = D.cols
-    AD = A * (N * D)
-    U = sp.Matrix.hstack(N * D, AD)
-    dimU = U.rank()
-    # V = U^perp（环境空间）
-    V = U.T.nullspace()          # 返回列向量（长度 n）
-    dimV = len(V)
-    Vm = sp.Matrix.hstack(*V) if V else sp.zeros(n, 0)
-    # ker H = K0 ∩ V^perp（K 坐标：系 c 使 Vm^T N c = 0）
     G = N.T * N
-    Sys = (Vm.T * N) if dimV else sp.zeros(0, k)
-    kerK = Sys.nullspace() if dimV else [sp.eye(k).col(i) for i in range(k)]
-    dimKer = len(kerK)
-    # (5a): V 的行是否消去 A v（v in ker H）—— 即 Vm^T A N kerK == 0
-    if dimV and dimKer:
-        M5a = Vm.T * A * N * sp.Matrix.hstack(*kerK)
-        ok5a = M5a.is_zero_matrix
-    else:
-        ok5a = True
-    # 不变性：M D 的每列是否落在 span(D)
+    M = sp.simplify(sp.Matrix(G.inv() * (N.T * A * N)))
+    return A, C, N, M, k, n
+
+
+def analyse(A, N, M, k, n, D_K):
+    """D_K: K 坐标的列向量列表。"""
+    D = sp.Matrix.hstack(*D_K)
+    c0 = D.cols
+    ND = N * D
+    AD = A * ND
+    U = sp.Matrix.hstack(ND, AD)
+    dimU = U.rank()
+    # V = U^perp
+    V = U.T.nullspace()
+    Vm = sp.Matrix.hstack(*V) if V else sp.zeros(n, 0)
+    dimV = Vm.cols
+    # c = dim(K0 ∩ U) = k - rank(V^T N) （因为 K0 ∩ U 与 V 相互正交补）
+    c = k - (Vm.T * N).rank() if dimV else k
+    omega = k - c
+    # tr = dim(V ∩ K0) = dim V + k - rank[V; N^T]
+    tr = dimV + k - sp.Matrix.vstack(Vm.T, N.T).rank()
+    # (5a)：V ⟂ A D
+    ok5a = (Vm.T * AD).is_zero_matrix if dimV else True
+    # 不变性：M(D) ⊆ D
     MD = M * D
-    inv = True
-    for j in range(c):
-        col = MD.col(j)
-        if sp.Matrix.hstack(D, col).rank() > c:
-            inv = False
-    return dimU, dimV, dimKer, ok5a, inv
+    inv = sp.Matrix.hstack(D, MD).rank() == c0
+    return dict(c0=c0, dimU=dimU, dimV=dimV, c=c, omega=omega, tr=tr, ok5a=ok5a, inv=inv)
+
+
+def show(tag, res, k):
+    print(f"{tag}")
+    print(f"   dim D = {res['c0']}, dim U = {res['dimU']}, dim V = {res['dimV']}")
+    print(f"   c = {res['c']}, omega = {res['omega']}, dim(V∩K0) = {res['tr']} (k-c = {k-res['c']})")
+    print(f"   (5a) = {res['ok5a']}, M(D) ⊆ D = {res['inv']}")
 
 
 def main() -> None:
-    A, C, N, M, k = setup()
-    print("n =", A.rows, " k =", k, " M =", M.tolist())
-    # 特征结构：M = diag(1,1,2,3) 时 M 的 2 维不变子空间很多
+    A, C, N, M, k, n = instance()
+    print(f"n = {n}, k = {k}, M = {M.tolist()}")
     print()
-    print("=== 情形 1：D = span{e1, e2}（M-不变，特征值 1 的特征空间）===")
-    D1 = [sp.eye(k).col(0), sp.eye(k).col(1)]
-    print("  dimU, dimV, dimKerH, (5a), M(D)<=D:", analyse(A, N, M, k, D1))
-    print()
-    print("=== 情形 2：D = span{e1, e3}（M-不变：对角块）===")
-    D2 = [sp.eye(k).col(0), sp.eye(k).col(2)]
-    print("  dimU, dimV, dimKerH, (5a), M(D)<=D:", analyse(A, N, M, k, D2))
-    print()
-    print("=== 情形 3：D = span{e1, e1+e3}（非 M-不变）===")
-    D3 = [sp.eye(k).col(0), sp.eye(k).col(0) + sp.eye(k).col(2)]
-    print("  dimU, dimV, dimKerH, (5a), M(D)<=D:", analyse(A, N, M, k, D3))
-    print()
-    print("=== 情形 4：D = span{e1, e4}（不变：特征值 1 与 3）===")
-    D4 = [sp.eye(k).col(0), sp.eye(k).col(3)]
-    print("  dimU, dimV, dimKerH, (5a), M(D)<=D:", analyse(A, N, M, k, D4))
+    I = sp.eye(k)
+    cases = [
+        ("D = span{e1,e2}（M-不变：μ=1 的特征空间）", [I.col(0), I.col(1)]),
+        ("D = span{e1,e4}（M-不变：μ=1 与 μ=3）", [I.col(0), I.col(3)]),
+        ("D = span{e1,e1+e3}（非 M-不变）", [I.col(0), I.col(0) + I.col(2)]),
+        ("D = span{e1+e2, e3+e4}（非 M-不变）", [I.col(0) + I.col(1), I.col(2) + I.col(3)]),
+    ]
+    for tag, DK in cases:
+        res = analyse(A, N, M, k, n, DK)
+        show(tag, res, k)
+        print()
 
 
 if __name__ == "__main__":
