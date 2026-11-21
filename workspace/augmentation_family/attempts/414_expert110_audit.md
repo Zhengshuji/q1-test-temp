@@ -1,7 +1,7 @@
 # 414 专家 110 号审计：三值→**二值**（可证）；A.2 的谱分支补全；A.1 约定修正；成果固定
 
 > 送审件 [110](../../for_expert/archive/110_program_record.md)，答复
-> [110-reply](../../for_expert/archive/110_program_record-reply.md)。
+> 110-reply（尚未归档）。
 > 总评："实质进展；$c=2$ 的 image-space reduction 比单纯推广 $c=1$ 更有长期价值"；
 > 但**不宜立即宣称 $c=2$ 的多项式时间精确判定**，需先关掉若干证明缺口。
 
