@@ -15,7 +15,11 @@ $$\boxed{\operatorname{rank}M(q)=2\quad\text{对一切 }q\ne0}$$
 
 ——**秩不分层**（除非 $N$ 或 $AN$ 退化）✓。
 
-## 做法与结果
+## 做法
+
+在随机实例上网格枚举 q，记录每个可行点的 rank M(q) 与 dim T_U，看是否集中在低秩层。
+
+## 进展
 
 5 个随机实例（$n=5$、$p=1$、$k=3$、$\omega=2$），网格枚举 $q\in\{-1,0,1\}^3$，
 记录每个**可行**点的 $(\operatorname{rank}M(q),\dim\mathcal T_U)$。
