@@ -4,6 +4,12 @@
 > [412_rowspace_identity_proof](412_rowspace_identity_proof.md)（专家 109 号 Priority 1 的收尾），
 > 判断它对硬度线的影响。
 
+## 做法
+
+读 412 的定理证明，逐条对照我这条线的 450/451/454。
+
+## 进展
+
 ## 他们的改进
 
 在不依赖任何具体实例的情况下证明（$K_0$-split 设计）：
