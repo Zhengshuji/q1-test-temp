@@ -5,7 +5,7 @@
 
 ## 当前对外文档
 
-- **[107_c_ge_2_roadmap.md](107_c_ge_2_roadmap.md)** —— **待回复**（层程序：从 $c=1$ 进入 $c\ge2$）。
+- **[107_c_ge_2_roadmap.md](archive/107_c_ge_2_roadmap.md)** —— **待回复**（层程序：从 $c=1$ 进入 $c\ge2$）。
   Part II 记录三件事：**(1)** 三个量在 $c=1$ 时重合、一般不等（$\omega=\rank H=\rho$；
   $c_{\rm new}=k-\rho$；$c_{\rm old}=q-\rho$；$\dim(V\cap K_0)$ 是第三个量，附精确表）；
   **(2)** $c\ge2$ 的方向定理（$M(\ker H)\subseteq\ker H$）**需要维度假设**，否则有精确反例；
