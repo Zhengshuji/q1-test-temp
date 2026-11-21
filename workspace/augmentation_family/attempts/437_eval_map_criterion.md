@@ -33,7 +33,11 @@ $$M(\lambda)=\bigl(\lambda x_j-y_j\bigr)_{j},$$
 $$\mathcal T_W\cap\Gamma_\lambda\ \cong\ \bigl\{r:\ rN\in W,\ r(\lambda I-A)N=0\bigr\},$$
 即**$(\lambda I-A)N$ 的左零空间与 $W$ 的原像之交**。
 
-## 做法与结果
+## 做法
+
+取 $\mathcal T_W$ 的基、构造 $M(\lambda)$、算 $\omega$-子式的 $\gcd$（[c383](../../../tools/verification/c383_eval_map.py)）。
+
+## 进展
 
 [c383](../../../tools/verification/c383_eval_map.py)：
 
