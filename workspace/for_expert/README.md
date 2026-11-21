@@ -16,7 +16,7 @@
   **7)** 一般 $c$ 的三个结构问题（Q-A 分量数、Q-B 消 $\Phi$、Q-C 对偶换层号）。
   Part III 六条更正；Part IV 四问。
 
-- **[107_layer_decision.md](107_layer_decision.md)** —— **待回复**（硬度线）。
+- ~~107_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/449](../augmentation_family/attempts/449_expert107_audit.md)。
   层判定的**更正后**图景：中间层可行 $\iff$ $E_\lambda(\mathcal T_W)=W$ 对一切 $\lambda$（且 $m\ge\dim\mathcal T_W$），
   判据是**子式 $\gcd$**（可算）；附**解析反例**说明"$\dim=2\omega$"这类简化不成立；
   顶层与 $\omega=0$ 的判据；五条更正记录。五问。
