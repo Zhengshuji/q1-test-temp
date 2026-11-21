@@ -19,7 +19,11 @@ $$P(\lambda)=\begin{pmatrix}\lambda X\\-Y\end{pmatrix},\qquad X,Y\ \text{可逆}
 $$\boxed{\operatorname{rank}P(\lambda)=\omega\quad\text{对一切 }\lambda}$$
 （$\lambda\ne0$ 时上半块满秩；$\lambda=0$ 时下半块满秩）。**自由行数 $m=2\omega$。**
 
-## 做法与结果
+## 做法
+
+在缩放移位族上取 $\mathcal T_W$ 的基、按上述构造选 $2\omega$ 个可用对，精确算 $\omega$-子式的 $\gcd$（[c384](../../../tools/verification/c384_sufficiency.py)）。
+
+## 进展
 
 [c384](../../../tools/verification/c384_sufficiency.py)：缩放移位族
 $$A:\ e_i\mapsto e_{i+k},\quad C=(e_{2k+1};\dots;e_{3k})$$
