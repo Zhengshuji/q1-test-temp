@@ -951,7 +951,12 @@
 
 - `finrank_Dv` —— $\operatorname{finrank}D_v+1=\operatorname{finrank}K$（即命题里的 $k-1$）。**出处**：论文 Lemma 2。**意义**：纤维的公共核是 $K$ 的超平面；这条给后面"纤维 $=\operatorname{Gr}(s-\delta,\cdot)$ 的维数 $(s-\delta)(r-s)$"提供了 $k-1$ 这一步。
 
-### HyperplaneC2.lean —— $c=2$ 层的 $K$-split 纤维（卷宗 393 命题 2）
+### HyperplaneC2.lean —— $c=2$ 层的 $K$-split 纤维（卷宗 393 命题 2）**（在 MyProof，不在 Q1Paper）**
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/HyperplaneC2.lean`，`namespace Q1PaperC2`。
+> **不放进 Q1Paper**（论文树）的原因：这些内容**尚未固定**（2026-11-21 用户指示）；等 $c=2$ 定稿再迁移。
+> **构建方式**：`cd ~/WorkSpace/lean4/MyProof && lake env lean MyProof/HyperplaneC2.lean`（exit=0）；
+> 未接入 MyProof 的聚合图（`MyProof.lean` 由脚本生成，未固定前不入图）。
 
 - `sup_inf_eq_left_of_le_orthogonal` —— 设 $D\le K$、$W\le K^\perp$，则 $((K\sqcap D^\perp)\sqcup W)\sqcap K=K\sqcap D^\perp$。
   **出处**：[attempts/393](../../workspace/augmentation_family/attempts/393_c2_fibre_and_base.md) 命题 2(i)（$V\cap K=D^{\perp_K}$）。
@@ -963,4 +968,4 @@
 - `finrank_sup_of_disjoint_of_le_orthogonal` —— $\dim V=\dim(K\sqcap D^\perp)+\dim W$，即层记帐 $q=(k-c)+t$。
   **出处**：卷宗 393 命题 2 的维数部分；**意义**：$c=\dim D$、$t=\dim W$ 与 $q$ 的关系式。
 
-- 说明：三条在 `~/WorkSpace/lean4/Q1Paper` 构建通过 `Audit.lean` 的 `#print axioms`（只有 `propext`、`Classical.choice`、`Quot.sound`）；镜像在 artifact 仓库。
+- 说明：三条的 `#print axioms` 只含 `propext`、`Classical.choice`、`Quot.sound`。

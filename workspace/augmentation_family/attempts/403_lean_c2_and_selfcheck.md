@@ -1,4 +1,4 @@
-# 403 $c=2$ 的 Lean 核验：$K$-split 纤维的三条引理；以及一轮过程自查
+﻿# 403 $c=2$ 的 Lean 核验：$K$-split 纤维的三条引理；以及一轮过程自查
 
 > 承接 393–402。用户要求：能 Lean 的验证一下、查过程有无问题、无问题则送专家审。
 
@@ -32,10 +32,21 @@ $c=2$ 的结果按可形式化程度分三类：
 
 ## 进展
 
-- `bash scripts/check.sh`（整图 `lake build` + 公理审计）**exit=0**；
-- 三条声明的公理均只有 `propext`、`Classical.choice`、`Quot.sound`；
-- 同步到 artifact 仓库（逐字节一致，哈希核对过），提交并推送（`e7ad550..e52add1`）；
-- `tools/lean/STATEMENT_MAP.md` 已登记（含出处与意义）。
+- **位置更正（用户指示）**：这三条**不进 Q1Paper**（论文树）——内容尚未固定。
+  已移到 **`~/WorkSpace/lean4/MyProof/MyProof/HyperplaneC2.lean`**，`namespace Q1PaperC2`，
+  用 `lake build MyProof.HyperplaneC2` 与 `lake env lean MyProof/HyperplaneC2.lean` 两种方式各编译一次（**都是 exit=0**）；未接入 MyProof 的聚合图
+  （`MyProof.lean` 由脚本生成，未固定前不入图）。
+- Q1Paper 侧已回退：删 `Q1Paper/HyperplaneC2.lean`、还原 `Q1Paper.lean` 与 `Audit.lean`；
+  `lake build Q1Paper` 重新为 **exit=0（9090 jobs）**；artifact 仓库用 `git revert` 撤掉
+  （推送 `e52add1..ac7b139`），`git diff e7ad550` 为空。
+- 三条声明的 `#print axioms` 只含 `propext`、`Classical.choice`、`Quot.sound`（在 MyProof 侧逐条打印）；
+- `tools/lean/STATEMENT_MAP.md` 已改登记为 MyProof 位置与命名空间。
+
+### 一处需要记的坑
+
+`ᗮ` 记号只在其 import 链里可见：单引 `Mathlib.Analysis.InnerProductSpace.Basic` 会报
+"expected token"（解析不了 `Kᗮ`）；引 `Q1Paper.HyperplaneFibre` 或直接 `import Mathlib` 才行。
+MyProof 侧用的是 `import Mathlib` + `import MyProof.Prelude`，可用。
 
 ### 过程自查（发现的问题）
 
