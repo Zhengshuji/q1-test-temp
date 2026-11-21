@@ -22,7 +22,7 @@ $\mathcal T_W\subseteq W\oplus W$ ⟹ $\dim\le2\omega$，等号 $\iff\mathcal T_
 | $\dim\mathcal T_W$ vs $2\omega$ | $(F)$ | 例数 | 来源 |
 |---|---|---|---|
 | $\dim=2\omega$ | **是** | 1 | [443](443_gray_band_has_feasible.md)（$\omega=1$、$\dim=4$） |
-| $\dim<2\omega$ | **否** | 20 | [387](387_multi_active_found.md)/[446](446_bug_located.md) 的 10 + 本轮 10 |
+| $\dim<2\omega$ | **否** | 20 | [387](425_multi_active_found.md)/[446](446_bug_located.md) 的 10 + 本轮 10 |
 
 **21/21 一致** ✓。
 
