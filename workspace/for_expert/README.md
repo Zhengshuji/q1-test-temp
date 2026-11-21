@@ -13,7 +13,7 @@
   **Part III 是一张 12 条的更正账**（每条旧说法 → 现状 → 替代），**Part IV 是 109 之后新增的两项**：
   **A.1** 行空间恒等式的一般证明、**A.2** 精确算术与位复杂度；四问针对这两项。
 
-- **[108_middle_layer_decision.md](108_middle_layer_decision.md)** —— **待回复**（硬度线）。
+- ~~108_middle_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/463](../augmentation_family/attempts/463_expert108_audit.md)。
   中间层：$(E)$ 化简为 $\pi_2(\mathcal T_W)=W$（无需 $\gcd$）；判据 = $(R)\wedge(E)$（两个子空间等式，含 $m\ge\dim\mathcal T_W$）；
   可行集是**构造性集**（故"测泛型点"不是判定）；正确设备是超平面层论文的"**每卡一次计算**"（Bézout 特化）；
   实测 4/4：每卡一个泛型点 = 穷尽枚举。附五条**更正记录**与五问（Claim 8 对任意 $\omega$ 是否成立、
