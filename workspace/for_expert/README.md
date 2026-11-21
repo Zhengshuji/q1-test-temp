@@ -4,6 +4,12 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
+- **[108_middle_layer_decision.md](108_middle_layer_decision.md)** —— **待回复**（硬度线）。
+  中间层：$(E)$ 化简为 $\pi_2(\mathcal T_W)=W$（无需 $\gcd$）；判据 = $(R)\wedge(E)$（两个子空间等式，含 $m\ge\dim\mathcal T_W$）；
+  可行集是**构造性集**（故"测泛型点"不是判定）；正确设备是超平面层论文的"**每卡一次计算**"（Bézout 特化）；
+  实测 4/4：每卡一个泛型点 = 穷尽枚举。附五条**更正记录**与五问（Claim 8 对任意 $\omega$ 是否成立、
+  II.3 的复杂度、该嵌入哪个 $\exists\mathbb R$-难问题、是否有结构理由使判定 $\in\mathrm P$、决定性陈述该是什么）。
+
 
 - ~~109_c2_package.md~~ —— **已归档**（见 archive/，含回复）。裁决："real advance over 108"；
   **$W\mapsto\Phi(W)$ 的像约化是"strongest new result"，应作为项目中心**。**两处必修**：
