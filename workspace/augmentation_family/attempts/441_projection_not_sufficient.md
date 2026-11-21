@@ -19,7 +19,11 @@ $$\boxed{(x_i,0)\in\mathcal T_W\quad\text{与}\quad(0,y_j)\in\mathcal T_W}$$
 但 $\pi_1(\mathcal T_W)=W$ 只保证"每个 $x$ 配**某个** $y$"，**不保证** $y=0$ ✗。
 所以投影条件比构造所需**弱**。
 
-## 做法与结果
+## 做法
+
+在随机实例上，对每个相容 $W$ 同时算「投影条件」与「精确 $\tau$-符号 $\gcd$」，逐个比较。
+
+## 进展
 
 [c385](../../../tools/verification/c385_projection_vs_exact.py)：6 个随机实例 × $\omega=1,2$ ×
 相容 $W$（由固定对的核构造）× $m\in\{2,3,4,5\}$，比较
