@@ -951,6 +951,19 @@
 
 - `finrank_Dv` —— $\operatorname{finrank}D_v+1=\operatorname{finrank}K$（即命题里的 $k-1$）。**出处**：论文 Lemma 2。**意义**：纤维的公共核是 $K$ 的超平面；这条给后面"纤维 $=\operatorname{Gr}(s-\delta,\cdot)$ 的维数 $(s-\delta)(r-s)$"提供了 $k-1$ 这一步。
 
+### SplitFibre.lean —— $c=2$ 的 $W$-消去核心（卷宗 406）**（在 MyProof，不在 Q1Paper）**
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/SplitFibre.lean`，`namespace Q1PaperC2`；同上，内容未固定。
+> **构建**：`lake build MyProof.SplitFibre`（exit=0）；`#print axioms` 只含三条标准公理。
+
+- `split_design_orthogonal_D` —— $D\le K$、$W\le K^\perp$ ⟹ $(K\sqcap D^\perp)\sqcup W\le D^\perp$。
+- `orthogonal_split_iff` —— $A=M+N$、$M(D)\subseteq D$、$\operatorname{im}N\subseteq K^\perp$ ⟹
+  $V\le(D+AD)^\perp\iff W\le(ND)^\perp$。**出处**：[attempts/406](../../workspace/augmentation_family/attempts/406_eliminate_W.md) 定理 2；
+  **意义**：$K_0$-split 设计上 $(5a)\iff W\subseteq T_D$（这是纤维公式的根据）。
+- `phi_kills_D` —— $w\le(ND)^\perp$、$d\in D$ ⟹ $\langle w,Nd\rangle=0$，即 $\Phi(W)\subseteq D^\circ$（$\dim\le c$）。
+
+**未形式化**：行空间恒等式 $\operatorname{row}(\lambda H-H_A)=\operatorname{row}(\lambda H_K-(H_A)_K)+\Phi(W)$（矩阵层，需要显式块构造）。
+
 ### HyperplaneC2.lean —— $c=2$ 层的 $K$-split 纤维（卷宗 393 命题 2）**（在 MyProof，不在 Q1Paper）**
 
 > **位置**：`~/WorkSpace/lean4/MyProof/MyProof/HyperplaneC2.lean`，`namespace Q1PaperC2`。

@@ -73,6 +73,24 @@ $\varphi(W)=\Phi$（$\ker\varphi|_{T_D}$ 的维数条件）。
 
 （其中 9 个可行样本与 `c399` 的显式可行设计一致；$\Phi\ne0$ 时才可行，$\Phi=0$ 时不可行。）
 
+### Lean 核验（三条，公理审计通过）
+
+模块 `MyProof/SplitFibre.lean`（`namespace Q1PaperC2`，`lake build MyProof.SplitFibre` exit=0）：
+
+| 声明 | 内容 |
+|---|---|
+| `split_design_orthogonal_D` | $V=(K\sqcap D^\perp)\sqcup W\le D^\perp$（$D\le K$、$W\le K^\perp$） |
+| `orthogonal_split_iff` | $V\le(D+AD)^\perp\iff W\le(ND)^\perp$（$A=M+N$、$M(D)\subseteq D$、$\operatorname{im}N\subseteq K^\perp$）——**即 $(5a)\iff W\subseteq T_D$，本文件的核心** |
+| `phi_kills_D` | $w\le(ND)^\perp$、$d\in D$ ⟹ $\langle w,Nd\rangle=0$，即 $\Phi(W)\subseteq D^\circ$ |
+
+三条的公理只有 `propext`、`Classical.choice`、`Quot.sound`。
+
+**未 Lean 化的部分**（诚实标注）：
+
+- **行空间恒等式** $\operatorname{row}(\lambda H-H_A)=\operatorname{row}(\lambda H_K-(H_A)_K)+\Phi(W)$——
+  这是矩阵层陈述（需要把 $H,H_A$ 从 $V,N,A$ 具体构造出来并做分块），未形式化；
+- 因此"同一 $\Phi$ 的任意 $W$ 结论相同"目前是**纸面 + 数值核对**（c406 的 9 例同组同 gcd）。
+
 ### 对复杂度的后果
 
 - **有效纤维**从 $\dim\operatorname{Gr}(t-w_0,T_D/W_0)$ 降到 $\dim\operatorname{Gr}(\le c,D^\circ)\le c^2$——
