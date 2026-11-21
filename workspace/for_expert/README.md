@@ -4,6 +4,15 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
+
+- **[110_program_record.md](110_program_record.md)** —— **待回复**（层程序自 $c=1$ 论文之后的总账）。
+  一份文档覆盖整条弧：三个量的区分（$\omega=\rho$、$c=k-\rho$、$t=q-\rho$）→ 两类问题与两个纤维（含预设行底条件）
+  → 底几何（主分量、$\mathbb{CP}^{g_\mu-1}$、几何重数）→ 实一般点判据（Gauss 证明 + 边界反例 + 三值语义）
+  → **像约化**（$\Phi(W)\subseteq D^\circ$、精确可实现性不等式、约化判据）→ $c=2$ 层不单调反例
+  → 固定 $c=2$ 单谱的 $\mathrm{poly}(n,\tau)$ 定理 → 一般 $c$（$\lfloor c^2/4\rfloor$、三层复杂度、Q-A/Q-B/Q-C）。
+  **Part III 是一张 12 条的更正账**（每条旧说法 → 现状 → 替代），**Part IV 是 109 之后新增的两项**：
+  **A.1** 行空间恒等式的一般证明、**A.2** 精确算术与位复杂度；四问针对这两项。
+
 - **[108_middle_layer_decision.md](108_middle_layer_decision.md)** —— **待回复**（硬度线）。
   中间层：$(E)$ 化简为 $\pi_2(\mathcal T_W)=W$（无需 $\gcd$）；判据 = $(R)\wedge(E)$（两个子空间等式，含 $m\ge\dim\mathcal T_W$）；
   可行集是**构造性集**（故"测泛型点"不是判定）；正确设备是超平面层论文的"**每卡一次计算**"（Bézout 特化）；
