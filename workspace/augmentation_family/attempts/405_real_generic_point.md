@@ -26,31 +26,34 @@
 $m_1,\dots,m_s\in F[\mathcal X][\lambda]$ 是压缩铅笔的 $\omega$ 阶极大子式（清分母后）；
 $$d_{\rm gen}:=\deg_\lambda\gcd_{F(\mathcal X)[\lambda]}(m_1,\dots,m_s).$$
 
-**引理 1（specialization 单调性）.** 设 $x\in\mathcal X(\mathbb R)$ 使每个 $m_i$ 的 $\lambda$-首项系数
-在 $x$ 处非零（即 $x$ 是"满秩点"）。则
+**引理 1（specialization 单调性：一般点次数是下界）.** 设 $x\in\mathcal X(\mathbb R)$ 使每个 $m_i$ 的
+$\lambda$-首项系数在 $x$ 处非零（即 $x$ 是"满秩点"）。则
 $$\deg_\lambda\gcd\bigl(m_1(x,\cdot),\dots,m_s(x,\cdot)\bigr)\ \ge\ d_{\rm gen}.$$
 
-*证明.* 取 $g=\gcd_{F(\mathcal X)[\lambda]}$，清分母得 $G\in F[\mathcal X][\lambda]$，
-且 $m_i=G\cdot h_i$（在 $F(\mathcal X)[\lambda]$ 中）。在满秩点 $x$ 上首项系数不退化，故
-$m_i(x,\cdot)=G(x,\cdot)\,h_i(x,\cdot)$ 且 $\deg m_i(x,\cdot)=\deg m_i$；
-于是 $G(x,\cdot)$ 是全部 $m_i(x,\cdot)$ 的公因子。若 $G(x,\cdot)$ 不是常数则次数已 $\ge1$；
-若 $G(x,\cdot)$ 是常数（可能因 $G$ 的系数在 $x$ 处退化），则仍不能排除 specialization 引入**新的**
-公因子（例如 $f_1=\lambda(\lambda-x)$、$f_2=\lambda(\lambda-1)$ 在 $x=1$ 处 gcd 从 $\lambda$ 变成 $\lambda(\lambda-1)$）。
-所以严格的说法是：**一般点次数是 specialization 的下界**——
-$$\deg\gcd(x)\ \ge\ d_{\rm gen}\quad\text{对所有满秩 }x,$$
-其证明用"公因子在开集上存在则不变量在闭包上也存在"的标准论证：
-把 $\gcd$ 的系数写成 $\mathcal X$ 上的多项式，它在一般点有定义且整除每个 $m_i$；
-在满秩点上取极限，得到 $x$ 上的多项式 $\tilde G$ 仍整除每个 $m_i(x,\cdot)$，故
-$\deg\gcd(x)\ge\deg\tilde G=d_{\rm gen}$。$\square$
+*证明（严格版，用 Gauss 引理）.* 记 $A=F[\mathcal X]$（UFD）。
+1. **去内容**：把每个 $m_i$ 写成 $m_i=c_i\tilde m_i$，$c_i\in A$ 是内容、$\tilde m_i\in A[\lambda]$ 本原。
+   在 $\operatorname{Frac}(A)[\lambda]$ 中 $\gcd$ 与内容无关，故可设 $m_i$ 本原。
+2. **Gauss**：$\gcd_{F(\mathcal X)[\lambda]}(m_1,\dots,m_s)$ 可取为本原的
+   $G\in A[\lambda]$，且由 Gauss 引理 $G\mid m_i$ **在 $A[\lambda]$ 中**（无需清分母、无例外点）。
+   于是 $\operatorname{lc}_\lambda(m_i)=\operatorname{lc}_\lambda(G)\cdot\operatorname{lc}_\lambda(q_i)$，其中 $m_i=Gq_i$。
+3. **首项不消失**：若 $\operatorname{lc}_\lambda(G)(x)=0$ 则 $\operatorname{lc}_\lambda(m_i)(x)=0$，与满秩假设矛盾；
+   故 $\deg_\lambda G(x,\cdot)=\deg_\lambda G=d_{\rm gen}$。
+4. **整除**：$G\mid m_i$ 在 $A[\lambda]$ 中 ⟹ 在 $x$ 处 $G(x,\cdot)\mid m_i(x,\cdot)$ ⟹
+   $G(x,\cdot)$ 是全部 $m_i(x,\cdot)$ 的公因子且次数为 $d_{\rm gen}$ ⟹ $\deg\gcd(x)\ge d_{\rm gen}$。$\square$
 
-（要点：$d_{\rm gen}$ 是**下界**，这正是"一般点坏 ⟹ 处处坏"的来源。）
+（要点：$d_{\rm gen}$ 是**下界**——这正是"一般点坏 ⟹ 处处坏"的来源。
+若去掉"满秩"假设则结论**假**：$m_1=x\lambda-1$、$m_2=(x\lambda-1)(\lambda-1)$ 在 $x=0$ 处
+gcd 从 $\lambda$ 掉到 $1$，而 $m_1$ 的首项系数恰在 $x=0$ 消失。）
 
 **引理 2（最小次数集是开集）.** $U:=\{x\in\mathcal X:\ \deg\gcd(x)=d_{\rm gen}\ \text{且 }x\text{ 满秩}\}$
 是**非空 Zariski 开集**。
 
-*证明.* 由引理 1，$\deg\gcd(x)\ge d_{\rm gen}$ 在满秩集上恒成立，故 $U$ 是
-"$\deg\gcd\le d_{\rm gen}$" 的集合；而"$\deg\gcd\le d$"由有限多个"某 $d+1$ 阶子式（即若干 $m_i$ 的
-$(d+1)$ 阶组合）不同时为零"型条件给出，是开条件 ✓。非空：一般点属于 $U$ ✓。$\square$
+*证明.* 两部分：
+1. **$\{\deg\gcd\ge d\}$ 是闭集**（$d\ge1$）：$\deg\gcd\ge d$ 等价于"全部 $\omega$ 阶子式在
+   $\lambda$ 上有次数 $\ge d$ 的公因子"，由**子结式**的消失给出（子结式是系数们的多项式），
+   故是闭条件 ✓；
+2. 由引理 1，满秩集上 $\deg\gcd\ge d_{\rm gen}$ 恒成立，故
+   $U=\{\deg\gcd\le d_{\rm gen}\}\cap\{\text{满秩}\}$ 是开集 ✓；非空：一般点属于 $U$ ✓（$d_{\rm gen}$ 的定义）。$\square$
 
 **定理（实一般点判据）.** 设 $\mathcal X$ 不可约、定义在 $F\subset\mathbb R$ 上、实点 Zariski 稠密，
 且**每个实点都满秩**。则
@@ -87,23 +90,25 @@ $$d_{\rm gen}=0\iff \mathcal X\ \text{含实可行点}\quad(\text{即某实 }x:\
 ## 最终结论
 
 1. **实一般点判据成立**（两个引理 + 一个定理），条件就是专家要求的"实点稠密 + 每点满秩"；
-2. 关键不对称性：**一般点次数是下界**（specialization 只增不减），所以"一般点坏 ⟹ 处处坏"是引理 1 的直接推论，
+2. **引理 1 已有严格证明**（Gauss 去内容 + 首项不消失 ⟹ 一般点 gcd 在 $A[\lambda]$ 中整除每个 $m_i$）；
+   还给出了**去掉满秩假设就不成立**的显式反例（$m_1=x\lambda-1$、$m_2=(x\lambda-1)(\lambda-1)$）；
+3. **引理 2** 的闭性用**子结式**（系数们的多项式）给出，开性由"下界 + 次数不超过下界"得到；
+4. 关键不对称性：**一般点次数是下界**，所以"一般点坏 ⟹ 处处坏"是引理 1 的直接推论，
    而"一般点好 ⟹ 存在实点"需要开集 + 实点稠密；
-3. 算法语义已按专家意见改为三值，并明确"只对实可容许满秩图卡计数"。
+5. 算法语义已按专家意见改为三值，并明确"只对实可容许满秩图卡计数"。
 
 ## 放弃原因
 
-- 引理 1 的严格证明（系数作为 $\mathcal X$ 上多项式的"取极限"）只给了骨架，没写成完整的
-  交换代数论证（需要把 $\gcd$ 写成 $\mathcal X$ 上的多项式族并处理分母）；
+- 引理 2 的闭性只**引用**了"子结式消失 ⟺ gcd 次数 $\ge d$"这一标准事实，没有从子结式定义重证；
 - 没有验证"实点 Zariski 稠密"在 $\mathcal B_{\rm pres}$ 这种"被内积条件切出的子簇"上的继承
   （它是开条件，应当继承，但没写证明）；
-- 没有把判据形式化（Lean）。
+- 没有把判据形式化（Lean）——它涉及 $\operatorname{Frac}$、Gauss 引理、子结式，形式化成本远高于本轮的收益。
 
 ## 残留价值
 
-- **判据本体与两个引理的陈述**，可直接进 $c=2$ 论文的 §6（Total chart and gcd criterion）；
+- **判据本体与两个引理的完整证明**，可直接进 $c=2$ 论文的 §6（Total chart and gcd criterion）；
 - **三值语义表**，把专家 §7 的意见落成可执行规范；
-- 明确了引理 1 的证明要补什么（分母与系数族的严格处理）。
+- 一个**边界反例**（去掉满秩就不成立），防止后来者误用。
 
 ## 相关文件
 
