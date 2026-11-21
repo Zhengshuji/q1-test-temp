@@ -20,7 +20,11 @@ $$M(q)\,\theta=0,\qquad M(q)=\begin{pmatrix}q^{\mathsf T}&0\\0&q^{\mathsf T}\end
 
 在每层 $\{\operatorname{rank}M(q)=r\}$ 上，这些条件都是**某个子式非零** ⟹ **相对开** ✓。
 
-## 结果
+## 做法
+
+把 $W$ 用 $q$ 参数化、把可用对用 $	heta$ 参数化，则 $\mathcal T_W$ 是一个 $q$-线性系统的解空间；两个条件都化为子式条件。
+
+## 进展
 
 $$\boxed{\text{可行集}=\bigcup_{r}\ \{\operatorname{rank}M(q)=r\}\ \cap\ \{\text{某些子式}\ne0\}}$$
 
