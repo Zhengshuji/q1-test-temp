@@ -4,7 +4,7 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
-- **[106_layer_table.md](106_layer_table.md)** —— **待回复**（硬度线）。
+- ~~106_layer_table.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/436](../augmentation_family/attempts/436_expert106_audit.md)。
   层表：$\omega=0$ 闭式、**顶层充要判据**（$K_0$ 不含 $A$ 的特征向量，**与 $L_0$ 无关**，多项式可判）、
   中间层（**特征与非特征**）**恒不可行**（特征情形给出 3 组精确验证，$\gcd$ 恰为特征值因子之积）。
   结论：每层要么多项式可判、要么恒不可行 ⟹ **硬度无立足点**，倾向 $q1\in\mathrm P$。
