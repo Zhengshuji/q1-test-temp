@@ -38,7 +38,8 @@ $$V\cap K=D^{\perp_K},\qquad V=D^{\perp_K}\oplus W,\qquad W\subseteq T_D:=K^\per
 
 $$\boxed{\ \mathcal F_D^{\rm split}\cong\operatorname{Gr}\bigl(t-w_0,\ T_D/W_0\bigr),\qquad W_0:=P_{K^\perp}(V_0),\ w_0:=\dim W_0\ }$$
 
-维数 $(t-w_0)(\rho-r(D)-t)$，非空 $\iff w_0\le t\le\rho-r(D)$。
+维数 $(t-w_0)(\rho_{\rm amb}-r(D)-t)$，非空 $\iff w_0\le t\le\rho_{\rm amb}-r(D)$。
+（**注意**：这里用 $\rho_{\rm amb}:=n-k=\dim K^\perp$，**不是** $\rho:=\rank H$；见 400 的更正。）
 
 *证明.* (i) $V\cap K=\{x\in K: x\perp V\}^\perp_K$：由 $K$-split，$V^\perp\cap K=(V\cap K)^\perp\cap K=D^{\perp_K}$ ✓。
 (ii) $V\subseteq U_D^\perp$：对 $d\in D$，$\langle d,V\rangle=\langle d,D^{\perp_K}\rangle+\langle d,W\rangle=0+\langle d,W\rangle$（$d\perp D^{\perp_K}$ 因两者都在 $K$）；
@@ -46,7 +47,7 @@ $$\boxed{\ \mathcal F_D^{\rm split}\cong\operatorname{Gr}\bigl(t-w_0,\ T_D/W_0\b
 $V\perp AD\iff W\perp A_{21}D\iff W\subseteq T_D$ ✓。
 (iii) 预设行：$V_0\subseteq V\iff P_K(V_0)\subseteq D^{\perp_K}$ 且 $W_0\subseteq W$；
 前者是 $D$ 上的闭条件、后者给出 $W$ 含固定子空间 ⟹ 商掉 $W_0$ 得 Grassmannian ✓。
-(iv) 维数：$\dim T_D=\dim K^\perp-\rank(A_{21}|_D)=\rho-r(D)$；$\dim\operatorname{Gr}(t-w_0,\rho-r-w_0)=(t-w_0)(\rho-r-t)$ ✓。$\square$
+(iv) 维数：$\dim T_D=\dim K^\perp-\rank(A_{21}|_D)=\rho_{\rm amb}-r(D)$，其中 $\rho_{\rm amb}=n-k$；$\dim\operatorname{Gr}(t-w_0,\rho-r-w_0)=(t-w_0)(\rho-r-t)$ ✓。$\square$
 
 ### Phase 4：$\mathcal I_2(M)$ 的三种谱情形
 
@@ -73,7 +74,7 @@ $\mathcal I_2(M)$ 是**有限集**，恰有 $\binom{k_{\mathbb R}}{2}+\#\{\text{
 
 ### 秩分层
 
-$r(D)=\rank(A_{21}|_D)\in\{0,1,2\}$，$\dim U_D=2+r(D)$，$\dim T_D=\rho-r(D)$。
+$r(D)=\rank(A_{21}|_D)\in\{0,1,2\}$，$\dim U_D=2+r(D)$，$\dim T_D=\rho_{\rm amb}-r(D)$（$\rho_{\rm amb}=n-k$）。
 在 $\operatorname{Gr}(2,E_\lambda)$ 或 $\mathbb P\times\mathbb P$ 上，$r(D)\le s$ 是**行列式条件**
 （$A_{21}|_{\mathcal S}$ 的 $(s+1)$-阶子式为零），故每个 $r$ 层是局部闭子簇；
 在常秩层上 $T_D$ 是常秩丛，纤维 $\operatorname{Gr}(t-w_0,T_D/W_0)$ 给出相对 Graßmann 丛。

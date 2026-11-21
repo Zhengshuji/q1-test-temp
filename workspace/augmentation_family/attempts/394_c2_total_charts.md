@@ -25,11 +25,11 @@ $r(D)=\rank(A_{21}|_D)\in\{0,1,2\}$，$t=q-\rho$，$w_0=\dim W_0$。
 设 $\mathcal C$ 是 $\mathcal I_2(M)$ 的一个分量（$M$ 的 Jordan 型决定的三类之一），$\mathcal C$ 上 $r(D)\equiv r$ 常数。
 则：
 
-1. $\mathcal C$ 上的可容许设计构成**相对 Grassmann 丛**：纤维 $\operatorname{Gr}(t-w_0,\ T_D/W_0)$，$\dim T_D=\rho-r$；
+1. $\mathcal C$ 上的可容许设计构成**相对 Grassmann 丛**：纤维 $\operatorname{Gr}(t-w_0,\ T_D/W_0)$，$\dim T_D=\rho_{\rm amb}-r$（$\rho_{\rm amb}:=n-k=\dim K^\perp$；**不是** $\rho=\rank H$）；
 2. 该族被**有限个仿射图卡**覆盖，每个图卡是三个因子的乘积：
    - **底图卡**：$\mathcal C$ 的标准仿射图卡（$\operatorname{Gr}(2,E_\lambda)$ 的 $2\times(d_\lambda-2)$ 坐标，或 $\mathbb P\times\mathbb P$ 的坐标，或单点）；
    - **平凡化图卡**：$D\mapsto D^{\perp_K}$ 与 $D\mapsto T_D$ 的指定枢轴子式非零的开集（把两个丛局部平凡化），在这张卡上它们有**多项式**基；
-   - **纤维图卡**：$\operatorname{Gr}(t-w_0,\rho-r-w_0)$ 的 Grassmann 图卡；
+   - **纤维图卡**：$\operatorname{Gr}(t-w_0,\rho_{\rm amb}-r-w_0)$ 的 Grassmann 图卡；
 3. 每张图卡上 $L$ 的行是联合坐标的**有理函数**，分母为枢轴子式；清分母后 $\lambda H-H_A$ 的条目是多项式；
 4. 再细化到"某个 $\omega\times\omega$ 子式 $\Delta$ 非零"的图卡，则 $\rank H\equiv\omega$ **恒成立**；
 5. 因此在每张图卡上，函数域 $K(x)[\lambda]$ 上的 gcd 判定**整张图卡**。
@@ -56,7 +56,7 @@ $r(D)=\rank(A_{21}|_D)\in\{0,1,2\}$，$t=q-\rho$，$w_0=\dim W_0$。
 
 - 分量数：由 $M$ 的谱型决定，$O(k^2)$ 量级（各块对 + 每块的 $\operatorname{Gr}(2,\cdot)$）；
 - 每分量的图卡数：$\binom{d_\lambda}{2}$ 或（$\mathbb P\times\mathbb P$ 的 $d_\lambda d_\mu$）乘枢轴选择数；
-- 每张图卡的变量数：$\dim\mathcal C + (t-w_0)(\rho-r-t)$，即
+- 每张图卡的变量数：$\dim\mathcal C + (t-w_0)(\rho_{\rm amb}-r-t)$，即
   $$2(d_\lambda-2)+(t-w_0)(\rho-r-t)\quad\text{或}\quad (d_\lambda-1)+(d_\mu-1)+(t-w_0)(\rho-r-t).$$
 - 全部依赖 $c=2$ 的固定维数，但**底维 $2(d_\lambda-2)$ 随 $k$ 增长**（重根时），这与 $c=1$ 论文 §V 的
   "几何单谱 ⟹ 底是点 ⟹ 多项式"完全平行：$c=2$ 要多一个"重根"假设才能得到固定变量数。
