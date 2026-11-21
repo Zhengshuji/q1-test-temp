@@ -57,7 +57,10 @@ $K=\bigoplus_\lambda K_\lambda\oplus\bigoplus_{\text{共轭对 }\{\mu,\bar\mu\}}
 1. **同一块内**：Jordan 链的**前两段** $\operatorname{span}\{e_1,e_2\}$（每个块至多一个，且是孤立点）；
    若该块对应的实特征值特征空间维数 $d_\lambda\ge2$ 且块半单，则得到整块 $\operatorname{Gr}(2,K_\lambda)$，维数 $2(d_\lambda-2)$；
 2. **两块之间**：$\mathbb P(K_\lambda)\times\mathbb P(K_\mu)$（$\lambda\ne\mu$），维数 $(d_\lambda-1)+(d_\mu-1)$；
-3. **共轭对**：每对 $\{\mu,\bar\mu\}$ 贡献**一个孤立**实 2-平面（realification），维数 0。
+3. **共轭对**：每对 $\{\mu,\bar\mu\}$ 贡献**一个孤立**实 2-平面（realification），维数 0
+   ——**前提**是该对的复特征空间在 $\mathbb C$ 上为**一维**；若重数 $>1$（同一不可约二次因子的多块），
+   则这些 2-平面构成**正维族**（同构于该复特征空间上的 Grassmannian 的 realification），
+   此时孤立点计数要换成族（本文件不处理该情形）。
 
 于是
 

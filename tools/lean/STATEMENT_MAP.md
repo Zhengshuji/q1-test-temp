@@ -950,3 +950,17 @@
 - `Dv_eq_ker` —— 比例性下 $D_v=K\sqcap\operatorname{span}\{v,Av\}^\perp$ 等于 $u\mapsto\langle u,v\rangle$ 在 $K$ 上的核。
 
 - `finrank_Dv` —— $\operatorname{finrank}D_v+1=\operatorname{finrank}K$（即命题里的 $k-1$）。**出处**：论文 Lemma 2。**意义**：纤维的公共核是 $K$ 的超平面；这条给后面"纤维 $=\operatorname{Gr}(s-\delta,\cdot)$ 的维数 $(s-\delta)(r-s)$"提供了 $k-1$ 这一步。
+
+### HyperplaneC2.lean —— $c=2$ 层的 $K$-split 纤维（卷宗 393 命题 2）
+
+- `sup_inf_eq_left_of_le_orthogonal` —— 设 $D\le K$、$W\le K^\perp$，则 $((K\sqcap D^\perp)\sqcup W)\sqcap K=K\sqcap D^\perp$。
+  **出处**：[attempts/393](../../workspace/augmentation_family/attempts/393_c2_fibre_and_base.md) 命题 2(i)（$V\cap K=D^{\perp_K}$）。
+  **意义**：$K$-split 设计 $V=D^{\perp_K}\oplus W$ 在 $K$ 内的部分只由方向 $D$ 决定，$W$ 不贡献——
+  这是 $c=2$ 纤维从"底 + 纤维"分解的依据。
+
+- `disjoint_of_le_orthogonal` —— $W\le K^\perp$ ⟹ $W$ 与 $K\sqcap D^\perp$ 不交（用 $\langle x,x\rangle=0\Rightarrow x=0$）。
+
+- `finrank_sup_of_disjoint_of_le_orthogonal` —— $\dim V=\dim(K\sqcap D^\perp)+\dim W$，即层记帐 $q=(k-c)+t$。
+  **出处**：卷宗 393 命题 2 的维数部分；**意义**：$c=\dim D$、$t=\dim W$ 与 $q$ 的关系式。
+
+- 说明：三条在 `~/WorkSpace/lean4/Q1Paper` 构建通过 `Audit.lean` 的 `#print axioms`（只有 `propext`、`Classical.choice`、`Quot.sound`）；镜像在 artifact 仓库。

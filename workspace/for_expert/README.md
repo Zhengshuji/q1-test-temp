@@ -4,21 +4,28 @@
 > 命名 `NN_<topic>.md`、语气中立。
 
 ## 当前对外文档
+
+- **[108_c2_layer.md](108_c2_layer.md)** —— **待回复**（层程序：$c=2$ 的完整包）。
+  Part II：**1)** 两个纤维公式（full 的精确核条件 $K_0\cap(D+AD)=D$；$K_0$-split 的
+  $\operatorname{Gr}(t-w_0,T_D/W_0)$、$\dim T_D=(n-k)-r$），其中 (b) 的**集合/维数部分已 Lean 化并过公理审计**
+  （三条引理：$V\cap K_0=K_0\cap D^\perp$、不交性、$\dim V=\dim(K_0\cap D^\perp)+\dim W$）；
+  **2)** 底几何 $\mathcal I_2(M)$ 三情形（含共轭对重数的限定）；**3)** 单谱 ⟹ 有限可判；
+  **4)** 总图卡与算法，附"gcd 次数非不变量、正性才是"的方法论备注；
+  **5)** **层号不单调反例**（同阶 $q=3$：$c=2$ 可行、$c=1$ 不可行；后者是符号计算覆盖整条 $\mathbb P^1$）；
+  **6)** 统一形式（$\exists c\exists D\exists W\forall\lambda$）与图表路线的 $n^{O(c^2)}$ 障碍；
+  **7)** 与 pair formulation 的字典（$c=k-\dim U$）。
+  Part III 三条更正（$\rho$ 重载、共轭对计数、上一轮纤维写反）。Part IV 五问（纤维、底、反例、次数 vs 正性、方向）。
+
+- ~~107_c_ge_2_roadmap.md~~ —— **已归档**（见 archive/，含回复）。要点：三个量的区分（$\omega=\rank H=\rho$、
+  $c_{\rm new}=k-\rho$、$c_{\rm old}=t=q-\rho$、$\dim(V\cap K_0)$ 是第三量）；$c\ge2$ 方向定理需维度假设；
+  项目已有 $c>1$ 材料盘点。回复裁决：层号取 $c=k-\rho$、旧量改记 $t$；分 full / $K$-split 两个问题，先做后者。
+  落实见 [attempts/392](../augmentation_family/attempts/392_expert107_audit.md)。
+
 - ~~106_layer_table.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/436](../augmentation_family/attempts/436_expert106_audit.md)。
   层表：$\omega=0$ 闭式、**顶层充要判据**（$K_0$ 不含 $A$ 的特征向量，**与 $L_0$ 无关**，多项式可判）、
   中间层（**特征与非特征**）**恒不可行**（特征情形给出 3 组精确验证，$\gcd$ 恰为特征值因子之积）。
   结论：每层要么多项式可判、要么恒不可行 ⟹ **硬度无立足点**，倾向 $q1\in\mathrm P$。
   五问：特征值因子是否必现、顶层判据能否补全、$L_0$ 真的无关吗、$r_0>1$ 能否救活中间层、硬度还能藏在哪里。
-
-
-- **[107_c_ge_2_roadmap.md](archive/107_c_ge_2_roadmap.md)** —— **待回复**（层程序：从 $c=1$ 进入 $c\ge2$）。
-  Part II 记录三件事：**(1)** 三个量在 $c=1$ 时重合、一般不等（$\omega=\rank H=\rho$；
-  $c_{\rm new}=k-\rho$；$c_{\rm old}=q-\rho$；$\dim(V\cap K_0)$ 是第三个量，附精确表）；
-  **(2)** $c\ge2$ 的方向定理（$M(\ker H)\subseteq\ker H$）**需要维度假设**，否则有精确反例；
-  **(3)** 项目已有的 $c>1$ 材料（$\mathcal D_s$ 退化轨迹、受限 pair 的 Kronecker 型、固定 $(\mathcal U,\mathcal H)$ 判据）。
-  Part III 六问：层号该用哪个定义、方向定理是否是正确入口、$c=2$ 的底（$M$-不变的 2-子空间簇）是否正确、
-  纤维是否仍是 Grassmann 丛、$\mathcal D_s$ 的分量/次数是否已知（以及 $c\ge2$ 的复杂度）、
-  并请专家**核对 $c\ge2$ 的内容**是否有错。
 
 - ~~106_paper_structure.md~~ —— **已归档**（超平面线；见 archive/）。
   **论文框架提案的结论**：框架通过（"ready to guide a full manuscript"）；**结构在前**；
