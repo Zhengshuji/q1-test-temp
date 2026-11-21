@@ -136,7 +136,9 @@ and is the resulting total space — a Grassmann bundle over the invariant-subsp
 irreducible on each stratum?
 
 **Q5 (known results).** For $c=2$, are the components and degrees of $\{D\in\operatorname{Gr}(2,K_0):
-\dim(D+MD)\le s\}$ known (degeneracy loci, determinantal varieties)? And is anything known about the
+\dim(D+AD)\le s\}$ known (degeneracy loci, determinantal varieties)? Note that on the invariant
+stratum $D+AD=D+A_{21}D$, so the stratification is driven by the nilpotent-like part $A_{21}$, not by
+$M$ alone. And is anything known about the
 *complexity* of deciding whether the family is nonempty — in particular, is a hardness result known
 for the c ≥ 2 layer, or is the problem expected to stay polynomial?
 
