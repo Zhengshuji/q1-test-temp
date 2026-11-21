@@ -23,7 +23,11 @@ $$\mathcal S(W):=\{y:(x,y)\in\mathcal S\ \text{对某个}\ x\in W\},$$
 > **命题.** 层 $\omega$ 在 $W$ 上可行 $\iff$ $W$ 是**$\mathcal S$-闭**的：
 > $$\pi_1\bigl(\mathcal S\cap(W\oplus W)\bigr)=W=\pi_2\bigl(\mathcal S\cap(W\oplus W)\bigr).$$
 
-## 做法与结果：三个族
+## 做法
+
+把 $\pi_1(\mathcal T_W)=W$ 改写成 $\forall x\in W\ \exists y\in W$ 的形式，再对三个族分别认出它的代数身份。
+
+## 进展
 
 | 族 | $\mathcal S$ | "$\mathcal S$-闭"是什么 | 判定 |
 |---|---|---|---|
