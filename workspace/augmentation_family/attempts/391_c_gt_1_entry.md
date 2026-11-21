@@ -1,0 +1,101 @@
+# 391 $c\ge2$ 的入口：历史工作盘点与一个必须先修的量（$\omega$ 的定义）
+
+## 目标
+
+用户问：下一步是否是 $c>1$？项目以前有没有这方面的工作？本文件回答这两问，并把 $c\ge2$
+的**第一块基石**（方向定理的推广）写清；同时记录一个在做 $c\ge2$ 之前必须先定的记号问题。
+
+## 设想与理由
+
+$c=1$ 的整套结果（方向 = 压缩特征向量、纤维 = Grassmann、逐图卡 gcd）都是围绕
+$\ker H$ 是**一条直线**。$c\ge2$ 时 $\ker H$ 是 $c$ 维，直觉上的推广是"$\ker H$ 必须是压缩 $M$
+的**不变子空间**"（$c=1$ 时退化为特征向量）。要做这件事，先得确认：
+
+1. 项目里已有的 $c>1$ 工作用什么语言、到什么程度；
+2. "层号 $c$" 到底该定义为 $k-\rank H$ 还是 $k-\dim(V\cap K_0)$ —— 这两者一般**不相等**。
+
+## 做法
+
+1. 在仓库里检索层相关工作（`claim_index --grep 层`、`docs/04`、`docs/05`、`proof/rho*`、`proof/layer*`）。
+2. 用 4242 的实例做精确核对：$\rank(LN)$、$\dim(K_0\cap V^\perp)$、$\dim(V\cap K_0)$ 三者的关系。
+
+## 进展
+
+### 1. 项目已有的 $c>1$ 工作（**相当多**）
+
+| 位置 | 内容 |
+|---|---|
+| `docs/04_structure.md` §4.1–4.3 | 主分解 $q=\rho+c$（定义性）；$\rho$ 一侧 $=P(T,B,U_0)$ 已多项式；**$c$ 一侧与可达性标为开放** |
+| `docs/05_open_questions.md`（"一般余维 $c>1$"） | 用零化子 $V\subseteq K_0$（$\dim V=c$）、底 $\operatorname{Gr}(c,K_0)$、约束 $RV=RAV=0$；分量 = **Grassmannian degeneracy locus** $\mathcal D_s=\{V:\dim(V+AV)\le s\}$；**最低层** $\dim(V+AV)=c\iff AV\subseteq V$（$A$-不变）；$c=2$ 是第一个受控情形；精确纤维（attempts/134，专家 55）是 $\operatorname{Gr}(c-\dim U,K_0/U)$ 的**开子集**；型 = 受限 pair 的 Kronecker 型（Berger–Trunk–Winkler / Berger–Trenn）；开放：$\mathcal D_s$ 的分量/次数、复杂度、实点 |
+| `proof/rho0_layer`、`proof/rho1_layer` | $c=1$ 的系统整理；`rho1_layer/theorem.md` §9–§31（含 §29 的固定 $(\mathcal U,\mathcal H)$ 判据、§30 有限签名 → 可判定、§31 与 $q_{\min}$ 的桥） |
+| `proof/layer_program` | $c=1$ 一支的总览（"层程序"） |
+| `proof/layer_31_theorems` | $(3,1)$ 层的定理包 |
+| `proof/B.28`、`B.31`、`proof/delta1_feasible`、`proof/incidence_strata` | 层参数、中间层必要条件、$\delta=1$ 可行证书、入射分层 |
+| `proof/refuted` R4 | "$\dim(V+AV)$ 的闭式"被推翻 |
+| `proof/rho1_layer/theorem.md` §21/§29 | 一般 $(\rho,c)$ 的**固定** $(\mathcal U,\mathcal H)$ 判据：容器唯一 $\iff\dim\beta(\mathcal H)=\rho-1$，此时坏集仿射、层判定 = 维数比较 |
+
+**结论**：$c>1$ 有明确的先前工作，但用的是**环境语言**（$\mathcal V$、$\pi$、$\mathcal J$、$\beta$、$Q_{\mathcal V}$），
+而 $c=1$ 的论文用的是**压缩语言**（$K_0$、$M$、$H$、Grassmann 丛）。两套语言尚未对齐——
+这就是 $c\ge2$ 的第一件正事。
+
+### 2. 必须先修的记号：$\omega$ 不是 $\dim(V\cap K_0)$
+
+论文（以及 $c=1$ 的若干卷宗）写 $\omega=\rank H=\dim(V\cap K_0)$、$c=k-\omega$。
+精确核对（4242，$K_0=\operatorname{span}\{e_5,\dots,e_8\}$，$k=4$）：
+
+| 随机 $L$（4 行） | $\rank H$ | $\dim(K_0\cap V^\perp)=k-\rank H$ | $\dim(V\cap K_0)$ |
+|---|---|---|---|
+| trial 0–4 | 4 | 0 | 0 |
+| trial（前一轮，另一个实例） | 3 | 1 | 0 |
+
+即 **$\rank H=\dim(LK_0)=k-\dim(K_0\cap V^\perp)$**，而 $\dim(V\cap K_0)$ 是**另一个量**
+（$\dim(V\cap K_0)=q+k-\rank[V;K_0]$）。两者一般不等：
+$$\dim(K_0\cap V^\perp)=k-\rank H,\qquad \dim(V\cap K_0)=q+k-\rank[V;K_0].$$
+
+- $c=1$ 时二者数值上恰好都给出"$\ker H$ 是一维、$V\cap K_0$ 是 $k-1$ 维"，所以早期的推导没有暴露这个差别；
+- 但**一般 $c$ 必须选一个**：$\dim\ker H = k-\rank H = \dim(K_0\cap V^\perp)$ 才是"核方向的维数"，
+  也是旧框架的 $\dim(\mathcal V\cap\mathcal J)$（$c$ 的原义）。
+
+**后果**：论文里"(S2) $\dim(V\cap K_0)=k-1$"与"$\omega=\dim(V\cap K_0)$"这两句在 $c=1$ 的实例上
+数值正确、但**作为一般陈述是错的**；$c\ge2$ 的程序必须用 $c=\dim(K_0\cap V^\perp)=k-\rank H$。
+（论文已移交另一 agent，此条需转告。）
+
+### 3. $c\ge2$ 的方向定理（待完成的形式）
+
+**设定**：$D:=\ker H=K_0\cap V^\perp$，$\dim D=c$；$V\subseteq D^\perp$；$(5a)$ 给 $V\perp AD$，
+即 $AD\subseteq V^\perp$。
+
+**命题（草稿）**：若 $\dim(V\cap K_0)=k-c$（等价于 $\rank[V;K_0]=q$，即 $V$ 与 $K_0$ 横截），
+则 $M(D)\subseteq D$，其中 $M=\pi_{K_0}A|_{K_0}$。
+
+*证明思路*：对 $d\in D$，泛函 $\varphi_{Ad}:u\mapsto\langle u,Ad\rangle$（$u\in K_0$）在 $V\cap K_0$ 上为零
+（因 $V\perp AD$）；而 $\operatorname{ann}(V\cap K_0)$ 是 $c$ 维，且 $\{\varphi_d:d\in D\}$ 是其中 $c$ 个
+线性无关的元素 ⟹ $\varphi_{Ad}\in\operatorname{span}\{\varphi_d\}$ ⟹ $\pi_{K_0}(Ad)\in D$。$\square$
+
+- $c=1$ 时正是论文 Theorem 3（$\varphi_{Av}=\mu\varphi_v$ ⟹ $Mv=\mu v$）；
+- 关键前提 $\dim(V\cap K_0)=k-c$ **不是自动的**（见 §2），必须作为假设或另行证明；
+- 旧框架的"最低层 $AV\subseteq V$"是其**特例**（还要 $A_{21}D=0$）。
+
+## 最终结论
+
+1. **是**：$c>1$ 是下一步；项目已有大量工作，但都在**环境语言**里，且一般 $c$ 的层判定是开放的。
+2. **先修记号**：$c=\dim(K_0\cap V^\perp)=k-\rank H$；论文里"$\omega=\dim(V\cap K_0)$"作为一般陈述是错的。
+3. **$c\ge2$ 第一块基石**是上面的命题（$M(D)\subseteq D$），前提是 $V$ 与 $K_0$ 横截。
+
+## 放弃原因
+
+- 本轮的 c=2 数值核查（`c391`）用错了对象（把 $V$ 与其正交补混了），结论作废，待用正确构造重跑；
+- 没有把环境语言与压缩语言的对齐表做完。
+
+## 残留价值
+
+- 一张**先前工作地图**（$c>1$ 的 6 处，含 $\mathcal D_s$、Kronecker 型、固定 $(\mathcal U,\mathcal H)$ 判据）；
+- **$\omega$ 的定义问题**（两个量一般不等，附精确核对），这是 $c\ge2$ 之前必须定的；
+- $c\ge2$ 方向定理的命题草稿与证明思路，以及它与 $c=1$ 论文 Theorem 3 的退化关系。
+
+## 相关文件
+
+- [docs/04_structure.md](../../../docs/04_structure.md)、[docs/05_open_questions.md](../../../docs/05_open_questions.md)
+- [proof/rho1_layer/theorem.md](../../../proof/rho1_layer/theorem.md)、[proof/layer_program](../../../proof/layer_program)
+- 本线 $c=1$：[attempts/374](374_complete_parameterization.md)、[378](378_parameterization_with_L0.md)、[390](390_hyperplane_lean.md)
+- 脚本：[c391](../../../tools/verification/c391_c2_direction_check.py)（需重写）
