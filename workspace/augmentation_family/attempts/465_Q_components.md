@@ -20,7 +20,11 @@ Galois 群 $\operatorname{Gal}(\bar{\mathbb Q}/\mathbb Q)$ 置换这些分支。
 $$\#\{\mathbb Q\text{-分支}\}\ \le\ \#\{\mathbb C\text{-分支}\}$$
 ——所以 463 的 XP 估计**不会因为这一步变大** ✓。
 
-## 做法与结果
+## 做法
+
+按 Galois 轨道把 C-分支分组得 Q-分支，再套 464 的论证。
+
+## 进展
 
 > **命题 A（$\mathbb Q$-分支版）.** 设 $X\subseteq\mathbb A^d$ 非空、$\mathbb Q$-局部闭，
 > $X=\bigcup_j X_j$ 为其 $\mathbb Q$-不可约分支。则

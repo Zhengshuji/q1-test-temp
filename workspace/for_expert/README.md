@@ -5,7 +5,7 @@
 
 ## 当前对外文档
 
-- **[110_program_record.md](110_program_record.md)** —— **待回复**（层程序自 $c=1$ 论文之后的总账）。
+- **[110_program_record.md](archive/110_program_record.md)** —— **待回复**（层程序自 $c=1$ 论文之后的总账）。
   一份文档覆盖整条弧：三个量的区分（$\omega=\rho$、$c=k-\rho$、$t=q-\rho$）→ 两类问题与两个纤维（含预设行底条件）
   → 底几何（主分量、$\mathbb{CP}^{g_\mu-1}$、几何重数）→ 实一般点判据（Gauss 证明 + 边界反例 + 三值语义）
   → **像约化**（$\Phi(W)\subseteq D^\circ$、精确可实现性不等式、约化判据）→ $c=2$ 层不单调反例
