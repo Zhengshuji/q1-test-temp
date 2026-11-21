@@ -17,7 +17,8 @@ directions are the real eigenvectors of the compression $M=\pi_{K_0}A|_{K_0}$.
 This paper treats $c=2$. Our main result is a **reduction of the fibre variable**: for a fixed kernel
 direction $D$ the pencil depends on the fibre $W$ only through its image
 $\Phi(W)\subseteq D^\circ$, a subspace of $D^\circ$ of dimension at most $c=2$. Consequently the search over
-a Grassmannian of arbitrary dimension collapses to a search over at most one projective line. We give the
+a Grassmannian of arbitrary dimension collapses to a search over subspaces of the image $\varphi(T_D)$, whose
+dimension is at most the codimension of $K_0$ (hence at most $2p$). We give the
 exact realizability conditions for a prescribed $\Phi$, the resulting reduced feasibility criterion, a
 classification of the invariant-plane base for simple spectrum — with the real and the conjugate-complex
 branches treated separately — a two-valued decision algorithm, and a $\mathrm{poly}(n,\tau)$ bit-complexity
@@ -203,7 +204,13 @@ $$\Phi(W):=\{\varphi_w:\ w\in W\}\subseteq D^\circ .$$
 **[Theorem 6] (image-space reduction).** For every $\lambda$,
 $$\operatorname{row}\bigl(\lambda H-H_A\bigr)=\operatorname{row}\bigl(\lambda H_K-(H_A)_K\bigr)+\Phi(W),$$
 where $H_K,(H_A)_K$ denote the rows carried by $D^{\perp_{K_0}}$. Consequently the pencil condition depends on
-$W$ only through $\Phi(W)$, and $\dim\Phi(W)\le\dim D^\circ=c$.
+$W$ only through $\Phi(W)$, and $\dim\Phi(W)\le\dim\varphi(T_D)\le\dim T_D=(n-k)-r(D)$. Moreover:
+
+3. $\operatorname{row}(\lambda H-H_A)\subseteq D^\circ$ for every $\lambda$, and $\dim D^\circ=k-c=\omega$;
+4. hence $\rank(\lambda H-H_A)\le\omega$ automatically, and $(5b)$ is equivalent to
+   $$\operatorname{row}\bigl(\lambda H-H_A\bigr)=D^\circ\quad\text{for all }\lambda,\qquad\text{i.e.}\qquad
+   R_\lambda+\Phi(W)=D^\circ\ \ \forall\lambda,$$
+   where $R_\lambda:=\operatorname{row}P_D(\lambda)$.
 
 *Proof.* Regard the rows as functionals on $K_0$: for $v\in E$ put $h_v(x)=\langle v,x\rangle$ and
 $h^A_v(x)=\langle v,Ax\rangle$, and $\Psi_\lambda(v)=\lambda h_v-h^A_v$; the rows of $\lambda H-H_A$ are the
@@ -214,7 +221,12 @@ $h^A_w(x)=\langle w,Ax\rangle=\langle w,Mx\rangle+\langle w,A_{21}x\rangle=0+\va
 $\Psi_\lambda(w)=-\varphi_w$, independently of $\lambda$.
 2. For any linear $\Psi$ and any direct sum $V=P\oplus W$, $\Psi(V)=\Psi(P)+\Psi(W)$.
 Combining, $\Psi_\lambda(V)=\Psi_\lambda(P)+\operatorname{span}\{\varphi_w\}$, and the sign is immaterial
-because a subspace equals its negative. $\square$
+because a subspace equals its negative.
+3. For $v\in P=D^{\perp_{K_0}}$ and $d\in D$: $\langle v,d\rangle=0$, and
+$\langle v,Ad\rangle=\langle v,Md\rangle+\langle v,A_{21}d\rangle=0+0$ because $Md\in D$ and
+$A_{21}d\in K_0^\perp$; hence every $\Psi_\lambda(v)$ annihilates $D$, i.e. lies in $D^\circ$. Since
+$\dim D^\circ=k-c=\omega$, the rank bound follows.
+4. A subspace of the $\omega$-dimensional $D^\circ$ has dimension $\omega$ if and only if it is $D^\circ$. $\square$
 
 **[Remark 4] (what the reduction says).** The spectral condition does not see $W$, only $\Phi(W)$: if
 $\Phi(W_1)=\Phi(W_2)$ then the two designs have identical pencils up to row operations. The design space is
@@ -248,9 +260,16 @@ $$\dim\Phi-\dim\bigl(\Phi\cap\operatorname{row}P_D(\lambda)\bigr)=\omega-r_D(\la
 
 *Proof.* Immediate from Theorem 6 and $\dim(X+Y)=\dim X+\dim Y-\dim(X\cap Y)$. $\square$
 
-**[Remark 5].** Theorems 6–8 reduce the fibre problem to a quantifier over subspaces of $D^\circ$, i.e. over
-$\bigcup_{j\le c}\mathrm{Gr}(j,D^\circ)$, whose maximal dimension is $\lfloor c^2/4\rfloor$. For $c=2$ the
-possible image dimensions are $0,1,2$, so the parameter is a point, a projective line, or all of $D^\circ$.
+**[Remark 5].** Theorems 6–8 reduce the fibre problem to a quantifier over subspaces of $D^\circ$. Two
+spaces matter and they must not be confused: $D^\circ$ has dimension $\omega$, which grows with $k$, while
+the image $\varphi(T_D)$ has dimension at most $\dim T_D=(n-k)-r(D)\le n-k\le 2p$, where $p$ is the number of
+output rows. So the effective parameter ranges over
+$$\bigcup_{j\le\min(t,\,2p)}\mathrm{Gr}\bigl(j,\ \varphi(T_D)\bigr),$$
+a family of dimension at most $\lfloor\min(t,2p)^2/4\rfloor\le p^2$, **independent of $c$**. In particular the
+image parameter is a point, a projective line, or a plane only when $\dim\varphi(T_D)\le2$; for larger output
+counts the parameter is a higher-dimensional Grassmannian. A necessary condition for feasibility follows at
+once: $\max_\lambda(\omega-r_D(\lambda))\le\dim\Phi\le n-k$, i.e. the rank deficiency of $P_D(\lambda)$ can
+never exceed the codimension of $K_0$.
 
 ---
 
@@ -310,10 +329,14 @@ Therefore the algorithm outputs exactly **feasible** or **infeasible**.
 
 ### B. The algorithm
 
-**[Definition 2] (image charts).** Let $\Phi_0=\varphi(W_0)$. The realisable image spaces are: $\{0\}$ (only if
-$\Phi_0=0$); the lines through $\Phi_0$ when $\Phi_0=0$, charted by
-$\Phi(s)=\operatorname{span}(\varphi_0+s\varphi_1)$, $s\in\mathbb R$, together with the point at infinity;
-$D^\circ$ itself. When $\dim\Phi_0\ge1$ only $\Phi_0$ and $D^\circ$ can occur, so no line family arises.
+**[Definition 2] (image charts).** Let $\Phi_0=\varphi(W_0)$ and $V_\varphi:=\varphi(T_D)$, of dimension
+$\le\min(n-k,2p)$. The realisable image spaces are the subspaces $\Phi\le V_\varphi$ with
+$\Phi_0\subseteq\Phi$, $\dim\Phi\le t$, satisfying the inequalities of Theorem 7; they are charted by the
+standard affine charts of $\bigcup_{j}\mathrm{Gr}(j,V_\varphi)$, each of which carries
+$j(\dim V_\varphi-j)\le p^2$ parameters. Two degenerate cases deserve names: $\Phi=\{0\}$ (possible only if
+$\Phi_0=0$ and $t\ge0$ with the lower inequality satisfied) and $\Phi=D^\circ$ itself (possible only if
+$V_\varphi=D^\circ$, i.e. only in the boundary case $\dim T_D=\omega$). When $\dim\Phi_0\ge1$ the
+one-dimensional families disappear; the line case occurs only when $\Phi_0=0$ and $\dim V_\varphi\ge2$.
 
 **[Algorithm 1] (decision at $c=2$, split, simple spectrum).**
 1. compute $K_0$, $N$, $M$, $A_{21}$, $\omega$, $c$, $t$;
@@ -351,25 +374,34 @@ objects live over $\mathbb Q$ even though the intermediate eigenvector data are 
 embedding of $\mathbb Q[t]/(f)$. Orthogonal complements and kernels are again Cramer, and the pencil entries
 are obtained by polynomially many field operations. $\square$
 
-**[Lemma 14] (degrees on an image chart).** On an image-line chart only one row of the pencil depends on the
-parameter $s$, and that dependence is affine; hence every maximal minor satisfies
-$$\deg_s\le1,\qquad \deg_\lambda\le\omega\le k .$$
+**[Lemma 14] (degrees on an image chart).** On a chart of $\mathrm{Gr}(j,V_\varphi)$ at most $j$ rows of the
+pencil depend on the chart parameters, and each dependence is affine. Hence every maximal minor satisfies
+$$\deg_{\text{param}}\le j\le\min(t,\,2p),\qquad \deg_\lambda\le\omega\le k .$$
+In particular on a line chart ($j=1$) the parameter degree is at most one.
 
-*Proof.* A maximal minor is multilinear in the rows; exactly one row varies, and it varies affinely. $\square$
+*Proof.* A maximal minor is multilinear in the rows; exactly the $j$ rows corresponding to a basis of $\Phi$
+vary, and they vary affinely in the chart coordinates. $\square$
 
-**[Theorem 15] (bit complexity).** Under the hypotheses of Theorem 12, Algorithm 1 runs in
+**[Theorem 15] (bit complexity).** Assume (i) $c=2$, (ii) simple spectrum, (iii) the split condition, and
+(iv) **$p$ fixed**, so that $n-k=\rank[C;CA]\le2p$ is bounded. Then Algorithm 1 runs in
 $\mathrm{poly}(n,\tau)$ bit operations, with arithmetic in number fields of degree at most $k^2$.
 
-*Proof.* There are $O(k^2)$ planes; for each, at most three image kinds, hence a constant number of charts;
-each chart carries one real parameter with $\deg_s\le1$, $\deg_\lambda\le\omega$, and heights
-$\mathrm{poly}(n,\tau)$; the gcd of the maximal minors over $L_D(s)[\lambda]$ costs
-$\mathrm{poly}(\omega,\deg_s,[L_D:\mathbb Q],\text{heights})$ by the standard subresultant bound [9]. Summing
-gives $\mathrm{poly}(n,\tau)$. $\square$
+*Proof.* There are $O(k^2)$ planes; for each, the realisable image spaces live in $V_\varphi=\varphi(T_D)$,
+whose dimension is at most $2p$ and hence bounded; so the number of charts and the number of parameters per
+chart are bounded independently of $k$ (at most $O(p^2)$ parameters, by Remark 5). On such a chart the pencil
+has $\deg_\lambda\le\omega$ and heights $\mathrm{poly}(n,\tau)$, and the gcd of the maximal minors over
+$L_D(\text{chart})[\lambda]$ costs $\mathrm{poly}(\omega,p,[L_D:\mathbb Q],\text{heights})$ by the standard
+subresultant bound [9]. Summing over the $O(k^2)$ planes gives $\mathrm{poly}(n,\tau)$. $\square$
 
-**[Remark 7] (the two boundaries).** Both hypotheses are essential. Without simplicity of the spectrum the base
-is positive-dimensional (a Grassmannian of dimension $2(d_\lambda-2)=O(n)$) and the number of charts is no
-longer polynomial. With $c$ allowed to vary, the number of components is $\binom{k}{c}$, which is exponential;
-the present method then gives at best $n^{O(cn+c^2)}$.
+**[Remark 7] (the two boundaries, and why $p$ must be fixed).** Hypothesis (iv) of Theorem 15 is not cosmetic.
+Without a bound on $n-k=\rank[C;CA]$ the space $V_\varphi=\varphi(T_D)$ grows with $k$, the fibre parameter has
+up to $p^2$-many free parameters, and the chartwise gcd is no longer a polynomial-time primitive. Note also
+that $c=2$ alone gives $\omega=k-2$, so $D^\circ$ is *large*: it is the bound on $n-k$, not the smallness of
+$c$, that controls the fibre. Likewise, without simplicity of the spectrum the base is positive-dimensional (a
+Grassmannian of dimension $2(d_\lambda-2)=O(n)$) and the number of charts is no longer polynomial. With $c$
+allowed to vary, the number of components is $\binom{k}{c}$, which is exponential. The present method
+therefore gives $\mathrm{poly}(n,\tau)$ only under fixed $p$ with simple spectrum, and at best
+$n^{O(cn+p^2)}$ in general.
 
 ---
 
@@ -408,15 +440,20 @@ replace the analysis of all layers.
 **[Proposition 17] (verbatim generalisation).** Theorems 4–8 hold with $2$ replaced by $c$: the base is
 $\mathcal B_{\rm pres}\subseteq\mathcal I_c(M)$, the fibre is $\mathrm{Gr}(t-w_0,T_D/W_0)$ with
 $T_D=K_0^\perp\cap(A_{21}D)^\perp$, the image space satisfies $\Phi(W)\subseteq D^\circ$ with
-$\dim D^\circ=c$, and the reduced criterion of Theorem 8 is unchanged. The effective image parameter ranges
-over $\bigcup_{j\le c}\mathrm{Gr}(j,D^\circ)$, of maximal dimension $\lfloor c^2/4\rfloor$.
+$\dim D^\circ=k-c=\omega$, and the reduced criterion of Theorem 8 is unchanged. The effective image parameter
+ranges over $\bigcup_{j\le\min(t,2p)}\mathrm{Gr}(j,\varphi(T_D))$, of dimension at most
+$\lfloor\min(t,2p)^2/4\rfloor\le p^2$.
 
 *Proof.* The proofs of Theorems 6–8 use only $\dim D=c$ and $M(D)\subseteq D$; the numerical value $2$ enters
 only in the list of possible image dimensions. $\square$
 
-**[Remark 9] (what remains open).** For general $c$ three obstructions persist: the enumeration of
-$\mathcal I_c(M)$ (exponential when $c$ varies), the choice of $\Phi$ (a Grassmannian of dimension up to
-$\lfloor c^2/4\rfloor$), and the absence of a rational parametrisation of the base in the non-simple case. Two
+**[Remark 9].** Note that $\dim D^\circ=\omega$, not $c$: since $c=k-\omega$, the annihilator of a
+$c$-dimensional subspace of an $\omega+c$-dimensional space has dimension $\omega$. For $c=2$ and $k=4$ the
+two coincide, which is why the small cases are misleading; in general $D^\circ$ is large and only the image
+$\varphi(T_D)$ is small.
+
+**[Remark 10] (what remains open).** For general $c$ three obstructions persist: the enumeration of
+$\mathcal I_c(M)$ (exponential when $c$ varies), the choice of $\Phi$ (a Grassmannian of dimension up to $p^2$), and the absence of a rational parametrisation of the base in the non-simple case. Two
 questions seem most promising: (a) whether the quantifier over $\Phi$ can be replaced by a rank or separation
 condition on the induced maps of $T_D/W_0$; (b) whether the layer index can be traded for $\dim U$ with
 $U=\pi_1(W)$, since $c=k-\dim U$. We do not know the answer to either.
@@ -426,7 +463,7 @@ $U=\pi_1(W)$, since $c=k-\dim U$. We do not know the answer to either.
 1. All structural results are for the split problem **S**; the unrestricted problem **U** is only reduced to a
    fibre description (Theorem 4) and its invariant-kernel structure is lost.
 2. The decision algorithm and the complexity bound require simple spectrum; the non-simple case is left open.
-3. No uniformity in $c$ is claimed; the honest general bound is $n^{O(cn+c^2)}$.
+3. No uniformity in $c$ is claimed; the honest general bound is $n^{O(cn+p^2)}$.
 4. The general invariant-plane variety is used only through its defining equations; no rational parametrisation
    is claimed.
 
@@ -488,7 +525,7 @@ section headings — the reviewer explicitly asked for them.
 1. Theorem 9 is a *simple-spectrum* classification. Remark 6 is the disclaimer for the general case; it must
    not be dropped, because no rational parametrisation of the general invariant-plane variety is claimed.
 2. Theorems 12 and 15 depend on simple spectrum and on $c=2$; Remark 7 lists both boundaries and the honest
-   general bound $n^{O(cn+c^2)}$.
+   general bound $n^{O(cn+p^2)}$.
 3. The two prescribed-row conditions ($P_{K_0}(V_0)\subseteq D^{\perp_{K_0}}$ and $W_0\subseteq W$, plus
    $W_0\subseteq T_D$) are independent and both are needed; Remark 3 explains why omitting the base condition
    is a real error.
