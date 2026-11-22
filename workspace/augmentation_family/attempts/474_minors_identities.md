@@ -14,6 +14,14 @@ $D_I(X)$ 的两行是 $(\ell N,\ \ell AN)$，$\ell\in\bar V^*$ 是**同一个泛
 $$\Delta_{ij}=\det\begin{pmatrix}\ell N_i&\ell N_j\\ \ell AN_i&\ell AN_j\end{pmatrix}
 =\ell^{\mathsf T}\bigl(N_i(AN_j)^{\mathsf T}-N_j(AN_i)^{\mathsf T}\bigr)\ell .$$
 
+## 做法
+
+把第 $(i,j)$ 个子式写成 $\ell$ 的二次型，识别其矩阵结构（秩），再问这族二次型是否满足额外的恒等式（除了 $2\times s$ 矩阵的 Plücker 关系）。
+
+## 进展
+
+（见下文"结果（第一层）"。）
+
 ## 结果（第一层）
 
 1. **每个 $\Delta_{ij}$ 是 $\ell$ 的二次型**，其矩阵 $M_{ij}=N_i(AN_j)^{\mathsf T}-N_j(AN_i)^{\mathsf T}$ 是**两个秩一矩阵之差**
