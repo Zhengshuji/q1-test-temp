@@ -104,7 +104,9 @@ Fixed rows give \(V_0=\operatorname{span}\{(L_0)_iN\}\), and the compatible loci
 \(\{W:U\subseteq W\}\cong\operatorname{Gr}(\omega-d,k-d)\) with
 \(U=\operatorname{span}\{(L_0)_iN,(L_0)_iAN\}\), \(d=\dim U\).
 
-Two standing facts. First, **kernel lemma**: \((5a)'\) forces \(\ker H=\ker H_A\). Second, **fibrewise
+Two standing facts. First, the **kernel lemma**, in its correct form: it is \((5a)'\) **together with** \((5b)'\) that forces
+\(\ker H=\ker H_A\). Row inclusion alone gives only \(\ker H\subseteq\ker H_A\) (take \(H=(1\ 0)\), \(H_A=(0\ 0)\));
+the missing step is \(\lambda=0\) in \((5b)'\), which gives \(\operatorname{rank}H_A=\omega=\operatorname{rank}H\) and hence equal row spaces. Second, **fibrewise
 rigidity**: in a fibre the feasible set is Zariski open, so no polynomial condition beyond the fibre can be imposed
 on the free rows. (The correct phrasing, after a correction: fixing \(W\), the allowed free pairs form
 \(\mathcal T_W\), the choices meeting the rank requirement form an open subset, and when \(m\ge\dim\mathcal T_W\)
@@ -123,7 +125,8 @@ the existence of such a choice is equivalent to the two conditions below.)
 Necessity: \(\operatorname{rank}H=\omega\) forces the first components of the fixed and free rows to span \(W\),
 which is (R); the rows of the pencil are the evaluations of pairs in \(\mathcal T_W\), so rank \(\omega\) for all
 \(\lambda\) forces (E). Sufficiency: take a basis of \(\mathcal T_W\) as the free rows; (R) gives
-\(\operatorname{rank}H=\omega\), (E) gives rank \(\omega\) for the pencil at every \(\lambda\).
+\(\operatorname{rank}H=\omega\), (E) gives rank \(\omega\) for the pencil at every \(\lambda\). This requires
+\(m\ge\dim\mathcal T_W\); the version valid for an arbitrary row budget is stated in II.2b.
 
 Two remarks that were learned the hard way and that the report is meant to make explicit.
 
@@ -137,6 +140,24 @@ Two remarks that were learned the hard way and that the report is meant to make 
    concrete instance confirms the drop.
 2. (E) **cannot** be dropped in favour of (R). The case \(\mathcal T_W=\{0\}\oplus W\) satisfies a projection-type
    condition while \(\pi_1=0\), so rank completion fails.
+
+### II.2b Row budget: the criterion for arbitrary \(m\)
+
+With \(\mathcal W_0=\operatorname{row}[L_0N\ L_0AN]\), the hypothesis-free form is
+
+> **Theorem.** For fixed \(W\) and a budget of \(m\) free rows, the layer is feasible if and only if there is a subspace
+> \(\mathcal U\) with
+> \[ \mathcal W_0\subseteq\mathcal U\subseteq\mathcal T_W,\qquad \dim(\mathcal U/\mathcal W_0)\le m,\qquad
+> \operatorname{span}(V_0\cup\pi_1(\mathcal U))=W,\qquad \pi_\lambda(\mathcal U)=W\ \ \forall\lambda . \]
+
+Necessity: take \(\mathcal U\) to be the span of all row pairs of the design. Sufficiency: take a basis of
+\(\mathcal U\) adapted to \(\mathcal W_0\), realise the \(\dim(\mathcal U/\mathcal W_0)\) basis elements outside
+\(\mathcal W_0\) as free rows (every element of \(\mathcal S\) is \((rN,rAN)\) for some row \(r\)), and pad with zero
+rows; the row space of \(H\) is then \(\operatorname{span}\pi_1(\mathcal U)\) and the pencil's row space is
+\(\pi_\lambda(\mathcal U)\). Row-count exactness: the construction needs exactly
+\(\dim(\mathcal U/\mathcal W_0)\) free rows, so
+\[ q_{\min}=r_0+\min\{\dim(\mathcal U/\mathcal W_0)\}. \]
+The criterion of II.2 is the case \(m\ge\dim(\mathcal T_W/\mathcal W_0)\) with \(\mathcal U=\mathcal T_W\).
 
 ### II.3 Parametrising the admissible row-pair spaces (the \(D_I\) construction)
 
