@@ -1,3 +1,9 @@
+> **更正（483；专家审阅）**：引理 B 的**第二部分**需补一个条件——要断言"公共因子在特化后仍存在"，
+> 只排除 $\operatorname{lc}(\tilde g)=0$ **不够**；还必须用同一个非零多项式 $D$ **清除 $g$ 与所有 $h_J$ 的系数分母**。
+> 正确开集为 $V_-=\{p\in\mathcal B_R:\ D(p)\ne0,\ \operatorname{lc}(\tilde g)(p)\ne0\}$，
+> 其中 $\tilde g,\tilde h_J\in R[\lambda]$ 满足 $f_J=\tilde g\tilde h_J$ 于 $R_D[\lambda]$。
+> **第一部分（Bézout 清分母）保持不变** ✓。
+
 # 481 阶段 3C：铅笔 $P(\lambda;X,Y)$ 的 **函数域 gcd** 与 **leading-coefficient** 引理（仅泛型，不含实点）
 
 > 承接 [480](480_grassmann_parameterization_of_FW.md)（3A/3B）。本文件只做 **(E)** 的代数侧：

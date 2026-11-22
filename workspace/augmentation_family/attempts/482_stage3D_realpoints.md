@@ -1,3 +1,7 @@
+> **已修正（483）**：3D 的正确目标是 $V(\mathbb R)\ne\varnothing$（原始设计允许实矩阵），
+> $V(\mathbb Q)\ne\varnothing$ 只是**构造性证书**（更强但非必需）。
+> 故本文末尾的二选一问题应改为 "$V(\mathbb C)\ne\varnothing$ 而 $V(\mathbb R)=\varnothing$"。见 [483](483_realpoint_certificate.md)。
+
 # 482 阶段 3D：$V=\{D\ne0\}$ 是否含**实点/有理点**——可证书化的一半与不可得的另一半
 
 > 承接 [481](481_pencil_gcd_and_specialization.md)（引理 B 是**开集级**结论）。本文件处理 3D：
