@@ -1,3 +1,12 @@
+> **已按专家审阅补严（487 回合）**：
+> ① Bézout 次数界 $(s-1)\omega$ 的证明改为**归纳**：令 $g_i=\gcd(f_1,\dots,f_i)$，用扩展 Euclid 得
+> $g_i=u_ig_{i-1}+v_if_i$ 且 $\deg u_i<\deg(f_i/g_i)\le\omega$、$\deg v_i<\deg(g_{i-1}/g_i)\le\omega$，逐次代入即得；
+> 并显式处理退化情形（某个 $f_j\equiv0$、某个 $f_j$ 为非零常数、$s=1$、$\omega=0$）。
+> ② 增设**单独引理**：$\gcd_{\mathbb R[\lambda]}(f_J)=1\iff\gcd_{\mathbb C[\lambda]}(f_J)=1$
+> （系数实 ⟹ 域扩张不改变 gcd 是否为常数），故用实系数 Bézout 恒等式处理**复数**谱条件是合法的。
+> ③ 术语更正：485 的公式是"**有限维存在实代数公式**"（existential first-order over the reals），
+> 不是"量词自由公式"——只有括号内部是量词自由的。
+
 # 485 单层谱可行性的 $\exists\mathbb R$ 编码：**可判定**（Bézout 次数有显式上界）
 
 > 承接 [484](484_exceptional_recursion.md) 与专家的审计。本轮把"每层实点存在性"从**无处理方案**推进到
