@@ -1,3 +1,12 @@
+> **已按专家审阅修正（485 回合）**：
+> ① **命题 1** 应写成**条件性良基**：对当前 $Z_k$ 的每个不可约分支 $Y$，切分多项式须满足 $D_k|_Y\not\equiv0$；
+> 否则 $Y\cap\{D_k=0\}=Y$ 不下降 ✗。Noether 性只保证严格下降链有限，**不**保证每一步自动下降；
+> 且过程是**递归树**（分支会分裂），不是单一集合链。
+> ② **命题 3** 须把点域写成 $\mathbb R$、并把"相交"精确为
+> $V(Y)(\mathbb R)\cap\mathcal P_{\mathrm{legal}}(\mathbb R)\ne\varnothing$，沿递归树 $\mathscr T$ 取并：
+> $\text{层可行}\iff\exists Y\in\mathscr T:\ V(Y)(\mathbb R)\cap\mathcal P_{\mathrm{legal}}(\mathbb R)\ne\varnothing$。
+> ③ 每层的实点存在性**不是黑箱**：可用 [485](485_existsR_encoding.md) 的 $\exists\mathbb R$ 编码处理（可判定、复杂度未控）。
+
 # 484 例外集递归：泛型不可行 $\ne$ 整分支不可行；正确的判定结构是**分层证书搜索**
 
 > 承接 [481](481_pencil_gcd_and_specialization.md)（开集级）与 [483](483_realpoint_certificate.md)（实点证书）。
