@@ -1,3 +1,7 @@
+> **已撤回（478）**：本文的"两实秩条件"**不充分**——$(E)$ 必须是完整的**铅笔秩条件**
+> $\dim\pi_\lambda(\mathcal T_{W_X})=\omega\ \forall\lambda$（要查 $\gcd$），
+> 不能只写成 $\operatorname{rank}Z_2=a$ 与 $\operatorname{rank}[\bar V_0;Z_1]=a$。见 [478](478_E_lambda_coupled.md)。
+
 # 470 (R)(E) 在 $\ker D_I(X)$ 上的显式形式：两个**秩条件**，都在同一个秩层上
 
 > 承接 469（同构定理）。本轮把两个子空间等式翻译成 $\ker D_I(X)$ 的矩阵条件。

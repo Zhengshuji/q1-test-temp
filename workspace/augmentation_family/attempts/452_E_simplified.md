@@ -1,3 +1,7 @@
+> **已撤回（478）**：$(E)\iff\pi_2(\mathcal T_W)=W$ **不成立**——$E_\lambda$ 的像是
+> $\{(\lambda x-y)\}$，**不是**两个投影之和（$x,y$ 由同一个 $r$ 耦合）。准确核验：$\lambda=i$ 时
+> $\dim\pi_\lambda(\mathcal T_W)=1<\omega$。必须回到完整的铅笔秩条件（$\gcd$）。见 [478](478_E_lambda_coupled.md)。
+
 # 452 (E) 的简化：$E_\lambda(\mathcal T_W)=W\ \forall\lambda\iff\pi_2(\mathcal T_W)=W$（不需要 $\gcd$）
 
 > 承接 449（(R)∧(E) 命题）与 451（split 塌缩）。本轮做一件更基础的事：
