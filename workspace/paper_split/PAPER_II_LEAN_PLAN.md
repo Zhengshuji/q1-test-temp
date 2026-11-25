@@ -179,13 +179,12 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨 9）**：Paper II 的全部 math 条目与 `DECℂ` 正向/单调已 Lean 化；
-**实压缩主引理已证**：`real_compress`（可行实设计 → `t = dim(W/W₀)` 行的实设计，`W` 不变），
-其两块拼图 `rowSpace_map_complex`（复化的行空间恒等式）与 `finrank_WR_eq`/`finrank_W0_eq`
-（`dim_ℂ W = dim_ℝ V`、`dim_ℂ W₀ = dim_ℝ V₀`）都已落地。**唯一余项**：
-`feasible_to_decC` —— 把 `IsFeasible` 转成 `DECℂ` 的 `rawAlgebraic`/`rawSpectral`（需要 Paper I 的
-raw ↔ compressed 等价，例如 `DEC_iff_compressed` 内部的转换），随后 `DECℂ` 版饱和/最小阶即得。
-artifact 仓库 commit `5e1c7b0`（83 条审计）。
+**当前状态（2026-11-27 凌晨 10）**：**Paper II 的 Claim 5 已在实设计规格（`DECℂ`）上完全闭合**——
+`decC_to_feasible_design`（正向暴露 R）+ `real_compress` + `feasible_to_decC`（压缩→DECℂ）+
+`decC_saturates`（饱和）+ `decC_mono`（单调）。全部 math 条目与 `DECℂ` 正向/单调此前已 Lean 化。
+**剩余（可选/收尾）**：①`DECℂ` 版"最小阶 = r₀ + t_min"需把 `tMin` 限制到"可由实设计实现"的可行 W
+上（一般的复可行 W 不一定可实化，这是 Lean 的 tMin 与论文 t_min 的细微差别）；②M3 文档收尾与
+并行会话对齐。artifact 仓库 commit `b52f169`→`4b9d7da`（86 条审计）。
 
 **并发提醒（2026-11-27）**：artifact 仓库出现来自另一会话的提交（`1453560`、`e6622c4`），
 `Q1Paper/PaperII/` 与 `paper/` 的本次改动已在其提交中；后续只 `git add` 本会话的路径。
