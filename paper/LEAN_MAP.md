@@ -117,3 +117,32 @@ instead of being removed.
 4. **Minimum order** (`prop:minorder`): after 1–3.
 5. Everything else is either blocked on the expert (items 3 and 5 of `91_lean_followup.md`)
    or deliberately paper-level.
+
+## Paper II: Lean coverage (added 2026-11-27)
+
+Paper II's Lean tree is `Q1Paper/PaperII/` (published by the artifact repository at its
+root `Q1Paper/PaperII/`).  State: `lake build Q1Paper.PaperII.MainTheorems` = 9177 jobs,
+0 errors; **90 declarations audited** (`Q1Paper/PaperII/Audit.lean`, checked by
+`scripts/check_paperI_axioms.py`) with only `propext`, `Classical.choice`, `Quot.sound`.
+The paper item -> declaration table is the artifact's `docs/PAPER_II_PROOF_MAP.md`; the
+module table is `docs/PAPER_II_MODULE_MAP.md`; the in-tree index is
+`Q1Paper/PaperII/Claims.lean` + `ClaimsCheck.lean`.
+
+| Paper item | Lean declaration | Module |
+|---|---|---|
+| Claim 4, forward | `Q1Paper.claim4_sandwich` (Paper I) + `decC_to_feasible` | `PaperII/Sandwich.lean` |
+| Claim 4, converse (`DEC`) | `feasible_to_DEC` | `PaperII/Converse.lean` |
+| Claim 4, converse (`DECℂ`) | `feasible_to_decC` (via `real_compress`) | `PaperII/Realification.lean` |
+| Claim 5, monotone (`DECℂ`) | `decC_mono` | `PaperII/Monotone.lean` |
+| Claim 5, saturation (`DEC`) | `dec_saturates` | `PaperII/Saturate.lean` |
+| Claim 5, saturation (`DECℂ`) | `decC_saturates` | `PaperII/Realification.lean` |
+| Prop 1 (`DEC`) | `tMin_le_iff_dec`, `tMin_le_two_ell`, `le_tMin_of_lowerBound`, `dec_sInf_tMinSet` | `PaperII/MinOrder.lean` |
+| Prop 1 (`DECℂ`) | `tMinC_le_iff_decC`, `decC_sInf_tMinCSet` | `PaperII/Realification.lean` |
+| Prop 2 | `lowerBound_core`, `lowerBound_sub`, `finrank_sup_pi_le` | `PaperII/LowerBound.lean` |
+| Prop 3, numerical half | `t_eq_of_finrank` | `PaperII/LowerBound.lean` |
+| Prop 3, `(G,b)` direction | `graphExt_piLam`, `graphExt_feasible`, `t_eq_of_graph` | `PaperII/GraphExtension.lean` |
+| Prop 3, converse | `exists_graph_representation` | `PaperII/GraphExtract.lean` |
+| Theorem 4, ordering only | `dec_sInf_tMinSet` / `decC_sInf_tMinCSet` (the `O(log)` count is not formalised) | `PaperII/MinOrder.lean`, `Realification.lean` |
+
+Not formalised in the Paper II tree: the `O(log(ℓ+2))` call count, the OPT/FIND
+corollaries, and the appendix instance (numerical certificate).
