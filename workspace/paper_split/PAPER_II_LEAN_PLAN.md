@@ -179,12 +179,12 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨 10）**：**Paper II 的 Claim 5 已在实设计规格（`DECℂ`）上完全闭合**——
-`decC_to_feasible_design`（正向暴露 R）+ `real_compress` + `feasible_to_decC`（压缩→DECℂ）+
-`decC_saturates`（饱和）+ `decC_mono`（单调）。全部 math 条目与 `DECℂ` 正向/单调此前已 Lean 化。
-**剩余（可选/收尾）**：①`DECℂ` 版"最小阶 = r₀ + t_min"需把 `tMin` 限制到"可由实设计实现"的可行 W
-上（一般的复可行 W 不一定可实化，这是 Lean 的 tMin 与论文 t_min 的细微差别）；②M3 文档收尾与
-并行会话对齐。artifact 仓库 commit `b52f169`→`4b9d7da`（86 条审计）。
+**当前状态（2026-11-27 深夜）**：**Paper II 的全部论文 math 条目已在实设计规格上闭合**——
+Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 2ℓ`、`qmin-lb`，以及
+`DECℂ` 版 `tMinC ≤ r ↔ DECℂ r`）、Prop 2、Theorem 4 顺序部分、Prop 3 双向；实压缩链
+（`real_compress`→`feasible_to_decC`→`decC_saturates`→`tMinC_le_iff_decC`）全部 Lean 化。
+**剩余仅 M3/论文层**：接口计数、OPT/FIND 推论、附录实例（已在 proof map 登记）；以及
+`Read/` 入口与 STATUS 一致性。artifact 仓库 commit `f1b934e`→`f8fe881`→`9bf8e64`（90 条审计）。
 
 **并发提醒（2026-11-27）**：artifact 仓库出现来自另一会话的提交（`1453560`、`e6622c4`），
 `Q1Paper/PaperII/` 与 `paper/` 的本次改动已在其提交中；后续只 `git add` 本会话的路径。
