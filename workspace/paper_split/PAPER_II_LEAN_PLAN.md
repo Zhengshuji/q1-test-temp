@@ -1,0 +1,198 @@
+# Paper II 的 Lean 计划（2026-11-25 拟定）
+
+> 目标：把 Paper II（`paper/current/paper_II_minorder.tex`，最小阶与最小阶构造）中**值得形式化**的陈述
+> 做成可编译、可审计的 Lean，并按 artifact 仓库现有规范接入 CI。
+> 规范依据：artifact 仓库 `docs/CONVENTIONS.md`、`Q1Paper/AGENTS.md`、本仓库 `CLAUDE.md §4/§5`。
+> 本文件是**计划**，不是状态；状态以各模块的编译/审计结果和 `paper/LEAN_MAP.md` 为准。
+
+---
+
+## 0. 背景：上一轮的产出发生了什么
+
+2026-11-23 曾在 WSL 工作树写过 5 个 Paper II 模块（`Wof`、`Sandwich`、`SandwichConverse`、
+`Proposition2`、`Claim5`，约 700 行，全部编译通过）。2026-11-25 的 P1–P3 重组把它们**删除**了：
+它们只存在于 `~/WorkSpace/lean4/Q1Paper/`，没有走 promote 流程，也没有进 artifact 仓库
+（现在 `_attic/` 里只剩探针文件）。
+
+**结论（流程教训）**：Paper II 的每个模块一编译通过就 promote 进 artifact 仓库并 commit，
+不允许只在 WSL 里生长。
+
+**好消息**：上一轮的数学内容大部分已被 Paper I 的新树覆盖，且换了更贴近论文的编码。
+重做只需要补 Paper II 独有的部分，**不重写 sandwich**。
+
+---
+
+## 1. 复用地基（已核实存在的声明，不要重证）
+
+| 声明 | 位置 | 在 Paper II 中的角色 |
+|---|---|---|
+| `Q1Paper.PaperI.DEC` / `DECℂ` / `MINDEC` / `MINDECℂ` | `PaperI/S00_Interface/Interface.lean:68,84,76,95` | 判定问题；Paper II 用 `DECℂ`（实设计、复秩） |
+| `DEC_iff_compressed` | `PaperI/S01_Compression/CompressionMatrix.lean:258` | 原始条件 ↔ 压缩块 |
+| `claim4_sandwich` | `PaperI/S02_Subspace/Claims38.lean`（约 190 行） | `W₀ ≤ W ≤ T` 且 `dim W ≤ dim W₀ + r`（正向） |
+| `claim4_converse` / `claim4_converse_zero` | `PaperI/S02_Subspace/Claim4Converse.lean:52,143` | **逆命题已存在**：满足 sandwich 的 `W` 由某个 `R` 实现 |
+| `pairRowSpace`、`pi1/pi2/piLam_pairRowSpace` | `PaperI/S02_Subspace/Claims38.lean:236,239,251,263` | 即上一轮的 `Wof` 与三条桥接（改名） |
+| `claim5_conditions_depend_on_W` | 同上（约 277 行） | (5a)/(5b) 只依赖 `W` |
+| `claim6_struct` | 同上（约 330 行） | `ω+1 ≤ dim W ≤ 2ω`（带 `IsAlgClosed`、`0 < ω`） |
+| `claim7_DEC_succ` | 同上:586 | `DEC r → DEC (r+1)`（一般域 `K`） |
+| `piLam`、`finrank_add_one_le_of_spectral` | `Q1Paper/BoundLower.lean:31,71` | 谱条件下界的一半 |
+| `pi1`、`pi2` | `Q1Paper/SubspaceProjection.lean:27,31` | 两个投影 |
+| `rowSpace`、`mem_rowSpan_iff_exists_vecMul`、`exists_rows_mul_eq` | `Q1Paper/RowSpaceAlgebraic.lean:24`、`Claims38.lean` | 行空间与提升 |
+
+**由此，Paper II 真正缺的只有 6 件事**：`t = dim(W/W₀)` 这一层、`DECℂ` 的单调性、饱和、
+最小阶 `q_min = r₀ + t_min`（含 `t_min ≤ 2ℓ`）、谱下界、紧性判据；外加 M2 的接口/算法正确性。
+
+---
+
+## 2. 决策（已经 ChatGPT 评审，见 §8）
+
+1. **不照搬 Paper I 的 `S0x` 目录**。Paper II 初期用 `Q1Paper/PaperII/` 下约 6 个模块，
+   按“证什么”命名；命名空间承载 API 名，文件路径可后移（`CONVENTIONS.md §4`）。
+2. **不复述 Paper I 已覆盖的定理**；每个模块的 docstring 写明 `Reuses:` 清单。
+3. **极小值用 `WithTop ℕ`**（不可行 = `⊤`），矩阵维度仍用 `ℕ`；不把 `⊤` 混进维度类型。
+4. **文档、生成器、`Read/`、CI 放最后**（M3）。先稳定数学与声明，再冻结阅读材料。
+5. **不做**：位复杂度、Renegar/BPR 等外部实代数算法的正确性、附录实例的数值证书（已在精确算术层）。
+
+---
+
+## 3. M1：核心最小阶数学（先做，一次会话一件事）
+
+### M1.1 `PaperII/Interface.lean`
+- `t (W₀ W) : ℕ`（商维数）、`t_eq_finrank_sub`（`W₀ ≤ W` 时 `t = dim W − dim W₀`）、
+  `t_le_iff`：`t W₀ W ≤ r ↔ finrank W ≤ finrank W₀ + r`（与 `claim4_*` 的假设形式对接）；
+- `decC`：把 `PaperI.DECℂ` 包装成 Paper II 的 `DecOrder`（含 `r0`），并证 `DecOrder ↔ DECℂ`。
+- **验收**：`lake build Q1Paper.PaperII.Interface`；文件首行 docstring 是模块路径；无 `sorry`。
+
+### M1.2 `PaperII/Monotone.lean`
+- **风险 A**：`DECℂ` 的单调 `decC_succ`、`decC_mono`（`r ≤ r'`）。首选从 `claim7_DEC_succ` 桥接；
+  若桥接比复制贵，就在 `DECℂ` 上重跑同一证明（同一数学，换定义），并在 docstring 说明。
+- **饱和**：`decC_saturates : t W₀ T ≤ r → (DecOrder r ↔ DecOrder (t W₀ T))`。
+  正向用 `claim4_converse`（`dim W ≤ dim W₀ + t`），反向是一行。
+- **验收**：双向等价；与 `claim7_*` 无重复证明；`#print axioms` 只有三条。
+
+### M1.3 `PaperII/MinOrder.lean`
+- `tMin : WithTop ℕ`（`sInf` 升到 `WithTop`，空集 = `⊤`）、`qMin : WithTop ℕ`、`qMin_eq : qMin = r0 + tMin`；
+- `tMin_le_two_mul_ell : tMin ≤ 2 * ℓ`，`ℓ = finrank (rowSpace (A * N))`；
+  中间需要 `ω ≤ ℓ`：由 `rowSpace_mul_le` 得 `rowSpace (L*A*N) ⊆ rowSpace (A*N)`，再用
+  `pi1_pairRowSpace`/`claim5`。
+- **验收**：不可行时两者都 `⊤`；可行时 `qMin` 被取到（`WithTop` 的 `sInf_mem` 版本）。
+
+### M1.4 `PaperII/LowerBound.lean`（Paper II 最有价值的新数学）
+- 重写 `finrank_sup_pi_le`（`TightDim.lean` 已不存在）与 `finrank_pi1_mono`；
+- `lowerBound_core : a + 1 ≤ s₀ + t`（`a = finrank (π₁ W₀ ⊔ π₂ W₀)`，`[IsAlgClosed K]`，`0 < ω`）；
+- `lowerBound_sub`（`s₀ ≤ a` 时的减法形式）、`qMin_lower : r0 + (a + 1 - s₀) ≤ qMin`。
+- **验收**：假设与论文 Prop 2 逐条对应；`a + 1 ≤ s₀ + t` 是主陈述（避免 ℕ 截断减法）。
+
+---
+
+## 4. M2：结构刻画与算法正确性
+
+### M2.1 `PaperII/Tightness.lean`
+- 论文 Prop 3 的 **(G,b) ⇒** 方向：构造 `W(G,b) = {(h, Gh + αb)}`，证 `dim = a+1`、`W₀ ⊆ W ⊆ T`、
+  谱条件，从而 `tMin ≤ a − s₀ + 1`；与 `lowerBound_core` 合起来给出等式条件。
+- 反方向（`ker π₁|_W` 一维 + 截面）**明确列为可选**；若做，单独一个文件。
+
+### M2.2 `PaperII/Opt.lean`
+- 抽象二分引理：单调谓词 `P : ℕ → Prop`、`∃ n, P n` ⟹ 返回最小可行 `n`（用 `Nat.find`，与 DEC 后端解耦）。
+- `opt_correct : DecOrder` 的二分返回 `qMin`（条件：`DecOrder` 单调 + 饱和，已在 M1 得到）。
+
+### M2.3 `PaperII/Find.lean`
+- 只证 **lifting**：`claim4_converse` 已经给出 `∃ R, rowSpace [L₀;R] * M = W`，
+  把 `W` 反推成 `R` 的构造写成接口；**明确声明**未验证 BPR 采样算法。
+
+---
+
+## 5. M3：工程收尾（与 Paper I 对齐）
+
+1. `PaperII/Audit.lean` + `scripts/check_paperII_axioms.py`（或给现有脚本加 `--paper` 参数）。
+2. `PaperII/Claims.lean`（叙述）/ `ClaimsCheck.lean`（每条一个 `#check`）。
+3. 生成器：`generate_paperII_claims.py`、`generate_paperII_modules.py`（或泛化现有脚本），
+   `docs/PAPER_II_PROOF_MAP.md`、`docs/PAPER_II_MODULE_MAP.md`，`Read/` 入口。
+4. `scripts/check.sh` 与 CI 加 Paper II 条目；`paper/LEAN_MAP.md` 与
+   `paper/current/paper_II_minorder.tex` 的 `tab:evidence` 同步。
+5. 收尾命令（与 `CONVENTIONS.md §6` 同构）：
+   `lake build Q1Paper.PaperII.MainTheorems` → `Audit` → 生成器 `--check` → `check_consistency.py`。
+
+---
+
+## 6. 风险与待定
+
+| # | 风险 | 处理 |
+|---|---|---|
+| A | `DECℂ`（复秩）与 `DEC`（一般域）的桥接成本未知 | M1.1 先做探针；贵就复制 `claim7` 的证明 |
+| B | `WithTop ℕ` 的算术语（`r0 + tMin`）会有 coercion 摩擦 | 先只在 M1.3 用；若太痛退 `Option ℕ` + 非空假设 |
+| C | `t ≤ r` 与 `finrank W ≤ finrank W₀ + r` 的等价需要 `W₀ ≤ W` | M1.1 的 `t_le_iff` 明确假设 |
+| D | 名字冲突（`claim5_*`/`claim6_*`/`claim7_*` 已被 Paper I 占用） | Paper II 用 `prop1_*`、`prop2_*`、`sat_*`、`tight_*` 前缀 |
+| E | 论文 `tab:evidence` 的等级与 Lean 实际强度可能不一致 | M3 逐行核对，只写 `[Lean]`/`[Lean-conditional]` |
+
+**不做**：Theorem 4 的 `O(log(ℓ+2))` 次调用（复杂度计数）、Cor OPT/FIND 的位复杂度、附录实例的数值重算。
+
+---
+
+## 7. 下一步（按顺序，每步一次 commit）
+
+1. **M1.1 探针**：在 WSL 建 `ScratchP2Interface.lean`，确认 `DECℂ → pairRowSpace → claim6_struct`
+   这条链无额外假设；通了就 promote 成 `PaperII/Interface.lean`。
+2. M1.2 饱和 + `DECℂ` 单调；M1.3 最小阶；M1.4 谱下界。
+3. 每完成一个模块：`lake build` → `#print axioms` → promote → commit（artifact 仓库）。
+4. M1 全绿后，再决定 M2 的取舍（Tightness 反方向是否值得）。
+5. M3 收尾时再生成 `docs/PAPER_II_*` 与 `Read/`，避免过早冻结。
+
+---
+
+## 8.5 进展（2026-11-25 夜，M1 已开工）
+
+| 模块 | 内容 | 状态 |
+|---|---|---|
+| `Q1Paper/PaperII/Interface.lean` | 列分裂 `Mcol`/`Φ`、`Φ_vecMul`、`map_rowSpace_Mcol`（row(M) 编码 ↔ pair 编码）；`t`、`t_eq_finrank_sub`、`t_le_iff`；`DecOrder`；`IsFeasible` + `isFeasible_pairRowSpace_iff` | 编译通过，10 条声明公理审计只有 `propext/Classical.choice/Quot.sound` |
+| `Q1Paper/PaperII/Sandwich.lean` | `Ac/L0c/Rc/Lc`、`W0/TR/WR`、`W0_eq_map/TR_eq_map/WR_eq_map`、**`decC_to_feasible`**（`DECℂ r → ∃W, W₀≤W≤T ∧ feasible ∧ t≤r`） | 编译通过，审计三条 |
+| `Q1Paper/PaperII/Monotone.lean` | `pairRowSpace_fromRows`（行堆叠分裂）、`pairRowSpace_pad`（补零行不动 `W`）、**`decC_mono_add`**（`DECℂ r → DECℂ (r+c)`）、`decC_mono`（`r ≤ r'`） | 编译通过，审计三条 |
+| `Q1Paper/PaperII/LowerBound.lean` | `finrank_sup_pi_le`（`rank[U₀;V₀] ≤ ω`）、`finrank_pi1_mono`、**`lowerBound_core`**（`a + 1 ≤ s₀ + t`）、`lowerBound_sub`（`s₀ ≤ a` 时的减法形式） | 编译通过，审计三条 |
+| `Q1Paper/PaperII/Converse.lean` | `WRc`（复设计）、`WRc_eq_map`、`map_symm_map`、**`feasible_to_DEC`**（反向 sandwich，复设计） | 编译通过，审计三条 |
+| `Q1Paper/PaperII/Saturate.lean` | **`DEC_to_feasible_c`**（正向，复设计）、`t_le_t_of_le`、**`dec_saturates`**（`DEC r ↔ DEC m`）、`dec_mono_complex` | 编译通过，审计三条 |
+| `Q1Paper/PaperII/MinOrder.lean` | `tMinSet`、`tMin : WithTop ℕ`、**`tMin_le_iff_dec`**（`t_min ≤ r ↔ DEC (r₀+r)`）、`ell`、`omega_le_ell`、`t_le_two_ell`、**`tMin_le_two_ell`**（Prop 1） | 编译通过，审计三条 |
+| `Q1Paper/PaperII/Audit.lean` / `Claims.lean` / `ClaimsCheck.lean` | 48 条声明的公理审计；论文条目 ↔ 声明对照（ClaimsCheck 逐条 `#check`） | `lake env lean` 通过；审计全部 `propext/Classical.choice/Quot.sound` |
+| `Q1Paper/PaperII/MainTheorems.lean` | 聚合入口（import 上面七个） | `lake build` 通过（9174 jobs） |
+
+**已接入 artifact 仓库**（commit `feb5b06`）：`Q1Paper/PaperII/` 11 个文件；`paper_lean_index.py`
+跳过 PaperII（Paper II 有独立 Claims 表）；`.github/workflows/build.yml` 与 `scripts/check.sh`
+增加 Paper II 的 build + ClaimsCheck + Audit 步骤；本地 `check_consistency.py` 与四个生成器
+`--check` 全绿。
+
+关键做法：Paper II 的 `W` 用 pair 编码（Claim 5/6 的语言），而 Claim 4 的 sandwich 在
+row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv.sumArrowLequivProdArrow`
++ `finSumFinEquiv`），于是 sandwich 的两个方向都**直接复用** `claim4_sandwich` /
+`claim4_converse`，不重证。
+
+**发现的集成约束（M3 必须先处理）**：artifact 仓库的 `scripts/paper_lean_index.py` 扫描
+`Q1Paper/**/*.lean` 生成 `docs/PAPER_I_MODULE_MAP.md`；把 `PaperII/` 放进 artifact 仓库会让该
+`--check` 变红（"stale"）。所以 Paper II 的 promote 必须和生成器改造（加 `--paper` 参数或独立
+`docs/PAPER_II_MODULE_MAP.md`）同批提交，不能只拷文件。
+
+当前备份：`workspace/paper_II_lean/` 是 WSL 工作树 `PaperII/` 五个文件的镜像（防再次丢失）。
+
+**规格决定（2026-11-26 夜，ChatGPT 复核）**：坚持 `DECℂ`（实设计、复秩），不改用 field-generic
+`DEC`。反向 sandwich 因此不能直接套 `claim4_converse`（它返回 K 上的 `R`）。需要补一条**实压缩引理**：
+
+1. `realification_of_feasible_W`：Paper II 构造的可行 `W` 是某个实子空间的复化
+   （`W = W_ℝ ⊗_ℝ ℂ`，`W0_ℝ ⊆ W_ℝ ⊆ T_ℝ`，`dim_ℝ W_ℝ ≤ dim_ℝ W0_ℝ + r`）；
+2. `real_sandwich_converse`：对 `W_ℝ` 用 K = ℝ 的 `claim4_converse`，再复化，得到**实** `R`。
+
+这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
+
+**当前状态（2026-11-26 深夜）**：`DEC`（复设计）上 **Claim 5 与 Prop 1、Prop 2 全部完成**；
+`DECℂ` 的正向与单调已完成。**唯一规格缺口**：`DECℂ` 的饱和/最小阶需要实压缩引理（见上）。
+下一轮：`PaperII/Realification.lean`（实压缩）→ `feasible_to_decC` → 把 `tMin_le_iff_dec` 升到 `DECℂ`；
+然后 M2（Tightness、Opt/Find）与 M3（Audit/Claims/生成器/CI + 论文 `tab:evidence`）。
+
+## 8. 与 ChatGPT 的往返（2026-11-25，短提示词 + 让它自己读仓库）
+
+问的是三点：Paper II 该不该照搬 `S0x` 结构、哪 6–8 条值得形式化并排序、文档/产物何时生成。
+答复要点（已采纳）：
+
+- 不照搬 `S0x`；初期 6 个数学模块，按证明内容命名。
+- 不复述 Paper I 已覆盖的定理（尤其 Claim 4 的逆命题已存在）。
+- **优先做谱条件下界**（Paper II 最有价值的新数学）。
+- 把 Tightness 保留为正式目标（下界 → 结构刻画的关键）。
+- OPT 只证算法正确性；FIND 只证精确提升，不声称验证外部采样算法。
+- 文档、生成器、`Read/` 最后做。
+- 两个技术风险：`DECℂ` 的单调桥接、无解时的 `+∞`（建议 `WithTop ℕ`）。
