@@ -181,8 +181,14 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 **当前状态（2026-11-26 深夜）**：`DEC`（复设计）上 **Claim 5 与 Prop 1、Prop 2 全部完成**；
 `DECℂ` 的正向与单调已完成。**唯一规格缺口**：`DECℂ` 的饱和/最小阶需要实压缩引理（见上）。
-下一轮：`PaperII/Realification.lean`（实压缩）→ `feasible_to_decC` → 把 `tMin_le_iff_dec` 升到 `DECℂ`；
-然后 M2（Tightness、Opt/Find）与 M3（Audit/Claims/生成器/CI + 论文 `tab:evidence`）。
+文档层已补齐：`docs/PAPER_II_PROOF_MAP.md`、`docs/PAPER_II_MODULE_MAP.md`、`START_HERE.md` 的
+Paper II 一节、论文 `tab:evidence` 与 PDF（8 页）——artifact 仓库 commit `8f9a663`。
+
+**实压缩引理的下一步（本轮尝试过，已回退）**：需要先证
+`rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（重述为 ℂ-span 形式，用 `Submodule.span_span`）
+与 `Mcol (N.map f) (Ac A) = (Mcol N A).map f`（`Fin.addCases` 的索引形式 `j.addNat k` 与
+`Fin.natCase_right` 不匹配，需要先 `show` 或改 `Mcol` 的定义）。这两条通过后，压缩本身是
+`claim4_converse`（K=ℝ）+ 复化 + 维数恒等式。
 
 ## 8. 与 ChatGPT 的往返（2026-11-25，短提示词 + 让它自己读仓库）
 
