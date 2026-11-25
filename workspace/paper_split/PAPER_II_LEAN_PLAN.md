@@ -179,13 +179,13 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨 8）**：Paper II 的全部 math 条目与 `DECℂ` 正向/单调已 Lean 化；
-实压缩的桥：`dim_ℂ W = dim_ℝ V`（`finrank_WR_eq`）、**`dim_ℂ W₀ = dim_ℝ V₀`（`finrank_W0_eq`）**、
-`W = Φ '' rowSpace(复化)`、乘法/编码相容——**`t` 已可完全翻译成实维数差**。**唯一余项**：
-`real_compress` 的两步收尾：①`rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（复化的行空间恒等式，
-需 `span_induction` 论证 ℝ-组合的像仍是 ℂ-组合）；②`claim4_converse`（K=ℝ）装箱。
-artifact 仓库 commit 到 `7ff4e06`（80 条审计）；**注意：另一会话在同一 artifact 仓库并行提交**
-（Table 5 重建、PDF 重生成），只 add 自己的路径、不重写历史。
+**当前状态（2026-11-27 凌晨 9）**：Paper II 的全部 math 条目与 `DECℂ` 正向/单调已 Lean 化；
+**实压缩主引理已证**：`real_compress`（可行实设计 → `t = dim(W/W₀)` 行的实设计，`W` 不变），
+其两块拼图 `rowSpace_map_complex`（复化的行空间恒等式）与 `finrank_WR_eq`/`finrank_W0_eq`
+（`dim_ℂ W = dim_ℝ V`、`dim_ℂ W₀ = dim_ℝ V₀`）都已落地。**唯一余项**：
+`feasible_to_decC` —— 把 `IsFeasible` 转成 `DECℂ` 的 `rawAlgebraic`/`rawSpectral`（需要 Paper I 的
+raw ↔ compressed 等价，例如 `DEC_iff_compressed` 内部的转换），随后 `DECℂ` 版饱和/最小阶即得。
+artifact 仓库 commit `5e1c7b0`（83 条审计）。
 
 **并发提醒（2026-11-27）**：artifact 仓库出现来自另一会话的提交（`1453560`、`e6622c4`），
 `Q1Paper/PaperII/` 与 `paper/` 的本次改动已在其提交中；后续只 `git add` 本会话的路径。
