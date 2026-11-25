@@ -179,12 +179,12 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨 6）**：**Paper II 的 math 层只剩最后一处**——Claim 5、Prop 1（含
-`eq:qmin-lb`）、Prop 2、Theorem 4 顺序部分、Prop 3 双向全部 Lean 化；`DECℂ` 的正向与单调已完成，
-**实压缩桥已落地**（`Realification.lean`：`pairRows` 编码、`dim W = rank 编码矩阵`、复化相容，故
-`dim_ℂ W = dim_ℝ V` 可由 `rank_map_ofReal` 得到）。**唯一余项**：把 `claim4_converse`（K=ℝ）
-装箱成 `real_compress` 并推出 `DECℂ` 版饱和/最小阶。artifact 仓库 commit
-`8f9a663`→…→`1683d29`→`4bccb6f`→`59f3f0d`（76 条审计，全部只含允许公理）。
+**当前状态（2026-11-27 凌晨 7）**：Paper II 的全部 math 条目（Claim 5、Prop 1 含 `eq:qmin-lb`、Prop 2、
+Theorem 4 顺序、Prop 3 双向）与 `DECℂ` 的正向/单调均已 Lean 化；**实压缩的桥全部打通**：
+`dim_ℂ W = dim_ℝ V`（`finrank_WR_eq`，经 `rank_map_ofReal_any`）、`W = Φ '' rowSpace(复化)`
+（`WR_eq_map_complex`）、乘法/编码相容（`mul_pairRows`）。**唯一余项**：`real_compress` 的装箱
+（`claim4_converse` K=ℝ + 复化），随后 `DECℂ` 版饱和/最小阶即可得。artifact 仓库 commit
+`8f9a663`→…→`59f3f0d`→`7ff4e06`（79 条审计，全部只含允许公理）。
 
 **实压缩引理的下一步（本轮尝试过，已回退）**：需要先证
 `rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（重述为 ℂ-span 形式，用 `Submodule.span_span`）
