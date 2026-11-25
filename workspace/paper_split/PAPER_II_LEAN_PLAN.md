@@ -179,12 +179,16 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨 7）**：Paper II 的全部 math 条目（Claim 5、Prop 1 含 `eq:qmin-lb`、Prop 2、
-Theorem 4 顺序、Prop 3 双向）与 `DECℂ` 的正向/单调均已 Lean 化；**实压缩的桥全部打通**：
-`dim_ℂ W = dim_ℝ V`（`finrank_WR_eq`，经 `rank_map_ofReal_any`）、`W = Φ '' rowSpace(复化)`
-（`WR_eq_map_complex`）、乘法/编码相容（`mul_pairRows`）。**唯一余项**：`real_compress` 的装箱
-（`claim4_converse` K=ℝ + 复化），随后 `DECℂ` 版饱和/最小阶即可得。artifact 仓库 commit
-`8f9a663`→…→`59f3f0d`→`7ff4e06`（79 条审计，全部只含允许公理）。
+**当前状态（2026-11-27 凌晨 8）**：Paper II 的全部 math 条目与 `DECℂ` 正向/单调已 Lean 化；
+实压缩的桥：`dim_ℂ W = dim_ℝ V`（`finrank_WR_eq`）、**`dim_ℂ W₀ = dim_ℝ V₀`（`finrank_W0_eq`）**、
+`W = Φ '' rowSpace(复化)`、乘法/编码相容——**`t` 已可完全翻译成实维数差**。**唯一余项**：
+`real_compress` 的两步收尾：①`rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（复化的行空间恒等式，
+需 `span_induction` 论证 ℝ-组合的像仍是 ℂ-组合）；②`claim4_converse`（K=ℝ）装箱。
+artifact 仓库 commit 到 `7ff4e06`（80 条审计）；**注意：另一会话在同一 artifact 仓库并行提交**
+（Table 5 重建、PDF 重生成），只 add 自己的路径、不重写历史。
+
+**并发提醒（2026-11-27）**：artifact 仓库出现来自另一会话的提交（`1453560`、`e6622c4`），
+`Q1Paper/PaperII/` 与 `paper/` 的本次改动已在其提交中；后续只 `git add` 本会话的路径。
 
 **实压缩引理的下一步（本轮尝试过，已回退）**：需要先证
 `rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（重述为 ℂ-span 形式，用 `Submodule.span_span`）
