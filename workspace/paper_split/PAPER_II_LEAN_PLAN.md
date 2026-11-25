@@ -179,10 +179,11 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-27 凌晨）**：`DEC`（复设计）上 **Claim 5、Prop 1、Prop 2、Theorem 4 的顺序部分、
-Prop 3 的数值半与图扩张结构全部完成**；`DECℂ` 的正向与单调已完成。**规格边界**：
-`DECℂ` 的饱和/最小阶需要实压缩引理；Prop 3 的 pencil 恒等式与 `(G,b)` 提取未做。
-artifact 仓库 commit `8f9a663`→`83b7cc2`→`c8fab19`→`8321d93`（57 条审计，全部只含允许公理）。
+**当前状态（2026-11-27 凌晨 2）**：**Paper II 的 math 层除两处外全部完成**——Claim 5、Prop 1、
+Prop 2、Theorem 4 顺序部分、**Prop 3 的 `(G,b)` 方向（图扩张 → pencil → 可行 → 商维数）**都已 Lean 化；
+`DECℂ` 的正向与单调已完成。**余下两处边界**：①`DECℂ` 的饱和/最小阶（实压缩引理）；
+②Prop 3 的反向（从达到下界的 `W` 提取 `(G,b)`）。artifact 仓库 commit
+`8f9a663`→`83b7cc2`→`c8fab19`→`8321d93`→`92639e6`（62 条审计，全部只含允许公理）。
 
 **实压缩引理的下一步（本轮尝试过，已回退）**：需要先证
 `rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（重述为 ℂ-span 形式，用 `Submodule.span_span`）
