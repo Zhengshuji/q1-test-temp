@@ -179,11 +179,11 @@ row(`[N AN]`) 编码里；两者用一列分裂同构 `Φ` 连接（`LinearEquiv
 
 这是唯一的规格缺口；`decC_to_feasible` 与 `decC_mono` 已经按 `DECℂ` 完成。
 
-**当前状态（2026-11-26 深夜 3）**：`DEC`（复设计）上 **Claim 5、Prop 1、Prop 2 与 Theorem 4 的
-顺序部分全部完成**（`dec_sInf_tMinSet`：最小可行阶本身可行；`exists_least_of_monotone`：抽象最小元）；
-`DECℂ` 的正向与单调已完成。**唯一规格缺口**：`DECℂ` 的饱和/最小阶需要实压缩引理（见上）。
-文档层：`docs/PAPER_II_PROOF_MAP.md`、`docs/PAPER_II_MODULE_MAP.md`、`START_HERE.md`、论文
-`tab:evidence` 与 PDF（8 页）——artifact 仓库 commit `8f9a663`，随后 `83b7cc2`（最小阶取到 + 50 条审计）。
+**当前状态（2026-11-26 深夜 4）**：`DEC`（复设计）上 **Claim 5、Prop 1、Prop 2、Theorem 4 的顺序部分、
+Prop 3 的数值半全部完成**（`t_eq_of_finrank`：`dim W = a+1 ⇒ t = a−s₀+1` 即下界被取到）；
+`DECℂ` 的正向与单调已完成。**规格边界**（与 Paper I 自己的 "abstract core" 边界同性质）：
+`DECℂ` 的饱和/最小阶需要实压缩引理；Prop 3 的 `(G,b)` 构造未做。artifact 仓库 commit
+`8f9a663`→`83b7cc2`→`c8fab19`。
 
 **实压缩引理的下一步（本轮尝试过，已回退）**：需要先证
 `rowSpace (M.map f) = span_ℂ (phi '' rowSpace M)`（重述为 ℂ-span 形式，用 `Submodule.span_span`）
