@@ -110,3 +110,5 @@
   缺口：可靠性（$W\ne0$ 能否排除低秩逃逸）、两块最小秩、归约。
 - [609](attempts/609_rank1_classification.md)：秩 1 逃逸的完整分类——情形 B（$v$ 为 $Z'$ 的、第一坐标为 0 的左特征向量）
   仍存活；选 $Z'$ 使所有左特征向量第一坐标非零可消除它。
+- [610](attempts/610_rank1_J_vs_two_blocks.md)：情形 A 的秩 1 必在 $\lambda=\mu$ 掉秩；单块 $J$ 阻断秩 1；
+  两块 $Z'=\operatorname{diag}(J,J)$ 仍可经 $e_4$ 逃逸——需跨块混合的 $Z'$。

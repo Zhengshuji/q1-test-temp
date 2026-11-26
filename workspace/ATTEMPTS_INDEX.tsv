@@ -617,3 +617,4 @@ num	file	title	direction	subdirection	strategy
 607	607_nontrivial_5a_rank1_blocked.md	非平凡 (5a)：H_A=HZ'+G 分解，秩1逃逸被阻断	q1_true	multiplication_gate	prove
 608	608_stage_summary_right_pencil.md	阶段总结：右铅笔门、可靠性缺口与修补方向	q1_true	multiplication_gate	plan
 609	609_rank1_classification.md	秩1逃逸的完整分类（情形 B 仍存活）	q1_true	multiplication_gate	prove
+610	610_rank1_J_vs_two_blocks.md	秩1：单块 J 阻断，两块对角仍有逃逸（需跨块 Z'）	q1_true	multiplication_gate	prove
