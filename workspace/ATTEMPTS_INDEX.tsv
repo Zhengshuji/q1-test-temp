@@ -518,3 +518,4 @@ num	file	title	direction	subdirection	strategy
 503	503_standard_kernel_Ainvariance.md	标准核向量的 A-不变性：ej∈ker H 且 Aej∈K0 ⇒ Aej∈ker H	q1_true	rank_gates	prove
 504	504_noncoordinate_kernel_fails.md	非坐标核门也失败（x=1 或 L e1=0 矛盾）	q1_true	rank_gates	prove
 505	505_q5_targeted_freeze.md	q=5 结构化秩门：定向实验 0 可行，冻结（一般 q=5 未解决）	q1_true	rank_gates	experiment
+506	506_composition_R0_spurious.md	303B 的 R=0 伪解引理与组合 soundness 条件	q1_true	multiplication_gate	prove
