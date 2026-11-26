@@ -527,3 +527,4 @@ num	file	title	direction	subdirection	strategy
 512	512_row3_cannot_break_gcd.md	改 A 第三行不能打破 gcd：公共因子 Q 与 α 无关	q1_true	multiplication_gate	prove
 513	513_l1_locks_l2.md	l1=(z,x,0) 锁死 l2∥(1,0,1)（512 的 gcd 不可避免）	q1_true	multiplication_gate	prove
 514	514_l1_zx1_locked.md	l1=(z,x,1) 仍锁死 l2，且 D2 失去 z 项	q1_true	multiplication_gate	prove
+515	515_l1_shapes_symbolic.md	五种 l1 形状的符号消元：均未给出可用门	q1_true	multiplication_gate	experiment
