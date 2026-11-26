@@ -22,3 +22,5 @@
 - [511](attempts/511_input_controlled_gate.md)：**第一个输入控制的 $(5a)$ 乘法门**（$q=r_0=2,k=3$，无自由行）：
   $L_0=[[z,x,0],[1,0,1]]$、$A=[[1,0,0],[1-y,0,1],[0,-1,1+y]]$ 给出 $(5a)\iff z=xy$（精确）。
   但 $(5b)$ 全门失败：三个子式共享 $q=\lambda^2-\lambda(y+1)+1$（ChatGPT 更正）。下一步打破 gcd。
+- [512](attempts/512_row3_cannot_break_gcd.md)：改 $A$ 第三行**不能**打破 gcd——只要 $l_2=(1,0,1)$、$D_2=z-xy$，
+  三个子式仍共享 $Q=\lambda^2-\lambda(y+\alpha)+1$（$\alpha$ 任意）。必须改 $l_2$ 或 $l_1$。

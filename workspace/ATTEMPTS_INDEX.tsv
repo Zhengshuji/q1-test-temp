@@ -524,3 +524,4 @@ num	file	title	direction	subdirection	strategy
 509	509_fixed_row_invariance.md	固定行 q=r0 的刻画：压缩行空间在 A 下不变	q1_true	multiplication_gate	prove
 510	510_fixed_row_scaling_barrier.md	k=3,r0=2 固定行：单个子式不能等于 c(z-xy)（缩放障碍）	q1_true	multiplication_gate	prove
 511	511_input_controlled_gate.md	首个输入控制的 (5a) 乘法门（(5a)⇔z=xy）；(5b) 全门失败（公共因子 q）	q1_true	multiplication_gate	prove
+512	512_row3_cannot_break_gcd.md	改 A 第三行不能打破 gcd：公共因子 Q 与 α 无关	q1_true	multiplication_gate	prove
