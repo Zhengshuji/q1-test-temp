@@ -85,3 +85,6 @@
   584 的构造需 $1=0$ ⇒ 恒不可行；584/585 的 det 分析只适用于 $\omega=3$（已被 586 排除）。
 - [588](attempts/588_corrected_3x3_route.md)：修正后 3×3 路线的试算失败——实际 $\det P=-r_1\lambda(\lambda-1)\ne0$
   （手算漏交叉项，sympy 复核）；下一步用 sympy 搜索 $\det P\equiv0$ 的组合。
+- [589](attempts/589_q3_classification.md)：$q=3$ 分类（**已被 590 推翻**）。
+- [590](attempts/590_counterexample_q3omega2.md)：**反例**——$H=\operatorname{diag}(1,1,0)$、$H_A=ZH$（$Z$ 三阶循环置换），
+  $\det P\equiv0$、$\gcd=1$、$\operatorname{rank}P=2$：$q=3,\omega=2$ **可行**；589 的分类被推翻。

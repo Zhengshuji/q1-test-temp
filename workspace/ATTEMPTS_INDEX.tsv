@@ -597,3 +597,5 @@ num	file	title	direction	subdirection	strategy
 586	586_q3omega3_nogo.md	q=ω=3 不可行（det P 非常数 ⇒ 有根）；q=3 需 ω≤2	q1_false	feasibility_geometry	prove
 587	587_584_criterion_error.md	584 判据错误：ω=2 时 det P 必须恒为零（584 恒不可行）	q1_false	feasibility_geometry	prove
 588	588_corrected_3x3_route.md	修正后 3×3 路线试算失败（det P=-r1λ(λ-1)，sympy 复核）	q1_false	feasibility_geometry	experiment
+589	589_q3_classification.md	q=3 分类（已被 590 推翻）	q1_false	feasibility_geometry	prove
+590	590_counterexample_q3omega2.md	反例：q=3,ω=2 可行（Z 特征向量在 im H 之外）	q1_false	feasibility_geometry	experiment
