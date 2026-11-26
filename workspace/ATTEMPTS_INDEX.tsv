@@ -502,3 +502,4 @@ num	file	title	direction	subdirection	strategy
 98	98_two_stage.md	落实专家 §5.3/§5.4 与 §8.2：两阶段流程（可靠、省 44%）+ Δ 剖面与阶差	q1_false	feasibility_geometry	audit
 488	488_arm_interface_rowcount_nogo.md	行包含接口 X=[L;L_fix] 的 no-go：q1 不约束 rank L	q1_true	arm_reduction	prove
 489	489_spectral_rank_forcing.md	谱条件不提供秩上界；剩余靶子是谱秩强制 gadget	q1_true	arm_reduction	prove
+490	490_q4_family_probe.md	q=4 可提升族中 det H=0 不是门（12 个可行点）	q1_true	rank_gates	experiment
