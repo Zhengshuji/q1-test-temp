@@ -586,3 +586,4 @@ num	file	title	direction	subdirection	strategy
 575	575_530_degenerate_complete.md	530 退化情形：可扩展行必冗余（完整证明）	q1_false	feasibility_geometry	prove
 576	576_lean_coeff_compare.md	575 系数比较的 Lean 核验	q1_false	feasibility_geometry	prove
 577	577_new_start_eliminated.md	ChatGPT 的新起点被 (5a) 直接淘汰（核投影矛盾）	q1_false	feasibility_geometry	prove
+578	578_alignment_condition.md	对齐条件：H_A0 的核方向须与 r 平行（(5a) 限制到超平面）	q1_false	feasibility_geometry	prove
