@@ -625,3 +625,4 @@ num	file	title	direction	subdirection	strategy
 615	615_six_cycle_no_gate.md	六阶循环 + 块对角 H：无门（精确验证）	q1_true	multiplication_gate	experiment
 616	616_coupled_H_no_gate.md	跨块耦合 H 仍无门，停止组合路线	q1_true	multiplication_gate	experiment
 617	617_evidence_polynomial.md	结构证据汇总：q1 更可能有多项式算法（M2 判断）	q1_false	feasibility_geometry	plan
+618	618_rank_stratum_algorithm.md	q1_false 秩层算法骨架（M2 计划）	q1_false	feasibility_geometry	plan
