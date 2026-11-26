@@ -620,3 +620,4 @@ num	file	title	direction	subdirection	strategy
 610	610_rank1_J_vs_two_blocks.md	秩1：单块 J 阻断，两块对角仍有逃逸（需跨块 Z'）	q1_true	multiplication_gate	prove
 611	611_block_diagonal_obstruction.md	结构障碍：块对角 Z' 必有零首坐标左特征向量 → 秩1逃逸	q1_true	multiplication_gate	prove
 612	612_irreducible_Z_stopped.md	不可约 Z'（循环）一次性探索：无乘积门，按判据停止	q1_true	multiplication_gate	prove
+613	613_irreducible_gate.md	不可约 Z'（循环）的乘积门（带开条件，阻断秩1逃逸）	q1_true	multiplication_gate	prove
