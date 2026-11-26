@@ -91,3 +91,5 @@
 - [591](attempts/591_product_inequality_gadget.md)：**乘积不等式 gadget**——$q=3,k=3$，$H=[[0,0,0],[r_1,1,0],[z,r_2,0]]$、
   $Z$ 幂零 Jordan、$H_A=ZH$；**可行 $\iff r_1r_2\ne z$**（第一个编码自由变量乘法的 gadget，形式为不等式）；
   Lean 核验 `det_P_zero`、`minor_zero`。
+- [592](attempts/592_composition_closure.md)：$\ne$ 门的组合闭包——可表示“有限个二次型 $\ell_1\ell_2-\ell_3\ell_4\ne0$”的合取；
+  仍是开集，不能表示等式；一般高次需中间变量（又回到等式门）。
