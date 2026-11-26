@@ -102,3 +102,6 @@
   594/595 已标注“不可实现于 q1”；右铅笔重做为下一步。
 - [597](attempts/597_right_pencil_no_gate.md)：右铅笔重做（一）——零行 $H$ + 幂零 $Z'$，两侧 $(5b)$ 都自动成立，**无门**；
   需 $Z'$ 带非零特征值才能产生掉秩条件。
+- [598](attempts/598_right_pencil_product_gate.md)：**右铅笔乘积等式门**——$H=[[r_1,z,0],[1,r_2,0],[0,0,0]]$、
+  $Z'=\operatorname{diag}(0,1,0)$、$H_A=HZ'$，**可行 $\iff r_1r_2=z$**（q1 可实现：$n=5,C=e_5^T,A$ 在前 3 坐标取 $Z'$、$Ae_4=e_5$）；
+  Lean `det2_P`、sympy 四点验证。
