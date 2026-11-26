@@ -48,3 +48,6 @@
   扫描（$e_3$ 固定）373/400 满足 $(5a)$ 但 0 可行。下一步试非半单 $A00$（单 Jordan 块）。
 - [497](attempts/497_q5_fullshift_rank3_open.md)：完整移位 $A$：rank-4 排除；结构化 172 个 rank-3 点全部 $(5b)$ 失败，
   但 ChatGPT 判定 rank-3 分支**未解决**（需查 $\operatorname{im}H\cap E_\mu(Z)$）。
+- [498](attempts/498_q5_rank3_excluded.md)：**rank-3 分支关闭**——$(5a)$ 迫使 $\operatorname{rank}H_A\le2$
+  （所有 $rQ$ 落在同一 2 维子空间），$\lambda=0$ 掉秩。ChatGPT 复核通过。该族可行实例只能 $\omega\le2$；
+  285 的门在 $z=xy$（$\omega=2$）的可行侧，下一步检验它。

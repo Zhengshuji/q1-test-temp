@@ -147,6 +147,10 @@ $H_A=L[:,2..5]$；285 的门 $\ker H=\operatorname{span}(e_2)$，而 $H_Ae_2=H[:
 结构化构造出 **172 个 rank-3 且满足 $(5a)$ 的点，全部 $(5b)$ 失败**，但 ChatGPT 判定这不是 no-go——
 rank-3 分支未解决，需检查 $\operatorname{im}H\cap E_\mu(Z)$（$Z$ 的特征空间与 $\operatorname{im}H$ 的横截性）。
 
+**[498](attempts/498_q5_rank3_excluded.md) 把 rank-3 分支关闭**：在该族里，$\ker H\subseteq\ker H_A$ 迫使
+$\operatorname{rank}H_A\le2$（所有 $rQ$ 落在同一 2 维子空间），故 $\lambda=0$ 处 $(5b)$ 必失败。
+ChatGPT 复核：证明成立。于是该族的可行实例只能有 $\omega\le2$——285 的门正好在 $\omega=2$（$z=xy$）的可行侧。
+
 ## 下一步
 
 1. 写出 $q=4$、$q=5$ 的 $B$ 与 $H_0,H_{A,0}$ 的显式坐标（用 281/285 的具体实例作校准）；
