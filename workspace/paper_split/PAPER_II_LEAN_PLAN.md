@@ -207,3 +207,19 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 - OPT 只证算法正确性；FIND 只证精确提升，不声称验证外部采样算法。
 - 文档、生成器、`Read/` 最后做。
 - 两个技术风险：`DECℂ` 的单调桥接、无解时的 `+∞`（建议 `WithTop ℕ`）。
+
+## 8.6 新一轮（2026-11-26 晚，目标：继续完善 + ChatGPT 终检）
+
+**已完成**：PaperII/Tightness.lean（94 条审计）——
+- pi1_eq_sup_of_finrank：可行、W₀ ≤ W、dim W = a+1 时 π₁W = U₀+V₀；
+- 	Min_eq_of_graph：(G,b) + pencil 秩条件 ⇒ 	_min = a+1−s₀（⇐）；
+- exists_graph_of_tMin_eq：	_min 饱和 ⇒ 存在 V = W(G,b)、 ≠ 0、π₁V = U₀+V₀ 与秩条件（⇒）。
+
+**ChatGPT 复核（同日）**：分解正确；两点改进——①ω > 0 应从数据推出（dim W ≤ 2ω 且 dim W ≥ 1），
+不要作为假设；② = s₀ = 0 的退化情形要显式排除（此时 W=0 可行、	_min=0 ≠ a+1−s₀=1）。
+建议顺序：omega_pos 引理 → A → B（在  ≠ 0 之后推全称 hω）→ C（处理退化）→ 最后打包成
+↔（需要把 G 从 π₁W 搬到 U₀+V₀ 的 transport）。
+
+**下一轮**：先证 omega_pos_of_finrank 与 omega_pos_of_nonzero（去掉 	Min_eq_of_graph 的 hω
+假设），再处理 (C) 的退化分支。注意 Submodule.eq_bot_of_finrank_eq_zero 在此 Mathlib 不存在，
+用 y_contra + Submodule.finrank_pos_iff（同样不存在，改用 inrank_eq_zero/eq_bot 的可用名）。
