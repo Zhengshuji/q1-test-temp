@@ -156,3 +156,5 @@
   但 $(5b)$ 失败；$K_\infty$ 必要不充分，存在性判定仍开放。
 - [641](attempts/641_two_extensions.md)：实验——同一 $K_\infty$、同一 $H_0$、同一 $G$ 的两个扩展：
   A 可行（gcd=1），B 不可行（gcd=$\lambda(\lambda-1)$）；$K_\infty$ 必要不充分（逐 $H$），实例层面 A 存在即可行。
+- [642](attempts/642_bezout_system.md)：**Bézout 线性系统**——把 $(5b)$ 的 gcd=1 转成有限线性条件；
+  A（可行）系统可解、B（不可行）不可解；固定 $H,Z$ 时是多项式大小线性判定，扩展存在性仍开放。
