@@ -546,3 +546,4 @@ num	file	title	direction	subdirection	strategy
 534	534_degree_count_free_rows.md	次数计数：一个自由行只能给线性条件，乘法需 m>=2	q1_true	multiplication_gate	prove
 535	535_q5_redundant_rows.md	q=5 冗余自由行 ansatz：压缩层成立但门仍在固定数据上	q1_true	multiplication_gate	experiment
 536	536_free_row_gate_obstruction.md	自由行门的结构障碍：λ=0 秩约束与 u3 自由度	q1_true	multiplication_gate	prove
+537	537_homogeneity_obstruction.md	齐次性障碍：H_A0=0 时子式齐次，编码不了 z-xy	q1_true	multiplication_gate	prove

@@ -72,3 +72,5 @@
   但门仍在固定数据上；且 $H_{A,0}=0$ 与 $r_iN=r_iAN$ 不能同时落地。
 - [536](attempts/536_free_row_gate_obstruction.md)：自由行门的结构障碍——$(5b)$ 在 $\lambda=0$ 要求 $\operatorname{rank}H_A=\omega$；
   $H_0=\operatorname{diag}(1,1,0)$ 迫使 $u_3=v_3=0$。要编码 $u_3=u_1u_2$ 须 $H_0$ 秩 1、$\omega=2$。
+- [537](attempts/537_homogeneity_obstruction.md)：**齐次性障碍**——$H_{A,0}=0$ 时所有子式关于 $R$ 齐次，
+  编码不了非齐次的 $z-xy$；须 $H_{A,0}\ne0$ 提供常数项（混合结构）。
