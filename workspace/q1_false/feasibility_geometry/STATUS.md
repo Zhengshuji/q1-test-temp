@@ -160,3 +160,5 @@
   A（可行）系统可解、B（不可行）不可解；固定 $H,Z$ 时是多项式大小线性判定，扩展存在性仍开放。
 - [643](attempts/643_parametric_bezout.md)：参数化 Bézout 矩阵——$(5b)\iff\operatorname{rank}M(\theta)=\operatorname{rank}[M|b]$；
   给出有限行列式条件（A/B/638 验证）；复杂度开放。
+- [644](attempts/644_reachability_conjecture.md)：猜想——可行 $\iff\operatorname{rank}H_0\le k-\dim K_\infty$；
+  638 的典范 $H$（核 $=K_\infty$）验证上界可达；$\omega^*=1$ 的定向构造未完成。

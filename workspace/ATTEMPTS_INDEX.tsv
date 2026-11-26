@@ -649,3 +649,4 @@ num	file	title	direction	subdirection	strategy
 641	641_two_extensions.md	实验：同一 K∞ 两扩展一可行一不可行（K∞ 不完整）	q1_false	feasibility_geometry	experiment
 642	642_bezout_system.md	Bézout 线性系统：gcd=1 的有限线性判定（A 可解/B 不可解）	q1_false	feasibility_geometry	experiment
 643	643_parametric_bezout.md	参数化 Bézout 矩阵：(5b) 的有限秩条件（复杂度开放）	q1_false	feasibility_geometry	prove
+644	644_reachability_conjecture.md	猜想：可行 iff rank H0 ≤ k−dim K∞（638 验证上界可达）	q1_false	feasibility_geometry	prove
