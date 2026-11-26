@@ -19,3 +19,5 @@
   一般 $m\ge k$ 才可能，解释 551/552（$m=1$）恒不可行。下一步 $k=2,m=2$。
 - [554](attempts/554_feasibility_independent_of_R.md)：$k=2,m=2$ 的 25 组枚举——6 组全可行、19 组全不可行，
   **0 组随 $R$ 变化**；猜想：可行性只依赖数据（不依赖自由行选择）。下一步 $k=3,m=2$ 检验。
+- [555](attempts/555_generic_gcd_criterion.md)：gcd 次数上半连续 ⇒ 一般点取最小值；
+  判定 $\exists R[(5a)\wedge(5b)]\iff (5a)$ 的簇不在 gcd 跳变簇里。修正 554 的“可行性不依赖 R”。
