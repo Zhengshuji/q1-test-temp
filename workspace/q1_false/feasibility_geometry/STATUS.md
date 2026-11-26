@@ -131,3 +131,5 @@
   但判定只需按 $\omega$（$\le\min(q,k)+1$ 种）检查“所有谱点秩=ω”，难点仍是层内存在性。
 - [629](attempts/629_invariant_K0_trivial.md)：**定理**——$A K_0\subseteq K_0$ 时可行 $\iff L_0N=0$（$q_{\min}=r_0$）；
   右铅笔 gadget 的“门”全部不成立（557/598/601 精确验证）；q1_true 只剩 $W\ne0$ 情形。
+- [630](attempts/630_W_nonzero_decomposition.md)：$W\ne0$ 的结构分解——$H=H_0+H_{\rm free}$、$G=G_0+G_{\rm free}$，
+  自由行对 $H$ 与 $G$ 独立可控，但 $G$ 的行只在 $\operatorname{row}(W)$ 内；分情形可行性开放。
