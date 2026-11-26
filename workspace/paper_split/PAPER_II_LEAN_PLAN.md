@@ -252,3 +252,17 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 的实例化处反复 whnf 超时（800k 心跳）。下一步的有效办法应是**把图数据做成谓词/结构**：
 `def HasGraph (V) : Prop := ∃ U G b, V = graphExt U G b ∧ ...`，让 Lean 不必反复展开
 `graphExt (π₁ V) G b`；或者把 `t_eq_of_graph` 的结论预先特化到 `π₁ V` 的形状上。
+
+## 8.9 第 4 轮进展
+
+**已完成并推送（artifact main `3b533fb`，101 条审计，build 9179 jobs）**：`Tightness.lean` 新增
+`UV`（`U₀+V₀` 的短名）、`UV_eq`、`mem_tMinSet`、`tMin_le_of_feasible`
+（`t_min` ≤ 任意可行 `W` 的商维数；把大项一次性消化，供后续复用）。
+
+**打包仍卡住**：`tMin_eq_of_graph_gen`（一般 `U` 的 ⇐）在 `t_eq_of_graph`/`tMin_le_of_feasible`
+实例化处仍 whnf 超时（`UV` 短名 + 800k 心跳都不够）。已回退，保持树绿。
+**新思路（待试）**：沿 `hpi : π₁V = U₀+V₀` 用 `▸` 把 `G`/`b` transport 到 `U₀+V₀`，再套现成的
+`tMin_eq_of_graph`（U-形式）；或把 RHS 写成谓词 `IsTightExtension V` 让 Lean 不必展开。
+
+**已向 ChatGPT 提问**（2026-11-26 晚）：打包是否值得继续、哪种实现最省力、下一步补哪块覆盖最值。
+下一轮先读回复再动手。
