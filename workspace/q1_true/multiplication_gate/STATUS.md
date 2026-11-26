@@ -68,3 +68,5 @@
   （$L_0$ 固定，$R$ 只能进自由行；523 已证 naive 注入使门消失）。下一步：混合行 $h_3=h_{3,0}+rN$。
 - [534](attempts/534_degree_count_free_rows.md)：**次数计数**——$(5b)$ 子式关于 $R$ 的次数 $\le$ 含 $R$ 的行数；
   一个自由行只能编码线性条件，$z=xy$ 需要 $m\ge2$（$q\ge r_0+2$）。下一步 $q=5,m=2$。
+- [535](attempts/535_q5_redundant_rows.md)：$q=5$ 冗余自由行 ansatz 压缩层成立（gcd=1、门外 $\lambda=0$ 掉秩），
+  但门仍在固定数据上；且 $H_{A,0}=0$ 与 $r_iN=r_iAN$ 不能同时落地。
