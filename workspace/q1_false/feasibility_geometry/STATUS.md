@@ -11,3 +11,5 @@
   $(5a)$ 自动成立、$(5b)\iff r_3\ne0$，可行集是锥减超平面；Lean 核验 `no_common_root`。
 - [550](attempts/550_m2_degenerate.md)：$m=2$ 同族数据下 $\gcd\equiv1$，可行集是全空间（退化）；
   需要换 $L_0/A$ 构造非退化例子再判断结构定理。
+- [551](attempts/551_enumeration_always_infeasible.md)：$n=4,k=2,m=1$、$L_0=[e_1;e_2]$ 的 25 组枚举——
+  gcd 恒非常数（只依赖 $A$ 的列）⇒ 该族恒不可行。小 $k$ 族多为退化。下一步 $k=3$。
