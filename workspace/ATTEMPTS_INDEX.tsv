@@ -513,3 +513,4 @@ num	file	title	direction	subdirection	strategy
 498	498_q5_rank3_excluded.md	q=5 完整移位 A：rank-3 分支关闭（(5a) 迫使 rank H_A≤2）	q1_true	rank_gates	prove
 499	499_q5_gate_kernel_conflict.md	285 的门在完整移位族不可提升（ker H 含自由 e2）	q1_true	rank_gates	prove
 500	500_q5_candidateA_forces_x_zero.md	候选 A 下 (5a) 迫使门参数 x=0	q1_true	rank_gates	prove
+501	501_q5_x_pinned_by_L0.md	285 门的 x 被 L0 钉死，不是自由参数	q1_true	rank_gates	prove

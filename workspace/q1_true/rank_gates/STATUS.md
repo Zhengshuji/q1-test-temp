@@ -54,3 +54,4 @@
 \n- [499](attempts/499_q5_gate_kernel_conflict.md)：285 的门在完整移位族里不可提升——=xy$ 时 $\\ker H\\ni e_2$ 自由，而 =H[:,3]\\ne0$。\n- [500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $（=0$）后 $ 给 =xLe_1$；=[e_1;e_1]$ 第 5 坐标为 0 ⇒ =0$，门退化。下一步 =[e_1;e_5]$。\n
 - [499](attempts/499_q5_gate_kernel_conflict.md)：285 的门在完整移位族里不可提升——$z=xy$ 时 $\ker H\ni e_2$ 自由，而 $H_Ae_2=H[:,3]\ne0$。
 - [500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $A$（$Ae_2=0$）后 $(5a)$ 给 $Le_5=xLe_1$；$L_0=[e_1;e_1]$ 第 5 坐标为 0 ⇒ $x=0$，门退化。下一步 $L_0=[e_1;e_5]$。
+- [501](attempts/501_q5_x_pinned_by_L0.md)：$L_0=[e_1;e_5]$ 也不行；$(5a)$ 把 285 门的 $x$ 钉成 $L_0$ 的列比，**$x$ 不是自由变量**。需重新设计门。
