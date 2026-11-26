@@ -9,7 +9,7 @@
 |---|---|---|
 | [multiplication_gate/](multiplication_gate/README.md) | 构造 sound 的乘法门 $z=xy$，把 $\exists\mathbb R$-难问题归约到 $(5a)\wedge(5b)$ | **活跃**（唯一的在推方向） |
 | [rank_gates/](rank_gates/README.md) | 用 $\operatorname{rank}H$ 的秩门编码布尔/算术条件（$q=4,5$） | 历史（已撤回/搜索边界） |
-| [arm_reduction/](arm_reduction/README.md) | 用 Majumdar ARM(3) 的 gauge/composition 做翻译引理 | 规划中（未启动） |
+| [arm_reduction/](arm_reduction/README.md) | 用 Majumdar ARM(3) 的 gauge/composition 做翻译引理 | 可行性分析完成；按 [PLAN](arm_reduction/PLAN.md) 做短程接口检验 |
 
 ## 本层文档
 
