@@ -24,3 +24,6 @@
   但 $(5b)$ 全门失败：三个子式共享 $q=\lambda^2-\lambda(y+1)+1$（ChatGPT 更正）。下一步打破 gcd。
 - [512](attempts/512_row3_cannot_break_gcd.md)：改 $A$ 第三行**不能**打破 gcd——只要 $l_2=(1,0,1)$、$D_2=z-xy$，
   三个子式仍共享 $Q=\lambda^2-\lambda(y+\alpha)+1$（$\alpha$ 任意）。必须改 $l_2$ 或 $l_1$。
+- [513](attempts/513_l1_locks_l2.md)：$l_1=(z,x,0)$ 时 $D_1$ 的门上条件强制 $l_2\parallel(1,0,1)$——512 的 gcd 不可避免。
+- [514](attempts/514_l1_zx1_locked.md)：ChatGPT 建议的 $l_1=(z,x,1)$ 仍被锁死（$b=0,c=a,q=0,p=r$），
+  且 $D_2=a^2x$ 失去 $z$ 项，不可能等于 $c_0(z-xy)$。下一步换 $l_1$ 的形状（$z$ 放第三位等）。

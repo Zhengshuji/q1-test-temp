@@ -525,3 +525,5 @@ num	file	title	direction	subdirection	strategy
 510	510_fixed_row_scaling_barrier.md	k=3,r0=2 固定行：单个子式不能等于 c(z-xy)（缩放障碍）	q1_true	multiplication_gate	prove
 511	511_input_controlled_gate.md	首个输入控制的 (5a) 乘法门（(5a)⇔z=xy）；(5b) 全门失败（公共因子 q）	q1_true	multiplication_gate	prove
 512	512_row3_cannot_break_gcd.md	改 A 第三行不能打破 gcd：公共因子 Q 与 α 无关	q1_true	multiplication_gate	prove
+513	513_l1_locks_l2.md	l1=(z,x,0) 锁死 l2∥(1,0,1)（512 的 gcd 不可避免）	q1_true	multiplication_gate	prove
+514	514_l1_zx1_locked.md	l1=(z,x,1) 仍锁死 l2，且 D2 失去 z 项	q1_true	multiplication_gate	prove
