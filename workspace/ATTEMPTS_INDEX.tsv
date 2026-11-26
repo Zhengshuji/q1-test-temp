@@ -533,3 +533,4 @@ num	file	title	direction	subdirection	strategy
 519	519_q3_omega2_compressed_gate.md	q=3,omega=2 的压缩乘法门存在（可行⇔z=xy）；落地受 E 秩1限制	q1_true	multiplication_gate	prove
 520	520_sound_multiplication_gadget.md	首个 sound 乘法 gadget：q=3,n=5，可行⇔z=xy	q1_true	multiplication_gate	prove
 521	521_block_composition.md	块对角组合 sound：合取 + 变量共享自动（wiring 不需要额外 gadget）	q1_true	multiplication_gate	prove
+522	522_chain_and_scope.md	链式检查器成立；检查器 vs 变量编码器的关键区分（归约需要未知量在 R）	q1_true	multiplication_gate	prove
