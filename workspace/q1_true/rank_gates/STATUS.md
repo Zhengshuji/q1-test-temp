@@ -56,3 +56,4 @@
 - [500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $A$（$Ae_2=0$）后 $(5a)$ 给 $Le_5=xLe_1$；$L_0=[e_1;e_1]$ 第 5 坐标为 0 ⇒ $x=0$，门退化。下一步 $L_0=[e_1;e_5]$。
 - [501](attempts/501_q5_x_pinned_by_L0.md)：$L_0=[e_1;e_5]$ 也不行；$(5a)$ 把 285 门的 $x$ 钉成 $L_0$ 的列比，**$x$ 不是自由变量**。需重新设计门。
 - [502](attempts/502_gate_logic_omega2.md)：门的逻辑——$(5a)$ 给 $\operatorname{rank}P\le\omega$；on-gate 需 $\omega=2$ 且 $Z|_W$ 无特征向量，off-gate 需 $\omega=3$ 且失败。下一步构造 $\omega=2$ 的提升。
+- [503](attempts/503_standard_kernel_Ainvariance.md)：$e_j\in\ker H$ 且 $Ae_j\in K_0$ ⇒ $Ae_j\in\ker H$；完整移位下 $e_2\in\ker H$ 迫使第 2,3,4 列为零，与 285 门冲突。下一步：构造无标准核向量的门。

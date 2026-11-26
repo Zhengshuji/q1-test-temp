@@ -167,6 +167,10 @@ $L_0$ 的每一行都把 $x$ 钉成列比；$L_0=[e_1;e_5]$ 给 $1=x\cdot0$（�
 所以 on-gate（rank 2）必须让 $Z|_W$ 无特征向量，off-gate（rank 3）必须让 $Z|_W$ 有特征向量。
 ChatGPT：先确认 on-gate 的 $\omega=2$ 层能否满足 $(5b)$（把 $H,H_A$ 在 $\mathbb C^4/\ker H$ 上压成 $2\times2$ 检查）。
 
+**[503](attempts/503_standard_kernel_Ainvariance.md)**：若 $e_j\in\ker H$ 且 $Ae_j\in K_0$，则 $(5a)$ 推出 $Ae_j\in\ker H$。
+完整移位下 $e_2\in\ker H\Rightarrow e_3,e_4\in\ker H$，与 285 门要求第 3 列非零冲突——这是 495–501 失败的共同根源。
+设计含义：$H$ 的核必须不含标准基向量，门要放在非零列上、核由非坐标向量张成。
+
 ## 下一步
 
 1. 写出 $q=4$、$q=5$ 的 $B$ 与 $H_0,H_{A,0}$ 的显式坐标（用 281/285 的具体实例作校准）；
