@@ -92,3 +92,5 @@
   目标改为 $zw-xy=0$（$w\ne0$ 时等价于 $z=xy$）。下一步：共享变量匹配（$v=Mu$）。
 - [547](attempts/547_shared_variables_not_forced.md)：$v=Mu$（546 方式 1）不能由实例强制——
   $u=r_1N,v=r_2N$ 由求解者选择；要强制就循环。剩：双线性配对/锚点归一化/改量词结构。
+- [595](attempts/595_block_conjunction_circuits.md)：**块对角合取 + 算术电路编码**——594 的乘积门可块对角组合，
+  同法得线性门（$\ell=0$）；链 $z_2=z_1r_3$ 的精确验证通过；q1_true 路线重新打开（归约未完成）。
