@@ -609,3 +609,4 @@ num	file	title	direction	subdirection	strategy
 598	598_right_pencil_product_gate.md	右铅笔乘积等式门：可行 iff r1r2=z（q1 可实现，Lean+精确验证）	q1_false	feasibility_geometry	prove
 599	599_right_pencil_conjunction_linear_gate.md	右铅笔合取 + 线性门障碍（猜想：不可能）	q1_false	feasibility_geometry	prove
 600	600_diagonal_linear_gate_impossible.md	对角 H 的线性门不可能（一般情形为猜想）	q1_false	feasibility_geometry	prove
+601	601_linear_gate_exists.md	线性门存在（非对角 H）：可行 iff r1=0；推翻 600 猜想	q1_false	feasibility_geometry	prove
