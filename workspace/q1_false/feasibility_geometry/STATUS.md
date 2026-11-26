@@ -75,3 +75,5 @@
   下一步用小范围 sympy 枚举找 $C_2=r_1r_2-z$ 的组合。
 - [583](attempts/583_single_term_obstacle.md)：单项 $h_i$ 的因子障碍——$-z$ 项总带 $r_1$ 或 $r_2$ 因子，
   故 $C_2=r_1r_2-z$ 需要多项 $h_i$；下一步双项枚举。
+- [584](attempts/584_det_route_linear_condition.md)：3×3 行列式路线——$\lambda^2$ 系数 $=-(r_1r_2-z)$，
+  但 $\lambda$ 系数 $r_1+r_2$ 必须为零才能让 $\det P$ 无根；可行集只编码 $z=-r_1^2$，不是一般乘法。
