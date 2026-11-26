@@ -107,3 +107,5 @@
   Lean `det2_P`、sympy 四点验证。
 - [599](attempts/599_right_pencil_conjunction_linear_gate.md)：右铅笔合取（链验证通过）+ **线性门的两种尝试失败**；
   猜想：右铅笔下线性等式门不可能（$H$ 可逆 ⇒ $(5b)$ 自动）。
+- [600](attempts/600_diagonal_linear_gate_impossible.md)：对角 $H$ 的线性门不可能（$H$ 可逆 ⇒ 自动；$Z'$ 特征向量与 $W$ 的关系与 $\ell$ 无关）；
+  一般情形为猜想。
