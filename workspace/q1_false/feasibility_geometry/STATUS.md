@@ -73,3 +73,5 @@
   二次项 $r_1r_2-z$ 只能出现在 3×3 子式的 $\lambda^2$ 系数里。下一步 3×3 构造。
 - [582](attempts/582_3x3_construction_conflict.md)：3×3 构造中 $r_1r_2$ 与 $-z$ 两项的冲突分析；
   下一步用小范围 sympy 枚举找 $C_2=r_1r_2-z$ 的组合。
+- [583](attempts/583_single_term_obstacle.md)：单项 $h_i$ 的因子障碍——$-z$ 项总带 $r_1$ 或 $r_2$ 因子，
+  故 $C_2=r_1r_2-z$ 需要多项 $h_i$；下一步双项枚举。

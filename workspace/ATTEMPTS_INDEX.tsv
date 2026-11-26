@@ -591,3 +591,4 @@ num	file	title	direction	subdirection	strategy
 580	580_effective_free_row.md	k=4,q=3 有效自由行例子（可行条件 + Lean）	q1_false	feasibility_geometry	prove
 581	581_mixed_row_degree.md	混合行次数分析：二次项只能在 3×3 子式的 λ² 系数里	q1_false	feasibility_geometry	prove
 582	582_3x3_construction_conflict.md	3×3 构造：r1r2 与 -z 两项的冲突分析	q1_false	feasibility_geometry	plan
+583	583_single_term_obstacle.md	单项 h 的因子障碍：-z 项总带 r1/r2 因子	q1_false	feasibility_geometry	prove
