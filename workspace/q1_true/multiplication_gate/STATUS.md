@@ -118,3 +118,5 @@
   相交维数”，**未恢复乘积门**；按判据停止该路线。
 - [613](attempts/613_irreducible_gate.md)：**不可约 $Z'$（循环）的乘积门**——$H=[[r_1,z,0],[1,r_2,0],[0,0,1]]$，
   可行 $\iff r_1r_2=z\wedge r_2\notin\{1,\omega,\omega^2\}$；秩 1 逃逸被阻断；sympy 四点验证。
+- [614](attempts/614_irreducible_multi_gate_count.md)：不可约 $Z'$ 多门——$\lambda=1$ 处需“恰好一个核向量落在
+  $\operatorname{im}M$”，给出 6 个“二选一”条件；具体等价性待算。

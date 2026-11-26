@@ -621,3 +621,4 @@ num	file	title	direction	subdirection	strategy
 611	611_block_diagonal_obstruction.md	结构障碍：块对角 Z' 必有零首坐标左特征向量 → 秩1逃逸	q1_true	multiplication_gate	prove
 612	612_irreducible_Z_stopped.md	不可约 Z'（循环）一次性探索：无乘积门，按判据停止	q1_true	multiplication_gate	prove
 613	613_irreducible_gate.md	不可约 Z'（循环）的乘积门（带开条件，阻断秩1逃逸）	q1_true	multiplication_gate	prove
+614	614_irreducible_multi_gate_count.md	不可约 Z' 多门：λ=1 处核-超平面计数（二选一条件）	q1_true	multiplication_gate	plan
