@@ -595,3 +595,4 @@ num	file	title	direction	subdirection	strategy
 584	584_det_route_linear_condition.md	3×3 det 路线：λ² 系数对，但 λ 系数给额外线性条件	q1_false	feasibility_geometry	prove
 585	585_homogeneous_det_obstacle.md	3×3 det（H_A=I）的齐次性障碍：S2/tr 不能同时 ∝ r1r2-z	q1_false	feasibility_geometry	prove
 586	586_q3omega3_nogo.md	q=ω=3 不可行（det P 非常数 ⇒ 有根）；q=3 需 ω≤2	q1_false	feasibility_geometry	prove
+587	587_584_criterion_error.md	584 判据错误：ω=2 时 det P 必须恒为零（584 恒不可行）	q1_false	feasibility_geometry	prove
