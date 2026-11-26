@@ -61,3 +61,5 @@
   （$rN=\beta h_2+\gamma h_3$、$rAN\in\operatorname{span}\{a_2\}$）。冗余行定理完整，530 不可扩展。
 - [576](attempts/576_lean_coeff_compare.md)：575 系数比较的 **Lean 核验**（`coeff_compare`，退出码 0）；
   575 的 $p_1$ 表示式已更正。
+- [577](attempts/577_new_start_eliminated.md)：ChatGPT 的新起点（$H_0=[e_1;e_2]$、$H_{A0}=[e_3;e_4]$、自由行 $r,s$）
+  被 $(5a)$ 直接淘汰——$\ker H$ 总含 $(x_3,x_4)\ne0$，而 $H_{A0}$ 要求其为零。

@@ -585,3 +585,4 @@ num	file	title	direction	subdirection	strategy
 574	574_redundant_row_theorem.md	冗余行定理（非退化情形已证；530 退化情形未证）	q1_false	feasibility_geometry	prove
 575	575_530_degenerate_complete.md	530 退化情形：可扩展行必冗余（完整证明）	q1_false	feasibility_geometry	prove
 576	576_lean_coeff_compare.md	575 系数比较的 Lean 核验	q1_false	feasibility_geometry	prove
+577	577_new_start_eliminated.md	ChatGPT 的新起点被 (5a) 直接淘汰（核投影矛盾）	q1_false	feasibility_geometry	prove
