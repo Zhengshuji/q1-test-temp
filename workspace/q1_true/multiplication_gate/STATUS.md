@@ -124,3 +124,5 @@
   **无门**（精确验证）；不可约多门未成功。
 - [616](attempts/616_coupled_H_no_gate.md)：跨块耦合的 $H$（加 $H_{0,4}=1$）仍无门（秩恒等于 $\omega$）；
   按判据**停止组合路线**，转向全局多项式约束归约。
+- [617](../../q1_false/feasibility_geometry/attempts/617_evidence_polynomial.md)：结构证据汇总（M2）——多门组合路线停止；
+  q1_true 仅剩“全局多项式编码”值得一试。
