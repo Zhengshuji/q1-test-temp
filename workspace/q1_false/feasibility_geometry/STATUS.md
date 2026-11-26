@@ -7,3 +7,5 @@
 - 保留：参数化与抽样脚本，作为压缩链/子空间语言的前身。
 - [548](attempts/548_projective_feasibility.md)：从 q1_true 转来——射影化可行集的结构判定
   （固定 $\operatorname{rank}R=r$，问可行性是否可由秩与谱条件多项式判定）。下一步：$q=3,k=2,m=1$ 的秩层枚举。
+- [549](attempts/549_min_rank_layer_example.md)：最小秩层例子（$q=3,k=2,n=4$，$L_0=[e_1;e_2]$）——
+  $(5a)$ 自动成立、$(5b)\iff r_3\ne0$，可行集是锥减超平面；Lean 核验 `no_common_root`。
