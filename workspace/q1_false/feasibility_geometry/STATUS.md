@@ -142,3 +142,5 @@
   （$Z$ 是 $q\times q$，限制映射不是方阵特征值问题）；$\omega>s$ 的数值例子不可行，支持 $\omega\le s$。
 - [634](attempts/634_exhaustive_omega_s.md)：穷举 $k=q=3$、$Z'$ 循环、$s=1$、$\omega=2$ 的 7536 个 $H$——
   **0 个可行**，支持 $\omega\le s$；早先 3 个“反例”因漏掉复特征根被 gcd 排除。
+- [635](attempts/635_proof_attempt_omega_s.md)：$\omega\le s$ 的证明尝试——单式行列式论证不适用（限制映射非方阵）；
+  真正的障碍是 $ZV\subseteq V+\operatorname{im}G$（$\dim\le\omega+s$）与特征向量存在性的连接，未闭合。
