@@ -95,3 +95,5 @@
   仍是开集，不能表示等式；一般高次需中间变量（又回到等式门）。
 - [593](attempts/593_product_equality_gadget.md)：**乘积等式 gadget**——$H=[[r_1,z,0],[1,r_2,0],[0,0,1]]$、$H_A=ZH$（$Z$ 循环），
   **可行 $\iff r_1r_2=z\wedge r_1^3\ne1$**；Lean `det_H`、sympy 三点验证。这是第一个等式乘法门。
+- [594](attempts/594_product_equality_clean.md)：**干净的乘积等式 gadget**——593 的循环 $Z$ 换成幂零 Jordan，
+  附加条件 $r_1^3\ne1$ 消失：**可行 $\iff r_1r_2=z$**；Lean `det_H`、`det_lambdaI_sub_Z`；sympy 三点验证。

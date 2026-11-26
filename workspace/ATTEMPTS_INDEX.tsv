@@ -602,3 +602,4 @@ num	file	title	direction	subdirection	strategy
 591	591_product_inequality_gadget.md	乘积不等式 gadget：可行 iff r1r2≠z（Lean+精确验证）	q1_false	feasibility_geometry	prove
 592	592_composition_closure.md	≠ 门的组合闭包：只能合取二次型非零条件（开集）	q1_false	feasibility_geometry	plan
 593	593_product_equality_gadget.md	乘积等式 gadget：可行 iff r1r2=z ∧ r1³≠1（Lean+精确验证）	q1_false	feasibility_geometry	prove
+594	594_product_equality_clean.md	干净的乘积等式 gadget：可行 iff r1r2=z（无附加条件，Lean+精确验证）	q1_false	feasibility_geometry	prove
