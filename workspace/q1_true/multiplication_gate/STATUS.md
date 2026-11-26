@@ -11,3 +11,5 @@
 - [506](attempts/506_composition_R0_spurious.md)：303 B 的 $R=0$ 伪解写成引理（任意 $x,y,z$ 都满足 $(5a)(5b)$）；
   组合 soundness 需要：强制门自由行非零，并让该非零条件与门的变量共享同一 $R$ 条目/同一 $AN$ 列。
 - 下一步：构造全局 $A$，让同一自由行同时充当 296 的 $f$ 与 303 B 的 $\beta$。
+- [507](attempts/507_R0_means_zeroing.md)：$R=0$ 的精确含义是“门变量可被置零”，缺 equality/constant gadget；
+  固定行 $q=r_0$ 时 $(5a)$ 化为 $l_1AN\parallel l_1N$（可含二次项）。$k=2$ 小枚举 0 命中，下一步 $k=3$。
