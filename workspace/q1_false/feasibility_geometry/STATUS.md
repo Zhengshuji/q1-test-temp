@@ -5,3 +5,5 @@
 - 增广族参数化、$\Omega$-抽样、闭包与 $q_0$ 扫描、$Z$-生成。
 - 已撤回：闭包不是精确最小维数；$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$ 被反例推翻。
 - 保留：参数化与抽样脚本，作为压缩链/子空间语言的前身。
+- [548](attempts/548_projective_feasibility.md)：从 q1_true 转来——射影化可行集的结构判定
+  （固定 $\operatorname{rank}R=r$，问可行性是否可由秩与谱条件多项式判定）。下一步：$q=3,k=2,m=1$ 的秩层枚举。
