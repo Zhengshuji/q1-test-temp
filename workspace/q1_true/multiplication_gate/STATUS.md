@@ -120,3 +120,5 @@
   可行 $\iff r_1r_2=z\wedge r_2\notin\{1,\omega,\omega^2\}$；秩 1 逃逸被阻断；sympy 四点验证。
 - [614](attempts/614_irreducible_multi_gate_count.md)：不可约 $Z'$ 多门——$\lambda=1$ 处需“恰好一个核向量落在
   $\operatorname{im}M$”，给出 6 个“二选一”条件；具体等价性待算。
+- [615](attempts/615_six_cycle_no_gate.md)：六阶循环 + 块对角 $H$——秩在所有 6 次单位根处恒等于 $\omega$，
+  **无门**（精确验证）；不可约多门未成功。
