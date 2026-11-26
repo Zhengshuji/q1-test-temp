@@ -42,3 +42,5 @@
   但可行集仍是开集，也不是门。
 - [494](attempts/494_q4_L0e1e3_infeasible.md)：$L_0=[e_1;e_3]$、$A=J_5$ 的**整族空集**：$(5a)$ 迫使 $\operatorname{rank}H=4$，
   而 $q=4$ 的 $\omega=4$ 不可行。ChatGPT 复核通过（限该族）。
+- [495](attempts/495_q5_natural_lift_fails.md)：$q=5$ 的自然提升（$A00$ 移位、$E=e_4^*$）下 285 的门不可实现——
+  $\ker H=\operatorname{span}(e_2)$，$H_Ae_2=H[:,3]\ne0$。下一步换 $A00/E$。
