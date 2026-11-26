@@ -223,3 +223,18 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 **下一轮**：先证 omega_pos_of_finrank 与 omega_pos_of_nonzero（去掉 	Min_eq_of_graph 的 hω
 假设），再处理 (C) 的退化分支。注意 Submodule.eq_bot_of_finrank_eq_zero 在此 Mathlib 不存在，
 用 y_contra + Submodule.finrank_pos_iff（同样不存在，改用 inrank_eq_zero/eq_bot 的可用名）。
+
+## 8.7 进展（第 2 轮）
+
+**已完成并推送（artifact main `12d1ec5`，96 条审计）**：`Tightness.lean` 去掉 Prop 3 两方向的非退化假设——
+- `omega_pos_of_nonzero`：`W₀ ≠ ⊥` ⇒ 每个可行 `V ≥ W₀` 的 `ω > 0`（由 `dim V ≤ 2ω` + `V ≠ ⊥`）；
+- `W0_ne_bot_of_pos`；`pi1_eq_sup_of_finrank` 内部由 `dim W ≤ 2ω` 推出 `ω > 0`；
+- `tMin_eq_of_graph` 由 `b ≠ 0` 推出 `W₀ ≠ ⊥`（用 `Subsingleton` 处理 `U = ⊥`），再取全称 `hω`；
+- `exists_graph_of_tMin_eq` 不再需要 `hω`。这正是 ChatGPT 指出的改进方向。
+
+**卡点（未提交，已回退）**：把两方向打包成单一 `↔`（RHS 用 `π₁V = U₀+V₀` 的 V-形式）。
+`tMin_eq_of_graph_gen`（对一般 `U : Submodule ℂ (Fin k → ℂ)` 的 (⇐)）在
+`hmem : t W₀ (graphExt U G b) ∈ tMinSet` 这一步触发 whnf 心跳超时（800k 也不够）。
+下次可试：①先证一个小的 `tMin_le_of_feasible` 辅助引理（一次性消化大项），再复用；
+②把 `graphExt U G b` 用 `let` 绑定成局部定义以减少展开；
+③或接受「两方向分开陈述」作为最终形态（论文的 iff 由两句合成）。
