@@ -96,3 +96,5 @@
   同法得线性门（$\ell=0$）；链 $z_2=z_1r_3$ 的精确验证通过；q1_true 路线重新打开（归约未完成）。
 - [596](../../q1_false/feasibility_geometry/attempts/596_realizability_correction.md)：**595 的 $H_A=ZH$ 不可实现**，
   门不成立；q1 对应右铅笔 $P=H(λI-Z')$，需重做。
+- [602](attempts/602_mixed_conjunction_circuits.md)：**混合合取**（线性门 601 + 乘积门 598）——精确验证通过；
+  算术电路（$+,\times$）可在 q1 中编码；归约骨架完成，{\min}$ 的下界未处理。
