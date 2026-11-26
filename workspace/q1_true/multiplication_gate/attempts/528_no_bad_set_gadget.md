@@ -33,6 +33,17 @@ $p=1$ 时只有一行 $E$ 自由，$H_{A,0}=H_0A_{00}+u\,a$（秩 1 更新）。
 
 所以 $p=1$ 的 $n=5$ 族**不能**实现这个无坏集 $H_{A,0}$。
 
+## Lean 核验（EXIT=0）
+
+[529_lean_gadget528.lean](529_lean_gadget528.lean)（`namespace Q1Gadget528`，`lake env lean` 退出码 0）：
+
+| 声明 | 内容 |
+|---|---|
+| `no_common_root` | $\lambda^2=0\wedge 2(\lambda(x-1)+2)=0\Rightarrow\text{False}$ |
+| `gcd_one` | 不存在公共根（等价形式） |
+
+这机器验证了“无坏集”的核心：$d_{23}$ 的唯一根 $\lambda=0$ 不是 $d_{12}$ 的根。
+
 ## 下一步
 
 改用 $p=2$（两行 $C$、两行 $CA$，$n=k+4$），使 $E$ 有更多自由行、$H_{A,0}$ 的秩 2 结构可实现；
