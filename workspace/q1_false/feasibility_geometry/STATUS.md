@@ -23,3 +23,5 @@
   判定 $\exists R[(5a)\wedge(5b)]\iff (5a)$ 的簇不在 gcd 跳变簇里。修正 554 的“可行性不依赖 R”。
 - [556](attempts/556_criterion_scope.md)：判据作用域澄清——555 是“固定数据、对 $R$ 取一般点”；
   530 是“无 $R$ 的数据判定器”。下一步：非平凡 $(5a)$ 实例上实现判定骨架。
+- [557](attempts/557_nontrivial_infeasible_example.md)：非平凡 $(5a)$ 例子（$\ker H=\operatorname{span}\{e_3\}$）
+  可行集为空（$\det P=\lambda(\lambda-1)^2r_3$，Lean 核验）；与 555 判据一致。
