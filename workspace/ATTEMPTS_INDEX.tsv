@@ -530,3 +530,4 @@ num	file	title	direction	subdirection	strategy
 515	515_l1_shapes_symbolic.md	五种 l1 形状的符号消元：均未给出可用门	q1_true	multiplication_gate	experiment
 516	516_l2_linear_no_gate.md	l2 取 9 参数一次式仍无门（D2 含 x^2,xz 等杂项）	q1_true	multiplication_gate	experiment
 518	518_omega_q_obstruction.md	q=r0=2 乘积门必败：ω=q 的特征值障碍（511–517 的统一解释）	q1_true	multiplication_gate	prove
+519	519_q3_omega2_compressed_gate.md	q=3,omega=2 的压缩乘法门存在（可行⇔z=xy）；落地受 E 秩1限制	q1_true	multiplication_gate	prove

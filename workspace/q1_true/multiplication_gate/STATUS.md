@@ -35,3 +35,7 @@
 - [518](attempts/518_omega_q_obstruction.md)：$q=r_0=2$ 的乘积门**整体不可行**——门上 $\omega=q=2$ 时
   $P=(\lambda I-Z)H_0$ 必有特征值；511–517 的失败都是这个障碍。$(5a)\iff z=xy$ 可由 $E\ne0$ 真实落地（$n=5$）。
 - 下一步：$q\ge3$、$\omega<q$ 的固定行门，或回自由行 gadget（296 的 $\omega=1<q=2$）。
+- [519](attempts/519_q3_omega2_compressed_gate.md)：$q=3,\omega=2$ 的**压缩门存在**——
+  $H_0=[[z,x,0],[y,1,0],[0,0,1]]$（$\det=z-xy$），$H_{A,0}$ 取 $h_2,h_3$ 的组合；
+  $(5a)$ 恒成立、门上 $\gcd=1$、$z\ne xy$ 时 $\omega=3$ 由 518 障碍失败 ⇒ 可行 $\iff z=xy$。
+  落地受 $n=5$ 的 $E$ 秩 1 限制；下一步在 4 参数 $A_{00}$ 族里让 $(5b)$ 成立。
