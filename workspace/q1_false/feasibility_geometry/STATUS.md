@@ -146,3 +146,5 @@
   真正的障碍是 $ZV\subseteq V+\operatorname{im}G$（$\dim\le\omega+s$）与特征向量存在性的连接，未闭合。
 - [636](attempts/636_counterexample_failed.md)：反例尝试失败——$G=0$ 时回到 629（$\omega=0$），
   $\lambda=0$ 处掉秩；$(5b)$ 用的是 $Z'$（数据）不是自由 $Z$；$\omega\le s$ 猜想仍成立。
+- [637](attempts/637_exhaustive_multi_Z.md)：三种 $Z'$（循环、$\operatorname{diag}(0,1,2)$、幂零 Jordan）穷举，
+  $\omega=2>s=1$ 均 **0/7536** 可行；支持 $\omega\le s$。
