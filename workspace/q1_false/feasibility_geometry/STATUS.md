@@ -148,3 +148,5 @@
   $\lambda=0$ 处掉秩；$(5b)$ 用的是 $Z'$（数据）不是自由 $Z$；$\omega\le s$ 猜想仍成立。
 - [637](attempts/637_exhaustive_multi_Z.md)：三种 $Z'$（循环、$\operatorname{diag}(0,1,2)$、幂零 Jordan）穷举，
   $\omega=2>s=1$ 均 **0/7536** 可行；支持 $\omega\le s$。
+- [638](attempts/638_counterexample_omega_gt_s.md)：**反例**——$\omega=2>s=1$ 的可行 q1 实例（=6$、=e_5^T+e_6^T$、 e_1=e_2,e_2=e_4,e_4=e_5,e_5=e_6$），
+  推翻 632 的 $\omega\le s$ 猜想；634/637 的穷举覆盖不足（=e_1$、三种 '$）。
