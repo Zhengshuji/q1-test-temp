@@ -66,3 +66,5 @@
   可行 $\iff$ 电路约束成立；$x=-1/2$ 仍可行。剩余缺口：未知量在 $R$（522）。
 - [533](attempts/533_unknown_interface_objection.md)：未知量接口——ChatGPT 的“线性参数化”方案与结构反驳
   （$L_0$ 固定，$R$ 只能进自由行；523 已证 naive 注入使门消失）。下一步：混合行 $h_3=h_{3,0}+rN$。
+- [534](attempts/534_degree_count_free_rows.md)：**次数计数**——$(5b)$ 子式关于 $R$ 的次数 $\le$ 含 $R$ 的行数；
+  一个自由行只能编码线性条件，$z=xy$ 需要 $m\ge2$（$q\ge r_0+2$）。下一步 $q=5,m=2$。
