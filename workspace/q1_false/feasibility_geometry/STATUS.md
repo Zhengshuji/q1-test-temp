@@ -69,3 +69,5 @@
   需 $H_{A0}$ 两行都非零独立、再加 $s$ 补到 3 维。
 - [580](attempts/580_effective_free_row.md)：$k=4,q=3$ 的有效自由行例子——可行 $\iff r_3=r_4=0\wedge r_1(\alpha-1)\ne0\wedge r_2(\beta-2)\ne0$；
   Lean 核验 `no_common_root`。与 575 的“追加行”问题不同，这是从头设计的 gadget。
+- [581](attempts/581_mixed_row_degree.md)：混合行的次数分析——2×2 子式的 λ 系数只能线性；
+  二次项 $r_1r_2-z$ 只能出现在 3×3 子式的 $\lambda^2$ 系数里。下一步 3×3 构造。

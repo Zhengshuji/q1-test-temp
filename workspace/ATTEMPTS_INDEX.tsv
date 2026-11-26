@@ -589,3 +589,4 @@ num	file	title	direction	subdirection	strategy
 578	578_alignment_condition.md	对齐条件：H_A0 的核方向须与 r 平行（(5a) 限制到超平面）	q1_false	feasibility_geometry	prove
 579	579_alignment_example_fails.md	对齐例子在 λ=0 掉秩失败（b=0 损失一维）	q1_false	feasibility_geometry	prove
 580	580_effective_free_row.md	k=4,q=3 有效自由行例子（可行条件 + Lean）	q1_false	feasibility_geometry	prove
+581	581_mixed_row_degree.md	混合行次数分析：二次项只能在 3×3 子式的 λ² 系数里	q1_false	feasibility_geometry	prove
