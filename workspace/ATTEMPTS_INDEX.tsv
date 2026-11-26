@@ -578,3 +578,4 @@ num	file	title	direction	subdirection	strategy
 567	567_nontrivial_branch_obstacle.md	非平凡 (5a) 分支的可行性障碍（第三列必为零）	q1_false	feasibility_geometry	prove
 568	568_q3k3m1_no_nontrivial_feasible.md	q=3,k=3,m=1：非平凡 (5a) 与可行 (5b) 不可兼得	q1_false	feasibility_geometry	prove
 569	569_q4k3m2_scan.md	q=4,k=3,m=2 扫描：非平凡核的可行点未出现（0/15）	q1_false	feasibility_geometry	experiment
+570	570_trivial_extension.md	530 加 r∈ker N：非平凡可行但为平凡扩张	q1_false	feasibility_geometry	prove
