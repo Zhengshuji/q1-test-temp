@@ -503,3 +503,4 @@ num	file	title	direction	subdirection	strategy
 488	488_arm_interface_rowcount_nogo.md	行包含接口 X=[L;L_fix] 的 no-go：q1 不约束 rank L	q1_true	arm_reduction	prove
 489	489_spectral_rank_forcing.md	谱条件不提供秩上界；剩余靶子是谱秩强制 gadget	q1_true	arm_reduction	prove
 490	490_q4_family_probe.md	q=4 可提升族中 det H=0 不是门（12 个可行点）	q1_true	rank_gates	experiment
+491	491_k5_probe.md	k=5 随机探针：采样到不了秩退化轨迹（3/400，0 个 (5a)）	q1_true	rank_gates	experiment
