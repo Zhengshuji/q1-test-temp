@@ -4,6 +4,10 @@
 > 与 `02_theorems_proven.md` 的区别：02 按命题编号（A.x / B.x）组织，本文按**写作/叙述**组织
 > （两个机制 + 精确判据 + 反例），并且**只收当前仍成立的**陈述。
 > 检验分四级：`[已证-纸面]` / `[精确验证 n/N]` / `[Lean]` / `[猜想]`。
+>
+> **2026-11-26 依赖规则**：Paper I / Paper II 覆盖的结论（压缩、沙包、结构界、$\exists\mathbb R$ 上界、
+> 固定阶与 FPT、最小阶与谱下界）在对外写作中优先引论文；本文保留**论文未覆盖**的旧框架 $(\rho,c)$
+> 结果、反例与进一步探索得到的固定成果——它们仍是本项目的独立结果，按各自等级标注。冲突时以论文为准。
 
 ---
 
@@ -226,5 +230,5 @@ $$\mathscr I=\{([x],[z],\lambda):x\in V,\ z\in K,\ (\lambda I-A)x\in\operatornam
 
 * 命题索引：[02_theorems_proven.md](02_theorems_proven.md)；引用定理：[03_theorems_cited.md](03_theorems_cited.md)
 * 开放问题：[05_open_questions.md](05_open_questions.md)
-* 工作清单（做过什么、别再重复）：[09_work_inventory.md](../workspace/project_management/09_work_inventory.md)
-* 对外短 note 草稿：`workspace/paper_draft/00_note_draft.md`
+* 工作清单（做过什么、别再重复）：[09_work_inventory.md](../workspace/support/project_management/09_work_inventory.md)
+* 对外短 note 草稿（已废弃）：[archive/paper_drafts/workspace_2026-11/paper_draft/00_note_draft.md](../archive/paper_drafts/workspace_2026-11/paper_draft/00_note_draft.md)

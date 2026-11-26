@@ -1,4 +1,4 @@
-# Lean 声明 ↔ 命题 对照表（statement map）
+﻿# Lean 声明 ↔ 命题 对照表（statement map）
 
 
 
@@ -855,27 +855,27 @@
 
 ## B.26 $B_{u,v}$ 秩恒等式（2026-11-08）
 
-- `ker_mkQ_comp_domRestrict` —— 映射 $U\to E/U$、$x\mapsto Ax+U$ 的核等于 $U\cap A^{-1}U$（作为 $U$ 的子模）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\ker\varphi_U=U\cap A^{-1}U$）。**意义**：$B_{u,v}$ 秩层的核恒等式。
-- `finrank_range_mkQ_comp_domRestrict` —— $\dim\operatorname{range}\varphi=\dim U-\dim(U\cap A^{-1}U)$（有限维）。**出处**：[attempts/171](../../workspace/augmentation_family/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\operatorname{rank}\varphi_U=u-\dim(U\cap A^{-1}U)$）。**意义**：$B_{u,v}=\{\operatorname{rank}\varphi=u-v\}$ 的维数形式。
-- `mem_range_dualMap_iff` —— $\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$（行空间判据）。**出处**：[attempts/165](../../workspace/augmentation_family/attempts/165_c2_forced_plane_criterion.md)、[attempts/172](../../workspace/augmentation_family/attempts/172_forced_certificates.md) 与专家 60 号 §1.1。**意义**：forced-plane 判据“$e_b\in\operatorname{rowspace}(\mathrm{Des})$”的 Lean 根据。
+- `ker_mkQ_comp_domRestrict` —— 映射 $U\to E/U$、$x\mapsto Ax+U$ 的核等于 $U\cap A^{-1}U$（作为 $U$ 的子模）。**出处**：[attempts/171](../../workspace/q1_false/c_stratification/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\ker\varphi_U=U\cap A^{-1}U$）。**意义**：$B_{u,v}$ 秩层的核恒等式。
+- `finrank_range_mkQ_comp_domRestrict` —— $\dim\operatorname{range}\varphi=\dim U-\dim(U\cap A^{-1}U)$（有限维）。**出处**：[attempts/171](../../workspace/q1_false/c_stratification/attempts/171_Buv_rank_strata.md) 与专家 60 号 §4.1（$\operatorname{rank}\varphi_U=u-\dim(U\cap A^{-1}U)$）。**意义**：$B_{u,v}=\{\operatorname{rank}\varphi=u-v\}$ 的维数形式。
+- `mem_range_dualMap_iff` —— $\varphi\in\operatorname{range}f^{\mathsf T}\iff\varphi|_{\ker f}=0$（行空间判据）。**出处**：[attempts/165](../../workspace/q1_false/c_stratification/attempts/165_c2_forced_plane_criterion.md)、[attempts/172](../../workspace/q1_false/decision_algorithms/attempts/172_forced_certificates.md) 与专家 60 号 §1.1。**意义**：forced-plane 判据“$e_b\in\operatorname{rowspace}(\mathrm{Des})$”的 Lean 根据。
 
 ## B.27 pair-lift 与不变子空间（2026-11-09）
 
-- `pairLift_annihilator` —— $(V+AV)^\perp=V^\perp\cap(AV)^\perp$（即 $\mathcal L_V=(V+AV)^\perp$）。**出处**：[attempts/201](../../workspace/augmentation_family/attempts/201_pair_lift_theorem.md)。**意义**：pair-lift 定理的 Lean 内核。
-- `invariant_subspace_has_eigenvector` —— 代数闭域上有限维空间里，非零不变子空间含特征向量。**出处**：[attempts/205](../../workspace/augmentation_family/attempts/205_AinvK0_impossible.md)。**意义**：205 否定定理的关键一步。
+- `pairLift_annihilator` —— $(V+AV)^\perp=V^\perp\cap(AV)^\perp$（即 $\mathcal L_V=(V+AV)^\perp$）。**出处**：[attempts/201](../../workspace/q1_true/multiplication_gate/attempts/201_pair_lift_theorem.md)。**意义**：pair-lift 定理的 Lean 内核。
+- `invariant_subspace_has_eigenvector` —— 代数闭域上有限维空间里，非零不变子空间含特征向量。**出处**：[attempts/205](../../workspace/q1_true/multiplication_gate/attempts/205_AinvK0_impossible.md)。**意义**：205 否定定理的关键一步。
 
 ## B.24 谱维数上界（2026-11-09）
 
-- `pairMap` —— 配对映射 $x\mapsto(fx,gx)$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md) 与 74 号答复的 $\kappa_{\rm obs}$ 定义。**意义**：$\Delta R\mapsto(\Delta RN,\Delta RAN)$ 的抽象形式。
-- `pairMap_apply` —— `pairMap f g x = (f x, g x)`（定义展开）。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `ker_pairMap` —— $\ker(\text{pairMap }f g)=\ker f\cap\ker g$。**出处**：[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)；[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)。**意义**：不可见子空间 $\ker N\cap\ker(AN)$。
-- `finrank_ker_add_finrank_range` —— 秩-零化度加性形式。**出处**：标准线性代数；[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `finrank_ker_eq_finrank_sub_finrank_range` —— 秩-零化度减法形式。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `finrank_ker_pairMap` —— 配对映射的核维数 $=\dim E-\operatorname{rank}$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)、[attempts/248](../../workspace/augmentation_family/attempts/248_kappa_not_enough.md)。**意义**：每行核维数 $n-\operatorname{rank}[N,AN]$ 的 Lean 内核。
-- `finrank_ker_pairMap_add_finrank_range` —— 配对映射的加性秩-零化度。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `finrank_ker_inf_add_finrank_range_pairMap` —— $\dim(\ker f\cap\ker g)+\operatorname{rank}(\text{pairMap})= \dim E$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `kappaObs` —— 定义 $\kappa_{\rm obs}=r\operatorname{rank}[N,AN]$。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
-- `kappaObs_def` / `kappaObs_eq_row_count` —— 定义展开。**出处**：[attempts/247](../../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)。
+- `pairMap` —— 配对映射 $x\mapsto(fx,gx)$。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md) 与 74 号答复的 $\kappa_{\rm obs}$ 定义。**意义**：$\Delta R\mapsto(\Delta RN,\Delta RAN)$ 的抽象形式。
+- `pairMap_apply` —— `pairMap f g x = (f x, g x)`（定义展开）。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `ker_pairMap` —— $\ker(\text{pairMap }f g)=\ker f\cap\ker g$。**出处**：[attempts/248](../../workspace/q1_true/multiplication_gate/attempts/248_kappa_not_enough.md)；[attempts/248](../../workspace/q1_true/multiplication_gate/attempts/248_kappa_not_enough.md)。**意义**：不可见子空间 $\ker N\cap\ker(AN)$。
+- `finrank_ker_add_finrank_range` —— 秩-零化度加性形式。**出处**：标准线性代数；[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_eq_finrank_sub_finrank_range` —— 秩-零化度减法形式。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_pairMap` —— 配对映射的核维数 $=\dim E-\operatorname{rank}$。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)、[attempts/248](../../workspace/q1_true/multiplication_gate/attempts/248_kappa_not_enough.md)。**意义**：每行核维数 $n-\operatorname{rank}[N,AN]$ 的 Lean 内核。
+- `finrank_ker_pairMap_add_finrank_range` —— 配对映射的加性秩-零化度。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `finrank_ker_inf_add_finrank_range_pairMap` —— $\dim(\ker f\cap\ker g)+\operatorname{rank}(\text{pairMap})= \dim E$。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `kappaObs` —— 定义 $\kappa_{\rm obs}=r\operatorname{rank}[N,AN]$。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
+- `kappaObs_def` / `kappaObs_eq_row_count` —— 定义展开。**出处**：[attempts/247](../../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)。
 - `range_eq_rowSpan` —— 行空间等于行映射 $u\mapsto uM$ 的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；`Matrix.range_mulVecLin`（Mathlib）。
 - `range_le_rowSpan` —— 行映射的像落在行空间内。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；`Matrix.range_mulVecLin`（Mathlib）。
 - `rowSpan_le_range` —— 行空间的每个向量都是某个 $u$ 的像。**出处**：[89 号回复](../../workspace/for_expert/archive/89_subspace_reduction_and_fpt-reply.md) 第 1 节（秩压缩恒等式与 Statements 1–4）；可实现性那一步。
@@ -915,21 +915,21 @@
 
 ### PropC.lean —— Prop C：复合映射的秩恒等式（attempts/344）
 
-- `propC_rank_identity` —— $\operatorname{finrank}(\operatorname{range}g)=\operatorname{finrank}(\operatorname{range}(f\circ g))+\operatorname{finrank}(\operatorname{range}g\sqcap\ker f)$。**出处**：[344 §Prop C](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：把 `Prelude.lean` 的 `finrank_map_add_finrank_inf_ker`（自同态版本）推广到任意余定义域；取 $g=AN$、$f=L$ 即 $\operatorname{rank}(LAN)=\dim(AK_0)-\dim(AK_0\cap\ker L)$。**差异**：无。
+- `propC_rank_identity` —— $\operatorname{finrank}(\operatorname{range}g)=\operatorname{finrank}(\operatorname{range}(f\circ g))+\operatorname{finrank}(\operatorname{range}g\sqcap\ker f)$。**出处**：[344 §Prop C](../../workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：把 `Prelude.lean` 的 `finrank_map_add_finrank_inf_ker`（自同态版本）推广到任意余定义域；取 $g=AN$、$f=L$ 即 $\operatorname{rank}(LAN)=\dim(AK_0)-\dim(AK_0\cap\ker L)$。**差异**：无。
 
-- `propC_consequence` —— `range g ⊓ ker f ≠ ⊥` ⟹ $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop C 推论](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍 $v\in AK_0$ ⟹ $\operatorname{rank}H_A\le\dim(AK_0)-1$ 的抽象核。**差异**：无。
+- `propC_consequence` —— `range g ⊓ ker f ≠ ⊥` ⟹ $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop C 推论](../../workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍 $v\in AK_0$ ⟹ $\operatorname{rank}H_A\le\dim(AK_0)-1$ 的抽象核。**差异**：无。
 
-- `rank_drop_of_mem_common` —— 若 `v ≠ 0` 同时落在 `range g` 与 `ker f`，则 $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop D 的核心](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍的抽象形式（$g=AN$、$f=L$、$v\in AK_0\cap V^\perp$ ⟹ $\operatorname{rank}(LAN)\le\dim(AK_0)-1$）。**差异**：无。
+- `rank_drop_of_mem_common` —— 若 `v ≠ 0` 同时落在 `range g` 与 `ker f`，则 $\operatorname{finrank}(\operatorname{range}(f\circ g))+1\le\operatorname{finrank}(\operatorname{range}g)$。**出处**：[344 §Prop D 的核心](../../workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：零频障碍的抽象形式（$g=AN$、$f=L$、$v\in AK_0\cap V^\perp$ ⟹ $\operatorname{rank}(LAN)\le\dim(AK_0)-1$）。**差异**：无。
 
 ### Quad.lean —— Theorem B 的取根一步（attempts/344）
 
-- `exists_sq_eq_of_isAlgClosed` —— 代数闭域上每个元素是完全平方。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：判别式的平方根。**差异**：无。
+- `exists_sq_eq_of_isAlgClosed` —— 代数闭域上每个元素是完全平方。**出处**：[344 §Theorem B](../../workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：判别式的平方根。**差异**：无。
 
-- `quadratic_has_root` —— $a\ne0$ ⟹ $\exists x,\ a x^2+b x+c=0$（代数闭域上的非平凡二次必有根）。**出处**：[344 §Theorem B](../../workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：临界档 $\det(\lambda X'-G')$ 首项系数可逆 ⟹ 有复根 ⟹ 该处降秩。**差异**：矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"（展开与次数记账）**未形式化**。
+- `quadratic_has_root` —— $a\ne0$ ⟹ $\exists x,\ a x^2+b x+c=0$（代数闭域上的非平凡二次必有根）。**出处**：[344 §Theorem B](../../workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)。**意义**：临界档 $\det(\lambda X'-G')$ 首项系数可逆 ⟹ 有复根 ⟹ 该处降秩。**差异**：矩阵层的"$\det(\lambda X-G)$ 是首项系数 $\det X\ne0$ 的二次多项式"（展开与次数记账）**未形式化**。
 
 ### HyperplaneDirection.lean —— 论文 Theorem 3（方向定理，Paper III）
 
-- `compression_eq_of_proportional` —— 设 $Av=w+z$，$w\in K$、$z\in K^\perp$，且 $u\mapsto\langle u,Av\rangle$ 在 $K$ 上是 $u\mapsto\langle u,v\rangle$ 的 $\mu$ 倍；则 $w=\mu v$（压缩把 $v$ 送到 $v$ 的倍数）。**出处**：论文 Theorem 3，本仓库 [paper/hyperplane/hyperplane_layer.tex](../../paper/hyperplane/hyperplane_layer.tex)。**意义**：把"选行空间"化为"选特征向量 + 在方向上选子空间"的代数内核。
+- `compression_eq_of_proportional` —— 设 $Av=w+z$，$w\in K$、$z\in K^\perp$，且 $u\mapsto\langle u,Av\rangle$ 在 $K$ 上是 $u\mapsto\langle u,v\rangle$ 的 $\mu$ 倍；则 $w=\mu v$（压缩把 $v$ 送到 $v$ 的倍数）。**出处**：论文 Theorem 3，本仓库 [archive/paper_drafts/paper_III_workspace_2026-11/hyperplane/hyperplane_layer.tex](../../archive/paper_drafts/paper_III_workspace_2026-11/hyperplane/hyperplane_layer.tex)。**意义**：把"选行空间"化为"选特征向量 + 在方向上选子空间"的代数内核。
 
 - `proportional_of_compression` —— 反向：$w=\mu v$ ⟹ 两泛函成比例。
 
@@ -958,7 +958,7 @@
 
 - `split_design_orthogonal_D` —— $D\le K$、$W\le K^\perp$ ⟹ $(K\sqcap D^\perp)\sqcup W\le D^\perp$。
 - `orthogonal_split_iff` —— $A=M+N$、$M(D)\subseteq D$、$\operatorname{im}N\subseteq K^\perp$ ⟹
-  $V\le(D+AD)^\perp\iff W\le(ND)^\perp$。**出处**：[attempts/406](../../workspace/augmentation_family/attempts/406_eliminate_W.md) 定理 2；
+  $V\le(D+AD)^\perp\iff W\le(ND)^\perp$。**出处**：[attempts/406](../../workspace/q1_false/c_stratification/attempts/406_eliminate_W.md) 定理 2；
   **意义**：$K_0$-split 设计上 $(5a)\iff W\subseteq T_D$（这是纤维公式的根据）。
 - `phi_kills_D` —— $w\le(ND)^\perp$、$d\in D$ ⟹ $\langle w,Nd\rangle=0$，即 $\Phi(W)\subseteq D^\circ$（$\dim\le c$）。
 
@@ -972,7 +972,7 @@
 > 未接入 MyProof 的聚合图（`MyProof.lean` 由脚本生成，未固定前不入图）。
 
 - `sup_inf_eq_left_of_le_orthogonal` —— 设 $D\le K$、$W\le K^\perp$，则 $((K\sqcap D^\perp)\sqcup W)\sqcap K=K\sqcap D^\perp$。
-  **出处**：[attempts/393](../../workspace/augmentation_family/attempts/393_c2_fibre_and_base.md) 命题 2(i)（$V\cap K=D^{\perp_K}$）。
+  **出处**：[attempts/393](../../workspace/q1_false/c_stratification/attempts/393_c2_fibre_and_base.md) 命题 2(i)（$V\cap K=D^{\perp_K}$）。
   **意义**：$K$-split 设计 $V=D^{\perp_K}\oplus W$ 在 $K$ 内的部分只由方向 $D$ 决定，$W$ 不贡献——
   这是 $c=2$ 纤维从"底 + 纤维"分解的依据。
 

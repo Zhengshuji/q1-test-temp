@@ -2,7 +2,8 @@
 
 > 本文件是**给下一次会话/协作者的操作手册**，不替代根目录的 `CLAUDE.md`（规范）。
 > 根 `CLAUDE.md` 讲"项目是什么、怎么组织"；本文件讲"动手时最容易出错的地方"。
-> 阅读顺序：根 `CLAUDE.md` → `STATUS.md` → [proof/UNFINISHED.md](../proof/UNFINISHED.md) → [proof/README.md](../proof/README.md) → 本文件。
+> 阅读顺序：根 `CLAUDE.md` → `STATUS.md` → [`ATTEMPTS_INDEX.tsv`](ATTEMPTS_INDEX.tsv) →
+> [`q1_true/README.md`](q1_true/README.md) / [`q1_false/README.md`](q1_false/README.md) → 本文件。
 
 ---
 
@@ -22,7 +23,7 @@
 
 | # | 查什么 | 命令/位置 |
 |---|---|---|
-| 1 | 这个命题是否已有卷宗 | `proof/<条目>/README.md`；索引在 `proof/README.md` |
+| 1 | 这个命题是否已有卷宗 | `workspace/q1_*/<子方向>/proof/` 与 `attempts/`；总索引 `ATTEMPTS_INDEX.tsv` |
 | 2 | 是否已有 Lean 声明 | `tools/lean/STATEMENT_MAP.md`（219 条声明，每条带"对应/差异"）|
 | 3 | 是否已有相关工作 | `python tools/hygiene/claim_index.py --grep "<形状词>"`（用**问题的形状**检索，不要用自己新造的记号）|
 | 4 | 是否已被推翻 | `proof/refuted/README.md`；`python tools/hygiene/audit_retractions.py` |
@@ -96,7 +97,8 @@
 
 * `docs/02` 的 **29 条主条目**是唯一编号源；`§0.1` 的别名表把 76 个旧编号映射到主条目 + 分部。
   **新增/合并条目必须同时更新 §0.1**，否则 `audit_lean_coverage.py` 的别名对账会失败。
-* 卷宗目录名 = 主条目名（`proof/B.9/`）。**不要**再按主题建新顶层目录；主题目录放 `proof/<topic>/` 作支撑。
+* 卷宗目录名 = 主条目名（旧 `proof/B.9/`）；**2026-11-26 起证明放各子方向的 `proof/`**，
+  不再往根 `proof/` 新增。
 * 引用旧编号（如 `B.9b`）在正文里仍然合法——别名表保证可检索。
 
 ### 3.2 每份卷宗必须有的六节
@@ -146,7 +148,7 @@ python tools/hygiene/audit_proof_map.py         # 卷宗 ↔ 索引 ↔ 六节 �
 | PowerShell 吞 Unicode | 公式变形 | 大段文本用 `write` 工具写文件，别用管道 `Set-Content` |
 | 提交信息文件 | 根目录出现非 md | `git commit -F mNNN.txt` 后立刻删除，并单独提交一次"清理" |
 
-**临时文件约定（2026-11-07）**：跨"Windows 仓库 ↔ WSL Lean 工程"的临时文件（探针 `.lean`、驱动 `.sh`、日志 `.log`、一次性脚本）一律放 `workspace/_scratch/`，**不要**用 `C:\Temp`（仓库外、审计看不到、容易积压）。该目录默认不入 git；会话结束清空，仍有价值的结论写进对应卷宗。
+**临时文件约定（2026-11-07）**：跨"Windows 仓库 ↔ WSL Lean 工程"的临时文件（探针 `.lean`、驱动 `.sh`、日志 `.log`、一次性脚本）一律放 `workspace/_exchange/`，**不要**用 `C:\Temp`（仓库外、审计看不到、容易积压）。该目录默认不入 git；会话结束清空，仍有价值的结论写进对应卷宗。
 
 **提交信息格式**（根 `CLAUDE.md` §11.3）：`<类型>：<一句话>` + 关键结论（含等级）+ 涉及文件。
 
@@ -165,14 +167,14 @@ python tools/hygiene/audit_proof_map.py         # 卷宗 ↔ 索引 ↔ 六节 �
 
 **开工（5 分钟）**
 1. 读根 `CLAUDE.md` §3（主线定位）与 §4（验收规则）；
-2. 读 `proof/UNFINISHED.md`（现在应为空）与 `STATUS.md` 顶部；
+2. 读 `workspace/ATTEMPTS_INDEX.tsv` 与 `STATUS.md` 顶部；
 3. 选**一个**命题，先在 `claim_index` / `STATEMENT_MAP` / `git log` 里查重；
 4. 若涉及 Lean，先确认 WSL 侧 `lake build MyProof` 当前是绿的（改之前先确认基线）。
 
 **收工（10 分钟）**
-1. 命题有推进 → 更新卷宗 + `docs/02` 等级行；
-2. 有失败 → 写进卷宗"卡在哪"，删掉半成品；
-3. `proof/UNFINISHED.md` 与 `STATUS.md` 同步；
+1. 命题有推进 → 更新所在子方向的 `STATUS.md` / `RESULTS.md` + `docs/02` 等级行；
+2. 有失败 → 写进该子方向 `attempts/` 的卷宗"卡在哪"，删掉半成品；
+3. 更新 `workspace/ATTEMPTS_INDEX.tsv` 与 `STATUS.md`；
 4. 四道门全绿 → 提交（含"清理"提交）；
 5. 若与专家往返，把答复归档。
 

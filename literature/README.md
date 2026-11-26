@@ -7,7 +7,7 @@
 |---|---|
 | [pdf/](pdf/) | 18 篇 PDF，按主题分五个子目录：`foundations/`（BPR、Renegar I/II、Trentelman、最小多项式、Verdier）、`observer/`、`pencils/`、`algebra/`、`complexity/`；命名 `Author_Year_短标题.pdf` |
 | [txt/](txt/) | 抽取/转写的文本（`tsh.txt` 403 页教材、`fernando2010.txt`、`wonham_morse_1972.txt`、`willems1981.txt`、`verdier2012.txt` 等）|
-| [papers_2026/](papers_2026/) | 2026 年 arXiv 论文，**pdf 与 txt 成对**，按 arXiv id 命名（Fernando 两篇的**正本在此**）|
+| [papers/](papers/) | 2026 年 arXiv 论文，**pdf 与 txt 成对**，按 arXiv id 命名（Fernando 两篇的**正本在此**）|
 | [notes/](notes/) | 阅读笔记：`LITERATURE_2026.md`、`LITERATURE_COMPLEXITY.md`、`LITERATURE_COVER.md` 等 |
 
 ## 与项目的关系
@@ -33,7 +33,7 @@
 |---|---|
 | Wonham–Morse? 不需要 | — |
 | **self-bounded 论文**（2009）| ❌ **缺**：`pdf/self_bounded_2009.pdf` 只有 229 B 的 HTML 跳转壳，已移入 `trash/`。`archive/expert_correspondence/GAP_追问_self-bounded与多值情形.md` 需要它的定义原文 |
-| 两篇 Fernando 新论文 | ⚠️ **重复**：`papers_2026/2609.33615.pdf` = `pdf/A Minimum-Order ... .pdf`；`2609.37992.pdf` = `pdf/Complete Characterization ... .pdf`（内容 hash 相同）|
+| 两篇 Fernando 新论文 | ⚠️ **重复**：`papers/2609.33615.pdf` = `pdf/A Minimum-Order ... .pdf`；`2609.37992.pdf` = `pdf/Complete Characterization ... .pdf`（内容 hash 相同）|
 | `txt/` 下两篇是 `.md` 而非 `.txt` | 命名不一致（内容正确）|
 | `archive/data/p1..p3*.txt` | 同一批论文的**早期抽取版本**（尺寸不同），与 `txt/` 重复 |
 

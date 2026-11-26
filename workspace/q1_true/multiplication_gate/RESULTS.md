@@ -1,0 +1,11 @@
+# multiplication_gate · 成果
+
+| 成果 | 等级 | 位置 |
+|---|---|---|
+| 非零门：$(5b)\iff f\ne0$，完整观测器、逐行可提升 | M2 + 精确验证 | `attempts/296_nonzero_gadget_observer.md` |
+| 输入非零门：$(5a)\wedge(5b)\iff x\ne0$ | M3 + 精确验证 | `attempts/303_expert_lifts.md` |
+| 非零门直和（合取） | M2 + 精确验证 | `attempts/297_direct_sum_gadgets.md` |
+| 混合块：$(5a)$ 强制 $z=xy$，但用见证变量 | M2 + 精确验证 | `attempts/299_mixed_gate.md` |
+| 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | M2 | `attempts/288_lift_rank_bound.md` |
+
+**没有**：sound 的乘法门，因此没有归约。

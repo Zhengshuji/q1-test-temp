@@ -12,7 +12,7 @@
 
 | # | 目标 | 靠什么机制保证 |
 |---|---|---|
-| 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/attempts/NN_*.md` 每条路线一篇开发日志 |
+| 1 | **方便接手** | `README`（问题+地图）→ `STATUS`（一页纸现状）→ `CLAUDE`（规范）三件套；`workspace/<方向>/<子方向>/attempts/NN_*.md` 每条路线一篇开发日志 |
 | 2 | **建立在坚实基础上** | `docs/` 只放**纸面证明或 Lean** 的命题（§4 验证分级）；`proof/<claim>/` 一命题一目录，附 `verify.py`；`[精确验证]` 与 `[已证]` 严格区分 |
 | 3 | **不重复已完成的研究** | `ATTEMPTS.md` 总表（约 30 条路线 + 状态）；`archive/framework_map/`（旧框架结论现状）；§10.3 已死路线；`archive/data/inventory.tsv`（885 文件总清单）|
 | 4 | **不重复过去的错误** | §7 纪律 **20 条** + §10 教训速查（**15 条禁区** / 7 条有效做法）；被推翻的命题进 `proof/refuted/` 而不是删掉 |
@@ -37,14 +37,15 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard？——**仍开放**。
 
 | 目录 | 放什么 | 判定标准 |
 |---|---|---|
-| `paper/` | 阶段论文（Markdown）、Lean 工程与论文台账 | 论文只放冻结的算法/结构结果；硬度/gadget 不进论文 |
-| `docs/` | 定义、**已证**命题（纸面证明或 Lean）、**引用**定理、结构定理、术语 | 只放**严谨**的：Python 实例复核不算证明，一律放 `proof/<claim>/verify.py` |
-| `proof/<claim>/` | 按**要证的命题**组织：`README.md` + 证明 + 可选 `verify.py` | 每个 claim 必须有 README |
-| `workspace/` | **工作路径**：推进中不断产生的新文件（草稿、WIP 脚本、任务笔记）**+ 方向目录** | 见下两行（2026-11-01：`proof/` 等是归档，只在验证后写入）|
-| `workspace/q1_true/` | 方向：证 NP-hard。`attempts/` 每条路线一篇开发日志 | 路线死也要留日志 |
-| `workspace/q1_false/` | 方向：证多项式。`attempts/` + `tests/` | 同上 |
+| `paper/` | **只放 Paper III / IV**（Paper I / II 在 `q1-functional-observer`，本仓库不留副本、不复述） | 论文只放冻结的算法/结构结果；硬度/gadget 不进论文 |
+| `docs/` | 定义、**已证**命题（纸面证明或 Lean）、**引用**定理、结构定理、术语 | 只放**严谨**的：Python 实例复核不算证明，一律放 `workspace/q1_*/<子方向>/proof/` |
+| `proof/<claim>/` | 按**要证的命题**组织：`README.md` + 证明 + 可选 `verify.py` | **2026-11-26 起不再维护**；可复用的目录已复制到 `workspace/q1_*/<子方向>/proof/`，原件只作历史 |
+| `workspace/` | **核心工作空间**：两个大方向 + `support/`（管理/审计/讨论）+ `_exchange/`（临时） | 见下三行 |
+| `workspace/q1_true/` | 硬度侧（证 NP-hard / $\exists\mathbb R$-hard）。子方向：`multiplication_gate`（活跃）、`rank_gates`（历史）、`arm_reduction`（规划） | 每级四件套：`README` / `STATUS` / `RESULTS` / `LESSONS`；`attempts/` 在子方向内 |
+| `workspace/q1_false/` | 算法侧（证多项式）。子方向：`c_stratification`（活跃，Paper III/IV）、`decision_algorithms`（冻结，Paper I）、`feasibility_geometry`（历史） | 同上 |
+| `workspace/ATTEMPTS_INDEX.tsv` | 501 篇 attempts 的分层索引（方向 / 子方向 / 策略） | 迁移与检索的权威表 |
 | `tools/` | 按**类别**：`exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/ hygiene/`（`hygiene/` = `audit_layout.py` 布局审计 + `backup_before_edit.py` 覆盖前备份） | 脚本必须在类别目录里，不放 `tools/` 根 |
-| `literature/` | **仅参考文献**：`pdf/ txt/ papers_2026/ notes/` | 不放本项目的结论 |
+| `literature/` | **仅参考文献**：`pdf/ txt/ papers/ notes/` | 不放本项目的结论 |
 | `archive/` | 按**内容**归档：`attack_A2V0/ handovers/ expert_correspondence/ framework_map/ gap_analyses/ proof_audits/ proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/ session_history/ old_scripts/ data/ methodology/` | 只归档"对主线已无帮助"的；**归档后只读**——`archive/handovers/` 里的交接文档不再修改（用户 2026-11-01 明确），现状变化写 `STATUS.md` / `workspace/` |
 | `trash/` | **回收站**：不用的文件先移到这里，不删除 | 只有 `README.md` + 登记过的文件 |
 
@@ -143,7 +144,7 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 ## 5. 文档规范
 
 ### 5.1 `docs/`（严谨内容）
-`00_problem` 问题与等价形式 · `01_notation` 记号 + 术语表 · `02_theorems_proven` 已证命题 · `03_theorems_cited` 引用定理 · `04_structure` 结构 · `05_open_questions` 开放问题 · `07_literature_review` **文献综述** · `08_results` 结果汇总。管理/总览文档在 `workspace/project_management/`。
+`00_problem` 问题与等价形式 · `01_notation` 记号 + 术语表 · `02_theorems_proven` 已证命题 · `03_theorems_cited` 引用定理 · `04_structure` 结构 · `05_open_questions` 开放问题 · `07_literature_review` **文献综述** · `08_results` 结果汇总。管理/总览文档在 `workspace/support/project_management/`。
 每条命题：**陈述 → 证明（或指针）→ 等级 → 位置**。经验数据、python 复核、未证等价**都不放这里**。
 
 ### 5.2 `proof/<claim>/`
@@ -152,6 +153,9 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 - 精确算术复核写 `verify.py`，**标明"验证不是证明"**。
 
 ### 5.3 `attempts/`（每方向每条路线一篇开发日志）
+
+位置：`workspace/<方向>/<子方向>/attempts/`；分层索引在 `workspace/ATTEMPTS_INDEX.tsv`
+（列：`num / file / title / direction / subdirection / strategy`）。
 固定小节（缺一不可；`tools/hygiene/audit_layout.py` 会检查）：
 ```
 # 路线名
@@ -199,7 +203,7 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 1. **唯一来源**：`paper/current/<name>.tex`（与 PDF 同目录，`pdflatex` 就地编译；`.aux/.log/.out` 已被 `.gitignore` 覆盖）。**不再维护同名 `.md`**；旧 `.md` 只留一个指针桩
    （避免历史链接断掉），内容以 git 历史与 `trash/` 备份为准。
 2. **版式**：`\documentclass[journal]{IEEEtran}`（两栏），对齐
-   [`literature/papers_2026/2307.08923.pdf`](literature/papers_2026/2307.08923.pdf) 的风格：
+   [`literature/papers/2307.08923.pdf`](literature/papers/2307.08923.pdf) 的风格：
    标题 + 作者块 + `abstract` + `IEEEkeywords` + 编号章节 + 编号参考文献。
    **不要**在正文里放开头的 "Status/草稿" 横幅（状态写进 `paper/README.md`）。
 3. **定理环境**：`amsthm` + 自定义 `plainn` 风格，`\newtheorem*{lem}{Lemma}` 等；编号**写在可选参数里**
@@ -316,10 +320,11 @@ L1 = 纸面推导自检（≈ `[已证-纸面]` 的门槛）、L2 = 精确算术
 **开始**：读 `CLAUDE.md` → `README.md` → `STATUS.md` → `ATTEMPTS.md` → [`workspace/CLAUDE.md`](workspace/CLAUDE.md)（接手须知与避坑清单）；不要凭记忆开工。
 
 **结束**（每次有结论的会话）：
-1. 有证明的 → `proof/<claim>/` + `docs/02` 登记；
-2. 有尝试的 → `workspace/<dir>/attempts/NN_xxx.md`（§5.3 格式）+ `ATTEMPTS.md` 一行；
-3. 有反例/证书的 → `proof/refuted/certificates/` + `docs/02` 或 `proof/refuted/README.md`；
-4. 更新 `STATUS.md`；
+1. 有证明的 → `workspace/q1_*/<子方向>/proof/` + `docs/02` 登记（`proof/` 只作历史，不再新增）；
+2. 有尝试的 → `workspace/<方向>/<子方向>/attempts/NN_xxx.md`（§5.3 格式）+ `ATTEMPTS.md` 一行 +
+   `workspace/ATTEMPTS_INDEX.tsv` 一行；
+3. 有反例/证书的 → 对应子方向的 `proof/` 或 `certificates/` + `docs/02` / `proof/refuted/README.md`（历史）；
+4. 更新 `STATUS.md` 与该方向/子方向的 `STATUS.md`；
 5. 跑 `python tools/hygiene/audit_layout.py`，0 issue 收工。
 
 ---

@@ -1,13 +1,13 @@
-# 项目现状（一页纸）
+﻿# 项目现状（一页纸）
 
 > **更新**：2026-11-15。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
-> **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/augmentation_family/attempts/315_83_verdict_roadmap.md)。
-> **论文阶段（2026-11-15 拆分）**：合并稿已按研究问题拆成两篇，各自独立编译、独立文献表：
-> - **Paper I** [paper/current/paper_I_dec.tex](paper/current/paper_I_dec.tex)（14 页，9 节 + 2 附录）：判定问题——压缩、有限证书、固定阶 XP、FPT in $\ell$、zero-free-row 特例、$\exists\mathbb R$。
-> - **Paper II** [paper/current/paper_II_minorder.tex](paper/current/paper_II_minorder.tex)（8 页，7 节）：最小阶与构造——单调/饱和、$q_{\min}=r_0+t_{\min}$、**谱条件下界**、接口定理（OPT/FIND）、以及对一个已发表 $\nu_{\min}$ 的纠正（$q_{\min}=4$）。
-> - 合并稿 [paper/current/others/q1_parametric_algorithms.tex](paper/current/others/q1_parametric_algorithms.tex) **冻结为历史基线**，不再编辑。
-> 拆分方案、依赖图与复用策略见 [workspace/paper_split/README.md](workspace/paper_split/README.md)。
+> **当前裁决**：[83 号：q1 路线](workspace/for_expert/archive/83_project_consolidation_q1_roadmap.md) + [315 落实](workspace/q1_true/arm_reduction/attempts/315_83_verdict_roadmap.md)。
+> **论文（2026-11-26 起）**：**Paper I / Paper II 只维护在 q1-functional-observer**
+> （本地 `../q1-functional-observer`；引用约定见 [README §1.5](README.md)）。
+> 本仓库不再保留这两篇的副本，也不复述其结果；需要时直接写 **Paper I** / **Paper II**。
+> 本仓库 `paper/` 只保留 **Paper III（超平面层）** 与 **Paper IV（$c=2$）**；
+> Paper I/II 的旧版、合并稿与拆分/Lean 计划已归档到 [archive/paper_drafts/](archive/paper_drafts/)。
 
 ---
 
@@ -26,12 +26,11 @@
 
 ### 1.1 算法侧（主线）
 
-| 结果 | 等级 | 位置 |
-|---|---|---|
-| 固定 $q$：$q1\in\mathrm P$，$\mathcal L^{O(q^2)}$（XP）| M2 骨架 + 82 审计 + c312/c314 | [312](workspace/augmentation_family/attempts/312_fixed_q_proof_sketch.md)、[314](workspace/augmentation_family/attempts/314_82_verdict.md) |
-| 固定 $\ell=\operatorname{rank}(AN)$：bit-model FPT（所有 $r\ge0$），$\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)$；与 $r$ 无关；$r=0$ 由 Proposition 13 多项式判定 | 论文 Theorem 2 + Prop 3c；c313/c278/c318；84/85 审计 | [313](workspace/augmentation_family/attempts/313_fpt_proof_sketch.md)、[316](workspace/augmentation_family/attempts/316_84_paper_verdict.md)、[317](workspace/augmentation_family/attempts/317_85_verdict_r0.md) |
-| 固定 $(q,c)$ 有界维算法 | M2 | 247、261 |
-| 左逆证书的精确次数：$\deg S=\nu-1$（$\nu$ 为 $(G_1,G_2)$ 的可观测性指标），故 $\le\omega-1$；$r=0$ 系统规模 $(2\omega-1)q\omega\to\nu q\omega$ | [已证-纸面] + E 255/255 + 构造 8/8；**新颖性待核**，不影响 $q1$ | [321](workspace/augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md) |
+| 结果 | 依据 |
+|---|---|
+| 固定 $q$：$\mathrm{DEC}(q)\in\mathrm P$（XP，$\mathcal L^{O(q^2)}$）| **Paper I**, Theorem 1 |
+| 固定 $\ell=\operatorname{rank}(AN)$：bit-model FPT（所有 $r\ge0$），$\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)$，与 $r$ 无关；$r=0$ 为多项式 | **Paper I**, Theorem 2 + Proposition 4 |
+| 固定 $(q,c)$ 有界维、左逆次数等局部推导 | 本项目独立结果（247/261/321）；Paper I 的 XP/FPT 与 Claim 16 覆盖更强版本，引用时优先论文 |
 
 关键公式：
 \[
@@ -49,20 +48,20 @@ K(\lambda,\mu)=\sum_{|J|=\omega}\det(P_J(\lambda)^{\mathsf T}P_J(\mu)).
 
 ### 1.2 结构/复杂度
 
-| 结果 | 等级 |
+| 结果 | 依据 |
 |---|---|
-| 两次压缩、块判据 | M3 |
-| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 |
-| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ ⇒ 不可行 | M3 |
-| 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | M2 |
-| 低 $c$ 分类/求解器 | M2/M3 |
+| 两次压缩、块判据 | **Paper I**, Claims 2 / 4 / 5 |
+| $\mathrm{DEC}(q)\in\exists\mathbb R$ | **Paper I**, Theorem 5 |
+| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ ⇒ 不可行 | 本地（203/205） |
+| 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | 本地（288） |
+| 低 $c$ 分类/求解器 | 本地（182–185、180） |
 
 ### 1.2b 子空间归约与 $\ell$-FPT（2026-11 新增，完整纸面证明）
 
 把自由行从"有序向量组"改为"子空间"后，参数从 $\kappa_{\rm obs}=rd$ 降到
-$\ell=\operatorname{rank}(AN)\le k$。完整证明见
-[workspace/q1_subspace/PROOF_fpt_ell.md](workspace/q1_subspace/PROOF_fpt_ell.md)，
-写论文时按 [PAPER_MAP.md](workspace/q1_subspace/PAPER_MAP.md) 检索。
+$\ell=\operatorname{rank}(AN)\le k$。这一支已是 **Paper II** 的内容（证明与 Lean 都在 Paper II）；
+本仓库的过程材料（PROOF、PAPER_MAP、审计）已归档到
+[archive/paper_drafts/workspace_2026-11/q1_subspace/](archive/paper_drafts/workspace_2026-11/q1_subspace/)。
 
 | 结果 | 等级 | 位置 |
 |---|---|---|
@@ -87,19 +86,19 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 | 环节 | 结论 | 位置 |
 |---|---|---|
-| 坏集闭 | 射影入射簇 + 紧合；**旧稿的"秩不等式 ⟹ 闭"已被专家 94 号的反例否定**（矩阵非包含不是闭条件） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md)、[323](workspace/augmentation_family/attempts/323_expert94_verdict.md) |
-| 分量 | $Z=Z^\circ\cup\bigcup_\lambda F_\lambda$（一般闭包 + 各特征 locus 上的**满纤维**），$\#\le1+\delta$，每项显式参数化 | [324](workspace/augmentation_family/attempts/324_hyperplane_component_theorem.md) |
-| 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/augmentation_family/attempts/322_hyperplane_determinism_components.md) |
-| 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/augmentation_family/attempts/325_theorem_c_cost_model.md) |
-| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**非特征层自动 $V=U^\perp$，双向；特征层只充分**；初版的 $\ker L_0\cap U$ 形式已更正）。c334/c335 核对通过；$Z^\circ$ 上可用 $(n-2)\times k$ 铅笔替代 $q\times k$ | [326](workspace/augmentation_family/attempts/326_eigenvector_form_of_badness.md) |
-| 商铅笔（328） | 非特征层：基取最后一列 $\propto v$ ⟹ $M=[\widetilde M\,0]$、$\widetilde M=\lambda X-G$、$\operatorname{rank}X=k-1$；坏 $\iff\exists\lambda:\operatorname{rank}\widetilde M<k-1$；处处满列秩 $\iff$ $(G_1,G_2)$ 可观测。**还要削 $p$ 行**：$\operatorname{rank}\widetilde M\le n-2-p$（$C$ 的行落在 $U^\perp$），故 $\operatorname{rank}[C;CA]=p$ 时该层自动不可行 | [328](workspace/augmentation_family/attempts/328_quotient_pencil_theorem.md)、[329](workspace/augmentation_family/attempts/329_forced_relations_quotient_pencil.md) |
-| 三分（$\lambda$ 随 $v$） | **第 3 类存在**（c335：10 个 $v$ 给出 8 个不同 gcd、零点各异）⟹ **S2 不能闭合定理 C**；但 E3 的"次数恒 2"已由 329 解释为**维度巧合**（$n-2-p=k-1$），**不是** H1b 的证据；三分本身按 95 号改为 H2′（根入射簇投影结构） | [327](workspace/augmentation_family/attempts/327_lambda_movement_experiment.md)、[329](workspace/augmentation_family/attempts/329_forced_relations_quotient_pencil.md) |
-| 层可行性的两支（新增） | 同一族里 $Z^\circ$ **结构性全坏**（329）、特征纤维 $F_\lambda$ **生成好**（330：一个好点即证，40 组里 33 好）⟹ **该族层可行**，证书是显式行组。判据：**可行性用点证书，全坏才需泛型（S3）** | [330](workspace/augmentation_family/attempts/330_eigen_fibre_feasibility.md) |
-| $c=1$ 的正式结论（97 号审计后） | **Theorem A**：坏集闭 + 块可行 $\iff$ generic gcd $=1$（判据只需**有限不可约覆盖**，[343](workspace/augmentation_family/attempts/343_stratified_cover_fix.md)）。**Theorem B**：$p=1,q=n-2,r_0=0$ 时非特征层点全部违反 $(5b)$。**Prop C**：$\operatorname{rank}H_A=\dim(AK_0)-\dim(AK_0\cap V^\perp)$；$\lambda=0$ 给必要条件；$\lambda_0\ne0$ 特征向量 ⟹ 需 $\dim(AK_0)\ge k$。**Prop D**：$K_0$ 含特征向量但整条纤维全坏。**两级判据**：零频筛（c343：反例 0/40、好实例 36/40）→ generic gcd | [344](workspace/augmentation_family/attempts/344_three_theorems_and_two_level_criterion.md)、[342](workspace/augmentation_family/attempts/342_expert97_audit.md) |
-| **$c=1$ 的关键结构（350/351）** | **可容许核方向 $v$ = 压缩 $M=(\pi\|_{K_0})\circ A\|_{K_0}$ 的特征向量**（$\operatorname{proj}_{K_0}(Av)\parallel v$）⟹ 层 = **有限个纤维** $\mathbb P^r$（$r=\dim U^\perp-\omega$），$v$ 不再连续。**判定流程**：分解 $M$ 的特征多项式 → 每个（代数）特征值取特征向量 → 各纤维 generic gcd → 有一个 $=1$ 即**可行**。**教训**：可容许 $v$ 是**代数数**特征向量，**有理采样会系统性错过**（349 就因此误判 4245 不可行）。已判：4242 可行（Bézout 证书）、4245 可行（$\mathbb Q(\sqrt2)$ 上 gcd $=1$）、4246 **未判定** | [350](workspace/augmentation_family/attempts/350_admissible_v_are_eigenvectors.md)、[351](workspace/augmentation_family/attempts/351_retract_instance_infeasibility.md) |
+| 坏集闭 | 射影入射簇 + 紧合；**旧稿的"秩不等式 ⟹ 闭"已被专家 94 号的反例否定**（矩阵非包含不是闭条件） | [322](workspace/q1_false/c_stratification/attempts/322_hyperplane_determinism_components.md)、[323](workspace/q1_false/c_stratification/attempts/323_expert94_verdict.md) |
+| 分量 | $Z=Z^\circ\cup\bigcup_\lambda F_\lambda$（一般闭包 + 各特征 locus 上的**满纤维**），$\#\le1+\delta$，每项显式参数化 | [324](workspace/q1_false/c_stratification/attempts/324_hyperplane_component_theorem.md) |
+| 判据 | 分量可行 $\iff$ generic gcd $=1$（**代数闭域**；$\mathbb Q/\mathbb R$ 点未论） | [322](workspace/q1_false/c_stratification/attempts/322_hyperplane_determinism_components.md) |
+| 成本（定理 C） | S1 分量 ✓、S2 Type I（精确除法）✓、**S3（移动根）= 唯一的 PIT** | [325](workspace/q1_false/c_stratification/attempts/325_theorem_c_cost_model.md) |
+| 谱形式 | 坏 $\iff\exists\lambda,u\notin\operatorname{span}(v)$：$(\lambda I-A)u\in\operatorname{span}(v,Av)$（**非特征层自动 $V=U^\perp$，双向；特征层只充分**；初版的 $\ker L_0\cap U$ 形式已更正）。c334/c335 核对通过；$Z^\circ$ 上可用 $(n-2)\times k$ 铅笔替代 $q\times k$ | [326](workspace/q1_false/decision_algorithms/attempts/326_eigenvector_form_of_badness.md) |
+| 商铅笔（328） | 非特征层：基取最后一列 $\propto v$ ⟹ $M=[\widetilde M\,0]$、$\widetilde M=\lambda X-G$、$\operatorname{rank}X=k-1$；坏 $\iff\exists\lambda:\operatorname{rank}\widetilde M<k-1$；处处满列秩 $\iff$ $(G_1,G_2)$ 可观测。**还要削 $p$ 行**：$\operatorname{rank}\widetilde M\le n-2-p$（$C$ 的行落在 $U^\perp$），故 $\operatorname{rank}[C;CA]=p$ 时该层自动不可行 | [328](workspace/q1_false/decision_algorithms/attempts/328_quotient_pencil_theorem.md)、[329](workspace/q1_false/c_stratification/attempts/329_forced_relations_quotient_pencil.md) |
+| 三分（$\lambda$ 随 $v$） | **第 3 类存在**（c335：10 个 $v$ 给出 8 个不同 gcd、零点各异）⟹ **S2 不能闭合定理 C**；但 E3 的"次数恒 2"已由 329 解释为**维度巧合**（$n-2-p=k-1$），**不是** H1b 的证据；三分本身按 95 号改为 H2′（根入射簇投影结构） | [327](workspace/q1_false/c_stratification/attempts/327_lambda_movement_experiment.md)、[329](workspace/q1_false/c_stratification/attempts/329_forced_relations_quotient_pencil.md) |
+| 层可行性的两支（新增） | 同一族里 $Z^\circ$ **结构性全坏**（329）、特征纤维 $F_\lambda$ **生成好**（330：一个好点即证，40 组里 33 好）⟹ **该族层可行**，证书是显式行组。判据：**可行性用点证书，全坏才需泛型（S3）** | [330](workspace/q1_false/c_stratification/attempts/330_eigen_fibre_feasibility.md) |
+| $c=1$ 的正式结论（97 号审计后） | **Theorem A**：坏集闭 + 块可行 $\iff$ generic gcd $=1$（判据只需**有限不可约覆盖**，[343](workspace/q1_false/c_stratification/attempts/343_stratified_cover_fix.md)）。**Theorem B**：$p=1,q=n-2,r_0=0$ 时非特征层点全部违反 $(5b)$。**Prop C**：$\operatorname{rank}H_A=\dim(AK_0)-\dim(AK_0\cap V^\perp)$；$\lambda=0$ 给必要条件；$\lambda_0\ne0$ 特征向量 ⟹ 需 $\dim(AK_0)\ge k$。**Prop D**：$K_0$ 含特征向量但整条纤维全坏。**两级判据**：零频筛（c343：反例 0/40、好实例 36/40）→ generic gcd | [344](workspace/q1_false/c_stratification/attempts/344_three_theorems_and_two_level_criterion.md)、[342](workspace/q1_false/decision_algorithms/attempts/342_expert97_audit.md) |
+| **$c=1$ 的关键结构（350/351）** | **可容许核方向 $v$ = 压缩 $M=(\pi\|_{K_0})\circ A\|_{K_0}$ 的特征向量**（$\operatorname{proj}_{K_0}(Av)\parallel v$）⟹ 层 = **有限个纤维** $\mathbb P^r$（$r=\dim U^\perp-\omega$），$v$ 不再连续。**判定流程**：分解 $M$ 的特征多项式 → 每个（代数）特征值取特征向量 → 各纤维 generic gcd → 有一个 $=1$ 即**可行**。**教训**：可容许 $v$ 是**代数数**特征向量，**有理采样会系统性错过**（349 就因此误判 4245 不可行）。已判：4242 可行（Bézout 证书）、4245 可行（$\mathbb Q(\sqrt2)$ 上 gcd $=1$）、4246 **未判定** | [350](workspace/q1_false/c_stratification/attempts/350_admissible_v_are_eigenvectors.md)、[351](workspace/q1_false/c_stratification/attempts/351_retract_instance_infeasibility.md) |
 
 > **注意**：现在**不能**说"$c=1\in\mathrm P$"。94 号拆的三定理里只有 **A（分量判据）、B（有限归约）可声称**，
-> **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/augmentation_family/attempts/323_expert94_verdict.md)）。
+> **C（多项式时间）未证**——缺口恰是上表的 S3（[323](workspace/q1_false/c_stratification/attempts/323_expert94_verdict.md)）。
 
 ### 1.3 sound gadget（硬度侧）
 
@@ -158,14 +157,12 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 ## 5. 论文与 Lean
 
-- 论文：[paper/current/others/q1_parametric_algorithms.tex](paper/current/others/q1_parametric_algorithms.tex)（IEEEtran，唯一来源）+ [PDF](paper/current/others/q1_parametric_algorithms.pdf)（12 页；`pdflatex` 就地编译）；
-- 论文台账：[paper/CLAIMS.md](trash/paper_root_2026-11-21/CLAIMS.md)、[paper/LEAN_MAP.md](paper/LEAN_MAP.md)；
-- Lean 工程：WSL `~/WorkSpace/lean4/Q1Paper`（唯一源，论文用）；验证工作树 WSL
-  `~/WorkSpace/lean4/MyProof`（项目推进中的证明检查）；本仓库与 GitHub artifact 均不再保存本地副本。
-- **产物仓库（private，2026-11-10 建）**：<https://github.com/Zhengshuji/q1-functional-observer>
-  —— Lean 源 + `verification/` 精确检验 + `paper/`；计划见 [paper/REVISION_PLAN.md](trash/paper_root_2026-11-21/REVISION_PLAN.md)；
-- 当前 Lean：27 个模块，lake build Q1Paper 9081 jobs 通过；全部声明 axiom audit 仅 propext/choice/Quot.sound；映射见 [paper/LEAN_MAP.md](paper/LEAN_MAP.md)：Lemma 1 与 Lemma 4 已有矩阵层形式，Lemma 5、Lemma 6 两方向已有形式化核心；
-- 论文只含算法与结构；硬度/gadget 不进入论文。
+- **Paper I / Paper II**：见 q1-functional-observer（引用约定见 [README §1.5](README.md)）。
+  该仓库自带 Lean、精确验证、证明地图与公理审计；**本仓库不再重复维护这些内容**。
+- **本仓库的论文**：Paper III [paper/current/paper_III_hyperplane.tex](paper/current/paper_III_hyperplane.tex)、
+  Paper IV [paper/current/paper_IV_c2.tex](paper/current/paper_IV_c2.tex)。两篇都是唯一 `.tex` 源。
+- 项目推进用的 Lean 验证树仍在 WSL `~/WorkSpace/lean4/MyProof`（不进论文）。
+- 论文只含算法与结构；硬度 / gadget 不进入论文。
 
 ## 6. 验证状态
 
@@ -191,4 +188,4 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 | 可靠命题 | [docs/02](docs/02_theorems_proven.md) |
 | 文献综述 | [docs/07](docs/07_literature_review.md) |
 | 开放问题 | [docs/05](docs/05_open_questions.md) |
-| 工作清单/路线 | [09](workspace/project_management/09_work_inventory.md)、[11](workspace/project_management/11_usable_and_route.md) |
+| 工作清单/路线 | [09](workspace/support/project_management/09_work_inventory.md)、[11](workspace/support/project_management/11_usable_and_route.md) |

@@ -2,7 +2,7 @@
 
 > arXiv:2602.14037v1（2026-02-15），45 页，cs.CC。
 > 作者：Angshul Majumdar（Indraprastha Institute of Information Technology, Delhi）。
-> 读取日期：2026-11-09。全文：`literature/papers_2026/2602.14037.{pdf,txt}`。
+> 读取日期：2026-11-09。全文：`literature/papers/2602.14037.{pdf,txt}`。
 
 ---
 

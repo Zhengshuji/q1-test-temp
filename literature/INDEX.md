@@ -12,7 +12,7 @@
 | [pdf/pencils/](pdf/pencils/) | 矩阵铅笔、几何系统理论、子空间不变性 | `Author_Year_短标题.pdf` |
 | [pdf/algebra/](pdf/algebra/) | 子空间覆盖、Schubert 簇参数空间 | `Author_Year_短标题.pdf` |
 | [pdf/complexity/](pdf/complexity/) | 复杂度类与点计算 | `Author_Year_短标题.pdf` |
-| [papers_2026/](papers_2026/) | 2026 年 arXiv 论文，pdf 与 txt 成对 | **arXiv id**（`2609.33615.pdf`）|
+| [papers/](papers/) | 2026 年 arXiv 论文，pdf 与 txt 成对 | **arXiv id**（`2609.33615.pdf`）|
 | [txt/](txt/) | 抽取/转写文本 | 与来源同名或保留历史名 |
 | [notes/](notes/) | 阅读笔记与专题摘录 | 大写专题名 |
 

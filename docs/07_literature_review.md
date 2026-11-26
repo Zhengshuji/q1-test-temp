@@ -275,7 +275,7 @@ $q1$ 的答案取决于它更靠近哪一端。
 
 ## 10. 2026-11-09 读后更新：ARM(3)、SOF、output feedback
 
-> 本轮读了 arXiv 全文（PDF/文本已入库 `literature/papers_2026/`），要点如下。
+> 本轮读了 arXiv 全文（PDF/文本已入库 `literature/papers/`），要点如下。
 > 四篇都**不解决** $q1$；它们提供的是硬度源与结构对照。
 
 ### 10.1 Majumdar 2026：ARM(3) 是 $\exists\mathbb R$-完全

@@ -24,7 +24,7 @@
 **docs/ 的定位**：只放**可靠成果**（定义、已证命题、引用定理、开放问题、文献综述），
 合起来就是论文骨架；按文件分块只是为了相对独立地维护。
 
-**不在本目录的**：管理/总览文档在 `workspace/project_management/`（工作清单 09、项目叙事 10、
+**不在本目录的**：管理/总览文档在 `workspace/support/project_management/`（工作清单 09、项目叙事 10、
 资产盘点/路线 11）；经验数据、被推翻命题、尝试记录、Python 复核分别见
 `workspace/`、`proof/refuted/`、`workspace/*/attempts/`、`proof/<claim>/verify.py`。
 **不在本目录的**：经验数据（在 `workspace/q1_false/notes_data_shapes.md`）、

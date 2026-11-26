@@ -1,4 +1,4 @@
-# 05 · 开放问题
+﻿# 05 · 开放问题
 
 > 只列**真的开放**的。已解决的见 [docs/02](02_theorems_proven.md)；已死的见 `proof/refuted/` 与 `workspace/q1_true/attempts/`。
 
@@ -28,6 +28,11 @@ $$\text{给定 }(\rho,c)\text{，判定 }"\exists\,\mathcal V\supseteq S:\ \rho(
   **2026-10-31 加强**：chart-free 的 $\mathrm{DEC}(q)\in\exists\mathbb R$（[proof/dec_q_existsR/](../proof/dec_q_existsR/README.md)）——
   变量/方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 分支、无图卡析取；核心引理与"左逆⟹单射"已 Lean 验证。
   **这仍是上界**：下界（$\exists\mathbb R$-hard 或 NP-hard）与多项式算法都未知。
+
+> **2026-11-26 对齐**：Paper I 已给出固定 $q$ 的 XP（Theorem 1）、固定 $\ell=\operatorname{rank}(AN)$ 的
+> FPT（Theorem 2）与 $\mathrm{DEC}(q)\in\exists\mathbb R$（Theorem 5）；这些**不解决 $q1$**——
+> $q1$ 里 $q$ 随输入增长，固定参数的结果不能直接给出 $q_{\min}$ 的多项式算法。
+> 本节以下文字保留为历史；引用上界时用 **Paper I**, Theorem 5，不再引本地 `proof/`。
 
 ### 2026-11-02 重述：$(5a)$ 已解决，DEC 是"完备增广族上的谱条件"
 
@@ -119,7 +124,7 @@ Dodig 的行/列补全只给**必要**条件（我们自由度是子空间，不
 ## Q2 · $\sigma$ 存在性的 Lean 化
 
 [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) 的 $({\le})$ 用到 $\sigma$ 存在性（纸面已证）。
-已有 [Lean]：通用提升引理 `exists_lift_of_range_le`（[tools/lean/PRecursionSigma.lean](../tools/lean/PRecursionSigma.lean)）。
+已有 [Lean]：通用提升引理 `exists_lift_of_range_le`（[tools/lean/PRecursionSigma.lean](../trash/lean_removed_2026-11-19/tools/lean/PRecursionSigma.lean)）。
 **缺**：解包 level-1 可行性得到区间包含 $\operatorname{range}\varphi\le\operatorname{range}\psi$。
 
 ---
@@ -347,7 +352,7 @@ $\deg Y\le2\omega-2$（专家 54 号 §5.5）。
 - 每分量是向量丛的开子集；$\operatorname{rank}[P;Q]=\delta-2+\rho(v)$；
   $\operatorname{rank}Q=\delta-1$（$v\in D_A$）或 $\delta$（$v\notin D_A$）。
 
-见 [attempts/121](../workspace/augmentation_family/attempts/121_hyperplane_vector_bundle.md)。每分量的 generic gcd 仍是下一步，
+见 [attempts/121](../workspace/q1_false/c_stratification/attempts/121_hyperplane_vector_bundle.md)。每分量的 generic gcd 仍是下一步，
 但分量数与纤维结构已经清楚。
 
 ### 一般余维（$c>1$）：新的几何
@@ -399,8 +404,8 @@ $$\kappa_{\rm obs}=r\operatorname{rank}[N,AN].$$
 3. 实点 vs 复点、比特长、量词消去的实际复杂度。
 4. 与 Liu 的 $\kappa$ 的精确对应：观测器的 $\mathcal N_{\rm obs}$ 是否就是“不影响 $(H,H_A)$ 的方向”。
 
-**相关**：[attempts/247](../workspace/augmentation_family/attempts/247_fixed_qc_tractable.md)、
-[attempts/246](../workspace/augmentation_family/attempts/246_74_verdict.md)。
+**相关**：[attempts/247](../workspace/q1_true/multiplication_gate/attempts/247_fixed_qc_tractable.md)、
+[attempts/246](../workspace/q1_true/rank_gates/attempts/246_74_verdict.md)。
 
 ---
 
@@ -414,5 +419,5 @@ $U=\operatorname{im}H\in\operatorname{Gr}(\omega,q)$：
 - $Z,U$ 的维数只依赖 $q$，$L$ 的存在性用线性代数消去 ⇒ 固定 $q$ 时 $q1\in\mathrm{P}$（FPT in $q$）。
 
 **开放**：变量 $q$；线性消去的显式秩判据；实/复与比特长细节。见
-[attempts/274](../workspace/augmentation_family/attempts/274_fixed_q_polynomial.md)。
+[attempts/274](../workspace/q1_false/decision_algorithms/attempts/274_fixed_q_polynomial.md)。
 

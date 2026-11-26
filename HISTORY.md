@@ -1,4 +1,4 @@
-# HISTORY · 项目是怎么走到这里的：一条压缩链、两次撤回与当前前沿
+﻿# HISTORY · 项目是怎么走到这里的：一条压缩链、两次撤回与当前前沿
 
 > **用途**：本文记录**项目发展脉络**（怎么一步步走向 $q1$），是**项目叙事 + 论文叙述框架**。与 `STATUS.md` 互补：STATUS 讲“现在在哪、下一步试什么”，本文讲“怎么走到这里、哪些结论被撤回”。
 > 它回答三个问题：项目最初想做什么、为什么转向、现在手里有什么。
@@ -113,11 +113,11 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
 
 项目保留的复杂度结果：
 
-| 结果 | 状态 | 位置 |
+| 结果 | 状态 | 依据 |
 |---|---|---|
-| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | [proof/dec_q_existsR](proof/dec_q_existsR/README.md) |
-| 块判据（坏 $\iff$ 部分特征向量）| M3 | B.24、[191](workspace/augmentation_family/attempts/191_c1_pencil_criterion.md) |
-| $k=\omega$ 的 RP 上界（条件性）| M2 | [101](workspace/augmentation_family/attempts/101_rp_k_omega.md) |
+| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | **Paper I**, Theorem 5 |
+| 块判据（坏 $\iff$ 部分特征向量）| M3 | **Paper I**, Claims 5 / 11 |
+| $k=\omega$ 的 RP 上界（条件性）| M2 | 本地（[101](workspace/q1_false/c_stratification/attempts/101_rp_k_omega.md)） |
 
 ---
 
@@ -125,14 +125,14 @@ $$\exists\Theta\ \text{（图卡}\times\text{半代数）的判定复杂度},$$
 
 $c=k-\omega=\dim\ker H$。
 
-- **$c=0$ 不可能**：$H$ 方阵可逆时 $\det P$ 是非常数多项式，必有根（[186](workspace/augmentation_family/attempts/186_61_verdict_implementation.md)）。
-- **$c=1$ 二分**：$W_L\subseteq D$ 时超平面引理 + 特征线给出不可行（[182](workspace/augmentation_family/attempts/182_c1_infeasibility_lemma.md)/[183](workspace/augmentation_family/attempts/183_c1_eigenlines.md)）；
-  $W_L\not\subseteq D$ 时可容许真空（[188](workspace/augmentation_family/attempts/188_c1_outside_D.md)），但铅笔可结构性坏；外点空/非空开放（[193](workspace/augmentation_family/attempts/193_c1_O2_reduction.md)）。
+- **$c=0$ 不可能**：$H$ 方阵可逆时 $\det P$ 是非常数多项式，必有根（[186](workspace/q1_false/c_stratification/attempts/186_61_verdict_implementation.md)）。
+- **$c=1$ 二分**：$W_L\subseteq D$ 时超平面引理 + 特征线给出不可行（[182](workspace/q1_false/c_stratification/attempts/182_c1_infeasibility_lemma.md)/[183](workspace/q1_false/c_stratification/attempts/183_c1_eigenlines.md)）；
+  $W_L\not\subseteq D$ 时可容许真空（[188](workspace/q1_false/c_stratification/attempts/188_c1_outside_D.md)），但铅笔可结构性坏；外点空/非空开放（[193](workspace/q1_false/c_stratification/attempts/193_c1_O2_reduction.md)）。
 - **$c=2$ forced-plane**：逐行 $b_i$ 被 forced 0 $\iff$ $e_b\in\operatorname{rowspace}(\mathrm{Des}_i)$；
-  实例 16/21 在 $\mathsf P_{\mathrm{ind}}$ 下全 $q$ 不可行（[184](workspace/augmentation_family/attempts/184_q4_excluded.md)、[185](workspace/augmentation_family/attempts/185_seeds_infeasible_all_q.md)）。
-- **求解器**：四层（几何/压缩行/提升/谱），精确证书，三态输出（[180](workspace/augmentation_family/attempts/180_uniform_stratum_solver.md)）。
-- **一般 $c$ 的分量界**：不变部分用循环向量（[149](workspace/augmentation_family/attempts/149_general_c_component_bound.md)），
-  非不变部分归到 $B_{u,v}$ 的 Bézout 界（[171](workspace/augmentation_family/attempts/171_Buv_rank_strata.md)）。
+  实例 16/21 在 $\mathsf P_{\mathrm{ind}}$ 下全 $q$ 不可行（[184](workspace/q1_false/c_stratification/attempts/184_q4_excluded.md)、[185](workspace/q1_false/c_stratification/attempts/185_seeds_infeasible_all_q.md)）。
+- **求解器**：四层（几何/压缩行/提升/谱），精确证书，三态输出（[180](workspace/q1_false/c_stratification/attempts/180_uniform_stratum_solver.md)）。
+- **一般 $c$ 的分量界**：不变部分用循环向量（[149](workspace/q1_false/c_stratification/attempts/149_general_c_component_bound.md)），
+  非不变部分归到 $B_{u,v}$ 的 Bézout 界（[171](workspace/q1_false/c_stratification/attempts/171_Buv_rank_strata.md)）。
 
 结论是**可计算的/结构性的**：低 $c$ 几何可精确描述，为 gadget 设计提供约束，但不直接给 $q1$ 的复杂度。
 
@@ -146,29 +146,29 @@ $c=k-\omega=\dim\ker H$。
 
 - O1 块判据：坏 $\iff$ $A_*$ 的某个特征向量被 $B_*$ 吞掉；正确表述是
   $$\ker(A_*-\lambda I)\cap\ker B_*=\{0\}\ \forall\lambda$$
-  （[191](workspace/augmentation_family/attempts/191_c1_pencil_criterion.md)）；
-- 固定候选上的 gcd/块算法（[192](workspace/augmentation_family/attempts/192_c1_pencil_block_algorithm.md)）。
+  （[191](workspace/q1_false/c_stratification/attempts/191_c1_pencil_criterion.md)）；
+- 固定候选上的 gcd/块算法（[192](workspace/q1_false/decision_algorithms/attempts/192_c1_pencil_block_algorithm.md)）。
 
 ### 6.2 刚性
 
 - **全局刚性**：$A(K_0)\subseteq K_0$ 且 $\omega>0$ $\Rightarrow$ 不可行
-  （[203](workspace/augmentation_family/attempts/203_invariance_theorem.md)、[205](workspace/augmentation_family/attempts/205_AinvK0_impossible.md)）；
+  （[203](workspace/q1_true/multiplication_gate/attempts/203_invariance_theorem.md)、[205](workspace/q1_true/multiplication_gate/attempts/205_AinvK0_impossible.md)）；
 - **局部泄漏**：$A(V)\subseteq K_0$ 只迫使 $A(V)\subseteq V$，**不**导致铅笔坏；seed 10 是反例
-  （[210](workspace/augmentation_family/attempts/210_local_leakage_correction.md)）；
-- 217 的“$\omega=2,q=3$ 不可能”被专家 10 维族推翻（[228](workspace/augmentation_family/attempts/228_68_69_verdict.md)、R22）。
+  （[210](workspace/q1_true/multiplication_gate/attempts/210_local_leakage_correction.md)）；
+- 217 的“$\omega=2,q=3$ 不可能”被专家 10 维族推翻（[228](workspace/q1_true/multiplication_gate/attempts/228_68_69_verdict.md)、R22）。
 
 ### 6.3 一致谱与提升
 
 - 过滤链 + **单位子式**：$\operatorname{rank}P_X(\lambda)=\omega$ 对所有 $X,\lambda$
-  （[215](workspace/augmentation_family/attempts/215_67_verdict_uniform_spectral.md)）；
-- 固定核 + 提升方向的可行族（[224](workspace/augmentation_family/attempts/224_fixed_kernel_lift_family.md)），
-  但提升参数是开条件，不能编码算术（[225](workspace/augmentation_family/attempts/225_lift_params_cannot_encode.md)）。
+  （[215](workspace/q1_true/multiplication_gate/attempts/215_67_verdict_uniform_spectral.md)）；
+- 固定核 + 提升方向的可行族（[224](workspace/q1_true/multiplication_gate/attempts/224_fixed_kernel_lift_family.md)），
+  但提升参数是开条件，不能编码算术（[225](workspace/q1_true/multiplication_gate/attempts/225_lift_params_cannot_encode.md)）。
 
 ### 6.4 乘法门的尝试与撤回
 
-- reduced 行列式恒等式：只取 $lA$ 的矩阵 $M=[lA;L_0;l;CA;C]$ 上 $\det M=ad-bc$（[234](workspace/augmentation_family/attempts/234_explicit_gate.md)）；
+- reduced 行列式恒等式：只取 $lA$ 的矩阵 $M=[lA;L_0;l;CA;C]$ 上 $\det M=ad-bc$（[234](workspace/q1_true/multiplication_gate/attempts/234_explicit_gate.md)）；
 - 补上 $L_0A$ 后，该实例 $(5a)\iff b=0,d=0,c\ne0$，而 $(5b)$ 的极大子式
-  $\Delta=c(\lambda^2-\lambda-1)$ 恒有复根 ⇒ 无可行 $L$（[239](workspace/augmentation_family/attempts/239_72_missing_L0A.md)、R23）；
+  $\Delta=c(\lambda^2-\lambda-1)$ 恒有复根 ⇒ 无可行 $L$（[239](workspace/q1_true/multiplication_gate/attempts/239_72_missing_L0A.md)、R23）；
 - 结论：条件门/边界见证作废；正确目标是完整 6 行 $(5a)$ + 恒定 $\operatorname{rank}M_0$ + 两行包含 + Schur 残差。
 
 ---
@@ -182,13 +182,13 @@ $c=k-\omega=\dim\ker H$。
 1. **$q=4$ 的 rank-one 门**：压缩层构造出
    $$\operatorname{rank}H=3\iff r_{11}r_{22}-r_{12}r_{21}=0,$$
    甚至找到同时满足 $(5a)(5b)$ 的压缩数据；但它**不可提升**：$(H_A)_2$ 混用了第一自由行的数据，
-   违反逐行 $r_iAN$ 依赖（[281](workspace/augmentation_family/attempts/281_q4_gate_not_liftable.md)）。
-2. **一个错误的“结构定理”**：曾证明 $\omega\le r=q-r_0$，并据此宣布 $q=4$ 不可能（[282](workspace/augmentation_family/attempts/282_omega_le_r.md)）。
+   违反逐行 $r_iAN$ 依赖（[281](workspace/q1_true/rank_gates/attempts/281_q4_gate_not_liftable.md)）。
+2. **一个错误的“结构定理”**：曾证明 $\omega\le r=q-r_0$，并据此宣布 $q=4$ 不可能（[282](workspace/q1_false/decision_algorithms/attempts/282_omega_le_r.md)）。
    78 号审计指出：$(5a)$ 只给 $L_0A\in\operatorname{row}[L_0;R;CA;C]$，含 $R$，所以
    $H_{A,0}=M_0H_0+M_1Y$，不一定是 $M H_0$；相交情形的推理也错。
-   **该定理与 283/284/292/293 全部降级/撤回**（[295](workspace/augmentation_family/attempts/295_78_audit_corrections.md)）。
-3. **$q=5$ 的 $z=xy$ 门**：压缩层成立（[285](workspace/augmentation_family/attempts/285_q5_gate_target.md)），
-   但 $Y_1=e_1$ 时 $\lambda=1$ 掉秩，$Y_1\ne e_1$ 时无二次门（[292](workspace/augmentation_family/attempts/292_y1_dichotomy.md)）；
+   **该定理与 283/284/292/293 全部降级/撤回**（[295](workspace/q1_true/multiplication_gate/attempts/295_78_audit_corrections.md)）。
+3. **$q=5$ 的 $z=xy$ 门**：压缩层成立（[285](workspace/q1_true/rank_gates/attempts/285_q5_gate_target.md)），
+   但 $Y_1=e_1$ 时 $\lambda=1$ 掉秩，$Y_1\ne e_1$ 时无二次门（[292](workspace/q1_false/decision_algorithms/attempts/292_y1_dichotomy.md)）；
    2000 例搜索无可行。**这是搜索边界，不是关闭定理。**
 
 **当前判断**：秩门的“不可能性”叙事已撤回；$q=4$、$q=5$ 都重新开放。
@@ -199,13 +199,13 @@ $c=k-\omega=\dim\ker H$。
 $$N,AN\subseteq\ker C\ \Rightarrow\ \operatorname{rank}[N\ AN]\le n-p<n.$$
 所以 $R\mapsto(RN,RAN)$ 永不满射；每个压缩行对必须逐行满足
 $$\boxed{(H_i,H_{A,i})\in\operatorname{row}[N\ AN].}$$
-这是所有 gadget 的硬门槛（[288](workspace/augmentation_family/attempts/288_lift_rank_bound.md)）。
+这是所有 gadget 的硬门槛（[288](workspace/q1_false/decision_algorithms/attempts/288_lift_rank_bound.md)）。
 
 ### 7.3 谱门的第一个完整落地（296）
 
 78 号给出压缩 $2\times1$ gadget：
 $$H=\begin{bmatrix}1\\0\end{bmatrix},\quad H_A=\begin{bmatrix}0\\f\end{bmatrix},\quad P(\lambda)=\begin{bmatrix}\lambda\\-f\end{bmatrix},$$
-并问它能否逐行提升。答案是**能**（[296](workspace/augmentation_family/attempts/296_nonzero_gadget_observer.md)）：
+并问它能否逐行提升。答案是**能**（[296](workspace/q1_true/multiplication_gate/attempts/296_nonzero_gadget_observer.md)）：
 
 取
 $$n=3,\ p=1,\ q=2,\ r_0=1,\ r=1,\ k=1,\ \omega=1,$$
@@ -270,29 +270,27 @@ $(5a)\iff z=xy,w=\beta x$，$(5b)$ 在门上自动成立。但变量是见证变
 
 ### 8.1 可靠/可引用
 
-| 结果 | 状态 | 位置 |
+| 结果 | 状态 | 依据 |
 |---|---|---|
-| 两次压缩与块判据 | M3 | B.24、B.17、B.8 |
-| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | proof/dec_q_existsR |
-| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ 不可行 | M3 | 205 |
-| 低 $c$ 分类与求解器 | M2/M3 | 182–185、180 |
-| 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | 288 |
-| $2\times1$ 非零 gadget 完整实现 | M2 + 精确验证 | 296 |
-| 非零 gadget 直和（合取）| M2 + 精确验证 | 297 |
-| 混合块 $(5a)$ 强制 $z=xy$ | M2 + 精确验证 | 299 |
-| 完整乘法门/输入非零门 | M3 + 精确验证 | 303 |
-| 固定 q P / 固定 κ FPT | M2 + 82 审计 | 312/313/314 |
-| 共享 $x$ 双输出 | M2 + 精确验证 | 300 |
-| 固定 $x$ 的二分 | M2 分析（负）| 301 |
-| 固定 $\kappa_{\rm obs}$ Gram FPT | M2（待写细）| 277、278 |
-| 固定 $(q,c)$ 有界维 | M2 | 247、261 |
+| 两次压缩与块判据 | M3 | **Paper I**, Claims 2 / 4 / 5 |
+| $\mathrm{DEC}(q)\in\exists\mathbb R$ | M3 | **Paper I**, Theorem 5 |
+| 全局刚性 $A(K_0)\subseteq K_0,\omega>0$ 不可行 | M3 | 本地（205） |
+| 低 $c$ 分类与求解器 | M2/M3 | 本地（182–185、180） |
+| 提升判据 $\operatorname{rank}[N\ AN]\le n-p$ | M2 | 本地（288） |
+| $2\times1$ 非零 gadget 完整实现 | M2 + 精确验证 | 本地（296） |
+| 非零 gadget 直和（合取）| M2 + 精确验证 | 本地（297） |
+| 混合块 $(5a)$ 强制 $z=xy$ | M2 + 精确验证 | 本地（299） |
+| 完整乘法门/输入非零门 | M3 + 精确验证 | 本地（303） |
+| 固定 $q$ XP / 固定 $\ell$ FPT | — | **Paper I**, Theorems 1 / 2 |
+| 共享 $x$ 双输出 | M2 + 精确验证 | 本地（300） |
+| 固定 $x$ 的二分 | M2 分析（负）| 本地（301） |
+| 固定 $\kappa_{\rm obs}$ 的 Gram 证书 | — | **Paper I**, Claim 11 |
+| 固定 $(q,c)$ 有界维 | 本项目独立结果 | 本地（247、261）；Paper I 的 XP/FPT 覆盖更强版本 |
 
 ### 8.2 条件性/待补
 
 | 结果 | 缺什么 |
 |---|---|
-| 固定 $\kappa_{\rm obs}$ FPT | 系数索引修正、$\omega=0$、比特复杂度写成引理链 |
-| 固定 $q$ 多项式 | 参数化线性消去引理 |
 | 296 的组合 | 多个非零 gadget + 等式约束 → 算术门 |
 | $q=5$ 秩门 | 完整符号族/消元，或严格 no-go |
 
@@ -387,4 +385,4 @@ $(5a)\iff z=xy,w=\beta x$，$(5b)$ 在门上自动成立。但变量是见证变
 4. [docs/07](docs/07_literature_review.md)（文献已解决什么）。
 5. [docs/02](docs/02_theorems_proven.md)（可靠命题）。
 6. 需要细节时再进 `attempts/`：296（非零 gadget）、277/278（FPT）、288（提升判据）、205（刚性）。
-7. 需要历史教训时看 [09_work_inventory.md](workspace/project_management/09_work_inventory.md)、[11_usable_and_route.md](workspace/project_management/11_usable_and_route.md)。
+7. 需要历史教训时看 [09_work_inventory.md](workspace/support/project_management/09_work_inventory.md)、[11_usable_and_route.md](workspace/support/project_management/11_usable_and_route.md)。

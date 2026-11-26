@@ -1,7 +1,7 @@
 # 专家对 108 号的答复（要点存档）
 
 > 用户在会话中直接粘贴了完整评审正文；本文件是**结构化要点存档**（不是逐字全文），
-> 逐条落实见 [attempts/463](../../augmentation_family/attempts/463_expert108_audit.md)。
+> 逐条落实见 [attempts/463](../../q1_false/decision_algorithms/attempts/463_expert108_audit.md)。
 
 ## 1. 认可
 

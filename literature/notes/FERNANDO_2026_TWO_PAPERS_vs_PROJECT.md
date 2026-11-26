@@ -3,7 +3,7 @@
 > 2026-10-30，接手者。对象：
 > - **[P1]** arXiv:2609.33615，*A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*（2026-09-27）
 > - **[P2]** arXiv:2609.37992，*Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*
-> 本地全文：`literature/papers_2026/2609.33615.txt`、`2609.37992.txt`。
+> 本地全文：`literature/papers/2609.33615.txt`、`2609.37992.txt`。
 
 ## 1. 两篇论文到底证了什么
 

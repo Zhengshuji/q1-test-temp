@@ -8,8 +8,8 @@
 | # | 文献 | 用它的什么 | 全文 |
 |---|---|---|---|
 | 1 | **Fernando, Trinh, Jennings**, *Functional observability and the design of minimum order linear functional observers*, IEEE TAC 55(5), 2010, 1268–1273 | Condition 1/2 与 $(5a)/(5b)$ **逐项相同**；构造算法（枚举子集）| `pdf/Functional Observability and the Design of Minimum order linear functional observers.pdf`；`txt/fernando2010.txt` |
-| 2 | **Fernando**, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, arXiv:2609.33615 (2026) | 最小阶框架：功能可观测指标决定最小代数阶；谱可行性充要条件；含中间阶 | `papers_2026/2609.33615.{pdf,txt}`; 摘要见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
-| 3 | **Fernando**, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*, arXiv:2609.37992 (2026) | **阶谱完整刻画**（$q_0\le\nu_{\min}\le n_0-p$）、Thm 4 铅笔形式、Thm 6 的 gcd 判据、Thm 9 的 chart 完备性。**无复杂度声明** | `papers_2026/2609.37992.{pdf,txt}`; 详见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
+| 2 | **Fernando**, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, arXiv:2609.33615 (2026) | 最小阶框架：功能可观测指标决定最小代数阶；谱可行性充要条件；含中间阶 | `papers/2609.33615.{pdf,txt}`; 摘要见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
+| 3 | **Fernando**, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*, arXiv:2609.37992 (2026) | **阶谱完整刻画**（$q_0\le\nu_{\min}\le n_0-p$）、Thm 4 铅笔形式、Thm 6 的 gcd 判据、Thm 9 的 chart 完备性。**无复杂度声明** | `papers/2609.37992.{pdf,txt}`; 详见 [notes/FERNANDO_2026_min_order.md](notes/FERNANDO_2026_min_order.md) |
 | 4 | **Varga**, *Reliable algorithms for computing minimal dynamic covers for descriptor systems*, MTNS 2004 | **最小维动态覆盖**的低复杂度算法（服务于最小阶功能观测器）| `pdf/Feedback_invariants_of_linear_multivaria.pdf`（⚠️ 文件名误导）|
 | 5 | **Karcanias, Vafiadis**, *On the cover problems of geometric theory*, Kybernetika 29(6), 1993 | cover 问题：只覆盖 $(5a)$ 一侧 | `pdf/Karcanias_Vafiadis_1993_cover.pdf`；`txt/Karcanias_Vafiadis_1993_cover.txt` |
 
@@ -41,10 +41,10 @@
 | 17 | **FOCS 2017**, *Hardness Results for Structured Linear Systems* | **结构型**（0/1）线性系统的硬度总纲 | 待获取 |
 | 18 | **Pequito, Kar, Aguiar** 2014；**Olshevsky** 2013 | 结构型最小输入/传感器选择 NP-hard | `notes/05_相关工作检索.md` 有引 |
 | 19 | **Löfberg**, *Static output-feedback stabilization is NP-hard*, arXiv:2609.16886, 2026 | **SOF1（数值数据）NP-hard**；by-product：仿射多项式族含 Hurwitz 成员 NP-hard | `pdf/Static output-feedback stabilization is NP-hard.pdf`；`txt/lofberg2026_static_output_feedback.txt`；gadget 清单 [notes/LOFBERG_2026_GADGETS.md](notes/LOFBERG_2026_GADGETS.md) |
-| 20 | **Majumdar**, *Affine Rank Minimization is ER Complete*, arXiv:2602.14037, 2026 | **ARM(3) 是 ∃R-完全**；rank-forcing gadget（违反 $z=xy$ ⇒ $4\times4$ 满秩）、gauge block、composition lemma | `papers_2026/2602.14037.{pdf,txt}`；笔记 [notes/MAJUMDAR_2026_ARM_ER.md](notes/MAJUMDAR_2026_ARM_ER.md) |
-| 21 | **Liu**, *Computational complexity of static output feedback stabilization*, arXiv:2610.00390, 2026 | **SOF 稳定化是 ∃R-完全**；有效增益维数 $\kappa$ 固定时多项式可解；单输入族强 NP-hard | `papers_2026/2610.00390.{pdf,txt}`；笔记 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md) |
-| 22 | **Ahmadi, Chaudhry, Narang, Tang**, *Complexity of Output Feedback Stabilization*, arXiv:2609.20636, 2026 | **输出反馈稳定化 NP-hard**（除非 P=NP 无多项式/伪多项式算法；连续+离散）；与 Liu 的 ∃R-完全区分 | `papers_2026/2609.20636.{pdf,txt}`；笔记 [notes/AHMADI_2026_OUTPUT_FEEDBACK.md](notes/AHMADI_2026_OUTPUT_FEEDBACK.md) |
-| 23 | **Barkai, Shames**, *On the NP-Hardness of Unconstrained Static Output Feedback Stabilization*, arXiv:2609.38728, 2026 | 从 Subset Sum 归约 ⇒ 无约束 SOF **NP-hard**；频率分离 + Rouché + 增益有界/modulus margin | `papers_2026/2609.38728.{pdf,txt}`；笔记 [notes/BARKAI_2026_SOF_NP_HARD.md](notes/BARKAI_2026_SOF_NP_HARD.md) |
+| 20 | **Majumdar**, *Affine Rank Minimization is ER Complete*, arXiv:2602.14037, 2026 | **ARM(3) 是 ∃R-完全**；rank-forcing gadget（违反 $z=xy$ ⇒ $4\times4$ 满秩）、gauge block、composition lemma | `papers/2602.14037.{pdf,txt}`；笔记 [notes/MAJUMDAR_2026_ARM_ER.md](notes/MAJUMDAR_2026_ARM_ER.md) |
+| 21 | **Liu**, *Computational complexity of static output feedback stabilization*, arXiv:2610.00390, 2026 | **SOF 稳定化是 ∃R-完全**；有效增益维数 $\kappa$ 固定时多项式可解；单输入族强 NP-hard | `papers/2610.00390.{pdf,txt}`；笔记 [notes/LIU_2026_SOF_EXISTS_R.md](notes/LIU_2026_SOF_EXISTS_R.md) |
+| 22 | **Ahmadi, Chaudhry, Narang, Tang**, *Complexity of Output Feedback Stabilization*, arXiv:2609.20636, 2026 | **输出反馈稳定化 NP-hard**（除非 P=NP 无多项式/伪多项式算法；连续+离散）；与 Liu 的 ∃R-完全区分 | `papers/2609.20636.{pdf,txt}`；笔记 [notes/AHMADI_2026_OUTPUT_FEEDBACK.md](notes/AHMADI_2026_OUTPUT_FEEDBACK.md) |
+| 23 | **Barkai, Shames**, *On the NP-Hardness of Unconstrained Static Output Feedback Stabilization*, arXiv:2609.38728, 2026 | 从 Subset Sum 归约 ⇒ 无约束 SOF **NP-hard**；频率分离 + Rouché + 增益有界/modulus margin | `papers/2609.38728.{pdf,txt}`；笔记 [notes/BARKAI_2026_SOF_NP_HARD.md](notes/BARKAI_2026_SOF_NP_HARD.md) |
 
 ## E. 待获取
 

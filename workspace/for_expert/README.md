@@ -19,7 +19,7 @@
   **Part III 是一张 12 条的更正账**（每条旧说法 → 现状 → 替代），**Part IV 是 109 之后新增的两项**：
   **A.1** 行空间恒等式的一般证明、**A.2** 精确算术与位复杂度；四问针对这两项。
 
-- ~~108_middle_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/463](../augmentation_family/attempts/463_expert108_audit.md)。
+- ~~108_middle_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/463](../q1_false/decision_algorithms/attempts/463_expert108_audit.md)。
   中间层：$(E)$ 化简为 $\pi_2(\mathcal T_W)=W$（无需 $\gcd$）；判据 = $(R)\wedge(E)$（两个子空间等式，含 $m\ge\dim\mathcal T_W$）；
   可行集是**构造性集**（故"测泛型点"不是判定）；正确设备是超平面层论文的"**每卡一次计算**"（Bézout 特化）；
   实测 4/4：每卡一个泛型点 = 穷尽枚举。附五条**更正记录**与五问（Claim 8 对任意 $\omega$ 是否成立、
@@ -32,9 +32,9 @@
   **(2)** II.5 的有理主分解图卡**不成立**（Jordan 块、$\deg f\ge3$ 全实根两个反例）。
   另六处收紧：UFD 图卡、可接受点改 $\rank H(x)=\omega$、固定次数的子结式、$\deg_s\le1$ 只对**像直线**参数化、
   $c=2$ 只能说"至多一个射影直线分量"、命名 **split-layer image reduction theorem**。
-  落实见 [attempts/411](../augmentation_family/attempts/411_expert109_audit.md)。
+  落实见 [attempts/411](../q1_false/decision_algorithms/attempts/411_expert109_audit.md)。
 
-- ~~107_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/449](../augmentation_family/attempts/449_expert107_audit.md)。
+- ~~107_layer_decision.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/449](../q1_false/c_stratification/attempts/449_expert107_audit.md)。
   层判定的**更正后**图景：中间层可行 $\iff$ $E_\lambda(\mathcal T_W)=W$ 对一切 $\lambda$（且 $m\ge\dim\mathcal T_W$），
   判据是**子式 $\gcd$**（可算）；附**解析反例**说明"$\dim=2\omega$"这类简化不成立；
   顶层与 $\omega=0$ 的判据；五条更正记录。五问。
@@ -45,14 +45,14 @@
   $P_{K_0}(V_0)\subseteq D^{\perp_{K_0}}$ 缺失、底分类在多重 Jordan 块与 $g_\mu>1$ 时不完整、$n^{O(c^2)}$ 不成立；
   **要补两处证据**：$c=1$ 的缺失射影点、$c=2$ 的完整证书；**新增待证命题**：实一般点判据（三值算法语义）。
   建议下一条论文级命题 =「$K_0$-split $c=2$ 的完整结构」，随后问「$W$ 能否消掉」。
-  落实见 [attempts/404](../augmentation_family/attempts/404_expert108_audit.md)。
+  落实见 [attempts/404](../q1_false/decision_algorithms/attempts/404_expert108_audit.md)。
 
 - ~~107_c_ge_2_roadmap.md~~ —— **已归档**（见 archive/，含回复）。要点：三个量的区分（$\omega=\rank H=\rho$、
   $c_{\rm new}=k-\rho$、$c_{\rm old}=t=q-\rho$、$\dim(V\cap K_0)$ 是第三量）；$c\ge2$ 方向定理需维度假设；
   项目已有 $c>1$ 材料盘点。回复裁决：层号取 $c=k-\rho$、旧量改记 $t$；分 full / $K$-split 两个问题，先做后者。
-  落实见 [attempts/392](../augmentation_family/attempts/392_expert107_audit.md)。
+  落实见 [attempts/392](../q1_false/c_stratification/attempts/392_expert107_audit.md)。
 
-- ~~106_layer_table.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/436](../augmentation_family/attempts/436_expert106_audit.md)。
+- ~~106_layer_table.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/436](../q1_false/c_stratification/attempts/436_expert106_audit.md)。
   层表：$\omega=0$ 闭式、**顶层充要判据**（$K_0$ 不含 $A$ 的特征向量，**与 $L_0$ 无关**，多项式可判）、
   中间层（**特征与非特征**）**恒不可行**（特征情形给出 3 组精确验证，$\gcd$ 恰为特征值因子之积）。
   结论：每层要么多项式可判、要么恒不可行 ⟹ **硬度无立足点**，倾向 $q1\in\mathrm P$。
@@ -62,9 +62,9 @@
   **论文框架提案的结论**：框架通过（"ready to guide a full manuscript"）；**结构在前**；
   四条贡献；**三条主张必须分清**（整层精确判定 / 几何单谱多项式 / 反例只否定某约化）；
   复杂度用"实谱的几何单谱"；对偶立为命题；闭性与满秩引理统一；实点稠密性要明写。
-  落实见 [attempts/388](../augmentation_family/attempts/388_expert106_structure.md)。
+  落实见 [attempts/388](../q1_false/decision_algorithms/attempts/388_expert106_structure.md)。
 
-- ~~105_active_subspace_tests.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/428](../augmentation_family/attempts/428_expert105_audit.md)。
+- ~~105_active_subspace_tests.md~~ —— **已归档**（硬度线；见 archive/）。落实见 [attempts/428](../q1_false/decision_algorithms/attempts/428_expert105_audit.md)。
   活跃子空间三判据的**类型**问题：相容=闭、(ii) 秩补全=开、(iii) 生成铅笔=**未知**；
   若 (iii) 开则活跃集只能"空/单点/正维"，孤立多点不存在 ⟹ "用 $W$ 编码离散选择"需要**分量编号**而非孤立点。
   另记六原语、四条结构性事实（含 $(5a)\Rightarrow\operatorname{rank}P\le\omega$ 自动）、四条撤回。五问。
@@ -78,15 +78,15 @@
   **105 号回复的结论**：核心三步链被确认（"most valuable result"）；**$L_0$ 的秩是硬错误**（除非 $\operatorname{rank}L_0=r_0$，
   否则达不到 $q$ 维；Route A/B）；**缺"满秩首项系数引理"**（$\operatorname{rank}H\equiv\omega$ ⟹ 每点某子式 $\lambda$-次数恰为 $\omega$
   ⟹ generic gcd 正次数 ⟹ 每点都坏）；结式**充分非必要**；实现只到有理特征值 ⟹ 定理范围更窄。
-  落实见 [attempts/384](../augmentation_family/attempts/384_expert105_audit.md)。
+  落实见 [attempts/384](../q1_false/decision_algorithms/attempts/384_expert105_audit.md)。
   另问重复谱的分类（Q3）、与 Paper II 的对偶是否该立为定理（Q4）、一般的否定证书（Q5）。
 
-（103 已收到回复并归档；它是**超平面参数化**那条线，落实见 [attempts/377](../augmentation_family/attempts/377_expert103_audit.md)。
+（103 已收到回复并归档；它是**超平面参数化**那条线，落实见 [attempts/377](../q1_false/decision_algorithms/attempts/377_expert103_audit.md)。
  要点：核心几何被确认；**三处必须修**——漏了预设行 $L_0$（底应为 $E_\mu^0$、纤维为 $\operatorname{Gr}(s-\delta,\mathcal Q_v/\overline V_{0,v})$）、
  应是**相对** Graßmannian、特征层维数应为 $h_\mu-1$。另：非退化假设多余、"单谱"改"几何单谱"、Theorem 2 是 promise-class。）
 
 
-（暂无待回复；104 已收到回复并归档。落实见 [attempts/417](../augmentation_family/attempts/417_expert104_audit.md)。
+（暂无待回复；104 已收到回复并归档。落实见 [attempts/417](../q1_false/decision_algorithms/attempts/417_expert104_audit.md)。
 
   **104 的结论**：撤回被认可；**活跃子空间刻画**（$\mathcal T_W=\operatorname{row}[N\ AN]\cap(W\oplus W)$，
   三条判据 + 生成铅笔 $\gcd$）成为新中心定理；布尔性要从输入系数搬到 **$W$ 的 Grassmann 坐标**。）
@@ -94,11 +94,11 @@
   **102 的结论（撤回记录）**：Route A（层 2 遮蔽）**无效**——那个实例对每个 $t$ 都不可行；
   等式门结论保留（显示已改，证明改为行空间论证）；析取**未决**。）
 
-（101 已收到回复并归档；落实见 [attempts/373](../augmentation_family/attempts/373_expert101_audit.md)。
+（101 已收到回复并归档；落实见 [attempts/373](../q1_false/decision_algorithms/attempts/373_expert101_audit.md)。
  要点：A/B/C/D/F 成立；E 须扩展到特征情形；**层不是"有限个方向"**（重复特征值给 $\mathbb P^{d-1}$）；
  纤维是 Grassmannian（$q=k$ 时才是 $\mathbb P^r$）；**Prop G 降级为待证**（需两阶段）。）
 
-（暂无待回复；100 已收到回复并归档。落实见 [attempts/406](../augmentation_family/attempts/406_expert100_audit.md)。）
+（暂无待回复；100 已收到回复并归档。落实见 [attempts/406](../q1_false/decision_algorithms/attempts/406_expert100_audit.md)。）
 
 - ~~100_architecture_limits.md~~ —— 已归档（见 archive/）。
   硬度归约的架构分析：**定理 A**（关系型 gadget 任意次数都不可能）、变量位置诊断、
@@ -106,15 +106,15 @@
   OR 与等式的两次失败，以及"本架构只给开条件 ⟹ 无硬度"这一根本限制。
   五问：定理 A 是否正确、两块 soundness 与 $k$ 块猜想、开条件限制能否成定理、等式从哪来、是否应放弃 gadget 路线。
 
-（暂无待回复；99 已收到回复并归档。落实见 [attempts/398](../augmentation_family/attempts/398_expert99_audit.md)。）
+（暂无待回复；99 已收到回复并归档。落实见 [attempts/398](../q1_false/decision_algorithms/attempts/398_expert99_audit.md)。）
 
-（暂无待回复；98 已收到回复并归档。落实见 [attempts/394](../augmentation_family/attempts/394_expert98_audit.md)。）
+（暂无待回复；98 已收到回复并归档。落实见 [attempts/394](../q1_true/multiplication_gate/attempts/394_expert98_audit.md)。）
 
-（97 是超平面审计，已归档；落实见 [attempts/342](../augmentation_family/attempts/342_expert97_audit.md)。）
-（96 已收到回复并归档，落实见 [attempts/335](../augmentation_family/attempts/335_expert96_verdict.md)。）
-（95 已收到回复并归档，落实见 [attempts/328](../augmentation_family/attempts/328_quotient_pencil_theorem.md)。）
-（94 已收到回复并归档，落实见 [attempts/323](../augmentation_family/attempts/323_expert94_verdict.md)。）
-（93 已收到回复并归档，落实见 [attempts/321](../augmentation_family/attempts/321_expert93_verdict_and_degree_theorem.md)。）
+（97 是超平面审计，已归档；落实见 [attempts/342](../q1_false/decision_algorithms/attempts/342_expert97_audit.md)。）
+（96 已收到回复并归档，落实见 [attempts/335](../q1_false/c_stratification/attempts/335_expert96_verdict.md)。）
+（95 已收到回复并归档，落实见 [attempts/328](../q1_false/decision_algorithms/attempts/328_quotient_pencil_theorem.md)。）
+（94 已收到回复并归档，落实见 [attempts/323](../q1_false/c_stratification/attempts/323_expert94_verdict.md)。）
+（93 已收到回复并归档，落实见 [attempts/321](../q1_false/decision_algorithms/attempts/321_expert93_verdict_and_degree_theorem.md)。）
 
 ## 已归档（提问与回复成对）
 

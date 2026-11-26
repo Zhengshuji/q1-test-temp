@@ -1,4 +1,4 @@
-﻿# trash/ — 回收站
+# trash/ — 回收站
 
 > **规则**：本项目的原则是"**不删除**"。任何看起来没用的文件，先移到 `trash/`，保留原文件名与一个说明；确认无人引用后再由人手动清理。
 > 移动而不是删除，所以 `trash/` 里的东西随时可以拿回去。
@@ -7,6 +7,8 @@
 
 | 日期 | 文件 | 原位置 | 原因 |
 |---|---|---|---|
+| 2026-11-26 | `c_temp_2026-11-08/`（225 文件，1.0 MB）| `C:\Temp` | 旧探针 `.lean`、一次性补丁 `.py`、旧定理骨架（`theorems/`、`lean_sync/`、`pdftxt/`）。按 `workspace/CLAUDE.md` §4 这类文件应放 `workspace/_exchange/`；`C:\Temp` 已废弃。此处复制留档，`C:\Temp` 原目录由用户清理 |
+| 2026-11-26 | `root_cleanup_2026-11-26/`（`ScratchBareiss.lean`、`.playwright-mcp/`）| 仓库根目录 | 一个 Paper I 时期的 Lean scratch（内容已由 q1-functional-observer 覆盖）、一份浏览器自动化缓存；根目录只允许 5 个 md，故移出。同目录的 `=311`、`=625`（0 字节 shell 重定向残留）已于同日删除 |
 | 2026-11-11 | `literature_dupes/Fernando_2026a_min_order.pdf`、`literature_dupes/Fernando_2026b_complete_characterization.pdf` | `literature/pdf/observer/` | 与 `literature/papers_2026/2609.33615.pdf`、`2609.37992.pdf` **字节相同**（SHA256 一致），去重 |
 | 2026-11-11 | `88_genre_and_proof_detail-副本.md` | `workspace/for_expert/` | 写入 88 号文档时系统生成的同名副本，与 88 完全相同 |
 | 2026-11-11 | `87_lean_coverage-副本.md` | `workspace/for_expert/` | 移动 87 号文档到 archive 时系统生成的副本，内容与 archive/87_lean_coverage.md 相同 |
@@ -101,7 +103,12 @@ Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论�
 | 旧草稿 | \lgorithms_draft.tex\、\ront_matter_v3.tex\、\lit_review_draft.tex\、\2_test.tex\、\q1_parametric_algorithms.md\ |
 | 编译产物 | \q1_parametric_algorithms.{aux,log,out,synctex.gz}\ |
 
-## paper_build_2026-11-21
+## paper_build_2026-11-21（已删除）
 
-\paper/current/\ 下的编译中间产物（\.aux\、\.log\、\.out\、\.synctex.gz\，两篇各一套，共 6 个）。
-\.tex\ 与 \.pdf\ 仍在原位；这些是 \pdflatex\ 的可再生副产物。
+原为 `paper/current/` 下 Paper I/II 的编译中间产物（`.aux`、`.log`、`.out`）。
+**2026-11-26 删除**（Paper I/II 只在 q1-functional-observer；本仓库不再保留其任何源或产物）。
+
+## 2026-11-22 Paper I 修订前备份（已删除）
+
+`paper_I_dec.tex.2026{1122_162401,1122_164658,1122_165716,1122_175019}.bak` —— Paper I 四轮修订前的自动备份。
+**2026-11-26 删除**（按用户要求：Paper I 只维护在 q1-functional-observer，本仓库不留任何副本）；git 历史仍可回溯。

@@ -16,6 +16,20 @@ $$(5a)\ \operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\ma
 
 这等价于 Fernando–Trinh–Jennings（IEEE TAC 2010）最小阶功能观测器的阶数问题；他们给的是指数级枚举算法，不谈复杂度。详见 [docs/00_problem.md](docs/00_problem.md)。
 
+### 1.5 论文引用约定（2026-11-26 起）
+
+本仓库把两篇论文当作**参考文献**引用，**不复制、不复述**其内容：
+
+- **Paper I** —— *Deciding functional observer feasibility: compression, certificates, and parameterized algorithms*（判定复杂度）。唯一来源：[q1-functional-observer](https://github.com/Zhengshuji/q1-functional-observer)。
+- **Paper II** —— *Minimum order and minimum-order construction for functional observers*（最小阶与构造）。唯一来源同上。
+
+下文写 "Paper I" / "Paper II" 时即指这两篇；需要核对时直接打开论文，**不再给仓库内的文件、章节或行号**。本仓库的 `paper/` 只保留 Paper III（超平面层）与 Paper IV（$c=2$）。
+
+**依赖规则（2026-11-26）**：Paper I / Paper II 是它们**所覆盖结论**的可靠基准（压缩与块判据、沙包与结构界、
+$\mathrm{DEC}\in\exists\mathbb R$、固定阶 XP、固定 $\ell$ 的 FPT、$q_{\min}=r_0+t_{\min}$、谱下界）。
+本地材料**不因此一律降级**：论文未覆盖的、或本地进一步探索得到的固定成果，仍是本项目自己的结果，
+按各自的 M/F 等级标注；只有本地陈述与论文**冲突**时，才以论文为准并就地改正。
+
 ---
 
 ## 2. 当前图景（一句话，2026-10-30 更新）
@@ -43,29 +57,33 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 
 ```
 docs/        问题、记号、已证命题、引用定理、结构、开放问题、术语（只放正确的）
-proof/       按命题组织：p_is_polynomial/ lower_bound/ pencil_equivalence/ top_layer_observability/
-             rho1_layer/ rho0_layer/ cyclic_vector_criterion/ controllability_equivalence/ s_j_family/
-             layer_31_theorems/ layer_program/ 5a_archive/ 5b_upper_bound/ refuted/
-tools/       按类别：exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/ certificates/ lean/
-literature/  仅参考文献：pdf/ txt/ papers_2026/ notes/
-archive/     按内容归档：attack_A2V0/ handovers/ expert_correspondence/ gap_analyses/ proof_audits/
-             proof_notes_dimV_line/ problem_statements/ paper_drafts/ process_logs/ project_reports/
-             session_history/ old_scripts/ q1_true_line/ q1_false_line/ data/ methodology/
-workspace/   临时文件 + 两个工作方向
+proof/       历史证明卷宗（2026-11-26 起不再维护；可复用的已复制到 workspace/q1_*/<子方向>/proof/）
+tools/       按类别 + 场景索引：exact_linalg/ verification/ ledger/ layer_search/ p_algorithm/
+             certificates/ lean/ hygiene/ presets/（见 tools/README.md 的“场景索引”）
+literature/  仅参考文献：pdf/ txt/ papers/ notes/
+archive/     按内容归档（不改、只读）：handovers/ expert_correspondence/ paper_drafts/ proof_audits/ …
+trash/       回收站（登记后移入，不删除）
+workspace/   核心工作空间
+  q1_true/     硬度侧：README/STATUS/RESULTS/LESSONS + 子方向
+               multiplication_gate/ rank_gates/ arm_reduction/
+  q1_false/    算法侧：README/STATUS/RESULTS/LESSONS + 子方向
+               c_stratification/ decision_algorithms/ feasibility_geometry/
+  ATTEMPTS_INDEX.tsv  501 篇 attempts 的分层索引
+  support/     功能目录：project_management/ fer26b_example_audit/ chatgpt_notes/
+  _exchange/   Windows ↔ WSL 临时交换区（不入 git）
+paper/       只放 Paper III / IV；Paper I/II 在 q1-functional-observer
 HISTORY.md   项目脉络（怎么走到 q1；已撤回结论、论文叙述框架）
-paper/       阶段论文、Lean 工程、论文台账（只放算法/结构结果）
-  ROADMAP.md 证明 / Lean / 专家审的分工与下一步（2026-11-08 整理）
-  q1_true/   方向：证 NP-hard（attempts/ 每条路线一篇开发日志）
-  q1_false/  方向：证多项式（attempts/ + tests/ 复现脚本）
 ```
 
 ---
 
 ## 4. 两条方向
 
-> **2026-11-08 整理**：下表是**历史方向表**；当前活跃工作集中在
-> [workspace/augmentation_family/](workspace/augmentation_family/)（attempts 100–103）、
-> [workspace/kronecker/](workspace/kronecker/)、[workspace/parametrization/](workspace/parametrization/)。
+> **2026-11-26 整理**：下表是**历史方向表**。当前活跃工作只有
+> [workspace/q1_false/](workspace/q1_false/README.md) 与 [workspace/q1_true/](workspace/q1_true/README.md) 两个大方向，
+> 以及 [workspace/for_expert/](workspace/for_expert/)（对外材料）；
+> Paper I/II 已迁到 [q1-functional-observer](https://github.com/Zhengshuji/q1-functional-observer)，
+> `parametrization` 已归档（[archive/workspace_notes/](archive/workspace_notes/)）。
 > 现状、任务分工与验收标准见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
 
 | 方向 | 目标 | 现状 |

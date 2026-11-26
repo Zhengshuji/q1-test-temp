@@ -2,7 +2,7 @@
 
 > arXiv:2609.38728v1（2026-09-30），15 页，eess.SY。
 > 作者：Gal Barkai（Université de Lorraine, CNRS, CRAN）、Iman Shames（University of Melbourne）。
-> 读取日期：2026-11-09。全文：`literature/papers_2026/2609.38728.{pdf,txt}`。
+> 读取日期：2026-11-09。全文：`literature/papers/2609.38728.{pdf,txt}`。
 
 ---
 

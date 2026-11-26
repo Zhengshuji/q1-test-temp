@@ -41,7 +41,7 @@ $q1$ 问：计算 $q_{\min}$ 是否 NP-hard。
 
 **命题 2.3（$(5b)$ 的秩上界，免费）** $(5a)\Rightarrow\operatorname{rank}Q_{\mathcal V}(\lambda)\le\rho\ \forall\lambda$。
 *证明*：$(5a)$ 给 $\operatorname{row}(\lambda\mathcal L-\mathcal L A)\subseteq\operatorname{row}\mathcal L+\mathcal J$，取商即得。$\square$
-（[proof/5b_upper_bound/](../5b_upper_bound/README.md)，含 Lean）
+（[proof/5b_upper_bound/](../../trash/README.md)，含 Lean）
 
 **于是** $(5b)$ 的内容只剩"**秩不下降**"，等价地"全部 $\rho\times\rho$ 子式的 $\gcd$ 为非零常数"。
 
@@ -110,7 +110,7 @@ $$\\boxed{\\ \\text{对固定 }(\\mathcal U,\\mathcal H)\\text{，层判定是�
 
 | 命题 | 否证方式 |
 |---|---|
-| $q_{\min}=\dim V+1$；$=d+\max(c_0,1)$；$=\max(r+\varepsilon,\rho^*+1)$；$F_3$ | 4 类显式反例（[proof/refuted/](../refuted/README.md)）|
+| $q_{\min}=\dim V+1$；$=d+\max(c_0,1)$；$=\max(r+\varepsilon,\rho^*+1)$；$F_3$ | 4 类显式反例（[proof/refuted/](../../trash/README.md)）|
 | 拟阵/TAP 归约 | 显式反例（$n{=}6$）|
 | $(5b)\iff(S_\tau,\beta|_{\mathcal H})$ 可控（Q5）| 输入 $\beta(\mathcal H)\subseteq B$ 恒为零 ⟹ 算子退化 |
 | 猜想 11.4 | 5 个构造实例 |
@@ -201,7 +201,7 @@ ho_{ci}=P(T,B,U_0)$ 可在 $O(n^4)$ 内算出，
 | 结论 | 完整证明 | 验证 |
 |---|---|---|
 | $(5a)$ 的商形式 | [docs/02 A.0](../docs/02_theorems_proven.md) | — |
-| $(5b)$ 的秩上界（免费）| [proof/5b_upper_bound/](../proof/5b_upper_bound/README.md) | Lean + 数值 |
+| $(5b)$ 的秩上界（免费）| [proof/5b_upper_bound/](../../trash/README.md) | Lean + 数值 |
 | 一步递归（两方向）| [proof/p_is_polynomial/theorem.md](../proof/p_is_polynomial/theorem.md) | Lean 23 条 |
 | $P\in\mathbf P$（$O(n^4)$）| [proof/p_is_polynomial/algorithm.md](../proof/p_is_polynomial/algorithm.md) | 对拍 |
 | $(2,1)$ 层完整判定 | [proof/rho1_layer/theorem.md](../proof/rho1_layer/theorem.md) §9–§13 | 1605/1605、423/423 |
@@ -209,4 +209,4 @@ ho_{ci}=P(T,B,U_0)$ 可在 $O(n^4)$ 内算出，
 | Bézout 线性化 | §17 + §27 | 300/300、40/40 |
 | 定理 29.1（固定 $(\mathcal U,\mathcal H)$ 判据）| §29 | 200 例（0 mix）|
 | 可判定性 | §30 | — |
-| 否定结果 | [proof/refuted/](../proof/refuted/README.md)、[workspace/q1_false/S1_dimension_route_dead.md](../workspace/q1_false/S1_dimension_route_dead.md) | 精确证书 |
+| 否定结果 | [proof/refuted/](../../trash/README.md)、[workspace/q1_false/S1_dimension_route_dead.md](../workspace/q1_false/S1_dimension_route_dead.md) | 精确证书 |

@@ -2,7 +2,7 @@
 
 > arXiv:2609.20636v2（2026-09-17 提交，09-20 修订），16 页，math.OC / cs.CC / eess.SY。
 > 作者：Amir Ali Ahmadi, Abraar Chaudhry, Ijay Narang, Yukai Tang。
-> 读取日期：2026-11-09。全文：`literature/papers_2026/2609.20636.{pdf,txt}`。
+> 读取日期：2026-11-09。全文：`literature/papers/2609.20636.{pdf,txt}`。
 
 ---
 

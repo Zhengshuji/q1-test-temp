@@ -2,7 +2,7 @@
 
 > 1. T. Fernando, *A Minimum-Order Functional Observer Beyond the Darouach and Luenberger Constructions*, arXiv:2609.33615v1（2026-09）
 > 2. T. Fernando, *Complete Characterization of Minimum-Order Functional Observers from Darouach to Luenberger*, arXiv:2609.37992v1（2026-09-29）
-> 全文在 `literature/papers_2026/2609.33615.{pdf,txt}`、`2609.37992.{pdf,txt}`。
+> 全文在 `literature/papers/2609.33615.{pdf,txt}`、`2609.37992.{pdf,txt}`。
 
 ## 1. 它们给了什么（确切结论）
 
