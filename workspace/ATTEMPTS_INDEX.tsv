@@ -522,3 +522,4 @@ num	file	title	direction	subdirection	strategy
 507	507_R0_means_zeroing.md	R=0 的精确含义（门变量可置零）；固定行构造化为 l1AN∥l1N；k=2 枚举 0 命中	q1_true	multiplication_gate	prove
 508	508_fixed_row_linear_term_barrier.md	k=2 固定行的一次项障碍（产生 z 需除法）	q1_true	multiplication_gate	prove
 509	509_fixed_row_invariance.md	固定行 q=r0 的刻画：压缩行空间在 A 下不变	q1_true	multiplication_gate	prove
+510	510_fixed_row_scaling_barrier.md	k=3,r0=2 固定行：单个子式不能等于 c(z-xy)（缩放障碍）	q1_true	multiplication_gate	prove
