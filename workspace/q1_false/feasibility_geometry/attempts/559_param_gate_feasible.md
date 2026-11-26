@@ -8,7 +8,7 @@
 
 $n=5$、$k=3$、$q=3$、$r=(u,v,w)$：
 $$H=\begin{bmatrix}1&0&0\\0&1&0\\u&v&w\end{bmatrix},\qquad
-H_A=\begin{bmatrix}1&0&0\\0&2&0\\u&v&0\end{bmatrix},$$
+H_A=\begin{bmatrix}1&0&0\\0&2&0\\v&0&w\end{bmatrix},$$
 其中 $AN$ 的列取 $Ae_1=e_2$、$Ae_2=0$、$Ae_3=e_3$（故 $rAN=(v,0,w)$，第三行为 $(u,v,w)\cdot AN=(v,0,w)$）。
 
 ## $(5a)$

@@ -29,3 +29,5 @@
   下一步把 520 的构造参数化（第三行 $=rN$）。
 - [559](attempts/559_param_gate_feasible.md)：**第一个可行且 $(5a)$ 非平凡的例子**——$w=0\wedge v\ne0\wedge u\ne v$；
   Lean 核验 `no_common_root`；与 555 判据一致。
+- [560](attempts/560_param_family.md)：参数族 $H_A=\operatorname{diag}(a,b)$ 的完整可行条件——
+  始终是“$w=0$ + 若干非零条件”；559 是 $a=1,b=2$ 的特例。559 的 $H_A$ 笔误已更正。
