@@ -576,3 +576,4 @@ num	file	title	direction	subdirection	strategy
 565	565_constructible_feasible_set.md	一般结构：可行集是构造集（可判定，复杂度未定）	q1_false	feasibility_geometry	prove
 566	566_irreducible_branches_557.md	557 的 (5a) 分支分解：开集+线性子空间，均被跳变簇覆盖	q1_false	feasibility_geometry	prove
 567	567_nontrivial_branch_obstacle.md	非平凡 (5a) 分支的可行性障碍（第三列必为零）	q1_false	feasibility_geometry	prove
+568	568_q3k3m1_no_nontrivial_feasible.md	q=3,k=3,m=1：非平凡 (5a) 与可行 (5b) 不可兼得	q1_false	feasibility_geometry	prove

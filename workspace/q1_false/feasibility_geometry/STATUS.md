@@ -43,3 +43,5 @@
   两分支都被跳变簇覆盖（可行集空）。分支可线性参数化，符合 ChatGPT 的判据。
 - [567](attempts/567_nontrivial_branch_obstacle.md)：$H=[e_1;e_2;r]$ 下 $(5a)$ 非平凡（$r_3=0$）迫使第三列为零，
   于是 $\lambda=b$ 处 $(5b)$ 必失败；需换 $L_0$ 秩亏的形状。
+- [568](attempts/568_q3k3m1_no_nontrivial_feasible.md)：$q=3,k=3,m=1$ 层——$(5a)$ 非平凡 ⇒ $(5b)$ 失败（两种 $H_0$ 秩都排除）。
+  下一层：$q=4,k=3,m=2$。
