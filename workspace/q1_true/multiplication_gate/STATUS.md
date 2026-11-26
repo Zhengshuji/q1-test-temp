@@ -74,3 +74,5 @@
   $H_0=\operatorname{diag}(1,1,0)$ 迫使 $u_3=v_3=0$。要编码 $u_3=u_1u_2$ 须 $H_0$ 秩 1、$\omega=2$。
 - [537](attempts/537_homogeneity_obstruction.md)：**齐次性障碍**——$H_{A,0}=0$ 时所有子式关于 $R$ 齐次，
   编码不了非齐次的 $z-xy$；须 $H_{A,0}\ne0$ 提供常数项（混合结构）。
+- [538](attempts/538_graded_minors.md)：精化——$P$ 的条目都齐次，子式按“涉及的自由行数”分次；
+  单个子式不能等于 $u_3-u_1u_2$，混合次数只能来自跨子式的 gcd 条件。
