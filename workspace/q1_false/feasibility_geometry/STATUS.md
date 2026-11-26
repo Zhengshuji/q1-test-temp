@@ -77,3 +77,5 @@
   故 $C_2=r_1r_2-z$ 需要多项 $h_i$；下一步双项枚举。
 - [584](attempts/584_det_route_linear_condition.md)：3×3 行列式路线——$\lambda^2$ 系数 $=-(r_1r_2-z)$，
   但 $\lambda$ 系数 $r_1+r_2$ 必须为零才能让 $\det P$ 无根；可行集只编码 $z=-r_1^2$，不是一般乘法。
+- [585](attempts/585_homogeneous_det_obstacle.md)：$H_A=I$ 的 3×3 路线——$S_2$ 二次齐次、$\mathrm{tr}H$ 一次齐次，
+  不可能同时正比于非齐次的 $r_1r_2-z$；需 $a_i$ 带常数或非方阵。
