@@ -582,3 +582,4 @@ num	file	title	direction	subdirection	strategy
 571	571_only_duplicate_rows_feasible.md	530 加自由行：仅重复行可行（谱不可见）	q1_false	feasibility_geometry	experiment
 572	572_redundant_row_lemma_draft.md	冗余行引理（草稿）：新行在 P0 行空间 ⇒ 已有行组合	q1_false	feasibility_geometry	prove
 573	573_rank_exactness_check.md	秩精确性复查：需 (ω+1) 子式为零；530 枚举结论不变（全冗余）	q1_false	feasibility_geometry	prove
+574	574_redundant_row_theorem.md	冗余行定理（非退化情形已证；530 退化情形未证）	q1_false	feasibility_geometry	prove
