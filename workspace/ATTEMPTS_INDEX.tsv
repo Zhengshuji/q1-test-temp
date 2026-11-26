@@ -653,3 +653,4 @@ num	file	title	direction	subdirection	strategy
 645	645_Kinfinity_corrected.md	更正 K∞ 计算；秩1不可能、秩2穷举0/7536（可达性猜想受挑战）	q1_false	feasibility_geometry	prove
 646	646_random_search_e1.md	随机搜索：e1 实例秩 2 仍 0/301 可行（支持不可行）	q1_false	feasibility_geometry	experiment
 648	648_e1_instance_infeasible_proof.md	严格证明：e1 实例秩1/秩2 不可能；但 ω=0 可行（r0=0）	q1_false	feasibility_geometry	prove
+649	649_necessary_conditions_H0.md	推论：可行 ⇒ H0 在 K∞ 上为零且 rank H0≤d	q1_false	feasibility_geometry	prove

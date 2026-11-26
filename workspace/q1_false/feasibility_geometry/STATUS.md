@@ -167,3 +167,5 @@
 - [646](attempts/646_random_search_e1.md)：随机搜索（$H\in\{-3..3\}$，301 个秩 2）——$S=e_1$、$Z'=C_3$ 仍 **0 可行**；
   支持该实例不可行（$H_0=0$），将反驳 $\operatorname{rank}H_0\le\omega^*$ 猜想；一般证明待做。
 - [648](attempts/648_e1_instance_infeasible_proof.md)：**严格证明**——$S=e_1$、$Z'=C_3$ 时秩 1、秩 2 都不可能；但 $r_0=0$ 时 $L=0$ 给出 $\omega=0$ 可行，故实例**可行**（645/646 的“不可行”仅指秩 $\ge1$）；派生：$r_0=0$ 的实例恒可行，hardness 需 $r_0\ge1$。
+- [649](attempts/649_necessary_conditions_H0.md)：**推论**——可行 $\Rightarrow H_0|_{K_\infty}=0$、$\operatorname{rank}H_0\le d=k-\dim K_\infty$；
+  统一 629/557/598/601/638；充分性为 M2 猜想。
