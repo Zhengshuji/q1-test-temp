@@ -2,6 +2,9 @@
 
 > 更新：2026-11-26。501 篇 attempts 已按分类表迁入各子方向的 `attempts/`（见
 > [../ATTEMPTS_INDEX.tsv](../ATTEMPTS_INDEX.tsv)）。
+>
+> **优先级（2026-11-27，ChatGPT 评估；标准=推进 q1 的潜力）**：
+> 1 `arm_reduction` → 2 `rank_gates` → 4 `multiplication_gate`（全局序；本方向内按此顺序尝试）。
 
 ## 一句话
 

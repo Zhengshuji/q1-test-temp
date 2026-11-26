@@ -2,6 +2,10 @@
 
 > 更新：2026-11-26。501 篇 attempts 已按分类表迁入各子方向的 `attempts/`（见
 > [../ATTEMPTS_INDEX.tsv](../ATTEMPTS_INDEX.tsv)）。
+>
+> **优先级（2026-11-27，ChatGPT 评估；标准=推进 q1 的潜力）**：
+> 3 `feasibility_geometry` → 5 `decision_algorithms` → 6 `c_stratification`（全局序）。
+> 注：`c_stratification` 排名低是针对“解 q1”；它仍是 Paper III/IV 的当前论文线。
 
 ## 一句话
 
