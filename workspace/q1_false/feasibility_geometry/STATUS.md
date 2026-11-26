@@ -136,3 +136,5 @@
 - [631](attempts/631_W_full_row_rank_feasible.md)：**定理**——$W$ 满行秩且有自由行（$q-1\le k$）时 q1 可行；
   证明用 $H$ 取 $q-1$ 秩、$Z$ 的特征向量避开 $\operatorname{im}H$、$G$ 由 $W$ 的右逆实现。
   与 629 合并：hardness 入口只剩 $\operatorname{row}(W)$ 真子空间。
+- [632](attempts/632_rank_bound_by_W.md)：**猜想**——可行 $\Rightarrow\operatorname{rank}H\le\dim\operatorname{row}(W)$；
+  左特征向量特例已证（$\lambda=\lambda_0$ 时 $P=-G$，秩 $\le s$）；一般情形待证。

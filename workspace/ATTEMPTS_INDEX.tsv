@@ -637,3 +637,4 @@ num	file	title	direction	subdirection	strategy
 629	629_invariant_K0_trivial.md	定理：A 保持 K0 时 q1 平凡（可行 iff L0N=0）	q1_false	feasibility_geometry	prove
 630	630_W_nonzero_decomposition.md	W≠0 分解：H 与 G 独立可控，G 行受 row(W) 限制	q1_false	feasibility_geometry	prove
 631	631_W_full_row_rank_feasible.md	定理：W 满行秩且有自由行时 q1 可行（无 hardness 入口）	q1_false	feasibility_geometry	prove
+632	632_rank_bound_by_W.md	猜想：可行 ⇒ rank H ≤ dim row(W)（左特征向量特例已证）	q1_false	feasibility_geometry	prove
