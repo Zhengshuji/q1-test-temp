@@ -627,3 +627,4 @@ num	file	title	direction	subdirection	strategy
 617	617_evidence_polynomial.md	结构证据汇总：q1 更可能有多项式算法（M2 判断）	q1_false	feasibility_geometry	plan
 618	618_rank_stratum_algorithm.md	q1_false 秩层算法骨架（M2 计划）	q1_false	feasibility_geometry	plan
 619	619_stratum_check_598.md	598 检验 618：可行点在低维秩层，须逐层判定	q1_false	feasibility_geometry	prove
+620	620_stratum_checker.md	秩层判定器（脚本）与 598/613 输出	q1_false	feasibility_geometry	experiment
