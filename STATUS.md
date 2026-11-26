@@ -1,4 +1,4 @@
-﻿# 项目现状（一页纸）
+# 项目现状（一页纸）
 
 > **更新**：2026-11-15。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
@@ -182,6 +182,7 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 | 内容 | 位置 |
 |---|---|
+| 工作区结构（两个方向 + 子方向四件套） | [workspace/README.md](workspace/README.md)、[ATTEMPTS_INDEX.tsv](workspace/ATTEMPTS_INDEX.tsv) |
 | 项目脉络/论文框架 | [HISTORY.md](HISTORY.md) |
 | 尝试总表 | [ATTEMPTS.md](ATTEMPTS.md) |
 | 最近送审/裁决 | [85 送审](workspace/for_expert/archive/85_r0_exact_kronecker.md) + [答复](workspace/for_expert/archive/85_r0_exact_kronecker-answer.md) |
