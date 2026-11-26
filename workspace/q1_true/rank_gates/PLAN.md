@@ -151,6 +151,14 @@ rank-3 分支未解决，需检查 $\operatorname{im}H\cap E_\mu(Z)$（$Z$ 的�
 $\operatorname{rank}H_A\le2$（所有 $rQ$ 落在同一 2 维子空间），故 $\lambda=0$ 处 $(5b)$ 必失败。
 ChatGPT 复核：证明成立。于是该族的可行实例只能有 $\omega\le2$——285 的门正好在 $\omega=2$（$z=xy$）的可行侧。
 
+### $q=5$ 的 $\omega=2$ 门（499–500）
+
+[499](attempts/499_q5_gate_kernel_conflict.md)：285 的门在完整移位族里不可提升——$z=xy$ 时 $\ker H\ni e_2$ 自由，
+而 $H_Ae_2=H[:,3]\ne0$，违反 $(5a)$。
+[500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $A$（$Ae_2=0$）避开了这一冲突，但 $(5a)$ 在核方向
+$w=(0,0,-x,1)$ 上给 $Le_5=xLe_1$；$L_0=[e_1;e_1]$ 第 5 坐标为 0 ⟹ $x=0$，门退化。
+ChatGPT 复核两条均成立；下一步改 $L_0=[e_1;e_5]$（固定行第 5 坐标非零），检验 $Le_5=xLe_1$ 是否允许 $x\ne0$。
+
 ## 下一步
 
 1. 写出 $q=4$、$q=5$ 的 $B$ 与 $H_0,H_{A,0}$ 的显式坐标（用 281/285 的具体实例作校准）；

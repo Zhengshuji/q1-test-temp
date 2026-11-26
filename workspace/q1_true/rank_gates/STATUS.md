@@ -51,3 +51,6 @@
 - [498](attempts/498_q5_rank3_excluded.md)：**rank-3 分支关闭**——$(5a)$ 迫使 $\operatorname{rank}H_A\le2$
   （所有 $rQ$ 落在同一 2 维子空间），$\lambda=0$ 掉秩。ChatGPT 复核通过。该族可行实例只能 $\omega\le2$；
   285 的门在 $z=xy$（$\omega=2$）的可行侧，下一步检验它。
+\n- [499](attempts/499_q5_gate_kernel_conflict.md)：285 的门在完整移位族里不可提升——=xy$ 时 $\\ker H\\ni e_2$ 自由，而 =H[:,3]\\ne0$。\n- [500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $（=0$）后 $ 给 =xLe_1$；=[e_1;e_1]$ 第 5 坐标为 0 ⇒ =0$，门退化。下一步 =[e_1;e_5]$。\n
+- [499](attempts/499_q5_gate_kernel_conflict.md)：285 的门在完整移位族里不可提升——$z=xy$ 时 $\ker H\ni e_2$ 自由，而 $H_Ae_2=H[:,3]\ne0$。
+- [500](attempts/500_q5_candidateA_forces_x_zero.md)：换 $A$（$Ae_2=0$）后 $(5a)$ 给 $Le_5=xLe_1$；$L_0=[e_1;e_1]$ 第 5 坐标为 0 ⇒ $x=0$，门退化。下一步 $L_0=[e_1;e_5]$。
