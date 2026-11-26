@@ -133,3 +133,6 @@
   右铅笔 gadget 的“门”全部不成立（557/598/601 精确验证）；q1_true 只剩 $W\ne0$ 情形。
 - [630](attempts/630_W_nonzero_decomposition.md)：$W\ne0$ 的结构分解——$H=H_0+H_{\rm free}$、$G=G_0+G_{\rm free}$，
   自由行对 $H$ 与 $G$ 独立可控，但 $G$ 的行只在 $\operatorname{row}(W)$ 内；分情形可行性开放。
+- [631](attempts/631_W_full_row_rank_feasible.md)：**定理**——$W$ 满行秩且有自由行（$q-1\le k$）时 q1 可行；
+  证明用 $H$ 取 $q-1$ 秩、$Z$ 的特征向量避开 $\operatorname{im}H$、$G$ 由 $W$ 的右逆实现。
+  与 629 合并：hardness 入口只剩 $\operatorname{row}(W)$ 真子空间。
