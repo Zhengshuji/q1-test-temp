@@ -607,3 +607,4 @@ num	file	title	direction	subdirection	strategy
 596	596_realizability_correction.md	重要更正：H_A=ZH 不可实现，594/595 门不成立；需右铅笔重做	q1_false	feasibility_geometry	fix
 597	597_right_pencil_no_gate.md	右铅笔（一）：零行 H + 幂零 Z' 无门	q1_false	feasibility_geometry	experiment
 598	598_right_pencil_product_gate.md	右铅笔乘积等式门：可行 iff r1r2=z（q1 可实现，Lean+精确验证）	q1_false	feasibility_geometry	prove
+599	599_right_pencil_conjunction_linear_gate.md	右铅笔合取 + 线性门障碍（猜想：不可能）	q1_false	feasibility_geometry	prove

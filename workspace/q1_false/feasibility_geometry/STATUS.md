@@ -105,3 +105,5 @@
 - [598](attempts/598_right_pencil_product_gate.md)：**右铅笔乘积等式门**——$H=[[r_1,z,0],[1,r_2,0],[0,0,0]]$、
   $Z'=\operatorname{diag}(0,1,0)$、$H_A=HZ'$，**可行 $\iff r_1r_2=z$**（q1 可实现：$n=5,C=e_5^T,A$ 在前 3 坐标取 $Z'$、$Ae_4=e_5$）；
   Lean `det2_P`、sympy 四点验证。
+- [599](attempts/599_right_pencil_conjunction_linear_gate.md)：右铅笔合取（链验证通过）+ **线性门的两种尝试失败**；
+  猜想：右铅笔下线性等式门不可能（$H$ 可逆 ⇒ $(5b)$ 自动）。
