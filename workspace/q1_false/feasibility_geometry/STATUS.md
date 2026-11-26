@@ -179,3 +179,5 @@
   特征向量避让（开条件，开放）；猜想 $T_\infty$ 保证第一条自动。
 - [654](attempts/654_Tinfinity_not_automatic.md)：另一个 $r_0=1$ 的不可行实例（幂零 $Z'$，$T_\infty=\mathbb C^3$，$d=0$）；
   $H_0=e_1^{\mathsf T}\ne0$ 与 $H=0$ 矛盾；与 650 一起说明可行性数据依赖。
+- [655](attempts/655_grassmann_formulation.md)：**约束 Grassmann 集** $\mathcal G$（$U_0\subseteq U\subseteq T^\perp$、$UZ'\subseteq U+S$）
+  与秩条件写法；条件化充分性为 M2 猜想；若成立 q1 判定化为 $\mathcal G\ne\varnothing$ + $Z$ 构造。
