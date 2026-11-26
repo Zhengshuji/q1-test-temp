@@ -656,3 +656,4 @@ num	file	title	direction	subdirection	strategy
 648	648_e1_instance_infeasible_proof.md	严格证明：e1 实例秩1/2 不可能；ω=0 可行（r0=0）	q1_false	feasibility_geometry	prove
 650	650_sufficiency_counterexample.md	反例：649 必要条件不充分（H0=e1^T 实例不可行）	q1_false	feasibility_geometry	prove
 651	651_Tinfinity_theorem.md	定理：T∞ 零化与秩界（比 K∞ 更强）	q1_false	feasibility_geometry	prove
+652	652_lifting_lemma.md	提升引理：H0|T=0 ⇒ 秩 d 扩展（充分性归约到 Z 构造）	q1_false	feasibility_geometry	prove
