@@ -57,3 +57,5 @@
   重跑 530 枚举：27/243 可行、全冗余（支持 572）。569 的判据描述需补此检查（结论未变）。
 - [574](attempts/574_redundant_row_theorem.md)：冗余行定理（非退化：$H_0,H_{A,0}$ 行满秩）已证；
   530 的退化情形（$h_1=xh_2$、$a_3=0$）由 573 的精确点支持但未证。
+- [575](attempts/575_530_degenerate_complete.md)：530 退化情形的完整证明——扩展行必冗余
+  （$rN=\beta h_2+\gamma h_3$、$rAN\in\operatorname{span}\{a_2\}$）。冗余行定理完整，530 不可扩展。
