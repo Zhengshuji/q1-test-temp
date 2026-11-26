@@ -32,3 +32,5 @@
 - [560](attempts/560_param_family.md)：参数族 $H_A=\operatorname{diag}(a,b)$ 的完整可行条件——
   始终是“$w=0$ + 若干非零条件”；559 是 $a=1,b=2$ 的特例。559 的 $H_A$ 笔误已更正。
 - [561](attempts/561_lean_param_family.md)：参数族核心矛盾的 **Lean 核验**（`no_common_root`，退出码 0）。
+- [562](attempts/562_second_param_family.md)：第二参数族（$AN=I$）——可行 $\iff w=0\wedge a,b\ne1\wedge u,v\ne0$，
+  与 560 同为“超平面 $w=0$ 上的开集”。一般结构（等式+开条件）为猜想。

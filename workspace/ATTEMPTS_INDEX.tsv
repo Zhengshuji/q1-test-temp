@@ -570,3 +570,4 @@ num	file	title	direction	subdirection	strategy
 559	559_param_gate_feasible.md	参数化 520：可行且 (5a) 非平凡（w=0,v≠0,u≠v），Lean	q1_false	feasibility_geometry	prove
 560	560_param_family.md	参数族 diag(a,b)：完整可行条件（w=0 + 非零条件）	q1_false	feasibility_geometry	prove
 561	561_lean_param_family.md	参数族核心矛盾的 Lean 核验	q1_false	feasibility_geometry	prove
+562	562_second_param_family.md	第二参数族 AN=I：可行=w=0+非零条件（与 560 同构）	q1_false	feasibility_geometry	prove
