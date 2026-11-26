@@ -104,3 +104,5 @@
   只要 $v$ 不是 $Z'$ 的左特征向量，$(5b)$ 就成立、绕过所有门；电路编码**不健全**，需重设计。
 - [606](attempts/606_min_rank_trivial_5a.md)：最小秩计算——$H_A=HZ'$（$AN=NZ'$）下 $\min\operatorname{rank}H=1$，
   $(5a)$ 自动、无下界作用；块对角框架先天不健全，需 $AN\ne NZ'$ 使 $(5a)$ 非平凡。
+- [607](attempts/607_nontrivial_5a_rank1_blocked.md)：一般分解 $H_A=HZ'+G$（$G=LW$）；$W\ne0$ 时秩 1 逃逸
+  只在 $v_1=0$ 且 $v$ 为 $Z'$ 左特征向量时存活——一般被阻断。下一步两块最小秩。

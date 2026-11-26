@@ -614,3 +614,4 @@ num	file	title	direction	subdirection	strategy
 603	603_qmin_monotonicity.md	q_min 单调性：q=Q 可行 iff q_min≤Q；可靠性开放	q1_true	multiplication_gate	prove
 605	605_reliability_counterexample_rank1.md	可靠性反例：全局秩 1 的 H 绕过所有门；编码不健全	q1_true	multiplication_gate	prove
 606	606_min_rank_trivial_5a.md	最小秩：H_A=HZ' 时 min rank=1，(5a) 无下界作用	q1_true	multiplication_gate	prove
+607	607_nontrivial_5a_rank1_blocked.md	非平凡 (5a)：H_A=HZ'+G 分解，秩1逃逸被阻断	q1_true	multiplication_gate	prove
