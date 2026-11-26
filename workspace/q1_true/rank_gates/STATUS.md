@@ -1,6 +1,6 @@
 # rank_gates · 现状
 
-> 上级：[q1_true](../STATUS.md)。**有限度重启**；attempts 12 篇；规划 [PLAN.md](PLAN.md)。
+> 上级：[q1_true](../STATUS.md)。**q=5 结构化秩门已冻结**（2026-11-27，505）；attempts 12 篇；规划 [PLAN.md](PLAN.md)。
 
 ## 已知
 
@@ -58,3 +58,4 @@
 - [502](attempts/502_gate_logic_omega2.md)：门的逻辑——$(5a)$ 给 $\operatorname{rank}P\le\omega$；on-gate 需 $\omega=2$ 且 $Z|_W$ 无特征向量，off-gate 需 $\omega=3$ 且失败。下一步构造 $\omega=2$ 的提升。
 - [503](attempts/503_standard_kernel_Ainvariance.md)：$e_j\in\ker H$ 且 $Ae_j\in K_0$ ⇒ $Ae_j\in\ker H$；完整移位下 $e_2\in\ker H$ 迫使第 2,3,4 列为零，与 285 门冲突。下一步：构造无标准核向量的门。
 - [504](attempts/504_noncoordinate_kernel_fails.md)：非坐标核也失败——完整移位下 $(5a)$ 迫使 $x=1$（门退化）；候选 $A$ 下迫使 $Le_1=Le_5=0$（矛盾）。
+- [505](attempts/505_q5_targeted_freeze.md)：非移位 $A$ 的定向实验 600 点 0 可行；**冻结 $q=5$ 结构化秩门**（一般 $q=5$ 未解决）。
