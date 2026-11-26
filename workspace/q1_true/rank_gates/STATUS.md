@@ -46,3 +46,5 @@
   $\ker H=\operatorname{span}(e_2)$，$H_Ae_2=H[:,3]\ne0$。下一步换 $A00/E$。
 - [496](attempts/496_eigenvector_obstruction.md)：**特征向量障碍**——$K_0$ 内 $A$ 的特征向量若不在 $\ker H$，$(5b)$ 必失败；
   扫描（$e_3$ 固定）373/400 满足 $(5a)$ 但 0 可行。下一步试非半单 $A00$（单 Jordan 块）。
+- [497](attempts/497_q5_fullshift_rank3_open.md)：完整移位 $A$：rank-4 排除；结构化 172 个 rank-3 点全部 $(5b)$ 失败，
+  但 ChatGPT 判定 rank-3 分支**未解决**（需查 $\operatorname{im}H\cap E_\mu(Z)$）。
