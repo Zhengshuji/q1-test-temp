@@ -549,3 +549,4 @@ num	file	title	direction	subdirection	strategy
 537	537_homogeneity_obstruction.md	齐次性障碍：H_A0=0 时子式齐次，编码不了 z-xy	q1_true	multiplication_gate	prove
 538	538_graded_minors.md	分次精化：条目齐次，子式按自由行数分次；混合次数来自跨子式 gcd	q1_true	multiplication_gate	prove
 539	539_diagonal_ansatz_no_gate.md	对角 ansatz 的 gcd 恒为 1（无门）	q1_true	multiplication_gate	experiment
+540	540_nondiag_B_no_factor.md	非对角 B 第一例：resultant 不含 u3-u1u2 因子	q1_true	multiplication_gate	experiment

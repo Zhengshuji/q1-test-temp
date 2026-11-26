@@ -78,3 +78,5 @@
   单个子式不能等于 $u_3-u_1u_2$，混合次数只能来自跨子式的 gcd 条件。
 - [539](attempts/539_diagonal_ansatz_no_gate.md)：对角 ansatz（$H_0=I_3$、$A_0=\operatorname{diag}(1,0,0)$、$B$ 对角）
   的 3×3 子式 gcd 恒为 1 ⇒ 无门；对角结构只能给线性条件。下一步非对角 $B$。
+- [540](attempts/540_nondiag_B_no_factor.md)：非对角 $B$（循环置换）的 10 个子式两两 resultant 均不被
+  $u_3-u_1u_2$ 整除；下一步稀疏 $B$ 族搜索。
