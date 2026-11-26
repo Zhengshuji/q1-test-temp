@@ -93,3 +93,5 @@
   Lean 核验 `det_P_zero`、`minor_zero`。
 - [592](attempts/592_composition_closure.md)：$\ne$ 门的组合闭包——可表示“有限个二次型 $\ell_1\ell_2-\ell_3\ell_4\ne0$”的合取；
   仍是开集，不能表示等式；一般高次需中间变量（又回到等式门）。
+- [593](attempts/593_product_equality_gadget.md)：**乘积等式 gadget**——$H=[[r_1,z,0],[1,r_2,0],[0,0,1]]$、$H_A=ZH$（$Z$ 循环），
+  **可行 $\iff r_1r_2=z\wedge r_1^3\ne1$**；Lean `det_H`、sympy 三点验证。这是第一个等式乘法门。
