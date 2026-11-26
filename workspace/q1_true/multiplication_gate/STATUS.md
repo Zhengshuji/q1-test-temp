@@ -57,3 +57,6 @@
 - [528](attempts/528_no_bad_set_gadget.md)：**无坏集的压缩 gadget**——$H_{A,0}=[-2h_2-2h_3;-2h_3;0]$，
   门上三子式 gcd=1 对所有 $x,y$（$d_{23}=\lambda^2$、$d_{12}(0)=4$）。压缩层可行 $\iff z=xy$。
   $p=1$ 落地不可能（秩 1 的 $E$）；下一步 $p=2$。
+- [530](attempts/530_p2_realization.md)：**无坏集 sound gadget 落地**（$p=2$、$n=7$、$q=3$）——
+  可行 $\iff z=xy$ 对所有 $x,y,z$（含 $x=-1/2$）。原始矩阵 5 点核验；Lean 核验 gcd 核心（529）。
+  下一步：块对角组合（521）+ 变量共享。
