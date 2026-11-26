@@ -238,3 +238,17 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 下次可试：①先证一个小的 `tMin_le_of_feasible` 辅助引理（一次性消化大项），再复用；
 ②把 `graphExt U G b` 用 `let` 绑定成局部定义以减少展开；
 ③或接受「两方向分开陈述」作为最终形态（论文的 iff 由两句合成）。
+
+## 8.8 第 3 轮进展
+
+**已完成（本地 commit `4996a05`；97 条审计，build 9179 jobs）**：`tMinC_le_two_ell`——
+实设计的最小商维数 `t_min^ℝ ≤ 2ℓ`，由 `tMinCSet` 的达到者 + `WR ≤ TR`（`rowSpace_mul_le`）
++ `t_le_two_ell` 得到。这补上了 proof map 里「实设计 t_min ≤ 2ℓ」这一条。
+
+**未推送**：GitHub SSH（443）连接超时（`ssh_dispatch_run_fatal: Connection timed out`），
+`4996a05` 只在本地；网络恢复后 `git push origin main` 即可。
+
+**Prop 3 打包成单一 `↔` 仍卡在精化成本**：直接写（V-形式的 RHS）在 `t_eq_of_graph`/`tMin_le_of_feasible`
+的实例化处反复 whnf 超时（800k 心跳）。下一步的有效办法应是**把图数据做成谓词/结构**：
+`def HasGraph (V) : Prop := ∃ U G b, V = graphExt U G b ∧ ...`，让 Lean 不必反复展开
+`graphExt (π₁ V) G b`；或者把 `t_eq_of_graph` 的结论预先特化到 `π₁ V` 的形状上。
