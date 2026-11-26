@@ -508,3 +508,4 @@ num	file	title	direction	subdirection	strategy
 493	493_q4_k5_family_infeasible.md	q=4,k=5,L0=[e1;e2] 整族不可行（rank4 有特征值；rank3 两情形全灭）	q1_true	rank_gates	prove
 494	494_q4_L0e1e3_infeasible.md	q=4,k=5,L0=[e1;e3],A=J5 整族空集（(5a) 迫使 rank H=4）	q1_true	rank_gates	prove
 495	495_q5_natural_lift_fails.md	q=5 自然提升下 285 的门不可实现（(5a) 迫使 H[:,3] 冲突）	q1_true	rank_gates	prove
+496	496_eigenvector_obstruction.md	K0 内 A 的特征向量必须落在 ker H（否则 (5b) 失败）；q=5 扫描 0 可行	q1_true	rank_gates	prove
