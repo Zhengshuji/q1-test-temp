@@ -71,3 +71,5 @@
   Lean 核验 `no_common_root`。与 575 的“追加行”问题不同，这是从头设计的 gadget。
 - [581](attempts/581_mixed_row_degree.md)：混合行的次数分析——2×2 子式的 λ 系数只能线性；
   二次项 $r_1r_2-z$ 只能出现在 3×3 子式的 $\lambda^2$ 系数里。下一步 3×3 构造。
+- [582](attempts/582_3x3_construction_conflict.md)：3×3 构造中 $r_1r_2$ 与 $-z$ 两项的冲突分析；
+  下一步用小范围 sympy 枚举找 $C_2=r_1r_2-z$ 的组合。

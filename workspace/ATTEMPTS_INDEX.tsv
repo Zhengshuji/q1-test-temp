@@ -590,3 +590,4 @@ num	file	title	direction	subdirection	strategy
 579	579_alignment_example_fails.md	对齐例子在 λ=0 掉秩失败（b=0 损失一维）	q1_false	feasibility_geometry	prove
 580	580_effective_free_row.md	k=4,q=3 有效自由行例子（可行条件 + Lean）	q1_false	feasibility_geometry	prove
 581	581_mixed_row_degree.md	混合行次数分析：二次项只能在 3×3 子式的 λ² 系数里	q1_false	feasibility_geometry	prove
+582	582_3x3_construction_conflict.md	3×3 构造：r1r2 与 -z 两项的冲突分析	q1_false	feasibility_geometry	plan
