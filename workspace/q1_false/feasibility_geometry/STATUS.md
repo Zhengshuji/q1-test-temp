@@ -97,3 +97,6 @@
   **可行 $\iff r_1r_2=z\wedge r_1^3\ne1$**；Lean `det_H`、sympy 三点验证。这是第一个等式乘法门。
 - [594](attempts/594_product_equality_clean.md)：**干净的乘积等式 gadget**——593 的循环 $Z$ 换成幂零 Jordan，
   附加条件 $r_1^3\ne1$ 消失：**可行 $\iff r_1r_2=z$**；Lean `det_H`、`det_lambdaI_sub_Z`；sympy 三点验证。
+- [596](attempts/596_realizability_correction.md)：**重要更正**——$H_A=ZH$ 在 q1 中不可实现（$H_A=LAN$）；
+  正确形式是右铅笔 $P=H(λI-Z')$，此时 $H$ 可逆 ⇒ $(5b)$ 自动成立，594 的门极性反转、不成立。
+  594/595 已标注“不可实现于 q1”；右铅笔重做为下一步。

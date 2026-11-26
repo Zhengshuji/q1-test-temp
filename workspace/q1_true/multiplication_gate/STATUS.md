@@ -94,3 +94,5 @@
   $u=r_1N,v=r_2N$ 由求解者选择；要强制就循环。剩：双线性配对/锚点归一化/改量词结构。
 - [595](attempts/595_block_conjunction_circuits.md)：**块对角合取 + 算术电路编码**——594 的乘积门可块对角组合，
   同法得线性门（$\ell=0$）；链 $z_2=z_1r_3$ 的精确验证通过；q1_true 路线重新打开（归约未完成）。
+- [596](../q1_false/feasibility_geometry/attempts/596_realizability_correction.md)：**595 的 $H_A=ZH$ 不可实现**，
+  门不成立；q1 对应右铅笔 $P=H(λI-Z')$，需重做。
