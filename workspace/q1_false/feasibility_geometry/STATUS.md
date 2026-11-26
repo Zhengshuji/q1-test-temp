@@ -138,3 +138,5 @@
   与 629 合并：hardness 入口只剩 $\operatorname{row}(W)$ 真子空间。
 - [632](attempts/632_rank_bound_by_W.md)：**猜想**——可行 $\Rightarrow\operatorname{rank}H\le\dim\operatorname{row}(W)$；
   左特征向量特例已证（$\lambda=\lambda_0$ 时 $P=-G$，秩 $\le s$）；一般情形待证。
+- [633](attempts/633_response_to_chatgpt_omega0.md)：回应 ChatGPT——$\omega=0$ 的强结论被 631 推翻
+  （$Z$ 是 $q\times q$，限制映射不是方阵特征值问题）；$\omega>s$ 的数值例子不可行，支持 $\omega\le s$。
