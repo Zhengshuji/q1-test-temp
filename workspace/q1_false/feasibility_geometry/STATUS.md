@@ -164,3 +164,5 @@
   638 的典范 $H$（核 $=K_\infty$）验证上界可达；$\omega^*=1$ 的定向构造未完成。
 - [645](attempts/645_Kinfinity_corrected.md)：更正 $K_\infty$ 计算（$S=e_1$、$Z'=C_3$ 时为 $\operatorname{span}\{e_2\}$，$\omega^*=2$）；
   秩 1 不可能（$G$ 行约束）；秩 2 穷举 0/7536 ⇒ 该实例很可能不可行，“$\operatorname{rank}H_0\le\omega^*$ ⇒ 可行”猜想受挑战。
+- [646](attempts/646_random_search_e1.md)：随机搜索（$H\in\{-3..3\}$，301 个秩 2）——$S=e_1$、$Z'=C_3$ 仍 **0 可行**；
+  支持该实例不可行（$H_0=0$），将反驳 $\operatorname{rank}H_0\le\omega^*$ 猜想；一般证明待做。
