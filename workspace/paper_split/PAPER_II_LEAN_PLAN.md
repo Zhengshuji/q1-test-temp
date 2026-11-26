@@ -301,3 +301,27 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 
 **下一轮**：实域 Prop 3 的 (⇐)——需要先把实 `G`/`b` 复化到 `UC U`（矩阵层面用
 `(Gm.map (algebraMap ℝ ℂ)).mulVecLin`，子空间层面用 `phi` 的像），再用 `graphExt_feasible`。
+
+## 8.12 第 7 轮：ChatGPT 终检与收尾（2026-11-26）
+
+**ChatGPT 终检结论**：三项低成本清理后即可**冻结 Paper II 的 Lean 覆盖**；不再投入
+复域单一 `↔` 打包与实设计 Prop 3。它同时声明：本轮它只核对仓库声明与审计清单，
+**没有独立重跑 `lake build`**（构建证据来自提交记录）。
+
+**三项清理已落地并推送（artifact main `cf58299`）**：
+1. `ClaimsCheck.lean` 补 6 条 `#check`：`tMinC_le_two_ell`、`WR_le_TR`、`tMin_le_tMinC`、
+   `le_tMinC_of_lowerBound`、`UC`、`finrank_UC`；
+2. 清理过时范围说明：`Claims.lean`（实设计 converse 已由 `real_compress` 打通）、
+   `Realification.lean` 文件头（已从"为 real-compression 做准备"改为"实设计桥梁已完成"）；
+3. `docs/PAPER_II_PROOF_MAP.md` 的审计数 `48 declarations` → `106 declarations`。
+
+**最终验证（2026-11-26 19:xx）**：
+- `lake build Q1Paper.PaperII.MainTheorems Q1Paper.PaperII.Read` = **9180 jobs**，0 error；
+- `lake build Q1Paper.PaperI.S00_Interface.MainTheorems` = 9167 jobs（未被我改动破坏）；
+- `ClaimsCheck` 0 error；`Audit.lean` = **106 条声明**，`check_paperI_axioms.py` → 106/0（只允许
+  `propext`、`Classical.choice`、`Quot.sound`），全树无 `sorry`；
+- `check_consistency.py`（144 模块）consistent；四个生成器 `--check` 全部 exit 0。
+
+**冻结后的边界（写进 proof map）**：复域 Prop 3 两方向 + `π₁W = U₀+V₀` 识别已证，单一 `↔` 打包冻结；
+实设计 Prop 3（紧性判据）未形式化（只有 `UC`/`finrank_UC` 的维数桥）；FIND 见证系统、`O(log)` 计数、
+附录实例仍是论文/数值层。
