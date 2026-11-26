@@ -102,3 +102,5 @@
   归约剩下的关键是**可靠性**：任意 $ 满足 $ 是否强制所有门成立（开放）。
 - [605](attempts/605_reliability_counterexample_rank1.md)：**可靠性反例**——$H=uv^{\mathsf T}$（秩 1），
   只要 $v$ 不是 $Z'$ 的左特征向量，$(5b)$ 就成立、绕过所有门；电路编码**不健全**，需重设计。
+- [606](attempts/606_min_rank_trivial_5a.md)：最小秩计算——$H_A=HZ'$（$AN=NZ'$）下 $\min\operatorname{rank}H=1$，
+  $(5a)$ 自动、无下界作用；块对角框架先天不健全，需 $AN\ne NZ'$ 使 $(5a)$ 非平凡。
