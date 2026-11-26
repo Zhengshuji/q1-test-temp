@@ -286,3 +286,18 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 - 下界：`tMin ≤ tMinC`（实设计 ⊆ 全部复可行 W），再用 `le_tMin_of_lowerBound_max`。
 需要的新件：把实线性 `G`/`b` 复化到 `UC U` 上（baseChange of a linear map），约 20–30 行；
 然后 `graphExt_feasible`/`graphExt_piLam` 在 `UC U` 上套用。
+
+## 8.11 第 6 轮进展
+
+**已落地（artifact main `42d8974` + `350a8cd`，106 条审计）**：`Realification.lean` 新增
+- `WR_le_TR`：任意实设计的 `W` 都在 `T` 内（`rowSpace_mul_le`）；
+- **`tMin_le_tMinC`**：复域最小 ≤ 实域最小（实设计是可行复 `W` 的子集）；
+- **`le_tMinC_of_lowerBound`**：Prop 1 的 `qmin-lb` 在实设计上的形式 `a + 1 − s₀ ≤ t_min^ℝ`
+  （由 `le_tMin_of_lowerBound_max` + `tMin_le_tMinC`）。
+
+至此实设计（`DECℂ`）的 Prop 1 三条界齐了：`tMinC_le_two_ell`（上界）、`le_tMinC_of_lowerBound`
+（下界）、`tMinC_le_iff_decC`（最小阶刻画）。Claims 与 proof map 已同步（proof map 的
+"Prop 1 实设计 2ℓ 未形式化" 一行改为 resolved，并指向三条声明）。
+
+**下一轮**：实域 Prop 3 的 (⇐)——需要先把实 `G`/`b` 复化到 `UC U`（矩阵层面用
+`(Gm.map (algebraMap ℝ ℂ)).mulVecLin`，子空间层面用 `phi` 的像），再用 `graphExt_feasible`。
