@@ -88,3 +88,6 @@
 - [589](attempts/589_q3_classification.md)：$q=3$ 分类（**已被 590 推翻**）。
 - [590](attempts/590_counterexample_q3omega2.md)：**反例**——$H=\operatorname{diag}(1,1,0)$、$H_A=ZH$（$Z$ 三阶循环置换），
   $\det P\equiv0$、$\gcd=1$、$\operatorname{rank}P=2$：$q=3,\omega=2$ **可行**；589 的分类被推翻。
+- [591](attempts/591_product_inequality_gadget.md)：**乘积不等式 gadget**——$q=3,k=3$，$H=[[0,0,0],[r_1,1,0],[z,r_2,0]]$、
+  $Z$ 幂零 Jordan、$H_A=ZH$；**可行 $\iff r_1r_2\ne z$**（第一个编码自由变量乘法的 gadget，形式为不等式）；
+  Lean 核验 `det_P_zero`、`minor_zero`。
