@@ -500,3 +500,4 @@ num	file	title	direction	subdirection	strategy
 96	96_b31_certificate.md	中间层可行性的真正形式：B.31（必要条件）+ 显式证书	q1_false	feasibility_geometry	experiment
 97	97_narrow_intermediate.md	最窄中间层 $r_1=p+2$（$\rho=2$）：$\delta=1$ 层全可行、阶差 $\le2$	q1_false	feasibility_geometry	experiment
 98	98_two_stage.md	落实专家 §5.3/§5.4 与 §8.2：两阶段流程（可靠、省 44%）+ Δ 剖面与阶差	q1_false	feasibility_geometry	audit
+488	488_arm_interface_rowcount_nogo.md	行包含接口 X=[L;L_fix] 的 no-go：q1 不约束 rank L	q1_true	arm_reduction	prove

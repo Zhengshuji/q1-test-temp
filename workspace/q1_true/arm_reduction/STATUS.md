@@ -12,14 +12,7 @@
 ## 当前里程碑（2026-11-27）
 
 按 ChatGPT 评估只做**短程检验**：候选接口 $X=[L;L_{\rm fix}]$ 的行包含。
+**结果：失败**（[488](attempts/488_arm_interface_rowcount_nogo.md)）——$\operatorname{rank}X=\operatorname{rank}L$，
+q1 不约束 $\operatorname{rank}L$（$L=I_n$ 反例）；接口 no-go 已写。
 
-1. 形式化接口（$L_{\rm fix}$ 与 $L_0$ 的关系、$q$ 与 $m$ 的对应）；
-2. 检验 q1 条件能否推出 $\operatorname{rank}X\le3$（失败判据：系统性反例）；
-3. 若前两步通过，做双向翻译定理。
-
-**若第 2 步失败**：写“该接口的 no-go”陈述（见 PLAN 末尾），不再泛化乘法门。
-
-## 下一步
-
-最小实例：$m=4$、$\operatorname{rank}X\le3$，看 q1 的哪条条件能充当“第 4 行落在前三行张成里”；
-用精确算术验证候选构造，记录失败在哪一条。
+剩余唯一未排除的方向：把秩约束编码进 $(5b)$ 谱条件的**新机制**。若没有新想法，本子方向停在此处。

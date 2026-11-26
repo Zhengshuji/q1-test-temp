@@ -44,7 +44,14 @@ $\langle A_\ell,X\rangle=b_\ell$ 与 $\operatorname{rank}X\le3$，判定是否�
 
 （这是对该接口的 no-go，不是对所有 ARM(3)→q1 归约的否定。）
 
-## 下一步（第 1 步）
+## 执行结果（2026-11-27）
+
+第 1 步已做，**接口失败**：[488](attempts/488_arm_interface_rowcount_nogo.md) 证明
+$\operatorname{rank}[L;L_0]=\operatorname{rank}L$，而 q1 不约束 $\operatorname{rank}L$
+（$L=I_n$ 是可行反例），所以 $X=[L;L_{\rm fix}]$ 不能承载 $\operatorname{rank}X\le3$。
+按计划停止该接口；剩余唯一未排除的方向是“把秩约束编码进 $(5b)$ 谱条件的**新机制**”。
+
+## 下一步（第 1 步，已执行）
 
 1. 写清 $X=[L;L_{\rm fix}]$ 的精确定义（$L_{\rm fix}$ 与 $L_0$ 的关系、$q$ 与 $m$ 的对应）；
 2. 先做最小实例：$m=4$、$\operatorname{rank}X\le3$，看 q1 的哪些条件能充当“第 4 行落在前三行张成里”；
