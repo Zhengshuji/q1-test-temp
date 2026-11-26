@@ -126,3 +126,5 @@
   按判据**停止组合路线**，转向全局多项式约束归约。
 - [617](../../q1_false/feasibility_geometry/attempts/617_evidence_polynomial.md)：结构证据汇总（M2）——多门组合路线停止；
   q1_true 仅剩“全局多项式编码”值得一试。
+- [628](attempts/628_free_satisfiable_audit.md)：**M2 审计**——598/601/613 全是“自由可满足型”（自由行可取任意 $H$，
+  门条件有解 ⇒ 求解者可满足），不能承载 hardness；q1_true 自由行 gadget 路线关闭；仅数据层（530）是数据分离型。

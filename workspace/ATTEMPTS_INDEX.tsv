@@ -633,3 +633,4 @@ num	file	title	direction	subdirection	strategy
 624	624_rank_potential.md	秩势 Φ：598/613 参数族仅 3 状态（猜想多项式状态界）	q1_false	feasibility_geometry	experiment
 625	625_rank_potential_more.md	秩势 Φ 枚举（续）：557 两状态、616 三状态	q1_false	feasibility_geometry	experiment
 626	626_state_count_refuted.md	状态数猜想被推翻（两块 598 有 6 状态）；判定只需按 ω	q1_false	feasibility_geometry	experiment
+628	628_free_satisfiable_audit.md	M2 审计：自由行 gadget 全为自由可满足型，q1_true 路线关闭	q1_true	multiplication_gate	prove
