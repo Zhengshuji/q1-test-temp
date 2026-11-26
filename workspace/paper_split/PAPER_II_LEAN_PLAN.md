@@ -266,3 +266,23 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 
 **已向 ChatGPT 提问**（2026-11-26 晚）：打包是否值得继续、哪种实现最省力、下一步补哪块覆盖最值。
 下一轮先读回复再动手。
+
+## 8.10 第 5 轮进展（按 ChatGPT 的决定转向）
+
+**ChatGPT 的裁定**：复域 iff 打包**不值得**继续（"主要增加接口便利性，不增加实质覆盖"）；
+若要打包，用谓词 `IsTightExtension V` 且 `G,b` 定义在 `π₁V` 上，**不要把 transport 放进主定理**。
+优先级：①实↔复设计等价桥梁；②实域 Prop 3；③FIND 见证系统；④复域 iff 打包。
+
+**已落地（artifact main `9ad5e07`，103 条审计）**：
+- proof map 冻结复域打包（写明原因与将来做法），并新增「实域 Prop 3 未形式化」一行；
+- `Realification.lean` 新增 `UC`（实子空间 `U ≤ (Fin k → ℝ)` 的 ℂ-span）与
+  **`finrank_UC`：`finrank ℂ (UC U) = finrank ℝ U`**（把 `U` 写成矩阵行空间 +
+  `rowSpace_map_complex` + `rank_map_ofReal_any`）。
+
+**实域 Prop 3 的路线（已想清，待实现）**：设 `U = U₀+V₀` 为实子空间、`b ∈ U` 实、`G : U → U` 实，
+满足 `W(G,b) ⊆ T` 与复域 pencil 秩条件。则
+- 上界：`W(G,b)` 是实子空间，`claim4_converse`（K=ℝ）给出实设计 `R` 使 `rowSpace = W(G,b)`，
+  于是 `t_min^ℝ ≤ dim W(G,b) − s₀ = a+1−s₀`；
+- 下界：`tMin ≤ tMinC`（实设计 ⊆ 全部复可行 W），再用 `le_tMin_of_lowerBound_max`。
+需要的新件：把实线性 `G`/`b` 复化到 `UC U` 上（baseChange of a linear map），约 20–30 行；
+然后 `graphExt_feasible`/`graphExt_piLam` 在 `UC U` 上套用。
