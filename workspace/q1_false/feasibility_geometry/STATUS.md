@@ -49,3 +49,5 @@
   下一步从 530 出发加“落在 $\operatorname{row}H_0$ 内”的自由行做定向构造。
 - [570](attempts/570_trivial_extension.md)：530 加 $r\in\ker N$ 得“非平凡且可行”的 q=4 实例，但为平凡扩张
   （额外行在 $H,H_A$ 中为零）；真正的问题是“有效自由行”（$rN\ne0$ 且不破坏 $(5b)$）。
+- [571](attempts/571_only_duplicate_rows_feasible.md)：530 加自由行的 27 组枚举——仅 3 组可行，全部是重复行
+  （$rN=(0,0,\pm1)$ 或 $0$）；猜想：可行自由行只能是已有行的重复（谱不可见）。
