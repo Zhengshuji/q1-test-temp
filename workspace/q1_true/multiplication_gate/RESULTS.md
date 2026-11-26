@@ -9,3 +9,4 @@
 | 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | M2 | `attempts/288_lift_rank_bound.md` |
 
 **没有**：sound 的乘法门，因此没有归约。
+| **sound 乘法 gadget**：$q=3,n=5$，$(5a)$ 恒成立、$(5b)\iff z=xy$，可行 $\iff z=xy$ | **[已证-纸面]** + **[精确验证]** | `attempts/520_sound_multiplication_gadget.md` |

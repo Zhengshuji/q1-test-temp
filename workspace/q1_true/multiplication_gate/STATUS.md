@@ -39,3 +39,6 @@
   $H_0=[[z,x,0],[y,1,0],[0,0,1]]$（$\det=z-xy$），$H_{A,0}$ 取 $h_2,h_3$ 的组合；
   $(5a)$ 恒成立、门上 $\gcd=1$、$z\ne xy$ 时 $\omega=3$ 由 518 障碍失败 ⇒ 可行 $\iff z=xy$。
   落地受 $n=5$ 的 $E$ 秩 1 限制；下一步在 4 参数 $A_{00}$ 族里让 $(5b)$ 成立。
+- [520](attempts/520_sound_multiplication_gadget.md)：**首个 sound 乘法 gadget**——$n=5,q=3$，$(5a)$ 恒成立、
+  $(5b)\iff z=xy$，故 q1 可行 $\iff z=xy$（原始矩阵四点核验；门内符号 gcd=1）。
+  下一步：与 296/303C 组合（wiring）并检查归约。
