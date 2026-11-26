@@ -45,5 +45,6 @@ minors = [m for m in minors if sp.expand(m) != 0]
 g = sp.gcd_list(minors)
 print('minors:', [sp.factor(m) for m in minors])
 print('gcd =', sp.factor(g))
-assert sp.degree(sp.expand(g), lam) == 0
-print('(5b) on gate: gcd constant  OK')
+Q = lam**2 - lam * y + y
+assert sp.expand(g + x * Q) == 0 or sp.expand(g - x * Q) == 0
+print('(5b) on gate: gcd = +/- x*Q  (expected failure)  OK')
