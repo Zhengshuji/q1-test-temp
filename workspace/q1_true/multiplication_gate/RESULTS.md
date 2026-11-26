@@ -12,3 +12,4 @@
 | **（单向）sound 乘法 gadget**：$q=3,n=5$，$(5a)$ 恒成立、$(5b)$ 门上 $\iff x\ne-1/2$，故可行 $\Rightarrow z=xy$；坏超平面 $x=-1/2$（526 修正） | **[已证-纸面]** + **[Lean]** + **[精确验证]** | `attempts/520_sound_multiplication_gadget.md`、`526_lean_correction.md` |
 | 块对角组合：两个 520 gadget 的合取 sound；变量共享不破坏 | **[已证-纸面]** + **[精确验证]** | `attempts/521_block_composition.md` |
 | **无坏集 sound 乘法 gadget（p=2 落地）**：$n=7,q=3$，可行 $\iff z=xy$（含 $x=-1/2$）；Lean 核验 gcd 核心 | **[已证-纸面]** + **[Lean]** + **[精确验证]** | `attempts/530_p2_realization.md` |
+| 两个 530 gadget 的块对角合取：sound 且无坏集继承（$p=4,q=6$） | **[已证-纸面]** + **[Lean]** + **[精确验证]** | `attempts/531_block_530.md` |

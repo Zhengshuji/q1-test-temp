@@ -7,13 +7,13 @@
 ## 压缩 gadget（无坏集）
 
 $$H_0=\begin{bmatrix}z&x&0\\y&1&0\\0&0&1\end{bmatrix},\qquad
-H_{A,0}=\begin{bmatrix}-2h_2-2h_3\\-2h_3\\0\end{bmatrix},$$
-$h_2=(y,1,0)$、$h_3=(0,0,1)$。
+H_{A,0}=\begin{bmatrix}-2h_2+2h_3\\-2h_3\\0\end{bmatrix},$$
+$h_2=(y,1,0)$、$h_3=(0,0,1)$。（530 落地的版本用 $+2h_3$；$d_{12}$ 相应为 $2(\lambda(x+1)+2)$。）
 
 - $z=xy$ 时 $h_1=xh_2$，$H_{A,0}$ 的行都在 $\operatorname{span}\{h_2,h_3\}$ ⇒ $(5a)$ 成立；
 - $z\ne xy$ 时 $\det H_0\ne0$ ⇒ $(5a)$ 自动成立；
 - 门上三个 $2\times2$ 子式（在 $(h_2,h_3)$ 坐标里）：
-  $$d_{12}=2\big(\lambda(x-1)+2\big),\qquad d_{13}=\lambda(\lambda x+2),\qquad d_{23}=\lambda^2 .$$
+  $$d_{12}=2\big(\lambda(x+1)+2\big),\qquad d_{13}=\lambda(\lambda x+2),\qquad d_{23}=\lambda^2 .$$
   $\gcd=1$：$d_{23}=0\Rightarrow\lambda=0$，而 $d_{12}(0)=4\ne0$。**对所有 $x$ 成立，无坏集**。
 
 核验：$\gcd=1$、$\operatorname{rank}H_{A,0}=2$（sympy，符号 $x,y$）。
@@ -43,6 +43,7 @@ $p=1$ 时只有一行 $E$ 自由，$H_{A,0}=H_0A_{00}+u\,a$（秩 1 更新）。
 | `gcd_one` | 不存在公共根（等价形式） |
 
 这机器验证了“无坏集”的核心：$d_{23}$ 的唯一根 $\lambda=0$ 不是 $d_{12}$ 的根。
+（530 落地版用 $+2h_3$，对应 $d_{12}=2(\lambda(x+1)+2)$，由 [531_lean_gadget530.lean](531_lean_gadget530.lean) 核验。）
 
 ## 下一步
 

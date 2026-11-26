@@ -60,3 +60,5 @@
 - [530](attempts/530_p2_realization.md)：**无坏集 sound gadget 落地**（$p=2$、$n=7$、$q=3$）——
   可行 $\iff z=xy$ 对所有 $x,y,z$（含 $x=-1/2$）。原始矩阵 5 点核验；Lean 核验 gcd 核心（529）。
   下一步：块对角组合（521）+ 变量共享。
+- [531](attempts/531_block_530.md)：两个 530 gadget 的块对角合取（$p=4,q=6$）——可行 $\iff$ 两条乘法都成立；
+  $x=-1/2$ 仍可行（无坏集继承）。Lean 核验 530 实际常系数版（`no_common_root` 等 5 条）。
