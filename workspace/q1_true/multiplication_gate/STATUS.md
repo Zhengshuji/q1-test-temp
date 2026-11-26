@@ -42,3 +42,5 @@
 - [520](attempts/520_sound_multiplication_gadget.md)：**首个 sound 乘法 gadget**——$n=5,q=3$，$(5a)$ 恒成立、
   $(5b)\iff z=xy$，故 q1 可行 $\iff z=xy$（原始矩阵四点核验；门内符号 gcd=1）。
   下一步：与 296/303C 组合（wiring）并检查归约。
+- [521](attempts/521_block_composition.md)：块对角组合 sound——整体可行 $\iff$ 两条乘法都成立；
+  变量共享（同一符号出现在多个块）不破坏证明，wiring/equality 自动。下一步：串成算术电路。
