@@ -628,3 +628,4 @@ num	file	title	direction	subdirection	strategy
 618	618_rank_stratum_algorithm.md	q1_false 秩层算法骨架（M2 计划）	q1_false	feasibility_geometry	plan
 619	619_stratum_check_598.md	598 检验 618：可行点在低维秩层，须逐层判定	q1_false	feasibility_geometry	prove
 620	620_stratum_checker.md	秩层判定器（脚本）与 598/613 输出	q1_false	feasibility_geometry	experiment
+621	621_stratum_specialization.md	层内特化：598 可行、613 附加条件定位（需递归分层）	q1_false	feasibility_geometry	experiment
