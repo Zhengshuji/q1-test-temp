@@ -554,3 +554,4 @@ num	file	title	direction	subdirection	strategy
 542	542_nonlinear_lifting_kernel.md	非线性提升：核向量=自由行叉积，$(5a)$ 给三次方程	q1_true	multiplication_gate	prove
 543	543_cross_kernel_lean.md	叉积核向量的 Lean 核验（三重积恒等式）	q1_true	multiplication_gate	prove
 544	544_stage_summary.md	阶段总结：sound gadget/电路/未知量编码三重障碍	q1_true	multiplication_gate	plan
+546	546_projective_reduction.md	射影化归约：可行集是锥，目标改为齐次 zw=xy	q1_true	multiplication_gate	plan
