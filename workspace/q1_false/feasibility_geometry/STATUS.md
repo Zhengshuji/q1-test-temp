@@ -162,3 +162,5 @@
   给出有限行列式条件（A/B/638 验证）；复杂度开放。
 - [644](attempts/644_reachability_conjecture.md)：猜想——可行 $\iff\operatorname{rank}H_0\le k-\dim K_\infty$；
   638 的典范 $H$（核 $=K_\infty$）验证上界可达；$\omega^*=1$ 的定向构造未完成。
+- [645](attempts/645_Kinfinity_corrected.md)：更正 $K_\infty$ 计算（$S=e_1$、$Z'=C_3$ 时为 $\operatorname{span}\{e_2\}$，$\omega^*=2$）；
+  秩 1 不可能（$G$ 行约束）；秩 2 穷举 0/7536 ⇒ 该实例很可能不可行，“$\operatorname{rank}H_0\le\omega^*$ ⇒ 可行”猜想受挑战。
