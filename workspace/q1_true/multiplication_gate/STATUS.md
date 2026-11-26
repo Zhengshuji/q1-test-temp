@@ -48,3 +48,5 @@
   不是变量编码器——q1 的唯一量词是 $\exists L$，而 520 的 $q=r_0$ 没有自由行。归约需要未知量进入 $R$。
 - [523](attempts/523_naive_injection_fails.md)：naive 变量注入（$rN=(x,y,z)$）不破坏 $(5a)$，但让 $\ker H=0$、
   门消失；$(5b)$ 要么恒失败、要么循环。下一步：混合行 / 核依赖 $R$ / 非零锚。
+- [524](attempts/524_unknown_encoding_constraints.md)：**结构约束**——$(5a)$ 对 $R$ 线性，二次关系只能来自 $(5b)$ 的 gcd；
+  最小 setup：$n=3,k=2,q=3$（两固定行 + 一自由行）。下一步在该族做符号搜索。

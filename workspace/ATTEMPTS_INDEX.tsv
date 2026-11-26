@@ -535,3 +535,4 @@ num	file	title	direction	subdirection	strategy
 521	521_block_composition.md	块对角组合 sound：合取 + 变量共享自动（wiring 不需要额外 gadget）	q1_true	multiplication_gate	prove
 522	522_chain_and_scope.md	链式检查器成立；检查器 vs 变量编码器的关键区分（归约需要未知量在 R）	q1_true	multiplication_gate	prove
 523	523_naive_injection_fails.md	naive 变量注入失败：ker H=0，门消失	q1_true	multiplication_gate	prove
+524	524_unknown_encoding_constraints.md	未知量编码的结构约束：(5a) 对 R 线性，非线性只能来自 (5b)	q1_true	multiplication_gate	plan
