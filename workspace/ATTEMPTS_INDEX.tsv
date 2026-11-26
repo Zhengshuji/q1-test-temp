@@ -641,3 +641,4 @@ num	file	title	direction	subdirection	strategy
 633	633_response_to_chatgpt_omega0.md	回应 ChatGPT：ω=0 强结论不成立；ω≤s 有支持	q1_false	feasibility_geometry	prove
 634	634_exhaustive_omega_s.md	穷举：ω=2>s=1 无可行解（0/7536），支持 ω≤s	q1_false	feasibility_geometry	experiment
 635	635_proof_attempt_omega_s.md	证明尝试：单式行列式论证不适用；障碍定位（未闭合）	q1_false	feasibility_geometry	prove
+636	636_counterexample_failed.md	反例尝试失败：G=0 时回到 629（ω=0），λ=0 掉秩	q1_false	feasibility_geometry	prove

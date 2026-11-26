@@ -144,3 +144,5 @@
   **0 个可行**，支持 $\omega\le s$；早先 3 个“反例”因漏掉复特征根被 gcd 排除。
 - [635](attempts/635_proof_attempt_omega_s.md)：$\omega\le s$ 的证明尝试——单式行列式论证不适用（限制映射非方阵）；
   真正的障碍是 $ZV\subseteq V+\operatorname{im}G$（$\dim\le\omega+s$）与特征向量存在性的连接，未闭合。
+- [636](attempts/636_counterexample_failed.md)：反例尝试失败——$G=0$ 时回到 629（$\omega=0$），
+  $\lambda=0$ 处掉秩；$(5b)$ 用的是 $Z'$（数据）不是自由 $Z$；$\omega\le s$ 猜想仍成立。
