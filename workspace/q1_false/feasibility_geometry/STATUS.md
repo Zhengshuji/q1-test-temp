@@ -175,3 +175,5 @@
   $\omega\le k-\dim T_\infty$；统一 629/631/638/648/650；充分性为猜想。
 - [652](attempts/652_lifting_lemma.md)：**提升引理**（已证）——$H_0|_T=0$、$\operatorname{rank}H_0\le d$、$q\ge d$
   ⇒ 存在含 $H_0$、秩 $d$、在 $T$ 上为零的扩展；充分性归约为“$Z$ 构造引理”（开放）。
+- [653](attempts/653_Z_construction_reduced.md)：$Z$ 构造引理拆成两条——逐行可解性 $UZ'\subseteq U+S$（已证等价）、
+  特征向量避让（开条件，开放）；猜想 $T_\infty$ 保证第一条自动。
