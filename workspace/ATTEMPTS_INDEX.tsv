@@ -537,3 +537,4 @@ num	file	title	direction	subdirection	strategy
 523	523_naive_injection_fails.md	naive 变量注入失败：ker H=0，门消失	q1_true	multiplication_gate	prove
 524	524_unknown_encoding_constraints.md	未知量编码的结构约束：(5a) 对 R 线性，非线性只能来自 (5b)	q1_true	multiplication_gate	plan
 525	525_n3k2_too_permissive.md	n=3,k=2,q=3 族太宽松（438/486 可行），无门	q1_true	multiplication_gate	experiment
+526	526_lean_correction.md	Lean 核验 520 代数核心；发现坏超平面 x=-1/2（Res=64(2x+1)^2）	q1_true	multiplication_gate	prove

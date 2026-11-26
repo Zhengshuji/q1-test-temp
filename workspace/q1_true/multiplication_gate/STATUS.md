@@ -39,9 +39,11 @@
   $H_0=[[z,x,0],[y,1,0],[0,0,1]]$（$\det=z-xy$），$H_{A,0}$ 取 $h_2,h_3$ 的组合；
   $(5a)$ 恒成立、门上 $\gcd=1$、$z\ne xy$ 时 $\omega=3$ 由 518 障碍失败 ⇒ 可行 $\iff z=xy$。
   落地受 $n=5$ 的 $E$ 秩 1 限制；下一步在 4 参数 $A_{00}$ 族里让 $(5b)$ 成立。
-- [520](attempts/520_sound_multiplication_gadget.md)：**首个 sound 乘法 gadget**——$n=5,q=3$，$(5a)$ 恒成立、
-  $(5b)\iff z=xy$，故 q1 可行 $\iff z=xy$（原始矩阵四点核验；门内符号 gcd=1）。
-  下一步：与 296/303C 组合（wiring）并检查归约。
+- [520](attempts/520_sound_multiplication_gadget.md)：**（单向）sound 乘法 gadget**——$n=5,q=3$，$(5a)$ 恒成立、
+  $(5b)$ 门上 $\iff x\ne-1/2$，故可行 $\Rightarrow z=xy$。
+- [526](attempts/526_lean_correction.md)：**Lean 核验 + 修正**——`det_D1/det_D2/M2_sub/common_root` 编译通过；
+  $\operatorname{Res}(M_1,M_2)=64(2x+1)^2$，坏超平面 $x=-1/2$ 上完备性失败（反例 $(-1/2,2,-1)$）。
+  归约须避开坏超平面；在找到之前 520/521/522 只标“单向 sound”。
 - [521](attempts/521_block_composition.md)：块对角组合 sound——整体可行 $\iff$ 两条乘法都成立；
   变量共享（同一符号出现在多个块）不破坏证明，wiring/equality 自动。下一步：串成算术电路。
 - [522](attempts/522_chain_and_scope.md)：链式检查器成立（$x_2:=z_1$）；但 520/521 是**实例检查器**，

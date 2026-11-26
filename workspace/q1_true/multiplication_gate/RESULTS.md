@@ -9,5 +9,5 @@
 | 提升判据 $(H_i,H_{A,i})\in\operatorname{row}[N\ AN]$ | M2 | `attempts/288_lift_rank_bound.md` |
 
 **没有**：sound 的乘法门，因此没有归约。
-| **sound 乘法 gadget**：$q=3,n=5$，$(5a)$ 恒成立、$(5b)\iff z=xy$，可行 $\iff z=xy$ | **[已证-纸面]** + **[精确验证]** | `attempts/520_sound_multiplication_gadget.md` |
+| **（单向）sound 乘法 gadget**：$q=3,n=5$，$(5a)$ 恒成立、$(5b)$ 门上 $\iff x\ne-1/2$，故可行 $\Rightarrow z=xy$；坏超平面 $x=-1/2$（526 修正） | **[已证-纸面]** + **[Lean]** + **[精确验证]** | `attempts/520_sound_multiplication_gadget.md`、`526_lean_correction.md` |
 | 块对角组合：两个 520 gadget 的合取 sound；变量共享不破坏 | **[已证-纸面]** + **[精确验证]** | `attempts/521_block_composition.md` |

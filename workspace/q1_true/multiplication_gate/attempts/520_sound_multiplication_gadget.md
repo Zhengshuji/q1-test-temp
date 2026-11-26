@@ -1,9 +1,9 @@
-# 520 首个 sound 乘法 gadget：$q=3$、$n=5$，可行 $\iff z=xy$
+# 520 首个 sound 乘法 gadget（单向）：$q=3$、$n=5$，可行 $\Rightarrow z=xy$
 
-> 2026-11-27。在 519 的压缩门上完成落地：找到显式 $n=5$、$p=1$、$q=3$ 的观测器数据，使得
-> $$\boxed{(5a)\ \text{恒成立},\qquad (5b)\iff z=xy,}$$
-> 因而 **q1 可行 $\iff z=xy$**。这是本路线第一个 sound（双向）的乘法 gadget。
-> 状态：**[已证-纸面]** + **[精确验证]**。
+> 2026-11-27。在 519 的压缩门上完成落地：找到显式 $n=5$、$p=1$、$q=3$ 的观测器数据。
+> **修正（见 [526](526_lean_correction.md)）**：$(5a)$ 恒成立、$(5b)$ 在门上成立当且仅当 $2x+1\ne0$，
+> 因此 **可行 $\iff z=xy$ 且 $x\ne-1/2$**——单向 sound，坏超平面 $x=-1/2$ 上完备性失败。
+> 状态：**[已证-纸面]** + **[Lean]**（代数核心）+ **[精确验证]**。
 
 ## 数据
 
@@ -40,9 +40,12 @@ H_{A,0}=\begin{bmatrix}-2(x+1)y&-2(x+1)&2\\2y&2&-4\\4y&4&-2\end{bmatrix}.$$
 $$P(\lambda)=(\lambda I_3-Z)H_0,\qquad \operatorname{rank}P(\lambda)=\operatorname{rank}(\lambda I_3-Z).$$
 $\det(\lambda I_3-Z)$ 是首一三次多项式，在 $\mathbb C$ 上有根，故某个 $\lambda$ 处 $\operatorname{rank}P<3$，$(5b)$ 失败。
 
-**$z=xy$**：$\omega=2$，精确计算 $\lambda H_0-H_{A,0}$ 的全部 $2\times2$ 子式的 gcd：
-$$\gcd=1\qquad(\text{符号 }x,y;\ \text{含 }x=0\text{ 的特化}).$$
-故 $\operatorname{rank}P(\lambda)=2$ 对一切 $\lambda$，$(5b)$ 成立。$\square$
+**$z=xy$**：$\omega=2$，精确计算 $\lambda H_0-H_{A,0}$ 的全部 $2\times2$ 子式：
+$$M_1=\lambda^2+12,\quad M_2=x\lambda^2+4x\lambda+2\lambda+4x-4,\quad M_3=M_2\cdot(\text{其它因子}),$$
+$$\operatorname{Res}_\lambda(M_1,M_2)=64(2x+1)^2 .$$
+故 $\gcd=1\iff 2x+1\ne0$；(5b) 在门上成立 $\iff x\ne-1/2$。在 $x=-1/2$、$\lambda=\pm2\sqrt3 i$ 处
+$M_1=M_2=0$，$(5b)$ 失败。（[526](526_lean_correction.md) 的 Lean 文件核验了
+$M_2-xM_1=2(2x+1)(\lambda-2)$，并给出该退化点。）$\square$
 
 ## 原始矩阵核验（$n=5$）
 
@@ -59,7 +62,8 @@ $$\gcd=1\qquad(\text{符号 }x,y;\ \text{含 }x=0\text{ 的特化}).$$
 
 ## 意义
 
-- **第一个 sound 乘法 gadget**：$(5a)$ 恒成立、$(5b)$ 精确等价于 $z=xy$，且是真实观测器数据（$E\ne0$）；
+- **第一个（单向）sound 乘法 gadget**：$(5a)$ 恒成立、$(5b)$ 在门上等价于 $x\ne-1/2$；
+  即“可行 $\Rightarrow z=xy$”，坏超平面 $x=-1/2$ 上完备性失败（见 [526](526_lean_correction.md)）；
 - 关键是把门放进 $(5b)$（$\omega=2<q=3$），而不是 $(5a)$——518 的 $\omega=q$ 障碍被绕开；
 - 变量 $x,y,z$ 是 $A$ 与 $L_0$ 的条目（输入控制），不存在 $R=0$ 置零问题（$q=r_0$）。
 
@@ -72,5 +76,5 @@ $$\gcd=1\qquad(\text{符号 }x,y;\ \text{含 }x=0\text{ 的特化}).$$
 ## 状态
 
 - $(5a)$ 恒成立：**[已证-纸面]**；
-- $(5b)\iff z=xy$：**[已证-纸面]**（门外：特征值；门内：符号 gcd=1）+ **[精确验证]**（原始矩阵四点）；
-- 组合/归约：**[未做]**。
+- $(5b)$ 门上 $\iff x\ne-1/2$：**[已证-纸面]**（resultant $64(2x+1)^2$）+ **[Lean]**（$M_2-xM_1$ 恒等式）+ **[精确验证]**（反例 $(-1/2,2,-1)$）；
+- 双向等价/归约：**[未完成]**（须避开坏超平面）。
