@@ -506,3 +506,4 @@ num	file	title	direction	subdirection	strategy
 491	491_k5_probe.md	k=5 随机探针：采样到不了秩退化轨迹（3/400，0 个 (5a)）	q1_true	rank_gates	experiment
 492	492_k5_span_subfamily.md	k=5 子族 r2∈span(e1,e2,r1) 恒不可行（(5a) 迫使 r14=r15=0）	q1_true	rank_gates	prove
 493	493_q4_k5_family_infeasible.md	q=4,k=5,L0=[e1;e2] 整族不可行（rank4 有特征值；rank3 两情形全灭）	q1_true	rank_gates	prove
+494	494_q4_L0e1e3_infeasible.md	q=4,k=5,L0=[e1;e3],A=J5 整族空集（(5a) 迫使 rank H=4）	q1_true	rank_gates	prove
