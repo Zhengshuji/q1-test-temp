@@ -562,3 +562,4 @@ num	file	title	direction	subdirection	strategy
 551	551_enumeration_always_infeasible.md	n=4,k=2,m=1 枚举：该族恒不可行	q1_false	feasibility_geometry	experiment
 552	552_n5k3_always_infeasible.md	n=5,k=3,m=1 枚举：恒不可行（gcd=3 次，不依赖 r）	q1_false	feasibility_geometry	experiment
 553	553_rank_defect_counting.md	满秩 H0 的根补偿计数：一般 m>=k 才可能	q1_false	feasibility_geometry	prove
+554	554_feasibility_independent_of_R.md	k=2,m=2 枚举：可行性不随 R 变化（猜想）	q1_false	feasibility_geometry	experiment
