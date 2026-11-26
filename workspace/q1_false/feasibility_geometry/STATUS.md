@@ -41,3 +41,5 @@
   在 $\mathbb C$ 上可判定；复杂度未定。560/562/557 都是特例。
 - [566](attempts/566_irreducible_branches_557.md)：557 的 $(5a)$ 分支分解——$\{r_3\ne0\}$（开）+ $\{r_1=r_3=0\}$（线性）；
   两分支都被跳变簇覆盖（可行集空）。分支可线性参数化，符合 ChatGPT 的判据。
+- [567](attempts/567_nontrivial_branch_obstacle.md)：$H=[e_1;e_2;r]$ 下 $(5a)$ 非平凡（$r_3=0$）迫使第三列为零，
+  于是 $\lambda=b$ 处 $(5b)$ 必失败；需换 $L_0$ 秩亏的形状。
