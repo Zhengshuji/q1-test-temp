@@ -59,3 +59,5 @@
   530 的退化情形（$h_1=xh_2$、$a_3=0$）由 573 的精确点支持但未证。
 - [575](attempts/575_530_degenerate_complete.md)：530 退化情形的完整证明——扩展行必冗余
   （$rN=\beta h_2+\gamma h_3$、$rAN\in\operatorname{span}\{a_2\}$）。冗余行定理完整，530 不可扩展。
+- [576](attempts/576_lean_coeff_compare.md)：575 系数比较的 **Lean 核验**（`coeff_compare`，退出码 0）；
+  575 的 $p_1$ 表示式已更正。

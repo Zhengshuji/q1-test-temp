@@ -12,8 +12,8 @@ $\det[p_1;p_2;p_3]\equiv0$，且对 $\lambda\ne0$，$\operatorname{row}P_0=\oper
 
 ## 依赖关系
 
-$$p_1=-p_2-\Big(\frac{2(x+1)}{\lambda}+\frac{4}{\lambda^2}\Big)p_3'$$
-（按 $p_3=(0,0,\lambda)$ 归一化；系数在 $\lambda=0$ 有极点——这正是退化的来源）。
+$$p_1=\Big(x+\frac{2}{\lambda}\Big)p_2+\Big(-\frac{2+2x}{\lambda}-\frac{4}{\lambda^2}\Big)p_3,$$
+系数在 $\lambda=0$ 有极点——这正是退化的来源。（乘以 $\lambda^2$ 可得多项式恒等式。）
 
 ## 扩展行
 
