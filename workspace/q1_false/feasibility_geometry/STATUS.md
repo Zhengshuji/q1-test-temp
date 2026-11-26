@@ -13,3 +13,5 @@
   需要换 $L_0/A$ 构造非退化例子再判断结构定理。
 - [551](attempts/551_enumeration_always_infeasible.md)：$n=4,k=2,m=1$、$L_0=[e_1;e_2]$ 的 25 组枚举——
   gcd 恒非常数（只依赖 $A$ 的列）⇒ 该族恒不可行。小 $k$ 族多为退化。下一步 $k=3$。
+- [552](attempts/552_n5k3_always_infeasible.md)：$n=5,k=3,m=1$、$L_0=I_3$ 的 64 组枚举——
+  gcd 恒为 3 次且不依赖 $r$ ⇒ 恒不可行。下一步 $m=2$ 或 $L_0$ 秩亏。
