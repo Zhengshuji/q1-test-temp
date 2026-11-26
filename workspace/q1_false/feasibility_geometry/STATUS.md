@@ -171,3 +171,5 @@
   统一 629/557/598/601/638；充分性为 M2 猜想。
 - [650](attempts/650_sufficiency_counterexample.md)：**反例**——648 数据上取 $H_0=e_1^{\mathsf T}$（满足 649 条件）但实例不可行；
   649 的充分性被推翻；机制：$G$ 在 $S^\perp$ 列上零化 + $Z'$ 循环作用逼 $He_2=He_1=0$。
+- [651](attempts/651_Tinfinity_theorem.md)：**定理**——$T_\infty$（$K_\infty$ 沿 $S^\perp$ 内 $Z'$ 前向传播的闭包）满足 $H|_{T_\infty}=0$，
+  $\omega\le k-\dim T_\infty$；统一 629/631/638/648/650；充分性为猜想。

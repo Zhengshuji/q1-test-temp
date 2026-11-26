@@ -655,3 +655,4 @@ num	file	title	direction	subdirection	strategy
 649	649_necessary_conditions_H0.md	推论：可行 ⇒ H0 在 K∞ 上为零且 rank H0≤d	q1_false	feasibility_geometry	prove
 648	648_e1_instance_infeasible_proof.md	严格证明：e1 实例秩1/2 不可能；ω=0 可行（r0=0）	q1_false	feasibility_geometry	prove
 650	650_sufficiency_counterexample.md	反例：649 必要条件不充分（H0=e1^T 实例不可行）	q1_false	feasibility_geometry	prove
+651	651_Tinfinity_theorem.md	定理：T∞ 零化与秩界（比 K∞ 更强）	q1_false	feasibility_geometry	prove
