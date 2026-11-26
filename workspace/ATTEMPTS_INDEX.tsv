@@ -618,3 +618,4 @@ num	file	title	direction	subdirection	strategy
 608	608_stage_summary_right_pencil.md	阶段总结：右铅笔门、可靠性缺口与修补方向	q1_true	multiplication_gate	plan
 609	609_rank1_classification.md	秩1逃逸的完整分类（情形 B 仍存活）	q1_true	multiplication_gate	prove
 610	610_rank1_J_vs_two_blocks.md	秩1：单块 J 阻断，两块对角仍有逃逸（需跨块 Z'）	q1_true	multiplication_gate	prove
+611	611_block_diagonal_obstruction.md	结构障碍：块对角 Z' 必有零首坐标左特征向量 → 秩1逃逸	q1_true	multiplication_gate	prove

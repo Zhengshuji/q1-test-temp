@@ -112,3 +112,5 @@
   仍存活；选 $Z'$ 使所有左特征向量第一坐标非零可消除它。
 - [610](attempts/610_rank1_J_vs_two_blocks.md)：情形 A 的秩 1 必在 $\lambda=\mu$ 掉秩；单块 $J$ 阻断秩 1；
   两块 $Z'=\operatorname{diag}(J,J)$ 仍可经 $e_4$ 逃逸——需跨块混合的 $Z'$。
+- [611](attempts/611_block_diagonal_obstruction.md)：**结构障碍**——块对角 $Z'$（$\ge2$ 块）必有第一坐标为 0 的左特征向量，
+  秩 1 逃逸必然存在；要阻断需不可约 $Z'$，但这与块对角门不相容。
