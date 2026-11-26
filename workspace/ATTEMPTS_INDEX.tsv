@@ -514,3 +514,4 @@ num	file	title	direction	subdirection	strategy
 499	499_q5_gate_kernel_conflict.md	285 的门在完整移位族不可提升（ker H 含自由 e2）	q1_true	rank_gates	prove
 500	500_q5_candidateA_forces_x_zero.md	候选 A 下 (5a) 迫使门参数 x=0	q1_true	rank_gates	prove
 501	501_q5_x_pinned_by_L0.md	285 门的 x 被 L0 钉死，不是自由参数	q1_true	rank_gates	prove
+502	502_gate_logic_omega2.md	门的逻辑：rank P≤ω；on-gate 需 ω=2 且 Z|W 无特征向量	q1_true	rank_gates	plan
