@@ -13,3 +13,7 @@
 - 下一步：构造全局 $A$，让同一自由行同时充当 296 的 $f$ 与 303 B 的 $\beta$。
 - [507](attempts/507_R0_means_zeroing.md)：$R=0$ 的精确含义是“门变量可被置零”，缺 equality/constant gadget；
   固定行 $q=r_0$ 时 $(5a)$ 化为 $l_1AN\parallel l_1N$（可含二次项）。$k=2$ 小枚举 0 命中，下一步 $k=3$。
+- [508](attempts/508_fixed_row_linear_term_barrier.md)：$k=2$ 固定行的“一次项障碍”——
+  $\det[l_1AN;l_1N]$ 要产生一次项 $z$ 需除法，故 $c(z-xy)$ 不可能；507b 的 0 命中得到解释。
+- [509](attempts/509_fixed_row_invariance.md)：固定行 $q=r_0$ 的精确刻画——$(5a)\iff$ 压缩行空间在 $A$ 下不变；
+  $H_0$ rank 1 不提供新东西（与 508 同）；rank 2 时次数可达 3，$z-xy$ 原则上可出现。下一步 $k=3,r_0=2$ 小枚举。
