@@ -67,3 +67,5 @@
   故 $(5a)$ 把自由行限制在超平面上（仍为锥，与 545 一致）。下一步具体例子的 $(5b)$。
 - [579](attempts/579_alignment_example_fails.md)：对齐例子（$a=(0,0,1,0)$、$b=0$）在 $\lambda=0$ 掉秩失败；
   需 $H_{A0}$ 两行都非零独立、再加 $s$ 补到 3 维。
+- [580](attempts/580_effective_free_row.md)：$k=4,q=3$ 的有效自由行例子——可行 $\iff r_3=r_4=0\wedge r_1(\alpha-1)\ne0\wedge r_2(\beta-2)\ne0$；
+  Lean 核验 `no_common_root`。与 575 的“追加行”问题不同，这是从头设计的 gadget。
