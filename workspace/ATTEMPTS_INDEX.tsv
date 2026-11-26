@@ -541,3 +541,4 @@ num	file	title	direction	subdirection	strategy
 528	528_no_bad_set_gadget.md	无坏集压缩 gadget（gcd=1 对所有 x）；p=1 落地不可能	q1_true	multiplication_gate	prove
 530	530_p2_realization.md	无坏集 sound gadget 落地（p=2,n=7,q=3）：可行⇔z=xy	q1_true	multiplication_gate	prove
 531	531_block_530.md	两个 530 gadget 块对角合取：sound 且无坏集继承；Lean 核验 530 版	q1_true	multiplication_gate	prove
+532	532_chain_square.md	链式/平方电路：530 块对角 + 共享变量成立	q1_true	multiplication_gate	prove
