@@ -37,3 +37,5 @@
 - [563](attempts/563_lean_second_family.md)：第二参数族核心矛盾的 **Lean 核验**（`Q1Gadget563.no_common_root`，退出码 0）。
 - [564](attempts/564_decomposition_families.md)：两族的完整分解——$(5a)=$ 全空间；跳变簇 = $\{w\ne0\}\cup$ 秩层上的超平面；
   可行集 = $\{w=0,au\ne v,v\ne0\}$（秩层上的开集）。下一步一般分解。
+- [565](attempts/565_constructible_feasible_set.md)：一般结构——可行集是构造集（局部闭集之并），
+  在 $\mathbb C$ 上可判定；复杂度未定。560/562/557 都是特例。
