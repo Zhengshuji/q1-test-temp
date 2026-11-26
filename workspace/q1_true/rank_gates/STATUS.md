@@ -34,4 +34,7 @@
 - [492](attempts/492_k5_span_subfamily.md)：子族 $r_2\in\operatorname{span}(e_1,e_2,r_1)$ **恒不可行**
   （$(5a)$ 迫使 $r_{1,4}=r_{1,5}=0$，$H_A$ 秩 $\le2$，$\lambda=0$ 掉秩）⟹ 该类型 no-go；$L_0=[e_1;e_3]$ 同样。
   ChatGPT 复核：无代数漏洞，但只对该子族成立。
-- 下一步：让 $r_2$ 独立（$\operatorname{rank}H=4$），参数化余维 1 的秩退化轨迹，再算 $D$。
+- [493](attempts/493_q4_k5_family_infeasible.md)：**整族 no-go**——$q=4,k=5,L_0=[e_1;e_2]$、$A$ 移位时，
+  $\operatorname{rank}H=4$ 不可行（$H_A=ZH$，$P=(\lambda I-Z)H$ 有特征值），秩 3 的两种情形都被排除。
+  ChatGPT 复核：闭合；不推广到其他 $k$/$A$/$H_0$。
+- 下一步：换 $k$、$A$ 或 $H_{A,0}$ 的结构（或 $q=5$），不要在该族上继续。

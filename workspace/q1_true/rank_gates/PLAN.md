@@ -109,6 +109,13 @@ $(5a)$ 迫使 $r_{1,4}=r_{1,5}=0$，于是 $H_A$ 的秩 $\le2$，$\lambda=0$ 处
 **因此**：不再试“$r_2\in\operatorname{span}$”类型；下一步必须让 $r_2$ 真正独立（$\operatorname{rank}H=4$），
 把余维 1 的秩退化轨迹参数化后再算 $D$。
 
+### 整族结果（493）
+
+[493](attempts/493_q4_k5_family_infeasible.md)：$q=4$、$k=5$、$L_0=[e_1;e_2]$、$A$ 移位的**整族不可行**：
+$\operatorname{rank}H=4$ 由特征值论证排除；秩 3 的两种情形（$r_1\notin\operatorname{span}$ 用 492，
+$r_1\in\operatorname{span}$ 迫使 $r_{2,4}=r_{2,5}=0$）都被排除。ChatGPT 复核闭合（限该族）。
+下一步：换 $k$、$A$ 或 $H_{A,0}$ 的结构（或 $q=5$），不要在该族上继续。
+
 ## 下一步
 
 1. 写出 $q=4$、$q=5$ 的 $B$ 与 $H_0,H_{A,0}$ 的显式坐标（用 281/285 的具体实例作校准）；
