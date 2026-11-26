@@ -79,3 +79,5 @@
   但 $\lambda$ 系数 $r_1+r_2$ 必须为零才能让 $\det P$ 无根；可行集只编码 $z=-r_1^2$，不是一般乘法。
 - [585](attempts/585_homogeneous_det_obstacle.md)：$H_A=I$ 的 3×3 路线——$S_2$ 二次齐次、$\mathrm{tr}H$ 一次齐次，
   不可能同时正比于非齐次的 $r_1r_2-z$；需 $a_i$ 带常数或非方阵。
+- [586](attempts/586_q3omega3_nogo.md)：$q=\omega=3$ 不可行（$\det H\ne0$ ⇒ $\det P$ 非常数 ⇒ 有根）；
+  即 518 的特例。$q=3$ 的可行实例必须 $\omega\le2$。
