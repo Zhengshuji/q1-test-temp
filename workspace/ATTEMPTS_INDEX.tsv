@@ -658,3 +658,4 @@ num	file	title	direction	subdirection	strategy
 651	651_Tinfinity_theorem.md	定理：T∞ 零化与秩界（比 K∞ 更强）	q1_false	feasibility_geometry	prove
 652	652_lifting_lemma.md	提升引理：H0|T=0 ⇒ 秩 d 扩展（充分性归约到 Z 构造）	q1_false	feasibility_geometry	prove
 653	653_Z_construction_reduced.md	Z 构造引理化为两条（逐行可解 + 特征向量避让）	q1_false	feasibility_geometry	prove
+654	654_Tinfinity_not_automatic.md	另一个 r0=1 不可行实例：幂零 Z'，T∞=C^3	q1_false	feasibility_geometry	prove

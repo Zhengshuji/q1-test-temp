@@ -177,3 +177,5 @@
   ⇒ 存在含 $H_0$、秩 $d$、在 $T$ 上为零的扩展；充分性归约为“$Z$ 构造引理”（开放）。
 - [653](attempts/653_Z_construction_reduced.md)：$Z$ 构造引理拆成两条——逐行可解性 $UZ'\subseteq U+S$（已证等价）、
   特征向量避让（开条件，开放）；猜想 $T_\infty$ 保证第一条自动。
+- [654](attempts/654_Tinfinity_not_automatic.md)：另一个 $r_0=1$ 的不可行实例（幂零 $Z'$，$T_\infty=\mathbb C^3$，$d=0$）；
+  $H_0=e_1^{\mathsf T}\ne0$ 与 $H=0$ 矛盾；与 650 一起说明可行性数据依赖。
