@@ -566,3 +566,4 @@ num	file	title	direction	subdirection	strategy
 555	555_generic_gcd_criterion.md	可行性判据：(5a) 簇不在 gcd 跳变簇里（gcd 次数上半连续）	q1_false	feasibility_geometry	prove
 556	556_criterion_scope.md	判据作用域：固定数据、对 R 取一般点（区别于 530）	q1_false	feasibility_geometry	plan
 557	557_nontrivial_infeasible_example.md	非平凡 (5a) 例子：可行集为空（det P=λ(λ-1)²r3，Lean）	q1_false	feasibility_geometry	prove
+558	558_feasible_nontrivial_difficulty.md	可行且 (5a) 非平凡的难点：需 ω<q 且 Z 无特征向量	q1_false	feasibility_geometry	plan

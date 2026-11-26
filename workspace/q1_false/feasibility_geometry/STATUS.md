@@ -25,3 +25,5 @@
   530 是“无 $R$ 的数据判定器”。下一步：非平凡 $(5a)$ 实例上实现判定骨架。
 - [557](attempts/557_nontrivial_infeasible_example.md)：非平凡 $(5a)$ 例子（$\ker H=\operatorname{span}\{e_3\}$）
   可行集为空（$\det P=\lambda(\lambda-1)^2r_3$，Lean 核验）；与 555 判据一致。
+- [558](attempts/558_feasible_nontrivial_difficulty.md)：可行且 $(5a)$ 非平凡的难点——需 $\omega<q$ 且 $Z$ 在 $W$ 上无特征向量；
+  下一步把 520 的构造参数化（第三行 $=rN$）。
