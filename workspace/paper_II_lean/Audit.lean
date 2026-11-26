@@ -89,8 +89,6 @@ import Q1Paper.PaperII.Tightness
 #print axioms Q1Paper.PaperII.decC_mono_add
 #print axioms Q1Paper.PaperII.decC_mono
 
--- Read.lean
-
 -- Realification.lean
 #print axioms Q1Paper.PaperII.pairRows
 #print axioms Q1Paper.PaperII.Φ_pairRows

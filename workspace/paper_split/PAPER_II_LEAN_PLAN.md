@@ -325,3 +325,24 @@ Claim 4、Claim 5（`DECℂ` 单调 + 饱和）、Prop 1（`q_min`、`t_min ≤ 
 **冻结后的边界（写进 proof map）**：复域 Prop 3 两方向 + `π₁W = U₀+V₀` 识别已证，单一 `↔` 打包冻结；
 实设计 Prop 3（紧性判据）未形式化（只有 `UC`/`finrank_UC` 的维数桥）；FIND 见证系统、`O(log)` 计数、
 附录实例仍是论文/数值层。
+
+## 8.13 第 8 轮：按 Paper I 的可读性重排 Paper II 仓库（2026-11-26）
+
+**已完成（artifact `430b4b0`、`56c8b9e`）**：
+1. 新增生成器 `scripts/generate_paperII_modules.py`（→ `Q1Paper/PaperII/MODULES.md`）与
+   `scripts/generate_paperII_claims.py`（→ `Q1Paper/PaperII/CLAIMS.md`，并校验表中每个声明都在
+   `ClaimsCheck.lean` 里）。两者 `--check` 已接入 CI 与 `scripts/check.sh`。
+2. `Read.lean` 拆成 `Read/`：`S01_Standing`、`S02_Sandwich`、`S03_MinOrder`、`S04_LowerBound`、
+   `S05_Tightness`、`S06_RealDesigns`、`All`（按论文章节，逐步骤 `#check`，与 Paper I 的 `Read/` 同形）；
+   CI 改为构建 `Q1Paper.PaperII.Read.All`。
+3. `ClaimsCheck.lean` 补 Paper I 复用声明（`claim3_attainable`、`DEC_iff_compressed`）；
+   `docs/START_HERE.md` 的 Paper II 段改成入口表；`docs/PAPER_II_MODULE_MAP.md` 加生成物指引。
+
+**论文修正（同批）**：
+- 证据表补 7 行：tightness 的识别与合成两方向、实压缩（`real_compress`/`feasible_to_decC`）、
+  实设计 `t_min^ℝ ≤ 2ℓ`、实设计 `qmin-lb`；
+- 删掉过时句"剩下边界 = 实设计规格"，改为准确表述（两方向已合成、未打包成单一 ↔、实设计紧性未证）；
+- Prop 3 证明补上 `ω > 0` 的由来（`dim W ≤ 2ω`，`dim W = a+1 > 0`），使 `eq:qmin-lb` 的前提成立；
+- 新增 `scripts/verify_paperII_example.py`（附录实例的精确有理证书：k=4、d_0=6、s_0=2、ℓ=4、
+  (5a) 两秩=7、铅笔 det=0 且 64 个 7×7 子式 gcd=1），论文 reproducibility 段改为点名该脚本。
+  **此前正文声称"exact rational arithmetic 验证"但仓库里没有脚本，这是实质缺口。**
