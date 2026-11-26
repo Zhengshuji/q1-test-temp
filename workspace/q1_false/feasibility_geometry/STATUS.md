@@ -152,3 +152,5 @@
   推翻 632 的 $\omega\le s$ 猜想；634/637 的穷举覆盖不足（=e_1$、三种 '$）。
 - [639](attempts/639_K_infinity_theorem.md)：**定理**——$\omega\le k-\dim K_\infty$（$K_\infty$ 为 $Z'$ 在 $S^\perp$ 内的最大不变子空间）；
   $H|_{K_\infty}=0$；统一 629（界 0）、631（界 k）、638（界 2 达到）与 634/637 穷举。充分性为猜想。
+- [640](attempts/640_converse_false.md)：反向不成立（逐 $H$）——$S=\mathbb C^3$、$H=I$、$Z=\operatorname{diag}(1,2,3)$ 满足 $K_\infty$ 上界
+  但 $(5b)$ 失败；$K_\infty$ 必要不充分，存在性判定仍开放。
