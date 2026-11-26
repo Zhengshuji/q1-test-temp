@@ -542,3 +542,4 @@ num	file	title	direction	subdirection	strategy
 530	530_p2_realization.md	无坏集 sound gadget 落地（p=2,n=7,q=3）：可行⇔z=xy	q1_true	multiplication_gate	prove
 531	531_block_530.md	两个 530 gadget 块对角合取：sound 且无坏集继承；Lean 核验 530 版	q1_true	multiplication_gate	prove
 532	532_chain_square.md	链式/平方电路：530 块对角 + 共享变量成立	q1_true	multiplication_gate	prove
+533	533_unknown_interface_objection.md	未知量接口：ChatGPT 方案与 $L_0$ 固定的结构反驳	q1_true	multiplication_gate	plan

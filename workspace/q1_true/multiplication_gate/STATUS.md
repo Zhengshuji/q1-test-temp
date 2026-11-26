@@ -64,3 +64,5 @@
   $x=-1/2$ 仍可行（无坏集继承）。Lean 核验 530 实际常系数版（`no_common_root` 等 5 条）。
 - [532](attempts/532_chain_square.md)：链式（$z_2=z_1y_2$）与平方（$z_1=x_1^2$）电路成立——
   可行 $\iff$ 电路约束成立；$x=-1/2$ 仍可行。剩余缺口：未知量在 $R$（522）。
+- [533](attempts/533_unknown_interface_objection.md)：未知量接口——ChatGPT 的“线性参数化”方案与结构反驳
+  （$L_0$ 固定，$R$ 只能进自由行；523 已证 naive 注入使门消失）。下一步：混合行 $h_3=h_{3,0}+rN$。
