@@ -552,3 +552,4 @@ num	file	title	direction	subdirection	strategy
 540	540_nondiag_B_no_factor.md	非对角 B 第一例：resultant 不含 u3-u1u2 因子	q1_true	multiplication_gate	experiment
 541	541_freeze_linear_interface.md	B1≠B2 最后实验 0 命中；冻结线性行变换接口	q1_true	multiplication_gate	experiment
 542	542_nonlinear_lifting_kernel.md	非线性提升：核向量=自由行叉积，$(5a)$ 给三次方程	q1_true	multiplication_gate	prove
+543	543_cross_kernel_lean.md	叉积核向量的 Lean 核验（三重积恒等式）	q1_true	multiplication_gate	prove

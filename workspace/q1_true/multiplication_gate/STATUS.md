@@ -84,3 +84,5 @@
   下一阶段转“非线性提升接口”（$R$ 条目进高维辅助子空间）。530/531/532 的结果保留。
 - [542](attempts/542_nonlinear_lifting_kernel.md)：**非线性提升接口**——$\operatorname{rank}H=2$ 时核向量是自由行的叉积（二次），
   $(5a)$ 给出三次方程，可绕开“子式齐次”的限制。下一步：$h_1=e_1$ 的最小三次方程组。
+- [543](attempts/543_cross_kernel_lean.md)：叉积核向量的 **Lean 核验**（`dot_u_cross`、`dot_v_cross`、`e1_dot_cross`，退出码 0）。
+  下一步：$h_1=e_1$ 的三次方程组搜索。
