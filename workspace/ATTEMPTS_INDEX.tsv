@@ -516,3 +516,4 @@ num	file	title	direction	subdirection	strategy
 501	501_q5_x_pinned_by_L0.md	285 门的 x 被 L0 钉死，不是自由参数	q1_true	rank_gates	prove
 502	502_gate_logic_omega2.md	门的逻辑：rank P≤ω；on-gate 需 ω=2 且 Z|W 无特征向量	q1_true	rank_gates	plan
 503	503_standard_kernel_Ainvariance.md	标准核向量的 A-不变性：ej∈ker H 且 Aej∈K0 ⇒ Aej∈ker H	q1_true	rank_gates	prove
+504	504_noncoordinate_kernel_fails.md	非坐标核门也失败（x=1 或 L e1=0 矛盾）	q1_true	rank_gates	prove
