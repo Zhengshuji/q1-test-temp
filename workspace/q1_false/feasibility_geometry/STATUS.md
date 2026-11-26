@@ -35,3 +35,5 @@
 - [562](attempts/562_second_param_family.md)：第二参数族（$AN=I$）——可行 $\iff w=0\wedge a,b\ne1\wedge u,v\ne0$，
   与 560 同为“超平面 $w=0$ 上的开集”。一般结构（等式+开条件）为猜想。
 - [563](attempts/563_lean_second_family.md)：第二参数族核心矛盾的 **Lean 核验**（`Q1Gadget563.no_common_root`，退出码 0）。
+- [564](attempts/564_decomposition_families.md)：两族的完整分解——$(5a)=$ 全空间；跳变簇 = $\{w\ne0\}\cup$ 秩层上的超平面；
+  可行集 = $\{w=0,au\ne v,v\ne0\}$（秩层上的开集）。下一步一般分解。
