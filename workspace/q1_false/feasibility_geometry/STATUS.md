@@ -9,3 +9,5 @@
   （固定 $\operatorname{rank}R=r$，问可行性是否可由秩与谱条件多项式判定）。下一步：$q=3,k=2,m=1$ 的秩层枚举。
 - [549](attempts/549_min_rank_layer_example.md)：最小秩层例子（$q=3,k=2,n=4$，$L_0=[e_1;e_2]$）——
   $(5a)$ 自动成立、$(5b)\iff r_3\ne0$，可行集是锥减超平面；Lean 核验 `no_common_root`。
+- [550](attempts/550_m2_degenerate.md)：$m=2$ 同族数据下 $\gcd\equiv1$，可行集是全空间（退化）；
+  需要换 $L_0/A$ 构造非退化例子再判断结构定理。

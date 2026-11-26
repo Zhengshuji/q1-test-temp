@@ -558,3 +558,4 @@ num	file	title	direction	subdirection	strategy
 547	547_shared_variables_not_forced.md	共享变量 v=Mu 不能由实例强制（循环）	q1_true	multiplication_gate	prove
 548	548_projective_feasibility.md	射影化可行集的结构判定（固定 rank R，问多项式可判定性）	q1_false	feasibility_geometry	plan
 549	549_min_rank_layer_example.md	最小秩层例子：可行集=锥减超平面（r3≠0）；Lean 核验	q1_false	feasibility_geometry	prove
+550	550_m2_degenerate.md	m=2 同族例子 gcd=1：可行集是全空间（退化）	q1_false	feasibility_geometry	experiment
