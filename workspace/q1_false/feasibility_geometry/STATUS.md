@@ -140,3 +140,5 @@
   左特征向量特例已证（$\lambda=\lambda_0$ 时 $P=-G$，秩 $\le s$）；一般情形待证。
 - [633](attempts/633_response_to_chatgpt_omega0.md)：回应 ChatGPT——$\omega=0$ 的强结论被 631 推翻
   （$Z$ 是 $q\times q$，限制映射不是方阵特征值问题）；$\omega>s$ 的数值例子不可行，支持 $\omega\le s$。
+- [634](attempts/634_exhaustive_omega_s.md)：穷举 $k=q=3$、$Z'$ 循环、$s=1$、$\omega=2$ 的 7536 个 $H$——
+  **0 个可行**，支持 $\omega\le s$；早先 3 个“反例”因漏掉复特征根被 gcd 排除。

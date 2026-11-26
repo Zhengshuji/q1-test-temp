@@ -639,3 +639,4 @@ num	file	title	direction	subdirection	strategy
 631	631_W_full_row_rank_feasible.md	定理：W 满行秩且有自由行时 q1 可行（无 hardness 入口）	q1_false	feasibility_geometry	prove
 632	632_rank_bound_by_W.md	猜想：可行 ⇒ rank H ≤ dim row(W)（左特征向量特例已证）	q1_false	feasibility_geometry	prove
 633	633_response_to_chatgpt_omega0.md	回应 ChatGPT：ω=0 强结论不成立；ω≤s 有支持	q1_false	feasibility_geometry	prove
+634	634_exhaustive_omega_s.md	穷举：ω=2>s=1 无可行解（0/7536），支持 ω≤s	q1_false	feasibility_geometry	experiment
