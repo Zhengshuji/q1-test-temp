@@ -596,3 +596,4 @@ num	file	title	direction	subdirection	strategy
 585	585_homogeneous_det_obstacle.md	3×3 det（H_A=I）的齐次性障碍：S2/tr 不能同时 ∝ r1r2-z	q1_false	feasibility_geometry	prove
 586	586_q3omega3_nogo.md	q=ω=3 不可行（det P 非常数 ⇒ 有根）；q=3 需 ω≤2	q1_false	feasibility_geometry	prove
 587	587_584_criterion_error.md	584 判据错误：ω=2 时 det P 必须恒为零（584 恒不可行）	q1_false	feasibility_geometry	prove
+588	588_corrected_3x3_route.md	修正后 3×3 路线试算失败（det P=-r1λ(λ-1)，sympy 复核）	q1_false	feasibility_geometry	experiment

@@ -83,3 +83,5 @@
   即 518 的特例。$q=3$ 的可行实例必须 $\omega\le2$。
 - [587](attempts/587_584_criterion_error.md)：**584 判据错误**——$\omega=2$ 时 $\det P$ 必须恒为零，
   584 的构造需 $1=0$ ⇒ 恒不可行；584/585 的 det 分析只适用于 $\omega=3$（已被 586 排除）。
+- [588](attempts/588_corrected_3x3_route.md)：修正后 3×3 路线的试算失败——实际 $\det P=-r_1\lambda(\lambda-1)\ne0$
+  （手算漏交叉项，sympy 复核）；下一步用 sympy 搜索 $\det P\equiv0$ 的组合。
