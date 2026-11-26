@@ -1,6 +1,6 @@
 # arm_reduction · 现状
 
-> 上级：[q1_true](../STATUS.md)。**做过可行性分析，未构造翻译**；attempts 8 篇（196–199、254、390 等）。
+> 上级：[q1_true](../STATUS.md)。**关闭**（2026-11-27）：做过可行性分析，未构造翻译；attempts 见 196–199、254、390、488、489。
 
 ## 已知（[PLAN.md](PLAN.md)）
 
@@ -15,4 +15,7 @@
 **结果：失败**（[488](attempts/488_arm_interface_rowcount_nogo.md)）——$\operatorname{rank}X=\operatorname{rank}L$，
 q1 不约束 $\operatorname{rank}L$（$L=I_n$ 反例）；接口 no-go 已写。
 
-剩余唯一未排除的方向：把秩约束编码进 $(5b)$ 谱条件的**新机制**。若没有新想法，本子方向停在此处。
+A 项（谱机制）也已做（[489](attempts/489_spectral_rank_forcing.md)）：$(5b)\iff Z$ 无特征向量，
+不提供秩上界；剩余靶子是“谱秩强制 gadget”，未构造。
+
+**子方向状态：关闭（不再活跃推进）**；只保留 no-go 与靶子。

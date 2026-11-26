@@ -49,7 +49,13 @@ $\langle A_\ell,X\rangle=b_\ell$ 与 $\operatorname{rank}X\le3$，判定是否�
 第 1 步已做，**接口失败**：[488](attempts/488_arm_interface_rowcount_nogo.md) 证明
 $\operatorname{rank}[L;L_0]=\operatorname{rank}L$，而 q1 不约束 $\operatorname{rank}L$
 （$L=I_n$ 是可行反例），所以 $X=[L;L_{\rm fix}]$ 不能承载 $\operatorname{rank}X\le3$。
-按计划停止该接口；剩余唯一未排除的方向是“把秩约束编码进 $(5b)$ 谱条件的**新机制**”。
+
+A 项（谱机制）也已做：[489](attempts/489_spectral_rank_forcing.md) 把 $(5b)$ 精确化为
+“$Z$ 在 $W$ 上无特征向量”，并说明它不提供秩上界；剩余唯一靶子是**谱秩强制 gadget**
+（rank $X\ge4$ ⇒ $Z$ 有特征向量），未构造。
+
+**决定**：ARM 作为**活跃路线关闭**；保留 390/488/489 的 no-go 与靶子记录。若将来有人提出
+谱秩强制 gadget 的具体构造，再重开这一个点。
 
 ## 下一步（第 1 步，已执行）
 

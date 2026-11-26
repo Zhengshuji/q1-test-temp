@@ -15,7 +15,7 @@
 |---|---|---|---|
 | multiplication_gate | 活跃 | 复制整行 $H_2=(H_A)_1$ 会强制 $y_1=1$；单坐标复制无机制 | 一个 copy/format gadget $(0,y,z)\to(0,1,z)$，或证明其不可能 |
 | rank_gates | 历史 | $q=4$ 的 rank-one 门不可提升（$(H_A)_2$ 混用第一自由行）；$q=5$ 只是搜索边界 | 完整符号族/消元，或严格 no-go |
-| arm_reduction | 可行性分析完成 | 载体界 $d_0\le n-p$；仿射控制只有钉住 $r_0$ 行；乘法 gadget unsound | 候选接口 $X=[L;L_{\rm fix}]$ 的行包含（见子方向 PLAN） |
+| arm_reduction | **关闭**（no-go 已写） | 载体界、仿射控制、行包含接口 no-go、谱机制无构造 | 仅保留记录；若有人提出谱秩强制 gadget 再重开 |
 
 ## 子方向状态表（含未尝试）
 
