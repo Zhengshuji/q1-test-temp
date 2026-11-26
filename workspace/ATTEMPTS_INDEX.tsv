@@ -644,3 +644,4 @@ num	file	title	direction	subdirection	strategy
 636	636_counterexample_failed.md	反例尝试失败：G=0 时回到 629（ω=0），λ=0 掉秩	q1_false	feasibility_geometry	prove
 637	637_exhaustive_multi_Z.md	穷举（三种 Z'）：ω=2>s=1 全部 0/7536 可行	q1_false	feasibility_geometry	experiment
 638	638_counterexample_omega_gt_s.md	反例：ω=2>s=1 的可行 q1 实例，推翻 ω≤s	q1_false	feasibility_geometry	experiment
+639	639_K_infinity_theorem.md	定理：ω≤k−dim K∞（K∞ 为 Z' 在 S⊥ 内最大不变子空间）	q1_false	feasibility_geometry	prove

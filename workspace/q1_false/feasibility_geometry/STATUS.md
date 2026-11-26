@@ -150,3 +150,5 @@
   $\omega=2>s=1$ 均 **0/7536** 可行；支持 $\omega\le s$。
 - [638](attempts/638_counterexample_omega_gt_s.md)：**反例**——$\omega=2>s=1$ 的可行 q1 实例（=6$、=e_5^T+e_6^T$、 e_1=e_2,e_2=e_4,e_4=e_5,e_5=e_6$），
   推翻 632 的 $\omega\le s$ 猜想；634/637 的穷举覆盖不足（=e_1$、三种 '$）。
+- [639](attempts/639_K_infinity_theorem.md)：**定理**——$\omega\le k-\dim K_\infty$（$K_\infty$ 为 $Z'$ 在 $S^\perp$ 内的最大不变子空间）；
+  $H|_{K_\infty}=0$；统一 629（界 0）、631（界 k）、638（界 2 达到）与 634/637 穷举。充分性为猜想。
