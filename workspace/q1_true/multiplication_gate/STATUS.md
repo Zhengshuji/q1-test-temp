@@ -70,3 +70,5 @@
   一个自由行只能编码线性条件，$z=xy$ 需要 $m\ge2$（$q\ge r_0+2$）。下一步 $q=5,m=2$。
 - [535](attempts/535_q5_redundant_rows.md)：$q=5$ 冗余自由行 ansatz 压缩层成立（gcd=1、门外 $\lambda=0$ 掉秩），
   但门仍在固定数据上；且 $H_{A,0}=0$ 与 $r_iN=r_iAN$ 不能同时落地。
+- [536](attempts/536_free_row_gate_obstruction.md)：自由行门的结构障碍——$(5b)$ 在 $\lambda=0$ 要求 $\operatorname{rank}H_A=\omega$；
+  $H_0=\operatorname{diag}(1,1,0)$ 迫使 $u_3=v_3=0$。要编码 $u_3=u_1u_2$ 须 $H_0$ 秩 1、$\omega=2$。
