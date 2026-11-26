@@ -612,3 +612,4 @@ num	file	title	direction	subdirection	strategy
 601	601_linear_gate_exists.md	线性门存在（非对角 H）：可行 iff r1=0；推翻 600 猜想	q1_false	feasibility_geometry	prove
 602	602_mixed_conjunction_circuits.md	混合合取（线性门+乘积门）：算术电路编码骨架	q1_true	multiplication_gate	prove
 603	603_qmin_monotonicity.md	q_min 单调性：q=Q 可行 iff q_min≤Q；可靠性开放	q1_true	multiplication_gate	prove
+605	605_reliability_counterexample_rank1.md	可靠性反例：全局秩 1 的 H 绕过所有门；编码不健全	q1_true	multiplication_gate	prove
