@@ -154,3 +154,5 @@
   $H|_{K_\infty}=0$；统一 629（界 0）、631（界 k）、638（界 2 达到）与 634/637 穷举。充分性为猜想。
 - [640](attempts/640_converse_false.md)：反向不成立（逐 $H$）——$S=\mathbb C^3$、$H=I$、$Z=\operatorname{diag}(1,2,3)$ 满足 $K_\infty$ 上界
   但 $(5b)$ 失败；$K_\infty$ 必要不充分，存在性判定仍开放。
+- [641](attempts/641_two_extensions.md)：实验——同一 $K_\infty$、同一 $H_0$、同一 $G$ 的两个扩展：
+  A 可行（gcd=1），B 不可行（gcd=$\lambda(\lambda-1)$）；$K_\infty$ 必要不充分（逐 $H$），实例层面 A 存在即可行。
