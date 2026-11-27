@@ -414,3 +414,6 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   `lake build MyProof` BUILD=0（9123 jobs），`exists_bezout_family` 公理干净；并列出可复用的行空间/秩/gcd 引理清单。
 - [770](attempts/770_self_assessment.md)：**阶段自评**——产出是“结构约化 + 精确维数 + 两个实例 + 更正”，非 Q1 答案；
   ChatGPT 评估：以 761 为中心、739 为核心维数、764 为非退化实例；**768 的坏集应为构造集而非代数集**（已更正）。
+- [771](attempts/771_retrospective.md)：**整理与反思**——无用功的分类（重复 Paper I/II、枚举代证、基础未验下推）与规则 R1–R8；
+- 基础设施：[FOUNDATIONS.md](FOUNDATIONS.md)（基础事实清单）、[RETRACTIONS.tsv](RETRACTIONS.tsv)（7 条撤回台账）、
+  `certificates/foundations_check.py`（回归：fiber 随机 55 例 + 764 的 F_i，PASS）。
