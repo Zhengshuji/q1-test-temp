@@ -417,3 +417,4 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
 - [771](attempts/771_retrospective.md)：**整理与反思**——无用功的分类（重复 Paper I/II、枚举代证、基础未验下推）与规则 R1–R8；
 - 基础设施：[FOUNDATIONS.md](FOUNDATIONS.md)（基础事实清单）、[RETRACTIONS.tsv](RETRACTIONS.tsv)（7 条撤回台账）、
   `certificates/foundations_check.py`（回归：fiber 随机 55 例 + 764 的 F_i，PASS）。
+- [772](attempts/772_degree_strata_733.md)：**次数分层首例（733 属「厚」）**——见证层 $(1,2,2)$ 的跌落是**结构性**的（$H$ 的子式为零，$\theta$ 不动它），343 点中 322 可行、失败点恰为第一个子式恒零的退化层；把「结构性 vs 参数性跌落」写成可执行断言。
