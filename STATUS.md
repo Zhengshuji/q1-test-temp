@@ -159,6 +159,10 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 3. 若专家建议硬度：只做全局 $\mathcal T$/matroid 方向，不再局部 gate；
 4. 若专家建议算法：优先 FPT 定理，固定 $q$ 作为第二定理。
 
+> **下一阶段方案（2026-11-28）**：见 [workspace/support/project_management/12_next_stage_plan.md](workspace/support/project_management/12_next_stage_plan.md)。
+> 结论：上界缺"坏集在分层下闭"（⇒ 内层 PIT），下界缺"可行集是薄的"（⇒ gadget 底座）；
+> 先做 A1/A2（分层 + 内层 PIT，目标"固定 $U$ 的可行性 $\in\mathrm{RP}$"），并行保留薄集构造。
+
 ---
 
 ## 5. 论文与 Lean
