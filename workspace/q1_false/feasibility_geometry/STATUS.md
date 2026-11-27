@@ -185,3 +185,5 @@
   $T_\infty=0$ 的维数观察；$k=2$ 小例子待验证。
 - [657](attempts/657_middle_case_positive.md)：**中间情形的第一个正面例子**（$k=2$、$Z'=[[0,0],[1,0]]$、$S=e_1$、$T_\infty=\operatorname{span}\{e_2\}$、$d=1$）：
   $H=u e_1^{\mathsf T}$（$u=(1,0,1)$）、$Z=e_3e_1^{\mathsf T}$ 的秩1解，sympy 验证秩1 ∀λ。
+- [658](attempts/658_rank1_template.md)：**秩一模板**——$H=uv^{\mathsf T}$，$v\in S\cap\ker(Z'^{\mathsf T})$，
+  $HZ'=0$、$G=(Zu)v^{\mathsf T}$ 行在 $S$；避让 $\iff\lambda u-Zu\ne0\ \forall\lambda$；657 是特例。
