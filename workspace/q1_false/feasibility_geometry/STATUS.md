@@ -187,3 +187,6 @@
   $H=u e_1^{\mathsf T}$（$u=(1,0,1)$）、$Z=e_3e_1^{\mathsf T}$ 的秩1解，sympy 验证秩1 ∀λ。
 - [658](attempts/658_rank1_template.md)：**秩一模板**——$H=uv^{\mathsf T}$，$v\in S\cap\ker(Z'^{\mathsf T})$，
   $HZ'=0$、$G=(Zu)v^{\mathsf T}$ 行在 $S$；避让 $\iff\lambda u-Zu\ne0\ \forall\lambda$；657 是特例。
+- [659](attempts/659_chatgpt_rank_d_template.md)：ChatGPT 深入回答的整理——定理1（秩 $d$ 模板：$H=UV$、$VZ'=0$、
+  $\operatorname{rank}[U\ B]=2d$ ⇒ 可行）、定理2（行约束充要条件）、定理3（$S\cap\ker Z'^T\subseteq T_\infty^\perp$）、
+  反例4（$k=1,q=1$：651 条件不充分）、秩 $=q$ 障碍；开放：仿射铅笔问题。
