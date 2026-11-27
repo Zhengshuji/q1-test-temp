@@ -14,7 +14,7 @@
 | [支5.md](支5.md) | 支线 5：$D(K_S)$ vs $K_S$（58 例用错对象，2026-11-01 更正）| 历史 |
 | [项目梳理_2026-11-01.md](项目梳理_2026-11-01.md) | 五分支合并梳理 | 历史 |
 | [TASKS.md](TASKS.md) | 任务清单（2026-11-01）| 历史 |
-| [questions_for_expert_2026-11-01.md](questions_for_expert_2026-11-01.md) | 给专家的中文逐条清单（对应英文报告已进 [for_expert/archive](../for_expert/archive/README.md)）| 历史 |
+| [questions_for_expert_2026-11-01.md](questions_for_expert_2026-11-01.md) | 给专家的中文逐条清单（对应英文报告已进 [for_expert/archive](../../trash/README.md)）| 历史 |
 | [A2_fixedS_README.md](A2_fixedS_README.md) | A2（固定 $S$）任务页——内容已沉入 [proof/incidence_strata](../../proof/incidence_strata/README.md) | 指针 |
 
 ## 新增笔记的规则

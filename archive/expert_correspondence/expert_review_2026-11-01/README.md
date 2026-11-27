@@ -52,7 +52,7 @@
 ### 2.3 K.3 的实/复区分（**本轮唯一实质性数学更正**）
 射影维数定理给的是**复**交点；"复交点存在" ≠ "实交点存在"。
 
-- 本项目的设定是 $E=\mathbb C^m$、$K\subseteq\Lambda^2\mathbb C^m$ **复线性子空间**（[proof/bivector_r2/README.md](../../proof/bivector_r2/README.md) §1）⟹ K.3 的结论是**复**意义下的，**当前陈述成立**；
+- 本项目的设定是 $E=\mathbb C^m$、$K\subseteq\Lambda^2\mathbb C^m$ **复线性子空间**（[proof/bivector_r2/README.md](../../../trash/README.md) §1）⟹ K.3 的结论是**复**意义下的，**当前陈述成立**；
 - 但若最终需要**实**观测器（$A,C,L_0$ 实），则 K.3 需要额外的实点论证，**不能**由维数计数直接得到。
 
 → **行动**：在 docs/02 K.3 与 bivector_r2 里**显式写明是复版本**，并注明实版本是独立的开放缺口。

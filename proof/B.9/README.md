@@ -1,4 +1,4 @@
-# B.9 · 边界与等号结构
+﻿# B.9 · 边界与等号结构
 
 > **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `B.9` 条目（§0.1 归并表）。
 
@@ -39,7 +39,7 @@ $$k\le s\quad\text{恒成立；}\qquad\text{因此条件 }k>s\ \text{（"Type II
 *证明*：一方面 $[\mathcal L;CA;C]$ 是 $[CA;C]$ 的**行堆叠超矩阵**，故 $h=\operatorname{rank}[\mathcal L;CA;C]\ge\operatorname{rank}[CA;C]=r_1$；于是 $k=q+r_1-h\le q$。另一方面 $\operatorname{rank}[C;\mathcal L]=p+q$（$C$ 与 $\mathcal L$ 行不交）蕴含 $\operatorname{rank}\mathcal L=q=s$。故 $k\le q=s$。$\square$
 *推论*：$q_0$ 阶（或任意阶）的 $(5b)$ 失败**只有两类**：$h\ge q+r_1$（Type I，纯计数）与 $h<q+r_1$ 但 $d_{\rm fin}>0$（Type III，谱/几何）。专家原分类中的"计数不足"一类是空的，不需检查。
 
-*位置*：[workspace/augmentation_family/attempts/08_failure_types.md](../../workspace/augmentation_family/attempts/08_failure_types.md)。
+*位置*：[workspace/q1_false/feasibility_geometry/attempts/08_failure_types.md](../../workspace/q1_false/feasibility_geometry/attempts/08_failure_types.md)。
 
 **B.9（c）〔原 B.19〕（顶层与等号互斥：$V\subseteq\mathcal Z$ 时 $h<q+r_1$）** 设 $q\ge1$、$\mathcal L$ 可容许、$\mathcal Z=\ker[C;\mathcal L]$、
 $V=\ker[C;CA]$、$h=\operatorname{rank}[\mathcal L;CA;C]$。若 $V\subseteq\mathcal Z$ 则 $h<q+r_1$。

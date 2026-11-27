@@ -1,4 +1,4 @@
-# C1 —— $q_{\min}=\mathrm{cl}+1$ 被推翻（2026-11-02）
+﻿# C1 —— $q_{\min}=\mathrm{cl}+1$ 被推翻（2026-11-02）
 
 ## 被推翻的陈述
 
@@ -56,5 +56,5 @@ $(5b)$ 用 [Toeplitz 判据](../toeplitz_criterion/README.md)（与 Smith 路径
 
 ## 相关
 
-- [workspace/augmentation_family/attempts/03_functional_observability.md](../../workspace/augmentation_family/attempts/03_functional_observability.md)（提出 C1 的那一轮，含更正）
+- [workspace/q1_false/feasibility_geometry/attempts/03_functional_observability.md](../../workspace/q1_false/feasibility_geometry/attempts/03_functional_observability.md)（提出 C1 的那一轮，含更正）
 - [proof/refuted/README.md](README.md)（R/C 系列索引）

@@ -196,12 +196,12 @@ $$\text{所以 }q1\ \text{的复杂度问题现在完全等价于：计算 }\rho
 | [`HANDOVER_2026-10-26.md`](HANDOVER_2026-10-26.md) | a 版：问题、定理 1–8、bug 记录、8 条陷阱（框架部分已被本文取代）|
 | [`STATUS_2026-10-26.md`](STATUS_2026-10-26.md)、[`STATUS_2026-10-25.md`](STATUS_2026-10-25.md) | 历史状态（含已撤回的 $d+m$ 候选与「核心命题 $\rho=d$」）|
 | [`Q1_FOR_EXPERT_6.md`](Q1_FOR_EXPERT_6.md) … [`Q1_FOR_EXPERT_9.md`](Q1_FOR_EXPERT_9.md) | 历次给专家的材料（**互相矛盾，只作历史**）|
-| [`README.md`](README.md) | 方向入口（§1 等价形式、§2 20 条死路线）|
+| [`README.md`](../../trash/README.md) | 方向入口（§1 等价形式、§2 20 条死路线）|
 | [`MATROID_LEMMA.md`](MATROID_LEMMA.md)、[`Z_FORMULATION.md`](Z_FORMULATION.md)、[`REDUCTION_TARGETS.md`](REDUCTION_TARGETS.md)、[`ATTEMPTS_AND_BARRIERS.md`](ATTEMPTS_AND_BARRIERS.md) | 各条路线与死因 |
 | [`LITERATURE_2026.md`](LITERATURE_2026.md) / [`LITERATURE_COMPLEXITY.md`](LITERATURE_COMPLEXITY.md) / [`LITERATURE_COVER.md`](LITERATURE_COVER.md) | 文献定位（复杂度无结果；相邻问题 NP-hard）|
 | `scripts/c189`–`c191` | 本文新增工具 |
 | `scripts/c169`–`c188` | 历史实验代码 |
-| [`evidence/`](evidence/README.md) | 间接证据登记 |
+| [`evidence/`](../../trash/README.md) | 间接证据登记 |
 
 ---
 

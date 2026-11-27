@@ -1,4 +1,4 @@
-# $h=\\dim(\\mathcal Z^{\\perp}+W)$：正规秩的几何公式与它给出的必要条件
+﻿# $h=\\dim(\\mathcal Z^{\\perp}+W)$：正规秩的几何公式与它给出的必要条件
 
 > **对应 docs 条目**：B.9（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
 
@@ -81,7 +81,7 @@ $$N-q-a+1=n-q-r_1+1=d-a+1 .$$
   正确说法是"$q+r_1=n$ 时 $\delta\ge1$ 是 Schubert 除子，$\delta=0$ 为一般位置"；
   "公开例子 $q=4$ 处全族 $\delta=0$"是**抽样证据**（1999/1999），符号证明仍开放。
 * $(5a)$ 的精确形式是 $\operatorname{rank}\varphi=0$（$\varphi:\mathcal Z^{\perp}\to\mathbb C^n/(\mathcal Z^{\perp}+W)$），
-  见 [attempts/21](../../workspace/augmentation_family/attempts/21_expert_corrections.md)；
+  见 [attempts/21](../../workspace/q1_false/feasibility_geometry/attempts/21_expert_corrections.md)；
   样本核验 974/974。
 
 ## 推论（2026-11-03）：失败类型由整数决定
@@ -94,4 +94,4 @@ $$\text{Type I}\ (h\ge q+r_1)\iff \dim\pi(V)\ge q+r_1-s_0 .$$
 若 $V\cap S=0$（$\dim\pi(V)=t=q-r$），则 Type I $\iff s_0\ge r_1+r$，**与增广的选取无关**。
 公开例子（$s_0=6,r_1=4,r=2,n=8$）：$q=3$ ⟹ $h=7=q+r_1$、$q=4$ ⟹ $h=8=q+r_1$（都是 Type I）、
 $q=5$ ⟹ $\dim\pi(V)\le2$ ⟹ $h\le8<9$ ⟹ 整数障碍消失。验证见
-[workspace/augmentation_family/attempts/23_type_is_integer.md](../../workspace/augmentation_family/attempts/23_type_is_integer.md)。
+[workspace/q1_false/feasibility_geometry/attempts/23_type_is_integer.md](../../workspace/q1_false/feasibility_geometry/attempts/23_type_is_integer.md)。

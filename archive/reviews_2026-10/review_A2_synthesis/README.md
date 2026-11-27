@@ -1,6 +1,6 @@
 # A2 收尾：谱可行性、纤维几何、剩余问题
 
-> 2026-10-31 收尾文档。**证明本体在 [proof/incidence_strata/](../../proof/incidence_strata/README.md)**（§1–16）；
+> 2026-10-31 收尾文档。**证明本体在 [proof/incidence_strata/](../../../trash/README.md)**（§1–16）；
 > 本文只做**汇总、问题清单、思路与教训**。实验脚本在 `proof/layer_program/c265–c276`；Lean 在 `tools/lean/MyProof/`。
 
 ## 1. A2 是什么
@@ -87,7 +87,7 @@ $q_0$ 可能在 $\operatorname{span}(X)$ 上为零而不在 $L$ 上 ⟹ 判据�
 
 ## 6. 文件索引
 
-- 证明：[proof/incidence_strata/README.md](../../proof/incidence_strata/README.md)（§1–16）
+- 证明：[proof/incidence_strata/README.md](../../../trash/README.md)（§1–16）
 - Lean（11 文件，全部退出码 0）：`tools/lean/MyProof/{A2,A2dim,A2root,A2prop3,R17Cert}.lean` + 早前 6 个；回归 `tools/lean/check_lean.sh`
 - 实验：`proof/layer_program/c265`（边界）、`c267`（R17 纤维）、`c268`（左逆证书）、`c270–c276`（G4 判据与实例）
 - 专家往来：`archive/expert_correspondence/QA17–QA20`

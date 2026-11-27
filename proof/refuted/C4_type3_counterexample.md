@@ -1,4 +1,4 @@
-# C4 —— 猜想 T 被推翻：$q_0$ 阶存在 $h<q_0+r_1$ 但 $d_{\rm fin}>0$ 的增广
+﻿# C4 —— 猜想 T 被推翻：$q_0$ 阶存在 $h<q_0+r_1$ 但 $d_{\rm fin}>0$ 的增广
 
 ## 被推翻的陈述
 
@@ -120,7 +120,7 @@ $h=6=n$、15/15 条直线 $(5a)$ 成立、映射 5 个不同像、单个 $\mathc
 
 ⟹ 两个图卡在**所有** $\theta$ 上都有 $\deg\ge1$（一般点 2、例外点 1）⟹ 每个可行增广都失败 $(5b)$。
 工具：[chart_gcd_analysis.py](../../tools/verification/chart_gcd_analysis.py)；记录：
-[workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md](../../workspace/augmentation_family/attempts/41_symbolic_chart_gcd.md)。
+[workspace/q1_false/feasibility_geometry/attempts/41_symbolic_chart_gcd.md](../../workspace/q1_false/feasibility_geometry/attempts/41_symbolic_chart_gcd.md)。
 
 ## 该实例的阶差：$q_{\min}=4$（阶差 1）——**含显式 $q=4$ 见证**
 
@@ -154,8 +154,8 @@ $(5a)=$真 ✓、$h=6=$法秩 ✓、gcd 与 Toeplitz 一致（$(5b)$ **成立**�
 ## 相关
 
 - [B.9](../left_index_count/README.md)（零指标障碍，仍成立；只是**不**是唯一的障碍）
-- [attempts/08](../../workspace/augmentation_family/attempts/08_failure_types.md)（提出 T 的那一轮）
-- [attempts/09](../../workspace/augmentation_family/attempts/09_T_proof_attempt.md)（T 的证明尝试，随之作废为历史）
+- [attempts/08](../../workspace/q1_false/feasibility_geometry/attempts/08_failure_types.md)（提出 T 的那一轮）
+- [attempts/09](../../workspace/q1_false/feasibility_geometry/attempts/09_T_proof_attempt.md)（T 的证明尝试，随之作废为历史）
 - [tools/verification/type3_structured.py](../../tools/verification/type3_structured.py)（定向搜索）
 
 **覆盖完备性（回应专家 2026-11-04 §8.1 的 Risk 1）**：我们用 $\binom{k}{d}$ 个**标准坐标图卡**

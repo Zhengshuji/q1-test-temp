@@ -11,8 +11,8 @@
 |---|---|---|---|
 | 1 | 文献笔记（Smith/Hermite/Forney/Zhou/adapted basis）| [literature/notes/LIT_SMITH_HERMITE_2026-11-01.md](../../literature/notes/LIT_SMITH_HERMITE_2026-11-01.md) | ✅ |
 | 2 | adapted basis 实现 + 验证 | `tools/verification/coeff_of_S.py`（`adapted_basis`）+ [scripts/verify_adapted_basis.py](scripts/verify_adapted_basis.py) | ✅ |
-| 3 | **适用条件钉死** | [A2 §39–§40](../../proof/incidence_strata/README.md) | ✅ |
-| 4 | **行列式恒等式**（$r=1,2,3$）| [A2 §41](../../proof/incidence_strata/README.md) + 三个 `verify_det_identity*.py` | ✅ |
+| 3 | **适用条件钉死** | [A2 §39–§40](../../../trash/README.md) | ✅ |
+| 4 | **行列式恒等式**（$r=1,2,3$）| [A2 §41](../../../trash/README.md) + 三个 `verify_det_identity*.py` | ✅ |
 | 5 | 给分支 1 的交接清单 | [CHECKLIST_A1.md](CHECKLIST_A1.md) | ✅ |
 | 6 | **判据验证**（方阵 $r=1$，含 True 点）| `scripts/verify_criterion_square_r1.py`（trial60：24 个可容许、4 可行、**0 不一致**）| ✅ |
 

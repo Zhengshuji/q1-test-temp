@@ -1,4 +1,4 @@
-# B.11 · Type I/II 的几何形式
+﻿# B.11 · Type I/II 的几何形式
 
 > **对应 docs**：[docs/02](../../docs/02_theorems_proven.md) 的 `B.11` 条目（§0.1 归并表）。
 
@@ -26,7 +26,7 @@ $$\text{Type I}\ (h\ge q+r_1)\iff \pi(R)\cap\pi(W)=0\quad(\text{"}R\text{ 模 }C
 $\dim(\mathcal Z^\perp\cap W)=\dim((C+R)\cap W)=\dim(W\cap C)+\dim(\pi(R)\cap\pi(W))$；代入 B.11 的 $h=q+r_1-\delta$、$\delta=\dim(\mathcal Z^\perp\cap W)-p$ 并用 $p=\dim C$、$\dim(W\cap C)=p-\dim\pi(W)$ 即得。$\square$
 *推论（可判的二分）*：设 $w=\dim\pi(W)$、$\dim(\mathbb C^n/C)=n-p$。若 $q+w>n-p$，则**任何** $R$ 都与 $\pi(W)$ 相交，Type I 在该阶**不可能发生**；若 $q+w\le n-p$，则"避开"是 $\\operatorname{Gr}(q,\mathbb C^n/C)$ 中的**开稠**条件，Type I 是该阶的**一般情形**——要它不发生，必须靠 $(5a)$ 把可容许簇整个压进 incidence 子簇（这正是 incidence/occlusion 现象）。
 
-*位置*：本文件 B.11；[workspace/augmentation_family/attempts/57_gap_arithmetic.md](../../workspace/augmentation_family/attempts/57_gap_arithmetic.md)。
+*位置*：本文件 B.11；[workspace/q1_false/feasibility_geometry/attempts/57_gap_arithmetic.md](../../workspace/q1_false/feasibility_geometry/attempts/57_gap_arithmetic.md)。
 
 **B.11（c）〔原 B.11c〕（$h$ 的**无条件**线性公式；取代原来依赖未定义 $V'$ 的"整族一致"）** 设 $\mathcal L$ 行满秩、
 $\operatorname{row}L_0\subseteq\operatorname{row}\mathcal L$，记 $R=\operatorname{row}\mathcal L$、

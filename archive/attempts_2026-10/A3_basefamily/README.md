@@ -36,15 +36,15 @@ $$\boxed{\ q1\ \text{的复杂度}\ =\ \exists S\ \text{的复杂度}\ }$$
 | **A3-1** | 写出 $a_j(S)$ 对 $S$ 的显式依赖 | 给定 $S$ 的基，用 $A,C,L_0$ 表达 $T_S,B_S,P(\lambda)$，再算系数向量 | 空白 |
 | **A3-2** | $\pi_S:\mathcal X_{s,k,\ell}\to\mathcal B_{s,k,\ell}$ 的支配性 | 显式有理截面（首选）或 Jacobian 判据 | 空白 |
 | **A3-3** | $\exists S$ 的判定复杂度 | 小情形（$s=1$、$d$ 小）先看是否线性 | 空白 |
-| **A3-4** | 把 $q1$ 重述为"$\exists S$ + 线性条件" | 与 [PCC](../../proof/PCC/README.md) 的 Q-A 对齐 | 空白 |
+| **A3-4** | 把 $q1$ 重述为"$\exists S$ + 线性条件" | 与 [PCC](../../../trash/README.md) 的 Q-A 对齐 | 空白 |
 
 ## 4. 已知的相关结果
 
 | 结果 | 出处 |
 |---|---|
-| 联合入射空间 $\mathcal X_{s,k,\ell}$ 的定义、纤维维数 $(r-k)(m-r)$、非空条件 $r\le h-b$（$\ell=k$）| [proof/global_incidence/](../../proof/global_incidence/README.md) |
-| $(k,\ell)$ 分层与剪枝 $k\le r$、$\ell=k$ | [proof/base_family/](../../proof/base_family/README.md) |
-| 三个维数 $d_{\mathrm{alg}}$、$d_{\mathrm{spec}}$、$d_{\mathrm{image}}$ 必须分开 | [A2 §25.1](../../proof/incidence_strata/README.md) |
+| 联合入射空间 $\mathcal X_{s,k,\ell}$ 的定义、纤维维数 $(r-k)(m-r)$、非空条件 $r\le h-b$（$\ell=k$）| [proof/global_incidence/](../../../trash/README.md) |
+| $(k,\ell)$ 分层与剪枝 $k\le r$、$\ell=k$ | [proof/base_family/](../../../trash/README.md) |
+| 三个维数 $d_{\mathrm{alg}}$、$d_{\mathrm{spec}}$、$d_{\mathrm{image}}$ 必须分开 | [A2 §25.1](../../../trash/README.md) |
 | $\pi_S$ 的**支配性**从未被研究 | —— |
 
 ## 5. 起点建议
@@ -396,7 +396,7 @@ Rightarrow$ **0** |
 
 ### 2026-11-01（分支 1，B 路线）：**第一条 Lean 级结果**
 
-文件：[tools/lean/MyProof/R17A.lean](../../tools/lean/MyProof/R17A.lean)（已进回归，**16 文件全绿**）
+文件：[tools/lean/MyProof/R17A.lean](../../../trash/lean_removed_2026-11-19/archive/attempts_2026-10/A3_basefamily/scripts/R17A.lean)（已进回归，**16 文件全绿**）
 
 **内容**：R17 上见证 $Z=\operatorname{span}(e_5,e_6,-e_4-e_7-e_8)$ 的 $(A)$ 条件，化成**具体整数矩阵恒等式**并机器验证：
 

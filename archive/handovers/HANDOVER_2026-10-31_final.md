@@ -72,7 +72,7 @@ $d=\dim X$。层号 $q=\rho+c$，其中 $\rho=\dim\pi(\mathcal V)$、$c=\dim(\ma
 
 | 问题 | 说明 |
 |---|---|
-| **$q1$** | **DEC-$\Theta$**（= P2 的 Thm 5/6，图卡表述）与 **$\mathrm{DEC}(q)$**（chart-free 的 $Z$-表述）是同一判定问题。多项式 ⟹ $q1$ 假；$\exists\mathbb R$-hard ⟹ $q1$ 强 hard。**上界已得**：$\mathrm{DEC}(q)\in\exists\mathbb R$（[proof/dec_q_existsR/](proof/dec_q_existsR/README.md)，2026-10-31）；**下界/多项式算法仍未知**。 |
+| **$q1$** | **DEC-$\Theta$**（= P2 的 Thm 5/6，图卡表述）与 **$\mathrm{DEC}(q)$**（chart-free 的 $Z$-表述）是同一判定问题。多项式 ⟹ $q1$ 假；$\exists\mathbb R$-hard ⟹ $q1$ 强 hard。**上界已得**：$\mathrm{DEC}(q)\in\exists\mathbb R$（[proof/dec_q_existsR/](../../trash/README.md)，2026-10-31）；**下界/多项式算法仍未知**。 |
 | **$d=4$ 的谱步** | 2026-10-30 已推进：$\dim B=1$ 时可行 $\varphi$ **至多 2 个**（转移映射），批量 12 例全部落定；仅"二次域候选"未实现 ✗ | `proof/layer_program/SPECTRAL_STEP_DESIGN.md` |
 | **EDCI**（定维数条件不变子空间存在性）| 只表述清楚，**未解**；见 `proof/layer_31_theorems/edci.md` |
 | 层级别判定 | 无定理（只有格子级 + 若干区域）|
@@ -228,15 +228,15 @@ python tools/hygiene/audit_retractions.py   # 必须 RC=0
 
 [P1] arXiv:2609.33615 与 [P2] arXiv:2609.37992 已完成**刻画**；项目定位改为"只做复杂度"。
 对照：[literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md](literature/notes/FERNANDO_2026_TWO_PAPERS_vs_PROJECT.md)。
-假设核对（4/5 一致，第 2 条由 [proof/l0_reduction/](proof/l0_reduction/README.md) 解决）：[literature/notes/P1P2_ASSUMPTIONS_CHECK.md](literature/notes/P1P2_ASSUMPTIONS_CHECK.md)。
+假设核对（4/5 一致，第 2 条由 [proof/l0_reduction/](../../trash/README.md) 解决）：[literature/notes/P1P2_ASSUMPTIONS_CHECK.md](literature/notes/P1P2_ASSUMPTIONS_CHECK.md)。
 
 ### 11.2 Phase I（完成）
 
-[proof/spectral_locus/](proof/spectral_locus/README.md)：引理 1（$\lambda=\infty$）、引理 2（修正版 O1：分层闭/可构造）、
+[proof/spectral_locus/](../../trash/README.md)：引理 1（$\lambda=\infty$）、引理 2（修正版 O1：分层闭/可构造）、
 引理 3（Smith 证书）⟹ **$\mathrm{DEC}\text{-}\Theta\in\exists\mathbb R$**（用 $Z$-表述、不枚举图卡、$\forall\lambda$ 消去）。
 新工具：[tools/verification/spectral_gcd.py](tools/verification/spectral_gcd.py)（极大子式 gcd，精确）。
 
-### 11.3 Phase II 的结构结果（读 [proof/h_bound/README.md](proof/h_bound/README.md)）
+### 11.3 Phase II 的结构结果（读 [proof/h_bound/README.md](../../trash/README.md)）
 
 | 结果 | 等级 |
 |---|---|
@@ -244,7 +244,7 @@ python tools/hygiene/audit_retractions.py   # 必须 RC=0
 | **顶层定律**：$\operatorname{rank}(CAZ)=d$ 时 $\mathcal V\cap Z=0$、$h=N_c$，故 $(S)$ 失败 $\iff q=n-r_1$ | 定理 + 数据 188/188 |
 | **阶谱猜想**：可行阶 $=\{n_0-p\}\cup\{q: d\le p,\ q\ne n-r_1\}$ | 数据 53/53 + 薄层探针未推翻 |
 | **公根两型**：结构型（$A$ 在 $\mathcal V$ 内的特征值）/ 耦合型（广义特征值）| 精确例子 |
-| 已推翻（登记）：R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](proof/refuted/README.md) |
+| 已推翻（登记）：R13（$h<n-p$ 必要）、R14（唯一障碍）、R15（功能可观测版唯一障碍）| [proof/refuted/](../../trash/README.md) |
 
 ### 11.4 Phase III（进行中）
 
@@ -261,7 +261,7 @@ $d>p$ 的薄层是难点。**下一步**：薄层的 $(A)$-点构造 → 若能�
 
 ### 11.6 阶谱猜想（**已被 R17 推翻**）
 
-**R17 反例**（构造性、方向正确、功能可观测，[c235](proof/layer_program/c235_order_refute_v2.py)、[R17](proof/refuted/README.md)）：
+**R17 反例**（构造性、方向正确、功能可观测，[c235](proof/layer_program/c235_order_refute_v2.py)、[R17](../../trash/README.md)）：
 $n=8$、$p=2$、$r_1=4$、$C=[e_1;e_2]$，
 $A\colon e_1\mapsto e_3,\ e_2\mapsto e_4,\ e_3\mapsto e_7,\ e_4\mapsto e_8,\ e_5\mapsto e_5,\ e_6\mapsto e_6,\ e_7\mapsto e_1,\ e_8\mapsto e_2$，$L_0=e_3$。
 则 $q=2$（$d=4$）与 $q=3$（$d=3$）上都有 $(A)\wedge(S)$ 的点，而 $q<n_0-p=4$、$d>p$、$Z\not\subseteq\mathcal V$。

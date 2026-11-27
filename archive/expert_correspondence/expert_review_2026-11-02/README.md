@@ -96,7 +96,7 @@ $$\boxed{\text{观测器诱导的最小层铅笔具有受限的 Kronecker 结构
 反例：$Q(\lambda)=\begin{pmatrix}\lambda&1\end{pmatrix}$，秩恒 1，右零空间 $\operatorname{span}\{(1,-\lambda)^{\mathsf T}\}$ **随 $\lambda$ 变**
 ⟹ 右最小指标 $=1$。**常数秩 ⟺ 无有限初等因子**，与最小指标次数无关。
 
-已登记 [proof/refuted R18](../../proof/refuted/README.md)，证书脚本 `tools/verification/kron_identity_probe.py`。
+已登记 [proof/refuted R18](../../../trash/README.md)，证书脚本 `tools/verification/kron_identity_probe.py`。
 
 ## B.2 正确的工具：全局恒等式
 
@@ -162,7 +162,7 @@ $$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
 
 可观性链 $L_k=[C;\dots;CA^{k-1}]$ 恒满足 $(5b)$，专家逐行核对同意；
 建议把它**写进正文**（而不是留在实验里）。已放到
-[proof/observability_chain](../../proof/observability_chain/README.md)（本轮补写）。
+[proof/observability_chain](../../../trash/README.md)（本轮补写）。
 
 ## C.6 优先级（专家给的表）
 
@@ -172,7 +172,7 @@ $$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
 **更新（2026-11-02 晚）**：5 与 6 都已完成——
 - **5**：[kron_t4b_search.py](../../tools/verification/kron_t4b_search.py) 扫 $n=6,7,8,9,10$（每维 6 seed），
   260 个合法铅笔、**188 个可行**，T4-b 的两种等价形式全部成立，**反例 0 个**；
-- **6**：纸面已稳定 ⟹ 做了 **Lean 内核** [tools/lean/MyProof/KronCoeff.lean](../../tools/lean/MyProof/KronCoeff.lean)
+- **6**：纸面已稳定 ⟹ 做了 **Lean 内核** [tools/lean/MyProof/KronCoeff.lean](../../../trash/lean_removed_2026-11-19/tools/lean/MyProof/KronCoeff.lean)
   （`RowContains`、`kron_coeff_chain_strong`、`kron_coeff_mem_N` 等 5 条声明），
   `check_lean.sh` 51/51 OK、STATEMENT_MAP 144 声明 / 132 条 / 0 问题；
   差异（多项式翻译与 Kronecker 结论）在纸面，docs/02 B.6 标注为 [已证-纸面] + [Lean 内核] + [精确验证 150/150]。
@@ -200,7 +200,7 @@ $$\exists\,0\ne w_0\in\ker L:\ Cw_0=CAw_0=0,\ LAw_0\in\operatorname{im}L .$$
 
 $$\sum\varepsilon_j=\operatorname{rank}L-d_{\rm fin}\quad((5a))\qquad
 \sum\varepsilon_j=\operatorname{rank}L\quad((5a)+(5b))$$
-我原来把后者写成 $(5a)$ 的推论。已登记 [R21](../../proof/refuted/README.md)，并更正
+我原来把后者写成 $(5a)$ 的推论。已登记 [R21](../../../trash/README.md)，并更正
 FINAL 报告、docs/02 B.7、TARGET_FORM_T、kronecker/README 与 `verify.py`（现在核对四条恒等式）。
 
 ## D.3 两条新推论（采纳）
@@ -226,7 +226,7 @@ $$R(\lambda)=J\,D(\lambda)^{\mathsf T}=[\lambda E-F\ B],\qquad E=J_1,\ F=J_1X^{\
 
 1. 更正左指标推论（**已做**）；2. 在代码里构造 $R(\lambda)$（**已做**：
 [tools/verification/descriptor_pencil.py](../../tools/verification/descriptor_pencil.py)）；
-3. 证明"左指标 = $R$ 的右指标"（**已做**：[proof/descriptor_reduction](../../proof/descriptor_reduction/README.md)，含精确验证）；
+3. 证明"左指标 = $R$ 的右指标"（**已做**：[proof/descriptor_reduction](../../../trash/README.md)，含精确验证）；
 4. 找 descriptor 可控性指标的文献；5. 找划分的限制；6. 视情况 Lean 化行列式因子引理。
 
 ---

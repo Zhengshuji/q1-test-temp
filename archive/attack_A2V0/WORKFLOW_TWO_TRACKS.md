@@ -11,8 +11,8 @@ q1 问的是：**计算 $q_{\min}$ 是否 NP-hard？**
 
 | 方向 | 要证 | 对应 | 目录 |
 |---|---|---|---|
-| **Q1-FALSE** | $q_{\min}$ 多项式可算 ⟹ **q1 = 假** | [TWO_DIRECTIONS](TWO_DIRECTIONS.md) 方向 A | [`q1_false/`](q1_false/README.md) |
-| **Q1-TRUE** | 存在归约 ⟹ **q1 = 真** | [TWO_DIRECTIONS](TWO_DIRECTIONS.md) 方向 B | [`q1_true/`](q1_true/README.md) |
+| **Q1-FALSE** | $q_{\min}$ 多项式可算 ⟹ **q1 = 假** | [TWO_DIRECTIONS](TWO_DIRECTIONS.md) 方向 A | [`q1_false/`](../../trash/README.md) |
+| **Q1-TRUE** | 存在归约 ⟹ **q1 = 真** | [TWO_DIRECTIONS](TWO_DIRECTIONS.md) 方向 B | [`q1_true/`](../../trash/README.md) |
 
 两者**互斥且穷尽**：必有一个成立（或都未定）。任一方向完成，另一个立即终止。
 
