@@ -1,0 +1,75 @@
+- generic [ref=e1]:
+  - generic [ref=e6]:
+    - banner [ref=e8]:
+      - generic [ref=e10]:
+        - button "登录" [ref=e11] [cursor=pointer]
+        - button "免费注册" [ref=e12] [cursor=pointer]
+    - generic [ref=e14]:
+      - main [ref=e15]:
+        - region "对话" [ref=e17]:
+          - generic [ref=e20]:
+            - generic:
+              - generic:
+                - generic:
+                  - list "对话"
+      - generic [ref=e23]:
+        - navigation "Sidebar shortcuts":
+          - link "ChatGPT 徽标" [ref=e24] [cursor=pointer]:
+            - /url: /
+            - img "ChatGPT" [ref=e25]
+          - navigation "侧边栏" [ref=e34]:
+            - link "新聊天" [ref=e35] [cursor=pointer]:
+              - /url: /?noauth_recent_chat_failed=1
+            - link "图像" [ref=e41] [cursor=pointer]:
+              - /url: /images
+            - link "插件" [ref=e49] [cursor=pointer]:
+              - /url: /plugins?plugins_landing=1
+            - link "查看套餐和定价" [ref=e54] [cursor=pointer]:
+              - /url: https://openai.com/chatgpt/pricing/
+            - link "帮助" [ref=e64] [cursor=pointer]:
+              - /url: https://help.openai.com/zh-hans-cn/collections/3742473-chatgpt
+            - button "深度研究" [ref=e73] [cursor=pointer]
+            - link "设置" [ref=e78] [cursor=pointer]:
+              - /url: /settings
+        - complementary "侧边栏" [ref=e84]:
+          - button "关闭边栏" [ref=e88] [cursor=pointer]
+          - generic [ref=e93]:
+            - heading "获取为你量身定制的回复" [level=2] [ref=e94]
+            - paragraph [ref=e95]: 登录以获取基于已保存聊天的回答，并可创建图像和上传文件。
+            - button "登录" [ref=e96] [cursor=pointer]
+    - generic [ref=e99]:
+      - contentinfo [ref=e100]:
+        - generic [ref=e105]:
+          - heading "我们先从哪里开始呢？" [level=1] [ref=e107]
+          - generic [ref=e108]:
+            - button "我可以问些什么？" [ref=e114] [cursor=pointer]
+            - generic [ref=e116]:
+              - dialog "使用语音功能与 ChatGPT 交谈" [ref=e117]:
+                - button "关闭" [ref=e119] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e120]: ×
+              - generic [ref=e126]:
+                - generic [ref=e130]:
+                  - generic [ref=e131]: 与 ChatGPT 聊天
+                  - textbox "与 ChatGPT 聊天" [ref=e134]:
+                    - /placeholder: 询问 ChatGPT
+                - generic [ref=e135]:
+                  - button "添加文件等" [ref=e137] [cursor=pointer]
+                  - generic [ref=e140]:
+                    - button "开始听写" [ref=e142] [cursor=pointer]
+                    - link "开启语音" [ref=e146] [cursor=pointer]:
+                      - /url: https://chatgpt.com/?mode=voice
+      - paragraph [ref=e152]:
+        - generic [ref=e153]:
+          - text: ChatGPT 是 AI。使用即表示你同意我们的
+          - link "条款" [ref=e154] [cursor=pointer]:
+            - /url: https://openai.com/terms
+          - text: 和
+          - link "隐私政策" [ref=e155] [cursor=pointer]:
+            - /url: https://openai.com/privacy
+          - text: 。聊天内容可能会被审核，并用于改进我们的 AI 模型。
+          - link "了解更多：了解您的数据如何用于改进 AI 模型" [ref=e156] [cursor=pointer]:
+            - /url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+            - text: 了解更多
+  - generic [ref=e157]:
+    - alert
+    - status

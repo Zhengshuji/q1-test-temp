@@ -1,0 +1,693 @@
+JournalofPureandAppliedAlgebra216(2012)800–810
+Contents lists available at SciVerse ScienceDirect
+JournalofPureandAppliedAlgebra
+journal homepage: www.elsevier.com/locate/jpaa
+ParameterspacesofSchubertvarietiesinhyperplanesectionsof
+Grassmannians
+RichardAbdelkerim,IzzetCoskun ∗
+UniversityofIllinoisatChicago,DepartmentofMathematics,StatisticsandComputerScience,Chicago,IL60607,UnitedStates
+a r t i c l e i n f o
+Articlehistory:
+Received21February2011
+Receivedinrevisedform10July2011
+Availableonline25September2011
+CommunicatedbyR.Vakil
+MSC:
+Primary:14M15;14N35;32M10
+a b s t r a c t
+LinearsectionsofGrassmanniansprovideimportantexamplesofvarieties.Thegeometry
+oftheselinearsectionsiscloselytiedtothespacesofSchubertvarietiescontainedinthem.
+Inthispaper,wedescribethespacesofSchubertvarietiescontainedinhyperplanesections
+ofG(2,n).Thegroup PGL(n)actswithfinitelymanyorbitsonthedualofthePlückerspace
+P∗(2V ).Theorbitsaredeterminedbythesingularlocusof H ∩G(2,n).ForHineachorbit,
+wedescribethespacesofSchubertvarietiescontainedin H ∩G(2,n).Wealsodiscusssome
+generalizationsto G(k,n).
+©2011ElsevierB.V.Allrightsreserved.
+1. Introduction
+LinearsectionsofGrassmanniansprovideexamplesthatplayanimportantroleinmanybranchesofalgebraicgeometry,
+includingtheclassificationofvarieties,derivedequivalencesandmirrorsymmetry.Forexample,generalcodimension4
+linearsectionsof G(2,5)areDelPezzosurfacesofdegree5(see[ 3])andgeneralcodimension7linearsectionsof G(2,7)
+areCalabi–Yauthreefolds (see[2,12]).Thegeometryofalinearsection XofaGrassmannianiscloselytiedtothespacesof
+Schubertvarietiescontainedin X,whichprovidecrucialinformationaboutthecohomologyandHodgestructureof X(see
+[5]andChapter6of[ 6]).Inthispaper,wewilldescribethespacesofSchubertvarietiescontainedinahyperplanesection
+ofaGrassmannian.
+LetG(k,n)denotetheGrassmannianparameterizing k-dimensionalsubspacesofafixed n-dimensionalvectorspace V.
+Let λdenoteapartitionwhosepartssatisfy
+n −k ≥ λ1 ≥ λ2 ≥ · · · ≥λk ≥0.
+Whenwritingapartition,thepartsthatareequaltozeroareoftenomitted.Formanypurposes,itismoreconvenient
+togrouptogetherthepartsof λthatareequal.Wewillwrite λalsoas λ = (µ
+i1
+1 , . . . , µitt )andset ks = ∑sj=1ij,where
+µ1 > µ2 > · · ·> µtand
+µ1 = λ1 = · · · =λk1 , µ2 = λk1+1 = · · · =λk2 , . . . , µt = λkt−1+1 = · · · =λk.
+Givenapartition λandaflag F• :F1 ⊂F2 ⊂ · · · ⊂Fn =V ,theSchubertvariety Σλ(F•)isdefinedas
+Σλ(F•) = {[W ] ∈G(k,n) |dim(W ∩Fn−k+i−λi ) ≥i}. (1)
+Wewilloftenabusenotationbydroppingthereferencetotheflag.Whenwewouldliketoemphasizetheflagelements
+Fn−k+i−λiimposingrankconditions,wewillwrite Σλ(Fn−k+1−λ1 ⊂ · · · ⊂Fn−λk ).Thecohomologyclass σλoftheSchubert
+varietydependsonlyonthepartition λandnotonthechoiceofflag.TheSchubertclasses σλ,as λvariesoverallallowed
+partitions,forma Z-basisforthecohomologyof G(k,n)[6,Section1.5].
+∗ Correspondingauthor.
+E-mailaddresses:rjabdel@math.uic.edu(R.Abdelkerim),coskun@math.uic.edu(I.Coskun).
+0022-4049/$–seefrontmatter ©2011ElsevierB.V.Allrightsreserved.
+doi:10.1016/j.jpaa.2011.08.013
+R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810 801
+ThePlückermapembedstheGrassmannian G(k,n)in P(kV ).LetHbeahyperplanein P(kV ).Let
+X(λ,H) = {Σλ(F•) | Σλ(F•) ⊂G(k,n) ∩H}
+denotethespaceofSchubertvarietieswithclass σλcontainedinG(k,n) ∩H.Inthenextsection,wewillseethat X(λ,H)is
+aclosedalgebraicsubsetofasuitablepartialflagvariety( X(λ,H)maybereducible).Thepurposeofthispaperistodescribe
+X(λ,H)indetailwhen k =2andHisarbitrary.Wewillalsodiscusssomegeneralizationstolarger k.
+Thereisanaturalincidencecorrespondence
+I(λ) = {(Σλ(F•),H) | Σλ(F•) ⊂H}
+parameterizingpairsofaSchubertvariety Σλ(F•)andahyperplane HinthePlückerspacecontaining Σλ(F•).Let π2denote
+thenaturalprojectionto P∗(kV ).Thefirstproblemthatweaddressischaracterizingtheimageof π2.Beforestatingour
+theorems,werecallthecaseof G(2,4).
+Example 1.1 (SpacesofSchubertVarietiesinG (2,4)).The Plücker map embedsG(2,4) in P5 as a smooth quadric
+hypersurfaceQ.Thedualof Qisasmoothquadrichypersurfacein P5∗[7,Section15].Sincesmoothquadrichypersurfacesare
+homogeneous,itiseasytoseethatahyperplanesectionof Qiseithersmoothorsingularatexactlyonepoint.Acodimension
+1Schubertvariety Σ1(V2 ⊂V4)issingularatthepointof G(2,4)correspondingto V2(seeSection 2).Byhomogeneity,we
+concludethatahyperplanesectionof G(2,4)iseithersmoothoracodimension1Schubertvariety.
+TheimageofaSchubertvariety Σ2,1isalineon Q.Conversely,everylineon QisaSchubertvarietywithclass σ2,1.
+Therefore,theFanovariety F1(Q )parameterizinglineson Qisisomorphictotheflagvariety F (1,3;4)[7,Section6].
+LetX =G(2,4) ∩Hbeasmoothhyperplanesectionof G(2,4).Then Xisasmoothquadricthreefold.TheFanovariety
+F1(X)parameterizinglineson XistheorthogonalGrassmannian OG(2,5),whichisisomorphicto P3.
+Ontheotherhand,let Y = Σ1(V2 ⊂V4)beasingularhyperplanesectionof G(2,4).Then Yisaconeoverasmooth
+quadricsurfacewhosevertexisthepointcorrespondingtothetwo-dimensionalvectorspace V2.TheFanovariety F1(Y )
+parameterizinglineson Yhastwoirreduciblecomponents Z1andZ2.BothZ1andZ2areisomorphictotheblow-upof P3along
+aline.Thetwocomponents Z1andZ2intersectexactlyalongtheexceptionaldivisorsofthetwoblow-ups.Thecomponents
+Z1andZ2canbegeometricallydescribedasfollows.Let l = Σ2,1(F1 ⊂F3)bealineon G(2,4).Theline liscontainedin Y
+ifallofthetwo-dimensionalsubspacesparameterizedby lintersectV2defining Σ1(V2 ⊂V4)non-trivially.Therearetwo
+possibilities.EitherV2 ⊂F3andF1isanarbitraryone-dimensionalsubspaceof F3;orF3isarbitraryand F1 =F3 ∩V2.These
+twopossibilitiescorrespondtothetwocomponents Z1andZ2.
+TheimageofaSchubertvariety Σ1,1or Σ2underthePlückermapisaplaneonthequadrichypersurface Q.Conversely,
+everyplaneon QisaSchubertvarietyoftheform Σ1,1or Σ2.Thesevarietiesareparameterizedby P3∗and P3,respectively.
+BytheLefschetzHyperplaneTheorem[ 6,Section1.2],asmoothquadricthreefolddoesnotcontainanyplanes.Therefore,
+thesmoothhyperplanesection XofG(2,4)doesnotcontainanySchubertvarieties Σ1,1or Σ2.Ontheotherhand, Yis
+aconeoveraquadricsurface.Suchathreefoldhastwoone-dimensionalfamiliesofplanesbothparameterizedby P1.
+Thetwocomponentsaredistinguishedbythecohomologyclassoftheplanesthattheyparameterize.Hence,thespace
+ofSchubertvarietiesofthetype Σ1,1or Σ2onYarebothparameterizedby P1.Noticethatinthesetwocasestheincidence
+correspondences I(1,1)and I(2)bothhavedimension5 = dim(P∗(2V ));however,thesecondprojectionisnot
+surjective[7,Example12.5].
+Ingeneral, PGL(n)actswithfinitelymanyorbitson P∗(2V )[5,Section2](see Proposition2.5).Theequationofa
+hyperplaneHinthePlückerspace P(2V )canbeexpressedas ∑ai,jei ∧ej =0.Therefore, Hmaybeviewedasaskew-
+symmetricmatrix QH.Thedimensionofthekernelof QHistheinvariantthatdeterminestheorbitsof PGL(n)on P∗(2V )
+[5,Section2](seethediscussioninSection 2precedingProposition2.5).Thedenseopenorbitcorrespondstohyperplanes
+HsuchthatG(2,n) ∩Hissmooth.Thedualvariety G(2,n)∗parameterizinghyperplanestangentto G(2,n)decomposesinto
+finitelymanyorbitsdependingonthesingularlocusof H ∩G(2,n).FollowingLemma2.4,wewillseethat,for H ∈G(2,n)∗,
+thesingularlocusof G(2,n) ∩HisaSchubertvarietyoftheform Σ2r,2rforsome1 ≤r ≤ ⌊n−22 ⌋[5,Section2].Let Srdenote
+thelocusin P∗(2V )parameterizinghyperplanesHsuchthatthesingularlocusof G(2,n) ∩HcontainsaSchubertvariety
+oftheform Σ2r,2r.Byconvention,weset S⌈n−12 ⌉tobe P∗(2V ).Wethushave
+S1 ⊂S2 ⊂ · · · ⊂S⌈n−12 ⌉
+andthe PGL(n)orbitson P∗(2V )arethelocallyclosedsubsets Sr /Sr−1(see[5,Section2]and Proposition2.5).
+Ourfirsttheoremcharacterizestheimageof π2(I(λ))whenk =2.
+Theorem 1.2. Let λ = (a,b)beapartitionforG (2,n).Theimageofthemap
+π2 : I(a,b) → P∗
+
+2
+V
+
+containsSrifandonlyif ⌈a+b2 ⌉ ≥r.Inparticular,themap π2issurjectiveifandonlyif ⌈a+b2 ⌉ > n−22 .
+802 R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810
+Theorem1.2impliesthatif H ∈Sr /Sr−1,then X((a,b),H)isnotemptyifandonlyif ⌈a+b2 ⌉ ≥r.Thisraisesthequestion
+ofhowtodescribe X((a,b),H)incaseswhereitisnotempty.Oursecondtheoremaddressesthisquestion.
+LetQbeaskew-symmetricformonan n-dimensionalvectorspace V.If Qisnon-degenerate,then n = 2rhastobe
+even.Alinearspace Wiscalled isotropicwithrespectto Qiftherestrictionof QtoWisidenticallyzero.Givenavector
+spaceW,let W ⊥denotethesetofvectors v ∈ V suchthat vTQ w = 0forevery w ∈ W.If Q isnon-degenerate,
+thevarietyparameterizingthe k-dimensionalisotropicsubspacesof Viscalled theisotropicGrassmannianSG (k,2r).The
+isotropicGrassmannian SG(k,2r)isahomogeneousvarietyforthesymplecticgroup Sp(2r).Anisotropicsubspaceofa
+non-degenerateskew-symmetricformhasatmosthalfthedimension;hence k ≤r.
+Theorem 1.3. LetHbeahyperplanein P(2V )suchthat [H] ∈P∗(2V )iscontainedinthe PGL(n)orbitSr /Sr−1.LetF n−2r
+bethekernelofthecorrespondingskew-symmetricformQ H.Let (a,b)beapartitionforG (2,n)suchthat ⌈a+b2 ⌉ ≥r.Let
+M =max (0,n −1 −a −min(r,b)) and N =min
+
+n −a −1,n −r −
+a +b +1
+2
+
+.
+(1)Assumethata ̸= b.ThentheirreduciblecomponentsZ jofX ((a,b),H)areinone-to-onecorrespondencewithintegers
+M ≤ j ≤ N.TheirreduciblecomponentZ jparameterizespairs (Vn−a−1 ⊂ Vn−b)inF (n −a −1,n −b;n)suchthat
+Vn−a−1isaQ H-isotropicsubspacewith dim(Vn−a−1 ∩Fn−2r ) ≥jandV n−bisalinearspaceV n−a−1 ⊂Vn−b ⊂V ⊥n−a−1with
+dim(Vn−b ∩Fn−2r ) ≥2n −2r −a −b −1 −j.ThedimensionofZ jisgivenby
+dim(Zj) = (a +1 −b)(a +b +j −n +1) −j
+(4r +3a +3j −3n +4)
+2
++ (n −a −1)(3a +j −n +4)
+2
+.
+(2)Assumethata =b.ThenX ((a,a),H)parameterizesQH-isotropicsubspacesofdimensionn −a.Inparticular,X ((a,a),H)
+isirreducibleand
+dim(X((a,a),H)) =
+
+r2+r
+2 + (n −a)(a −r) ifn ≥a +r(n−a)(3a−n+1)
+2 ifn <a +r.
+Somespecialcasesofthetheoremareworthhighlightingforthebeautyofthegeometry.
+Corollary 1.4. Let [H] ∈Sr /Sr−1.ThenX ((r,r),H)isisomorphictotheLagrangianGrassmannianSG (r,2r).Inparticular,
+X((r,r),H)isirreducibleandofdimension
+r+1
+2
+
+.
+Corollary 1.5. Let [H] ∈Sr /Sr−1anda +b +1 =2r,thenX ((a,b),H)isisomorphictotheisotropicGrassmannianSG (b,2r).
+Inparticular,X ((a,b),H)isirreducibleandofdimension b(2a−b+3)2 .
+Corollary 1.6. Let [H] ∈Sr /Sr−1anda +1 ≥2r.ThenX ((a,0),H)isisomorphictotheGrassmannianG (n −a −1,n −2r);
+henceitisirreducibleandofdimension (n −a −1)(a +1 −2r).
+Corollary 1.7. Letabeodd.Then π2isabirationalmapfrom I(a,0)toS (a+1)/2.Inparticular,whennisodd,asmoothhyperplane
+sectionofG (2,n)containsauniquelinearspaceofdimensionn −2.Geometrically,thislinearspacecorrespondstotwo-
+dimensionalsubspacesthatcontainthekernelofQ H.Consequently,whennisodd,thelinearspaceoflargestdimensionona
+generalcodimension2linearsectionofG (2,n)hasdimensionn −3.
+Corollary 1.8. Let [H] ∈S1bethehyperplanedefiningtheSchubertvariety Σ1(Fn−2 ⊂Fn)andleta >b >0.ThenX ((a,b),H)
+istheunionofthefollowingtwoSchubertvarietiesinF (n −a −1,n −b;n):
+(1) {(Vn−a−1 ⊂Vn−b) |Vn−a−1 ⊂Fn−2},
+(2) {(Vn−a−1 ⊂Vn−b) |dim(Vn−b ∩Fn−2) ≥n −b −1}.
+Whenn −2 >k >2, PGL(n)nolongeractswithfinitelymanyorbitson P∗(kV )(exceptwhenk =3andn =6,7or8
+[5,Section2.1]).Itis,therefore,unrealistictohopeforascompleteaclassificationofthespaces X(λ,H).However, X(λ,H)
+canbeeasilydescribedfor Hincertainorbitsof PGL(n).Wewillgivesomeexamplesbelow.
+Proposition 1.9. Let λbeapartitionforG (k,n)suchthat λ1 <n −kand λk =0.Thentheimageofthesecondprojection
+π2(I(λ))iscontainedinthedualvarietyG (k,n)∗.Inparticular, π2isnotsurjective.Ontheotherhand,let λbeapartitionsuch
+thateither λk−1 =n −kand λk >0,or λ1 =n −kand λk =n −k −1.Then π2issurjective.
+Acorollaryoftheproofofthepropositionisworthmentioning.
+Corollary 1.10. Let λbethepartition λ1 = · · · =λk−1 =n −k −1and λk =0.Then π2(I(λ)) =G(k,n)∗.
+Itisveryraretohaveanexplicit,concreteresolutionofsingularitiesofavariety. Corollary1.10providessucharesolution
+forthedualoftheGrassmannianinitsPlückerembedding.
+R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810 803
+Corollary 1.11. Letn −2 >k >2.Let λbethepartition λ1 = · · · =λk−1 =n −k −1and λk =0.LetN =
+n
+k
+
+−k(n −k) −2.
+Thentheincidencecorrespondence I(λ)isa PN-bundleoverG (k,n)andissmooth.Themap π2isabirationalmapfrom I(λ)
+ontoG (k,n)∗andgivesaresolutionofsingularitiesofG (k,n)∗.
+Finally,westatetheanalogueof Corollary1.8forarbitraryk.
+Proposition 1.12. LetHbethehyperplanein P(kV )definingthecodimension1Schubertvariety Σ1(Fn−k ⊂Fn−k+2 ⊂ · · · ⊂
+Fn).Let λ = (µ
+i1
+1 , . . . , µitt )beapartition.Let δdenotetheKröneckerdeltafunction.ThenX (λ,H)hast − δ0,µt irreducible
+componentsZ jwith1 ≤ j ≤ t − δ0,µt.ThecomponentZ jistheSchubertvarietyinF (n −k +k1 − µ1, . . . ,n − µt ;n)
+parameterizingflags (Vn−k+k1−µ1 ⊂ · · · ⊂Vn−µt )suchthat dim(Vn−k+kj−µj ∩Fn−k) ≥n −k − µj +1.
+The organization of the paper is as follows. In Section2, we will recall basic facts concerning the geometry of
+Grassmannians,SchubertvarietiesandthedualvarietytotheGrassmannianinitsPlückerembedding.InSection 3,wewill
+proveTheorem1.2,Proposition1.9andtheircorollaries.InSection 4,wewillprove Theorem1.3anddiscussitscorollaries.
+2. Preliminaries concerning the geometry of Grassmannians
+Inthissection,werecallsomebasicfactsconcerningthegeometryofGrassmanniansandSchubertvarieties.Forthe
+reader’sconvenience,wesketchtheproofsofsomeclassicalfactsconcerning G(2,n)∗.Wereferthereaderto[ 6,7]forfacts
+concerningGrassmanniansandSchubertvarieties,to[ 5,11]forfactsconcerningthedualvariety G(2,n)∗,andto[ 1,4]for
+factsconcerningsingularitiesofSchubertvarieties.
+Inordertominimizeconfusion,wewilldenotethepointintheGrassmannian G(k,n)correspondingtoa k-dimensional
+subspaceWby [W ].
+Parameter spaces of Schubert varieties.AlthoughitisstandardintheliteraturetodefineaSchubertvarietybyEq. (1),the
+Schubertvarietydoesnotdeterminetheflag.Infact,theSchubertvarietydoesnotevendeterminetheelementsoftheflag
+Fn−k+i−λithatimposetherankconditionsdefiningtheSchubertvariety.
+Forexample, Σ1,1(F2 ⊂ F3)and Σ1,1(F ′2 ⊂ F3)definethesameSchubertvarietyin G(2,4)foranytwo F2andF ′2,
+two-dimensionalsubspacescontainedin F3.Onceatwo-dimensionalsubspace Wiscontainedin F3,then Wautomatically
+intersectsanytwo-dimensionalsubspaceof F3non-trivially.
+InordertocharacterizetheflagsthatdefinethesameSchubertvariety,itismoreconvenienttogrouptherepeatedparts
+inthepartition λ.Recallthatweexpress λas λ = (µ
+i1
+1 , . . . , µitt ),where
+λ1 = · · · =λi1 = µ1, λi1+1 = · · ·λi1+i2 = µ2, . . . , λi1+···+it−1+1 = · · · =λk = µt
+and
+n −k ≥ µ1 > µ2 > · · ·> µt ≥0.
+Forsimplicity,set ks = ∑sj=1ij.Inparticular, kt =k.TheSchubertvariety Σλ(F•)canequivalentlybedefinedas
+Σλ(F•) = {[W ] ∈G(k,n) |dim(W ∩Fn−k+kj−µj ) ≥kjfor1 ≤j ≤t}. (2)
+OnceWintersectsFn−k+ks−µsina ks-dimensionalsubspace,itintersects Fn−k+ks−µs−jinasubspaceofdimensionatleast
+ks −j.Consequently,therankconditionsinEq. (2)implyalltherankconditionsinEq. (1).Conversely,itiseasytoseethat
+theSchubertvarietydeterminesthelinearspaces Fn−k+ks−µsfor1 ≤s ≤t.Consequently,wecanusethepartialflagvariety
+F (n −k +k1 − µ1, . . . ,n − µt ;n)asaparameterspaceforSchubertvarietiesin G(k,n)withcohomologyclass σλ.Thespace
+X(λ,H)isthennaturallyaclosedalgebraicsubsetof F (n −k +k1 − µ1, . . . ,n − µt ;n).
+Wehaveanaturalincidencecorrespondence I(λ)
+I(λ) = {(Σλ(F•),H) | Σλ(F•) ⊂H}
+π1 ↙ ↘ π2
+F (n −k +k1 − µ1, . . . ,n − µt ;n) P∗(kV )
+consistingofpairsofaSchubertvariety Σλ(F•)andahyperplanecontainingit.Thefirstprojection π1realizes I(λ)asa
+projectivebundleoverthepartialflagvariety F (n −k +k1 − µ1, . . . ,n − µt ;n).Thefibersareisomorphicto PH0(IΣλ (1)),
+whereIΣλ denotestheidealsheafof Σλ,andareallprojectivespacesofthesamedimension.Consequently, I(λ)is
+irreducibleandsmooth[ 13,TheoremI.6.8].Note,however,thatthesecondprojection π2israrelyflatandismuchharder
+tounderstand.
+The Plücker embedding of the Grassmannian. TheGrassmannian G(k,n)isasmooth,projectivevarietyofdimension
+k(n −k).ThePlückermapembeds G(k,n)into P(kV ).TheimageoftheGrassmannianunderthisembeddingisthespace
+oftotallydecomposablewedges.InthePlückerembedding,thelinearsubspacesof G(k,n)haveaconcretedescription.Aline
+onG(k,n)correspondstoafamilyof k-dimensionalsubspacesof Vthatcontainafixed (k −1)-dimensionalsubspaceand
+arecontainedinafixed (k +1)-dimensionalsubspace.Moregenerally,alinearspaceofdimension sonG(k,n)corresponds
+toeitherafamilyof k-dimensionalsubspacesthatcontainafixed (k −1)-dimensionalspaceandarecontainedinafixed
+804 R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810
+(k +s)-dimensionalsubspace,orafamilyof k-dimensionalsubspacesthatarecontainedinafixed (k +1)-dimensional
+subspaceandcontainafixed (k −s)-dimensionalsubspace[7,Section6].Ofcourse,thefirstpossibilitycanonlyexistwhen
+k +s ≤nandthesecondpossibilitycanonlyexistwhen s ≤k.
+Thetangentspace T[W ]G(k,n)isnaturallyisomorphictoHom (W ,V /W )[7,Section16].Wecanalsoexplicitlydescribe
+theprojectivizedtangentspaceof G(k,n)inthePlückerembedding.Chooseabasis e1, . . . ,enforVsuchthatWisgivenas
+thespanofthevectors e1, . . . ,ek.ThenunderthePlückerembedding,theimageof [W ]ise1 ∧e2 ∧ · · · ∧ek.Leti1 < · · ·<ik
+beasetofindicessuchthatthecardinalityoftheset {i1, . . . ,ik} − {1,2, . . . ,k}isatmost1.Sincewecanreplaceanyofthe
+elements1 ≤i ≤kbyoneoftheelements k <j ≤n,thereare k(n −k) +1suchsets.Theprojectivizedtangentspaceof
+G(k,n)atWisspannedbythe k(n −k) +1points ei1 ∧ · · · ∧eikin P(kV )definedbysettingallthePlückercoordinates
+butpi1,...ikequaltozero.Toprovethisdescriptionofthetangentspace,observethatthelinespannedby ei1 ∧ · · · ∧eikand
+e1 ∧ · · · ∧ekiscontainedintheGrassmannian G(k,n).Sincethetangentspaceat [W ]containseverylinein G(k,n)passing
+through [W ],weconcludethattheprojectivizedtangentspaceat [W ]containsthespanofthepoints ei1 ∧ · · · ∧eik.Since
+boththeseprojectivespaceshavedimension k(n −k),weconcludethattheyareequal.
+Let ΣλbeaSchubertvarietyin G(k,n).Then Σλiscutouton G(k,n)byhyperplanes.Thesehyperplanescanbeexplicitly
+writtenasfollows.Supposewechooseourflagsuchthat Fiisthespanofthevectors e1, . . . ,ei.ThentheSchubertvariety
+Σλ(F•)iscutoutbythePlückercoordinates pi1,...,ik =0,whereatleastforone j,ij >n −k +j − λj[9].Specializingtothe
+casek =2,weobtainthefollowinglemma.
+Lemma 2.1. ThedimensionofthevectorspaceoflinearspacescontainingaSchubertvariety Σa,binG (2,n)isgivenby
+h0(IΣa,b (1)) =
+
+n
+2
+
+−
+
+n −b
+2
+
++
+
+a −b +1
+2
+
+.
+ApplyingtheTheoremontheDimensionofFibers[ 13,TheoremI.6.7]tothefirstprojection π1 : I(a,a) →F (n −a −
+1,n −b;n),weobtainthefollowingcorollary.
+Corollary 2.2. Ifa =b,thenthefirstprojection
+π1 : I(a,a) →F (n −a;n) =G(n −a,n)
+exhibits I(a,a)asaprojectivespacebundleoverG (n −a,n)withfibersofdimension
+
+n
+2
+
+−
+
+n −a
+2
+
+−1.
+Inparticular, I(a,a)issmooth,irreducibleand
+dim(I(a,a)) =
+a(4n −3a −1)
+2
+−1.
+Ifa >b,thenthefirstprojection
+π1 : I(a,b) →F (n −a −1,n −b;n)
+exhibits I(a,b)asaprojectivespacebundleoverF (n −a −1,n −b;n)withfibersofdimension
+
+n
+2
+
+−
+
+n −b
+2
+
++
+
+a −b +1
+2
+
+−1.
+Inparticular, I(a,b)issmooth,irreducibleand
+dim(I(a,b)) =n(a +b +1) −
+a2 +3a
+2
+−b2 −2.
+Singularities of Schubert varieties. Givenapartition λ,asingularpartition λsassociatedwith λisobtainedbyaddinga
+hooktothepartition λ.Moreexplicitly,if λ = (µ
+i1
+1 , . . . , µitt ),then λsisanyofthepartitions
+(µ
+i1
+1 , . . . , µ
+iu−2
+u−2, (µu−1 +1)iu−1+1, µiu−1u , µiu+1u+1, . . . , µitt )
+providedthattheyareadmissiblefor G(k,n),whereitisunderstoodthatif µu−1 +1 = µu−2,thosepartshavetobegrouped
+together.Forexample,if (5,3,2,2,1)isapartitionfor G(5,11),thenthesingularpartitionsare (6,6,2,2,1), (5,4,4,2,1)
+and (5,3,3,3,3).ThesingularlocusoftheSchubertvariety Σλ(F•)istheunionof Σλs (F•)as λsvariesoverallallowable
+singularpartitionsassociatedwith λ.Inparticular, Σa,binG(2,n)issmoothifandonlyif a =n −2or a =b.Otherwise,
+thesingularlocusof Σa,b(Fn−1−a ⊂Fn−b)is Σa+1,a+1(Fn−2−a ⊂Fn−1−a)[1].
+Lemma 2.3. LetHbeahyperplanein P(kV ).LetV 1bealinearspacewith dim(V1) ≥ksuchthatH ∩G(k,n)issingularat
+every [W ] ∈G(k,n)suchthatW ⊂V1.ThenforanylinearspaceUsuchthat dim(U ∩V1) ≥k −1, [U] ∈G(k,n) ∩H.
+R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810 805
+Proof.IfU ⊂V1,thelemmaisimmediatebyassumption.Observethatifaline lonG(k,n)intersectsthesingularlocusof
+H ∩G(k,n),thenbyBezout’sTheorem[ 8,I.7.7],liscontainedin H ∩G(k,n).Wemayassumethat U ̸⊂V1.LetFk−1 =U ∩V1
+andlet Wbea k-dimensionalsubspaceof V1containingFk−1.Thenthe k-dimensionalsubspacescontainedin Span(U,W )
+andcontaining Fk−1areparameterizedbyaline linG(k,n).Theline lcontains [W ]whichisasingularpointof H ∩G(k,n)
+byassumption.Hence l ⊂H ∩G(k,n).Since [U]isalsoapointon l,weconcludethat [U] ∈H ∩G(k,n).Thisconcludesthe
+proofofthelemma. 
+Lemma 2.4. LetHbeahyperplanein P(2V ).LetV 1,V2betwolinearsubspacesofVsuchthat dim(Vi) ≥ 2.Assumethat
+H ∩G(2,n)issingularalongeverytwo-dimensionalsubspacecontainedinV i,1 ≤ i ≤ 2.ThenH ∩G(2,n)containsevery
+two-dimensionalsubspacethatintersectsSpan (V1,V2)non-triviallyandissingularalongeverytwo-dimensionalsubspacethat
+iscontainedinSpan (V1,V2).
+Proof.LetWbeatwo-dimensionalsubspacethatintersects Span(V1,V2)inaone-dimensionalsubspace F1.Thenthere
+existsatwo-dimensionalsubspace W ′suchthat F1 ⊂W ′,W ′ ∩V1 ̸=0and W ′ ∩V2 ̸=0.Toconstruct W ′,takethespan
+oftwoone-dimensionalsubspaces G1 ⊂V1 ∩Span(F1,V2)andG′1 ⊂V2 ∩Span(F1,G1).Let F3 =Span(W ,W ′).Thetwo-
+dimensionalsubspacescontainedin F3areparameterizedbyaplane PinG(2,n).Therearetwospeciallines l1andl′1on
+theplaneP,parameterizingtwo-dimensionalsubspacescontaining G1andG′1,respectively,andcontainedin F3.Sinceeach
+ofthesetwo-dimensionalspacesintersects V1orV2non-trivially,by Lemma2.3,landl′arecontainedin H ∩G(2,n).By
+Bezout’sTheorem,weconcludethat P ⊂H ∩G(2,n).Therefore, [W ] ∈H ∩G(2,n).Since H ∩G(2,n)isprojectiveand
+containsthedenseopensubsetoftheSchubertvarietyof [W ]suchthatdim (W ∩Span(V1,V2)) = 1,weconcludethat
+H ∩G(2,n)containsevery [W ]suchthatW ∩Span(V1,V2) ̸=0.Thisprovesthefirstpartofthelemma.
+Next,weprovethatahyperplanesectionof G(2,n)thatcontainsaSchubertvarietyoftheform Σa,0(Fn−1+a ⊂Fn)is
+singularalongaSchubertvarietyoftheform Σa+1,a+1(Fn−2+a ⊂Fn−1+a).Thiswillconcludetheproofofthesecondpartof
+thelemma.Let v ∧ wrepresentthePlückerpointofatwo-dimensionalsubspacecontainedin Fn−1+a.Choosecoordinates
+forVsuchthat Fn−1+aisspannedby e1, . . . ,en−1+awithe1 = vande2 = w.Thenahyperplanecontaining Σa,0isalinear
+combinationofthePlückercoordinates pi,jwithn−1+a <i <j ≤n.Thetangentspaceof G(2,n)initsPlückerembedding
+atthepoint e1 ∧e2isgivenbythespanofthepoints e1 ∧eiande2 ∧ejwith2 ≤i ≤nand3 ≤j ≤n.AllofthePlücker
+coordinatescontaining Σa,0vanishatallofthesepointsspanningthetangentspaceoftheGrassmannian.Hence,allof
+thesehyperplanescontainthetangentspaceatallthepointsof Σa+1,a+1.Weconcludethatthelinearsection H ∩G(2,n)is
+singularalong v ∧ w.Byhomogeneity,itfollowsthat H ∩G(2,n)issingularalong Σa+1,a+1.Thisconcludestheproofofthe
+lemma. 
+Onecanalsoprovethepreviouslemmausingthecorrespondencebetweenhyperplanesandskew-symmetricforms.By
+assumption,V1andV2areinthekerneloftheskew-symmetricform QH.Therefore,thespanof V1andV2isalsointhekernel.
+Thelemmathenfollowsbyobservingthat H ∩G(2,n)issingularalong [W ],whereWisinthekernelof QH.
+Itfollowsfrom Lemma2.4thatthesingularlocusofahyperplanesection H ∩G(2,n)iseitheremptyoraSchubertvariety
+oftheform Σa,aparameterizingtwo-dimensionalsubspacescontainedinavectorspace Fn−a.Simplylet Fn−abethespan
+ofallthetwo-dimensionalsubspaces Wsuchthat [W ]isasingularpointof G(2,n) ∩H.Furthermore, ahastobeeven.To
+seethisweusethecorrespondencebetweenthehyperplane Handtheskew-symmetricform QH.Thecodimensionofthe
+kernelofaskew-symmetricformisevensincetherestrictionoftheskew-symmetricformtoacomplementarylinearspace
+isnon-degenerate.Hence, ahastobeeven.Conversely,every Σ2r,2roccursasthesingularlocusofsomehyperplanesection
+ofG(2,n).Thiscanbeseenbyexplicitlywritingouttheskew-symmetricform e1 ∧e2 +e3 ∧e4 + · · · +e2r−1 ∧e2r,whose
+kernelhascodimension2 r.Finally,Darboux’sTheorem[ 10,Section2]guaranteesthatthehyperplanescorrespondingto
+theskew-symmetricformswithkernelsofthesamedimension formoneorbitunder PGL(n).Thisrecallstheproofofthe
+followingbeautifulstatementfromRonDonagi’spaper[ 5]alludedtointheIntroduction.
+Proposition 2.5 ([5,Section2] ).Thegroup PGL(n)actswithfinitelymanyorbitson P∗(2V ).Theorbitsareindexedbyan
+integer1 ≤r ≤ ⌈n−12 ⌉.Theorbitcorrespondingtor < ⌈n−12 ⌉consistsofhyperplanesHsuchthatthesingularlocusofH ∩G(2,n)
+isaSchubertvarietyoftheform Σ2r,2r.Theopenorbitcorrespondingtor = ⌈n−12 ⌉isthecomplementofthedualvarietyG (2,n)∗
+parameterizinghyperplanesHsuchthatH ∩G(2,n)issmooth.
+Letr ≤ n−22 .Sinceahyperplane [H] ∈Sr /Sr−1issingularalong Σ2r,2rparameterizinglinearspacescontainedin Fn−2r,by
+Lemma2.3,H ∩G(2,n)containstheSchubertvariety Σ2r−1,0parameterizinglinearspacesintersecting Fn−2r.Conversely,we
+sawintheproofof Lemma2.4thatahyperplanecontaining Σ2r−1,0(Fn−2r ⊂Fn)issingularalongtheSchubertvariety Σ2r,2r
+parameterizinglinearspacesthatarecontainedin Fn−2r.Weconcludethat Hcontainsaunique Σ2r−1,0.Inparticular,the
+map π2 : I(2r −1,0) →Srisbirationalandaresolutionofsingularitiesof Sr.Furthermore,theTheoremontheDimension
+ofFibersand Corollary2.2thenimplythefollowingcorollary.
+Corollary 2.6 ([5,Section2]).ThecodimensionofS rin P∗(2V )is n−2r2 .
+Inparticular,wehavethefollowingwell-knowncorollary.
+Corollary 2.7 ([5,Section2]or[ 11]).Whenniseven,thenthedualG (2,n)∗isahypersurface.Whennisodd,G (2,n)∗has
+codimension3.
+806 R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810
+Finally,recallthatif n −2 >k >2,thenthedualof G(k,n)initsPlückerembeddingisahypersurfaceandatageneral
+point [H] ∈G(k,n)∗thesingularlocusof H ∩G(k,n)consistsofonesingularpoint.Fortheconvenienceofthereader,
+webrieflysketchanelementaryproof.Since G(k,n)isisomorphicto G(n −k,n),wemayfurtherassumethat2 k ≤ n.
+First,observethattheprojectivetangentspaces PT[W1] ∩ PT[W2] = ∅ifdim (W1 ∩W2) <k −2, PT[W1] ∩ PT[W2] = P3if
+dim(W1 ∩W2) =k −2and PT[W1] ∩ PT[W2] = Pn−1ifdim (W1 ∩W2) =k −1.Let U =G(k,n) ×G(k,n) − ∆bethe
+complementofthediagonal ∆inG(k,n) ×G(k,n).Considertheincidencecorrespondence
+J = {([W1], [W2],H) | PT[W1], PT[W2] ⊂H}
+consistingofapoint ([W1], [W2])inUandahyperplane Hcontainingtheprojectivetangentspacesof G(k,n)atbothpoints.
+Let π1and π2denotetheprojectionto Uand P∗(kV ),respectively.
+LetU1bethelocusin Uparameterizing {([W1], [W2]) | dim(W1 ∩W2) <k −2}.Thenthefibersof π1overU1are
+projectivespacesofdimension
+n
+k
+
+−2k(n −k) −3.Since U1hasdimension2 k(n −k),theTheoremontheDimensionof
+Fibersimpliesthat π2(π −11 (U1))hascodimensionatleast2in P∗(kV ).
+LetU2bethelocusin Uparameterizing {([W1], [W2]) | dim(W1 ∩W2) = k −2}.Thenthefibersof π1overU2are
+projectivespacesofdimension
+n
+k
+
+−2k(n −k) +1.SinceU2hasdimensionk(n −k) +2n −4,theTheoremontheDimension
+ofFibersimpliesthat π −11 (U2)hasdimension nk −k(n −k) +2n −3.Hence, π2(π −11 (U2))hascodimensionatleast2in
+P∗(kV )ifk ≥4orif k =3and n ≥9.If k =3and n =6,7or8,weobservethatthedimensionofthefibersof π2
+on π −11 (U2)isatleast6,4and2,respectively.Let W1 = Span(e1,e2,e3)andlet W2 = Span(e1,e4,e5).Ahyperplane H
+containing PT[W1]and PT[W2]canbeexpressedas
+∑n
+i=6(aip24i +bip34i +cip25i +dip35i) =0inPlückercoordinates.Consider
+two-dimensionalsubspacesYinSpan(e2,e3,e4,e5)thatsatisfyaie2 ∧e4 + · · · +die3 ∧e5 =0for6 ≤i ≤n.ThenHcontains
+thespacetangenttothethree-dimensionalsubspace Span(e1,Y ).Theclaimconcerningthefiberdimensionof π2follows.
+Hence, π2(π −11 (U2))hascodimensionatleast2in P∗(kV )inthesecasesaswell.
+LetU3bethelocusin Uparameterizing {([W1], [W2]) | dim(W1 ∩W2) = k −1}.Thenthefibersof π1overU2are
+projectivespacesofdimension
+n
+k
+
+−2k(n −k) +n −3.Thelocus U2consistsofpairsofpoints ([W1], [W2])suchthatthe
+linespannedbythemiscontainedin G(k,n).Hence,dim (U2) =2k + (k +1)(n −k −1).Notethatifahyperplane His
+tangenttoG(k,n)atbothW1andW2,thenitistangentatallpointsalongthelinespannedby [W1]and [W2].Consequently,
+thefibersof π2over π −11 (U2)havedimensionatleast2.BytheTheoremontheDimensionofFibers,thecodimensionof
+π2(π −11 (U2))willbelessthan2if2 k + (k +1)(n −k −1) −2k(n −k) +n −2 >0.Rewritingthisinequality,wehave
+0 > (k −2)n −k2 +3.Using n ≥2k,weimmediatelyseethatthisinequalitycannotbesatisfiedif k ≥4.When k =3,
+theinequalitybecomes6 >n.Hence,weconcludethattheinequalityisnotsatisfiedfor k ≥3and n ≥2k.Itfollowsthat
+ifn −2 >k >2,G(k,n)∗isahypersurfaceandageneraltangenthyperplaneistangentatauniquepoint.Wehaveproved
+thefollowingwell-knownfactforwhichwecouldnotfindaconvenientreference.
+Proposition 2.8. If2 <k <n−2,thenG (k,n)∗in P∗(kV )isahypersurface.Furthermore,ageneralhyperplaneparameterized
+byG (k,n)∗istangenttoG (k,n)atonepoint.
+3. The proof of Theorem 1.2
+Inthissection,weprove Theorem1.2anddiscussitsgeneralizationsto G(k,n).
+Proof of Theorem1.2.Let Σa,b(Fn−1−a ⊂ Fn−b)beaSchubertvarietywithclass σa,binG(2,n).Supposethat H isa
+hyperplanein P(2V )containing Σa,b(Fn−1−a ⊂ Fn−b).Noticethat Σa,b(Fn−1−a ⊂ Fn−b) ⊂ G(2,Fn−b).Therearetwo
+possibilities.EitherG(2,Fn−b) ⊂H,orH ∩G(2,Fn−b)isahyperplanesectionof G(2,Fn−b)thatcontains Σa,b(Fn−1−a ⊂Fn−b).
+Wewillnowanalyzeeachofthesepossibilities.
+First,assumethat H ∩G(2,Fn−b)isahyperplanesectionof G(2,Fn−b).Alinearembedding V ′ ↩→Vinducesanembedding
+G(2,V ′) ↩→G(2,V ).Thefollowinglemmaanalyzestherelationbetweenthesingularlociof H ∩G(2,V )andH ∩G(2,V ′).
+Lemma 3.1. LetG (2,n) ↩→G(2,n +1)betheembeddinginducedbytheembeddingofV n ↩→Vn+1.LetH ∩G(2,n)bealinear
+sectionofG (2,n)in P(2Vn)withsingularlocus Σ2k,2k.LetH ′beageneralhyperplanein P(2Vn+1)suchthatH ′ ∩G(2,n +1)
+restrictstoH ∩G(2,n).ThenthesingularlocusofH ′ ∩G(2,n +1)is Σ2(k+1),2(k+1).
+Proof.Pickabasis e1, . . . ,en+1ofVn+1suchthat Vnisspannedbythefirst nvectorsandthesingularlocusof H ∩G(2,n)
+parameterizestwo-dimensionalsubspacescontainedinthespan Fn−2kofthefirst n −2kvectors.Then Hisdefinedbya
+linearequation L(pi,j) =0,where LisalinearcombinationofthePlückercoordinates pi,jfori <jandn −2k <j ≤n.A
+hyperplanein P(2Vn+1)thatcontains Hmaybeexpressedas L(pi,j) + ∑ni=1aipi,n+1 =0.
+ByBertini’sTheorem[ 8,III.10.9],thesingularlocusof H ′ ∩G(2,n +1)forageneralhyperplanecontaining Hiscontained
+inH ∩G(2,n).Let Wbethe (n −2k −1)-dimensionallinearspacecutouton Fn−2kbythelinearequation
+∑n
+i=1aixi =0.
+ThenH ′ ∩G(2,n +1)containsthetangentspaceof G(2,n +1)atanytwo-dimensionalspacecontainedin W.Atapoint,
+u ∧ vwithu, v∈ W,thetangentspaceisspannedbyreplacingatmostoneof uor vbyelementsofabasis.Allofthe
+Plückercoordinatesdefining H ′clearlyvanishatallofthesepoints.Hence, H ′ ∩G(2,n+1)issingularalongtwo-dimensional
+R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810 807
+subspacescontainedin W.Weconcludethatthesingularlocusof H ′∩G(2,n+1)containsa Σ2(k+1),2(k+1)oftwo-dimensional
+subspacescontainedin W.Conversely,foratwo-dimensionalspacenotcontainedinthathyperplane,thereexistsavector
+vsuchthat
+∑
+aivi ̸=0.Hence,thepoint v ∧en+1isnotcontainedin H ′,butitiscontainedinthetangentspaceat w ∧ v.
+Hence,thesingularlocusdoesnotcontainallof Σk,k.Thelemmafollows. 
+Wearenowreadytoprovethetheoremforthecasewhere Hdoesnotcontain G(2,Fn−b).Therearetwocasesthatwe
+needtoanalyzeseparately.First,assumethat a =n −2.SincetheGrassmanniancontainslinearspacesoftheform Σn−2,0,
+anyhyperplanesectioncontainslinearspaces Σn−2,1ofdimensionsmallerby1. Hence, π2issurjectivefor λ = (n −2,i)
+fori >0.Wenowhavetoanalyzethecase λ = (n −2,0).Inthiscase,theflagvariety F (1,n;n)isisomorphicto Pn−1.
+Hence,dim (I) =
+n
+2
+
+−1.If niseven,thenthegeneralsingularhyperplanesection XofG(2,n)issingularatapoint
+[Λ] ∈G(2,n).Furthermore,inthiscasethedualvariety G(2,n)∗isahypersurface,andhencehasdimension n2 −2.
+ByLemma2.4,if F1 ⊂ Λ,theneverytwo-dimensionalsubspacecontaining F1iscontainedin X.Sincethespaceofone-
+dimensionalsubspacesof Λisisomorphicto P1,thegeneralfiberof π2overG(2,n)∗hasdimensiongreaterthanorequalto
+1.BytheTheoremontheDimensionofFibers,dim (π −12 (G(2,n)∗) ≥ n2 −1.However,since π −12 (G(2,n)∗) ⊂ I(n −2,0),
+dim(π −12 (G(2,n)∗) ≤ n2 −1.Weconcludethat π −12 (G(2,n)∗) = I(n −2,0)andconsequently, π2isnotsurjective.
+Ifnisodd,thentheskew-symmetricform QHcorrespondingtoanyhyperplane Hin P(2V )musthavenon-trivial
+kernel.Let vbeavectorinthekernelof QH.Thenanytwo-dimensionalsubspace Wsuchthat v ∈Wisisotropicwithrespect
+toQH.Consequently, HcontainstheSchubertvariety Σn−2,0parameterizingthetwo-dimensionalsubspacescontaining v.
+Forageneralhyperplane H,thekernelof QHisonedimensionaland HcontainsauniqueSchubertvarietyoftheform Σn−2,0.
+Nowwecandiscussthecase Σa,0witha < n −2.Let Xbeageneralhyperplanesectioncontaining Σa,0.Thenthe
+singularlocusof Xcontains Σa+1,a+1.If aisodd,thenby Proposition2.5,thereexisthyperplanesectionswhosesingular
+locusis Σa+1,a+1.By Lemma2.3,suchhyperplanesectionscontainaSchubertvarietyoftheform Σa,0.Weconcludethat
+π2(I(a,0)) =S(a+1)/2.Ifaiseven,then a +1isodd.Since,by Proposition2.5,thesingularlocusofahyperplanesectionhas
+theform Σ2k,2k,thesingularlocusof Xcontainsbutcannotequal Σa+1,a+1.Weconcludethatthesingularlocusof Xhasto
+containalargerSchubertvarietyoftheform Σa,a.Conversely,ahyperplanesectionwhosesingularlocushastheform Σa,a
+containsaSchubertvarietyoftheform Σa,0.Weconcludethattheimageof π2isSa/2.
+Returningtotheoriginalargument,if b >0,then Σa,bisaSchubertvarietywithclass σa−b,0inG(2,n −b).Hence,any
+hyperplanesectionof G(2,n −b)containing σa−b,0issingularalongaSchubertvarietyoftheform Σa−b+1,a−b+1ifa −bis
+oddor Σa−b,a−bifa −biseven.Using Lemma3.1b-times,weconcludethatif a −biseven,thenthegeneralhyperplane
+containing Σa,bissmoothif a +b >n −3orsingularalongaSchubertvarietyoftheform Σa+b+1,a+b+1whena +b ≤n −3.
+Similarly,when a −bisodd,thenahyperplanesectionof G(2,n −b)containing Σa−b,0issingularalong Σa−b,a−b.Using
+Lemma3.1b-times,weconcludethatageneralhyperplanecontaining Σa,bissmoothwhen a +b >n −2orsingularalong
+Σa+b,a+bwhena +b ≤n −2.
+Finally,weanalyzethecaseswhenthehyperplanecontains G(2,n −b)orwhen a =b.Thefirstobservationisthatthe
+onlyhyperplanescontainingaSchubertvarietyoftheform Σ1,1(Fn−2 ⊂Fn−1)areSchubertvarieties Σ1(Gn−2 ⊂Gn).Theflag
+varietyF (n−1;n) ∼= (Pn−1)∗hencehasdimension n−1.Thefiberdimensionof π1overapointin F (n−1;n)isn−2.Hence
+thedimensionof I(1,1)is2n −3.ThelocusofSchubertvarietiesin P∗(2V )hasdimension2 (n −2).IfFn−1containsGn−2,
+then Σ1,1(Fn−2 ⊂Fn−1) ⊂ Σ1(Gn−2 ⊂Gn).Hence,thefiberof π2overahyperplanecorrespondingtoaSchubertvariety
+hasdimensionatleast1.Weconcludethatdim (π −12 (S1)) =2n −3 =dim(I(1,1)).Hence, π2(I(1,1)) =S1andevery
+hyperplanecontainingaSchubertvariety Σ1,1isaSchubertvariety Σ1.Applying Lemma3.1 (b −1)-times,weconclude
+thatageneralhyperplanesectioncontaining Σb,bissmoothif2 b >n −2orsingularalongaSchubertvarietyoftheform
+Σ2b,2bif2b ≤n −2.Thisalsoconcludesthediscussionofthecase a ̸=b.LetHandH ′betwohyperplanescontaining Σa,b.
+IfG(2,Fn−b) ⊂HandG(2,Fn−b) ̸⊂H ′,thenwehavejustprovedthatthedimensionofthesingularlocusof G(2,n) ∩His
+greaterthanorequaltothedimensionofthesingularlocusof H ′ ∩G(2,n).Thisconcludestheproofofthetheorem. 
+Sincetheproofof Proposition1.9usessimilartechniques,weincludeitinthissection.
+Proof of Proposition1.9.Let λbeapartitionoftheform λ1 = λk−1 = n −kand λk > 0;thenthePlückerimageof
+Σλisalinearspace.SincetheGrassmanniancontainslinearspaceswithcohomologyclass σµ,where µ = ((n −k)k−1,0),
+everyhyperplanesectioncontainslinearspaceswithcohomologyclass σλ.Thesameargumentappliesforapartition λwith
+λ1 =n −kand λk ≥n −k −1onconsideringlinearspaceswithcohomologyclass σν,where ν = ((n −k −1)k).This
+provesthesecondpartoftheproposition.
+Toprovethefirstpartoftheproposition,wewillshowthatif λisapartitionsuchthat λ1 <n −kand λk =0,then
+anyhyperplane Hcontaining Σλissingular.Fixabasis e1, . . . ,enofV.Let F•betheflagwheretheflagelement Fiisthe
+spanofthebasisvectors e1, . . . ,ei.LetHbeahyperplanecontaining Σλ(F•).Thentheequationdefining Hmustbealinear
+combinationofthePlückercoordinatesdefining Σλ(F•).RecallthatthePlückercoordinatesvanishingon Σλ(F•)arepi1,....ik
+withi1 < · · ·<iksuchthat ij >n −k +j − λjforatleastone j.Sincebyassumption λk =0andwecannothave ik >n,
+theremustexist j <ksuchthat ij >n −k +j − λj.Inparticular, ik−1 >n −k +j − λj +k −j −1 =n − λj >k.
+Itfollowsthat H ∩G(k,n)issingularatthepoint p =e1 ∧e2 ∧ · · · ∧ek.Thetangentspaceof G(k,n)atpisspannedby
+Plückercoordinatespi1,...,ikwheretheset {i1, . . . ,ik}differsfrom {1, . . . ,k}inatmostoneelement.Ontheotherhand,the
+Plückercoordinatesoccurringintheequationof Hhaveindicesthatdifferfrom {1, . . . ,k}inatleasttwoelements.Hence,
+808 R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810
+Hvanishesatallthepointsspanningthetangentspaceof G(k,n)atp.Weconcludethat H ∩G(k,n)issingularat p.This
+concludestheproofoftheproposition. 
+Proofs of Corollaries1.10 and1.11.When λisthepartition λ1 = · · · =λk−1 = n −k −1and λk = 0,then,by
+Proposition1.9,foranyhyperplane Hcontaining Σλ,thehyperplanesection H ∩G(k,n)issingularatapoint.Conversely,if
+H ∩G(k,n)issingularatapoint p =e1 ∧ · · · ∧ek,thenby Lemma2.3theSchubertvariety Σλparameterizingk-dimensional
+subspacesthatintersect Span(e1, . . . ,ek)inasubspaceofdimensionatleast k−1iscontainedin H.Inthiscase,weconclude
+thattheimageof π2(I(λ))ispreciselythedualvariety.
+Notethath0(IΣλ (1)) = nk −k(n −k) −1 =N.Hence,theincidencecorrespondence I(λ)isaprojectivespacebundle
+overG(k,n)withfibersofdimension N −1.Inparticular,dim (I(λ)) =
+n
+k
+
+−2.Whenn−2 >k >2,thedualvariety G(k,n)∗
+isahypersurfaceandthegeneraltangenthyperplaneto G(k,n)istangentatauniquepoint.Therefore, π2isabirational
+map.Hence, π2 : I(λ) →G(k,n)∗givesaresolutionofsingularitiesof G(k,n)∗.Thisconcludestheproofsof Corollaries1.10
+and1.11. 
+4. The proof of Theorem 1.3
+Inthissection,weprove Theorem1.3anddiscusssomegeneralizationsto G(k,n).
+Proof of Theorem1.3.LetHbeahyperplanein P(2V )suchthat [H] ∈Sr /Sr−1.Then H ∩G(2,n)issingularalonga
+Schubertvariety Σ2r,2rparameterizingtwo-dimensionalsubspacesof Vcontainedinalinearsubspace Fn−2r.First,suppose
+thata ̸= b.Let (Vn−a−1 ⊂ Vn−b)bethepartialflagdefiningaSchubertvariety Σa,b ⊂ H ∩G(2,n).Supposethat
+dim(Vn−a−1 ∩Fn−2r ) =j.Thenclearly
+0 ≤j ≤min(n −a −1,n −2r).
+Considertherestrictionof HtoG(2,Vn−b).EitherHidenticallyvanisheson G(2,Vn−b),orHdefinesahyperplanesectionof
+G(2,Vn−b).
+IfHidenticallyvanisheson G(2,Vn−b),thenboth Vn−a−1andVn−bareQH-isotropic.Hence,trivially Vn−a−1 ⊂Vn−b ⊂
+V ⊥n−a−1.Takealinearspace S2rofdimension2rcomplementarytoFn−2r.Thentherestrictionof QHtoS2risnon-degenerate.
+SinceSpan(Vn−a−1,Fn−2r ) ∩S2risisotropicwithrespecttotherestrictionof QHtoS2r,itsdimension n −a −1 −jmustbe
+lessthanorequalto r.Equivalently,n −a −1 −r ≤j.Similarly,since Vn−bisisotropic,n −b ≤n −r.Inparticular, b ≥r.
+Hence,theinequality n −a −1 −min(r,b) ≤jholds.
+Next,supposethat Hdefinesahyperplanesectionof G(2,Vn−b).Byourassumptionthat Σa,b(Vn−a−1 ⊂ Vn−b) ⊂
+H ∩G(2,n),wemusthavethat [W ] ∈H ∩G(2,n)foreverytwo-dimensionalsubspace WthatintersectsVn−a−1non-trivially
+andiscontainedin Vn−b.Inparticular, [W ]iscontainedin H ∩G(2,n)foreverytwo-dimensionalsubspace Wcontainedin
+Vn−a−1.Weconcludethattheskew-symmetricform QHvanishesidenticallyon Vn−a−1.Hence,Vn−a−1isQH-isotropic.Hence,
+Span(Vn−a−1,Fn−2r )isalsoQH-isotropic.Thedimensionofthisvectorspace,whichbyassumptionis n −a −1 +n −2r −j,
+hastobelessthanorequalto n −r.Weconcludethat n −a −1 −r ≤j.
+Finally,sincetherestrictionof QHtoVn−bmustcontain Vn−a−1initskernel,wemusthavethat Vn−b ⊂ V ⊥n−a−1.By
+assumption,thedimensionof V ⊥n−a−1isn −1 −a −j.Hence,n −a −1 −j ≤b.Combiningalltheseinequalitiesyieldsthe
+inequality
+max(0,n −a −1 −min(b,r)) ≤j ≤min(n −a −1,n −2r).
+Notethatbyassumption2 r ≤a +b +1,sofor jsatisfyingtheassumptionsofthetheorem,theseinequalitieshold.
+Conversely,supposejsatisfiestheinequalities
+max(0,n −a −1 −min(b,r)) ≤j ≤min(n −a −1,n −2r).
+TheneverySchubertvariety Σa,b(Vn−a−1 ⊂ Vn−b)iscontainedin H ∩G(2,n)providedVn−a−1 isQH isotropicand
+Vn−b ⊂ V ⊥n−a−1.Thisisclearsincethekernelof QHrestrictedto V ⊥n−a−1containsVn−a−1.Hence,everytwo-dimensional
+spaceintersectingVn−a−1non-triviallyisQHisotropic.
+Furthermore,thereexistflags (Vn−a−1 ⊂Vn−b)suchthatdim (Vn−a−1 ∩Fn−2r ) =j.Toconstructsuchaflag,let S2rbe
+alinearspacecomplementaryto Fn−2r.Picka QHisotropicsubspace Wofdimension n −a −1 −jinS2r.Thisispossible
+sincen −a −1 −j ≤r.Picka j-dimensionalsubspaceW ′ofFn−2r.LetVn−a−1 =Span(W ,W ′).ThenVn−a−1isisotropicand
+hasdimension n −a −1.Next,consider V ⊥n−a−1,whichhasdimension a +1 +j.Sincebyassumption n −a −1 −b ≤j,
+n −b ≤a +1 +j.Therefore,thereexist (n −b)-dimensionalsubspacesof V ⊥n−a−1containingVn−a−1.
+LetZjdenotethelocusoftwo-stepflags (Vn−a−1 ⊂ Vn−b)inF (n −a −1,n −b;n)suchthat Vn−a−1isQHisotropic,
+dim(Vn−a−1 ∩Fn−2r ) ≥jandVn−b ⊂V ⊥n−a−1anddim (Vn−b ∩Fn−2r ) ≥2n −2r −a −b −1 −j.Itisclearfromtheconstruction
+inthepreviousparagraphthat Zjisirreducible.Recallthefollowingdefinitionsfromthestatementofthetheorem:
+M =max (0,n −1 −a −min(r,b)) and N =min
+
+n −a −1,n −r −
+a +b +1
+2
+
+.
+R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810 809
+Wehaveshownthat
+X((a,b),H) =
+min(n−a−1,n−2r)
+j=M
+Zj
+andinthisrangeeach Zjisnon-empty.Finally,itremainstocheckthat Zjisanirreduciblecomponentof X((a,b),H)if
+M ≤j ≤NandX((a,b),H) = Nj=MZj.
+Thedimensiondim (Vn−a−1 ∩Fn−2r )isanupper-semi-continuousfunction.Consequently,if j1 >j2,thenlinearspaces
+intersectingFn−2rina j1-dimensionalsubspacecannotspecializetolinearspacesintersecting Fn−2rina j2-dimensional
+subspace.Therefore,Zj2cannotbecontainedin Zj1.Ontheotherhand,dim (Vn−b ∩Fn−2r )isalsoanupper-semi-continuous
+function.Byconstruction,forageneralpoint (Vn−a−1,Vn−b)inZj,dim (Vn−b ∩Fn−2r ) =max(j,2n −2r −a −b −1 −j)
+sinceVn−bisanarbitrarylinearspacecontaining Vn−a−1andcontainedinthe (a +j +1)-dimensionalspace V ⊥n−a−1.
+Supposen −r − a+b+12 ≥ j1 > j2;thenthedimensionof Vn−b ∩Fn−2r forageneralpointin Zj1 or Zj2 isgivenby
+2n −2r −a −b −1 −j1 < 2n −2r −a −b −1 −j2.Hence, Zj1cannotbecontainedin Zj2.Weconcludethatfor
+M ≤j ≤N,theZjformirreduciblecomponentsof X((a,b),H).
+Itremainstoshowthatwhen2 j >2n −2r −a −b −1,then Zjiscontainedin Zj−1.Let (Vn−a−1 ⊂Vn−b)beapointof
+Zjsuchthatdim (Vn−a−1 ∩Fn−2r ) =dim(Vn−b ∩Fn−2r ) =j.LetEbeacodimension1linearspacein Vcontainingthevector
+spaceSpan(Vn−b,Fn−2r ).Byassumption,
+dim(Span(Vn−b,Fn−2r )) =2n −2r −b −j <a +1 +j ≤n.
+Hence,wecanalwaysfindacodimension1linearspace EcontainingSpan(Vn−b,Fn−2r ).Sinceanon-degenerateskew-
+symmetricformcanonlyexistinanevendimensionalvectorspace,thedimensionofthekernelof QHrestrictedto Ehas
+tohavedimensiongreaterthanorequalto n −2r +1.Denotethiskernelby KE.Let Va+1−bbeageneralsubspacein Vn−b
+complementaryto Vn−a−1.Pickapenciloflinearspaces Vn−a−1(t)suchthat Vn−a−1(0) = Vn−a−1,Vn−a−1(t) ⊂ KEand
+Vn−a−1(t) ̸⊂Fn−2rfort ̸=0.Considerthepencilofflags (Vn−a−1(t) ⊂Span(Vn−a−1(t),Va+1−b)).First,noticethatwhen
+t =0,thisissimply (Vn−a−1 ⊂Vn−b).Hence,exceptforfinitelymany t,theseflagsarecontainedin F (n −a −1,n −b;n).
+Byconstruction,dim (Vn−a−1(t) ∩Fn−2r ) =j −1.Since Vn−a−1(t) ⊂KE,Span(Vn−a−1(t),Va+1−b) ⊂Vn−a−1(t)⊥.Hence,the
+generalmemberofthisfamilyiscontainedin Zj−1.Weconcludethat Zj ⊂Zj−1.
+Thecomputationofthedimensionof Zjisstandard.Wehavetochoosea QHisotropicsubspace Vn−a−1thatintersects
+thekernelof QHinasubspaceofdimension j.Thereadercaneasilycheckthatthedimensionofthespaceofsuchisotropic
+subspacesis
+(n −a −1)(3a +j −n +4)
+2
+−j
+(4r +3a +3j −3n +4)
+2
+.
+Thenweneedtochoosean (n −b)-dimensionalsubspaceinthe (a +j +1)-dimensionalsubspaceV ⊥n−a−1containingVn−a−1.
+Thedimensionofthespaceofsuchlinearspaces Vn−bis
+(a +1 −b)(a +b +j −n +1).
+Thisimmediatelyyieldsthedimensionformulafor Zj.
+Next,supposethat a = b.Inthiscase,theSchubertvarietyisdeterminedbyoneflagelement Vn−a.Since Σa,a ⊂
+H ∩G(2,n),Vn−aisQHisotropic.Conversely,if Vn−aisQH-isotropic,then [W ] ∈H ∩G(2,n)foreverytwo-dimensional
+subspaceW ⊂ Vn−a.Weconcludethat X((a,a),H)isthespaceof QH-isotropiclinearspacesofdimension n −a.Itis
+standardthatthisspaceisirreducibleandhastheclaimeddimension. 
+Example 4.1. LetHbeahyperplanein P(2V8)suchthat [H] ∈S2.Let H ∩G(2,8)bethecorrespondinghyperplane
+sectionof G(2,8).Thenthespace X((5,4),H)parameterizingSchubertvarietiesoftheform Σ5,4(V2 ⊂ V4)hastwo
+irreduciblecomponents Z0andZ1.Thesingularlocusof H ∩G(2,8)consistsoftwo-dimensionalsubspacescontainedin
+afour-dimensionalvectorspace F4.Thecomponent Z0parameterizespairs (V2 ⊂ V4)suchthat [V2] ∈H ∩G(2,8)and
+V4 ⊂V ⊥2 anddim (V4 ∩F4) ≥2.Thecomponent Z1parameterizesV2suchthatdim (V2 ∩F4) ≥1andV4 ⊂V ⊥2.Notethat Z1
+containsthepairswhere V2 ⊂F4andV4 ⊂V ⊥2.
+Thecorollariesareobtainedbyspecializingthenumbers aandb.
+Proof of Corollary1.4.Whena =b =r,weareinCase(2)of Theorem1.3.X((a,a),H)parameterizes (n −a)-dimensional
+isotropicsubspacesof QH.Thesearemaximaldimensionalisotropicsubspaces;hencetheyallcontainthekernel Fn−2rof
+QH.Passingtothequotient V /Fn−2r,weseethat X((a,a),H)parameterizesr-dimensionalisotropicsubspacesofa2 r-
+dimensionalvectorspaceunderanon-degenerateskew-symmetricform.Weconcludethat X((a,a),H)isisomorphicto
+SG(r,2r).Thisvarietyisirreducibleandofdimension
+r+1
+2
+
+. 
+Proof of Corollary1.5.Whena +b +1 = 2r,weareinCase(1)of Theorem1.3.Theintegers aandbmustsatisfythe
+inequalitiesb <r ≤a.Hence n −a −b −1 =n −2r ≤j ≤n −r − a+b+12 =n −2r.Weconcludethat j =n −2r
+andthat X((a,2r −a −1),H)isirreducible.Thelinearspace Vn−a−1mustcontainthekernelof QH,whichbyassumption
+810 R.Abdelkerim,I.Coskun/JournalofPureandAppliedAlgebra216(2012)800–810
+hasdimension n −2r = j.Furthermore,dim (V ⊥n−a−1) = n −2r +a +1 = n −b.Hence,Vn−b = V ⊥n−a−1.Therefore,
+X((a,2r −a −1),H)canbeidentifiedwith SG(b,2r). 
+Proof of Corollary1.6.Whenb =0,weareinCase(1)of Theorem1.3.Inthiscase, n −a −1 ≤j ≤n −a −1.Hence,there
+isonlyonecomponentand Vn−a−1iscontainedin Fn−2r.Therefore,inthiscase, X((a,0),H)parameterizeslinearspaces
+Vn−a−1containedinFn−2r.ThisistheGrassmannian G(n −a −1,n −2r),whichhasdimension (n −a −1)(a +1 −2r). 
+Proof of Corollary1.7.Ifaisoddand λ = (a,0),thenweareinCase(1)of Theorem1.3andj = n −a −1.Hence,
+Vn−a−1 = Fn−2randVn−b = V.Hence, π2isabirationalmapfrom I(λ)toSa+1
+2
+.Inparticular,when nisoddasmooth
+hyperplanesectioncontainsauniquelinearspaceoftheform Σn−2,0.Therestofthecorollaryisobvious. 
+Finally,weprove Proposition1.12,whichclearlyspecializesto Corollary1.8whenk =2.
+Proof of Proposition1.12.LetH = Σ1(Fn−k ⊂ Fn−k+2 ⊂ · · · ⊂Fn).ASchubertvariety Σλiscontainedin Hifand
+onlyifevery k-dimensionalsubspaceparameterizedby ΣλintersectsFn−knon-trivially.Let Vn−k+k1−µ1 ⊂Vn−k+k2−µ2 ⊂
+· · · ⊂Vn−µt bethelinearspacesdefining Σλ.Let Wbeany k-dimensionalsubspacesuchthat [W ] ∈Σλ.Ifforsome j,
+dim(Vn−k+kj−µj ∩Fn−k) ≥n−k−µj+1,thenwecanestimatedim (W ∩Fn−k∩Vn−k+kj−µj )asfollows.dim (W ∩Vn−k+kj−µj ) ≥kj
+since [W ] ∈Σλ.Hence,dim (W ∩Fn−k ∩Vn−k+kj−µj ) ≥kj +n −k − µj +1 − (n −k +kj − µj) =1.Weconcludethat
+[W ] ∈H ∩G(k,n);hence Σλ ⊂H ∩G(k,n).Notethatif µt =0,thentheconditiondim (Vn−µt ∩Fn−k) ≥n −k +1is
+impossibletosatisfy.Therefore,thatcasehastobetreatedseparately.
+Conversely,supposethatdim (Vn−k+kj−µj ∩Fn−k) =n −k − µjforevery1 ≤j ≤t.Thenthereexistsa k1-dimensional
+subspacein Vn−k+k1−µ1 thatdoesnotintersect Fn−k.Thiscanbeextendedtoa k2-dimensionalsubspacein Vn−k+k2−µ2
+thatdoesnotintersect Fn−k.Continuingthisway,weconstructa k-dimensionalsubspace W suchthat [W ] ∈Σλ,but
+[W ] ̸∈H ∩G(k,n).
+LetSjbetheSchubertvarietyintheflagvariety F (n −k +k1 − µ1, . . . ,n − µt ;n)definedby
+Sj = {(Vn−k+k1−µ1 ) ⊂ · · · ⊂Vn−µt |dim(Vn−k+kj−µj ∩Fn−k) ≥n −k − µj +1}.
+Wehaveshownthat X(λ,H) = ∪
+t−δ0,t
+i=1 Sj.SincetheSchubertvarieties Sj ̸⊂Sifori ̸=j,weconcludethatthe t − δ0,tSchubert
+varietiesSjformtheirreduciblecomponentsof X(λ,H).Thisconcludestheproofoftheproposition. 
+Acknowledgements
+Thispaperispartofthefirstauthor’sthesis.WewouldliketothankLawrenceEinforhelpfuldiscussionsandthe
+anonymousrefereeformanyexcellentsuggestions.ThestartingpointofthisworkwasRonDonagi’sbeautifulworkon
+thedualof G(2,n)[5].
+DuringthepreparationofthisarticlethesecondauthorwaspartiallysupportedbytheNSFgrantDMS-0737581,theNSF
+CAREERgrantDMS-0950951535,andanAlfredP.SloanFoundationFellowship.
+References
+[1] S.Billey,V.Lakshmibai,SingularitiesofSchubertVarieties,Springer,2000.
+[2] L.Borisov,A.C ˇaldˇararu,ThePfaffian–Grassmannianderivedequivalence,J.AlgebraicGeom.18(2)(2009)201–222.
+[3] I.Coskun,TheenumerativegeometryofDelPezzosurfacesviadegenerations,Amer.Math.J.128(3)(2006)751–786.
+[4] I.Coskun,Rigidandnon-smoothableSchubertclasses,J.DifferentialGeom.87(3)(2011)493–514.
+[5] R.Y.Donagi,OnthegeometryofGrassmannians,DukeMath.J.44(4)(1977)795–837.
+[6] P.Griffiths,J.Harris,PrinciplesofAlgebraicGeometry,Wiley-Science,1978.
+[7] J.Harris,AlgebraicGeometry:AFirstCourse,Springer,1992.
+[8] R.Hartshorne,AlgebraicGeometry,Springer,1977.
+[9] W.V.D.Hodge,D.Pedoe,MethodsofAlgebraicGeometry,CambridgeUniversityPress,1994.
+[10] D.McDuff,D.Salamon,IntroductiontoSymplecticTopology,ClarendonPress,Oxford,1998.
+[11] J.Pintkowski,A.VandeVen,TheautomorphismgroupoflinearsectionsoftheGrassmannian G(1,n),Doc.Math.4(1999)623–664.
+[12] E.A.Rødland,ThePfaffianCalabi–Yau,itsmirror,andtheirlinktotheGrassmannian G(2,7),Compos.Math.122(2)(2000)135–149.
+[13] I.R.Shafarevich,BasicAlgebraicGeometryI,Springer-Verlag,1994.

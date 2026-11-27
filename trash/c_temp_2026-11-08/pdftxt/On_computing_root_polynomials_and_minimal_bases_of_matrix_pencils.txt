@@ -1,0 +1,1547 @@
+arXiv:2110.15416v2  [math.NA]  20 Oct 2022
+On computing root polynomials and minimal bases of
+matrix pencils
+Vanni Noferini ∗ Paul Van Dooren †
+Abstract
+We revisit the notion of root polynomials, thoroughly studi ed in [F. Dopico and V.
+Noferini, Root polynomials and their role in the theory of ma trix polynomials, Linear
+Algebra Appl. 584:37–78, 2020] for general polynomial matr ices, and show how they
+can eﬃciently be computed in the case of a matrix pencil λE + A. The method we
+propose makes extensive use of the staircase algorithm, whi ch is known to compute the
+left and right minimal indices of the Kronecker structure of the pencil. In addition, we
+show here that the staircase algorithm, applied to the expan sion (λ−λ0)E +(A−λ0E),
+constructs a block triangular pencil from which a minimal ba sis and a maximal set of
+root polynomials at the eigenvalue λ0, can be computed in an eﬃcient manner.
+Keywords: Root polynomial, maximal set, minimal basis, matrix pencil, staircase a l-
+gorithm, Smith form, local Smith form
+MSC: 15A03, 15A09, 15A18, 15A21, 15A22, 65F15
+1 Introduction
+Finding the eigenvalues of a polynomial matrix
+P (λ) = P0 + P1λ + . . . + Pdλd ∈ C[λ]m×n,
+and their partial multiplicities is a problem that occurs naturally when o ne wants to describe
+the solution set of particular matrix equations involving polynomial ma trices [12, 14, 16, 17].
+From the theoretical point of view, the problem is completely solved b y the existence of a
+local Smith form at any point λ0 ∈ C [12]. Computationally, the local Smith form can be
+determined by ﬁnding certain important polynomial vectors associa ted with P (λ), namely,
+∗Aalto University, Department of Mathematics and Systems Analysis , P.O. Box 11100, FI-00076, Aalto,
+Finland. Supported by an Academy of Finland grant (Suomen Akatem ian p¨ a¨ at¨ os 331240). Email:
+vanni.noferini@aalto.fi
+†Universit´ e Catholique de Louvain, Department of Mathematical En gineering, Av. Lemaitre 4, B-
+1348 Louvain-la-Neuve, Belgium. Supported by an Aalto Science Ins titute Visitor Programme. Email:
+paul.vandooren@uclouvain.be
+1
+left and right minimal bases [11, 19] and root polynomials [9, 12, 20]. It has been long known
+that vectors in a minimal basis carry the information on the minimal ind ices [11]. That root
+polynomials have a similarly important role has been recently advocate d: for example, so-
+called maximal sets of root polynomials encode all the information on p artial multiplicities
+[9], and they make it possible to properly deﬁne eigenvectors for sing ular polynomials [9],
+which has proved useful for instance to carry out probabilistic stu dies of the condition number
+of eigenvalues [18].
+This motivates a natural algorithmic question: how can one compute the vectors in a
+minimal basis and a maximal set of root polynomials of a polynomial matr ix? This paper
+focuses on the case of d = 1, i.e., matrix pencils, and addresses the question by providing
+a robust algorithm which builds on the staircase algorithm [24]. There a re at least two
+reasons to give special attention to pencils: ﬁrst, the generalized eigenvalue problem is
+arguably the most common instance of polynomial eigenvalue problem s; and second, even if
+the eigenvalue problem has higher degree to start with, it is common p ractice to linearize
+it as a ﬁrst step towards its numerical solution. For many commonly u sed linearizations,
+it is known both how to recover minimal bases (a topic addressed by m any papers in the
+literature, each focusing on diﬀerent classes of linearizations: see for example [6, 7, 8, 21])
+and how to recover maximal sets of root polynomials (a problem solve d in [9] for many classes
+of linearizations) for the linearized polynomial matrix, starting from their counterparts for
+the linearizing pencils. Hence, in this precise sense an algorithm that s olves the problem for
+pencils can be easily extended to an algorithm that computes root po lynomials and minimal
+bases for a polynomial matrix of any degree.
+The structure of the paper is as follows. In Section 2 we recall the n ecessary background
+and deﬁnitions for zero directions, root polynomials and minimal base s of an arbitrary poly-
+nomial matrix. In Section 3 we consider the special case of a matrix p encil and show the link
+between zero directions, the rank proﬁle of certain bidiagonal bloc k Toeplitz matrices, and
+the construction of a so-called Wong sequence of subspaces. We a lso recall how the staircase
+algorithm for pencils of matrices constructs particular bases for s uch a Wong sequence. In
+Section 4 we show how a particular bidiagonalization procedure allows u s to extract from
+this a maximal set of root polynomials, on one hand, and a minimal basis for the right null
+space, on the other hand. In Section 5 we then develop simple recur rences that compute,
+for a given pencil, a minimal basis for the right null space, and a maxima l complete set of
+λ0-independent root polynomials. In Section 6 we give numerical examp les to illustrate our
+algorithm and we comment on the computational complexity. We end w ith a few concluding
+remarks in Section 7.
+2 Background and deﬁnitions
+2.1 Zeros, the local Smith form and null spaces
+A ﬁnite zero, or eigenvalue, of P (λ) is an element λ0 ∈ C such that
+rankCP (λ0) < rankC(λ)P (λ).
+2
+The structure at a point λ0 which is a zero of a polynomial matrix P (λ) is deﬁned via the
+local Smith form of the m × n polynomial matrix P (λ) at the point λ0 ∈ C:
+M(λ) · P (λ) · N(λ) :=
+
+
+(λ − λ0)σ1 0
+. . .
+0 ( λ − λ0)σr
+0m−r,n−r
+
+ , (1)
+and where M(λ) and N(λ) are polynomial and invertible at λ0, whereas r = rank C(λ)P (λ) is
+the normal rank of P (λ). Furthermore, the integers σi are known as the partial multiplicities,
+or structural indices, of P (λ) at the zero λ0; they satisfy 0 ≤ σ1 ≤ . . . ≤ σr ≤ dr. The ﬁnite
+sequence σ1, . . . , σr, or rather its subsequence listing its positive elements, is sometimes also
+called the Segr´ e characteristic at λ0. The classical algorithm for the computation of the
+above decomposition is based on the Euclidean algorithm and Gaussian elimination over the
+ring of polynomials, which is in general numerically unreliable [28]. For this reason it can
+be replaced by a technique, based on the expansion around the poin t λ0 [26], as explained
+in the next sections.
+Other important sets of indices of a general m × n polynomial matrix P (λ) are related to
+its right nullspace Nr and left nullspace Nℓ, which are rational vector spaces over the ﬁeld
+C(λ) of rational functions in λ. For this, we ﬁrst need the following deﬁnition.
+Deﬁnition 2.1 The columns of a polynomial matrix N(λ) ∈ C[λ]n×p of normal rank p is
+called a minimal polynomial basis if the sum of the degrees of its columns, called the order
+of the basis, is the minimal among all bases of span N(λ). Its ordered column degrees are
+called the minimal indices of the basis.
+A minimal basis is not uniquely determined by the subspace it spans, bu t it was shown in [11]
+that the minimal indices are. If we deﬁne the right nullspace Nr(P ) and the left nullspace
+Nℓ(P ) of an m × n polynomial matrix P (λ) of normal rank r as the vector spaces of rational
+vectors x(λ) and y(λ) annihilated by P (λ)
+Nr(P ) := {x(λ) | P (λ)x(λ) = 0 }, Nℓ(P ) := {y(λ) | y∗(λ)P (λ) = 0 }
+then the minimal indices of any minimal polynomial basis for these spac es, are called the
+right and left minimal indices of P (λ). Their respective dimensions are n − r and m − r and
+the respective indices are denoted by
+{ǫ1, . . . , ǫn−r}, {η1, . . . , ηm−r}.
+It was also shown in [11] that, for any minimal basis N(λ), the constant matrix N(λ0) has full
+column rank for all λ0 ∈ C and the highest column degree matrix of N(λ) (or equivalently
+the columnwise reversal of N(λ) evaluated at λ = 0 [22]) also has full column rank.
+3
+2.2 Zero directions, root polynomials and null vectors
+Let us assume that λ0 is a zero of P (λ) and let us express the latter polynomial matrix by
+its Taylor expansion around λ0 :
+P (λ) := P0 + (λ − λ0)P1 + (λ − λ0)2P2 + . . . + (λ − λ0)dPd.
+Let us then deﬁne for k ≥ 0 the following associated Toeplitz matrices and their ranks as
+Tλ0,k :=
+
+
+P0 P1 . . . P k
+P0
+. . . ...
+. . . P1
+P0
+
+ , r k := rank Tλ0,k,
+where we implicitly have set the coeﬃcients Pi =: 0 for i > d . Below, we will drop the
+suﬃx λ0 when it is obvious from the context that we use an expansion about t hat point.
+The rank increments ρj := rj − rj−1 were shown in [26] to completely determine the partial
+multiplicities of λ0, σi(i = 1 , . . . , r) and we can thus expect that the deﬁnition of root
+polynomials also should be related.
+Throughout this paper, we extend the usual notation of modular a rithmetic from scalars
+to matrices by applying it elementwise. Namely, given a scalar polynomia l p(λ) ∈ C[λ]
+and two polynomial matrices of the same size, say, A(λ), B(λ) ∈ C[λ]m×n, then the nota-
+tion A(λ) ≡ B(λ) mod p(λ) is shorthand to mean that there exists a third polynomial
+matrix C(λ) ∈ C[λ]m×n such that A(λ) − B(λ) = p(λ)C(λ). Therefore, for example,[
+λ2 λ2 − 3λ + 2] ≡ [λ 0] mod ( λ − 1).
+Let now x(λ) ∈ C[λ]n and y(λ) ∈ C[λ]m be polynomial vectors satisfying
+x(λ) ≡ x0 + (λ − λ0)x1 + . . . + (λ − λ0)k−1xk−1 mod ( λ − λ0)k, x (λ0) = x0 ⁄= 0
+y(λ) ≡ y0 + (λ − λ0)y1 + . . . + (λ − λ0)k−1yk−1 mod ( λ − λ0)k, y (λ0) = y0 ⁄= 0
+then for k > 0, we say that the vectors x(λ) and y(λ), respectively, are right and left zero
+directions of order k if
+P (λ)x(λ) = ( λ − λ0)kv(λ), v (λ) ∈ C(λ)m, v (λ0) ⁄= 0 (2)
+y∗(λ)P (λ) = ( λ − λ0)kw(λ)∗, w (λ) ∈ C(λ)n, w (λ0) ⁄= 0. (3)
+The fact that the respective vectors x0 and y0 are nonzero avoids trivial solutions [10, 16, 25]
+obtained by multiplication with a positive power of ( λ − λ0). Similarly, one can deﬁne
+right zero directions of order ∞ at λ0 as polynomial vectors x(λ) such that x(λ0) ⁄= 0 and
+P (λ)x(λ) = 0; left zero directions of order ∞ are deﬁned analogously.
+4
+Using (1), expanding (2) and (3) in powers of ( λ − λ0), and observing that the coeﬃcient
+(λ − λ0)j must be 0 for all j ≥ k − 1, we obtain
+Tk−1
+
+
+xk−1
+...
+x0
+
+ = 0, [ y∗0 . . . y ∗k−1 ] Tk−1 = 0.
+So the problem of ﬁnding zero directions is apparently solved by comp uting the null spaces of
+these Toeplitz matrices [25]. Unfortunately, though, knowledge of zero directions alone is not
+suﬃcient to extract the information about the minimal indices and th e partial multiplicities
+at the point λ0. However, there are two important subsets of zero directions of a polynomial
+matrix that allow us to do this, and thus deserve more attention. Fo r this we restrict ourselves
+to the right zero directions since the problem for the left zero direc tions is obtained by just
+considering the conjugate transposed matrix P (λ)∗.
+For a singular polynomial matrix the set of zero directions also conta ins the polynomial
+vectors in the right nullspace Nr(P ). This follows easily from the fact that if x(λ) is a column
+of a minimal basis matrix N(λ), then P (λ)x(λ) = 0 and x(λ0) ⁄= 0 for any λ0 ∈ C. It is
+thus a zero direction of order ∞ for any point λ0 ∈ C. Moreover, if these zero directions are
+indeed the vectors of a minimal bases, their degrees provide all the information about the
+minimal indices.
+Another special subset of zero directions is the set of root polyno mials at a point λ0 ∈ C.
+Root polynomials and their properties were studied in detail in [9], wher e it was advocated
+that they deserve an important role in the theory of polynomial mat rices; they had previously
+appeared as technical tools for proving other results [12, 20]. Be low we give a deﬁnition which
+is clearly equivalent to that given in [9], but rephrased in a way more con venient for us in
+this paper.
+Deﬁnition 2.2 Let the columns of N(λ) be a right minimal basis of P (λ); then
+• r(λ) is a root polynomial of order k if it is a zero direction of order k and [N(λ0) r(λ0)]
+has full column rank
+• {r1(λ), ..., rs(λ)} is a set of λ0-independent root polynomials of orders k1, ..., ks if they
+are zero directions of orders k1, ..., ks and [N(λ0) r1(λ0) . . . rs(λ0)] has full column rank.
+• a λ0-independent set is complete if there does not exist any larg er λ0-independent set
+• such a complete set is ordered if k1 ≥ . . . ≥ ks > 0
+• such a complete ordered set is maximal if there is no root poly nomial ˜r(λ) of order
+k > k j at λ0 such that [N(λ0) r1(λ0) . . . rj−1(λ0) ˜r(λ0)] has full column rank, for all
+1 ≤ j ≤ s.
+The importance of maximal sets of root polynomials is given by the follo wing result [9,
+Theorem 4.1.3]:
+5
+Theorem 2.3 Let the nonzero partial multiplicities at λ0 of P (λ) be 0 < σ 1 ≤ · · · ≤ σs and
+suppose that r1(λ), . . . , rs(λ) are a complete set of root polynomials at λ0 for P (λ). Then,
+the following are equivalent:
+1. r1(λ), . . . , rs(λ) are a maximal set of root polynomials at λ0 for P (λ);
+2. the orders of such a set are precisely σ1, . . . , σs;
+3. the sum of the orders of such a set is precisely ∑si=1 σi.
+If the polynomial matrix P (λ) is regular, then any zero direction is a root polynomial,
+and the deﬁnition of a maximal set can be applied to them too. Howeve r, in the singular
+case, generally zero directions do not provide the correct informa tion on minimal indices and
+partial multiplicities. We illustrate this fact with the next simple example .
+Example 2.4 The polynomial matrix
+P (λ) =
+[λ λ
+λ λ
+]
+has a unique right minimal index, equal to 0, and a unique nonzero partial multiplicity at 0,
+equal to 1. Any right minimal basis has the form
+v = α
+[ 1
+−1
+]
+, 0 ⁄= α ∈ C;
+although the minimal basis is not unique, any has degree 0 and thus encodes correctly the
+information on the minimal index. Similarly, it is not hard t o check that any root polynomial
+has the form
+r(λ) =
+[1 + a(λ) + λb(λ)
+1 − a(λ) + λc(λ)
+]
+, a (λ), b(λ), c(λ) ∈ C[λ].
+Any such root polynomial also forms a maximal set, as can be ch ecked by the deﬁnition; in
+spite of the arbitrariness of the polynomials a(λ), b(λ), c(λ), the order is always 1 since
+P (λ)r(λ) = (2 λ + λ2b(λ) + λ2c(λ))
+[
+1
+1
+]
+,
+and hence, in accordance to the theory, it corresponds to the partial multiplicity of the eigen-
+value 0. On the other hand, a generic zero direction may have an order that does not cor-
+respond to any minimal index or partial multiplicity. Indee d, let k ∈ N be any nonnegative
+integer, then
+z(λ) =
+[
+λk + 1
+λk − 1
+]
+⇒ z(0) ⁄= 0, P (λ)z(λ) = 2 λk+1
+[
+1
+1
+]
+and thus z(λ) is a zero direction of order k + 1. In other words, in the case of singular
+polynomials the zero directions do not necessarily provide the correct information on the
+partial multiplicities.
+6
+The discussion above emphasizes that maximal sets of root polynom ials are important
+bases that enclose the information on partial multiplicities, in a similar m anner to how
+minimal bases enclose the information on minimal indices. (Although, u nlike for minimal
+bases, the information on the partial multiplicity is not given by the de gree but by the order.)
+A relevant question is therefore how to compute a maximal set of ro ot polynomials, given a
+polynomial matrix P (λ) and one point λ0. If the calculation is performed numerically, it is
+also of interest to investigate the stability of any proposed algorith m.
+A common approach to solve polynomial eigenvalue problems is to ﬁrst linearize them: a
+pencil L(λ) is called a linearization of P (λ) if there exist unimodular (that is, invertible over
+C[λ]) matrices M(λ), N(λ) such that M(λ)L(λ)N(λ) = P (λ)⊕I. If L(λ) is a linearization of
+P (λ), then all the ﬁnite zeros of L(λ) and P (λ) have the same nonzero partial multiplicities.
+In [9, Section 8], it was shown that for a very broad class of classical linearizations of
+polynomial matrices, including for example companion matrices, L1 and L2 vector spaces of
+linearizations, Fiedler pencils, and block Kronecker linearizations, it is very easy to recover
+a maximal set of root polynomials at λ0 for P (λ) from a maximal set of root polynomials
+at λ0 for its linearization L(λ): indeed, extracting a certain block suﬃces in all those cases.
+For more details, see in particular [9, Theorem 8.5], [9, Theorem 8.9] a nd [9, Theorem 8.10].
+For this reason, a robust algorithm for the computation of a maxima l set of root polyno-
+mials at λ0 for a pencil would immediately yield a robust algorithm for the computa tion of
+a maximal set of root polynomials at λ0 for any polynomial matrix, namely:
+1. Linearize P (λ) via one of the linearizations for which recovery of maximal sets is
+described in [9, Section 8], say, L(λ);
+2. Compute a maximal set of root polynomials at λ0 for L(λ);
+3. Extract a maximal set of root polynomials at λ0 for P (λ).
+This justiﬁes a peculiar computational focus on the pencil case. Th e goal of this paper is
+to derive an algorithm for step 2 above;our algorithm can in addition als o compute minimal
+bases, which for many linearizations can also in turn be used to deter mine the minimal bases
+of the linearized polynomial matrix [6, 7, 8, 21]. In future work, we pla n to investigate
+algorithms that work directly on the polynomial matrix P (λ), and compare them with the
+approach described above.
+3 Zero directions of pencils
+As discussed above, the case of pencils is especially important becau se the existence of an
+algorithm to compute maximal sets of root polynomials and minimal bas es for pencils imme-
+diately implies the existence of a general algorithm. We start in this se ction by considering
+the computation of zero directions: then, we will show how to extra ct root polynomials and
+minimal bases from them.
+Finding the zero directions of an m × n pencil L(λ) = L0 + λL1 is a simpler problem
+than its analogue for a higher degree polynomial matrix, since one ca n use the generalized
+7
+Schur form of an arbitrary pencil which is related to the Kronecker canonical form. Since the
+expansion of the pencil around λ0 is again a pencil L(λ) = ˆL0 + (λ − λ0) ˆL1, we can assume
+without loss of generality that the eigenvalue we are interested in is λ0 = 0.
+As a ﬁrst step, we recall results from the literature concerning ce rtain block Toeplitz
+matrices [10, 15, 26]. The ﬁrst two allow us to retrieve the right minima l indices ǫi, i =
+1, . . . , n− r and the left minimal indices ηi, i = 1, . . . , m− r of the m × n pencil L0 + λL1 of
+normal rank r.
+Theorem 3.1 ([15, 16]) Let us denote the right nullity of the bidiagonal Toeplitz ma trix
+ˆTk :=
+
+
+L1
+L0
+. . .
+. . . L1
+L0
+
+ ∈ Cm(k+1)×nk,
+by µk, and set µ0 = µ−1 = 0 , and let mj be the number of right minimal indices ǫi of the
+pencil L0 + λL1 equal to j ≥ 0. Then
+mj = µj−1 − 2µj + µj+1.
+Theorem 3.2 ([15, 16]) Let us denote the left nullity of the bidiagonal Toeplitz mat rix
+˜Tk :=
+
+
+L0 L1
+. . . . . .
+L0 L1
+
+ ∈ Cmk×n(k+1),
+by νk, and set ν0 = ν−1 = 0, and let nj be the number of left minimal indices ηi of the pencil
+L0 + λL1 equal to j ≥ 0. Then
+nj = νj−1 − 2νj + νj+1.
+The third block Toeplitz result specializes the result mentioned earlier and relates to the
+elementary divisors at the eigenvalue 0.
+Theorem 3.3 ([26]) Let us denote the rank of the bidiagonal Toeplitz matrix
+Tk :=
+
+
+L0 L1
+L0
+. . .
+. . . L1
+L0
+
+ ∈ Cm(k+1)×n(k+1),
+by rk, and set r−1 = r−2 = 0 , then the number of elementary divisors λi of degree i ≥ 1 is
+given by
+ei = ri−2 − 2ri−1 + ri.
+8
+Remark 3.4 Several papers [1, 10, 15, 25, 26, 28] have in the past made the link between the
+nullspaces of the block Toeplitz matrices mentioned in Theo rems 3.1, 3.2 and 3.3. These ear-
+lier algorithms, however, do not directly address the probl em of computing root polynomials,
+but they consider subproblems also mentioned in this paper. Comments on their complexity
+are given in Section 6.
+One could in principle use the above Toeplitz matrices to compute the in dices mi, ni and
+ei and construct from these minimal bases and root polynomials, but t his would be very
+ineﬃcient. The output of the staircase algorithm [24] applied to L0 and L1 in fact can be
+used to retrieve all the information to ﬁnd these polynomial vector s, as well as their degrees
+or orders. However, while the minimal indices and the partial multiplicit ies can be read out
+directly from the staircase form, the computation of a maximal set of root polynomials and
+a minimal basis requires some extra work, which is the subject of this paper; this is not
+dissimilar to what happens after having computed the Schur form of a matrix, from which
+the eigenvalues can be read directly while computing eigenvectors re quires some further
+computational eﬀort. There exists a staircase form for reconst ructing both the left and right
+root polynomials and minimal bases, but since they are just the conj ugate transpose of each
+other, we restrict ourselves here to the right case.
+It is shown in [24] that there always exist unitary transformations U and V (these will
+be real and orthogonal when the system and λ0 are real) such that :
+U∗(L0 + λL1)V = A + λE :=
+[ ˜A ×
+0 Ar
+]
++ λ
+[ ˜E
+0 Er
+]
+:=
+
+
+0 A1,2 . . . A 1,k
+. . . . . . ... ×
+. . . Ak−1,k
+0
+Ar
+
+ + λ
+
+
+E1,1 E1,2 . . . E 1,k
+. . . . . . ... ×
+. . . Ek−1,k
+Ek,k
+Er
+
+ (4)
+where
+(i) the matrices Ei,i are of dimension si × ti and of full row rank si,
+(ii) the matrices Ai,i+1 are of dimension si × ti+1 and of full column rank ti+1,
+(iii) Ar is of full column rank.
+Hence, it follows [24] that
+t1 ≥ s1 ≥ t2 ≥ s2 ≥ . . . ≥ tk ≥ sk ≥ 0(:= tk+1)
+and that the leading diagonal pencil has as structural elements as sociated with its local
+Smith form at 0
+mi := ti − si right minimal indices equal to i − 1, and
+ei := si − ti+1 elementary divisors of degree i at 0.
+The transformations U and V are chosen to be unitary (or orthogonal in the real case) for
+reasons of numerical stability. The construction of the transfor mations is via the staircase
+9
+algorithm, which recursively constructs growing othonormal base s Uk and Vk for the so-called
+Wong chains (or sequences) [5, 27] deﬁned as follows :
+U0 = {0} ∈ Cm, Vi = L←0 Ui−1 ∈ Cn, Ui = L1Vi ∈ Cm, for i = 1 : k.
+Here we have borrowed from [22] the following notation to indicate ho w a matrix acts on a
+vector space:
+L1V := {u | u = L1v, v ∈ V} and L←0 U := {v | L0v = u, u ∈ U }.
+In other words, L1V is the image of V under the transformation represented (in the canonical
+basis) by L1 and L←0 U is the pre-image of U under the transformation represented (in the
+canonical basis) by L0. Moreover, it is known [5, 22, 24, 27] that these spaces are nest ed and
+have the following dimensions and orthonormal bases :
+Uk = Im Uk := Im U
+[ Iσk
+0
+]
+, σ k :=
+k∑
+i=1
+si, Vk = Im Vk := Im V
+[ Iτk
+0
+]
+, τ k :=
+k∑
+i=1
+ti. (5)
+Moreover, since these are constant transformations, they only transform the coordinate
+system in which we have to construct the coeﬃcients of the zero dir ections x(λ) and y(λ).
+The above form (4) is appropriate for constructing x(λ), but there exists a dual form where
+the role of columns and rows is interchanged, and which can thus be u sed to construct y(λ).
+Below we focus on ﬁnding solutions xV (λ) in the coordinate system of (4), but this is no
+loss of generality as the corresponding zero directions of L0 + λL1 are easily seen to be
+x(λ) = V xV (λ) (see also [9, Proposition 3.2] for a more general result on root poly nomials,
+and note that its proof can be adapted to show an analogous result s on any zero direction).
+As a next step, in Section 4, we will further simplify the pencil A + λE, eventually
+reaching a form that allows us to (a) reduce the problem of computin g a maximal set of
+root polynomials to the case of a regular pencil with only eigenvalues a t 0 and (b) reduce
+the problem of computing a minimal basis to the case of a pencil having only right minimal
+indices.
+4 Extracting the null space and root polynomials
+Although the Wong chains described in the previous section are uniqu ely deﬁned as nested
+subspaces, the corresponding bases are not unique. It was show n in [2] that an appropriate
+updating of the transformations U and V in (4) makes sure that the “stairs” Ai,i+1 and Ei,i
+have the following quasi-triangular form
+Ai,i+1 ⇒
+[ ˆAi,i+1
+0
+]
+, E i,i ⇒
+[
+0 ˆEi,i
+]
+, (6)
+10
+where ˆAi,i+1 ∈ Cti+1×ti+1 and ˆEi,i ∈ Csi×si are both upper triangular and invertible. Such a
+form can be obtained by updating the transformations U and V to ˆU = U Ud and ˆV = V Vd,
+using block-diagonal unitary matrices
+Ud := diag(Is1, ˆU2,2, . . . , ˆUk,k), ˆUi,i ∈ Csi×si, V d := diag( ˆV1,1, ˆV2,2, . . . , ˆVk,k), ˆVi,i ∈ Cti×ti.
+Note that these transformations have to be constructed backw ards, starting with ˆVk,k :
+[
+0 ˆEk,k
+]
+:= Ek,k ˆVk,k,
+then for i = k − 1 : −1 : 1
+[ ˆAi,i+1
+0
+]
+:= ˆUi,i(Ai,i+1 ˆVi+1,i+1), [ 0 ˆEi,i ] := ( ˆUi,iEi,i) ˆVi,i.
+It is worth noting that the block columns of the updated transform ations ˆU and ˆV are stil
+orthonormal bases for the nested Wong spaces deﬁned earlier. W e have only updated the
+choice of basis vectors. One can then separate the right null spac e blocks from the structure
+at the eigenvalue 0 by using the following result
+Lemma 4.1 Let ˜A+λ ˜E be the leading principal subpencil of (4) and assume it is in staircase
+form with “stairs” in the special form (6),
+˜A + λ ˜E :=
+
+
+0 A1,2 . . . A 1,k
+. . . . . . ...
+. . . Ak−1,k
+0
+
+ + λ
+
+
+E1,1 E1,2 . . . E 1,k
+. . . . . . ...
+. . . Ek−1,k
+Ek,k
+
+ (7)
+indicating that this subpencil has only zero eigenvalues an d right minimal indices. Then there
+exist unit upper triangular transformations S and T that eliminate all blocks except the rank
+carrying stairs Ei,i and Ai,i+1 :
+S−1( ˜A + λ ˜E)T =
+
+
+λE1,1 A1,2 0 0
+. . . . . . 0
+. . . Ak−1,k
+λEk,k
+
+ , (8)
+without altering Ei,i and Ai,i+1, and hence puts the pencil in block-bidiagonal form.
+Proof. The transformations S and T can be constructed recursively as a product of unit
+upper triangular transformations. Indeed we can work upwards f rom block row k − 1 till
+block row 1, each time eliminating ﬁrst the elements in ˜A by row transformations, then the
+elements in ˜E by column transformations. The precise order of elimination is
+Ek−1,k → Ak−2,k → [Ek−2,k−1, Ek−2,k] → [Ak−3,k−1, Ak−3,k] → . . .
+11
+The row transformations use full column rank matrices Ai−1,i :=
+[ ˆAi−1,i
+0
+]
+above as pivot.
+The column transformations use the full row rank matrices Ei,i :=
+[
+0 ˆEi,i
+]
+to the left as
+pivot.
+In the proof above, the order in which the zero blocks of ˜A and ˜E are created is crucial in
+order to avoid destroying previously created zero blocks. For this reason it is necessary that
+this recurrence runs backwards. A permuted version of this lemma was already shown in
+[24], without insisting that this only requires unit upper triangular tra nsformation matrices.
+By choosing unit upper triangular matrices for this elimination, we can interpret it as the
+back-substitution for solving a linear system of equations in the unk nowns Si,j and Ti,j :
+
+
+
+
+0 A1,2 . . . A 1,k
+. . . . . . ...
+. . . Ak−1,k
+0
+
+ + λ
+
+
+E1,1 E1,2 . . . E 1,k
+. . . . . . ...
+. . . Ek−1,k
+Ek,k
+
+
+
+
+
+
+It1 T1,2 . . . T 1,k
+. . . . . . ...
+. . . Tk−1,k
+Itk
+
+
+=
+
+
+Is1 S1,2 . . . S 1,k−1 0
+. . . . . . ... ...
+. . . Sk−2,k−1 0
+Isk−1 0
+Isk
+
+
+
+
+λE1,1 A1,2 0 0
+. . . . . . 0
+. . . Ak−1,k
+λEk,k
+
+ . (9)
+Let us write the matrices ˜A, ˜E, S and T as follows
+˜A = Ad + Au, ˜E = Ed + Eu, S = In + Su, T = Im + Tu,
+where Ad and Ed are the submatrices of ˜A and ˜E that are kept in the bidiagonal pencil.
+Then the equations (9) can be rewritten as
+SuAd − (Ad + Au)Tu = Au, S uEd − (Ed + Eu)Tu = Eu
+where the submatrices
+Ai,j, 1 ≤ i ≤ k − 2, i + 1 < j ≤ k, E i,j, 1 ≤ i ≤ k − 1, i < j ≤ k
+are to be eliminated form the right hand sides, and the submatrices
+Si,j :=
+[ ˆSi,j 0 ], 1 ≤ i ≤ k − 2, i < j ≤ k − 1, T i,j := [ 0ˆTi,j ], 1 ≤ i ≤ k − 1, i < j ≤ k
+are the unknowns and have as many nonzeros as the blocks they ar e supposed to eliminate.
+Their block structure follows from the block structure of the pivot blocks, as indicated in
+the proof of Lemma 4.1. This system of equations is therefore inver tible and we can apply
+iterative reﬁnement [13] to improve the accuracy of the correspo nding computations. Since
+12
+there is no factorization to be performed for the iterative reﬁnem ent, its computational cost
+is very reasonable. Also the choice of transformation is such that | det ˆV T | = | det ˆU S| = 1.
+Notice that the Wong sequences are now also spanned by the growin g subblocks of the
+transformation matrices ˆU S and ˆV T but these bases are no longer orthonormal.
+Corollary 4.2 The matrices ˆS := ˆU S = U UdS and ˆT := ˆV T = V VdT have non orthonor-
+mal block columns that still span the nested Wong spaces deﬁn ed in (5)
+Uk = Im ˆS
+[ Iσk
+0
+]
+, σ k :=
+k∑
+i=1
+si, Vk = Im ˆT
+[ Iτk
+0
+]
+, τ k :=
+k∑
+i=1
+ti.
+We point out that the staircase form index sets {si} and {ti} allow us to separate the pencil
+in its two distinct structures, namely the right minimal indices and the Jordan structure at
+the eigenvalue 0.
+Example 4.3 We give an example of a special case of (7) illustrating this separation for
+the dimensions
+k = 3, t 1 = 5, s 1 = 4, t 2 = 3, s 2 = 2, t 3 = 1, s 3 = 0, t 4 = 0.
+
+
+0 0 0 0 0 ⊗ × × ×
+0 0 0 0 0 0 ⊗ × ×
+0 0 0 0 0 0 0 ⊗ ×
+0 0 0 0 0 0 0 0 ×
+0 0 0 0 0 0 0 0 ⊗
+0 0 0 0 0 0 0 0 0
+
+ + λ
+
+
+0 ⊗ × × × × × × ×
+0 0 ⊗ × × × × × ×
+0 0 0 ⊗ × × × × ×
+0 0 0 0 ⊗ × × × ×
+0 0 0 0 0 0 ⊗ × ×
+0 0 0 0 0 0 0 ⊗ ×
+
+
+The red blocks correspond to the right minimal indices and th e blue blocks correspond to the
+Jordan structure at 0; the symbol × denotes an arbitrary complex number that is allowed to
+be nonzero while the symbol ⊗ denotes a complex number that is guaranteed to be nonzero.
+The sequence of indices for these two structures are
+k(r) = 3, t (r)1 = 3, s (r)1 = 2, t (r)2 = 2, s (r)2 = 1, t (r)3 = 1, s (r)3 = 0, t (r)4 = 0,
+and
+k(b) = 3, t (b)1 = 2, s (b)1 = 2, t (b)2 = 1, s (b)2 = 1, t (b)3 = 0, s (b)3 = 0, t (b)4 = 0,
+and are obtained by starting from t(b)4 = t4 and then equating (for decreasing i)
+s(r)i−1 = t(r)i = ti − t(b)i , t(b)i−1 = s(b)i−1 = si−1 − s(r)i−1, for i = k : −1 : 2 , t(r)1 = t1 − t(b)1 .
+Unfortunately, these blocks are not completely decoupled i n this coordinate system. This can
+be cured by the following reordering of rows and columns
+[1, 2, 3, 4, 5, 6] − →[1, 2, 5, 3, 4, 6] and [ 1, 2, 3, 4, 5, 6, 7, 8, 9] − →[1, 2, 3, 6, 7, 9, 4, 5, 8]
+13
+(which is equivalent to multiplying by permutation matrice s on the left and on the right) to
+separate the (red) Kronecker block structure from the (blue ) Jordan structure.
+
+
+0 0 0 ⊗ × × 0 0 ×
+0 0 0 0 ⊗ × 0 0 ×
+0 0 0 0 0 ⊗ 0 0 0
+0 0 0 0 0 × 0 0 ⊗
+0 0 0 0 0 × 0 0 0
+0 0 0 0 0 0 0 0 0
+
+ + λ
+
+
+0 ⊗ × × × × × × ×
+0 0 ⊗ × × × × × ×
+0 0 0 0 ⊗ × 0 0 ×
+0 0 0 × × × ⊗ × ×
+0 0 0 × × × 0 ⊗ ×
+0 0 0 0 0 × 0 0 ⊗
+
+ .
+Moreover, applying the same reordering on the bidiagonal pe ncil described in Lemma 4.1
+would yield the required block triangular form. The bidiago nal form for our example is
+
+
+0 0 0 0 0 ⊗ × × 0
+0 0 0 0 0 0 ⊗ × 0
+0 0 0 0 0 0 0 ⊗ 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 ⊗
+0 0 0 0 0 0 0 0 0
+
+ + λ
+
+
+0 ⊗ × × × 0 0 0 0
+0 0 ⊗ × × 0 0 0 0
+0 0 0 ⊗ × 0 0 0 0
+0 0 0 0 ⊗ 0 0 0 0
+0 0 0 0 0 0 ⊗ × 0
+0 0 0 0 0 0 0 ⊗ 0
+
+
+and its permuted form is block upper triangular
+
+
+0 0 0 ⊗ × 0 0 0 ×
+0 0 0 0 ⊗ 0 0 0 ×
+0 0 0 0 0 ⊗ 0 0 0
+0 0 0 0 0 0 0 0 ⊗
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+
+ + λ
+
+
+0 ⊗ × 0 0 0 × × 0
+0 0 ⊗ 0 0 0 × × 0
+0 0 0 0 ⊗ 0 0 0 ×
+0 0 0 0 0 0 ⊗ × 0
+0 0 0 0 0 0 0 ⊗ 0
+0 0 0 0 0 0 0 0 ⊗
+
+ .
+Equivalently, a complete block diagonal decoupling is also obtained if we update the unit
+upper triangular matrices S and T to block diagonalize the upper-triangular matrices ˆAi−1,i
+and ˆEi,i in the bidiagonal form of Lemma 4.1.
+5 Recurrences for the null space and root polynomials
+The discussion in Section 4 shows that we can obtain a triangular block decomposition of
+the form
+ˆS−1(L0 + λL1) ˆT =
+
+
+Aǫ + λEǫ 0 ×
+0 A0 + λE0 ×
+0 0 Ar + λEr
+
+ , (10)
+where Aǫ + λEǫ only has a right null space structure, A0 + λE0 only has a Jordan structure
+at λ = 0, and Ar + λEr has full column rank and contains the rest of the pencil structure .
+Moreover, Aǫ + λEǫ and A0 + λE0 are both in a bidiagonal staircase form given in (6)
+14
+and (8), and the equivalence transformation pair ( ˆS, ˆT ) was obtained as the product ( ˆU ·
+S · Π1, ˆV · T · Π2) of a unitary equivalence transformation pair ( ˆU , ˆV ), an upper triangular
+equivalence transformation pair ( S, T ), and a permutation transformation pair (Π 1, Π2).
+This decomposition could be important for future research on the a nalysis of the numerical
+stability of each step of the method since the unitary similarity was an alyzed in [24], and
+the upper triangular similarity pair can be viewed as a back-substitut ion step for solving a
+linear system, whose accuracy can be improved using iterative reﬁn ement [13]. However, a
+detailed analysis of the composed algorithm is beyond the scope of th e present paper.
+5.1 Calculating root polynomials: reduction to the regular case
+We now argue that the structured pencils (10) allows us to just com pute the root polynomials
+of the pencil A0 + λE0, which is guaranteed to be regular and only have Jordan blocks with
+eigenvalue 0. We start by deﬁning what it means for a polynomial matr ix to be right
+invertible.
+Deﬁnition 5.1 We say that A(λ) ∈ C[x]m×n is right invertible over C[x] if there exists a
+polynomial A(λ)R ∈ C[x]n×m such that A(λ)A(λ)R = Im. If m = 0, by convention the 0 × n
+empty matrix polynomial is right invertible and its right in verse is its n × 0 transpose.
+Linear equations whose coﬃcients are right invertible polynomial mat rices always have
+polynomial solutions in the sense that if A(λ) is right invertible with right inverse A(λ)R then
+the C[λ]-linear map associated with A(λ) is surjective and thus the equation A(λ)y(λ) = b(λ),
+b(λ) ∈ C[λ]m, has at least one polynomial solution. Indeed, a solution can be cons tructed as
+y(λ) = A(λ)Rb(λ) ∈ C[λ]n. Lemma 5.2 characterizes completely the set of right invertible
+polynomial matrices in terms of their eigenvalues and minimal indices. W e note that almost
+equivalent results had appeared in [3]; however, Lemma 5.2 below prov ides a slightly better
+bound on the degree of a right inverse, and for this reason we will inc lude a proof.
+Lemma 5.2 Let L(λ) ∈ C[λ]m×n be a matrix pencil. Then, L(λ) is right invertible over
+C[λ] if and only if it has no ﬁnite eigenvalues and no left minimal i ndices. Moreover, in that
+case, there exists a right inverse having degree ≤ m − 1.
+Proof. First, we point out that
+1. for any pair of square invertible matrices S, T it holds that L(λ) is right invertible
+with right inverse R(λ) if and only if SL(λ)T is right invertible with right inverse
+T−1R(λ)S−1;
+2. L1(λ), L2(λ) are both right invertible with right inverses R1(λ), R2(λ) resp. if and only
+if L1(λ) ⊕ L2(λ) is right invertible with right inverse R1(λ) ⊕ R2(λ);
+3. The degree of a direct sum of polynomial matrices is the maximum of their degrees.
+15
+Hence, we can assume without loss of generality that L(λ) is a single block within a Kronecker
+canonical form.
+Assume ﬁrst that L(λ) is either a left Kronecker block or a Jordan block associated with
+a ﬁnite eigenvalue. Then there exists a nonzero vector u ∈ Cm and a scalar µ ∈ C such
+that u∗L(µ) = 0. Indeed, for a Kronecker block µ can be any element of C and u can be
+constructed by evaluating a row of its left minimal basis at λ = µ; while if L(λ) is a Jordan
+block with ﬁnite eigenvalue λ0 then we take µ = λ0 and u∗ equal to a left eigenvector.
+Assuming for a contradiction that L(λ) is right invertible we then have for any right inverse
+L(λ)R
+0 ⁄= u∗ = u∗L(λ)L(λ)R ⇒ 0 ⁄= u∗L(µ)L(µ)R = 0.
+We now give a constructive proof of the converse implication, i.e., we e xplicitly compute
+a right inverse that also satisﬁes the degree bound. This time, we ca n assume that L(λ) is
+either an m × (m + 1) Kronecker block or an m × m Jordan block with inﬁnite eigenvalues.
+We treat each case separately.
+• Right singular Kronecker block. If m = 0, the statement is true by deﬁnition. Other-
+wise,
+L(λ) =
+[
+Im 0m×1
+]
++ λ
+[
+0m×1 Im
+]
+∈ C[λ]m×(m+1)
+and it suﬃces to take the Toeplitz right inverse
+L(λ)R =
+
+
+1 −λ λ 2 . . . (−λ)m−1
+0 1 −λ . . . (−λ)m−2
+... . . . . . . . . . ...
+0 . . . 0 1 −λ
+0 . . . 0 1
+0 . . . 0
+
+ ∈ C[λ](m+1)×m.
+• Jordan block at inﬁnity. In this case L(λ) = Im + λJ where J is a nilpotent m × m
+Jordan block and we can take the Toeplitz right inverse
+L(λ)R =
+
+
+1 −λ λ 2 . . . (−λ)m−1
+0 1 −λ . . . (−λ)m−2
+... . . . . . . . . . ...
+0 . . . 0 1 −λ
+0 . . . 0 1
+
+ ∈ C[λ]m×m.
+From now on we will assume that the pencil L(λ) is in the form
+L(λ) =
+
+
+Lℓ(λ) A(λ) B(λ)
+0 R(λ) C(λ)
+0 0 Lr(λ)
+
+ (11)
+16
+where Lℓ(λ) is right invertible over C[λ], Lr(λ) has no eigenvalues at λ0 ∈ C and has no
+right minimal indices, and R(λ) is regular and has only eigenvalues at λ0. Note also that
+what we had achieved in (10) is a special case of (11) with A(λ) = 0.
+Proposition 5.3 Suppose that L(λ) is as in (11) and satisﬁes the assumptions stated im-
+mediately below it. Then, the columns of M(λ) are a minimal basis for Lℓ(λ) if and only if
+a minimal basis for L(λ) is given by the columns of
+
+
+M(λ)
+0
+0
+
+ .
+Proof. Since R(λ) and Lr(λ) have both trivial right nullspaces, it is clear that any minimal
+basis for L(λ) can only have nonzero top blocks. After this observation, the pr oof becomes
+trivial.
+Proposition 5.4 Suppose that L(λ) is as in (11) and satisﬁes the assumptions stated im-
+mediately below it. Then:
+1. If v(λ) + (λ − λ0)ℓz(λ), where deg v(λ) ≤ ℓ − 1, is a root polynomial of order ℓ for R(λ)
+at λ0 then there is a polynomial vector u(λ) such that
+q(λ) =
+
+
+u(λ)
+v(λ)
+0
+
+
+is a root polynomial of order exactly ℓ at λ0 for L(λ);
+2. If
+g(λ) =
+
+
+a(λ)
+b(λ)
+c(λ)
+
+ + (λ − λ0)ℓr(λ) (deg
+
+
+a(λ)
+b(λ)
+c(λ)
+
+ ≤ ℓ − 1)
+is a root vector of order ℓ at λ0 for L(λ), then c(λ) = 0 and b(λ) is a root vector of
+order exactly ℓ at λ0 for R(λ).
+Proof.
+1. Suppose that R(λ)v(λ) = ( λ −λ0)ℓw(λ) with v(λ0) ⁄= 0 ⁄= w(λ0). Then, by Proposition
+5.3, q(λ0) ⁄∈ kerλ0 L(λ) [9, Deﬁnition 2.7] (see also [20, Sec. 8]). Moreover,
+L(λ)b(λ) =
+
+
+Lℓ(λ)u(λ) + A(λ)v(λ)
+R(λ)v(λ)
+0
+
+ .
+Hence, q(λ) is a root polynomial of order exactly ℓ for L(λ) provided that Lℓ(λ)u(λ) +
+A(λ)v(λ) ≡ 0 mod ( λ − λ0)ℓ; but it follows by Lemma 5.2 that choosing u(λ) =
+−Lℓ(λ)RA(λ)v(λ), where Lℓ(λ)R denotes any polynomial right inverse of Lℓ(λ), suﬃces.
+17
+2. Now suppose that g(λ) is a root polynomial of order ℓ at λ0 for L(λ), implying that[
+a(λ)T b(λ)T c(λ)T ]T also is a root polynomial for L(λ), of order ≥ ℓ. Then,
+
+
+
+Lℓ(λ)a(λ) + A(λ)b(λ) + B(λ)c(λ) ≡ 0 mod ( λ − λ0)ℓ
+R(λ)b(λ) + C(λ)c(λ) ≡ 0 mod ( λ − λ0)ℓ
+Lr(λ)c(λ) ≡ 0 mod ( λ − λ0)ℓ
+Writing Lr(λ) = L0 + L1(λ − λ0) and c(λ) ≡ ∑ℓ−1k=0 ck(λ − λ0)k mod ( λ − λ0)ℓ, the last
+equation is equivalent to
+
+
+L0 L1
+L0
+. . .
+. . . L1
+L0
+
+
+
+
+cℓ−1
+...
+c1
+c0
+
+ = 0.
+However, since Lr(λ) has no eigenvalues at λ0 and no right minimal index, then L0 =
+Lr(λ0) must be left invertible over C, and hence so is the coeﬃcient matrix above
+(proof of the latter claim: the rank of a block triangular matrix is bou nded below
+by the sum of the ranks of the diagonal blocks). We deduce that th e associated C-
+linear map is injective and thus c(λ) ≡ 0 mod ( λ − λ0)ℓ ⇒ c(λ) = 0 (since c(λ) has
+degree ℓ − 1 at most). Hence, R(λ)b(λ) must be a multiple of ( λ − λ0)ℓ. Now, suppose
+for a contradiction that b(λ0) = 0. Then, by Proposition 5.3, a(λ0) ⁄∈ kerλ0 Lℓ(λ).
+On the other hand, Lℓ(λ0)a(λ0) = −A(λ0)b(λ0) = 0 implying that Lℓ(λ)a(λ) ≡ 0
+mod ( λ − λ0). Hence, a(λ) is a root polynomial for Lℓ(λ) at λ0: a contradiction, as
+Lℓ(λ) is right invertible and therefore by Lemma 5.2 does not have ﬁnite eig envalues.
+We conclude that b(λ0) ⁄= 0 and therefore b(λ) is a root polynomial of order ≥ ℓ at
+λ0 for R(λ). Suppose now for a contradiction that the order is strictly great er than ℓ;
+then, ℓ < deg R(λ)b(λ) ≤ deg R(λ) + deg b(λ) ≤ 1 + ℓ − 1 = ℓ, which is absurd.
+Remark 5.5 Observe that, although we have proved Proposition 5.4 in a sl ightly more gen-
+eral setting (for the beneﬁt of any reader who may wish to use t he result under slightly more
+relaxed assumptions), our algorithmic construction leads to (10) which is a special case of
+(11) with A(λ) = 0 . The proof of Proposition 5.4 makes it clear that, in that cas e, one can
+construct a root polynomial for L(λ) from one of R(λ) taking u(λ) = 0 .
+Theorem 5.6 In the notation of (11) and under the assumptions of this subsection, {vi(λ)}si=1
+is a maximal set of root polynomials for R(λ) at λ0 of order ℓ1, . . . ℓs if and only if a maximal
+set of root polynomials (of the same orders) for L(λ) has the form {vi(λ)}si=1 where
+qi(λ) =
+
+
+ui(λ)
+vi(λ)
+0
+
+ + (λ − λ0)ℓiri(λ), i = 1, . . . , s.
+18
+Proof. Let {vi(λ)}si=1 be a maximal set of root polynomials at λ0 for R(λ), of orders ℓi. It
+follows from Proposition 5.4 that we can construct a set of {qi(λ)}si=1 of the sought form, each
+of which is a root polynomial of order ℓi for L(λ). That the set {qi(λ)}si=1 is λ0-independent
+follows by Proposition 5.3 and because, if M(λ) has p columns and is a minimal basis for
+ker Lℓ(λ), then
+p+s ≥ rank
+
+
+M(λ0) u1(λ0) . . . u s(λ0)
+0 v1(λ0) . . . v s(λ0)
+0 0 . . . 0
+
+ ≥ rank M(λ0)+rank [v1(λ0) . . . v s(λ0)] = p+s.
+Completeness and maximality then follow from [23, Theorem 3.10], Theo rem 2.3 and the
+fact that the nonzero partial multiplicities associated with the eigen value λ0 are the same
+for L(λ) and R(λ).
+Conversely suppose that {qi(λ)}si=1 is a maximal set of root polynomials at λ0 for L(λ),
+of orders ℓi; Proposition 5.4 guarantees the bottom block of qi(λ) must be 0 mod ( λ − λ0)ℓi.
+Moreover, for each i, again by Proposition 5.4 the middle block vi(λ) is a root polynomial of
+order ℓi at λ0 for R(λ). Assume for a contradiction that {vi(λ)}si=1 are not a λ0-independent
+set: then there are coeﬃcients di not all zero and such that ∑si=1 divi(λ0) = 0 ⇒ w :=∑s
+i=1 diui(λ0) ⁄∈ kerλ0 Lℓ(λ) where the last implication follows from the λ0-independence
+of the qi(λ). On the other hand, Lℓ(λ0)w = −A(λ0) ∑si=1 divi(λ0) = 0 and hence w is a
+root polynomial at λ0 for Lℓ(λ), contradicting Lemma 5.2. At this point, completeness and
+maximality follow by the same argument as above.
+Remark 5.7 Again, if L(λ) is in the form (10), then one may take ui(λ) = 0 in Theorem
+5.6when constructing a maximal set for L(λ) from a maximal set for R(λ).
+5.2 Constructing a (right) minimal basis
+In this subsection we focus on the calculation of a right minimal basis f or an m × n pencil
+Aǫ + λEǫ with only right minimal indices {ǫ1, . . . , ǫn−r}, and in bidiagonal staircase form
+Aǫ + λEǫ =
+
+
+λE1,1 A1,2
+. . . . . .
+λEk−1,k−1 Ak−1,k
+
+ , (12)
+where
+Ai,i+1 ∈ Csi×si, E i,i = [ 0 ˆEi,i ] ∈ Csi×ti, ˆEi,i ∈ Csi×si,
+and both Ai,i+1 and ˆEi,i are invertible upper triangular matrices. Note that this implies that
+ti+1 = si for i = 1 : k − 1 and sk = tk+1 = 0. Moreover, note that by Proposition 5.3 the task
+of computing a minimal basis for a pencil having the structure (12) is suﬃcient to compute
+a minimal basis for a pencil with the structure of (10), and therefo re also for a general pencil
+by the previous analyses.
+19
+Let N(λ) be a matrix whose columns are such a minimal basis. As pointed out ea rlier,
+the coeﬃcients Ni in N(λ) := ∑k−1i=0 Niλi satisfy the convolution equation
+
+
+Eǫ
+Aǫ
+. . .
+. . . Eǫ
+Aǫ
+
+
+
+
+Nk−1
+...
+N1
+N0
+
+ = 0.
+Yet, it is more eﬃcient to exploit the bidiagonal staircase form since t he matrix pencil (10)
+has a right null space basis N(λ) of the following form
+N(λ) :=
+
+
+It1
+Z1λ
+...
+Zk−1...Z1λk−1
+
+ ∈ C[λ]n×(n−r) (13)
+where n = ∑ki=1 ti and n − r = ∑ki=1(ti − si) = t1 and Zi is the minimum norm solution of
+Ai,i+1Zi + Ei,i = 0, ⇒ Zi =
+[
+0 −A−1i,i+1 ˆEi,i
+]
+∈ Csi×ti. (14)
+Theorem 5.8 Let
+Aǫ + λEǫ =
+
+
+λE1,1 A1,2
+. . . . . .
+λEk−1,k−1 Ak−1,k
+
+ ,
+be a bidiagonal pencil where
+Ai,i+1 ∈ Csi×si, E i,i = [ 0 ˆEi,i ] ∈ Csi×ti, ˆEi,i ∈ Csi×si,
+and both Ai,i+1 and ˆEi,i are invertible and upper triangular. Then the columns of
+N(λ) :=
+
+
+It1
+Z1λ
+...
+Zk−1...Z1λk−1
+
+ ∈ C[λ]n×(n−r) where Zi = [ 0 −A−1i,i+1 ˆEi,i ] ∈ Csi×ti
+form a minimal polynomial basis for its right null space.
+Proof. It suﬃces [11] to show that (a) N(µ) has full rank for every µ ∈ C and (b) N(λ) is
+column reduced. (a) is trivial since the top t1 × t1 submatrix of N(µ) is always the identity,
+for all µ. For (b), observe that for all h = 1, . . . , k− 1 it holds
+h∏
+i=1
+Zi =
+[0sh,t1−sh Wh] ∈ Csh×t1, W h = [Yh ⋆0 ⋆]
+20
+where both Wh ∈ Csh×sh and Yh ∈ C(sh−sh+1)×(sh−sh+1) are either invertible upper triangular
+or empty (in the case of Yh when sh = s − h + 1); here by convention sk = 0 and ⋆ denotes
+blocks whose precise nature is irrelevant. As consequence, denot ing by cwRev N(λ) the
+columnwise reversal [22, Section 4] of N(λ),
+cwRevN(0) =
+[
+It2−t1
+0
+]
+⊕
+[
+Y1
+0
+]
+⊕ · · · ⊕
+[
+Yk−2
+0
+]
+⊕ Wk−1.
+Manifestly cwRev N(0) has full column rank, and hence N(λ) is column reduced.
+We show here also how to solve for the right inverse of the same penc il, since it involves
+the same block Toeplitz matrix. It gives a practical ﬂavour to the th eoretical results that
+we obtained in Proposition 5.4. We now have to solve
+
+
+Eǫ
+Aǫ
+. . .
+. . . Eǫ
+Aǫ
+
+
+
+
+Rk−1
+...
+R1
+R0
+
+ =
+
+
+0
+...
+0
+In
+
+ . (15)
+The generalized inverse of the block diagonal matrix Aǫ yields the minimum norm solution
+of the ﬁrst matrix
+R0 = A†ǫ =
+
+
+0 . . . 0
+A−11,2 . . . ...
+. . . 0
+A−1k−1,k
+
+ .
+and the recurrence AǫRi−1 + EǫRi = 0 then yields the next matrices Ri−1 = −A†ǫEǫRi. We
+can again use the submatrices Zi given in 14 to ﬁnd an expression for Z := −A†ǫEǫ
+Z := −A†ǫEǫ =
+
+
+0 . . . . . . 0
+Z1
+. . . ...
+. . . . . . 0
+Zk−1 0
+
+ ,
+which is a nilpotent matrix of degree k − 1. Therefore the recurrence stops with Rk = 0.
+Corollary 5.9 Let the pencil Aǫ + λEǫ be as in Theorem 5.8. Then its right inverse is given
+by the polynomial matrix
+A†ǫ
+[ k∑
+i=0
+Z i(−λ)i
+]
+,
+where
+A†ǫ =
+
+
+0 . . . 0
+A−11,2 . . . ...
+. . . 0
+A−1k−1,k
+
+ , Z :=
+
+
+0 . . . . . . 0
+Z1
+. . . ...
+. . . . . . 0
+Zk−1 0
+
+ , Z i = [ 0 −A−1i,i+1 ˆEi,i ] .
+21
+Note that solving for the right inverse directly using the block Toeplit z equation (15)
+would avoid the cumbersome block bidiagonalization. However, the ca lculation of the mini-
+mum norm solution would then be of higher complexity.
+5.3 Constructing the root polynomials
+In this section we look at the calculation of a maximal set of root polyn omials for the pencil
+A0 + λE0 with only elementary divisors at λ = 0. By Proposition 5.4 and Theorem 5.6, this
+suﬃces for the computation of a maximal set for the whole pencil (1 0). We suppose that we
+have constructed the following bidiagonal staircase form using the techniques described in
+Section 4
+A0 + λE0 =
+
+
+λE1,1 A1,2
+. . . . . .
+λEk−1,k−1 Ak−1,k
+λEk,k
+
+ , (16)
+where
+Ai,i+1 =
+[ ˆAi,i+1
+0
+]
+∈ Csi×ti+1, E i,i ∈ Csi×ti,
+and both ˆAi,i+1 and Ei,i are invertible upper triangular matrices. Observe that this implies
+that ti = si for i = 1 : k. Moreover, as noted in previous sections, there are precisely ti − ti+1
+(recall that by convention tk+1 = 0) partial multiplicities equal to i for all i = 1, . . . , k.
+As pointed out earlier, the condition ( A0 + λE0) ∑k−1i=0 xiλi ≡ 0 mod λk is equivalent to
+the convolution equation
+
+
+A0 E0
+A0
+. . .
+. . . E0
+A0
+
+
+
+
+xk−1
+...
+x1
+x0
+
+ = 0.
+In order to have all such solutions with x0 ⁄= 0 we look for a block version of the solution∑k−1
+i=0 Xiλi with X0 of full column rank. But rather than ﬁnding a particular nullspace
+of a large block Toeplitz matrix, we exploit the bidiagonal staircase fo rm to construct the
+solutions. Let ˆZi be the solution of
+Ei,i ˆZi + Ai,i+1 = 0, ⇒ ˆZi = −E−1i,i Ai,i+1 = −E−1i,i
+[ ˆAi,i+1
+0
+]
+∈ Csi×ti.
+It is then easy to see that the each column of the n × ti block vectors below is a root
+22
+polynomial of order i for all i = k, k − 1, . . . ,2, 1:
+
+
+ˆZ1 · · · ˆZk−1
+λ ˆZ2 · · · ˆZk−1
+...
+λk−2 ˆZk−1
+λk−1Itk
+
+ , . . .
+
+
+ˆZ1
+λIt2
+0
+...
+0
+
+ ,
+
+
+It1
+0
+...
+...
+0
+
+ .
+For all triples of integers 1 ≤ b, c ≤ a, let us now introduce the notation Ia,b:c =
+[
+eb . . . e c
+]
+∈
+Ca×(c−b+1), with the convention that such a matrix is empty if c < b . We now extract the
+rightmost ti − ti+1 columns from each of the block vectors above, yielding
+
+
+ˆZ1 . . . ˆZk−1
+λ ˆZ2 · · · ˆZk−1
+...
+λk−2 ˆZk−1
+λk−1Itk
+
+ ∈ C[λ]n×tk , . . .
+
+
+ˆZ1It2,t3+1:t2
+λIt2,t3+1:t2
+0
+...
+0
+
+ ∈ C[λ]n×(t2−t3),
+
+
+It1,t2+1:t1
+0
+...
+...
+0
+
+ ∈ C[λ]n×(t1−t2).
+(17)
+Theorem 5.10 Let A0 + λE0 be a bidiagonal pencil
+A0 + λE0 =
+
+
+λE1,1 A1,2
+. . . . . .
+λEk−1,k−1 Ak−1,k
+λEk,k
+
+ ,
+where
+Ai,i+1 =
+[ ˆAi,i+1
+0
+]
+∈ Csi×ti+1, E i,i ∈ Csi×ti,
+and both ˆAi,i+1 and Ei,i are invertible upper triangular matrices. The its only root is λ = 0
+and the columns of the block vectors in (17) are a maximal set of root polynomials at 0.
+Proof. It is clear that each column is a root polynomial, since they are a subs et of a
+larger set of root polynomials. We now proceed by steps:
+1. The columns of the block vectors in (17) are a 0-independent set since if we put them
+next to each other to form a polynomial matrix and evaluate it at 0 we obtain
+
+
+ˆZ1 · · · ˆZk−1 . . . ˆZ1It2,t3+1:t2 It1,t2+1:t1
+0 0 . . . 0
+... . . . . . . ...
+0 . . . 0 0
+
+ ∈ Cn×t1;
+moreover, the top t1 × t1 block of the latter matrix is, by construction, invertible upper
+triangular, and hence its columns are linearly independent. (Note th at (16) is regular.)
+23
+2. The columns of the block vectors in (17) are a complete set, since there are precisely
+t1 nonzero partial multiplicities of 0 in the pencil (16).
+3. Finally, the columns of the block vectors in (17) are a maximal set b y Theorem 2.3: in-
+deed, their orders correspond precisely to the partial multiplicities of 0 as an eigenvalue
+of (16).
+6 Numerical aspects
+6.1 A worked out example
+In this subsection we illustrate our procedure using a staircase for m with the zero and non-
+zero pattern of Example 4.3. We generated ten such random pencils ˜A+λ ˜E using the Matlab
+function randn. We then normalized the pencil such that max( ‖ ˜A‖2, ‖ ˜E‖2) = 1 and ran the
+bidiagonalization algorithm described in Section 4. All computations we re performed with
+Matlab R2020a on a laptop with machine epsilon ǫ ≈ 2 · 10−16. Rather than computing the
+nullspace and root polynomials via the blocks Zi of the bidiagonal form, we (equivalently)
+reduced the bidiagonal form further to the permuted Kronecker form corresponding to the
+staircase form of the pencil. For the Example 4.3, this would be
+AK + λEK :=
+
+
+0 λ 0 0 0 1 0 0 0
+0 0 λ 0 0 0 1 0 0
+0 0 0 λ 0 0 0 1 0
+0 0 0 0 λ 0 0 0 0
+0 0 0 0 0 0 λ 0 1
+0 0 0 0 0 0 0 λ 0
+
+ := S−1( ˜A + λ ˜E)T. (18)
+This is still a bidiagonal form but now with non-zero triangular blocks t hat have been
+transformed to identity matrices of matching dimensions. Moreove r, this Kronecker-like
+form can be obtained by applying non-singular upper triangular tran sformation matrices S
+and T . This pencil is in its Kronecker canonical form, up to a row and column permutation,
+and the calculation of its root polynomials ri(λ) and nullspace vectors ni(λ) are then trivial.
+They are given by
+r1 =
+
+
+0
+0
+0
+0
+1
+0
+0
+0
+0
+
+ , r 2 =
+
+
+0
+0
+0
+1
+0
+0
+0
+−λ
+0
+
+ , n 1 =
+
+
+1
+0
+0
+0
+0
+0
+0
+0
+0
+
+ , n 2 =
+
+
+0
+1
+0
+0
+0
+−λ
+0
+0
+0
+
+ , n 3 =
+
+
+0
+0
+1
+0
+0
+0
+0
+0
+λ2
+
+ .
+24
+It follows from (18) that the corresponding vectors ˜ ri(λ) and ˜ni(λ) of the pencil ˜A + λ ˜E are
+then just given by ˜ri(λ) = T ri(λ) and ˜ni(λ) = T ni(λ).
+Table 1: Calculation of the root vectors and null space vectors
+ǫ · κ Back Oﬀ ‖ResN ‖ ‖ N‖ ‖ ResR‖ ‖ R‖
+2.2651e-14 2.8868e-15 1.2617e-10 1.6326e-14 2.1867e+04 5.6850e -14 8.5175e+05
+2.4177e-14 6.1009e-16 7.6841e-12 3.4516e-15 7.9996e+03 5.3857e -15 4.0791e+04
+2.6777e-14 2.0687e-14 5.0494e-12 1.1192e-15 1.1260e+03 3.1776e -14 7.0917e+05
+3.7079e-14 3.8283e-14 1.0437e-10 4.2609e-15 2.5840e+03 1.7053e -13 1.8444e+05
+7.1896e-14 6.8027e-16 2.9682e-11 5.8754e-15 9.9160e+02 7.2462e -14 6.9345e+04
+7.6699e-14 1.1937e-14 3.2024e-11 1.1879e-16 5.9527e+02 1.7798e -15 8.7368e+04
+8.0162e-14 6.3404e-15 2.9494e-09 9.0764e-17 5.0684e+01 2.2204e -16 7.0384e+03
+1.0326e-13 5.7180e-15 5.3124e-12 6.6572e-16 3.5718e+03 1.4211e -14 4.3890e+05
+3.6364e-13 1.8848e-15 4.3257e-11 1.0596e-15 1.0001e+02 2.4882e -14 2.4401e+04
+4.5965e-13 2.1778e-16 1.8087e-11 1.5271e-15 8.1174e+03 1.9214e -14 1.4896e+06
+In Table 1, we tabulate the following quantities. Letting ǫ be the machine precision, the
+ﬁrst column gives ǫ · κ := ǫ · (‖S‖2‖T−1‖2), which indicates what we can expect as error level
+when applying the equivalence transformation S( ˆAK + λ ˆEK)T−1 on the computed pencil
+ˆA + λ ˆEK. In order to estimate the backward errors of the bidiagonalization , we show the
+norm of the residual pair
+(S ˆAKT−1 − ˜A, S ˆEKT−1 − ˜E).
+This can be considered as the backward error of the bidiagonalizatio n step and its norm is
+denoted by Back. It follows from the given data that this backward error is very reasonable.
+The so-called oﬀ-norm Oﬀ is deﬁned as the sum of the norms of the pa ir (AK − ˆAK , EK − ˆEK ).
+It can be seen that the Oﬀ norm of the reduction to bidiagonal form is not of the order of the
+machine precision. Therefore, iterative reﬁnement should probab ly be applied. The matrices
+˜N and ˜R have the null vectors ˜ ni(λ) and root vectors ˜ ri(λ) as columns and their norm is
+the Frobenius norm. The residual matrices ResN and ResR have the vectors ( ˜A + λ ˜E)˜ni(λ)
+and ( ˜A + λ ˜E)˜ri(λ) mod λki as columns. Both these matrices are zero when the null space
+and root vectors are computed exactly. Our experiments show th at the residuals are very
+close to the machine precision, despite the fact that the norms of N and R are quite large.
+6.2 A note on the complexity of the algorithm
+The complexity of the method proposed in this paper for computing t he null space and
+root polynomials of an m × n matrix pencil, is cubic in the dimensions of the pencil, i.e.
+it is of the order of O(m + n)3, when using an appropriate implementation. The most
+time consuming step is the orthogonal reduction to staircase form , and this was shown
+to have cubic complexity in [2], provided one uses orthonormal tran sformations to echelon
+form for the basic steps. The reduction to bidiagonal form require s the construction, and
+25
+multiplication with triangular matrices S and T of respective dimensions m and n, which
+again has cubic complexity. A step of iterative reﬁnement repeats t he same triangular
+elimination, but with a diﬀerent right hand side and is therefore also of cubic complexity.
+The matrices Zi and their nested products, are implicitly computed when further re ducing
+the pencil to Kronecker-like form, which again has cubic complexity. The vector coeﬃcients
+of the polynomial vectors of the nullspace and of the root polynomia ls are then vectors to be
+extracted from the transformation matrices S and T , and we never have to manipulate vectors
+of growing dimensions, such as in the methods that use block Toeplitz matrix equations of
+growing dimensions. The methods that do exploit these block Toeplitz equations typically
+have a complexity of the order of O(m + n)3d3 where d is the degree of the largest nullspace
+vector.
+7 Conclusions
+In this paper we have devised a numerical method to compute both a maximal set of root
+polynomials at λ0 and a minimal basis for the null space of a given pencil. The method is
+based on three basic steps:
+1. ﬁrst we apply a unitary equivalence transformation to put the pe ncil in a particular
+staircase form which displays the right minimal indices of the pencil, an d the Segr´ e
+characteristic of the eigenvalue λ0.
+2. then we perform a block upper triangular equivalence transform ation (and if necessary
+also a permutation) that yields a block bidiagonal pencil and moreove r separates the
+Kronecker part from Jordan structure at λ0, and
+3. next we construct via simple recurrences or via a further reduc tion to Kronecker-like
+form the requested root polynomials and minimal basis vectors
+4. ﬁnally we put everything together to obtain both a minimal basis an d a maximal set
+of root polynomials for the original pencil.
+At least some of these individual steps are known to be numerically st able; a rigorous analysis
+of the stability of other steps, and of the algorithm as a whole, is an in teresting problem for
+future research. Namely:
+1. In the ﬁrst step we only perform unitary transformations and t he backward stability
+of this operation has been shown in [24].
+2. The second step can be interpreted as just back substitution f or the solution of a set
+of linear equations and by using iterative reﬁnement on this system.
+3. The third step involves the solutions Zi of particular systems of equations, and the
+calculation of their products or the further reduction to Kroneck er-like form.
+26
+4. The last step is trivial to implement in a stable manner as we have sho wn that we
+just need form block vectors where some of the blocks are the pre viously computed
+minimal basis or root polynomials, and every other block is zero.
+It may be possible to implement each step at least in a forward stable m anner; or, if nec-
+essary, one may even run the iterative reﬁnement step in extende d precision to guarantee
+a suﬃciently small error. Nevertheless, the composition of (forwa rd) stable algorithms is
+stable only under certain conditions [4]. Thus, a more in-depth analys is of the stability of
+the whole process is of course a more subtle issue and a potential su bject for future research.
+Acknowledgements
+We thank two anonymous reviewers, whose very insightful commen ts improved the paper.
+References
+[1] E.N. Antoniou, A.I.G. Vardulakis, S. Vologiannidis, Numerical computation of minimal
+polynomial bases: A generalized resultant approach , Linear Algebra Appl. 405: 264–278,
+2005.
+[2] T. Beelen, P. Van Dooren, An improved algorithm for the computation of Kronecker’s
+canonical form of a singular pencil , Linear Algebra Appl., 105: 9–65, 1988.
+[3] T. Beelen, P. Van Dooren, A pencil approach for embedding a polynomial matrix into a
+unimodular matrix , SIAM J. Matrix Anal. Appl., 9(1): 77–89, 1987.
+[4] C. Beltr´ an, V. Noferini, N. Vannieuwenhoven, Relative-error s tability of numerical al-
+gorithms. Preprint, https://arxiv.org/pdf/2109.10610.pdf
+[5] T. Berger, S. Trenn, The quasi-Kronecker form for matrix pencils , SIAM J. Matrix
+Anal. Appl., 33(2): 336–368, 2012.
+[6] F. De Ter´ an, F. Dopico, D. S. Mackey, Linearizations of singular matrix polynomials
+and the recovery of minimal indices , Electron. J. Linear Algebra 18: 371–402, 2009.
+[7] F. De Ter´ an, F. Dopico, D. S. Mackey,Fiedler companion linearizations and the recovery
+of minimal indices , SIAM J. Matrix Anal. Appl. 31(4): 2181–2204, 2010.
+[8] F. Dopico, P. Lawrence, J. P´ erez, P. Van Dooren, Block Kronecker linearizations of
+matrix polynomials and their backward errors , Numer. Math. 140(2): 373–426, 2018.
+[9] F. Dopico, V. Noferini, Root polynomials and their role in the theory of matrix polyn o-
+mials, Linear Algebra Appl. 584: 37–78, 2020.
+27
+[10] H. Eliopoulou, N. Karcanias, The fundamental subspace sequences of matrix pencils : a
+Toeplitz matrix uniﬁed characterization , Circuits, Syst. Signal Process., 17(5): 559-574,
+1998.
+[11] G.D. Forney, Minimal bases of rational vector spaces, with applications to mutlivariable
+linear systems , SIAM J. Control, 13: 493-520, 1975.
+[12] I. Gohberg, P. Lancaster, L. Rodman, Matrix Polynomials , Academic Press, 1982.
+[13] N. Higham, Accuracy and Stability of Numerical Algorithms , 2nd Ed., SIAM, Philadel-
+phia, 2002.
+[14] T. Kailath, Linear Systems, New York, Prentice Hall, 1980.
+[15] N. Karcanias, G. Kalogeropoulos, On the Segr´ e, Weyr characteristics of right (left)
+regular pencils, Int. J. Control 44: 991-1015 (1986).
+[16] N. Karcanias, Minimal bases of matrix pencils: algebraic, Toeplitz struc ture and geo-
+metric properties, Linear Algebra Appl., 205-206: 831-868 (1994).
+[17] V. Ku˘ cera, Discrete Linear Control. The Polynomial Approach , Chichester, Wiley &
+Sons, 1979.
+[18] M. Lotz, V. Noferini, Wilkinson ’s bus: Weak condition numbers, with an applicati on to
+singular polynomial eigenproblems , Found. Comput. Math. 20(6): 1439–1473, 2020.
+[19] D. S. Mackey, Minimal indices and minimal bases via ﬁltrations , Electron. J. Linear
+Algebra 37: 276–294, 2021.
+[20] V. Noferini, The behavior of the complete eigenstructure of a polynomial matrix under
+a generic rational transformation , Electron. J. Linear Algebra 23: 607–624, 2012.
+[21] V. Noferini, J. P´ erez, Fiedler–comrade and Fiedler–Chebyshev pencils , SIAM J. Matrix
+Anal. Appl. 37(4): 1600–1624, 2016.
+[22] V. Noferini, F. Poloni, Duality of matrix pencils, Wong chains and linearizations , Linear
+Algebra Appl. 471: 730–767, 2015.
+[23] V. Noferini, P. Van Dooren, Root vectors of polynomial and rational matrices: theory
+and computation , Submitted, https://arxiv.org/pdf/2204.10955.pdf
+[24] P. Van Dooren, The computation of Kronecker’s canonical form of a singular pencil,
+Linear Algebra Appl. 27: 103-141 (1979).
+[25] P. Van Dooren, Computation of zero directions of transfer functions , Proceedings IEEE
+32nd CDC, 3132–3137, 1993.
+28
+[26] P. Van Dooren, P. Dewilde, J. Vandewalle, On the determination of the Smith-McMillan
+form of a rational matrix from its Laurent expansion , IEEE Trans. Circ. Syst., CAS-26:
+180-189 (1979).
+[27] K.T. Wong, The eigenvalue problem λT x + Sx, J. Diﬀ. Eqns. 16: 270-280 (1974).
+[28] J.C. Zuniga Anaya, D. Henrion, An improved Toeplitz algorithm for polynomial matrix
+null-space computation, Appl. Math. Comp. 207(1): 256-272 (2009).
+29

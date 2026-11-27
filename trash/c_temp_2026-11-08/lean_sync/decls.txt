@@ -1,0 +1,32 @@
+=== 声明清单 ===
+--- RowSpaceLayer ---
+27:theorem finrank_sup_lt_of_inf_ne_bot {V W : Submodule K E} (h : V ⊓ W ≠ ⊥) :
+34:theorem inf_bot_of_finrank_sup_eq {V W : Submodule K E}
+52:theorem finrank_range_prod_le {p : ℕ} (C : E →ₗ[K] (Fin p → K)) (A : E →ₗ[K] E) :
+69:theorem map_sup_le_iff (A : E →ₗ[K] E) {U R W V : Submodule K E}
+--- MatrixBridge ---
+27:def rowMulLin (B : Matrix k n K) : (k → K) →ₗ[K] (n → K) where
+38:theorem rowMulLin_apply (B : Matrix k n K) (x : k → K) (j : n) :
+43:theorem rowMulLin_sub (B C : Matrix k n K) :
+51:theorem rowMulLin_add (B C : Matrix k n K) :
+60:theorem rowSpace_mul (L : Matrix m k K) (M : Matrix k n K) :
+81:theorem rank_fromRows_lt_of_inf_ne_bot (L : Matrix m n K) (CA C : Matrix k n K)
+91:theorem inf_bot_of_rank_fromRows_eq (L : Matrix m n K) (CA C : Matrix k n K)
+107:theorem rowMulLin_smul (c : K) (B : Matrix k n K) :
+117:theorem rowMulLin_one : rowMulLin (1 : Matrix n n K) = LinearMap.id := by
+--- F1_Matrix ---
+29:theorem mul_pencil (L : Matrix m n K) (A : Matrix n n K) (lam : K) :
+34:theorem rowSpace_one : rowSpace (1 : Matrix n n K) = ⊤ := by
+50:theorem rowSpace_eq_range (M : Matrix n n K) :
+58:theorem finrank_sup_eq_add_quotient {E : Type*} [AddCommGroup E] [Module K E]
+--- B12_Observability ---
+25:def krylovMap (T : E →ₗ[K] E) (D : E →ₗ[K] F) : E →ₗ[K] (Fin (Module.finrank K E) → F) where
+36:theorem krylovMap_apply (T : E →ₗ[K] E) (D : E →ₗ[K] F) (x : E)
+41:theorem pow_finrank_eq_neg_sum (T : E →ₗ[K] E) :
+60:theorem observable_iff_krylov (T : E →ₗ[K] E) (D : E →ₗ[K] F) :
+104:theorem observable_iff_rank_krylov (T : E →ₗ[K] E) (D : E →ₗ[K] F) :
+--- B25_Family ---
+25:theorem gcd_eval_eq_zero_of_common_root {p q : K[X]} {z : K}
+37:theorem no_common_root_of_gcd_ne_zero {p q : K[X]} {z : K}
+43:theorem gcd_is_const_of_no_common_root {p q : K[X]} (hp : p ≠ 0) [IsAlgClosed K]
+59:theorem no_common_root_iff_gcd_const {p q : K[X]} (hp : p ≠ 0) (_hq : q ≠ 0)
