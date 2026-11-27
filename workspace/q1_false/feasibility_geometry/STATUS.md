@@ -190,3 +190,5 @@
 - [659](attempts/659_chatgpt_rank_d_template.md)：ChatGPT 深入回答的整理——定理1（秩 $d$ 模板：$H=UV$、$VZ'=0$、
   $\operatorname{rank}[U\ B]=2d$ ⇒ 可行）、定理2（行约束充要条件）、定理3（$S\cap\ker Z'^T\subseteq T_\infty^\perp$）、
   反例4（$k=1,q=1$：651 条件不充分）、秩 $=q$ 障碍；开放：仿射铅笔问题。
+- [660](attempts/660_affine_degenerate_example.md)：仿射铅笔的退化例子（$V=I$、$d=2$、$S=e_1$）——定理 2 把 $B$ 的第二列钉为零，
+  $\gcd=\lambda$ 必败；说明 $\mathcal B\ne\varnothing$ 不等于可行；实例级判据仍开放。
