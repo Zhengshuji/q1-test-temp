@@ -127,6 +127,8 @@ res at x=0  = 1
 **Paper VI（复杂度）**：只在 A3 或 B2 有一个成立后写。
 **Paper III / IV**：维持现状，不并入 Paper V（对象不同：层 vs 纤维）。
 
+> **FIND 一侧的缺口另算**：Paper II 的构造只在算术模型下成立、位复杂度开放，而 2010/2015 的构造是"有限子集枚举 / 递归"，两者需要在同一张表上比较。见 [13_find_witness_and_literature.md](13_find_witness_and_literature.md)（DEC / OPT / FIND 三层定位 + 三个可判死的问题）。
+
 ---
 
 ## 6. 本周可执行清单
