@@ -666,3 +666,4 @@ num	file	title	direction	subdirection	strategy
 659	659_chatgpt_rank_d_template.md	ChatGPT 深入回答整理：秩 d 模板、行约束、T∞ 包含、反例4	q1_false	feasibility_geometry	prove
 660	660_affine_degenerate_example.md	仿射铅笔退化例子：B 被钉出零列，gcd=λ 必败	q1_false	feasibility_geometry	prove
 661	661_corrected_counterexample5.md	修正反例5：H0=e2^T 的实例级不可行（满足 651）	q1_false	feasibility_geometry	prove
+627	627_free_row_existential_correction.md	自由行是存在量词：自由行上的门不能约束求解者	q1_true	multiplication_gate	prove

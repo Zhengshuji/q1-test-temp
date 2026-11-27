@@ -1,6 +1,6 @@
 # rank_gates · 现状
 
-> 上级：[q1_true](../STATUS.md)。**q=5 结构化秩门已冻结**（2026-11-27，505）；attempts 12 篇；规划 [PLAN.md](PLAN.md)。
+> 上级：[q1_true](../STATUS.md)。**q=5 结构化秩门已冻结**（2026-11-27，505）；attempts 39 个文件（218–505）；规划 [PLAN.md](PLAN.md)。
 
 ## 已知
 

@@ -1,6 +1,6 @@
 # multiplication_gate · 现状
 
-> 上级：[q1_true](../STATUS.md)。attempts：本目录 `attempts/`（92 篇）。
+> 上级：[q1_true](../STATUS.md)。attempts：本目录 `attempts/`（180 个文件，编号至 628）。
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
 - **缺乘法门**：复制整行会强制 $y_1=1$；单坐标复制无机制。
