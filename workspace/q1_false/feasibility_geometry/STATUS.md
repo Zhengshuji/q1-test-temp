@@ -192,3 +192,6 @@
   反例4（$k=1,q=1$：651 条件不充分）、秩 $=q$ 障碍；开放：仿射铅笔问题。
 - [660](attempts/660_affine_degenerate_example.md)：仿射铅笔的退化例子（$V=I$、$d=2$、$S=e_1$）——定理 2 把 $B$ 的第二列钉为零，
   $\gcd=\lambda$ 必败；说明 $\mathcal B\ne\varnothing$ 不等于可行；实例级判据仍开放。
+- [661](attempts/661_corrected_counterexample5.md)：**修正 ChatGPT 反例5**——$H_0=e_1^{\mathsf T}$ 违反 651（$T_\infty=\operatorname{span}\{e_1\}$）；
+  改用 $H_0=e_2^{\mathsf T}$ 得真正的实例级不可行（$k=q=2,r_0=1$，自由行 1）：秩1 逼 $Zu=0$、秩2 特征值障碍，
+  满足 651 全部条件。
