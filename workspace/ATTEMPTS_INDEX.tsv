@@ -661,3 +661,4 @@ num	file	title	direction	subdirection	strategy
 654	654_Tinfinity_not_automatic.md	另一个 r0=1 不可行实例：幂零 Z'，T∞=C^3	q1_false	feasibility_geometry	prove
 655	655_grassmann_formulation.md	约束 Grassmann 集与条件化充分性（M2 猜想）	q1_false	feasibility_geometry	prove
 656	656_extremes_and_gap.md	极端情形与中间缺口（条件化充分性）	q1_false	feasibility_geometry	plan
+657	657_middle_case_positive.md	中间情形正面例子（k=2，秩1构造，sympy 验证）	q1_false	feasibility_geometry	prove

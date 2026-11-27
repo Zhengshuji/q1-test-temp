@@ -183,3 +183,5 @@
   与秩条件写法；条件化充分性为 M2 猜想；若成立 q1 判定化为 $\mathcal G\ne\varnothing$ + $Z$ 构造。
 - [656](attempts/656_extremes_and_gap.md)：极端情形（$s=k$ 由 631、$s=0$ 由 629）成立；中间情形 $0<s<k$ 为缺口；
   $T_\infty=0$ 的维数观察；$k=2$ 小例子待验证。
+- [657](attempts/657_middle_case_positive.md)：**中间情形的第一个正面例子**（$k=2$、$Z'=[[0,0],[1,0]]$、$S=e_1$、$T_\infty=\operatorname{span}\{e_2\}$、$d=1$）：
+  $H=u e_1^{\mathsf T}$（$u=(1,0,1)$）、$Z=e_3e_1^{\mathsf T}$ 的秩1解，sympy 验证秩1 ∀λ。
