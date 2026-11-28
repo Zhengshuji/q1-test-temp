@@ -25,9 +25,28 @@ $$g=\gcd_{\mathbb C(p)[\lambda]}(\text{全部 }2\times2\text{ 子式}),$$
 
 $$\boxed{\text{纤维整族坏}\ \Longrightarrow\ g\in\mathbb C[\lambda]\ \ (\text{公共因子与纤维参数无关}).}$$
 
-若成立：783 的"移动根"分支为空，**整族坏完全由统一 $\lambda_0$ 的线性代数刻画**——即"存在 $\lambda_0$，使 $P(\lambda_0)$ 的列空间在整个纤维上维数 $<d'$"，而这可以对着 $H,HZ''$ 与纤维方向逐列检查（列依赖关系是固定 $\lambda_0$ 下的线性条件）。
+**更正（同日，ChatGPT 给出反例）：(U) 按原表述是假的。** 取 $k=3$、$q=d'=2$、$T=\operatorname{span}\{e_1,e_2\}$、$U=\operatorname{span}\{e_1,e_3\}$、$H=\begin{bmatrix}1&0&0\\0&0&1\end{bmatrix}$、$Z''=\begin{bmatrix}0&0&1\\0&0&0\\1&0&0\end{bmatrix}$、$G'=\begin{bmatrix}p_0&0&0\\p_1&0&0\end{bmatrix}$，则
 
-**判死条件**：找一个整族坏、但 $\gcd$ 含 $p$ 的实例。最小仍在 $(3,3,2)$、$t=2$、$a=1$，扫更大的 $Z''$ 范围或换 $a\ge2$ 的层。
+$$P=\begin{bmatrix}\lambda-p_0&0&-1\\-1-p_1&0&\lambda\end{bmatrix},\qquad g=\lambda^2-p_0\lambda-(1+p_1),$$
+
+**$g$ 依赖 $p$**（移动根），且没有固定的 $\lambda_0$ 使 $P(\lambda_0)$ 恒降秩。注意这里 $q=d'=2$——正是 586/779 说的"方阵铅笔必有害"的情形。
+
+### 修正后的猜想 (U′)（ChatGPT 给的证明）
+
+设纤维扰动是**秩一**的：$P(p,\lambda)=\lambda X-B_0-p\,w^{\mathsf T}$，$X\in\mathbb C^{q\times d'}$ 列满秩、$w\in\mathbb C^{d'}\setminus\{0\}$、$p_0,\dots,p_{q-1}$ 代数独立。则
+
+$$\boxed{q>d'\ \Longrightarrow\ \bigl(\deg_\lambda g\ge1\ \Rightarrow\ g\in\mathbb C[\lambda]\bigr).}$$
+
+**证明**（维数）：设 $\alpha$ 是公共根、$v\ne0$ 满足 $(\alpha X-B_0-pw^{\mathsf T})v=0$。
+
+- 若 $w^{\mathsf T}v\ne0$，则 $p=\dfrac{(\alpha X-B_0)v}{w^{\mathsf T}v}$——对固定的 $(\alpha,[v])\in\mathbb P^1\times\mathbb P^{d'-1}$，$p$ **被唯一确定**。于是坏集在 $p$-方向的维数 $\le d'<q$，不可能投影满 $q$ 维的 $p$-空间（$p_i$ 代数独立）。
+- 故只能 $w^{\mathsf T}v=0$ 且 $(\alpha X-B_0)v=0$——这两个条件不含 $p$，给出固定的 $\lambda_0$ 与 $v_0$，使 $P(p,\lambda_0)v_0=0$ 对所有 $p$ 成立。
+
+即坏集含柱面 $\{\lambda=\lambda_0\}$，故公共根都是常数，$g\in\mathbb C[\lambda]$。$\square$
+
+### 与本轮 215 例数据的关系
+
+我的纤维参数化把 $p_i$ 放在**同一列**（第 1 列）上，所以确实满足"秩一扰动"假设，且 $q=3>d'=2$。于是 24/24 全为统一型**不是数值巧合，而是 (U′) 的推论** ✓。
 
 ## 为什么这条重要
 
@@ -37,11 +56,13 @@ $$\mathrm{DEC}\iff\exists U:\ \underbrace{\text{避开"统一 }\lambda_0\text{ �
 
 第一块是**闭条件**（列依赖是行列式条件），第二块是**开条件**（$g=1$ 是开集）。这正好是"闭 × 开 = 构造集"的标准形状，可以用有限个图卡上的线性代数处理——而不是原来那种"$\exists U$ + 符号 gcd"的整体。
 
-## 尝试证明 (U)（未成）
+## 尝试证明 (U)（已被 (U′) 取代）
 
-思路：若 $\lambda^*(p)$ 随 $p$ 移动，则坏集 $B=\{(p,\lambda):\operatorname{rank}P(p,\lambda)<d'\}$ 在 $p$-方向上的纤维是一族"移动的点"。要把 $B$ 投影满整个 $p$-空间，需要 $\dim B\ge\dim p$ 且投影主导。**没有找到矛盾**：$B$ 完全可以是一个 $\dim p$ 维的、投影主导的簇（每个 $p$ 上有一个点）。
+原思路（失败）：若 $\lambda^*(p)$ 随 $p$ 移动，则 $B=\{(p,\lambda):\operatorname{rank}P<d'\}$ 在 $p$-方向的纤维是"移动的点"，需要 $\dim B\ge\dim p$ 且投影主导——当时没找到矛盾。
 
-所以 (U) 不是显然的；它等价于说"本问题的 $B$ 只能是柱面 $\{\lambda=\lambda_0\}$"——这需要一个关于 $H,HZ''$ 与纤维方向的特殊论证（例如：$p_i$ 只出现在第 $i$ 行、且只出现在一列上，使得移动根不能存活）。
+现在的结论：矛盾的钥匙是**秩一扰动 + $q>d'$**。(U′) 的维数论证说明：秩一情形下移动根不可能存活；而 $q=d'$（方阵）时移动根可以存活（上面的 $g=\lambda^2-p_0\lambda-1-p_1$）。
+
+**剩下的开放**：$a\ge2$（每行的纤维方向不止一个坐标，扰动不再是秩一）时，(U′) 的类比是否成立？这是下一步该判的。
 
 ## 相关文件
 
