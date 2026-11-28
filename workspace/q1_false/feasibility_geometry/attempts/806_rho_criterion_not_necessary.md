@@ -72,7 +72,7 @@ $r_U(1)=1<2$ 而 $\rho(1)=2$。**注意**：这一步依赖固定谱因子定理
 所以目前只能作为修复路线，不能作为已验证判据；在 Lean 化之前，固定 $U$ 的可靠判据仍是
 Paper V 的纤维函数域 gcd（`CriterionNecessity.lean`）。
 
-## 商空间最大秩定理（[已证-纸面]，待 Lean）
+## 商空间最大秩定理（[已证-纸面] + [Lean]）
 
 把 ChatGPT 的 $r_U$ 写成可证明的形式。设 $q>d'$，$S=U\cap T$，$a=\dim S$，
 纤维 $\mathcal F=G_0+S^q$（逐行 coset；非空时成立）。对固定 $\lambda$，令
@@ -104,8 +104,11 @@ $$\forall G\in\mathcal F,\ \operatorname{rank}P_G(\lambda)<d'
 这一步只用有限维线性代数，不依赖 Theorem 13；再加上 Paper V 的固定谱因子定理，才得到
 $U$ 坏 $\iff\exists\lambda\in\operatorname{spec}(Z''):\operatorname{rank}(\pi_S P_0(\lambda))<d'-a$。
 
-> **待办**：把上述定理 Lean 化（商空间、核维数、线性方程组满射；预计是纯线性代数，
-> 不涉及代数几何）。在 Lean 之前，它只算 [已证-纸面]，不能当已验证判据。
+> **Lean 证书（2026-11-29）**：artifact 仓库 `Q1Paper/PaperV/QuotientRank.lean` 机器验证了
+> 上述抽象形式：`rank_row_le`（上界）、`exists_rank_row_eq`（$q\ge a+r$ 时达到 $a+r$）、
+> `forall_rank_row_lt_iff`（$a+r\le d'$、$q\ge a+r$ 时整纤维坏 $\iff r<d'-a$）；
+> exit 0，三条标准公理。**未做的**：把这个抽象定理实例化到矩阵 $P_G(\lambda)$ 与
+> $S=U\cap T$（目前是“纸面实例化 + Lean 内核”），以及固定谱因子定理的 Lean 化。
 
 ## 结论
 
