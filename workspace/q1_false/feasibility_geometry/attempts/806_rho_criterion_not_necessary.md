@@ -39,6 +39,24 @@ $H_i(1-Z'')$ 的 $e_2$ 分量，使整行落进 $\mathbb Ce_1$；这个方向不
 正确的对象是 Paper V 的纤维函数域 gcd（对所有 $G'$ 同时取子式 gcd），它在反例中给出 $\lambda-1$，
 与坏性一致；802 的 $g_\rho$ 只用了 $[T\cap U;\lambda H-HZ'']$，是**更弱**的对象。
 
+## 正确的替代对象（ChatGPT 建议，待 Lean 化）
+
+$\rho$ 的问题是把每行的可选取值压成了和空间。正确的对象应保留**逐行仿射选择**：
+对固定 $U,\lambda$，令
+
+$$V_i(U)=U\cap(H_iZ''+T),\qquad
+r_U(\lambda)=\max_{K_i\in V_i(U)}\operatorname{rank}\begin{pmatrix}\lambda H_1-K_1\\ \vdots\\ \lambda H_q-K_q\end{pmatrix}.$$
+
+则（定义直接给出）固定 $\lambda$ 的整纤维坏 $\iff r_U(\lambda)<d'$。
+若 Paper V 的固定谱因子定理（$q>d'$ 时逐点坏 $\Rightarrow$ 一致坏）成立，则
+
+$$U\ \text{坏}\iff\exists\lambda\in\operatorname{spec}(Z''):\ r_U(\lambda)<d'.$$
+
+这保留了有限谱点结构，但把 $\rho$ 的"和空间维数"换成了"逐行仿射最大秩"；反例中
+$r_U(1)=1<2$ 而 $\rho(1)=2$。**注意**：这一步依赖固定谱因子定理（纸面，尚未 Lean 化），
+所以目前只能作为修复路线，不能作为已验证判据；在 Lean 化之前，固定 $U$ 的可靠判据仍是
+Paper V 的纤维函数域 gcd（`CriterionNecessity.lean`）。
+
 ## 结论
 
 - **$\rho<d'$ $\Rightarrow$ 坏**：仍成立（802 的"$\Leftarrow$"方向不受影响）。
