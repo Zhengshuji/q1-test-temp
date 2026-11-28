@@ -21,10 +21,10 @@
 
 ## 二、写之前必须补的（缺口）
 
-1. **$N$ 归一化的严格性**（**比原先估计的难**）：取基底使 $N=[I_k;0]$ 后，
-   $$AN=\begin{bmatrix}A_{11}\\ A_{21}\end{bmatrix},\quad NZ'=\begin{bmatrix}Z'\\0\end{bmatrix}\ \Longrightarrow\ W_{\mathrm{bot}}=A_{21},\quad T=\operatorname{row}(A_{21}).$$
-   但 $A_{21}$ **依赖补空间的选择**：换补空间 $x\mapsto Sx$（$S=\begin{bmatrix}I_k&0\\ M&I\end{bmatrix}$）后 $A_{21}$ 变为 $A_{21}+MA_{11}-A_{22}M-MA_{12}M$，于是 $T$ 变、$H=LN$ 与 $HZ''=LAN$ 也变。
-   而原问题的可行性不变。**所以必须证明：判据在补空间变化下不变**（或把 $T$ 改成内蕴定义）。这是本轮发现的新缺口，不是五行能补的。
+1. **$N$ 归一化的严格性**（**已由 790 闭合**）：把判据改写成**内在形式**
+   $$U\ \text{可行}\iff\exists K\in\mathcal K(H)\cap U^q:\ \gcd(\lambda H-K\text{ 的 }d'\text{-子式})=1,\qquad
+   \mathcal K(H)=\{K:(H_i,K_i)\in\operatorname{row}[N|AN]\ \forall i\}.$$
+   $\mathcal K(H)$ 只依赖 $A$ 与 $K_0$（不依赖补空间、不依赖 $Z'$ 的选取），$T=\{lAN:lN=0\}$ 也是内在的。$8\times4$ 次数值检验一致（790）。论文里按内在形式陈述即可，$(Z'',T)$ 只作坐标。
 2. **符号 $\gcd$（或系数判据 #9）的位复杂度**：变量数 $q\,a$，多项式次数 $\le d'$，系数高度要记账。**论文里若声称"多项式时间"必须给位界**；否则只能写"算术复杂度"。
 3. **FIND 的高度界**：#4 给了有理见证的存在性，但"找到它"的高度界（Schwartz–Zippel 型）没写。
 4. **$\mathrm{DEC}$ 的复杂度结论**：
