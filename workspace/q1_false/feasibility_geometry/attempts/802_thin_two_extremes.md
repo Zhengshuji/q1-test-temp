@@ -83,3 +83,28 @@ $$\gcd=\lambda(\lambda-1),\qquad \deg_\lambda=2>0\ \Longrightarrow\ \text{坏}.$
 - 脚本：[thin_scan_allbad.py](../thin_scan_allbad.py)、[thin_perturb3.py](../thin_perturb3.py)（修正建模的版本）；
 - 前序：[801](801_thin_stratum_probe.md)；
 - Paper V：artifact 仓库（§VI(A) 的薄层问题）。
+
+## 整层坏的充分条件（[已证-纸面]，本轮）
+
+上面的机制可以写成一条干净的命题。
+
+> **命题.** 设 $U$ 相容、$\mathcal F_U\ne\varnothing$，且 $HZ''$ 的每一行都落在 $T\cap U$ 里。
+> 若 $a=\dim(T\cap U)<d'$，则 $U$ 坏——而且是**一致坏**：$\lambda_0=0$ 同时杀死整族的全部 $d'$-子式。
+
+**证明.** 取任意 $G'\in\mathcal F_U$。由纤维的定义 $G_i'\in T\cap(U-H_iZ'')$，故
+$G_i'+H_iZ''\in U$；又 $G_i'\in T$ 且 $H_iZ''\in T$（假设），故 $G_i'+H_iZ''\in T$。于是
+
+$$G_i'+H_iZ''\ \in\ U\cap T\qquad(i=1,\dots,q),$$
+
+即 $G'+HZ''$ 的每一行都在维数为 $a$ 的空间 $U\cap T$ 里，故 $\operatorname{rank}(G'+HZ'')\le a<d'$。
+在 $\lambda=0$ 处铅笔是 $P(0)=-(HZ''+G')$，于是它的所有 $d'$-阶子式在 $\lambda=0$ 处为零；由于这对
+**每个** $G'$ 成立，每个 $d'$-子式都被 $\lambda$ 整除，故 $\gcd$ 含因子 $\lambda$、次数 $\ge1$，
+由定理 4 该 $U$ 不可行。$\square$
+
+**与本轮扫描的对应**：20 个 $Z''$ 里有 7 个"整层坏"，其中 4 个
+（$e_1e_1^\top$、$e_2e_1^\top$、$e_3e_1^\top$、$e_4e_1^\top$）恰好满足 $HZ''\subseteq(T\cap U)^q$，
+被本命题直接覆盖；另外 3 个（$e_2e_4^\top$、$e_4e_3^\top$、$e_4e_4^\top$）是**别的机制**，尚未解释。
+
+**直接验证**（`thin_uniform_bad.py`，$s=1,t=1,u=0$，$Z''=e_1e_1^\top$）：纤维行是 $(\tau_0+y_i,0,0,0)$，
+6 个非零 $2$-阶子式在 $\lambda_0=0$ 处**全部恒等于零**（在 $\lambda_0=1,2,-1$ 处则不然），
+与命题的 $\lambda_0=0$ 一致。
