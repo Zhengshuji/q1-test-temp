@@ -174,6 +174,10 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
   该仓库自带 Lean、精确验证、证明地图与公理审计；**本仓库不再重复维护这些内容**。
 - **本仓库的论文**：Paper III [paper/current/paper_III_hyperplane.tex](paper/current/paper_III_hyperplane.tex)、
   Paper IV [paper/current/paper_IV_c2.tex](paper/current/paper_IV_c2.tex)。两篇都是唯一 `.tex` 源。
+- **Paper V（自由行纤维）**：维护在 q1-functional-observer 的 `paper/paper_V_fibre.tex`。
+  2026-11-28 完成一轮收尾：§VI(E) 由"开放"改为**已答（否）**（804 反例 + Example 27），
+  Lean 审计 54 → **58** 条声明（新增 `Necessity.lean` 的 Cor. 10 根步骤、`Enumeration.lean` 的 Thm 22 枚举骨架），
+  计数由 `scripts/check_paperV_counts.py` 守住；Theorem 4 的 Gauss 步骤与 Thm 13/14 仍是纸面证明。
 - 项目推进用的 Lean 验证树仍在 WSL `~/WorkSpace/lean4/MyProof`（不进论文）。
 - 论文只含算法与结构；硬度 / gadget 不进入论文。
 
