@@ -6,6 +6,11 @@
 > **路线状态（2026-11-27 更新）**：`arm_reduction` 关闭、`rank_gates` 冻结、`multiplication_gate` 的自由行 gadget 路线关闭（627/628）。
 > 本方向目前**没有可用的 hardness 归约**；仅剩 $W\ne0$ 的数据层结构分析（与 q1_false 主线的 629/631/639/651 相接）。
 > （旧优先级“1 arm_reduction → 2 rank_gates → 4 multiplication_gate”已失效，保留在历史记录中。）
+>
+> **2026-11-29 补检**：候选归约“rank-1 仿射子空间”（文献：有限域 NP-complete、$\mathbb Q$ 上 NP-hard）
+> 在 $a=d'-2$ 的**直接嵌入被反例挡住**：秩 2 仿射族可以不含任何秩 1 矩阵，却仍使 pencil 在某 $\lambda$
+> 处秩 $<2$（813，`thin_rank1_embed.py` 精确验证）。该路线目前不成立；若要重开，必须额外排除这些
+> 秩 2 坏点，或改用别的编码。
 
 ## 一句话
 
