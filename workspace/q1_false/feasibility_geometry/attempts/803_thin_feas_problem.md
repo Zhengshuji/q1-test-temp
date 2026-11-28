@@ -387,3 +387,34 @@ general C   compatible 36: bad  0, feasible  0   （无相容点）
 
 **行向量作用的核是左零空间。** 用 `nullspace()` 前必须先问"这个矩阵是按行作用还是按列作用"，
 否则"核"会算成另一个东西——本次差点把它当成"核形式被反例推翻"。
+
+## 幂等 $Z''$：从"必要"到"充要"（本轮，$a=1,d'=2$，已证 + 108/108 验证）
+
+设 $Z''=P$ 幂等（$\operatorname{spec}=\{0,1\}$），$S=T\cap U$，$a=\dim S=1$，$d'=2$。由
+$$\rho(\lambda)=\dim\operatorname{span}\bigl(S,\ U(\lambda I-P)\bigr),\qquad
+\dim U(\lambda I-P)=d'-\dim\bigl(U\cap\ker(\lambda I-P)\bigr),$$
+$\rho(\lambda)<2$ 当且仅当 $\operatorname{row}\bigl(U(\lambda I-P)\bigr)\subseteq S$。于是
+
+> **命题（幂等情形的充要条件）.** $U$ 坏 $\iff$
+> $$\operatorname{row}(UP)\subseteq S\quad\text{或}\quad\operatorname{row}\bigl(U(I-P)\bigr)\subseteq S .$$
+
+**为什么这是"充要"而不是"必要"**：$\rho(\lambda)<d'$ 的定义就是"$S$ 加上投影后的 $U$ 仍然张不满"，
+而 $a=1<d'=2$ 时这只可能发生在"投影后的 $U$ 掉进 $S$ 的方向上"。这也解释了上一轮
+"可行但交特征空间"的 27/30 例：**交特征空间只让秩可能掉，必须正好掉到 $S$ 才是坏**。
+
+**验证**（`thin_idem_refined.py`，三个幂等 $P$ × 36 个相容点）：
+
+```
+coord      compatible 36, bad 9:  match 36, mismatch 0
+general A  compatible 36, bad 6:  match 36, mismatch 0
+general B  compatible 36, bad 9:  match 36, mismatch 0
+```
+
+108/108 全中。注意"$\operatorname{row}(UP)\subseteq S$"包含 $UP=0$ 的退化情形（那时 $\rho(0)=1<2$，也是坏），
+命题用"包含"而非"相等"正是为了覆盖它。
+
+### 边界
+
+命题的证明用的是 $a=1,d'=2$（于是 $\rho<d'$ 只能由"掉到 $S$"实现）；$a\ge2$ 时 $S$ 更大，
+"部分掉进 $S$"也可能使 $\rho<d'$，届时条件要换成一般的维数不等式
+$$\dim\operatorname{span}\bigl(S,\ U(\lambda I-P)\bigr)<d' .$$
