@@ -178,3 +178,51 @@ $P(0)=-(HZ''+G')$ 的所有 $d'$-子式为零。对每个 $G'$ 成立 ⟹ $\lamb
 
 这正是我们要找的分界：**坏与否取决于 $UZ''$ 是否落进 $T\cap U$**。若这个等价成立，
 "整层坏/整层可行"就变成"图卡里 $UZ''\subseteq T\cap U$ 是否处处成立"的纯线性代数问题。
+
+## 可行性判据：一个维数函数 $\rho(\lambda)$（本轮）
+
+把上一节的必要条件升级为**充要**的形式。对固定 $U$（$U=\operatorname{row}H$，$S=T\cap U$）定义
+
+$$\rho(\lambda)\;=\;\dim\operatorname{span}\bigl(S,\ \{\,\lambda H_i-H_iZ''\ :\ i=1,\dots,q\,\}\bigr).$$
+
+$\rho(\lambda)$ 正是"在 $\lambda$ 处、纤维参数任意取值时铅笔能达到的最大秩"：纤维让
+$(H_A)_i$ 在陪集 $H_iZ''+S$ 里任意移动，于是第 $i$ 行 $\lambda H_i-(H_A)_i$ 的全体取值张成
+$\operatorname{span}(S,\lambda H_i-H_iZ'')$。
+
+> **判据（观察，[初步验证]）.** $U$ 可行 $\iff$ $\rho(\lambda)\ge d'$ 对一切 $\lambda$ 成立；
+> 等价地，**$U$ 坏 $\iff$ 存在 $\lambda_0$ 使 $\rho(\lambda_0)<d'$**。
+
+两点依据：(i) 若某 $\lambda_0$ 使 $\rho<d'$，则该 $\lambda_0$ 处所有 $d'$-子式对所有 $G'$ 都为零，
+$\lambda-\lambda_0$ 整除每个子式 ⟹ 坏（这就是上一节 $\lambda_0=0$ 的机制，推广到任意 $\lambda_0$）；
+(ii) 反向用 Paper V 定理 13（$q>d'$ 时逐点坏 ⟹ 一致坏）的逆否：若每个 $\lambda_0$ 都有 $G'$ 使
+某子式非零，则不存在统一坏点，故可行。
+
+**计算验证**（`thin_dim_criterion.py`，$\lambda_0\in\{0,1,-1,2,\tfrac12\}$ 上取 $\rho$ 的最小值）：
+
+```
+Z''     chart pt    verdict    rho at lam=0,1,-1,2,1/2      min rho >= d'=2?
+e1e1    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e2e1    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e2e4    (0,-1,0)    bad        [1, 2, 2, 2, 2]             False
+e3e1    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e4e1    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e4e3    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e4e4    (1,1,0)     bad        [1, 2, 2, 2, 2]             False
+e1e3    (1,1,0)     feasible   [2, 3, 3, 3, 3]             True
+e1e2    (1,1,0)     feasible   [2, 3, 3, 3, 3]             True
+e3e2    (1,1,0)     feasible   [2, 2, 2, 2, 2]             True
+```
+
+**10 个例子全部分对**：七个坏点的 $\rho$ 在 $\lambda=0$ 掉到 $1<d'$，三个可形点的 $\rho$ 处处 $\ge d'$。
+
+### 与上一节的关系
+
+上一节的充分条件是 $\lambda_0=0$ 的特例：$HZ''\subseteq(T\cap U)^q$ 时
+$\operatorname{span}(S,H_iZ'')=S$，故 $\rho(0)=a<d'$，掉到 $a$。一般情形下 $\rho(0)$ 可以更大
+（例如 $e_1e_3^\top$ 的 $\rho(0)=2=d'$，正好不掉），于是可行。
+
+### 边界
+
+- 判据的**方向 (i)** 是证明的；方向 (ii) 依赖 Paper V 定理 13（其前提 $q>d'$ 在本文族里成立：$3>2$）；
+- $\rho$ 只在五个有理 $\lambda$ 上取值，未做全 $\lambda$ 的符号判定（下一步）；
+- 例子只覆盖 $a=1,d'=2$ 的薄层，未测 $a\ge2$。
