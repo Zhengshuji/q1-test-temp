@@ -96,3 +96,24 @@ $$\operatorname{row}(R)\subseteq\ker(CN_2)\ \Longrightarrow\ t=\dim T\le c-\oper
 并要求 $\operatorname{rank}[C;CA]=c=3$）。
 
 这条约束本身对 Paper V 也有意义：它说明**薄层实例不能取任意大的 $t$**，$t$ 与 $n-k$ 挂钩。
+
+## 可实现性的第二道约束：$t\le c/2$（本轮）
+
+上一节给出 $t\le c-\operatorname{rank}(CN_2)$。再数一次秩，可得更强的关系。
+取坐标使 $K_0=\operatorname{span}\{e_1,\dots,e_k\}$，把 $C$ 按 $(k,c)$ 分块：$C=[0\mid C_2]$，$C_2$ 为 $m\times c$；
+把 $A$ 分为 $\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}$，其中 $A_{22}$ 为 $c\times c$。于是
+
+$$[C;CA]=\begin{pmatrix}0&C_2\\ 0&C_2A_{22}\end{pmatrix},\qquad
+\operatorname{rank}[C;CA]=\operatorname{rank}\begin{pmatrix}C_2\\ C_2A_{22}\end{pmatrix}\le 2\operatorname{rank}C_2 .$$
+
+而 $c=\operatorname{rank}[C;CA]$（因为 $k=n-c$），故 $\operatorname{rank}C_2\ge c/2$。另一方面
+$T=\operatorname{row}(R)$、$R=N_2AN$，且 $C_2R=0$ ⟹ $\operatorname{rank}R\le c-\operatorname{rank}C_2$。合并：
+
+$$t=\operatorname{rank}R\le c-\operatorname{rank}C_2\le c-\frac c2=\frac c2 .$$
+
+**结论**：$c=n-k\ge 2t$。要 $t=2$ 且 $k=4$ 就必须 $c\ge4$，即 **$n\ge8$**（上一轮估计的 $n\ge7$ 还不够）。
+最小目标因此改为：$n=8,\ k=4,\ c=4,\ m=2$，$\operatorname{rank}C_2=2$、$\operatorname{rank}[C;CA]=4$、$\operatorname{rank}R=2$。
+
+这条约束对 Paper V 的使用者同样重要：**薄层例子的 $t$ 不能超过 $n-k$ 的一半**，
+所以在小 $n$ 上做薄层实验时，$t=2$ 起步就要 $n\ge8$；此前若有人在小 $n$ 上"找不到薄层可行例"，
+很可能只是被这条维数约束挡住了，而不是数学上的不可行。
