@@ -792,3 +792,4 @@ num	file	title	direction	subdirection	strategy
 785	785_a2_test.md	a=2（非秩一）测试：21 例全可行，无坏例；提出 (U″)	q1_false	feasibility_geometry	experiment
 786	786_shared_direction_theorem.md	q>d' 且共享方向 ⇒ 整族坏必为固定谱因子（维数论证）	q1_false	feasibility_geometry	prove
 787	787_criterion_verification.md	786 判据的验证：125 例与符号 gcd 零不一致；修掉两个实现 bug	q1_false	feasibility_geometry	experiment
+788	788_outer_open_set.md	外层结构：坏集在 Gr 上闭、可行集相对开；782 邻域检验显示坏集薄	q1_false	feasibility_geometry	prove
