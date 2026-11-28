@@ -418,3 +418,7 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
 - [804](attempts/804_bad_not_closed.md)：**坏集不闭**（[精确验证]）——$Z''=e_1e_1^\top$、$T=\operatorname{span}\{e_1,e_2\}$ 时 $a=1$ 层整层坏，
   但极限点 $U^\ast=T$（$a=2$）**可行**（显式 $G'$ 使 18 个 $2$-阶子式的 $\gcd$ 次数为 $0$）；
   故 $\mathcal B$ 在 $\mathrm{Gr}(d',k)$ 上不闭、可行集不开，**Paper V §VI(E) 的答案是否**。
+- **§VI(E) 已落进论文 tex**（2026-11-28）：按 [804](attempts/804_bad_not_closed.md) 与
+  [tex 片段](attempts/804_paperV_E_tex_snippet.md)，`paper/paper_V_fibre.tex` 已加 `ex:noclose`、把 §VI(E) 改为
+  "answered negatively"、状态表 Cor.~12 行改为 stratum-wise（本地 PDF 10 页、编译零 warning）。
+  **未提交 artifact 仓库**，由论文维护线统一提交。
