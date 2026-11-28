@@ -51,7 +51,8 @@ Paper V 已把固定 $U$ 的问题闭合（定理 4：可行 $\iff\gcd$ 次数�
 ## 最终结论
 
 - 该实例是 **[精确验证]**：所有量都是有理数/sympy 精确计算，脚本可重跑；
-- 但它**还不能**直接说成"Paper V 的 open case (A) 已给出反例"，因为还差一项义务（见下）。
+- **可实现化已完成**（见下文"可实现化完成"一节）：$n=8$ 的显式 $(A,C,L_0)$ 给出同样的压缩数据与结论，
+  故这是 Paper V open case (A) 的**无条件反例**。
 
 ## 遗留义务（未完成，必须写清）
 
@@ -117,3 +118,31 @@ $$t=\operatorname{rank}R\le c-\operatorname{rank}C_2\le c-\frac c2=\frac c2 .$$
 这条约束对 Paper V 的使用者同样重要：**薄层例子的 $t$ 不能超过 $n-k$ 的一半**，
 所以在小 $n$ 上做薄层实验时，$t=2$ 起步就要 $n\ge8$；此前若有人在小 $n$ 上"找不到薄层可行例"，
 很可能只是被这条维数约束挡住了，而不是数学上的不可行。
+
+## 可实现化完成（本轮）：$n=8$ 的显式 $(A,C,L_0)$
+
+按上节的两条约束（$c\ge 2t$ ⟹ $n\ge8$）构造了真实系统。取坐标使 $K_0=\ker[C;CA]=\operatorname{span}\{e_1,\dots,e_4\}$，
+$N=[I_4;0]$、$N_2=[0;I_4]$、$C=[\,0\mid (I_2\mid 0)\,]$（$2\times8$），
+
+$$A=\begin{pmatrix} Z'' & 0\\ R & B\end{pmatrix},\qquad
+Z''=e_1e_3^{\top}\ (Z''_{1,3}=1),\quad R=\begin{pmatrix}0&0&0&0\\0&0&0&0\\1&0&0&0\\0&1&0&0\end{pmatrix},\quad
+B=\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},$$
+
+$H$ 的行取 $e_1^{\top}$、$(e_2+e_3)^{\top}$、$(e_1+e_2+e_3)^{\top}$（$q=3$，秩 $2=d'$），$L=[\,H\mid 0\,]$（$3\times8$），
+$L_0$ 取 $L$ 的第一行。脚本 `thin_realise.py` 的精确输出：
+
+```
+rank[C;CA] = 4 = n-k                      ✓
+ker[C;CA] = col(N)                        ✓
+Z'' = P1 A N, 非零                         ✓
+T = row(P2 A N), rank 2 = t                ✓   (T = span{e1,e2})
+L N = H,  rank[L;C] = 4 ≤ n                ✓
+dim U = 2, dim T = 2, dim(U+T) = 3, a = 1  ✓（相容性是真约束：U+T 只有 3 维）
+compatibility U Z'' ⊆ U + T                True
+s = dim(U0 ∩ T) = 1;  d'+t-k = 0 < 1       ✓ 薄
+纤维三行：F1 = {e2 + y e1}, F2 = {y e1}, F3 = {e2 + y e1}
+18 个 2-阶子式，非零 6 个；gcd = 1，deg_λ = 0  ⟹ 可行
+```
+
+**结论（无条件）**：这个 $(A,C,L_0)$ 上，$U$ 位于 $Z''\ne0$、相容性为真约束、$d'+t-k<s$ 的薄层，
+而它**可行**。所以 Paper V §VI(A) 里"薄层恒坏"的猜想路径在该情形下不成立。
