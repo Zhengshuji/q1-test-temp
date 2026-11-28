@@ -21,6 +21,13 @@ $$X=S_a\ \text{恒假},\qquad \text{而 }S_a\text{ 的一般点}\notin C_a .$$
 
 于是第 2 步的等价对 THIN-FEAS 不提供任何信息：一般点根本不在问题的定义域里。
 
+> **Lean 证书（2026-11-29）**：artifact 仓库 `Q1Paper/PaperV/ThinCounterexample.lean`
+> 机器验证了 `C ⊂ S → C ⊆ B → ¬(C ⊆ B ↔ C ∩ B = S)`、`¬ ∀ B, (C ⊆ B ↔ C ∩ B = S)`，
+> 以及本例的 `e₂ ∈ U(s,t,u) ⊔ T ↔ u = 0`；两条主定理只依赖三条标准公理。
+> 一个措辞陷阱：**无条件的** `¬(C ⊆ B ↔ C ∩ B = S)` 是假的——当 `C ⊄ B` 时两边都假、
+> 双条件反而为真；Lean 用 `literal_pointwise_form_false` 给了 Bool 反例。
+> 正确写法必须带 `C ⊆ B`（或写成全称否定），这也说明"RHS 恒假"本身不足以推出"iff 为假"。
+
 ## 做法
 
 取 Paper V §VI(A) 的薄层例子（也是 801/802 的 $e_1e_3^\top$ 族）：
@@ -131,5 +138,6 @@ $\lambda_i$ 是 $\mathbb C(C_{a,i})$ 的有限次代数扩张中的一个代数�
 
 - [803](803_thin_feas_problem.md)（被审计的 XP 论证）、[802](802_thin_two_extremes.md)（整层坏/可行）、
   [804](804_bad_not_closed.md)（全局闭性反例）；
+- Lean 证书：artifact 仓库 `Q1Paper/PaperV/ThinCounterexample.lean`；
 - [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)（§四.3 的"XP 已证"需改）；
 - 脚本：[thin_generic_gap.py](../thin_generic_gap.py)。
