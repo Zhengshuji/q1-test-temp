@@ -264,3 +264,36 @@ e3e2    feasible   0                        feasible        True
 - 有限判据与纤维级判据在**这十个例子**上一致；一般等价性只证了方向 (i)（$\deg g_\rho>0\Rightarrow$ 坏），
   反方向用的是 Paper V 定理 13 的逆否，前提 $q>d'$ 在本族成立；
 - 仍未做 $a\ge2$ 的检验，也没有把 $\deg g_\rho$ 与 $H,Z'',U$ 的关系写成闭式。
+
+## 非最小薄层（$a=2$）上的检验（本轮）
+
+上一节的判据只在 $a=1,d'=2$ 上验过。这里换到更大的薄层：
+
+$$k=5,\ t=3,\ d'=3,\ q=4,\quad T=\operatorname{span}\{e_1,e_2,e_3\},\quad U_0=\operatorname{span}\{e_1,e_2\}\ (s=2),$$
+$$U=\operatorname{span}\{e_1,e_2,\ w\},\quad w=e_3+e_1+e_2+e_4 ,$$
+
+于是 $a=\dim(U\cap T)=2$，而 $d'+t-k=1<s=2$：仍是薄层，但 $a\ge2$，纤维维数 $q\,a=8$。
+$H$ 取 $(e_1;e_2;w;e_1+e_2+w)$（$q=4$、秩 $3=d'$、$\operatorname{row}H=U$）。脚本 `thin_a2_test.py`：
+
+```
+Z''        纤维级判定     rho-判据     一致?
+e1 e1^T    bad          bad          True
+e1 e2^T    bad          bad          True
+e1 e4^T    feasible     feasible     True
+e2 e1^T    bad          bad          True
+e1 e5^T    incompatible feasible     —— (前提不成立)
+e4 e5^T    incompatible feasible     —— (前提不成立)
+```
+
+**在所有相容的点上，两个判定完全一致（4/4）**；另两行之所以"不一致"，是因为那两个 $Z''$ 使 $U$ 根本不相容
+（$UZ''\not\subseteq U+T$，纤维为空），而 $\rho$-判据**本身不检验相容性**——它必须在相容的前提下使用。
+
+于是判据的正确表述应加上前提：
+
+> 设 $U$ 相容（$UZ''\subseteq U+T$）。则 $U$ 可行 $\iff \deg g_\rho=0$，其中 $g_\rho$ 是
+> $[\,T\cap U;\ \lambda H-HZ''\,]$ 的全部 $d'$-阶子式的 gcd。
+
+### 边界
+
+- $a=2$ 只测了一个图卡点、六个 $Z''$；不是全图卡；
+- $\rho$-判据不检测相容性，必须与 $UZ''\subseteq U+T$ 配对使用（本轮已明确写入）。
