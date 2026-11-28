@@ -794,3 +794,4 @@ num	file	title	direction	subdirection	strategy
 787	787_criterion_verification.md	786 判据的验证：125 例与符号 gcd 零不一致；修掉两个实现 bug	q1_false	feasibility_geometry	experiment
 788	788_outer_open_set.md	外层结构：坏集在 Gr 上闭、可行集相对开；782 邻域检验显示坏集薄	q1_false	feasibility_geometry	prove
 789	789_negative_instances_shape.md	澄清：782 是「某个 U 坏」不是实例不可行；负面实例要求整层落进坏集	q1_false	feasibility_geometry	prove
+790	790_intrinsic_criterion.md	补空间/分解不变性：判据只依赖内在可达集 K(H)（8×4 检验）	q1_false	feasibility_geometry	prove
