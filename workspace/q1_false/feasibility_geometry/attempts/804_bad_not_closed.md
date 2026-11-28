@@ -46,6 +46,6 @@ $$\mathcal B\ \text{在}\ \mathrm{Gr}(d',k)\ \text{上不闭},\qquad
 
 ## 相关文件
 
-- 脚本：[thin_boundary_limit.py](thin_boundary_limit.py)；
+- 脚本：[thin_boundary_limit.py](../thin_boundary_limit.py)；
 - 整层坏的来源：[802](802_thin_two_extremes.md)；
 - Paper V：artifact 仓库的 `paper/paper_V_fibre.tex` §VI(E)。
