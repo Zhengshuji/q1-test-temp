@@ -60,6 +60,18 @@ $$\det H_{I,J}=\operatorname{lc}_\lambda(h)\cdot\operatorname{lc}_\lambda(q_*),\
 3. **705 是 $\deg g\ge1$ 的特例**：全部 $d'$-子式成比例时 $g$ 的公共因子与 $t$ 无关，$\deg g\ge1$，由定理直接不可行。
 4. **682 的 RP 被确定性判据取代**：不需要随机点；判据是"算一次 $g$"。
 5. **43/44 的 drop locus 递归不再需要**于固定 $U$ 的判定（它当初是为"$\deg g\ge1$ 时是否还有救"服务的，答案是没有）。
+6. **（FIND 的副产品）给定有理 $U$，见证可取有理点**：设 $U$ 有理（$U_0$ 有理，取有理基使 $H$ 有理）且 $\deg g_U=0$。则 $\{t:D(t)\ne0\}$ 是 $\mathbb C^N$ 中的非空 Zariski 开集，**有理点在其中有稠密**；取有理 $t$ 得有理的 $G'(t)$，而 761 的构造 $L=[H\mid M]$（$MW_{\mathrm{bot}}=G'$）与 $Z_iH=H_iZ''+G'_i$ 都是有理系数的线性方程组，故 $R$ 可取有理。
+   **推论**：FIND 的"代数数/输出位长"障碍只可能来自 **$U$ 本身不是有理的**（例如可行 $U$ 被迫含代数向量，350 的现象在外层的对应物）；内层（纤维内选 $G'$）不再是障碍。与 Paper II 的 Remark 不冲突：那里的采样空间是 $(Y,x)$（含证书坐标），不是这里的 $(U,t)$。
+
+## 与 OPT 的关系（回答"q1 是不是只差 ∃U"）
+
+q1 的对象是 **OPT + FIND**（求 $q_{\min}$ 并给出 $R$），不是单独的 DEC。但
+
+$$\mathrm{OPT}\in\mathrm P\iff \mathrm{DEC}\in\mathrm P,\qquad \mathrm{OPT}\ \text{NP-hard}\iff \mathrm{DEC}\ \text{NP-hard}$$
+
+（$q\mapsto\mathrm{DEC}(q)$ 单调，Paper I Claim 9；二分只要 $O(\log\ell)$ 次调用，Paper II Thm 4。两个方向都成立：OPT 的解直接给 DEC；DEC 的多项式算法加二分给 OPT。）
+
+所以用 DEC 讨论"NP-hard?"是**合法的压缩**，不是偷换；但 FIND 是第三层：判定只给"存在"，构造要给点。773 的推论 6 把 FIND 的内层障碍消掉，剩下的仍是同一个外层 $\exists U$（且现在多一条要求：$U$ 最好有理）。
 
 ## 与旧版（同日早先版本）的关系：更正记录
 
