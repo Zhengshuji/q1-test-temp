@@ -796,3 +796,4 @@ num	file	title	direction	subdirection	strategy
 789	789_negative_instances_shape.md	澄清：782 是「某个 U 坏」不是实例不可行；负面实例要求整层落进坏集	q1_false	feasibility_geometry	prove
 790	790_intrinsic_criterion.md	补空间/分解不变性：判据只依赖内在可达集 K(H)（8×4 检验）	q1_false	feasibility_geometry	prove
 791	791_find_height_bound.md	FIND 的有理见证有多项式高度界（给定有理 U）：小点引理 + Bézout 次数界	q1_false	feasibility_geometry	prove
+792	792_rational_vs_algebraic_witness.md	见证的代数性只在有限层出现；正维层可行 ⇒ 有理 U 与有理 R	q1_false	feasibility_geometry	prove
