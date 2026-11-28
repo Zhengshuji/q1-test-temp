@@ -2,6 +2,11 @@
 
 > **更新**：2026-11-27。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
+> **2026-11-29 进展**：Paper V 审计 **79** 条（三条标准公理）；806/807/808 更正并收束薄层线
+> （旧 $\rho$ 判据与幂等充要被反例否定；Theorem 13 审计补 $k\ge1$；余维 1 线性化）；
+> 809/810 给 $D_c$ 非零见证与 $c$-次数界 [已证-纸面]。薄层线暂停：q1 外层在 $a\le d'-2$
+> 仍缺可辩护的归约或算法骨架，下一步二选一见
+> [feasibility_geometry/STATUS.md](workspace/q1_false/feasibility_geometry/STATUS.md)。
 > **2026-11-27 进展**：算法侧主线迁到 `q1_false/feasibility_geometry`（545–662）：
 > $K_\infty/T_\infty$ 秩界、实例级不可行反例（661，满足 651 必要条件）、仿射铅笔问题（659/660/662）；
 > 硬度侧“自由行 gadget”路线关闭（627/628：自由行可任意满足门条件）。
