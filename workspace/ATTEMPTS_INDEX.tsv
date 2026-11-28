@@ -771,3 +771,4 @@ num	file	title	direction	subdirection	strategy
 805	805_thin_generic_point_gap.md	薄层 XP 论证的缺口：一般点检验 S_a 而非 C_a（803 的 XP 撤回）	q1_false	feasibility_geometry	audit
 806	806_rho_criterion_not_necessary.md	ρ 判据只是充分条件：严格薄层反例否定谱形式的必要性	q1_false	feasibility_geometry	counterexample
 807	807_theorem13_audit.md	Theorem 13 证明审计：k≥1 隐含步骤与「本原代表」术语修正	q1_false	feasibility_geometry	audit
+808	808_thin_codim1_linear.md	薄层余维 1（a=d'-1）的坏性线性化（条件于 Theorem 13）	q1_false	feasibility_geometry	proposition
