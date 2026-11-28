@@ -326,3 +326,30 @@ Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存
 `literature/notes/LIT_REVIEW_2026-11-28_min_order_complexity.md`。
 
 **仍待核**：Rotella–Zambettakis 2011（HAL 反爬/OATAO 502）、Mohajerpoor 2015/2016（Wiley closed）、Kimura 1977 全文。
+
+## 2026-11-29：q1 外层复杂度的相邻问题补检
+
+**查询式**：
+- existential theory of algebraically closed fields complexity PSPACE
+- inding subspace with prescribed rank constraints NP-hard linear algebra
+- constant rank matrix pencil existence subspace NP-hard
+- spectral condition functional observer NP-hard
+- ank of matrix pencil for all lambda subspace existence complexity
+
+**命中（与 q1 外层相关）**：
+1. ∃R 的已知夹逼：NP ⊆ ∃R ⊆ PSPACE；RCF 存在理论 PSPACE（Renegar 等）。用于定位 q1：
+   若 q1 能归入 ∃R，则它不可能是 NP-hard 除非 NP ⊆ ∃R。
+2. 受控不变子空间（controlled invariant subspace）的几何方法有 polynomial-time 算法
+   （Wonham 路线；参数依赖版本见 HAL hal-04329175）。说明 q1 的**兼容性条件**本身
+   通常不是硬度来源，硬度若存在应来自谱/纤维条件。
+3. 秩约束 LMI / 秩最小化一般 NP-hard；但这与"对所有 λ 的常秩"不是同一问题，
+   不能直接搬用。
+4. "affine subspaces of matrices with constant rank"（arXiv:2111.14997）是常秩仿射子空间
+   的结构结果，不是复杂度分类。
+
+**未命中**：q1 / 最小阶功能观测器 / 常秩铅笔子空间存在性的 NP-hard 或 ∃R-hard 结果。
+
+**结论**：文献支持两条边界——(i) q1 的兼容性部分可多项式计算；(ii) 硬度（若存在）
+应来自谱/纤维条件。这与 808 的"余维 1 线性化、硬度只能来自 a≤d'-2"一致，
+但还没有给出归约或算法。下一步若做 q1_true，应从 a≤d'-2 的二次/行列式条件
+构造 ∃R-hard 归约；若做 q1_false，应寻找该层的多项式判定。
