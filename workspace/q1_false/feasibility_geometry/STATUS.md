@@ -406,3 +406,6 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   一致的建模（$U=\operatorname{row}H$）下，薄层可以**整层坏**（$Z''=e_1e_1^\top$ 等 7 例）、**整层可行**（$Z''=e_1e_3^\top$ 等）
   或**混合**（$Z''=e_2e_2^\top$ 等）；整层坏的机制是 $HZ''\subseteq(T\cap U)^q$（平移被纤维方向吸收，$\gcd$ 得 $\lambda(\lambda-1)$）。
   由此 [801](attempts/801_thin_stratum_probe.md) 末尾"薄层不能做硬度归约"的推断**不成立**，已更正。
+- [803](attempts/803_thin_feas_problem.md)：**THIN-FEAS 问题陈述与结构**——把 801/802 的判据固定成判定问题：
+  给定 $(Z'',T,U_0)$，是否存在薄层（$d'+t-k<a<d'$）里的 $U$ 相容且 $\deg g_\rho=0$；
+  结构上"相容且坏"是闭集，"可行"是开集，故问题等价于"该闭集是否等于整条薄层"。含三条候选归约路径与各自的障碍。
