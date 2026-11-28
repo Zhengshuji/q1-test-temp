@@ -101,3 +101,29 @@
 | Thm 11 的 incidence | $lpha$ 放在 $\mathbb P^1$，但 $(lpha X-B_0-YM)v=0$ 非齐次 | 底空间改为 $\mathbb A^1	imes\mathbb P^{d'-1}$；维数估计 $1+(d'-1)=d'$ 与 $qa-q+d'<qa$ 不变（提交 `6ec9717`） |
 
 累计：**42 项**。六轮结论演进：需大修 → 需小修 → （待确认）。
+
+
+## 第七轮（闭性链专项，子 agent）2026-11-28：**未闭合**
+
+> ChatGPT 浏览器端不可用（连续 CDP 超时），改用子 agent `closure-audit` 做同样核对。结论：**方向正确、命题为真，但两个承重步在原文里只是断言**。
+
+**成立的部分**
+- 定理 13 的 incidence 取 $\mathbb A^1	imes\mathbb P^{d'-1}$ 合法；$\dim\mathcal I^\circ=qa-q+d'<qa$；投影闭包 $Z$ 是真闭集；$Y
+otin Z$ ⟹ 公共根满足 $Mv=0$；
+- Cor 12 的齐次化给出 $\mathbb P^1	imes G_lpha$ 中的闭集；无穷远由 $\det H_{IJ}
+e0$ 排除；$\pi$ 是闭映射。
+
+**两个承重缺口（S1）**
+1. **定理 13 的 "$g\mid h\Rightarrow g\in\mathbb C[\lambda]$"**：从"稠密开集上 $g_Y\mid h$"推不出 $g\mid h$（反例 $g=\lambda-t$, $h=\lambda$）。**修法**（子 agent 给出）：取本原代表 $G=Dg$（$\mathrm{lc}=D$），在 $\{Y
+otin Z,\ D(Y)
+e0\}$ 上 $G(Y,\cdot)\midarphi=\prod(\lambda-lpha)^{d'}$；$G$ 的 $\lambda$-次数固定 ⟹ $arphi$ 的除子有限 ⟹ $G$ 的系数在稠密开集取有限值 ⟹ 常值 ⟹ $g\in\mathbb C[\lambda]$。另需补 $\deg g\ge1$ 与"取 $g$ 的根 $\lambda_0$ 代回每个 $f_I$"。
+2. **Cor 12 内 $a_{I,m,e}(p)$ 的正则性**：纤维参数化要选 $T\cap U$ 的基，$a=\dim(U\cap T)$ 会跳变；$\mathfrak S$ 的"多项式性"只在分层上成立。**修法**：按 $a$ 与固定的 $a$ 阶可逆子式把 $G_lpha$ 分成有限局部闭层，每层取局部多项式标架；或改用"$\operatorname{row}(f_I(\lambda_0,\cdot))\subseteq\operatorname{row}(\Lambda(p))$"的无坐标刻画。
+
+**三处内部不一致（S2/S3）**
+- 附录说"Cor 12 用到附录 A.2 的结式消元"，而 Cor 12 的证明明写"不做消元"——自相矛盾；
+- $r_1=0/1$ 在正文/附录里悬空未定义；
+- :380 把 $\pi(\mathfrak S)$ 写成 $\mathcal B\cap G_lpha$（实为 $\mathcal B_{m unif}$）；:445 与 :761 把系数族与子式族混用。
+
+**依赖表**：定理编号按共用计数器实际为 pair=1, fibre=2, criterion=4, …, coeff=11, closed=12, factor=13, infeasible=15, drop=16, dependence=17, regime=19, t=1=22, generic-combo=26；表中 11 以后全错，需重编；Cor 10 的"used by"应为定理 4 而非 13；定理 15 的假设需补 $q>d'$（仅稠密性用）。
+
+**状态**：累计 42 项 + 本轮 10 项 ≈ **52 项**；本轮 10 项**待修**（两条 S1 + 三条 S2/S3 + 依赖表重编）。
