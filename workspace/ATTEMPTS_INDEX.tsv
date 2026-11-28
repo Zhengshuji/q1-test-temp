@@ -783,3 +783,4 @@ num	file	title	direction	subdirection	strategy
 776	776_lemmaE_proof_v2.md	引理 E 的完整证明（不用商空间、不假设 T-不变性）：rank(PiZX)≤a	q1_false	feasibility_geometry	prove
 777	777_t_ge_2_continuous_layer.md	冲 t≥2 连续层：三次尝试都落到空集或结构退化；提出猜想 G1	q1_false	feasibility_geometry	experiment
 778	778_basis_invariance_761.md	内层剩余项：761 的基不变性只对块三角 S 成立（更正）	q1_false	feasibility_geometry	prove
+779	779_g1_refuted.md	G1 被推翻：t=2,a=1 的可行实例（含可实现 A,C,L）；P=(λX−B)V	q1_false	feasibility_geometry	prove
