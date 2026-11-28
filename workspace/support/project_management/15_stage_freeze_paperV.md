@@ -174,3 +174,13 @@ Theorem 11 的 incidence 维数、Theorem 12 的闭性、Theorem 15 的 Schwartz
 - **仓库门**：`check_consistency`、`check_pdf_fresh`、`paper_lean_index --check`、`generate_*_check`、`check_audit_coverage`、`check_paperI_axioms` 全绿。
 
 **定稿判据**（我采用的）：论文每句话都能归到"文本证明 / 明确引用 / Lean 声明 / 精确验证"四类之一；已用第三轮检查逐句核过。
+
+
+### 定稿状态（2026-11-28 深夜，artifact 提交 `16288f1`）
+
+- **论文**：8 页；九轮审读累计约 **64 项**全部闭环；**没有任何"声称强于证明"的句子**——每条断言归入四类之一（文本证明 / 引用 / Lean / 精确验证），或登记为 open problem；
+- **Lean**：28 条声明，覆盖全部代数内容（纤维 + 乘积维数、特化、首项系数、gcd 与根、系数判据、列掉落全链、列依赖秩核、$t=1$ 结构步）；
+- **唯一未决的结构项**：§VI(E) 坏集的**整体**闭性（现只在 $a=\dim(U\cap T)$ 恒定的层上成立）；论文已按此陈述，不再声称整体闭性；
+- **交付文档**：`docs/PAPER_V_GUIDE.md`（含 28 条覆盖表与状态）、`docs/PAPER_V_DEPENDENCIES.md`（定理→假设→使用处）、`attempts/800_paperV_audit_ledger.md`（九轮台账）。
+
+**判定**：**除 (E) 外定稿**。后续若解决 (E)，只需把 Cor 12 / Thm 14 恢复为整体陈述并更新本节。
