@@ -1,4 +1,4 @@
-﻿# 文献检索日志与我的检索缺陷（2026-10-28）
+# 文献检索日志与我的检索缺陷（2026-10-28）
 
 > 触发：用户指出 `literature/pdf/complexity/Lofberg_2026_SOF_stabilization_NP_hard.pdf`（Löfberg 2026）
 > 是本项目的**关键**文献，而我此前**从未找到它**。本文记录原因、教训与补救。
@@ -291,3 +291,38 @@ Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存
 **不得**当作独立新定理对外主张，不单独成节、不作里程碑。
 
 记录：`workspace/q1_false/decision_algorithms/attempts/321_expert93_verdict_and_degree_theorem.md`（§重要性评估）。
+
+---
+
+# 2026-11-28 系统检索：最小阶功能观测器与"控制中的复杂度"
+
+**触发**：用户要求做一轮系统性综述，确认有没有人已经给出最小阶的多项式算法或复杂度结论。
+
+**检索式**（arXiv API + web + Semantic Scholar/Unpaywall/HAL 元数据）：
+- `minimum order functional observer polynomial time algorithm`
+- `functional observability minimal sensor placement NP-hard`
+- `"functional observer" "NP-hard"` / `observer design "NP-hard" linear systems`
+- `"minimal dimension dynamic covers" functional observers` / `"dynamic cover" minimum order`
+- `reduced-order observer design computational complexity NP-hard`
+- `parameterized complexity control design W[1]-hard observer`
+- `matrix pencil completion determinantal divisors` / `regular subpencil`
+- `affine rank minimization existential theory of the reals`
+- `Kimura 1977 geometric structure of observers minimal order`
+- arXiv API：`abs:"functional observer"`、`all:"functional observer"`（按提交日期倒序）
+
+**命中（新的、且与本项目直接相关）**：
+1. **Yuan et al., PNAS 119(1):e2113750119, 2022**（arXiv:2201.07256）——结构功能可观测 + **最小阶算法 O(n^{2.5})**；
+   正文直述：理论刻画 2010 已解决；数值实现 [42] 需"combinatorial search"来满足谱条件 (5)；
+   他们用"每个目标节点有自环 ⇒ (4)⇒(5) 概率 1"绕过。**已下载全文并抽文本。**
+2. **Fernando–Jennings–Trinh, APCCAS 2010（[42]）**——最小阶的 SVD 数值实现 + 组合搜索，$O(n^4)$。**转述**（Yuan 2022 正文）。
+3. **Kimura, IEEE TAC 22(5):846–855, 1977**——dynamic cover 理论，"最小阶的**上下界**（指定极点集）"。**摘要级，待全文。**
+4. **Varga, CDC 2003 / MTNS 2004**——最小 dynamic cover 的阶梯形算法，明确把"minimum order functional observer"归约为 cover。**已下载全文。**
+5. **Darouach, arXiv:2611.27296（2026-11-20）**——强功能可观测/可检测（未知输入），构造用约束 Sylvester 方程；**无最小阶或复杂度主张**。**已下载全文。**
+
+**未命中**：最小阶功能观测器本身的 NP-hard / W[1]-hard / ∃R-完全结果（检索范围内没有）。
+
+**结论**：文献把最小阶分成三层——理论刻画（2000/2010）、数值/结构算法（$O(n^4)$ 组合搜索；$O(n^{2.5})$ 结构泛型；cover 算法）、**最坏情况复杂度（无）**。
+本项目的定位应收窄到第三层，并在 related work 里显式区分。详见
+`literature/notes/LIT_REVIEW_2026-11-28_min_order_complexity.md`。
+
+**仍待核**：Rotella–Zambettakis 2011（HAL 反爬/OATAO 502）、Mohajerpoor 2015/2016（Wiley closed）、Kimura 1977 全文。

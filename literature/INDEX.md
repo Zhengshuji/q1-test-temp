@@ -28,6 +28,10 @@
 | `foundations/Control_Theory_of_Linear_System.pdf` | Trentelman–Stoorvogel–Hautus 教材 | 标准术语 |
 | `foundations/Minimum_Polynomials_and_Control.pdf` | 最小多项式与控制 | 背景 |
 | `observer/Fernando_2010_min_order_functional_observers.pdf` | Fernando–Trinh–Jennings, IEEE TAC 2010 | 问题来源：条件 (5a)(5b) |
+| `observer/Yuan_2022_PNAS_functional_observability.pdf` | Yuan et al., PNAS 119(1), 2022（arXiv:2201.07256） | **最小阶的结构算法 $O(n^{2.5})$**；正文直述"谱条件需组合搜索" |
+| `observer/Varga_2003_min_dynamic_covers.pdf` | Varga, CDC 2003 | 最小 dynamic cover 的快速算法；"minimum order functional observer" 的归约 |
+| `observer/Varga_2004_min_dynamic_covers_descriptor.pdf` | Varga, MTNS 2004（与 `pencils/` 下误命名的那份同篇） | descriptor 版 cover 算法 |
+| `observer/Darouach_2026_strong_fo_unknown_input.pdf` | Darouach, arXiv:2611.27296（2026-11） | 未知输入下的强功能可观测/构造（无最小阶复杂度主张） |
 | `pencils/Dodig_2008_matrix_pencils_completion.pdf` | Dodig, LAA 428 (2008) | 铅笔补全背景 |
 | `pencils/Reduction_and_Normal_Forms_of_Matrix_Pencils.pdf` | Verdier | 铅笔标准形 |
 | `pencils/On_computing_root_polynomials_and_minimal_bases.pdf` | LAA 658 (2023) | 极小基/根多项式 |
@@ -65,6 +69,9 @@
 | `lofberg2026_static_output_feedback.txt` | Löfberg 2026 |
 | `trentelman2002.txt`、`verdier2012.txt`、`willems1981.txt`、`wonham_morse_1972.txt` | 各自来源 |
 | `*.md` 三份（Fernando 两篇 + Warren–Eckberg）| 抽取，命名未统一（内容正确） |
+| `yuan2022_functional_observability.txt` | Yuan et al. PNAS 2022 全文抽取（含 Algorithm 2 与 SI 转述） |
+| `varga2003_dynamic_covers.txt`、`varga2004_dynamic_covers_descriptor.txt` | Varga 2003/2004 全文抽取 |
+| `darouach2026_strong_fo.txt` | Darouach arXiv:2611.27296 抽取 |
 
 ## notes/
 
@@ -73,7 +80,8 @@
 `BARKAI_2026_SOF_NP_HARD.md`、`MAJUMDAR_2026_ARM_ER.md`、`FERNANDO_2026_*`（四份）、
 `DODIG_2008_row_completion.md`、`AHMADI_2026_OUTPUT_FEEDBACK.md`、`DESCRIPTOR_CONTROLLABILITY_INDICES.md`、
 `LIT_SMITH_HERMITE_2026-11-01.md`、`LIT_REVIEW_2026-10-31_QA21_refs.md`、`P1P2_ASSUMPTIONS_CHECK.md`、
-`OBSERVABILITY_REDUCTION_VS_LITERATURE.md`、`01_概念总结.md`、`02_文献摘录_证明相关.md`、`03_网络检索来源表.md`、`05_相关工作检索.md`。
+`OBSERVABILITY_REDUCTION_VS_LITERATURE.md`、`01_概念总结.md`、`02_文献摘录_证明相关.md`、`03_网络检索来源表.md`、`05_相关工作检索.md`、
+`LIT_REVIEW_2026-11-28_min_order_complexity.md`（最小阶三层定位：刻画 / 数值与结构算法 / 最坏情况复杂度）。
 
 ## 已知勘误与缺口
 
