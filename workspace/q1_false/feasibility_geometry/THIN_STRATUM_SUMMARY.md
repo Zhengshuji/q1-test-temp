@@ -27,6 +27,7 @@
 | **可实现性两条约束** | $t\le c-\operatorname{rank}(CN_2)$、$t\le c/2$（$c=n-k$）；故 $t=2,k=4$ 需 $n\ge8$ | 801 |
 | **交数形式判据（任意 $a$）** | $U$ 坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$：$\dim S+[d'-\dim(U\cap K_\lambda)]-\dim(S\cap U(\lambda I-Z''))<d'$，$K_\lambda=\ker(\lambda I-Z'')$（谱形式 + 维数记账） | 803；$a=2,d'=3$ 两幂等 48/48 |
 | **全局闭性：否**（反例） | 坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**：$a=1$ 层整层坏，极限点 $U=T$（$a=2$）可行（显式 $G'$，gcd 次数 $0$） | 804；`thin_boundary_limit.py` |
+| **$C_a$ 可约，分支数无常数界** | $T=0,a=0,Z''=\operatorname{diag}(1,\dots,k)$ 时 $C_a$ 恰是 $\binom{k}{d'}$ 个坐标子空间，薄层条件成立 | 805（ChatGPT 提示，已核对） |
 
 其中 $\rho(\lambda)=\dim\operatorname{span}\bigl(S,\{\lambda H_i-H_iZ''\}\bigr)$，$S=T\cap U$。
 
@@ -46,7 +47,8 @@
     剩下的是这个"两个交维数"判据在整层判定上的组合复杂度，而不是判据本身。
 3. **THIN-FEAS 的复杂度**：可判定（代数闭域的量词消去）；**XP 未证**——803 的一般点论证
    检验的是 $S_a$ 而不是 $C_a$（[805](attempts/805_thin_generic_point_gap.md)）。
-   NP-hard 与多项式都未定；难度只能来自 $d'$ 或 $Z''$ 的编码规模，但这一点也还没有证明。
+   $C_a$ 可约且分支数无常数界（$T=0$ 时 $\binom{k}{d'}$ 个分支），逐分支枚举在 $k$ 上指数。
+   NP-hard 与多项式都未定。
 4. **位复杂度**：所有判据的位代价未做。
 
 ## 五、脚本索引
