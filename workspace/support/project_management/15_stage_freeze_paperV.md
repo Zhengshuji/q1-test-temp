@@ -90,12 +90,23 @@
 
 > 原则（沿用 Paper I）：Lean 只证**关键核心**，目的是防推导错；不追求全覆盖。信任基只允许 `propext`、`Classical.choice`、`Quot.sound`，禁 `sorry`/`axiom`。
 
-| 优先级 | 目标 | 可行性 | 理由 |
-|---|---|---|---|
-| **P1** | **特化不降次**：$h\in\mathbb C[t][\lambda]$ 本原、$\operatorname{lc}h$ 为非零常数 $\Rightarrow$ 对任意 $t_0$，$\operatorname{natDegree}(h(t_0,\cdot))=\operatorname{natDegree}h$ 且 $h(t_0)\mid f_j(t_0)$ | 高（`Polynomial.natDegree_map`、`Polynomial.map_dvd`、`IsPrimitive` 一系；**具体 API 名待核**） | 这是 773 的**唯一非平凡步骤**，也是"薄/厚"结论的支点 |
-| **P2** | 引理 E：$\operatorname{rank}(\Pi ZX)\le\dim(\operatorname{row}V\cap T)$ | 中（`Matrix.rank`/`LinearMap.rank` + 秩-零度） | 它托着 726、774 定理 A、786 的共享方向论证 |
-| **P3** | 纤维是仿射空间且 $\dim=q a$ | 中（子空间交的维数公式） | Thm 1 的 Lean 内核 |
-| **不形式化** | 786 的 incidence 维数、788 的闭性、794 的 Schwartz–Zippel | 低（需代数几何/概率） | 这几条以纸面 + 专家复核为准，标 `[已证-纸面]` |
+| 优先级 | 目标 | 可行性 | 理由 | 状态 |
+|---|---|---|---|---|
+| **P1** | **特化不降次**：$h\in\mathbb C[t][\lambda]$ 本原、$\operatorname{lc}h$ 为非零常数 $\Rightarrow$ 对任意 $t_0$，$\operatorname{natDegree}(h(t_0,\cdot))=\operatorname{natDegree}h$ 且 $h(t_0)\mid f_j(t_0)$ | 高 | 这是 773 的**唯一非平凡步骤**，也是"薄/厚"结论的支点 | **已完成 [Lean]**（2026-11-28）|
+| **P2** | 引理 E：$\operatorname{rank}(\Pi ZX)\le\dim(\operatorname{row}V\cap T)$ | 中（`Matrix.rank`/`LinearMap.rank` + 秩-零度） | 它托着 726、774 定理 A、786 的共享方向论证 | 未开始 |
+| **P3** | 纤维是仿射空间且 $\dim=q a$ | 中（子空间交的维数公式） | Thm 1 的 Lean 内核 | 未开始 |
+| **不形式化** | 786 的 incidence 维数、788 的闭性、794 的 Schwartz–Zippel | 低（需代数几何/概率） | 这几条以纸面 + 专家复核为准，标 `[已证-纸面]` | — |
+
+### P1 的落地记录（2026-11-28）
+
+- 文件：`~/WorkSpace/lean4/MyProof/MyProof/Q1Specialize.lean`（`namespace Q1Specialize`）；
+- 声明：`natDegree_map_eval_of_leadingCoeff_const`、`map_dvd_of_dvd`、`specialized_common_factor`；
+- 已登记 `tools/lean/STATEMENT_MAP.md`（出处指向 773/791）；
+- **已接入聚合图**：`scripts/blocks.tsv` 加 `A<TAB>Q1Specialize`、`scripts/in_build.txt` 加一行，重跑 `gen_blocks.sh`；
+  `lake build MyProof` **Build completed successfully（9124 jobs）**；`#print axioms` 三条均只含 `propext`、`Classical.choice`、`Quot.sound`（无 `sorry`、无自造公理）；
+- `scripts/check_rules.sh` 仍报 **36 个既有 FAIL**（都是历史 probe/check 脚本缺模块文档或残留 scratch 文件，**Q1Specialize 不在其中**）——这是既有欠账，不是本次引入；
+- 验证等级：**M3 / F2**（核心步骤机器检查；整条 Thm 2 的字面陈述仍纸面）；
+- 待办：Paper V 的 artifact 定稿后把它迁入 `Q1Paper` 并接入 `check.sh`。
 
 **落地方式**：P1/P2/P3 放在 WSL 的 `MyProof`（项目推进用），关键声明登记 `tools/lean/STATEMENT_MAP.md`；Paper V 的 artifact 完成后同步到 `Q1Paper`。
 
