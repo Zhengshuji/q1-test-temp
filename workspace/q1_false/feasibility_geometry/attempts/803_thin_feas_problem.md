@@ -189,3 +189,26 @@ $\rho(0)=2=d'$ 也不掉 ⟹ 可行 ✓，与 802 的判定一致。
 
 **边界**：本定理依赖 802 判据的两向（其中"坏 $\Rightarrow$ 存在掉秩的 $\lambda_0$"用了 Paper V 定理 13 的逆否，
 前提 $q>d'$）。定理本身是纯线性代数 + 该前提，没有新的未证假设。
+
+## Lean：谱形式的线性代数核心已机器检查（本轮）
+
+`Q1Paper/PaperV/SpectralRank.lean`（artifact 仓库的 Lean 树，`lake build` 通过、公理审计干净）：
+
+```lean
+theorem rank_mul_of_det_ne_zero (H) (M) (hM : M.det ≠ 0) : (H * M).rank = H.rank
+theorem rank_smul_sub_mul_of_det_ne_zero (H) (Z) (lam)
+    (h : (lam • 1 − Z).det ≠ 0) : (lam • H − H * Z).rank = H.rank
+theorem exists_minor_ne_zero_of_det_ne_zero (H) (Z) (lam)
+    (hd : H.rank = d) (h : (lam • 1 − Z).det ≠ 0) :
+    ∃ e f, ((lam • H − H * Z).submatrix e f).det ≠ 0
+```
+
+第三条正是本轮定理的线性代数内核：**若 $\lambda\notin\operatorname{spec}(Z'')$，则 $\lambda$ 处必有一个 $d'$-子式非零**，
+故谱外的 $\lambda$ 不可能是公共根。审计到 48 条声明（其中 7 条由并行的另一条工作线加入），
+`#print axioms` 全绿、无 `sorryAx`。
+
+### 并发注意
+
+artifact 仓库当前有另一条工作线在活动（提交 `19a6ed2`、`a575c07`，并新增 `RootBound.lean`）。
+本轮只**新增**一个自包含模块 `SpectralRank.lean` 与三行接线（import、`#print axioms`、`#check`），
+**未改动** 论文 tex 与既有 Lean 声明的语义；工作树里另有对方的未提交改动，本轮不代为提交。
