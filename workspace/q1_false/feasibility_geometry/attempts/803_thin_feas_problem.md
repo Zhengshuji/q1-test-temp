@@ -212,3 +212,33 @@ theorem exists_minor_ne_zero_of_det_ne_zero (H) (Z) (lam)
 artifact 仓库当前有另一条工作线在活动（提交 `19a6ed2`、`a575c07`，并新增 `RootBound.lean`）。
 本轮只**新增**一个自包含模块 `SpectralRank.lean` 与三行接线（import、`#print axioms`、`#check`），
 **未改动** 论文 tex 与既有 Lean 声明的语义；工作树里另有对方的未提交改动，本轮不代为提交。
+
+## 核形式：坏必须"碰到特征空间"（本轮）
+
+把谱形式再化一步。记 $K_\lambda=\ker(\lambda I-Z'')$（$\lambda\in\operatorname{spec}(Z'')$ 时非零）。对行满秩的 $H$（行空间 $U$，$\dim U=d'$）：
+
+$$\dim\bigl(U\,(\lambda I-Z'')\bigr)\;=\;d'-\dim(U\cap K_\lambda).$$
+
+> **命题（核形式）.** 若 $U\cap K_\lambda=0$，则 $\rho(\lambda)=d'$，即 $\lambda$ 处**不掉秩**。
+> 因此 $U$ 坏 $\Rightarrow$ 存在特征值 $\lambda_0$ 使 $U\cap K_{\lambda_0}\ne0$；
+> 等价地，若 $U$ 与所有特征空间都平凡相交，则 $U$ **可行**。
+
+**证明.** $\dim U M=\dim U-\dim(U\cap\ker M)$（线性映射的秩–零化度，限制在 $U$ 上），
+$M=\lambda I-Z''$；$\rho(\lambda)\ge\dim UM=d'$。$\square$
+
+**与例子的一致性**：$Z''=e_1e_1^\top$（谱 $\{0\}$，$K_0=\{x_1=0\}$），
+$U=\operatorname{span}\{e_1,w\}$、$w=(1,1+t,1,u)$：$e_1-w\in K_0$ 且 $\ne0$，故 $U\cap K_0\ne0$，
+$\dim U(-Z'')=2-1=1$ ✓ 与"$\rho(0)=1<2$ 整层坏"完全对上。
+而 $Z''=e_1e_3^\top$（$K_0=\{x_1=0\}$）时 $\rho(0)=2=d'$——说明**碰到特征空间只是坏的必要条件，不充分**；
+还取决于 $T\cap U$ 能否补上缺的那一维。
+
+### 这给出的问题形状（接归约的入口）
+
+于是 THIN-FEAS 的困难部分等价于：
+
+> 存在薄层中的 $U$，使它在**每个**特征值处要么 $U\cap K_\lambda=0$、要么
+> $\operatorname{span}(T\cap U,\ U(\lambda I-Z''))$ 仍达到 $d'$。
+
+这是"**子空间与给定子空间族的交维数**"型条件——与拟阵表示、子空间选择的经典困难问题同型。
+谱形式的作用是把"对所有 $\lambda$"的连续条件压成**有限个特征空间上的交维数条件**，
+这正是做归约时需要的形状。
