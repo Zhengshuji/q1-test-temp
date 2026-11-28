@@ -124,3 +124,43 @@ S              compat  feas  bad   verdict
 
 所以"整层坏"在坐标投影这一族里**是组合性的**：它依赖 $S$ 与 $T$、与图卡的相对位置，而不只依赖维数。
 这正是路径 2 想要的形状——但要把它变成归约，还需要一个**干净的谓词**（哪个 $S$ 给出整层坏），本轮没有找到。
+
+## 谓词找到了：临界 $\lambda_0$ 就是 $Z''$ 的特征值（本轮）
+
+上一轮只列了"哪些 $S$ 整层坏"，没给谓词。本轮把它算出来了：对 $Z''_S=\operatorname{diag}(1_S)$（一个投影，
+谱 $\operatorname{spec}(Z'')=\{0,1\}$），检验
+
+$$\text{坏}\iff \exists\lambda_0\in\{0,1\}:\quad \rho(\lambda_0)=\dim\operatorname{span}\bigl(T\cap U,\ \{\lambda_0H_i-H_iZ''\}\bigr)<d' .$$
+
+**结果：384 个相容图卡点（16 个 $S$ × 全部相容点）全部吻合，0 处不符**（脚本 `thin_proj_predicate.py`）：
+
+```
+S              compat  match  mismatch
+{}                36     36         0
+{1}               36     36         0
+...
+{2,3,4}           36     36         0
+{1,2,3,4}         36     36         0
+合计              ——    384         0
+```
+
+（上一轮用"只看 $\lambda_0=0$"的版本只有 264/384 吻合——$S\ni3$ 的点需要 $\lambda_0=1$，
+因为 $w_3=1$ 是常数，投影后 $\lambda w_3-w_3=(\lambda-1)w_3$ 恰在 $\lambda=1$ 消失。）
+
+### 猜想（[初步验证]，有明确动机）
+
+> **临界 $\lambda_0$ 落在 $Z''$ 的谱上**：$U$ 坏 $\iff$ 存在 $\lambda_0\in\operatorname{spec}(Z'')$ 使
+> $\dim\operatorname{span}(T\cap U,\{\lambda_0H_i-H_iZ''\})<d'$。
+
+动机：$\lambda H-HZ''=H(\lambda I-Z'')$，当 $\lambda$ 是 $Z''$ 的特征值时 $\lambda I-Z''$ 退化，
+秩下降最可能发生；反过来若 $\lambda\notin\operatorname{spec}(Z'')$，$\lambda I-Z''$ 可逆，
+$\rho(\lambda)=d'$ 自动成立（$H$ 行满秩时 $H(\lambda I-Z'')$ 的行空间仍是 $U$）。
+
+若这条猜想成立，它把"薄层坏"完全化成**有限个特征值上的线性代数检验**：
+不再需要 $\gcd$，只需要在 $\operatorname{spec}(Z'')$ 上各算一次秩。
+
+### 与本分支先前结果的关系
+
+- 802 里 7 个"整层坏"的例子用的都是 $\lambda_0=0$——它们的 $Z''=e_ie_j^\top$ 都是幂零的，
+  $\operatorname{spec}=\{0\}$ ✓ 与猜想一致；
+- 802 的可形例子 $Z''=e_1e_3^\top$ 也是幂零的，$\lambda_0=0$ 处 $\rho=2=d'$ 不掉 ✓ 也一致。
