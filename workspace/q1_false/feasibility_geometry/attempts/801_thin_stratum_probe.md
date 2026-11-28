@@ -1,0 +1,76 @@
+# 801 薄层的坐标化探针：$Z''\neq0$ 且真正薄的实例可以可行
+
+## 目标
+
+Paper V §VI(A) 把"薄层"留作 open problem，并明确写出缺口：*Example 3 只覆盖了退化情形 $Z''=0$；
+开放的是 $Z''\neq0$ 且 $d'+t-k<s$ 的情形*。本文要回答的问题是：
+
+> 在 $Z''\neq0$、相容性是**真约束**的薄层上，可行性到底是"永远不行"（Paper V 提到的猜想）还是"有时可行"？
+
+## 设想与理由
+
+Paper V 已把固定 $U$ 的问题闭合（定理 4：可行 $\iff\gcd$ 次数为 0），所以只要能在**一个具体的薄层实例**
+上把纤维、相容性与判据都写出来，就能直接判定这个实例。与其先做一般理论（ChatGPT 建议的坐标化），
+不如先用**最小非平凡实例**探一针：如果这里就已可行，则"薄层恒坏"的猜想被推翻，后续理论研究的方向随之改变。
+
+## 做法
+
+取最小参数：$k=4$、$t=2$、$d'=2$、$q=3$。
+
+| 对象 | 取值 |
+|---|---|
+| $T$ | $\operatorname{span}\{e_1,e_2\}$ |
+| $U_0$ | $\operatorname{span}\{e_1\}$，故 $s=\dim(U_0\cap T)=1$ |
+| $Z''$ | 行向量作用 $e_1\mapsto e_3$（即 $Z''_{1,3}=1$，其余 $0$），**非零** |
+| $H$ | 行 $e_1^\top,\ e_2^\top,\ e_1^\top+e_2^\top$（秩 $2=d'$，行满秩） |
+| 图卡 | $U=\operatorname{span}\{e_1,\ e_2+\alpha e_3+\gamma e_4\}$ |
+
+薄性：$d'+t-k=2+2-4=0<s=1$ ✓。脚本 `workspace/_exchange/thin_probe4.py`（sympy，精确算术）核对了：
+
+1. **$\dim(U\cap T)=1$** 在图卡每个点都成立（$a=1$，与 $s$ 一致）；
+2. **相容性 $UZ''\subseteq U+T$ $\iff$ $\gamma=0$**——$\gamma\ne0$ 时不相容，所以这是**真约束**，不是 Paper V 定理 19 的 automatic compatibility 区域；
+3. 在 $\alpha=1,\gamma=0$（即 $U=\operatorname{span}\{e_1,e_2+e_3\}$）处，纤维三行分别是
+   $\mathcal F_1=\{y_1e_1+e_2\}$、$\mathcal F_2=\{y_2e_1\}$、$\mathcal F_3=\{y_3e_1\}$（方向 $T\cap U=\operatorname{span}\{e_1\}$，随机值用秩检验复核）；
+4. 按 Paper V 的 $P(\lambda)=\lambda H-HZ''-G'$ 计算全部 $18$ 个 $2$-阶子式，取 $\gcd$：
+
+## 进展（精确验证）
+
+脚本输出（可直接复现）：
+
+```
+(1) 每个图卡点 dim(U cap T)=1   （d'+t-k = 0）
+(2) 相容性:  alpha=1,g=0 True;  alpha=2,g=0 True;  alpha=1,g=1 False;  alpha=5,g=-2 False
+(3) 纤维行:  row0: H_i Z''=[0,0,1,0]; row1: [0,0,0,0]; row2: [0,0,1,0]（方向与陪集点均通过秩检验）
+(4) 2-阶子式 18 个、非零 9 个；gcd = 1，对 lambda 的次数 = 0
+    在 y=(1,2,3), (0,0,0), (1,1,1), (2,5,7) 处的特化 gcd 次数也都是 0
+```
+
+**结论（就该实例而言）**：这条纤维上存在 $G'$ 使所有 $2$-阶子式的 $\gcd=1$，故 $U$ 可行；
+而 $U$ 满足 $Z''\neq0$、相容性为真约束、$d'+t-k<s$。也就是说**"薄层恒坏"的猜想在这个实例上不成立**。
+
+## 最终结论
+
+- 该实例是 **[精确验证]**：所有量都是有理数/sympy 精确计算，脚本可重跑；
+- 但它**还不能**直接说成"Paper V 的 open case (A) 已给出反例"，因为还差一项义务（见下）。
+
+## 遗留义务（未完成，必须写清）
+
+1. **可实现性**：$Z''$ 不是自由参数，它由 $(A,C,L_0)$ 经 Paper V §II 的 $N$、$W$ 决定
+   （$Z''=Z'+W_{\mathrm{top}}$）。需要构造具体的 $(A,C,L_0)$ 使压缩数据恰为这里的 $(H,Z'',T)$，
+   或证明"任意 $Z''$ 都可实现"。在做到之前，本条只能记为**条件性反例**。
+2. **判据的适用条件**：Paper V 定理 4 要求 $\mathcal F_U\ne\varnothing$（已满足）与 $d'\ge1$（满足）；
+   若要在薄层上讨论"整条纤维的坏"，还需 $q>d'$（这里 $3>2$ 满足）。
+
+## 残留价值
+
+- 一个**最小**的薄层实例（$k=4,t=2,d'=2,q=3$），带完整的精确计算；
+- 它把 Paper V 的 open case (A) 从"未知"变成"至少有一个候选反例待验证"；
+- 脚本可作为后续所有薄层实验的模板（图卡 → 相容性 → 纤维 → gcd）。
+
+## 相关文件
+
+- 脚本：`workspace/_exchange/thin_probe4.py`（已复制为 `workspace/q1_false/feasibility_geometry/thin_stratum_probe.py`）；
+- Paper V：artifact 仓库 `q1-functional-observer` 的 `paper/paper_V_fibre.tex`（§II 的 $H_A=HZ''+G'$、
+  $\mathcal F_U$ 定义；§VI(A) 的 open case）；
+- 指针：`workspace/support/project_management/16_paperV_source_of_truth.md`；
+- 经验：`workspace/q1_false/feasibility_geometry/LESSONS_paperV.md`。
