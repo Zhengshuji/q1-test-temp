@@ -226,3 +226,41 @@ $\operatorname{span}(S,H_iZ'')=S$，故 $\rho(0)=a<d'$，掉到 $a$。一般情�
 - 判据的**方向 (i)** 是证明的；方向 (ii) 依赖 Paper V 定理 13（其前提 $q>d'$ 在本文族里成立：$3>2$）；
 - $\rho$ 只在五个有理 $\lambda$ 上取值，未做全 $\lambda$ 的符号判定（下一步）；
 - 例子只覆盖 $a=1,d'=2$ 的薄层，未测 $a\ge2$。
+
+## 判据变成有限代数检验（本轮）
+
+$\rho(\lambda)\ge d'$ 对所有 $\lambda$ 成立，等价于矩阵
+
+$$M(\lambda)=\begin{pmatrix}\text{span}(T\cap U)\\ \lambda H_1-H_1Z''\\ \vdots\\ \lambda H_q-H_qZ''\end{pmatrix}$$
+
+的某个 $d'$-阶子式在 $\lambda$ 处非零——这是**有限个多项式**的条件。于是判据可写成：
+
+> **判据（有限形式，[精确验证]）.** 记 $g_\rho=\gcd_{\mathbb C[\lambda]}\{\,M(\lambda)\text{ 的全部 } d'\text{-阶子式}\,\}$。则
+> $$U\ \text{可行}\iff \deg g_\rho=0 .$$
+
+也就是说：薄层里的可行性检验**与 Paper V 自己的判据同型**——只是把"铅笔的子式"换成"$T\cap U$ 与铅笔拼起来的矩阵的子式"。
+这把它完全纳入了已有的 gcd 技术，不再需要扫描纤维。
+
+**与纤维级判定的一致性**（`thin_rho_criterion.py`，十个代表例）：
+
+```
+Z''     verdict    deg gcd of rho-minors   rho-criterion   agree?
+e1e1    bad        1                        bad             True
+e2e1    bad        1                        bad             True
+e2e4    bad        1                        bad             True
+e3e1    bad        1                        bad             True
+e4e1    bad        1                        bad             True
+e4e3    bad        1                        bad             True
+e4e4    bad        1                        bad             True
+e1e3    feasible   0                        feasible        True
+e1e2    feasible   0                        feasible        True
+e3e2    feasible   0                        feasible        True
+```
+
+7 个坏例子 $\deg g_\rho=1$（恰好一个公共根，与"一致坏"相符），3 个可行例子 $\deg g_\rho=0$。
+
+### 边界
+
+- 有限判据与纤维级判据在**这十个例子**上一致；一般等价性只证了方向 (i)（$\deg g_\rho>0\Rightarrow$ 坏），
+  反方向用的是 Paper V 定理 13 的逆否，前提 $q>d'$ 在本族成立；
+- 仍未做 $a\ge2$ 的检验，也没有把 $\deg g_\rho$ 与 $H,Z'',U$ 的关系写成闭式。
