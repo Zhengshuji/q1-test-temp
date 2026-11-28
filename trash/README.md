@@ -128,3 +128,4 @@ Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论�
 
 现行指针：`workspace/support/project_management/16_paperV_source_of_truth.md`。
 研究日志 761–799 **不在此列**（那是推导过程档案，不是 Paper V 的副本）。
+- lean_failed_2026-11-29/GenericCombination.lean：809 的线性型内核 Lean 尝试；MvPolynomial 系数/求值 API 摩擦未通过，纸面证明见 workspace/q1_false/feasibility_geometry/attempts/809_generic_combination.md
