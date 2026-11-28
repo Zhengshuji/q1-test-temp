@@ -2,6 +2,22 @@
 
 > 上级：[q1_false](../STATUS.md)。**当前活跃**（2026-11-27 起）：attempts 282 个文件（编号至 755）；早期 001–098 为历史；阶段固定见 [754](attempts/754_stage_freeze.md)。
 
+## 2026-11-29 当前边界（q1 相关）
+
+- **806**：旧 $\rho$ 谱判据、幂等充要条件被反例否定；固定 $\lambda$ 的正确判据是商空间最大秩
+  $\max_G\operatorname{rank}P_G=a+\operatorname{rank}(\pi_S P_0)$（纸面 + `QuotientRank.lean` 抽象 Lean）。
+- **807**：Theorem 13 证明审读；补 $k\ge1$ 的隐含步骤，去掉不必要的"本原代表"。
+- **808**：余维 1（$a=d'-1$）在 Theorem 13 下线性化：
+  $U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$；硬度只能来自 $a\le d'-2$。
+- **809/810**：$D_c$ 的非零见证（generic combination）与 $c$-次数界 $\deg_c D_c\le d'$，[已证-纸面]；
+  与 Lean 的 soundness/概率内核合成 Theorem 8/19 的单侧判定链。
+- **q1 外层**：兼容性 $UZ''\subseteq U+T$ 在文献中多为受控不变子空间（通常多项式）；若硬度存在，
+  应来自谱/纤维条件。当前没有 $a\le d'-2$ 的归约或多项式判定。
+- **下一步（二选一，先写骨架再验证）**：
+  1. q1_true：把 $a\le d'-2$ 的二次/行列式条件编码成 $\exists\mathbb R$-hard（变量编码 + 多项式列表 + 量词方向）；
+  2. q1_false：把 808 的线性判据推广到 $a=d'-2$，寻找多项式判定。
+
+
 - 增广族参数化、$\Omega$-抽样、闭包与 $q_0$ 扫描、$Z$-生成。
 - 已撤回：闭包不是精确最小维数；$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$ 被反例推翻。
 - 保留：参数化与抽样脚本，作为压缩链/子空间语言的前身。
