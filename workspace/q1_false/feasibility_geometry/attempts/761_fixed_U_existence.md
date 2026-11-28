@@ -38,6 +38,8 @@ $$LW=H\,W_{\mathrm{top}}+M\,W_{\mathrm{bot}}=HW_{\mathrm{top}}+G'=G .$$
 
 若 $H$ 换成 $SH$（$S$ 可逆），则 $F_U$ 逐行作线性组合、$P$ 左乘 $S$，$\gcd$ 与 $d'$-子式空间不变；故“$U$ 可行”与 $H$ 的选取无关。
 
+> **更正（2026-11-28，778）**：上式对**任意**可逆 $S$ 不成立——$H$ 的前 $r_0$ 行是被钉住的（$H_0=L_0N$），一般 $S$ 会把钉住行与自由行混在一起，$SH$ 就不是同一个问题。正确陈述：只对块三角 $S$（左上为 $I_{r_0}$、右下 $S_{\rm free}$ 可逆）成立。证明三行：$G''=SG'$ 满足 $(G'')_i+(SH)_iZ''=\sum_jS_{ij}\bigl((G')_j+H_jZ''\bigr)\in U$，且 $\lambda(SH)-(SH)Z''-SG'=S(\lambda H-HZ''-G')$，子式全体乘 $\det S\ne0$。见 [778](778_basis_invariance_761.md)。
+
 ## 推论（实例级判据）
 
 实例可行 $\iff$ 存在 $U$（$\dim U=d'$、$U_0\subseteq U$）使 $\mathcal F_U\ne\varnothing$ 且 $\exists G'\in\mathcal F_U$ 使 $\gcd=1$。
