@@ -53,6 +53,17 @@ $$\det H_{I,J}=\operatorname{lc}_\lambda(h)\cdot\operatorname{lc}_\lambda(q_*),\
 
 于是对**任意** $t_0$：$\deg_\lambda h(t_0,\cdot)=\deg_\lambda h=\deg_\lambda g\ge1$，且由 $f_j=hq_j$ 特化得 $h(t_0,\cdot)\mid f_j(t_0,\cdot)$。故 $\gcd_\lambda(f_j(t_0,\cdot))\ne1$。由于 $t_0$ 任意，$\mathcal F_U$ 上处处不可行。$\square$
 
+### 边界情形（逐条写清，避免"定理对空对象成立"）
+
+| 情形 | 处理 |
+|---|---|
+| $\mathcal F_U=\varnothing$ | 判据不适用：此时 $U$ **不可行**（761 的前提就是 $\mathcal F_U\ne\varnothing$）。定理的表述必须先声明此前提 |
+| $N=0$（即 $a=0$，纤维是单点） | 可以：$t$ 只有一点，$g$ 是常数多项式；$\deg g=0$ 即"该点 $\gcd=1$"。($\Leftarrow$) 里 $D$ 是非零常数，特化即本身 ✓ |
+| 某个 $f_j\equiv0$ | 无碍：$\gcd$ 只由非零者决定；($\Rightarrow$) 只用 $f_*$（首项系数非零），$f_j=0$ 给 $q_j=0$ ✓ |
+| $d'=0$ | **排除**：$d'=\operatorname{rank}H=0$ 时没有 $d'$-子式，$g$ 约定为 $1$，判据退化为"恒可行"，与 $(5b)$ 的 $\operatorname{rank}P\equiv0$ 不等价。定理只对 $d'\ge1$ 陈述 |
+
+因此定理的完整表述是：**若 $d'\ge1$ 且 $\mathcal F_U\ne\varnothing$，则 $U$ 可行 $\iff\deg_\lambda g=0$；若 $\mathcal F_U=\varnothing$，则 $U$ 不可行。**
+
 ## 推论
 
 1. **没有"薄可行"**：好集要么是开稠密（$\deg g=0$，由 $\{D\ne0\}$ 给出），要么是空集（$\deg g\ge1$）。旧版设想的"只在 drop locus 上可行"在本设定下**不存在**。
