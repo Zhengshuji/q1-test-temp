@@ -20,7 +20,7 @@
 | **$\rho$ 判据**（充分方向待重审） | 若某 $\lambda_0$ 使 $\rho(\lambda_0)<d'$，802 的证明称 $U$ 坏；但证明把 $G'$ 的行当作落在 $S=T\cap U$ 里，一般纤维还有 $T/S$ 分量，故该方向未证 | 802；806 指出证明缺口 |
 | **谱形式（仅充分，必要性被 806 否定）** | $\rho(\lambda_0)<d'$ $\Rightarrow$ 坏；反之不成立：806 的严格薄层反例中坏、但 $\rho(0)=\rho(1)=d'$ | 802/803 的 $\Leftarrow$；反例 [806](attempts/806_rho_criterion_not_necessary.md)，证书 `thin_rho_gap.py` |
 | **核形式（必要）** | $U$ 坏 $\Rightarrow$ 存在特征值使 $U\cap\ker(\lambda I-Z'')\ne0$；对偶地，与全部特征空间平凡相交 ⟹ 可行 | 803；一般幂等 3×36 点全部吻合 |
-| **幂等情形的充要条件**（$a=1,d'=2$） | $Z''=P$ 幂等时 $U$ 坏 $\iff\operatorname{row}(UP)\subseteq S$ 或 $\operatorname{row}(U(I-P))\subseteq S$，$S=T\cap U$ | 803；108/108 |
+| **幂等情形的充要条件**（$a=1,d'=2$） | **已被 806 反例否定**：$P=\operatorname{diag}(0,0,1,0)$、$U=\operatorname{span}\{e_1,e_2+e_3\}$ 时两个包含都不成立，但 $U$ 坏 | 803 原命题 + 806 反例 |
 | **坐标投影族的整层谓词**（任意 $k$） | $Z''=\operatorname{diag}(1_S)$ 时薄层整层坏 $\iff[2\in S]=[3\in S]$ | 803；$k=4$ 16/16、$k=5$ 32/32 |
 | **$\lambda_0=0$ 的充分条件** | $UZ''\subseteq T\cap U$ 且 $a<d'$ ⟹ 一致坏（$\lambda_0=0$） | 802 |
 | **$a=2$ 的判据验证（强）** | 32 个坐标幂等里有 8 个混合配置（$5\in S$），8×16 = 128 个相容点上谱形式判据 128/128 全中，同时覆盖坏点与可行点 | 803 |

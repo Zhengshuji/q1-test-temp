@@ -402,6 +402,11 @@ general C   compatible 36: bad  0, feasible  0   （无相容点）
 
 ## 幂等 $Z''$：从"必要"到"充要"（本轮，$a=1,d'=2$，已证 + 108/108 验证）
 
+> **2026-11-29 撤回（806）**：本节的"充要条件"**假**。取 $P=\operatorname{diag}(0,0,1,0)$、
+> $U=\operatorname{span}\{e_1,e_2+e_3\}$、$S=\mathbb Ce_1$：$UP=\mathbb Ce_3\not\subseteq S$，
+> $U(I-P)=\operatorname{span}\{e_1,e_2\}\not\subseteq S$，但 $U$ 坏（$P(1)$ 的秩 $1<2$）。
+> 108/108 只覆盖同族数据，不能升级为充要；下面的推导依赖了被 806 否定的 $\rho$ 必要性。
+
 设 $Z''=P$ 幂等（$\operatorname{spec}=\{0,1\}$），$S=T\cap U$，$a=\dim S=1$，$d'=2$。由
 $$\rho(\lambda)=\dim\operatorname{span}\bigl(S,\ U(\lambda I-P)\bigr),\qquad
 \dim U(\lambda I-P)=d'-\dim\bigl(U\cap\ker(\lambda I-P)\bigr),$$

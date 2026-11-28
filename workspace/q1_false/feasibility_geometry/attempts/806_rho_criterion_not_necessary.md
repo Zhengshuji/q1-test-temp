@@ -39,6 +39,21 @@ $H_i(1-Z'')$ 的 $e_2$ 分量，使整行落进 $\mathbb Ce_1$；这个方向不
 正确的对象是 Paper V 的纤维函数域 gcd（对所有 $G'$ 同时取子式 gcd），它在反例中给出 $\lambda-1$，
 与坏性一致；802 的 $g_\rho$ 只用了 $[T\cap U;\lambda H-HZ'']$，是**更弱**的对象。
 
+## 同一个反例也推翻 803 的幂等充要条件
+
+803 声称：$Z''=P$ 幂等时（$a=1,d'=2$），
+
+$$U\ \text{坏}\iff \operatorname{row}(UP)\subseteq S\ \text{或}\ \operatorname{row}(U(I-P))\subseteq S,
+\qquad S=T\cap U.$$
+
+取 806 的实例：$P=\operatorname{diag}(0,0,1,0)$ 幂等，$U=\operatorname{span}\{e_1,e_2+e_3\}$，
+$S=\mathbb Ce_1$。则
+
+$$UP=\mathbb Ce_3\not\subseteq S,\qquad U(I-P)=\operatorname{span}\{e_1,e_2\}\not\subseteq S,$$
+
+按 803 的条件 $U$ 应"不坏"；但 806 已算出 $U$ 坏（$P(1)$ 的秩为 $1<2$）。
+因此**幂等充要条件也被同一反例否定**（ChatGPT 2026-11-29 核对确认）。
+
 ## 正确的替代对象（ChatGPT 建议，待 Lean 化）
 
 $\rho$ 的问题是把每行的可选取值压成了和空间。正确的对象应保留**逐行仿射选择**：
