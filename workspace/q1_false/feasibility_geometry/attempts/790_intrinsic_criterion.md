@@ -46,7 +46,7 @@ $n=4$、$k=2$、$q=2$、$p=1$，随机 $(A,C,L)$；对每个实例取 $Z'_0=(N^{
 
 ## 相关文件
 
-- [14_paper_V_skeleton.md](../../../support/project_management/14_paper_V_skeleton.md)（缺口 §二.1 已由本文闭合）、[773](773_generic_gcd_dichotomy.md)、[761](761_fixed_U_existence.md)
+- [16_paperV_source_of_truth.md](../../../support/project_management/16_paperV_source_of_truth.md)（缺口 §二.1 已由本文闭合）、[773](773_generic_gcd_dichotomy.md)、[761](761_fixed_U_existence.md)
 
 ## 状态
 

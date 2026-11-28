@@ -32,7 +32,7 @@ $$\boxed{\text{FIND 的"代数性"只在有限层出现；正维层可以要求�
 
 ## 相关文件
 
-- [791](791_find_height_bound.md)、[788](788_outer_open_set.md)、[774](774_outer_t_stratification.md)、[350](../../c_stratification/attempts/350_admissible_v_are_eigenvectors.md)、[14 号骨架](../../../support/project_management/14_paper_V_skeleton.md)
+- [791](791_find_height_bound.md)、[788](788_outer_open_set.md)、[774](774_outer_t_stratification.md)、[350](../../c_stratification/attempts/350_admissible_v_are_eigenvectors.md)、[16 号指针](../../../support/project_management/16_paperV_source_of_truth.md)
 
 ## 状态
 

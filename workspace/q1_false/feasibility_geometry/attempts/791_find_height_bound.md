@@ -41,7 +41,7 @@ $$\boxed{\text{给定有理 }U\text{，}\mathrm{FIND}\text{ 的输出位长是�
 
 ## 相关文件
 
-- [773](773_generic_gcd_dichotomy.md)（推论 6）、[761](761_fixed_U_existence.md)、[14 号骨架](../../../support/project_management/14_paper_V_skeleton.md)（缺口 §二.3）
+- [773](773_generic_gcd_dichotomy.md)（推论 6）、[761](761_fixed_U_existence.md)、[16 号指针](../../../support/project_management/16_paperV_source_of_truth.md)（缺口 §二.3）
 
 ## 状态
 

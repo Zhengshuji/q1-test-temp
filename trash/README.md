@@ -113,5 +113,18 @@ Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论�
 `paper_I_dec.tex.2026{1122_162401,1122_164658,1122_165716,1122_175019}.bak` —— Paper I 四轮修订前的自动备份。
 **2026-11-26 删除**（按用户要求：Paper I 只维护在 q1-functional-observer，本仓库不留任何副本）；git 历史仍可回溯。
 
-- harness_artifacts_2026-11-27/���ⲿ�������ɵ� .agent/PROGRESS.md������Ŀ���ݣ�2026-11-27 ���룩
-| 2026-11-28 | `fibre_stray_20261128.py` | 仓库根目录 | 一次误在仓库根运行/复制产生的 `fibre.py` 副本（正本在 artifact 仓库 `verification/fibre.py`）；根目录只允许 5 个 md，故移出 |
+- harness_artifacts_2026-11-27/：外部工具生成的 .agent/PROGRESS.md（非项目内容，2026-11-27 移入）| 2026-11-28 | `fibre_stray_20261128.py` | 仓库根目录 | 一次误在仓库根运行/复制产生的 `fibre.py` 副本（正本在 artifact 仓库 `verification/fibre.py`）；根目录只允许 5 个 md，故移出 |
+
+## paperV_superseded_20261128（Paper V 的本地副本，已由 artifact 仓库接管）
+
+按用户 2026-11-28 的要求：「？？？」中与 Paper V 相关的内容全部清理，以 Paper V 本身
+（artifact 仓库 `q1-functional-observer`）为唯一可靠来源。三份描述 Paper V 的本地文档移入此处：
+
+| 文件 | 原位置 | 内容 | 移动理由 |
+|---|---|---|---|
+| `14_paper_V_skeleton.md` | `workspace/support/project_management/` | Paper V 骨架：结果清单与缺口 | 缺口已闭合，正文与状态改由 `paper/paper_V_fibre.tex` 与 `docs/PAPER_V_GUIDE.md` 承担 |
+| `15_stage_freeze_paperV.md` | 同上 | 阶段冻结：框架、定理清单、Lean 计划 | 其中的计数（8 页、28 条声明）已过时（现为 9 页、40 条） |
+| `800_paperV_audit_ledger.md` | `workspace/q1_false/feasibility_geometry/attempts/` | 多轮审读台账（累计约 71 项） | 审读结论已并入 artifact 仓库的论文与 guide |
+
+现行指针：`workspace/support/project_management/16_paperV_source_of_truth.md`。
+研究日志 761–799 **不在此列**（那是推导过程档案，不是 Paper V 的副本）。
