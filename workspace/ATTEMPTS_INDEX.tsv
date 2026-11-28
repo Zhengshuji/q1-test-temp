@@ -785,3 +785,4 @@ num	file	title	direction	subdirection	strategy
 778	778_basis_invariance_761.md	内层剩余项：761 的基不变性只对块三角 S 成立（更正）	q1_false	feasibility_geometry	prove
 779	779_g1_refuted.md	G1 被推翻：t=2,a=1 的可行实例（含可实现 A,C,L）；P=(λX−B)V	q1_false	feasibility_geometry	prove
 780	780_grassmann_all_feasible.md	779 实例在 Gr(2,3) 上处处可行；提出 G2（a≥1 且 q>d' ⇒ 可行）	q1_false	feasibility_geometry	experiment
+781	781_chatgpt_audit_g2.md	ChatGPT 独立复核：G1 反例确认、G2 朴素形式否掉；零列机制在 a≥1 时不可实现	q1_false	feasibility_geometry	audit
