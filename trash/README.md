@@ -114,3 +114,4 @@ Lean 副本收敛为两棵（均在 WSL）：\~/WorkSpace/lean4/Q1Paper\（论�
 **2026-11-26 删除**（按用户要求：Paper I 只维护在 q1-functional-observer，本仓库不留任何副本）；git 历史仍可回溯。
 
 - harness_artifacts_2026-11-27/���ⲿ�������ɵ� .agent/PROGRESS.md������Ŀ���ݣ�2026-11-27 ���룩
+| 2026-11-28 | `fibre_stray_20261128.py` | 仓库根目录 | 一次误在仓库根运行/复制产生的 `fibre.py` 副本（正本在 artifact 仓库 `verification/fibre.py`）；根目录只允许 5 个 md，故移出 |

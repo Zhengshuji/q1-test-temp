@@ -804,3 +804,4 @@ num	file	title	direction	subdirection	strategy
 797	797_open_region_experiment_lessons.md	开放区实验：三个实现错误 + 校准过的 fibre_lib + 60 个图卡点全空（初步）	q1_false	feasibility_geometry	experiment
 798	798_open_region_scan.md	开放区扫描：678 个候选 0 可行、5 个相容且全坏（固定谱因子）；猜想 (O)	q1_false	feasibility_geometry	experiment
 799	799_O_refuted.md	猜想 (O) 被推翻：开放区可有可行实例（ChatGPT 反例，q>d'，已复核）	q1_false	feasibility_geometry	prove
+800	800_paperV_audit_ledger.md	Paper V 第二轮审读台账（25 项，13 已修 12 待修）	q1_false	feasibility_geometry	audit
