@@ -28,6 +28,7 @@
 | **交数形式判据（任意 $a$）** | $U$ 坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$：$\dim S+[d'-\dim(U\cap K_\lambda)]-\dim(S\cap U(\lambda I-Z''))<d'$，$K_\lambda=\ker(\lambda I-Z'')$（谱形式 + 维数记账） | 803；$a=2,d'=3$ 两幂等 48/48 |
 | **全局闭性：否**（反例） | 坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**：$a=1$ 层整层坏，极限点 $U=T$（$a=2$）可行（显式 $G'$，gcd 次数 $0$） | 804；`thin_boundary_limit.py` |
 | **$C_a$ 可约，分支数无常数界** | $T=0,a=0,Z''=\operatorname{diag}(1,\dots,k)$ 时 $C_a$ 恰是 $\binom{k}{d'}$ 个坐标子空间，薄层条件成立 | 805；线性代数内核 Lean：`DiagonalComponents.lean` |
+| **商空间最大秩判据（[已证-纸面]）** | $\max_{G\in G_0+S^q}\operatorname{rank}P_G(\lambda)=a+\operatorname{rank}(\pi_S P_0(\lambda))$，故固定 $\lambda$ 整纤维坏 $\iff\operatorname{rank}(\pi_S P_0(\lambda))<d'-a$；只用线性代数 | 806；Lean 待做 |
 
 其中 $\rho(\lambda)=\dim\operatorname{span}\bigl(S,\{\lambda H_i-H_iZ''\}\bigr)$，$S=T\cap U$。
 

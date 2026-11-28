@@ -72,6 +72,41 @@ $r_U(1)=1<2$ 而 $\rho(1)=2$。**注意**：这一步依赖固定谱因子定理
 所以目前只能作为修复路线，不能作为已验证判据；在 Lean 化之前，固定 $U$ 的可靠判据仍是
 Paper V 的纤维函数域 gcd（`CriterionNecessity.lean`）。
 
+## 商空间最大秩定理（[已证-纸面]，待 Lean）
+
+把 ChatGPT 的 $r_U$ 写成可证明的形式。设 $q>d'$，$S=U\cap T$，$a=\dim S$，
+纤维 $\mathcal F=G_0+S^q$（逐行 coset；非空时成立）。对固定 $\lambda$，令
+$P_G(\lambda)=\lambda H-HZ''-G$，$\pi_S:V\to V/S$，$P_0=P_{G_0}(\lambda)$。
+
+> **定理.** $\displaystyle \max_{G\in\mathcal F}\operatorname{rank}P_G(\lambda)
+> = a+\operatorname{rank}\bigl(\pi_S P_0(\lambda)\bigr)$，且最大值可达到。
+> 因此 $\forall G\in\mathcal F,\ \operatorname{rank}P_G(\lambda)<d'
+> \iff \operatorname{rank}\bigl(\pi_S P_0(\lambda)\bigr)<d'-a$。
+
+**证明.** 记 $r=\operatorname{rank}(\pi_S P_0)$。
+
+*上界*：$P_G\equiv P_0\pmod S$（逐行差在 $S$ 中），故 $\operatorname{rank}P_G
+\le \dim S+\operatorname{rank}(\pi_S P_G)=a+r$。
+
+*下界*：取 $P_0$ 的 $r$ 行使其像在 $V/S$ 中独立；把它们排成 $r\times q$ 的系数矩阵 $M$
+（作用在行组合上），$\ker M\subseteq\mathbb C^q$ 的维数是 $q-r$。因 $r\le d'-a$ 且 $q>d'$，
+$$\dim\ker M=q-r\ge q-(d'-a)=(q-d')+a>a .$$
+取 $a$ 个线性无关的 $c^1,\dots,c^a\in\ker M$。对 $c\in\ker M$，组合
+$\sum_i c_iP_{0,i}$ 落在 $S$ 中（模 $S$ 为零），记其 $S$-分量为 $L(c)$。
+选择 $\sigma_i\in S$ 使 $a\times a$ 矩阵 $\bigl(\sum_i c^j_i\sigma_i\bigr)_{j}$ 可逆：
+这是 $S^q\to S^a$ 的满射（系数矩阵 $C=(c^j_i)$ 行满秩 $a$，逐 $S$ 坐标解线性方程即可）。
+令 $G=G_0+\sigma$，则 $P_G$ 的行空间投影到 $V/S$ 的维数是 $r$，其核经 $L_\sigma$ 映满 $S$
+（维数 $a$），故 $\operatorname{rank}P_G=r+a$。$\square$
+
+**推论（固定 $\lambda$ 的整纤维坏性）**：
+$$\forall G\in\mathcal F,\ \operatorname{rank}P_G(\lambda)<d'
+\iff \operatorname{rank}\bigl(\pi_S P_0(\lambda)\bigr)<d'-a .$$
+这一步只用有限维线性代数，不依赖 Theorem 13；再加上 Paper V 的固定谱因子定理，才得到
+$U$ 坏 $\iff\exists\lambda\in\operatorname{spec}(Z''):\operatorname{rank}(\pi_S P_0(\lambda))<d'-a$。
+
+> **待办**：把上述定理 Lean 化（商空间、核维数、线性方程组满射；预计是纯线性代数，
+> 不涉及代数几何）。在 Lean 之前，它只算 [已证-纸面]，不能当已验证判据。
+
 ## 结论
 
 - **坏 $\Rightarrow\exists\lambda:\rho<d'$**：**假**（本反例），这是本文确认的部分。
