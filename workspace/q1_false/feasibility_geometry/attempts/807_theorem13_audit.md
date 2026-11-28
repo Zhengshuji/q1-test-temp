@@ -35,6 +35,12 @@
 
 ## 仍需独立复核 / 无法 Lean 化的部分
 
+> **Lean 进展（2026-11-29）**：`Q1Paper/PaperV/IncidenceFiberDim.lean` 的
+> `finrank_ker_rowEval` 已机器验证"$w\ne0$ 时 $q\times a$ 矩阵满足 $Yw=0$ 的空间维数为
+> $q(a-1)$"，即入射纤维维数 $qa-q$ 的线性代数内核；`finite_closed_cover_irreducible`
+> 不需要新证——Mathlib 的 `isIrreducible_iff_sUnion_isClosed` 已是这个引理。
+> 剩余不可 Lean 的只有 constructible 像的闭包维数与 $\mathbb C^{qa}$ 的 Zariski 不可约性。
+
 - **constructible 像的闭包维数不超过源**：标准但 Mathlib 无现成的簇/构造集维数理论。
 - **$\mathbb C^{qa}$ 的不可约性**（Zariski 拓扑）：Mathlib 有拓扑不可约性，但要把
   $\mathbb C^{qa}$ 的 Zariski 拓扑实例化，成本高。
