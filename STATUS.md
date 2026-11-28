@@ -16,7 +16,8 @@
 > Paper I/II 的旧版、合并稿与拆分/Lean 计划已归档到 [archive/paper_drafts/](archive/paper_drafts/)。
 
 
-> **2026-11-28 薄层阶段（801–803）**：薄层（$d'+t-k<a<d'$）已有结构性判据——$\rho$ 判据与**谱形式**（坏 $\iff$ 存在 $Z''$ 的特征值使 $\rho<d'$，已 Lean 化）、**核形式**（与特征空间平凡相交 ⟹ 可行）；整层坏与整层可行都有实例；难点集中在 THIN-FEAS 的复杂度。小结见 [workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md](workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md)。
+> **2026-11-28 薄层阶段（801–804）**：薄层（$d'+t-k<a<d'$）已有结构性判据——$\rho$ 判据与**谱形式**（坏 $\iff$ 存在 $Z''$ 的特征值使 $\rho<d'$，已 Lean 化）、**核形式**（与特征空间平凡相交 ⟹ 可行）、**交数形式**（任意 $a$，803，$a=2$ 上 48/48）；整层坏与整层可行都有实例；难点集中在 THIN-FEAS 的复杂度。
+> **804（反例）**：坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**——$a=1$ 层整层坏、极限点 $U=T$ 可行；逐层闭成立（Paper V Cor. 12），全局闭为否。788 的全局断言已按 [proof/refuted R24](proof/refuted/README.md) 撤回。小结见 [workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md](workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md)。
 ---
 
 ## 0. 一句话

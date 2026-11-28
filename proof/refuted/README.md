@@ -1,4 +1,4 @@
-﻿# 被推翻的命题（反例库）
+# 被推翻的命题（反例库）
 
 > **对应 docs 条目**：—（见 [docs/02](../../docs/02_theorems_proven.md) §0.1 归并表）
 
@@ -283,3 +283,39 @@ $\Delta=c(\lambda^2-\lambda-1)$ 恒有复根 ⇒ 该实例**没有可行 $L$**�
 **证书**：[tools/verification/c239_missing_L0A.py](../../tools/verification/c239_missing_L0A.py)（精确有理；$(1,0,1,0,0)$ 满足 $(5a)$ 但 $(5b)$ 失败；$(0,0,1,1,0)$ 等不满足完整 $(5a)$）。
 **崩点**：漏行 $L_0A$；reduced determinant 只测 $lA\in\operatorname{row}M_0$。
 **历史**：[attempts/234](../../workspace/q1_true/multiplication_gate/attempts/234_explicit_gate.md)、[attempts/239](../../workspace/q1_true/multiplication_gate/attempts/239_72_missing_L0A.md)。
+
+---
+
+## R24 · "坏集在整条 Grassmannian 上闭"（**错误**）
+
+**陈述（被撤回）**：attempt 788 以 [已证-纸面] 声称
+$\{U\in\mathrm{Gr}(d',k):U\text{ 坏}\}$ 是闭集，于是可行集相对开、非空即在分支里稠密。
+Paper V 的 §VI(E) 当时把"整条 Grassmannian 上闭"列为开放。
+
+**反例**（attempt 804，[精确验证]）：$k=4$、$d'=2$、$q=3$、
+$T=\operatorname{span}\{e_1,e_2\}$、$Z''=e_1e_1^{\mathsf T}$。
+在 $a=1$ 的图卡 $U_\epsilon=\operatorname{span}\{e_1,\,e_2+\epsilon e_3\}$（$\epsilon\ne0$）上，
+每个相容点都坏：$HZ''$ 的行与纤维方向都落在 $T\cap U_\epsilon=\mathbb Ce_1$，
+故在 $\lambda=0$ 处 $-(HZ''+G')$ 的秩 $\le1<d'$，对纤维中每个 $G'$ 都成立。
+令 $\epsilon\to0$ 得 $U^\ast=T$（$a=2$）：相容，且
+
+$$G'=\begin{pmatrix}0&0&0&0\\0&0&0&0\\2&1&0&0\end{pmatrix}$$
+
+使 $\lambda H-HZ''-G'$ 的 $18$ 个 $2$ 阶子式的 gcd 次数为 $0$，故 $U^\ast$ **可行**。
+于是坏点列收敛到可行点：
+
+$$\mathcal B\ \text{在}\ \mathrm{Gr}(d',k)\ \text{上不闭},\qquad \overline{\mathcal B}\supsetneq\mathcal B .$$
+
+**证书**：[thin_boundary_limit.py](../../workspace/q1_false/feasibility_geometry/thin_boundary_limit.py)
+（$U^\ast$ 的显式见证，重跑输出 `best gcd degree at U=T: 0`）；
+$a=1$ 整层坏的精确计算见 [802](../../workspace/q1_false/feasibility_geometry/attempts/802_thin_two_extremes.md)。
+
+**崩点**：788 把"坏 $\iff\gcd\ne1$"当成闭条件，用"固定次数上界 $\Rightarrow$ Bézout 满秩 $\Rightarrow$ 开"；
+但 gcd 的 $\lambda$-次数会随 $U$ 跌落，固定尺寸的 Sylvester/Bézout 判据在跌落点失效
+（同一机制见 [12_next_stage_plan](../../workspace/support/project_management/12_next_stage_plan.md) §2 的 $f_1,f_2$ 例）。
+
+**仍成立**：固定 $a=\dim(U\cap T)$ 层内的闭性（Paper V Cor. 12、attempt 803）；
+"逐层闭"不蕴含"全局闭"。
+
+**历史**：attempt 788（[archive/paperV_attempts_20261128/788_outer_open_set.md](../../archive/paperV_attempts_20261128/788_outer_open_set.md)）、
+attempt 804（[804_bad_not_closed.md](../../workspace/q1_false/feasibility_geometry/attempts/804_bad_not_closed.md)）。
