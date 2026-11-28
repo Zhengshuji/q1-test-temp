@@ -1,0 +1,2957 @@
+Functional observability and target state estimation in large-scale networks
+Arthur N. Montanari, 1, 2, 3,∗ Chao Duan, 1,† Luis A. Aguirre, 4 and Adilson E. Motter 1, 5,‡
+1Department of Physics and Astronomy, Northwestern University, Evanston, IL 60208, USA
+2Graduate Program in Electrical Engineering, Federal University of Minas Gerais, Belo Horizonte, MG 31270-901, Brazil
+3Luxembourg Centre for Systems Biomedicine, University of Luxembourg, Belvaux L-4367, Luxembourg
+4Departament of Electronic Engineering, Federal University of Minas Gerais, Belo Horizonte, MG 31270-901, Brazil
+5Northwestern Institute on Complex Systems, Northwestern University, Evanston, IL 60208, USA
+The quantitative understanding and precise control of complex dynamical systems can only
+be achieved by observing their internal states via measurement and/or estimation. In large-scale
+dynamical networks, it is often diﬃcult or physically impossible to have enough sensor nodes to
+make the system fully observable. Even if the system is in principle observable, high-dimensionality
+poses fundamental limits on the computational tractability and performance of a full-state
+observer. To overcome the curse of dimensionality, we instead require the system to be functionally
+observable, meaning that a targeted subset of state variables can be reconstructed from the available
+measurements. Here, we develop a graph-based theory of functional observability, which leads
+to highly scalable algorithms to i) determine the minimal set of required sensors and ii) design
+the corresponding state observer of minimum order. Compared to the full-state observer, the
+proposed functional observer achieves the same estimation quality with substantially less sensing
+and computational resources, making it suitable for large-scale networks. We apply the proposed
+methods to the detection of cyber-attacks in power grids from limited phase measurement data and
+the inference of the prevalence rate of infection during an epidemic under limited testing conditions.
+The applications demonstrate that the functional observer can signiﬁcantly scale up our ability to
+explore otherwise inaccessible dynamical processes on complex networks.
+DOI: 10.1073/pnas.2113750119
+Large-scale complex systems, including power grids,
+neuronal networks, and food webs, are often represented
+as sets of interconnected dynamical systems and referred
+to as dynamical networks. Understanding the properties
+and control principles of dynamical networks allows the
+development of intervention strategies that can shape the
+behavior of these systems to achieve the desired func-
+tionality. As formalized by Wiener [1], the fundamen-
+tal mechanism enabling precise control of a dynamical
+system is feedback, which involves sensors, signals, and
+actuators in a closed loop. A sensor provides immedi-
+ate measurements of a particular variable of the system.
+As the dynamical network grows large, it becomes pro-
+hibitive to implement a sensor for each state variable, be
+it due to cost or physical constraints. For instance, our
+ability to measure each of the tens of billions of neurons
+present in a human brain is physically limited. Like-
+wise, infrastructure and operation costs may impede the
+placing of sensors in every node of a large technological
+system. Therefore, the indirect estimation of the un-
+measured states is essential for the control of large-scale
+dynamical networks.
+The property of a dynamical system that enables the
+reconstruction of the entire system state from its control
+inputs and sensor measurements is called observability
+[2]. In particular, observability constitutes the necessary
+∗ arthur.montanari@uni.lu
+† chao.duan@northwestern.edu
+‡ motter@northwestern.edu
+and suﬃcient condition that guarantees theexistence and
+enables the design of full-state estimators—such as Lu-
+enberger observers [3] and Kalman ﬁlters [4]. Despite the
+success of state observers in uncountable engineering ap-
+plications, high-dimensionality is still an obstacle to the
+direct use of these methods in large-scale dynamical net-
+works [5–7]. This calls for diﬀerent approaches and novel
+techniques [8–14] to overcome the lack of scalability of
+existing methods. Based on a graph-theoretic approach
+to controllability [15], Liu et al. [9] presented an eﬃ-
+cient method that, by duality, can be used to determine
+a minimum set of sensor nodes required to guarantee the
+observability of complex networks. However, even if a
+minimum set of sensors is used, the state observer will
+have the same dimension as the entire network, making
+its design and implementation computationally expen-
+sive in large-scale systems. Moreover, a minimum set
+of sensor nodes does not guarantee good quality for the
+full-state reconstruction in higher-order systems [16–20].
+For many real-world problems, estimating the entire
+state vector of a high-dimensional system is not necessary
+or even desirable [6]. It is often suﬃcient to focus on a
+particular subset of nodes of interest. For instance, in de-
+centralized control strategies applied to network systems,
+each controller only requires feedback signals from a frac-
+tion of nodes in the neighborhood determined by the cor-
+responding controlled area [21, 22]. This is also true for
+the detection and monitoring of unforeseen failures and
+cyber-attacks, which ﬁnds several applications in supply
+networks [23], power grids [24, 25], and autonomous ve-
+hicle coordination [26]. Similarly, in biomedical applica-
+arXiv:2201.07256v1  [eess.SY]  18 Jan 2022
+2
+tions, estimation (diagnosis) and control (intervention)
+often require monitoring a reduced set of variables in
+the respective networks [27, 28]. Examples include reg-
+ulatory network states associated with cancer [10] and
+brain network states associated with Parkinson’s disease
+[29] and epilepsy [30].
+These practical problems motivate the concept of func-
+tional observability [31, 32], which characterizes the exis-
+tence of a functional observer capable of reconstructing
+a targeted subset of state variables from a limited num-
+ber of sensors—even when the network is not completely
+observable. Functional observability can be related to
+the concept of target controllability [33–37], which estab-
+lishes the conditions for the existence of a controller ca-
+pable of steering a targeted subset of state variables and
+has been applied to problems of drug target identiﬁca-
+tion [38]. However, despite the duality between (com-
+plete) controllability and observability [2], such duality
+does not hold between target controllability and func-
+tional observability. This is the case because, as we show,
+the state estimation of a subset of variables requires a
+stronger condition than the dual condition to the con-
+trol of a subset of variables. Even though the design of
+functional observers is a problem that dates back to the
+1970s [39–41], previous studies on functional observabil-
+ity [31, 32, 42] were based on numerical rank-based condi-
+tions, without explicitly taking advantage of the network
+topology, and thus do not lead to scalable algorithms ap-
+plicable to large-scale networks.
+In this paper, we develop a graph-theoretic character-
+ization of functional observability and the associated al-
+gorithms for sensor placement and observer design, mak-
+ing it possible to accurately estimate the target states
+of a large-scale dynamical network using minimal sens-
+ing and computational resources. The contributions of
+this work are threefold. First, we propose the new con-
+cept of structural functional observability , which can be
+seen as a generalization of Lin’s structural observabil-
+ity [15]. This allows us to rigorously establish graph-
+theoretic conditions for functional observability equiva-
+lent to the original rank-based conditions [32]. Second,
+based on the proposed theory, two highly scalable al-
+gorithms are developed to solve the sensor placement
+and observer design problems. The ﬁrst algorithm de-
+termines a minimal set of sensors placed on a dynam-
+ical network to ensure functional observability with re-
+spect to a given set of target nodes. After the sen-
+sor placement is decided, the second algorithm designs
+a minimum-order functional observer whose output con-
+verges asymptotically to the target states, achieving ac-
+curate estimation. Third, we demonstrate the advantages
+of the proposed methods with two concrete applications:
+the cyber-security of power grids and the monitoring of
+epidemic spreading. In power grids, we show that the
+proposed functional observers can be implemented as ac-
+tive detectors of cyber-attacks, eﬀectively providing state
+estimates that allow for cross-validation among diﬀer-
+ent information sources and the detection of fake mea-
+surement data in real-time. In epidemics such as the
+COVID-19 pandemic, we demonstrate that the proposed
+functional observer can infer the fraction of infected pop-
+ulation in areas where testing is limited from the data
+collected in areas with suﬃcient testing—moreover, our
+algorithms can also guide the optimal allocation of lim-
+ited testing resources.
+RESUL TS
+Complete and functional observability of dynam-
+ical systems. A general linear dynamical system can be
+written as
+{
+˙x =Ax +Bu,
+y =Cx, (1)
+wherex∈ Rn is the vector of state variables, u∈ Rp ac-
+counts for the control inputs or environmental inﬂuences,
+andy∈ Rq represents the direct measurement from avail-
+able sensors in the system. Matrix A, which is referred to
+as the system matrix , encompasses the nodal dynamics
+and network interactions—and can thus correspond to
+an adjacency matrix, a Laplacian matrix or, more gen-
+erally, a Jacobian matrix of the system. The system is
+completely observable if it is possible to reconstruct the
+entire state trajectory x(t) from the input vector u(t)
+and measurement vector y(t). Complete observability is
+guaranteed when the nq×n observability matrix
+O =
+[
+C T (CA)T (CA 2)T ... (CAn−1)T]T (2)
+has full rank [43], i.e., rank( O) = n. Under this rank
+condition, there exist straightforward methods to design
+a full-state observer. Such observer is an auxiliary dy-
+namical system whose states converge asymptotically to
+those of the original system (1) when taking y and u
+as inputs, providing an estimation of the state vector x.
+Since the direct measurementy already containsq linear
+combinations of state x, only (n−q) state variables are
+required to be reconstructed, which can be accomplished
+by a reduced-order state observer, which we refer to as
+the Luenberger observer [3] (see Methods for details).
+In practice, it is often unnecessary to estimate the en-
+tire state vector x. Instead, only a lower-dimensional
+function z = Fx ∈ Rr is of interest, where r can be
+much smaller than n. Given the desirable F , functional
+observability characterizes the system property that en-
+ables the reconstruction of z from u and y [31]. The
+system is functionally observable if and only if [32, 44]
+rank
+[
+O
+F
+]
+= rank (O), (3)
+that is, if and only if the row space row(F ) is a subspace
+of the observable space row( O). Clearly, complete ob-
+servability is a special case of functional observability for
+3
+F =I. However, condition (3) only guarantees the theo-
+retical existence of a functional observer [32]. It does not
+readily lead to an algorithm to design a functional ob-
+server [31, 44], for which two additional conditions must
+be satisﬁed [40]:
+rank
+
+
+C
+CA
+F0
+F0A
+
+ = rank
+
+
+C
+CA
+F0
+
+, (4)
+rank
+
+
+λF0−F0A
+CA
+C
+
+ = rank
+
+
+CA
+C
+F0
+
+, (5)
+where F0∈ Rr0×n and condition (5) must hold for every
+eigenvalueλ ofA. If a triple (A,C,F ) satisﬁes condition
+(3), then there exists some matrix F0 whose row space
+contains that of F (i.e., row(F0)⊇ row(F )) that satisﬁes
+conditions (4)–(5) for the triple ( A,C,F 0) [31]. A func-
+tional observer of order r0≥ r can be designed system-
+atically once such a matrix F0 is determined (Methods).
+Finding a matrix F0 with the minimum number of rows
+r0 satisfying these conditions is then a crucial problem
+since the functional observer order is directly related to
+the computational costs of its design and real-time sim-
+ulation (as demonstrated below).
+Structural functional observability. The rank-based
+conditions (3)–(5) are not numerically stable and compu-
+tationally eﬃcient for the design of functional observers
+for large-scale systems. Here, we adopt a graph-theoretic
+approach that explicitly leverages the network structure
+of the dynamical system. The system matrix A can
+be structurally represented as a corresponding inference
+graphG(A) whose nodes are the internal state variables
+X ={x1,...,x n}. The links inG(A) capture the interac-
+tion pattern among state variables: there is a link from
+xj toxi on the graphG(A) if Aij is non-zero. A node xj
+on graphG(A) is a sensor node if Cij⁄= 0 for somei, and
+a node xk is a target node if Fik⁄= 0 for somei. The sets
+of all sensor and target nodes are denoted S andT , re-
+spectively. We assume that each sensor or target is only
+related to one internal state variable, meaning that each
+row ofC orF has only one non-zero entry. Throughout,
+the terms nodes and links are used exclusively in connec-
+tion with inference graphs, and are not to be confused
+with the vertices and edges which are the corresponding
+terms used for the network systems. Fig. 1 A illustrates
+the representation of the inference graph G(A) and the
+set of nodes estimated by a minimum-order functional
+observer for the indicated sensor and target nodes in a
+10-dimensional system.
+A system given by the triple ( A,C,F ) is said to be
+structurally functionally observable if there exists a func-
+tionally observable triple (˜A, ˜C, ˜F ) which shares thesame
+structure as (A,C,F ). We deﬁne that triples ( A,C,F )
+and ( ˜A, ˜C, ˜F ) have the same structure if, according to
+the representation described above, they share the same
+inference graph G(A), sensor set S, and target set T .
+Thus, structural functional observability is purely de-
+termined by the state interaction structure encoded by
+graphG(A), the sensor node set S, and the target node
+setT —which are all independent of the speciﬁc numer-
+ical entries of ( A,C,F ). In fact, if a triple ( A,C,F ) is
+structurally functionally observable, a system that shares
+the same structure as (A,C,F ) is functionally observable
+with probability 1.
+This structural approach allows us to establish a
+graph-theoretic characterization of functional observabil-
+ity:
+A system (A,C,F ) is structurally functionally ob-
+servable if and only if: 1) there exists a direct path
+from every target node to some sensor node, and 2)
+no target node is an element of a minimal subset of
+nodes with a dilation.
+A rigorous proof of this theorem is given in Section II of
+the Supporting Information. This result can be seen as
+a signiﬁcant generalization of Lin’s theory of structural
+controllability and, by duality, of structural observability
+[15]. Note that when F = I (or, equivalently,T =X )
+our deﬁnition of structural functional observability re-
+duces to Lin’s structural observability. The latter states
+that a pair (A,C ) is structurally observable if and only
+if: 1’) there exists a direct path from every state node to
+some sensor node, and 2’) the corresponding graph has
+no dilations. For more background on structural observ-
+ability, see Section I of the Supporting Information. We
+further illustrate this characterization in Fig. 1 A, where
+the inference graph has no dilations due to the presence of
+self-links and thus satisﬁes conditions 2 and 2’ for struc-
+tural functional and complete observability, respectively.
+However, because node x9 does not have a direct path
+to a sensor node, condition 1’ for structural observability
+is not satisﬁed for the pair ( A,C ). Nevertheless, condi-
+tion 1 is satisﬁed for structural functional observability
+of the triple (A,C,F ) since one can identify a path from
+the target node x10 to a sensor node ( x5 or x8), hence
+rendering (A,C,F ) structurally functionally observable.
+The above result lays a foundation for the functional
+observer design in large-scale dynamical networks. To
+enable the algorithm development, we further investigate
+two main design problems:
+1. How to select the minimum set of sensor nodes S
+such that a triple (A,C,F ) is structurally function-
+ally observable?
+2. Given a structurally functionally observable triple
+(A,C,F ), how to determine the minimum-order
+matrix F0 such that (4)–(5) are satisﬁed for
+(A,C,F 0)? (In other words, what is the minimum
+set of “auxiliary” state nodes that must be esti-
+mated along with the target nodes so that the sys-
+tematic functional observer design is possible?)
+The examples in Fig. 1 B–D illustrate that both ques-
+tions are intertwined and inherently related to the struc-
+ture ofG(A).
+4
+12
+3
+7
+8
+10
+4
+5
+6
+9
+12
+3
+7
+8
+10
+4
+5
+6
+9
+12
+3
+7
+8
+10
+4
+5
+6
+9
+12
+3
+7
+8
+10
+4
+5
+6
+9
+A
+B C D
+𝐹
+0 ★ 0 0 0 0 0 0 0 0
+𝐶= 0 0 0 0 ★ 0 0 0 0 00 0 0 0 0 0 0 ★ 0 0
+𝐹= 0 0 0 0 0 0 0 0 0 ★
+𝐹0 =
+FIG. 1. Structural functional observability of dynamical systems. ( A) System matrix A and corresponding inference graph
+G(A). The set of state variables X ={x1,...,x 10} is represented by nodes on the graph, where the set of sensor nodes
+S ={x5,x 8} (deﬁned by C) is marked in blue and the set of target nodes T ={x10} (deﬁned by F ) is marked in red. In this
+example, the system is unobservable (rank(O) = 9<n ), but it is functionally observable (rank[OT F T]T = rank(O)), enabling
+the design of a functional observer. We show the minimum-order matrix F0 such that (A,C,F 0) satisﬁes conditions (4)–(5).
+Non-zero elements in F0 determine the minimum set of “auxiliary” nodes (highlighted in orange) whose states also have to be
+estimated by a functional observer in order to estimate the state of the target node. The number of rows of F0 is the order
+of the functional observer: r0 = 2. ( B) Example of a system that is observable and hence functionally observable. Since the
+system is completely observable, a Luenberger observer can be designed. However, while such Luenberger observer has order
+n−q = 8 because it estimates the state of every unmeasured node, a functional observer can estimate the target node x10 with
+the much smaller order r0 = 2. ( C ) Minimum sensor set for functional observability. For the same graph and target set as in
+B, the sensor node x5 is a minimum sensor set required for the functional observability of x10. However, the absence of sensor
+node x8 increases the functional observer order to r0 = 7. ( D) Functional observability in a strongly connected graph. Due to
+the stronger connectivity, the functional observer order increases to r0 = 5 (compared to B), while remaining smaller than the
+Luenberger observer order n−q = 8. Diﬀerences between graphs are indicated by the pink links.
+In the following sections, we assume that no target
+node is an element of a minimal subset of nodes with a
+dilation. A suﬃcient condition for this latter assumption
+is that every target node has a self-link. The importance
+of including self-links in dynamical networks models, es-
+pecially for state control and estimation applications, has
+been thoroughly discussed in the literature [7, 45, 46]. In-
+deed, dilations are not found in a broad range of dynam-
+ical networks, including diﬀusively coupled systems. Our
+assumptions can be satisﬁed for applications in networks
+of coupled oscillators [47–49], power grids [50, 51], neu-
+ronal systems [52, 53], combustion networks [18, 54], reg-
+ulatory networks [55, 56], consensus problems [21], and
+multi-group epidemiological models [57].
+Minimum sensor placement for functional observ-
+ability. According to the theory and assumptions dis-
+cussed above, the minimal sensor placement problem is
+to determine a minimum setS such that there is a direct
+path inG(A) from every target node to some sensor node.
+We show that the minimum sensor placement problem
+can be formulated as a set cover problem. For each can-
+didate sensor node, letRi denote the set of target nodes
+that have a direct path to the state node xi∈X . By
+this deﬁnition, the minimal sensor placement amounts to
+identifying the minimal sensor setS such that the union
+of the sets Ri for all xi ∈ Scovers the target set T ,
+i.e.,∪xi∈SRi⊇T . This is an NP-hard problem [58], to
+which we provide an approximate but highly scalable so-
+lution via Algorithm 1 (Methods), where a breadth-ﬁrst
+search determinesRi for each node xi∈X and a greedy
+algorithm solves the set cover problem. Owing to the
+submodularity of the problem [59], this approximation is
+guaranteed to be near-optimal.
+Fig. 2 illustrates the application of Algorithm 1 to ran-
+domly generated small-world (SW) and scale-free (SF)
+networks as well as a selection of real-world networks.
+5
+0 0.2 0.4 0.6 0.8 1
+0
+0.02
+0.04
+0.06
+0.08
+0.1
+0.12
+0.14
+0.16
+0.18
+1
+3
+5
+7
+0
+0.2
+0.4
+0.6
+0.8
+1
+n
+e
+u
+r
+o
+n
+a
+l
+f
+o
+o
+d
+ 
+w
+e
+b
+r
+e
+g
+u
+l
+a
+t
+o
+r
+y
+m
+e
+t
+a
+b
+o
+l
+i
+c
+a
+i
+r
+ 
+t
+r
+a
+f
+f
+i
+c
+e
+l
+e
+c
+t
+r
+o
+n
+i
+c
+p
+o
+w
+e
+r
+0
+0 0.2 0.4 0.6 0.8 1
+A B
+FIG. 2. Minimum sensor placement in large-scale networks.
+Minimum number of sensors q as a function of the number of
+target nodesr (normalized by the network sizeN) in: (A) ran-
+domly generated directed SW and SF networks and ( B) real-
+world networks. Each data point is an average over 100 re-
+alizations of randomly selected target nodes. The minimum
+set of sensor nodes S is determined using Algorithm 1. The
+SW and SF networks were generated with N = 104 vertices,
+where each vertex is a 3-dimensional subsystem (i.e.,n = 3N),
+while vertices in the real-world networks are assumed to be
+1-dimensional subsystems (i.e., n = N). The SW networks
+were generated using the Newman-Watts model, where p is
+the probability of adding a new edge, and the SF networks
+were generated using the Barab´ asi-Albert model, wherem is
+the number of existing vertices a new vertex is connected to.
+See Methods for more details on the network datasets and
+models.
+As expected, the results show that a smaller number of
+target nodes tends to require a smaller number of sen-
+sor nodes to guarantee the functional observability of a
+system. Fig. 2 A shows, however, that the relation be-
+tween the minimum set of sensor nodes and the number
+of target nodes depends on the network structure, where
+the number of sensor nodes can be substantially smaller
+if the network connectivity is larger (i.e., higher param-
+eters p and m in SW and SF networks, respectively).
+Similar conclusions are also noted for the real-world net-
+works shown in Fig. 2B. Asr approachesn, the minimum
+number of sensor nodes tends to the number required for
+complete observability. For example, in the metabolic
+networks analyzed, complete observability requires mon-
+itoring 8–16% of all metabolites, which is consistent with
+previous ﬁndings [11]. However, complete observability is
+often unnecessary for many biomedical applications since
+the number of biomarkers (e.g., target nodes whose ac-
+tivity is altered by a disease) is usually much smaller
+than the network size ( r≪ N) [27]. If only 1% of the
+metabolites are biomarkers, then functional observability
+can be guaranteed by placing sensors in only 0.17–0.24%
+of the state nodes. Moreover, Fig. 9 (Supporting Infor-
+mation) shows that, for the same metabolic networks,
+around 78–85% of all metabolites are observable from a
+single optimally placed sensor node. This means, in par-
+ticular, that in applications where all target nodes belong
+to this set of observable nodes, functional observability
+can be achieved with even fewer sensor nodes than shown
+in Fig. 2B (where the targets were randomly chosen). In
+addition to their signiﬁcance for biological and ecolog-
+ical networks, these results are also relevant for cyber-
+physical systems in engineering applications (e.g., power
+grids and transportation networks), where the monitor-
+ing and detection of potential failures or cyber-attacks
+are often required to be conducted in speciﬁc nodes.
+Minimum-order functional observer design. Af-
+ter the sensor nodes have been selected, we need to fur-
+ther choose a matrix F0 to enable the design of a func-
+tional observer. The theoretical problem of ﬁnding a
+minimum-order F0 that satisﬁes conditions (4)–(5) was
+solved in the past decade [31]. However, a direct numeri-
+cal implementation of the method [42] is not scalable for
+high-dimensional systems because it iteratively uses sin-
+gular value decomposition (SVD) to construct a matrix
+F0 that satisﬁes condition (4) and is followed by a com-
+binatorial search to augment the number of rows ofF0 in
+order to satisfy condition (5) (Supporting Information,
+Section IV). We circumvent these issues by adopting the
+structural approach described in the previous sections, in
+which we convert the rank-based conditions (4)–(5) into
+equivalent graph-theoretic ones. This is achieved by ﬁrst
+noting that, if the corresponding graph of a dynamical
+system has a self-link in every target node (as assumed
+throughout), then condition (4) implies (5) with proba-
+bility 1 for triples (A,C,F 0) sharing the given structure
+(Supporting Information, Corollary 1). In light of this,
+only condition (4) needs to be considered to determineF0
+and hence the combinatorial search is no longer needed.
+We thus propose Algorithm 2 (Methods) as a highly scal-
+able solution to determine matrix F0 with the smallest
+order possible by adding suitable rows toF in such a way
+that (4) is satisﬁed. In Algorithm 2, instead of invoking
+SVD, the rank condition (4) is veriﬁed by computing the
+maximum matching set of an associated bipartite graph.
+The algorithm is shown to have a computational com-
+plexity of orderO(n2.5) (Methods), which is a substantial
+improvement compared to the complexity of orderO(n4)
+of the numerical procedure in [42].
+Fig. 3A,B illustrates the minimum order of the func-
+tional observer for randomly generated networks, deter-
+mined by Algorithm 2, as a function of the numbers of
+sensor and target nodes. On average, a larger sensor
+setS leads to a lower order r0, whereas a larger target
+setT results in a higher order r0. We note that, over-
+all, functional observers are of much lower order com-
+pared to the corresponding Luenberger observers. This
+leads to a signiﬁcant improvement in computation eﬃ-
+ciency and scalability when designing and implementing
+observers in large-scale networks. For a ﬁxed number
+of target nodes, Fig. 3 C shows that the functional ob-
+6
+0 0.3 0.6 0.90
+0.2
+0.4
+0.6
+0.8
+1
+0.65 0.7 0.75 0.8 0.85
+0.1
+0.2
+0.3
+0.4
+0.5
+0 0.3 0.6 0.9
+A B C
+D E F
+1
+3
+5
+7
+0
+0.2
+0.4
+0.6
+0.8
+1
+102 103 104 105 10610-4
+10-2
+100
+102
+104
+106
+103 104 1050 0.2 0.4 0.6
+Luenberger 
+observer order
+linear regression
+with slope 1.98
+worst-case
+prediction with
+slope 2.5
+0
+0.2
+0.4
+0.6
+0.8
+1
+0
+0.2
+0.4
+0.6
+0.8
+1
+0
+0.2
+0.4
+0.6
+0.8
+1
+FIG. 3. Minimum-order functional observer design in large-scale networks. ( A–C ) Minimum functional observer order r0
+(normalized by the system dimension n = 3N) as a function of the normalized number of sensor nodes q/N (A), normalized
+number of target nodes r/N (B), and network size N (C ). The results are shown for random placement of sensor and target
+nodes in directed SW and SF networks (color coded by the respective parameters p and m). The other parameters are set
+to (N,r ) = (10 4, 0.1N) for ( A), (N,q ) = (10 4, 0.3N) for ( B), and (q,r ) = (0.3N, 100) for ( C ). The black line indicates the
+Luenberger observer order (n−q) for comparison. ( D) Normalized order r0/n in directed (solid line) and undirected (dashed
+line) SW and SF networks as a function of the generalized clustering of the corresponding undirected graph (Methods), color
+coded by p and m, for ( N,q,r ) = (10 4, 0.3N, 0.1N). ( E) Running time of Algorithm 2 as a function of n in directed SW
+networks for (q,r,p ) = (0.3N, 0.1N, 0.2). The simulations were implemented in MATLAB and each network realization was run
+on a single core of an Intel Xeon CPU E7-8867 v4 at 2.4GHz. ( F) Normalized order r0/n as a function of q/N in undirected
+SW (red, p = 0) and SF (blue, m = 3) networks for randomly (solid line) and optimally (dashed line) placed sensors, where
+(N,r ) = (100, 0.1N). In all panels, each data point corresponds to an average over 100 independent realizations of the network,
+target placement, and sensor placement (except for the optimal placement in F).
+server order normalized by the system dimension, r0/n,
+tends to decrease as the network size increases (in SF
+networks, r0/n exhibits weaker dependency on N as m
+increases). This means that the order reduction gained
+by the functional observer compared to the Luenberger
+observer increases with the network size. The extent of
+this gain depends, however, on other system properties,
+including the structure of the inference graph G(A), the
+choice of target nodes inT , and how sensor nodes inS are
+placed. In particular, directed links, self-links, and clus-
+tering inG(A) tend to lead to a larger order reduction in
+the functional observer design for the random model net-
+works considered. This is illustrated in Fig. 3 D, where
+it is shown for both directed and undirected networks
+that the functional observer order decreases sharply as a
+function of the generalized clusteringCg, which is deﬁned
+to account for both clustering and self-links (Methods).
+Interestingly, although directed graphs require a larger
+minimum set of sensor nodes to guarantee the structural
+functional observability of a system compared to undi-
+rected graphs (which only require only one sensor node
+[45]), directed graphs allow the design of functional ob-
+servers of smaller orders. This result also highlights that
+Algorithm 2 brings computational improvement for both
+directed and undirected network applications compared
+to existing ones. Furthermore, Fig. 3 E illustrates how
+the running time of Algorithm 2 scales with the network
+size, showing that it does not surpass our worst-case pre-
+diction.
+The results shown in Fig. 3 A–E concern sensors and
+targets randomly placed in the inference graph. The sen-
+sor placement, in particular, was implemented by ﬁrst
+ﬁnding the minimum set of sensor nodes for functional
+observability and then increasingq with randomly placed
+sensor nodes. As shown in Fig. 3 F for undirected net-
+works, the functional observer orderr0 decreases on aver-
+age as the number of sensors increases, even if the place-
+ment is random. However, r0 can be further reduced
+by optimizing the placement of the additional sensors.
+This is a computationally demanding bi-level optimiza-
+7
+tion problem, which—for illustration purposes only—we
+solve using a (non-scalable) greedy algorithm (Methods).
+Fig. 3 F shows that such optimization indeed leads to
+a functional observer with a consistently smaller order
+compared to the average order for randomly placed sen-
+sors. Even though this speciﬁc result is illustrated in a
+lower-dimensional setting, we extrapolate from Fig. 3 C
+that this optimal sensor placement can be relevant for
+systems of any dimension.
+Comparative analysis of the observers. Fig. 4 com-
+pares the performances of the functional observer and Lu-
+enberger observer when estimating the target variables of
+a large-scale network. For the target state evolution illus-
+trated in Fig. 4 A, which is representative of a trajectory
+starting away from equilibrium, the transients of the tar-
+get state estimation error‖z(t)− ˆz′(t)‖ are presented in
+Fig. 4B for both observers initialized with unknown ini-
+tial conditions (Supporting Information, Section IV). It
+can be seen that the functional and Luenberger observers
+have similar dynamical behavior and that their estimates
+converge to the target states of the system. Statistical
+analysis further reveals that the two observers perform
+asymptotically close to each other even under the eﬀects
+of modeling errors in the system matrix A (Fig. 4 C ).
+(Note that if the system were functionally, but not com-
+pletely, observable, then the target estimation error is
+only guaranteed to converge for the functional observer.)
+Overall, the numerical results show that the consid-
+erable order reduction demonstrated here for the func-
+tional observer design does not compromise its eﬃcacy.
+Fig. 4D, on the other hand, shows that such order reduc-
+tion signiﬁcantly reduces the computational costs both
+in the design (Algorithm 2) and in real-time simulations
+of the functional observer. This computational advan-
+tage of functional observers makes them superior or even
+indispensable to observe large-scale networks, especially
+when continual re-design of the observer is expected due
+to the evolution of the system’s equilibrium and/or net-
+work structure.
+Cyber-attack detection in power grids. The con-
+trol of man-made technological systems, such as power
+grids, supply networks, interconnected autonomous ve-
+hicles, and swarms of robots, is supported by sensing
+and communication infrastructure. Decentralized con-
+trol strategies [60], such as wide-area control in power
+grids [22], are important to maintain system stability
+and, in particular, mitigate the impact of perturbations
+that could lead to large-scale failures [61]. However, such
+control strategies rely on resilient communication net-
+works between spatially distributed components, which
+are arguably more vulnerable to potential failures and
+cyber-attacks than the physical systems themselves. In-
+deed, there have been growing threats to cyber-security,
+including cyber-attacks to supervisory control and data
+acquisition (SCADA) systems, which led to the massive
+2015 power outages in Ukraine [62], the 2000 Maroochy
+Water Services breach in Australia [63], the 2010 Stuxnet
+computer worm attack on Iran’s nuclear program [64],
+and communication outages in the Western U.S. power
+grid in March 2019 [65].
+Two common types of cyber-attacks are denial-of-
+service attacks (e.g., via signal jamming) and deception
+attacks (e.g., via data corruption) [66]. Depending on
+the speciﬁcs of the attack, modeling of the physical sys-
+tem dynamics and transmitted data can still be used to
+design observers capable of recovering lost data through
+state estimation. Crucially, state estimation can also be
+used to detect deception attacks [23, 67, 68], which is
+signiﬁcant because such attacks are designed to evade
+detection. We now show, in the context of power grids,
+how functional observers can be implemented for cyber-
+attack detection and data recovery, and the extent of
+their computational eﬃciency improvement compared to
+the traditional full-state estimators.
+The power-grid dynamics can be modeled as a
+structure-preserving network of coupled ﬁrst- and
+second-order Kuramoto oscillators [50, 51]. In this
+model, the generators dynamics are governed by the so-
+called swing equation,
+2Hi
+ωR
+¨φi + DiωR ˙φi =Pi +
+N∑
+j=1,j⁄=i
+Kij sin(φj−φi), (6)
+for i = 1,...,n g, and the dynamics of load buses and
+generator terminals are described as ﬁrst-order phase os-
+cillators,
+Di
+ωR
+˙φi =Pi +
+N∑
+j=1,j⁄=i
+Kij sin(φj−φi), (7)
+for i = ng + 1,...,N , where ng is the number of gen-
+erators, nl is the number of load buses, N = 2ng +nl
+is the number of oscillators (vertices), and n = N +ng
+is the system dimension. Here, φi(t) is the phase an-
+gle of oscillator i at time t relative to the frame rotating
+at reference frequency ωR, and Hi and Di are the in-
+ertia and damping constants, respectively. In addition,
+Kij =ViVjBij, whereBij is the susceptance of the trans-
+mission line connecting buses i and j, and Vi and Vj are
+the voltage magnitudes at these buses. If there is no line
+connecting buses i and j, Kij = 0. The power injection
+Pi represents power generation for Pi > 0 and power
+consumption for Pi < 0.
+We illustrate our framework on the IEEE-118 bench-
+mark system given by the diagram in Fig. 5 A and pa-
+rameters in Methods. The inset shows a zoom-in rep-
+resentation of the corresponding inference graph of the
+power-grid model (6)–(7) around an equilibrium point.
+We assume that the power grid is equipped with pha-
+sor measurement units (PMUs) randomly placed on a
+subset of load and generator terminal buses, compris-
+ing the set of sensor nodes S ⊆{φng+1,...,φ N}. The
+PMU measurements are transmitted to a control cen-
+ter in real time to support automated control actions,
+8
+0 1 2 3 4
+-1
+-0.5
+0
+0.5
+1
+A B
+C D
+0 1 2 3 4
+0
+5
+10
+15
+3
+10-1
+100
+101
+102
+10-2
+100
+102
+104
+102 104101 1010.1 0.2 0.4 0.6 0.8 102 104101 100
+0.1
+0.2
+0.3
+0
+0.1
+0.2
+0.3
+0
+0.1
+0.2
+0.3
+FIG. 4. Comparative performance of the observers for target state estimation in large-scale networks. ( A) Dynamical evolution
+of target vector z(t) =F x(t), where each color represents a diﬀerent target variablezi(t). ( B) Dynamical evolution of the target
+state estimation error‖z(t)− ˆz′(t)‖, where z(t) is the “true vector value” of the target state and ˆz′(t) is the estimated target
+state provided by the functional (blue) or Luenberger (orange) observer initialized with random estimates. ( C ) Histogram of
+the steady-state estimation error ‖z(tf)− ˆz′(tf)‖ for tf = 4 s, where both observers are designed using a system matrix ˜A for
+diﬀerent modeling errors σ. Here, each matrix entry is drawn from a uniform distribution as ˜Aij∼U [(1− σ2 )Aij, (1 + σ2 )Aij].
+(D) Running time of the design algorithms (left) and simulation time of the observer dynamics (right) as a function of the
+network size N (computer speciﬁcations in Fig. 3 E). The color code in ( C,D) is the same as in ( B). In all panels, the results
+are shown for directed SW networks with randomly selected sensor and target nodes. The undeclared parameters are set as
+(N,n,p,q,r ) = (103, 3N, 0.2, 0.3N, 0.1N), where each parameter choice in (C,D) corresponds to 100 realizations of the network,
+sensor and target selection, and modeling errors ( σ = 0 in D). See the Supporting Information, Section IV, for details on the
+simulations.
+human decision-making, and cyber-attack detection. We
+assume the system initially operates in steady state when,
+taking advantage of an otherwise inconsequential pertur-
+bation at time t = 1 s (Fig. 5 B), a deception cyber-
+attack tampers with the measured data φa(t) from one
+of the sensors, transmitting instead false data ˜φa(t) to
+the control center for t >1 s. For illustration purposes,
+in Fig. 5 C we assume that the false data are copied
+from the measurements of some neighboring vertex j,
+i.e., ˜φa(t) ={φj(t) :Kaj > 0}.
+We show that this cyber-attack can be successfully
+detected by designing functional observers and cross-
+validating the transmitted measurements ¯φa(t) against
+the state estimates ˆφ(𝓁)a (t) of each observer𝓁. This cross-
+validation takes place during the short transient dynam-
+ics that follow the perturbation, where ¯φa(t)← ˜φa(t) if
+there is an attack and ¯φa(t)← φa(t) otherwise. Since
+one has no access to the true state estimation error
+φa(t)− ˆφ(𝓁)a (t), such cross-validation is performed statis-
+tically, relying on the state estimation of multiple func-
+tional observers designed from distinct S (𝓁) ⊂S , with
+cardinality|S (𝓁)| =|S|/2, as shown in Fig. 5 C. To cross-
+validate the state estimates against the transmitted data,
+we use the root-mean-square error (RMSE) index:
+RMSE =
+√
+1
+td
+∫ td+1
+1
+‖¯φa(t)− ˆφ(𝓁)a (t)‖2dt. (8)
+where td is the time of detection window, deﬁned as
+the time it takes to reliably detect an attack after it
+is launched. Clearly, the performance of the detection
+method depends ontd (shaded window in Fig. 5C ), which
+is also a lower bound of the time interval under which the
+system is left unprotected waiting for a decision.
+Fig. 5 D shows that, after a short period of time
+(≈0.25 s), the separation between the histograms cor-
+responding to the attacked and unattacked systems be-
+comes statistically signiﬁcant so that reliable detection
+can be made. Since the separation between the two his-
+tograms becomes more pronounced as time increases, the
+detection becomes more accurate when a larger detection
+window is allowed. While the histograms show an aggre-
+gate representation of attacks under diﬀerent perturba-
+tion scenarios, the same conclusions hold for individual
+attacks. In our simulations, reliable detection can be
+achieved even in the hardest-to-detect attack among all
+9
+E
+D
+0 100 20010-2
+10-1
+10 0
+50 150
+12
+60
+108
+12
+60
+108
+A B
+C
+0.8 1 1.2 1.4 1.6 1.8 2
+0.04
+0.06
+0.08
+FIG. 5. Deception-attack detection in a power grid. ( A) Diagram of the IEEE-118 network, which comprises 118 buses
+with ng = 54 generators (black circles), each connected to a terminal bus (gray circles), and nl = 64 loads (gray squares).
+PMUs are randomly placed in |S| = ng/3 load and generator terminal buses (blue symbols). The deception attack tampers
+with the transmitted measurement ¯φa(t) from the highlighted PMU (red circle). The inset illustrates the inference graph of
+the dynamical system (6)–(7), where each generator bus (vertex) is represented by two state nodes (phase φi and frequency
+˙φi in (6)) and each generator terminal and load bus is represented by a single state node (phase φi in (7)). Links with
+state nodes outside the highlighted neighborhood are omitted. ( B) Dynamics of the oscillators’ phases {φi(t)}Ni=1 and the
+generators’ frequencies{ ˙φi(t)}ngi=1 over time t. An additive perturbation, drawn from the Gaussian distribution N (0, 0.01), is
+applied to each generator’s phase in steady state at t = 1 s. ( C ) Functional observer-based detection of a deception attack,
+where the transmitted measurement ¯φa(t) of the terminal’s phase φa(t) (blue solid line) is replaced by the false data ˜φa(t)
+(red solid line). The data are reconstructed with the state estimates ˆφ(𝓁)a (t) provided by diﬀerent functional observers (colored
+dashed lines), where the shaded window illustrates a time of detection td = 0.5 s. ( D) Histogram of the RMSE between
+the transmitted measurement ¯φa(t) and the state estimates ˆφ(𝓁)a (t) provided by the functional observers 𝓁 = 1,..., 100 as a
+function of td. The histograms are shown for the system under attack (red) and not under attack (blue), where an estimate
+of the statistical properties of the latter can be inferred from training data. Each histogram comprises 10,000 data points
+corresponding to 100 independent realizations of the system perturbations with 100 functional observers designed for each
+realization. The contoured histogram at td = 1 s represents the hardest-to-detect attack (smallest median value) for the
+simulated perturbations. ( E) Running time of the observer design as a function of the observer order. The results are color
+coded for functional (blue scale) and Luenberger (red scale) observers as the number of sensors|S| is varied for 100 independent
+realizations, where the placement of the attack and PMUs is random in each realization and each data point is an average over
+100 observers. In all simulations, the observers were designed to estimate the target node φa using the system model (6)–(7)
+linearized around the equilibrium point and ˆφ(𝓁)a (t) =φa(t) for t< 1 s (see Methods for details).
+realizations, as illustrated by the contoured histogram
+for td = 1 s. The asymptotic convergence of the func-
+tional observer is guaranteed if the perturbed state re-
+mains in the attraction basin of the given equilibrium.
+For larger perturbations crossing into the basin of a dif-
+ferent equilibrium, the functional observer has to be re-
+designed around the new equilibrium. Thus, the extent
+to which the designed observer remains valid upon large
+perturbations is ultimately determined by the basin sta-
+bility of the nonlinear system, which can be assessed nu-
+merically as proposed in [69, 70].
+In applications with a constantly changing operation
+point, such as smart power grids, algorithms for the de-
+sign of controllers and observers have to be suﬃciently
+fast so that they can be implemented in real time follow-
+ing a change of the equilibrium operation point. More-
+over, the statistical signiﬁcance of the cyber-attack detec-
+tion method increases with the number of implemented
+observers. Thus, the method can be used statistically
+only if, in addition, the algorithms for the observer design
+are fast enough to allow for a suﬃciently large number of
+observers to be implemented in real time. To that end,
+Algorithm 2 provides a fast and scalable solution for the
+design of minimum-order functional observers. Fig. 5 E
+shows for the IEEE-118 system that the functional ob-
+server usually has a much smaller dimension than the
+Luenberger observer as the number of PMUs increases,
+leading to a running time reduction by a factor of up to a
+10
+hundred. This example illustrates for a small power grid
+the results anticipated in Figs. 3 and 4, and we expect
+that the computational gain of the functional observers
+will increase as the network size increases (Fig. 4 D).
+Estimation of epidemic spreading under limited
+testing. Motivated by the unprecedented impact of the
+COVID-19 pandemic, recent studies have highlighted the
+importance of epidemiological models for the design of
+containment measures. Such models are useful for under-
+standing the growth patterns and scaling laws governing
+the epidemic spreading [71, 72] as well as for develop-
+ing control strategies [73–75], which ultimately support
+policy-making decisions [76]. For instance, these mod-
+els can inform decisions on social distancing and quar-
+antine measures, which cannot be taken lightly as they
+generally involve social and economic costs. The quality
+of the model predictions, and thus their ability to in-
+form decisions, is strongly dependent on the state of the
+epidemic in a population, which is often only partially
+known due to limitations in testing and reporting. This
+is especially the case for a new and rapidly evolving pan-
+demic, since it takes time to mobilize medical resources
+and ramp up testing capacity. In particular, as illus-
+trated in early stages of the COVID-19 pandemic, the
+testing capacity can vary widely across cities even within
+the same country. Therefore, it is important to develop
+the ability to infer as much information as possible from
+the available incomplete data. Previous work has shown
+that state estimators can provide meaningful estimates
+of the true state of the number of infected, susceptible,
+and recovered individuals in an epidemic when suﬃcient
+data are available [74, 77].
+Here, we show that, for target estimation, functional
+observers can be designed to provide reliable informa-
+tion using reduced testing data compared to full-state
+estimators. As the underlying dynamics in this case are
+inherently nonlinear, this will give us the opportunity to
+demonstrate that the methods established here for linear
+systems are also informative for nonlinear ones. We illus-
+trate this application for the estimation of the infected
+population in a set of “target cities” (where testing is
+inadequate) from the known case-fatality rate in a set of
+“sensor cities” (where suﬃcient testing is conducted). To
+this end, consider the multi-group model of the spreading
+of an infectious disease mediated by the air transporta-
+tion network [57]:
+
+
+
+˙Si =−βiSiIiPi −
+N∑
+j=1,j⁄=i
+Kji
+Si
+Pi
++
+N∑
+j=1,j⁄=i
+Kij
+Sj
+Pj
+,
+˙Ii =βiSiIiPi −γIi−
+N∑
+j=1,j⁄=i
+Kji
+Ii
+Pi
++
+N∑
+j=1,j⁄=i
+Kij
+Ij
+Pj
+,
+˙Ri = (1−η)γIi,
+˙Di =ηγIi,
+(9)
+for i = 1 ,...,N , where N is the number of groups,
+(Si,Ii,Ri,Di) are the susceptible, infected, recovered,
+and dead (SIRD) individuals of group i with population
+size Pi =Si +Ii +Ri +Di. Parameters γ and η are the
+recovery and fatality rate, respectively, βi is the contact
+rate in group i, and K is the adjacency matrix of the
+transportation network, where Kij describes the number
+of individuals traveling from group j to i daily. As indi-
+cated in Fig. 6 A, we assume each group to be a city in
+the United States and matrix K to describe the air traf-
+ﬁc between the cities’ airports, while (βi,γ,η ) andK are
+chosen for illustration purposes to reﬂect the early stages
+of the COVID-19 epidemic (Methods). The epidemiolog-
+ical model (9) can be represented as an inference graph,
+where each state variable is a node and links represent
+linear and nonlinear interactions between variables, as
+illustrated by Fig. 6 B.
+Within the idealized model (9), if the exact state of the
+epidemic is known at a given time, subsequent contain-
+ment measures to “ﬂatten the curve” could be designed
+based on a free-run simulation of the model. Unfortu-
+nately, this would not be the case in practice even if an
+accurate model were available because, as noted above,
+there are limitations on how precise are the data on the
+number of infected individuals in a population. This is
+illustrated in Fig. 6 C (red) for the predicted epidemic
+peaks in a set of 15 target cities. We circumvent this
+limitation by designing a functional observer that pro-
+vides more reliable estimates of the number of infected
+individuals.
+A salient property of this problem is that the epidemi-
+ological model (9) is nonlinear. Our algorithms are not
+guaranteed to determine a minimum set of sensors and
+a minimum-order functional observer if the system is
+nonlinear. Notwithstanding, in many applications, Al-
+gorithms 1 and 2 can still be used to identify a small set
+of sensor nodes S (relative to the number of state vari-
+ables) and a small order matrix F0 (compared to that of
+a full-state observer) for the design of the corresponding
+nonlinear functional observer. In particular, it can be
+shown that the nonlinear functional observer for system
+(9) satisﬁes the theoretical conditions for asymptotic con-
+vergence of the state estimates (Supporting Information,
+Section V).
+To design the functional observer, let a cityi be a sen-
+sor (target) city if Di∈S (if Ii∈T ) is a sensor (target)
+node. Given the speciﬁed set of target cities, Fig. 6 A
+highlights the selected set of 4 sensor cities for functional
+observability as provided by Algorithm 1. We then de-
+sign the nonlinear functional observer based on the in-
+ference graph of system (9) and sets S andT using Al-
+gorithm 2 (Supporting Information, Section V). Fig. 6 C
+(blue) shows the estimated time of the epidemic peaks as
+provided by the designed nonlinear functional observer.
+Clearly, there is a great improvement in the estimation
+accuracy (i.e., a smaller deviation between realizations
+of diﬀerent initial conditions), which highlights the ob-
+server’s resilience to false initial predictions. Note that
+11
+Phoenix, AZFresno, CA
+San Francisco, CA
+Atlanta, GADetroit, MIJackson, MS
+Manchester, NH
+Albany, NY
+Columbus, OH
+Jackson, TNKnoxville, TNNashville, TNDallas, TXHouston, TXCharleston, WV
+0
+10
+20
+30
+40
+Population
+ <1 million
+   2 million
+   5 million
+ 10 million
+A B C
+FIG. 6. Target state estimation in epidemics. ( A) U.S. air transportation network, where vertices represent cities and edges
+represent the direct ﬂights. The target (red) and sensor (blue) cities are highlighted. ( B) Network ﬂow between three cities
+(top) and the corresponding inference graph (bottom) of the dynamical system (9). The dynamics are taken into account
+by expanding each vertex i as a set of SIRD state nodes, where links represent the linear (solid lines) and nonlinear (dashed
+lines) interactions between the state variables in the diﬀerential equations. ( C ) Boxplot of the error between the time tp of the
+epidemic peak in each target city and the predicted peak time ˆtp. The red bars show predictions from free-run simulations,
+while the blue bars show predictions given by the estimates of the designed functional observer, both for 100 independent
+realizations with arbitrary initial conditions. The bottom, middle and top of each box represent the 25th, 50th (median)
+and 75th percentiles of the sample, respectively; the whiskers mark the 5th and 95th percentiles. For illustration purposes,
+this example assumed an outbreak initiated in Miami, FL, and its spreading dominated by domestic air transportation. See
+Methods for simulation and modeling details.
+this functional observer is designed in a situation where
+the system is unobservable but is functionally observ-
+able. This highlights a fundamental advantage of our
+approach: when the conventional full-state estimators
+are not applicable, our approach may still provide high-
+quality estimates of the nonlinear system’s state from
+sparse measurement data.
+DISCUSSION
+In large-scale complex networks, it often is physically
+impossible to ensure complete observability or computa-
+tionally prohibitive to design full-state observers. This
+poses fundamental challenges to our ability to observe,
+understand, and control network processes. Yet, many
+practical applications only require the observation of a
+small subset of key variables, which we formalize by in-
+troducing the notion of structural functional observabil-
+ity. This work establishes graph-theoretical conditions
+for functional observability, enabling direct application
+to large-scale network systems. In particular, the result-
+ing theory allows us to devise highly scalable algorithms
+to optimally allocate sensors and design functional ob-
+servers for accurate estimation of a target subset of all
+state variables.
+Observability and controllability are dual properties
+in control theory [2], which leads to the natural question
+of what would be the dual of functional observability.
+By parallelism, one might be tempted to assume that a
+notion of “target observability” for the given target set
+could be deﬁned as the target controllability condition
+[33] for the pair ( AT,C T). However, we argue that—in
+contrast with the target controllability condition for con-
+troller design—such notion of target observability does
+not lead to the design of an observer capable of estimat-
+ing the state of the target nodes. Crucially, target esti-
+mation in this sense can only be accomplished with func-
+tional observability, which is a stronger condition than
+target observability. Indeed, based on the observability
+Gramian, we can show that the initial condition of the
+target nodes is uniquely reconstructable from measure-
+ments if and only if condition (3) is satisﬁed (Supporting
+Information, Section III). This leads us to a fundamen-
+tal conclusion: despite not being strictly dual, functional
+observability and target controllability are mirror prop-
+erties in terms of their functionalities.
+Applications of the results presented here may include
+cyber-security in the decentralized control of infrastruc-
+ture and multi-agent systems, state estimation for epi-
+demic and ecosystem management from incomplete ob-
+servation, and identiﬁcation of biomarkers for prognosis,
+diagnosis, and treatment. In biomedical and ecological
+applications, for example, assessment of the state of the
+system must not interfere signiﬁcantly with the system
+dynamics in order to avoid mispredictions and adverse
+eﬀects. Our results provide a framework under which
+variables of interest can be estimated from indirect mea-
+surements, avoiding variables that interfere with the sys-
+tem’s function and control actions. They also provide
+an alternative to reduce the computational costs associ-
+ated with sensing, communication, and data processing
+in infrastructure, supply, and technological networks that
+require real-time feedback control [78].
+This work also leads to fundamental questions worth
+pursuing in future research. First, because our theory
+12
+allows a decision on whether the system is function-
+ally observable or not from the graph structure of the
+model alone, it is natural to consider how to design func-
+tional observers when speciﬁc parameters of the system
+are unknown. This could be addressed by combining
+our graph-based methods with machine learning tech-
+niques to enable data-driven state estimation by func-
+tional observers. Second, while here we considered the
+sensor placement problem and functional observer de-
+sign in a pre-existing cyber-physical network, combining
+these approaches with the co-design of the communica-
+tion (and/or physical) layers of the system can lead to
+further improved resilience against attacks and failures.
+In particular, the transition to renewable energy is lead-
+ing to highly heterogeneous networks that integrate con-
+ventional synchronous generators, converter-based dis-
+tributed generation units (solar and wind), ﬂexible AC
+transmission systems, and high-voltage DC transmission
+systems. To ensure the functional observability and sta-
+ble operation of future power systems, detailed models
+of these critical components [79] can be incorporated in
+the co-design of the communication network for wide-
+area monitoring, protection, and control systems [80].
+Third, it would be interesting to examine the estimation
+accuracy, convergence rate, and stability of functional ob-
+servers in large-scale systems under modeling uncertain-
+ties, measurement noise, and round-oﬀ errors. A system-
+atic study of the theoretical performance of functional
+observers in the presence of bounded modeling and mea-
+surement errors is still an open problem in the literature,
+which may be approached in a framework dual to the
+problem of robust control [81]. Finally, our application
+example to epidemics illustrates how the modeling of the
+system structure can be used to design functional ob-
+servers in nonlinear systems. Deriving conditions that
+allow our methods to be extended to more general non-
+linear systems with guarantees of optimality is left for
+future work.
+METHODS
+Observer design. Both the Luenberger and the func-
+tional observer are auxiliary dynamical systems that can
+be designed under the following structure:
+{
+˙w =Nw +Jy +Hu,
+ˆz =Dw +Ey, (10)
+where (N,J,H,D,E ) are design matrices with consis-
+tent dimension. In a properly designed Luenberger ob-
+server, ˆz converges asymptotically to the (n−q) unmea-
+sured states of the system (1), while, in a properly de-
+signed functional observer, ˆz converges asymptotically to
+z0 =F0x. The initial state w(0) of the observer can be
+assigned arbitrarily and the initial statex(0) is unknown.
+Despite sharing the same equations (10), the Luen-
+berger and functional observers havevery diﬀerent orders
+(deﬁned by the dimension of vector w) and involve very
+diﬀerent design procedures. In what follows, the design
+procedure for each observer is presented using the linear
+transformation
+P−1AP =
+[
+A11 A12
+A21 A22
+]
+, PB =
+[
+B1
+B2
+]
+, F0P =
+[F1 F2],
+(11)
+where P = [C† C⊥] is the transformation matrix, C† is
+the Moore-Penrose inverse ofC, andC⊥ is the orthogonal
+complement of the row space of C.
+If (A,C ) is observable, then a stable Luenberger ob-
+server (with arbitrary stable poles) can be designed by
+deﬁning N = A22− EA12, J = A21− EA11 + NE ,
+H = B2−EB1, and D = In−q, where E is a design
+matrix that can be found using any pole-placement al-
+gorithm such that (A22−EA12) is Hurwitz. Note that
+w∈ Rn−q.
+If (A,C,F ) is functionally observable and ( A,C,F 0)
+satisﬁes conditions (4)–(5) for some row( F0)⊇ row(F ),
+then a stable functional observer (with arbitrary stable
+poles) can be designed as follows [40, 41]: i) Compute
+N1 = (ΦΩ†A12 +F2A22)F†2 and N2 = (ΩΩ†−Iq)A12F†2 ,
+where Ω =A12F⊥2 and Φ =−F2A22F⊥2 ; ii) Find Z using
+any pole-placement algorithm such that N =N1−ZN 2
+is Hurwitz; iii) Compute T = [T1 T2], whereT1 = ΦΩ† +
+Z(Iq− ΩΩ†) and T2 = F2; iv) Compute D = Ir, J =
+T1A11 +T2A21−NT 1, H = TB , E = F1−DT1. Note
+thatw∈ Rr0.
+In this paper, we use the linear-quadratic regulator
+(LQR) as a pole-placement algorithm, which requires
+solving the algebraic Riccati equation X TP + PX −
+PYR−1Y TP +Q = 0 for P . For the Luenberger ob-
+server design, let E←P , X←AT22 +αI, and Y ←AT12.
+For the functional observer design, let Z ← P , X ←
+N T2 +αI, Y ←N T1 . In both cases, we deﬁne α =−100,
+Q = 10−3·I, and R = I, which leads to observers with
+minimum estimation energy ( R ≫ Q). The diagonal
+terms inX guarantee thatZ andE are designed to have
+the right-most eigenvalues equal to α. This ensures that
+their dynamics are dominated by the same slowest eigen-
+value, allowing a consistent comparison of the observers’
+performance despite their diﬀerent orders.
+Minimum sensor placement algorithm. Algorithm
+1 provides an approximate solution to the minimum sen-
+sor placement problem in polynomial time. The key steps
+are as follows. First, a breadth-ﬁrst search is run for
+each target node (for-loop), allowing us to determine the
+sets of target nodes Ri⊆T that have a direct path to
+each state node xi∈K⊆X inG(A), where K is a set
+of candidate nodes for sensor placement. Note that a
+breadth-ﬁrst search has a complexity of order O(n +|E|)
+[82], where |E| is the cardinality of the set of links E in
+G(A), and can be run in parallel for each xi∈T . Sec-
+ond, a greedy algorithm is used (while-loop) to ﬁnd an
+approximation of the minimum set of sensor nodes such
+that structurally functional observability is guaranteed.
+13
+In the worst-case scenario, the greedy search has a com-
+plexity of order O(n2).
+Algorithm 1 Minimum sensor placement
+input: inference graphG(AT), target setT , candidate setK
+output: sensor setS
+initializeRi←∅ ,∀i = 1,..., |K|;
+for all xi∈T
+starting at node xi in graphG(AT), ﬁnd the set of
+reachable nodesR′i⊆X using a breadth-ﬁrst search
+algorithm;
+for all xj∈K
+if xj∈R′i, thenRj←R j∪{xi};
+end
+end
+initializeS←∅ .
+do
+for all xi∈K\S , compute gain
+∆(xi) =
+⏐⏐⏐ ⋃
+j:xj∈S∪{xi}
+Rj
+⏐⏐⏐−⏐⏐⏐ ⋃
+j:xj∈S
+Rj
+⏐⏐⏐; (12)
+add the element with the highest gain
+S←S∪{ arg max
+xi
+∆(xi)|xi∈K\S} ; (13)
+while⋃j:xj∈SRj⁄=T .
+Minimum-order functional observer design algo-
+rithm. For cases where (A,C,F ) is functionally observ-
+able, Algorithm 2 provides a scalable solution to the
+problem of determining F0 with minimum order such
+that condition (4) is satisﬁed for the triple ( A,C,F 0)
+(Supporting Information, Corollary 2). In this algorithm,
+we avoid numerical computation of the rank condition
+in (4), which is numerically unstable and computation-
+ally demanding for high-dimensional matrices (e.g., nu-
+merical rank computation based on SVD methods has
+a complexity of order O(n3)). Instead, we compute the
+structural (or generic) rank of a matrix by ﬁnding the
+maximum matching of the corresponding bipartite graph
+of such a matrix. This is a highly scalable alternative
+since the maximum matching problem can be solved by
+the Hopcroft-Karp algorithm, which has a complexity of
+order O(√nb|Eb|), where nb and|Eb| are the numbers of
+nodes (columns and rows) and links (non-zero entries) in
+the bipartite graph (matrix). Fig. 8 (Supporting Infor-
+mation) presents an illustrative example of Algorithm 2,
+where it becomes clear how we take advantage of the
+structural properties of a dynamical system to augment
+F0 at every iteration until condition (4) is satisﬁed.
+Algorithm 2 ﬁnds the minimum-order F0 in O((r0−
+r)√nb|Eb|) time, where nb and|Eb| are the numbers of
+nodes and links in B, respectively. This follows from F0
+being determined with ( r0−r) recursive iterations, in
+which a maximum matching algorithm of O(√nb|Eb|) is
+run at each iteration. This complexity order can be es-
+timated as a function of n in a worst-case scenario in
+which one has a single sensor node ( q = 1) and a sin-
+gle target node (r = 1), but—in order to satisfy (4)—all
+other unmeasured nodes must be estimated, resulting in
+r0 =n−q≈n and hence r0−r≈n. Since there are at
+mostnb = 2q +r0 +n≈ 2n nodes inB, let|Eb| =nbkavg,
+where kavg is the average node degree in B. Thus, the
+complexity order is O(n2.5) if we assume that kavg≪n.
+Note that, being a worst-case scenario, this is still a very
+conservative estimate since usuallyr0≪n (Fig. 3). This
+estimate should be contrasted with the complexity order
+of O(n4) in the worst-case scenario for the procedure in
+[42], which requires computation of the rank condition
+via SVD in approximately n iterations (Supporting In-
+formation, Section IV).
+Algorithm 2 Minimum-order functional observer design
+input: functionally observable triple (A,C,F )
+output: functional observer matrices (F0,N,J,H,D,E )
+initialize F0←F , r0← rank(F0),M1←∅ ,M2←∅ ;
+do
+update G← [C T (CA)T F T0 ]T;
+build a bipartite graph B(V,V′,EV,V′), where
+V ={v1,...,v 2q+r0} is a set of nodes with each
+element corresponding to a row of G,V′ ={v′1,...,v ′n}
+is the set of nodes with each element corresponding to
+a column of G, andEV,V′ is the set of undirected links
+(vi,v′j) deﬁned by the non-zero entries Gij of G;
+ﬁnd the maximum matching set Em associated with
+B(V,V′,EV,V′) (e.g., via the Hopcroft-Karp
+algorithm);
+for all v′i∈V′, if v′i and each of its second neighbors
+are connected to a link in Em, then update the set of
+right-matched nodesM1←M 1∪{v′i};
+deﬁne the set of candidate nodes K =M2\M1, where
+v′j∈M 2 if [F0A]ij is a non-zero entry for some i;
+draw an element v′k∈K and update
+F0← [F T0 (F′)T]T (r0←r0 + 1), where F′∈ R1×n
+and [F′]1j = 1 if j =k, and [F′]1j = 0 otherwise;
+whileK⁄ =∅;
+compute the functional observer matrices (N,J,H,D,E ) for
+a triple (A,C,F 0).
+Optimal sensor placement for minimum-order
+functional observers. Given a functionally observable
+triple (A,C,F ), one may be interested in how to opti-
+mally place additional sensor nodes in a network such
+that the functional observer order r0 is minimized. This
+is a bi-level optimization problem
+min
+S⊆K\T,|S|≤q
+min
+F0∈{0,1}n×n
+J(S,F 0), s.t. conditions (3)-(4),
+(14)
+whereK is a set of candidate nodes for sensor place-
+ment and J(S,F 0) is a cost function that returns the
+14
+minimum order r0 = rank(F0) of a functional observer.
+However, ﬁndingF0 depends onS (which deﬁnes matrix
+C in conditions (3)–(4)) and is “embedded” in a lower-
+level optimization task that requires, for instance, use of
+Algorithm 2. This is a hard-to-solve problem but, for
+illustration purposes, in Fig. 3 F we implement a (non-
+scalable) greedy algorithm that recursively adds elements
+toS by lettingS←S∪{ arg maxxi ∆(xi)|xi∈K\S} un-
+til|S| =q, where ∆(xi) =J(S∪{xi})−J(S),∀xi∈K\S ,
+and J(S) is the order of F0 returned by Algorithm 2 for
+this setS.
+Generation of complex dynamical networks. For
+the generation of the N-vertex complex networks used
+in Figs. 2–4, we explore the following parameters: m∈
+{1, 2,..., 7} for Barab´ asi-Albert SF networks [83];k = 2
+and p∈ [0, 1] for Newman-Watts SW networks [84]. Pa-
+rameter m is the number of edges of each vertex itera-
+tively added to the network, k is the number of nearest
+neighbors in a ring graph, and p is the probability of
+adding a new edge. For each of these undirected net-
+works, a directed model is generated by randomly as-
+signing a single direction to each edge.
+Since we are concerned with dynamical networks, we
+consider that each vertex in an SW or SF network is a
+dynamical system of possibly more than one dimension.
+For illustration purposes, we assume that each vertex of a
+network generated from these models is a 3-dimensional
+subsystem with the following general structure:
+Av =
+
+
+−1 −1 0
+1 −1 0
+1 0 −1
+
+. (15)
+To include the eﬀects of heterogeneity in the vertex dy-
+namics of the dynamical networks generated, we let the
+dynamics of each subsystem be deﬁned by Ai =λiAv for
+λi∼U [2, 5], where i = 1,...,N andU[a,b ] is a uniform
+distribution in the interval [ a,b ]. Thus, the system ma-
+trix A describing the whole dynamical network is given
+by A = diag(λ1,...,λ N)⊗Av−L⊗M, where⊗ is the
+Kronecker product operator,L is the Laplacian matrix of
+the generated network, and M∈{ 0, 1}3×3 is deﬁned by
+Mij = 1 if i =j = 2 and 0 otherwise. The term L⊗M
+means that the second state variable of all subsystems
+are diﬀusively coupled according to L. Note that A has
+dimension n = 3N, which is also the number of nodes in
+G(A).
+The generalized clustering of the inference graph
+G(A), studied in Fig. 3 D, is deﬁned as C g =
+1
+n
+∑
+i,j,kA′ijA′jkA′ki/k2i , where ki is the node degree of
+node xi inG(A′) and A′ = (A +AT)/2. Note that the
+diagonal entriesaii are included to account for self-edges,
+which distinguishes Cg from the standard clustering co-
+eﬃcient, and that the computation is eﬀectively done for
+the undirected counterpart ofG(A).
+For the results presented in Figs. 3–4, the target and
+sensor nodes were chosen randomly among the ﬁrst state
+variable of each subsystem (vertex) Ai, under the condi-
+tion that the sets of sensor nodes and target nodes are
+non-overlapping (i.e., S∩T =∅). That is, Fij or Cij
+is a non-zero entry only if ( j + 2)/3 is integer, and thus
+S∪T can have at mostN state nodes. This procedure is
+relaxed in Fig. 2, where all state variables are candidates
+for sensor placement (i.e.,K =X ).
+Real-world networks datasets. For the real-world
+networks used in Fig. 2 B, we take several adjacency ma-
+trices Aadj available in diﬀerent real-world datasets (de-
+scribed in Supporting Information, Section VI). For each
+real-world network, we deﬁne the system matrix A as
+the Laplacian matrix of Aadj in order to model the en-
+ergy/information ﬂow in such systems as diﬀusive pro-
+cesses.
+Parameters of the IEEE-118 power-grid model.
+The IEEE-118 system is derived from a representation
+of the U.S. Midwest system with 118 buses, 54 genera-
+tors, and 186 lines [85]. The network parametersKij and
+generator’s mechanical power Pi are computed from the
+nominal AC power ﬂow solution, the generator and load
+dynamical parametersHi andDi are estimated following
+the method provided in [51], and the nominal frequency
+wR is 60 Hz. The power ﬂow equations were numerically
+solved using the MATPOWER toolbox [85]. The initial
+conditions were set, for all i, assuming that the power
+system is in a synchronized steady state ˙φi(0) = 0, with
+φi(0) determined by the power ﬂow solution.
+Parameters of the epidemic spreading model. The
+parameters in (9) were set as ( β,γ,η ) = (0.4, 0.16, 0.01)
+in order to mimic the coronavirus spreading in each group
+according to results reported in [72], where here β is the
+average value of βi. We deﬁne the contact rate of each
+group as βi∼N (β, 0.01) to account for group hetero-
+geneity in the simulation. The air transportation network
+deﬁned byK describes the traﬃc of passengers according
+to the TranStats database for international and domes-
+tic ﬂights (http://www.transtats.bts.gov/). Multiple
+airports belonging to the same city are combined into a
+single group (vertex) i with a population Pi given by
+the corresponding city’s population. In Fig. 6, the epi-
+demic peak time tp is determined by numerically inte-
+grating (9) with the initial conditions Ij(0) = 10 3 and
+Sj(0) = Pj− 103, if j is the index for Miami, FL, and
+Ij(0) = 0 andSj(0) =Pj, otherwise. The predicted peak
+time ˆtp is determined based on the free-run simulations
+and functional observer estimations, both initialized with
+a false guess of the outbreak in a randomly selected city
+k. That is, Ij(0) = 1 and Sj(0) = Pj− 1, if j = k, and
+Ij(0) = 0 and Sj(0) =Pj, otherwise.
+Data Availability. Codes and data have been deposited
+in GitHub ( https://github.com/montanariarthur/
+FunctionalObservability).
+15
+ACKNOWLEDGMENTS
+The authors acknowledge support from Brazil’s Coor-
+dena¸ c˜ ao de Aperfei¸ coamento de Pessoal de N´ ıvel Supe-
+rior (ﬁnance code 001) (A.N.M.) and Conselho Nacional
+de Desenvolvimento Cient´ ıﬁco e Tecnol´ ogico (Grant
+03412/2019-4) (L.A.A.), and U.S. Army Research Oﬃce
+(Grant W911NF-19-1-0383) (C.D. and A.E.M.).
+[1] N. Wiener, Cybernetics or Control and Communication
+in the Animal and the Machine , 2nd ed. (The MIT
+Press, 1961).
+[2] R. Kalman, On the general theory of control systems,
+IRE Transactions on Automatic Control 4, 110 (1959).
+[3] G. Luenberger, Observers for multivariable systems,
+IEEE Transactions on Automatic Control AC-II, 190
+(1966).
+[4] R. E. Kalman, A new approach to linear ﬁltering
+and prediction problems, Transactions of the ASME–
+Journal of Basic Engineering 82, 35 (1960).
+[5] G.-R. Chen, Problems and Challenges in Control The-
+ory under Complex Dynamical Network Environments,
+Acta Automatica Sinica 39, 312 (2014).
+[6] A. E. Motter, Networkcontrology, Chaos 25, 097621
+(2015).
+[7] A. N. Montanari and L. A. Aguirre, Observability of
+Network Systems: A Critical Review of Recent Results,
+Journal of Control, Automation and Electrical Systems
+31, 1348 (2020).
+[8] X. F. Wang and G. Chen, Pinning control of scale-free
+complex networks, Physica A 310, 521 (2002).
+[9] Y.-Y. Liu, J.-J. Slotine, and A.-L. Barab´ asi, Controlla-
+bility of complex networks, Nature 473, 167 (2011).
+[10] S. P. Cornelius, W. L. Kath, and A. E. Motter, Realistic
+control of network dynamics, Nature Communications
+4, 1942 (2013).
+[11] Y.-Y. Liu, J.-J. Slotine, and A.-L. Barab´ asi, Observ-
+ability of complex systems, Proceedings of the National
+Academy of Sciences of the U.S.A. 110, 2460 (2013).
+[12] B. Fiedler, A. Mochizuki, G. Kurosawa, and D. Saito,
+Dynamics and Control at Feedback Vertex Sets. I: Infor-
+mative and Determining Nodes in Regulatory Networks,
+Journal of Dynamics and Diﬀerential Equations 25, 563
+(2013).
+[13] J. G. T. Za˜ nudo, G. Yang, and R. Albert, Structure-
+based control of complex networks with nonlinear dy-
+namics, Proceedings of the National Academy of Sci-
+ences of the U.S.A. 114, 7234 (2017).
+[14] L. A. Aguirre, L. L. Portes, and C. Letellier, Structural,
+dynamical and symbolic observability: From dynamical
+systems to networks, PloS One 13, e0206180 (2018).
+[15] C. T. Lin, Structural Controllability, IEEE Transactions
+on Automatic Control 19, 201 (1974).
+[16] J. Sun and A. E. Motter, Controllability transition and
+nonlocality in network control, Physical Review Letters
+110, 208701 (2013).
+[17] F. Pasqualetti, S. Zampieri, and F. Bullo, Controllabil-
+ity, Limitations and Algorithms for Complex Networks,
+IEEE Transactions on Control of Network Systems 1,
+40 (2013).
+[18] A. Haber, F. Molnar, and A. E. Motter, State Obser-
+vation and Sensor Selection for Nonlinear Networks,
+IEEE Transactions on Control of Network Systems 5,
+694 (2018).
+[19] J. Guan, T. Berry, and T. Sauer, Limits on recon-
+struction of dynamical networks, Physical Review E 98,
+022318 (2018).
+[20] A. N. Montanari and L. A. Aguirre, Particle ﬁltering of
+dynamical networks: Highlighting observability issues,
+Chaos 29, 033118 (2019).
+[21] R. Olfati-Saber and R. M. Murray, Consensus problems
+in networks of agents with switching topology and time-
+delays, IEEE Transactions on Automatic Control 49,
+1520 (2004).
+[22] N. Xue and A. Chakrabortty, Control Inversion: A
+Clustering-Based Method for Distributed Wide-Area
+Control of Power Systems, IEEE Transactions on Con-
+trol of Network Systems 6, 937 (2018).
+[23] F. Pasqualetti, F. Dorﬂer, and F. Bullo, Attack detec-
+tion and identiﬁcation in cyber-physical systems, IEEE
+Transactions on Automatic Control 58, 2715 (2013).
+[24] S. Zhang and V. Vittal, Design of wide-area power sys-
+tem damping controllers resilient to communication fail-
+ures, IEEE Transactions on Power Systems 28, 4292
+(2013).
+[25] A. K. Singh and B. C. Pal, Decentralized dynamic state
+estimation in power systems using unscented transfor-
+mation, IEEE Transactions on Power Systems 29, 794
+(2014).
+[26] S. Vivek, D. Yanni, P. J. Yunker, and J. L. Silverberg,
+Cyberphysical risks of hacked internet-connected vehi-
+cles, Physical Review E 100, 012316 (2019).
+[27] A. L. Barab´ asi, N. Gulbahce, and J. Loscalzo, Network
+medicine: A network-based approach to human disease,
+Nature Reviews Genetics 12, 56 (2011).
+[28] A. Vinayagam, T. E. Gibson, H. J. Lee, B. Yilmazel,
+C. Roesel, Y. Hu, Y. Kwon, A. Sharma, Y. Y. Liu,
+N. Perrimon, and A. L. Barab´ asif, Controllability anal-
+ysis of the directed human protein interaction network
+identiﬁes disease genes and drug targets, Proceedings of
+the National Academy of Sciences of the U.S.A. 113,
+4976 (2016).
+[29] C. Hammond, H. Bergman, and P. Brown, Patholog-
+ical synchronization in Parkinson’s disease: networks,
+models and treatments, Trends in Neurosciences30, 357
+(2007).
+[30] K. Lehnertz, S. Bialonski, M. T. Horstmann, D. Krug,
+A. Rothkegel, M. Staniek, and T. Wagnet, Synchro-
+nization phenomena in human epileptic brain networks,
+Journal of Neuroscience Methods 183, 42 (2009).
+[31] T. L. Fernando, H. M. Trinh, and L. Jennings, Func-
+tional Observability and the Design of Minimum Order
+Linear Functional Observers, IEEE Transactions on Au-
+tomatic Control 55, 1268 (2010).
+[32] L. S. Jennings, T. L. Fernando, and H. M. Trinh, Ex-
+istence conditions for functional observability from an
+eigenspace perspective, IEEE Transactions on Auto-
+matic Control 56, 2957 (2011).
+[33] J. Gao, Y.-Y. Liu, R. M. D’Souza, and A.-L. Barab´ asi,
+16
+Target control of complex networks, Nature Communi-
+cations 5, 5415 (2014).
+[34] I. Klickstein, A. Shirin, and F. Sorrentino, Energy scal-
+ing of targeted optimal control of complex networks,
+Nature Communications 8, 15145 (2017).
+[35] E. Czeizler, K. C. Wu, C. Gratie, K. Kanhaiya, and
+I. Petre, Structural Target Controllability of Linear Net-
+works, IEEE/ACM Transactions on Computational Bi-
+ology and Bioinformatics 15, 1217 (2018).
+[36] J. Li, X. Chen, S. Pequito, G. J. Pappas, and V. M. Pre-
+ciado, Structural Target Controllability of Undirected
+Networks, in Proc. IEEE Conf. Decis. Control (2018)
+pp. 6656–6661.
+[37] C. Commault, J. Van der Woude, and P. Frasca, Func-
+tional target controllability of networks: structural
+properties and eﬃcient algorithms, IEEE Transactions
+on Network Science and Engineering 7, 1521 (2019).
+[38] L. Wu, Y. Shen, M. Li, and F. X. Wu, Network Output
+Controllability-Based Method for Drug Target Identiﬁ-
+cation, IEEE Transactions on Nanobioscience 14, 184
+(2015).
+[39] D. G. Luenberger, An Introduction to Observers, IEEE
+Transactions on Automatic Control 16, 596 (1971).
+[40] M. Darouach, Existence and Design of Functional Ob-
+servers for Linear Systems, IEEE Transactions on Au-
+tomatic Control 45, 940 (2000).
+[41] H. Trinh and T. Fernando, Lecture Notes in Control
+and Information Sciences (Springer Berlin Heidelberg,
+2012).
+[42] T. Fernando, L. Jennings, and H. Trinh, Numerical im-
+plementation of a Functional Observability algorithm:
+A Singular Value Decomposition approach, in IEEE
+Asia Pac. Conf. Circuits Syst. (2010) pp. 796–799.
+[43] C.-T. Chen, Linear System Theory and Design , 3rd ed.
+(Oxford University Press, 1999).
+[44] F. Rotella and I. Zambettakis, A note on functional ob-
+servability, IEEE Transactions on Automatic Control
+61, 3197 (2016).
+[45] N. J. Cowan, E. J. Chastain, D. A. Vilhena, J. S.
+Freudenberg, and C. T. Bergstrom, Nodal dynamics,
+not degree distributions, determine the structural con-
+trollability of complex networks, PLoS One 7, e38398
+(2012).
+[46] D. Leitold, A. Vathy-fogarassy, and J. Abonyi, Control-
+lability and observability in complex networks – the ef-
+fect of connection types networks, Scientiﬁc Reports 7,
+151 (2017).
+[47] A. Arenas, A. D´ ıaz-Guilera, J. Kurths, Y. Moreno, and
+C. Zhou, Synchronization in complex networks, Physics
+Reports 469, 93 (2008).
+[48] F. A. Rodrigues, T. K. Peron, P. Ji, and J. Kurths, The
+Kuramoto model in complex networks, Physics Reports
+610, 1 (2016).
+[49] D. Eroglu, J. S. Lamb, and T. Pereira, Synchronisation
+of chaos and its applications, Contemporary Physics58,
+207 (2017).
+[50] F. Dorﬂer, M. Chertkov, and F. Bullo, Synchronization
+in complex oscillator networks and smart grids, Pro-
+ceedings of the National Academy of Sciences of the
+U.S.A. 110, 2005 (2013).
+[51] T. Nishikawa and A. E. Motter, Comparative analysis
+of existing models for power-grid synchronization, New
+Journal of Physics 17, 015012 (2015).
+[52] E. M. Izhikevich, Which model to use for cortical spiking
+neurons?, IEEE Transactions on Neural Networks 15,
+1063 (2004).
+[53] L. A. Aguirre, L. L. Portes, and C. Letellier, Observabil-
+ity and synchronization of neuron models, Chaos 27,
+103103 (2017).
+[54] F. Perini, E. Galligani, and R. D. Reitz, An analytical
+Jacobian approach to sparse reaction kinetics for com-
+putationally eﬃcient combustion modeling with large
+reaction mechanisms, Energy and Fuels26, 4804 (2012).
+[55] H. P. Mirsky, A. C. Liu, D. K. Welsh, S. A. Kay, and
+F. J. Doyle, A model of the cell-autonomous mammalian
+circadian clock, Proceedings of the National Academy
+of Sciences of the U.S.A. 106, 11107 (2009).
+[56] A. Mochizuki, B. Fiedler, G. Kurosawa, and D. Saito,
+Dynamics and control at feedback vertex sets. II: A
+faithful monitor to determine the diversity of molecular
+activities in regulatory networks, Journal of Theoretical
+Biology 335, 130 (2013).
+[57] V. Colizza, A. Barrat, M. Barthelemy, and A. Vespig-
+nani, The role of the airline transportation network in
+the prediction and predictability of global epidemics,
+Proceedings of the National Academy of Sciences of the
+U.S.A. 103, 2015 (2006).
+[58] T. H. Corman, C. E. Leiserson, R. L. Rivest, and
+C. Stein, Introduction to Algorithms , 2nd ed. (The MIT
+Press, 2001).
+[59] T. Fujito, On approximation of the submodular set
+cover problem, Operations Research Letters 24, 169
+(1999).
+[60] L. Bakule, Decentralized control: An overview, Annual
+Reviews in Control 32, 87 (2008).
+[61] Y. Yang, T. Nishikawa, and A. E. Motter, Small vul-
+nerable sets determine large network cascades in power
+grids, Science 358 (2017).
+[62] R. Lee, M. Assante, and T. Conway, Analysis of the
+Cyber Attack on the Ukrainian Power Grid , Tech. Rep.
+(SANS Industrial Control Systems, 2016).
+[63] J. Slay and M. Miller, Lessons Learned from the Ma-
+roochy Water Breach, Critical Infrastructure Protection
+253, 73 (2007).
+[64] J. P. Farwell and R. Rohozinski, Stuxnet and the future
+of cyber war, Survival 53, 23 (2011).
+[65] Lesson Learned: Risks Posed by Firewall Firmware Vul-
+nerabilities, Tech. Rep. (North American Electric Reli-
+ability Corporation, 2019).
+[66] S. Amin, A. C´ ardenas, and S. Sastry, Safe and Secure
+Networked Control Systems under Denial-of-Service
+Attacks, Hybrid Systems: Computation and Control
+5469, 31 (2009).
+[67] A. Teixeira, S. Amin, H. Sandberg, K. H. Johansson,
+and S. S. Sastry, Cyber security analysis of state esti-
+mators in electric power systems, in Proc. IEEE Conf.
+Decis. Control (2010) pp. 5991–5998.
+[68] J. Giraldo, D. Urbina, A. Cardenas, J. Valente,
+M. Faisal, J. Ruths, N. O. Tippenhauer, H. Sandberg,
+and R. Candell, A survey of physics-based attack detec-
+tion in cyber-physical systems, ACM Computing Sur-
+veys 51, 76 (2018).
+[69] P. J. Menck, J. Heitzig, N. Marwan, and J. Kurths,
+How basin stability complements the linear-stability
+paradigm, Nature Physics 9, 89 (2013).
+[70] P. J. Menck, J. Heitzig, J. Kurths, and H. J. Schellnhu-
+ber, How dead ends undermine power grid stability, Na-
+ture Communications 5, 3969 (2014).
+17
+[71] H. M. Singer, The COVID-19 pandemic: growth pat-
+terns, power law scaling, and saturation, Physical Biol-
+ogy 17, 055001 (2020).
+[72] B. Blasius, Power-law distribution in the number of con-
+ﬁrmed COVID-19 cases, Chaos 30, 093123 (2020).
+[73] A. Lesniewski, Epidemic control via stochastic optimal
+control (2020), arXiv:2004.06680.
+[74] C. Tsay, F. Lejarza, M. A. Stadtherr, and M. Baldea,
+Modeling, state estimation, and optimal control for the
+US COVID-19 outbreak, Scientiﬁc Reports 10, 10711
+(2020).
+[75] D. H. Morris, F. W. Rossine, J. B. Plotkin, and S. A.
+Levin, Optimal, near-optimal, and robust epidemic con-
+trol, Communications Physics 4, 78 (2021).
+[76] H. W. Hethcote, The Mathematics of Infectious Dis-
+eases, SIAM Review 42, 599 (2000).
+[77] A. Iggidr and M. O. Souza, State estimators for some
+epidemiological systems, Journal of Mathematical Biol-
+ogy 78, 225 (2019).
+[78] L. Wang and A. S. Morse, A Distributed Observer for
+a Time-Invariant Linear System, IEEE Transactions on
+Automatic Control 63, 2123 (2018).
+[79] V. Vittal, J. D. McCalley, P. M. Anderson, and
+A. Fouad, Power System Control and Stability (John
+Wiley & Sons, 2019).
+[80] A. Vaccaro and A. F. Zobaa, Wide Area Monitor-
+ing, Protection and Control Systems: The Enabler for
+Smarter Grids (IET, 2016).
+[81] K. Zhou and J. C. Doyle, Essentials of Robust Control ,
+Vol. 104 (Prentice Hall Upper Saddle River, NJ, 1998).
+[82] M. Newman, Networks: An Introduction (OUP Oxford,
+2010).
+[83] A.-L. Barab´ asi and R. Albert, Emergence of Scaling in
+Random Networks, Science 286, 509 (1999).
+[84] M. E. Newman and D. J. Watts, Renormalization group
+analysis of the small-world network model, Physics Let-
+ters A 263, 341 (1999).
+[85] R. D. Zimmerman, C. E. Murillo-Sanchez, and
+R. J. Thomas, MATPOWER: Steady-State Operations,
+Planning, and Analysis Tools for Power Systems Re-
+search and Education, IEEE Transactions on Power Sys-
+tems 26, 12 (2011).
+18
+Supporting Information
+Notation Throughout the main and supplementary
+text, we adopt the following nomenclature and notation.
+Column vectors are represented by bold lower-case letters
+(e.g.,x,y,z), matrices are represented by capital letters
+(e.g., X,Y,Z ), and sets are represented by calligraphed
+capital letters (e.g.,X,Y,Z). The exceptions to this no-
+tation are the observability and the controllability matri-
+ces, which are denoted byO andC, respectively, to avoid
+notation conﬂict with the complexity of order O(·) and
+the output matrix C. |V| is the cardinality (number of
+elements) of a set V. In denotes the identity matrix of
+sizen and 0m×n is anm×n null matrix (the subscript is
+often omitted when self-evident from the context). A⊥ is
+the orthogonal complement of the row space of A. A† is
+the Moore-Penrose inverse of A (i.e.,AA† =Ip). row(A)
+is the row space of A. A⊆B indicates thatA is a sub-
+set of B, and A⊂B further indicates a proper subset.
+spec(A) is the spectrum of matrixA. diag(A1,...,A n) is
+a block-diagonal matrix formed by matrices A1,...,A n.
+[A]ij andAij are used to denote the (i,j )-th entry of ma-
+trixA. The operator⊗ indicates the Kronecker product.
+x∼N(µ,σ ) is a realization of a random variable drawn
+from a Gaussian distribution with mean µ and standard
+deviationσ. x∼U [a,b ] is a realization of a random vari-
+able drawn from a uniform distribution in the interval
+[a,b ].
+I. BACKGROUND ON STRUCTURAL
+OBSER V ABILITY
+We ﬁrst recall Lin’s deﬁnition for structural control-
+lability [15] and observability [86]. Let a matrix A ∈
+{0,⋆}n×n be called a structured matrix if Aij is either
+a ﬁxed zero entry or an independent free parameter, de-
+noted by a ⋆. A matrix ˜A is a numerical realization of A
+if real numbers are assigned to all free parameters of A.
+Deﬁnition 1. The structured pair (A,C ) (or pair
+(A,B )) is structurally observable (controllable) if and
+only if there exists some numerical realization ( ˜A, ˜C) (or
+( ˜A, ˜B)) that is observable (controllable).
+Remark 1. Note that rank( ˜A)≤ rank(A). This upper
+bound is also known as structural or generic rank.
+The deﬁnition of structural observability has a strong
+graph-theoretic interpretation. In order to interpret the
+results below, we present additional notation and deﬁni-
+tions.
+The corresponding inference graph of a dynamical sys-
+tem (A,B,C ) is denoted by G(A,B,C ) ={V,E}, where
+V = X ∪U∪S and E = EX∪EU∪ES. The node
+sets are the state variables X = {x1,...,x n}, the in-
+put variablesU ={u1,...,u p}, and the output variables
+S ={y1,...,y q}. A link (xi,xj) (directed arrow from xj
+toxi) is an element ofEX ifAij is a free parameter entry
+of the structured matrix A, a link (xi,uj) is an element
+ofEU if Bij is a free parameter entry of the structured
+matrixB, and a link (yi,xj) is an element ofES ifCij is
+a free parameter entry of the structured matrix C. For
+brevity, when studying the observability property of a
+pair (A,C ) we refer to the corresponding inference graph
+simply as G(A,C ) = {X∪S ,EX∪ES}. Likewise, we
+useG(A,B ) = {X∪U ,EX∪EU} when considering the
+controllability property of a pair (A,B ).
+A subset of nodes V′⊆X has a dilation 1 in an infer-
+ence graph G(A,C ) if and only if |T (V′)| <|V′|, where
+T (V′) is the set of all nodes vi∈X∪S with the property
+that there is a direct link from a node inV′ tovi. LetDk
+be a minimal dilation set ofG(A,C ), that is, a set with
+the property that, for all D′k⊂D k, the subset D′k has
+no dilations. Let D =⋃kDk be the union of all minimal
+dilation sets ofG(A,C ).
+Theorem 1. [15] The pair (A,C ) is structurally ob-
+servable if and only if the corresponding inference graph
+G(A,C ) satisﬁes the following conditions:
+1. every state variable xi ∈ X has a path to some
+output variable yi∈S ;
+2.G(A,C ) has no dilations.
+Remark 2. An inference graph G(A,C ) has a dilation
+if there exists a set of k columns of [AT C T]T which con-
+tains nonzero entries in less thank rows of the submatrix
+formed by these k columns. In fact, G(A,C ) has a dila-
+tion if and only if rank[AT C T]T <n [87].
+II. STRUCTURAL FUNCTIONAL
+OBSER V ABILITY
+We generalize the concept of structural observability
+to structural functional observability. For all subsequent
+deﬁnitions and theorems, consider that the following as-
+sumptions hold.
+Assumption 1. LetF = [F T1 ... F Tr ]T, where each row
+Fi∈ R1×n hasn−1 zero entries and only a single nonzero
+entry (a free parameter entry). Let T ⊆X be a set of
+state variables that we wish to estimate, also referred to
+as “target nodes,” where xj∈T if and only if the j-th
+entry of some row Fi is a nonzero entry. In other words,
+state variables are targeted (i.e., sought to be estimated)
+independently.
+Assumption 2. Let rank[C T F T]T = q + r, where
+rank(C) =q and rank(F ) =r.
+1 Note that this deﬁnition of dilation is dual to Lin’s deﬁnition
+[15], as here we focus on structural observability rather than
+controllability.
+19
+Remark 3. Assumption 2 involves no loss of generality
+since the state of any node in the row([ C T F T]T) can
+be determined as a linear combination of outputs and
+estimated target nodes, hence not requiring estimation.
+Deﬁnition 2. The structured triple (A,C,F ) is struc-
+turally functionally observable if and only if there exists
+some numerical realization ( ˜A, ˜C, ˜F ) that is functionally
+observable.
+Theorem 2. A triple (A,C,F ) is structurally function-
+ally observable if and only if the corresponding inference
+graphG(A,C ) satisﬁes the following conditions:
+1. every state variable xi∈T has a path to some out-
+put variable yi∈S ;
+2.T ∩D =∅, where D is the union of all minimal
+dilation sets of G(A,C ).
+Proof. This proof follows from the ﬁve following lemmas.
+Lemma 1 and 2 establish the necessity of conditions 1 and
+2, respectively. Lemmas 4 and 5, together, establish the
+suﬃciency of conditions 1 and 2. The proof of Lemma 4
+is based on borrowing the basic idea from [88, Theorem
+C.3] and extending it to functional observability. Lemma
+3 is used in the proof of Lemma 4.
+We remind the reader that an equivalent condition to
+(3) for functional observability is [32]
+rank
+
+
+A−λI
+C
+F
+
+ = rank
+[
+A−λI
+C
+]
+(16)
+for all λ∈ C. Since condition (16) holds trivially for
+λ /∈ spec(A), we only need to consider the cases in which
+λ∈ spec(A) to establish the equality for a given triple
+(A,C,F ).
+Lemma 1 (Necessity of condition 1) . If there exists at
+least one state variable xi ∈ T that does not have a
+path to some output variable yi∈S , then, for any in-
+dependent choice of free parameters in the system ma-
+trices (A,C,F ), there is at least one λ∈ C such that
+rank
+[
+AT−λI C T F T]T > rank[AT−λI C T]T.
+Proof. Suppose that some nodes inX do not have a path
+to some output node in S. Let X1 be the set of state
+variables that have a path to some output variable, and
+X2 =X\X 1 denote all state variables that do not have
+a path to any output variable. Let |X1| = k and|X2| =
+n−k. After applying a permutation of coordinates such
+that the nodes in X1 appear ﬁrst, the matrices (A,C,F )
+have the form
+A =
+[
+A11 0
+A21 A22
+]
+,C =
+[C1 0],F =[F1 F2], (17)
+where A11 ∈ Rk×k, A21 ∈ R(n−k)×k, A22 ∈
+R(n−k)×(n−k), C1∈ Rq×k, F1∈ Rr×k, F2∈ Rr×(n−k),
+and 0 indicates a null vector or matrix of appropriate
+dimension. Note that there are no links from a node in
+X2 toX1∪S . Thus, we have the following matrix pencil:
+
+
+A−λI
+C
+F
+
+ =
+
+
+A11−λI 0
+A21 A22−λI
+C1 0
+F1 F2
+
+. (18)
+Now assume that (16) is satisﬁed. From (18), we have
+row(F2)⊆ row(A22−λI) for all λ∈ spec(A22), which
+implies
+row(F2)⊆
+⋂
+λ∈spec(A22)
+U⊥λ =
+
+ ⨁
+λ∈spec(A22)
+Uλ
+
+
+⊥
+=∅,
+(19)
+where ⊕ is the direct sum operator, Uλ is the left
+eigenspace ofA22 corresponding to the eigenvalueλ, and
+the second equality comes from the fact that, for an
+independent numerical realization of the free parame-
+ters, A has a complete set of eigenvectors. This shows
+that F2 contains only all-zero rows, which contradicts
+the assumption that T ∩X2 ⁄=∅. Therefore, we have
+rank
+[
+AT−λI C T F T]T > rank[AT−λI C T]T.
+Lemma 2 (Necessity of condition 2) .
+rank[AT C T F T] > rank[AT C T]T if T ∩D ⁄= ∅.
+Proof. Assume that T ∩D⁄ =∅. Pick xi∈T ∩D and
+there will be a minimal dilation setD′⊆D that contains
+xi. Let X2 =D′ andX1 =X\X 2, where |X1| = n−k
+and|X2| = k. After applying a permutation of coordi-
+nates such that the nodes inX1 appear ﬁrst, the matrices
+(A,C,F ) take the form
+A =
+[A1 A2], C =[C1 C2], F =[F1 F2], (20)
+where A1 ∈ Rk×n, A2 ∈ Rn×k, C1 ∈ Rq×(n−k), C2 ∈
+Rq×k, F1 ∈ Rr×(n−k), and F2 ∈ Rr×k. Since D′ is a
+dilation set, [AT2 C T2 ]T has at most k− 1 nonzero rows
+due to Remark 2. In addition, F2 contains at least one
+nonzero row because xi∈T . Let us pick φT∈ R1×k,
+which is the nonzero row of F2 that corresponds to the
+target node xi. By Assumption 1, the row vector φT
+contains a single nonzero entry in the corresponding col-
+umn of xi. Now we are ready to prove the Lemma
+by contradiction. Assuming that rank[ AT C T F T]T =
+rank[AT C T]T, it follows that φT∈ row([AT2 C T2 ]T), i.e.,
+there exists a nonzero vector yT∈ R1×(n+q) such that
+φT = yT[AT2 C T2 ]T. This implies yT[AT2 C T2 ]TD′\{xi} =
+01×(k−1 ), where [AT2 C T2 ]TD′\{xi} is the matrix [AT2 C T2 ]T
+after removing the corresponding column of state vari-
+able xi. It follows that rank([ AT2 C T2 ]TD′\{xi}) < k− 1,
+i.e.,D′\{xi} is also a dilation set. This contradicts the
+assumption thatD′ is a minimal dilation set. Therefore,
+we conclude that rank[AT C T F T]> rank[AT C T]T.
+20
+Lemma 3. [89, 90] Over all choices of free parameters
+in (A,B,C,D ) andλ∈ C, the structural rank of a matrix
+pencil
+P (λ) =
+[
+A−λI B
+C D
+]
+(21)
+is equal to n +l, where l is the largest number of disjoint
+paths from the input nodes ui∈U to the output nodes
+yi∈S inG(A,B,C ).
+Proof. See [89, 90].
+Lemma 4 (Suﬃciency of condition 1 for (16) for all
+λ ⁄= 0) . If every state variable xi ∈ T has a path
+to some output variable yi ∈ S, then, for almost
+any independent choice of free parameters in (A,C,F ),
+rank
+[
+AT−λI C T F T]T = rank[AT−λI C T]T for ev-
+ery λ∈ C\{ 0}.
+Proof. Let matrix ¯Pi(λ) be formed by removing the i-
+th row of
+[
+AT−λI C T F T]T and permuting the i-th
+column to the last column, i.e.,
+¯Pi(λ) =
+
+
+Ai−λIn−1 bi
+Ci ci
+Fi fi
+
+, (22)
+where Ai is the matrix formed by removing the i-th row
+andi-th column of A;Ci andFi are formed by removing
+the corresponding i-th column of matrices C and F , re-
+spectively;bi,ci, and fi are the i-th column of A−λI,
+C, and F , respectively. In G(A,C ), this corresponds to
+removing all incoming links to the i-th state variable xi.
+Thus, by maintaining all outgoing links from xi, we can
+viewxi as an input node corresponding to the input vec-
+torbi. We further deﬁne Pi(λ) as the matrix formed by
+removing the i-th row from matrix
+[
+AT−λI C T]T.
+For any nodexi∈T∪S , by assumption there is a path
+from xi∈T to some node in S. According to Lemma
+3, this leads to rank ¯Pi(λ) =n− 1 + 1 =n. In addition,
+the path from xi to some node in S is unaﬀected if we
+remove from ¯Pi(λ) all rows corresponding to matrix F .
+Therefore, for independent choices of the free parameters
+of (A,C,F ) and λ∈ C,
+rank ¯Pi(λ) = rank
+[
+Ai−λIn−1 bi
+Ci ci
+]
+= rankPi(λ). (23)
+For any node xi /∈T ∪S , we examine separately the
+cases in which there is and there is not a path from xi to
+T . If there is a path from xi to some node xj inT , by
+assumption there is a path fromxj to some node inS, so
+we conclude that there is a path from xi to some node in
+S. As a result, equation (23) also holds true for this type
+of node xi. Assume now that there are no paths from
+xi toT , which leads to two further possibilities: either
+there is a path from xi toS or no such path exists. In
+the former case, rank ¯Pi(λ) = rank Pi(λ) = n, while in
+the latter case we have rank ¯Pi(λ) = rankPi(λ) =n− 1.
+As a result, equation (23) still holds true for both cases.
+In summary, equation (23) holds for alln state variables.
+Next, assume that, for some particular choice of
+λ∈ C, rank
+[
+AT−λI C T F T]T > rank[AT−λI C T]T
+holds for any independent choice of the free param-
+eters in ( A,C,F ). Since the rank of both matrices
+in this inequality is upper bounded by n, we have
+rank
+[
+AT−λI C T]T < n. Thus, with this particular
+choice of λ, rank Pi(λ) < n for any xi ∈ X. That
+is, λ is the common root for the polynomial ξi(λ) =
+det(Pi(λ)), ∀xi ∈ X. Meanwhile, a necessary condi-
+tion for rank
+[
+AT−λI C T]T < n is rank(A−λI) < n
+or, equivalently, λ is a root of the polynomial ξ0(λ) =
+det(A−λI). Note that each polynomial ξi(λ) does not
+depend on the free parameters from the i-th row of A,
+and that the polynomial ξ0(λ) does not depend on any
+free parameters fromC. Thus, each free parameter in the
+system matrices (A,C ) does not appear in at least one
+of these polynomials. As a result, any common root of
+all polynomials must not be a function of any of the free
+parameters. The only possible common root that does
+not depend on any numerical realization of the free pa-
+rameters is λ = 0, which exists only when
+[
+AT C T]T
+is rank deﬁcient. Therefore, for any λ ∈ C\{ 0},
+rank
+[
+AT−λI C T F T]T = rank[AT−λI C T]T.
+Lemma 5 (Suﬃciency of condition 2 for (16) for λ = 0).
+rank[AT C T F T] = rank[AT C T]T ifT ∩D=∅.
+Proof. LetD be the union of all minimal dilation sets of
+G(A,C ). Let X2 =D andX1 =X\X 2, where |X1| =
+k and|X2| = n−k. After applying a permutation of
+coordinates such that the nodes in X1 appear ﬁrst, the
+matrices (A,C,F ) take the form
+A =
+[A1 A2],C =[C1 C2],F =[F1 0], (24)
+where A1 ∈ Rk×n, A2 ∈ Rn×(n−k), C1 ∈ Rq×k, C2 ∈
+Rq×(n−k), and F1∈ Rr×k. The second block in F con-
+tains only zero entries due to the assumption T∩D =∅.
+Now, if we assume that rank[ AT1 C T1 ]T < k, it follows
+that there is a subset D′⊆X 1 such that the submatrix
+formed by the corresponding columns ofA1 has less than
+|D′| nonzero rows. This means that X1 contains a di-
+lation and thus contains a minimal dilation set, which
+contradicts to the assumption that D is the union of
+all minimal dilation sets. As a result, rank[ AT1 C T1 ]T =
+k, i.e., row( F1) ⊆ row([AT1 C T1 ]T) and also row( F ) ⊆
+row([AT C T]T) since the second block of F is all-zeros.
+Therefore, rank[AT C T F T] = rank[AT C T]T.
+Remark 4. Note that we can haveT =X ,T∩D =∅ if
+and only ifD =∅, which implies that the inference graph
+G(A,C ) has no dilations. Therefore, the conditions of
+Theorem 2 reduce to the conditions of Theorem 1.
+21
+III. FUNCTIONAL OBSER V ABILITY AND THE
+RELA TED LITERA TURE ON T ARGET
+CONTROLLABILITY
+Motivated by the fact that controlling the entire state
+vector of a dynamical system is often unfeasible in large-
+scale network applications, Gao et al. [33] proposed the
+concept of target controllability, which is based on the
+concept of output controllability from control theory [91,
+Section 9.6]. Formally, a triple (A,B,F ) is said to be tar-
+get controllable if, for any initial statez(0) =Fx(0) and
+ﬁnal statez(t1) =Fx(t1), there exists an inputu(t) that
+steers the target vector z(t) = Fx(t) from z(0) to z(t1)
+in ﬁnite time. A triple ( A,B,F ) is target controllable if
+and only if
+rank(FC) =r, (25)
+where C = [ B AB A2B ... A n−1B] is the control-
+lability matrix and F ∈ Rr×n determines the tar-
+get variables to be controlled. Thus, target con-
+trollability is a suﬃcient and necessary condition
+for the invertibility of FW c(t)F T, where Wc(t) =∫t
+0eA(t−τ )BB TeAT(t−τ )dτ is the controllability Gramian,and therefore for the existence of a control law u(t) =
+−BTeAT(t1−t)F T(FW c(t1)F T)−1F (eAt1x(0)−x(t1)) ca-
+pable of steering from z(0) to z(t1) in ﬁnite time [91,
+Section 9.6].
+Given the duality between controllability and observ-
+ability, one might naively expect that the dual notion of
+“target observability” could be derived by duality from
+target controllability. For instance, the dual condition of
+(25) would be
+rank(OF T) =r, (26)
+whereO is the observability matrix deﬁned in (2). How-
+ever, while condition (25) is suﬃcient and necessary for
+the design of a controller capable of driving the state of
+the target variables to any ﬁnal state, we argue that con-
+dition (26) does not lead to the design of an estimator
+capable of reconstructing the state of the target variables.
+In fact, we now show that functional observability is the
+appropriate necessary and suﬃcient condition for the de-
+sign of such estimator.
+Formally, a pair (A,C ) is (completely) observable if,
+for any unknown initial state x(0), there exists a ﬁnite
+time t1 > 0 such that knowledge of the input u(t) and
+outputy(t) overt∈ [0,t 1] suﬃces to uniquely determine
+x(0). Observability is a suﬃcient and necessary condition
+for the invertibility of the observability GramianWo(t) =∫t
+0eATτCC TeAτdτ, and thus for the reconstruction of theinitial conditionx(0) from the output measurementsy(t)
+overt∈ [0,t 1]. That is,
+x(0) =W−1o (t1)
+∫ t1
+0
+eATτC Ty(τ)dτ, (27)
+where we assume here that u = 0 without loss of gener-
+ality [43].
+1 2
+3
+4
+FIG. 7. Inference graph G(A) for the triple (A,C,F ) in (30).
+The state variables{x1,x 2,x 3,x 4} are represented by nodes,
+where x4 is the sensor node (deﬁned by y = Cx) and x2 is
+the target node (deﬁned by z =F x).
+Like target controllability, we show that functional ob-
+servability is a property that characterizes the suﬃcient
+and necessary condition for the unique reconstruction of
+an unknown initial target state z(0) = Fx(0) from y(t)
+overt∈ [0,t 1]. Note that (27) implies
+Wo(t1)x(0) =
+∫ t1
+0
+eATτC Ty(τ)dτ (28)
+and that there exists some matrix K such that
+KWo(t1) = F if and only if row( F ) ⊆ row(Wo),
+where—because row(Wo) = row( O)—the latter holds
+true if and only if condition (3) is satisﬁed. Thus, if the
+system is functionally observable, multiplying (28) by K
+leads to
+Fx(0) =K
+∫ t1
+0
+eATτC Ty(τ)dτ. (29)
+Therefore, functional observability establishes a suﬃcient
+and necessary condition for the unique reconstruction of
+the initial target state z(0) =Fx(0) from y(t).
+This proof leads to the conclusion that, even though
+the target controllability condition (25) is not dual to the
+functional observability condition (3) in the form com-
+monly articulated in linear system theory, both prop-
+erties are related in the sense that they are necessary
+and suﬃcient conditions for the existence of a target con-
+troller (functional observer) capable of driving (estimat-
+ing) the state of the desired target variables. For com-
+pleteness, we note that the functional observability condi-
+tion (3) implies condition (26). This follows from the fact
+that if condition (3) is satisﬁed, then row( F )⊆ row(O).
+The converse, however, is not true as shown in the fol-
+lowing counter-example.
+Example 1. Consider the complete observability condi-
+tion (2), the functional observability condition (3), and
+the condition (26) for the triple
+A =
+
+
+0 0 0 0
+0 0 0 0
+a31 a32 0 0
+0 0 a43 0
+
+, C=[0 0 0 1 ], F=[0 1 0 0 ].
+(30)
+22
+Fig. 7 illustrates the inference graph G(A) as well as the
+target and sensor nodes corresponding to (30). In this
+scenario, the above conditions reduce to
+rank(O) = rank
+
+
+0 0 0 1
+0 0 a43 0
+a43a31 a43a32 0 0
+0 0 0 0
+
+ = 3< 4 =n
+(observability),
+rank
+[
+O
+F
+]
+= rank
+
+
+0 0 0 1
+0 0 a43 0
+a43a31 a43a32 0 0
+0 0 0 0
+0 1 0 0
+
+ = 4> rank(O)
+(functional observability),
+rank(OF T) = rank
+
+
+0
+a43
+0
+0
+
+ = 1 :=r
+(condition (26)).
+(31)
+From (31), we have that the triple ( A,C,F ) is neither
+observable nor functionally observable for any choice of
+parameters in A, but it satisﬁes (26). ∆
+IV. MINIMUM-ORDER FUNCTIONAL
+OBSER VER DESIGN
+Scalability issues of previous numerical proce-
+dures. Fernando and Trinh [31] provided a theoret-
+ical solution to the problem of designing a minimum-
+order functional observer, that is, of ﬁnding a minimum-
+order matrix F0 such that conditions (4)–(5) are sat-
+isﬁed for a triple ( A,C,F 0), where F0 is subjected to
+row(F0)⊇ row(F). For completeness, we show the scal-
+ability issues present in the direct numerical implemen-
+tation [42] of the theoretical results of [31] for the design
+of a minimum-order functional observer. Despite only
+commenting on this algorithm, we note that other imple-
+mentations [92–94] have reported improvements in per-
+formance but with no improvement in the scalability of
+the design algorithm.
+A two-stage algorithm is proposed in [42], where a
+recursive augmentation of F0 with extra row vectors is
+carried out in each stage until conditions (4) and (5)
+are satisﬁed. The numerical rank conditions in (4) and
+(5) are computed using SVD, which has complexity of
+order O(n3) and thus is not a very scalable approach
+to be used recursively (SVD is also often unstable for
+high-dimensional matrices). In a worst-case scenario,
+q = r = 1 and one has to estimate r0 = n−q ≈ n
+variables in order to design a stable functional observer.
+Under these circumstances, the worst-case scenario for
+the ﬁrst stage of this algorithm requires ﬁnding the min-
+imum F0 that satisﬁes (4) with n recursive iterations.
+Since each iteration requires at least one SVD compu-
+tation, the ﬁrst stage of the algorithm has complexity
+of order O(n4). Thus, the low scalability of this algo-
+rithm is a direct consequence of the use of SVD methods
+to compute the numerical rank. For the second stage,
+the worst-case scenario requires checking the rank condi-
+tion (5) for up to ∑nk=1(nk) = 2n− 1 possible submatri-
+ces, which has complexity of order O(2n). Despite this
+worst-case scenario complexity, usually the second stage
+of the algorithm requires checking (5) for just a few sub-
+matrices, or none at all (for instance, if the conditions of
+Corollary 1 stated below are satisﬁed).
+Structural conditions for functional observer de-
+sign. With applications in network systems in mind,
+consider that Assumptions 1 and 2 hold for the deriva-
+tion of the following results.
+Corollary 1. If every target node xi ∈ T has a self-
+link inG(A,C ) and condition (4) is true for a structured
+triple (A,C,F ), then condition (5) is true for the same
+triple.
+Proof. Given the condition that every target nodexi∈T
+has a self-link in G(A,C ), we show that condition (4)
+implies (5) for all λ. Consider ﬁrst condition (5) for λ =
+0. Since, by assumption, condition (4) holds true for
+F0 =F , then condition (5) can be restated for λ = 0 as
+rank
+
+
+FA
+C
+CA
+
+ = rank
+
+
+C
+CA
+F
+FA
+
+. (32)
+That is, condition (32) holds true if row( F ) ⊆
+row([C T (CA)T (FA )T]T). Since condition (4) is true,
+it follows that row(FA )⊆ row([C T (CA)T F T]T), i.e.,
+FA =D1
+[
+C
+CA
+]
++D2F (33)
+for some D1∈ R2q×n and D2∈ Rr×r. If matrix D2 is
+invertible, from equation (33), we have that
+F =D−12 FA−D−12 D1
+[
+C
+CA
+]
+. (34)
+This means that row( F )⊆ row([C T (CA)T (FA )T]T),
+satisfying condition (32).
+We now show thatD2 is indeed invertible if every tar-
+get node xi∈T has a self-link inG(A,C ). If this is true,
+thei-th entry of at least one row ofFA is a nonzero entry.
+Moreover, since xi is a target node, then, from Assump-
+tion 1, the i-th entry of one row of F is a nonzero entry.
+As a result, there is always a nonzero value that can be
+assigned to [D2]ii such that (33) holds true. Because this
+result holds for all target nodes xi ∈T , by induction,
+it follows that D2 has nonzero entries in all of its di-
+agonal elements. Moreover, since D2 is a map between
+structured matricesF andFA , it is also a structured ma-
+trix with independent free parameters [95]. As a result,
+23
+there is always some numerical realization of ( A,C,F ),
+and hence of D2, such that rank(D2) =r and thus D2 is
+invertible, which implies (34) and that condition (32) is
+satisﬁed.
+Consider now condition (5) forλ⁄= 0. From the results
+above, we have that
+rank
+
+
+C
+CA
+F
+
+ = rank
+
+
+C
+CA
+FA
+
+. (35)
+Since [(λF− FA )T C T (CA)T]T is a linear combina-
+tion of [F T C T (CA)T]T and [FA T C T (CA)T]T, both
+with the same rank since (35) is true, it follows that
+rank[(λF−FA )T C T (CA)T]T≤ rank[F T C T (CA)T]T.
+Finally, because (A,C,F ) are structured matrices, there
+is always some numerical realization ( ˜A, ˜C, ˜F ) such that
+the equality holds in this relation (and thus condition
+(5)) for all λ⁄= 0.
+Corollary 2. If (A,C,F ) is structurally functionally ob-
+servable, then Algorithm 2 returns a matrix F0 with the
+smallest order possible such that the rank condition (4)
+is satisﬁed for a structured triple (A,C,F 0) subject to the
+constraint that F0 has only one nonzero entry per row.
+Proof. From [31, Lemma 1], condition (4) can be satisﬁed
+for a F0 of minimum order by incrementally augmenting
+F0 with row vectors from
+row
+
+
+C
+CA
+F0
+F0A
+
+∩
+
+
+C
+CA
+F0
+
+
+⊥
+. (36)
+Here, we impose the constraint thatF0 (andF , from As-
+sumption 1) have only one nonzero entry per row. There-
+fore, condition (4) is only satisﬁed for a minimum-order
+F0 ifF0 is augmented by the minimum collection of stan-
+dard basis vectors B such that row(B) is a superset of
+(36), where bi∈B denotes a n-dimensional row vector
+with a nonzero element in the i-th coordinate and ze-
+ros elsewhere. Since condition (4) is satisﬁed if and only
+if row(F0A)⊆ row([C T (CA)T F T0 ]T, it follows that B
+is the minimum set of standard basis vectors such that
+row(B) is a superset of (36) if
+row(B)⊇ row(F0A)∩
+
+
+C
+CA
+F0
+
+
+⊥
+. (37)
+Let each element v′k ∈ M2 correspond to a stan-
+dard basis vector bk. By the deﬁnition of M2 in Al-
+gorithm 2, B2 = {bk : v′k ∈ M2,∀k} is the mini-
+mum set of standard basis vectors such that row(F0A)⊆
+row(B2). Likewise, the maximum matching search in
+Algorithm 2 determines the set of right-matched nodes
+M1, where each element v′j ∈ M1 corresponds to a
+standard basis vector bj. Note that B1 ={bj : v′j ∈
+M1,∀j} is the maximum set of standard basis vectors
+such that row(B1)⊆ row([C T (CA)T F T0 ]T). Given B1,
+we can deﬁne a minimum set of standard basis vectors
+B′1 such that row(B′1) = B⊥1 . By orthogonality, B′1 is
+the minimum set of standard basis vectors such that
+([C T (CA)T F T0 ]T)⊥⊆B⊥1 = row(B′1).
+Note that the elements of K =M2\M1 correspond
+to the standard basis vectors in B =B2\B1 =B2∩B′1.
+Hence, row(B) = row(B2)∩B⊥1 . Since B′1 andB2 are
+the minimum sets of standard basis vectors such that
+([C T (CA)T F T0 ]T)⊥⊆B⊥1 and row(F0A)⊆ row(B2), re-
+spectively, it can be concluded that B′ is the minimum
+set of standard basis vectors such that (37) is satisﬁed
+(and, therefore, row(B) is a superset of (36)). Thus, Al-
+gorithm 2 returns a minimum-order F0 subject to the
+stated constraint if F0 is incrementally augmented by
+standard basis vectors in B, which are associated with
+elements inK.
+Fig. 8 illustrates the application of Algorithm 2 to ﬁnd
+the minimum-order matrix F0 for the triple (A,C,F ) in
+Fig. 1A.
+Numerical setup for the comparative analysis of
+the observers. In Fig. 4, for individual generated net-
+works deﬁned by a system matrix A and some given sets
+S andT , we have a triple ( A,C,F ) in which we follow
+three steps to evaluate the observer performance. First,
+we design a Luenberger observer and a minimum-order
+functional observer following the procedures described
+in Methods. Second, using a fourth-order Runge-Kutta
+method, we simulate the dynamics of the system (1) and
+observer (10) excited by a step input ofu(t) = 10,∀t≥ 0
+(where B = [1... 1]T), with integration step δt = 0.01,
+and a total simulation timetf = 4 s (which is suﬃcient to
+reach a steady-state regime). The initial conditions were
+randomly drawn from a Gaussian distribution N (µ,σ ),
+where µ is the mean value and σ is the standard devi-
+ation, as follows: xi(0)∼N (0, 1) and wi(0)∼N (10, 1)
+for all i. Third, we compute the estimation error of each
+observer at each time step k as‖z(k)− ˆz′(k)‖, where
+z(k) = Fx(k) ∈ Rr is the (true vector value) of the
+target vector and ˆz′(k) ∈ Rr is the observer estimate
+of the target vector. Note that ˆz′(k) is inferred from
+the (n−q)-dimensional (r0-dimensional) vector ˆz(k) es-
+timated in (10) by a Luenberger (functional) observer.
+V. SENSOR PLACEMENT AND FUNCTIONAL
+OBSER VER DESIGN IN NONLINEAR SYSTEMS
+We show how our graph-theoretic results for the
+minimum sensor placement and minimum functional
+observer design can be applied to nonlinear systems.
+Using model (9) as a representative example, this
+is achieved through the following steps. First, we
+create a “nonlinear” inference graph ¯G = { ¯X, ¯E}
+24
+𝐶
+𝐶𝐴
+𝐹0
+𝐶
+𝐶𝐴
+𝐹0
+𝐹′
+(a) iteration 1
+(b) iteration 2
+𝐹0𝐴 𝑇
+𝐹′𝐴 𝑇
+★
+★
+FIG. 8. Illustrative example of Algorithm 2 applied to the problem in Fig. 1 A. On iteration 1, the algorithm builds the
+corresponding bipartite graph B for [C T (CA)T F T0 ]T, where F0←F . Note that a node vi∈V , corresponding to a row of C
+(or F0), is connected to v′j∈V ′ if xj is a sensor (or target) node. Likewise, a node vi∈V , corresponding to a row of CA,
+is connected to v′j ∈V ′ if xj is a “predecessor” node of a sensor node (i.e., a node with a link pointing to a sensor node).
+Using a maximum matching algorithm, the matched links Em and right-matched nodes in M1 are highlighted in yellow. We
+highlight the nodes in M2 (predecessors of target nodes deﬁned by F0) with a red outline, and deﬁne K =M2\M1 ={v′2}.
+After picking the element v′2 inK, and updating F0, the algorithm proceeds to iteration 2. The same steps are repeated.
+Since v′1 ∈ M2 is already a right-matched node, it follows that K = ∅ and the process terminates. Note that, in a
+straightforward implementation, the cardinality of V increases at every iteration, also increasing the computational burden
+in the maximum matching computation. We provide a MATLAB implementation of Algorithm 2 that uses an incremental
+procedure to mitigate this growth and avoid computation of the maximum matching for the whole bipartite graph at every
+step (https://github.com/montanariarthur/FunctionalObservability).
+of (9) (Fig. 6 B), where the bars are used to dis-
+tinguish from the linear case. Using the notation
+x = [S1 ... SN I1 ... IN R1 ... RN D1 ... DN]T, we
+identify xi∈ ¯X as the set of state nodes, ( xi,xj)∈ ¯E
+as a directed link from xj to xi if ˙xi is a function of
+xj in (9), and ¯A as the resulting binary adjacency ma-
+trix of ¯G [11, 14]. Second, we deﬁne the set of tar-
+get nodes T and the set of candidate sensor nodes K,
+where in our application Ii∈T if i is a target city and
+K ={D1,...,D N}\{Di : Ii∈T} . We note that there is
+always a path fromIi toDi and thatIi always has a self-
+link in ¯G. Third, given ( ¯G,T,K), we apply Algorithm 1
+to ﬁnd a reduced set of sensors S ⊆ Kfor structural
+functional observability. Fourth, we apply Algorithm 2
+to determine matrix F0 (i.e., the set of auxiliary state
+nodes to be estimated) and, as a result, the functional
+observer order for ( ¯A,C,F ), where C andF are the ma-
+trices representingS andT . Finally, we apply the results
+derived in [96], and also reported in [41, Section 6.2], to
+compute the functional observer parameters and show
+that the functional observer satisﬁes the theoretical con-
+ditions for asymptotic convergence of its state estimates,
+detailed as follows.
+Consider the following class of nonlinear systems stud-
+ied in [96]:
+
+
+
+˙x =Ax +f(x),
+y =Cx,
+z0 =F0x,
+(38)
+where f(x) : Rn ↦→ Rn is a nonlinear function
+not required to be Lipschitz. The epidemiologi-
+cal model (9) can be described as (38) by deﬁning
+x = [S1 ... SN I1 ... IN R1 ... RN D1 ... DN]T ∈
+Rn and f(x) = [ −β1S1I1/P1 ... −
+βNSNIN/PN β1S1I1/P1 ... β 1SNIN/PN 01×2N]T,
+wheren = 4N. Matrix A∈ Rn×n is deﬁned by the linear
+functions in (9). Matrices C and F0 are determined by
+Algorithms 1 and 2, respectively (third and fourth steps
+above, with C inferred fromS).
+Given (A,C,F 0) andf(x), a reduced-order functional
+observer can be designed to estimate the partial state
+25
+vectorz0 and thereby z =Fx (since F deﬁnes the ﬁrst
+r rows of F0, see Algorithm 2). Consider the following
+structure for the functional observer:
+{
+˙w =Nw +Jy +Lf1(y,z0),
+ˆz =Dw +Ey, (39)
+where (N,J,L,D,E ) and f1(x) are to be determined
+such that ˆz(t) converges asymptotically to z0(t). This
+stable convergence can be achieved by satisfying the con-
+ditions stated in [41, Theorem 6.1] as follows.
+1. For all i = 1,...,n , decompose f(x) as f(x) =
+f1(y,z0) +Wf2(x), where
+[f1(z0)]i =
+
+
+
+−βizjzkPi , for i≤N, if [F0]ji = 1
+and [F0]k(i+N ) = 1 for some j,k,
++βizjzkPi , for N <i≤ 2N, if [F0]ji = 1
+and [F0]k(i+N ) = 1 for some j,k,
+0, otherwise,
+(40)
+[Wf2(x)]i =
+
+
+
+−βi
+xix(i+N )
+Pi , for i≤N, if [F0]ji = 0
+or [F0]k(i+N ) = 0 for some j,k,
++βi
+xix(i+N )
+Pi , for N <i≤ 2N, if [F0]ji = 0
+or [F0]k(i+N ) = 0 for some j,k,
+0, otherwise.
+(41)
+Note that f1(z0) does not depend on y in the ap-
+plication we are considering, since we deﬁned in the
+main text that measures are taken only on the num-
+ber of dead cases Di (if a given group i is chosen
+as a “sensor” city), and that f(x) is not a function
+of Di. Importantly, the nonlinear function f1(z0),
+deﬁned in (40), can be shown to be Lipschitz with
+a constant Lipschitz constant κ, i.e.,
+‖f1(z0)−f1(¯z0)‖≤ κ‖z0− ¯z0‖, (42)
+where κ = maxi(βi).
+2. Consider the linear transformation in (11), PW =
+[W T1 W T2 ]T, and P−1 = [ P T1 P T2 ]T. Compute
+N1 = (ΦΩ†A12+F2A22)F†2 ,N2 = (ΩΩ†−Iq)A12F†2 ,¯L1 = ΦΩ†P1 +F2P2 and ¯L2 = (ΩΩ†−Iq)P1, where
+Ω = [ A12F⊥2 W1] and Φ = −[F2A22F⊥2 F2W2].
+Note thatW has a ﬁxed structure (with full-column
+rank) despite not being a uniquely deﬁned ma-
+trix and f2(x) being treated as an unknown in-
+put in the decomposition above. Then, it can
+be veriﬁed numerically that there exists matrices
+Q = QT ∈ Rr0×r0 and G∈ Rr0×q, and positive
+scalars β1 and β2, such that the following linear
+matrix inequality (LMI) holds:
+
+
+∆ Q¯L1 G¯L2
+¯LT1Q −βIn 0¯LT2GT 0 −β2In
+
+< 0, (43)
+where ∆ = QN1 +N T1 −GN2−N T2GT +κ2(β1 +
+β2)Ir0.
+Since there exists a decomposition f(x) =f1(y,z0) +
+Wf2(x) such thatf1(y,z0) is Lipschitz, and matrices Q
+andG such that the LMI in (43) is satisﬁed, condition 1 of
+[41, Theorem 6.1] is satisﬁed according to [41, Theorem
+6.2]. We can now design matrices ( N,J,L,D,E ) such
+that condition 2 of [41, Theorem 6.1] is satisﬁed, and
+thereby ˆz(t) converges asymptotically toz0(t), as follows
+[41, Section 6.2.3]: N =N1−ZN 2,J =T1A11 +T2A21−
+NT 1,L = ¯L1−Z ¯L2,D =Ir0, and E =F1−DT1, where
+Z =Q−1G, T1 = ΦΩ† +Z(Iq− ΩΩ†) and T2 =F2.
+VI. REAL-WORLD NETWORKS
+Fig. 9 shows, for the same real-world networks consid-
+ered in Fig. 2 B, the total number of observable nodes
+as a function of the minimum number of sensors. Table
+I presents the datasets of the real-world networks stud-
+ied in Figs. 2 B and 9, which includes networks previ-
+ously considered in controllability and observability stud-
+ies [9, 11].
+0 0.03 0.06 0.09
+n
+e
+u
+r
+o
+n
+a
+l
+f
+o
+o
+d
+ 
+w
+e
+b
+r
+e
+g
+u
+l
+a
+t
+o
+r
+y
+m
+e
+t
+a
+b
+o
+l
+i
+c
+a
+i
+r
+ 
+t
+r
+a
+f
+f
+i
+c
+e
+l
+e
+c
+t
+r
+o
+n
+i
+c
+p
+o
+w
+e
+r0.5
+0.6
+0.7
+0.8
+0.9
+1
+FIG. 9. Total number of observable nodes ∪xi∈SRi as a
+function of the number of sensor nodes q (normalized by N)
+in real-world networks. The set S is incremented by recur-
+sively adding sensors using Algorithm 1 while maximizing
+the incremental number of observable nodes at each step.
+See Methods for details on the network models.
+[86] J. L. Willems, Structural controllability and observabil-
+ity, Systems and Control Letters 8, 5 (1986).
+[87] R. D. Johnston, G. W. Barton, and M. L. Brisk, De-
+termination of the generic rank of structural matrices,
+26
+International Journal of Control 40, 257 (1984).
+[88] S. Sundaram, Fault-Tolerant and Secure Control Sys-
+tems (University of Waterloo, 2012).
+[89] J. W. van der Woude, A graph-theoretic characteriza-
+tion for the rank of the transfer matrix of a structured
+system, Mathematics of Control, Signals, and Systems
+4, 33 (1991).
+[90] J. W. van der Woude, The generic number of invariant
+zeros of a structured linear system, SIAM Journal on
+Control and Optimization 38, 1 (1999).
+[91] K. Ogata, Modern Control Engineering , 5th ed. (Pren-
+tice Hall, 2010).
+[92] T. Fernando and H. Trinh, A system decomposition ap-
+proach to the design of functional observers, Interna-
+tional Journal of Control 87, 1846 (2014).
+[93] F. Rotella and I. Zambettakis, A direct design procedure
+for linear state functional observers, Automatica70, 211
+(2016).
+[94] R. Mohajerpoor, H. Abdi, and S. Nahavandi, A new
+algorithm to design minimal multi-functional observers
+for linear systems, Asian Journal of Control 18, 842
+(2016).
+[95] T. Yamada and D. G. Luenberger, Generic properties
+of column structured matrices, Linear Algebra and its
+Applications 65, 189 (1985).
+[96] H. Trinh, T. Fernando, and S. Nahavandi, Partial-State
+Observers for Nonlinear Systems, IEEE Transactions on
+Automatic Control 51, 1808 (2006).
+[97] T. B. Achacoso and W. S. Yamamoto, Ay’s Neu-
+roanatomy of C. Elegans for Computation (CRC Press,
+1992).
+[98] D. J. Watts and S. H. Strogatz, Collective dynamics of
+‘small-world’ networks, Nature 393, 440 (1998).
+[99] N. D. Martinez, B. A. Hawkins, H. A. Dawah, and B. P.
+Feifarek, Eﬀects of sampling eﬀort on characterization
+of food-web structure, Ecology 80, 1044 (1999).
+[100] M. Huxham, S. Beaney, and D. Raﬀaelli, Do Parasites
+Reduce the Chances of Triangulation in a Real Food
+Web?, Oikos 76, 284 (1996).
+[101] N. D. Martinez, Artifacts or Attributes? Eﬀects of Res-
+olution on the Little Rock Lake Food Web, Ecological
+Monographs 61, 367 (1991).
+[102] R. Milo, S. Shen-Orr, S. Itzkovitz, N. Kashtan,
+D. Chklovskii, and U. Alon, Network Motifs: Simple
+Building Blocks of Complex Networks, Science 298, 824
+(2002).
+[103] R. Overbeek, N. Larsen, G. D. Pusch, M. D. Souza,
+E. S. Jr, N. Kyrpides, M. Fonstein, N. Maltsev, and
+E. Selkov, WIT: integrated system for high-throughput
+genome sequence analysis and metabolic reconstruction,
+Nucleic Acids Res. 28, 123 (2000).
+[104] J. Schellenberger, J. O. Park, T. M. Conrad, and B. Ø.
+Palsson, Database BiGG: a Biochemical Genetic and
+Genomic knowledgebase of large scale metabolic recon-
+structions, BMC Bioinformatics 11, 213 (2010).
+[105] J. Kunegis, KONECT - The Koblenz Network Collec-
+tion, in Proc. Int. Conf. on World Wide Web Compan-
+ion (2013) pp. 1343–1350.
+27
+TABLE I. Datasets of real-world networks considered in the paper.
+Type Name Vertices N Edges|E| Description
+Neuronal C. elegans [97, 98]* 297 2 ,345 Neuronal network of C. elegans.
+Food web Grassland [99] 88 137 Food web in Grassland.
+Ythan [100] 135 601 Food web in Ythan.
+Little Rock Lake [101]* 183 2 ,494 Food web in Little Rock Lake.
+Regulatory TRN-Yeast-2 [102] 688 1 ,079 Transcriptional network of S. cerevisiae.
+TRN-EC-2 [102] 418 519 Transcriptional network of E. coli.
+Metabolic C. elegans [103]* 453 2 ,040 Metabolic network of C. elegans.
+E. coli (iAF1260) [104] 1 ,668 6 ,142 Metabolic network of E. coli.
+S. cerevisiae (iND750) [104] 1 ,059 4 ,347 Metabolic network of S. cerevisiae.
+H. sapiens (RECON1) [104] 2 ,766 10 ,280 Metabolic network of H. sapiens .
+Air traﬃc US airports ( http://www.transtats.bts.gov)* 1,574 28 ,236 Air traﬃc network between US airports.
+Air traﬃc control ( http://www.fly.faa.gov)* 1 ,226 26 ,615 Preferred traﬃc route between US airports.
+Electronics s420 [102] 252 399 Sequential logic circuit.
+s838 [102] 512 819 Sequential logic circuit.
+Power grid Western US power grid [98]* 4 ,941 6 ,594 Power grid in the western states of the US.
+*These networks are also available through the KONECT database [105].

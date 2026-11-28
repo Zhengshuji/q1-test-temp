@@ -1,0 +1,674 @@
+Reliable algorithms for computing minimal dynamic covers
+Andras Varga
+German Aerospace Center
+DLR - Oberpfaffenhofen
+Institute of Robotics and System Dynamics
+D-82234 Wessling, Germany
+Andras.Varga@dlr.de
+Abstract— Minimal dimension dynamic covers play an im-
+portant role in solving the structural synthesis problems of
+minimum order functional observers or fault detectors, or in
+computing minimal order inverses or minimal degree solu-
+tions of rational equations. We propose numerically reliable
+algorithms to compute two basic types of minimal dimension
+dynamic covers for a linear system. The proposed approach is
+based on a special controllability staircase condensed form of
+a structured pair (A, [B1, B2]), which can be computed using
+exclusively orthogonal similarity transformations. Using such a
+condensed form minimal dimension covers and corresponding
+feedback/feedforward matrices can be easily computed. The
+overall algorithm has a low computational complexity and is
+provably numerically reliable.
+I. INTRODUCTION
+Our main motivation to address the computational as-
+pects of determining minimal dimension dynamic covers is
+the following concrete problem encountered in the design
+of least order fault detectors [14], [13]: for given proper
+rational matrices X1(λ) and X2(λ) with the same row
+dimensions, determine appropriate proper Y (λ) such that
+X1(λ)Y (λ) + X2(λ) has the least possible McMillan de-
+gree. Let (A, [B1, B2], C, [D1, D2]) be a minimal state-space
+realization of [ X1(λ) X2(λ) ] satisfying
+[ X1(λ) X2(λ) ] = C(λI − A)−1[ B1 B2 ] + [ D1 D2 ]
+It was shown in [6] that under certain conditions (i.e.,
+maximally observable realization), determining the appro-
+priate Y (λ) can be recast as a problem to compute a state
+feedback matrix F and a feedforward matrix G to achieve the
+cancellation of a maximum number of uncontrollable poles
+of the transfer-function matrix
+R(λ) = CF (λI − AF )−1BG + DG (1)
+where AF := A + B1F , BG = B1G + B2, CF = C + D1F ,
+and DG = D1G + D2. Different instances of this problem
+appear in solving various structural synthesis problems, as for
+example, the design of minimum order functional observers
+[4], determining minimal order inverses [1] or computation
+of minimal degree solutions of rational equations [6]. In all
+these cases, the proposed solution procedures reformulate
+these problems as minimum dynamic cover problems, which
+can be solved using the ”standard” method of [17] relying on
+subspace manipulation techniques employed in the geometric
+theory of linear systems [16].
+Turning such an approach into an efﬁcient and numerically
+reliable algorithm is not straightforward. A ﬁrst difﬁculty
+when performing the computations in [17] (see also [4]), is
+the need to reduce the system matrices to a special canonical
+form which exhibits the structural information necessary
+to solve the problem. However, this canonical form can
+only be computed by using non-orthogonal transformations
+resulted from a special basis selection procedure and is based
+on rank decisions involving successive powers of A. This
+approach is basically equivalent to test controllability by
+checking the rank of the explicitly constructed controllability
+matrix, which is known to be a notoriously ill-conditioned
+computational problem [7]. The second aspect is the possibly
+high computational complexity. Although the basis selection
+algorithms can be turned into reliable numerical compu-
+tations using, for example, the technique for the calculus
+with subspaces proposed in [5], the resulting algorithm has
+a worst-case computational complexity of O(n4), where n
+is the order of A. This high complexity is the result of
+the need to accumulate and apply at each reduction step
+the orthogonal transformations performed at one step (e.g.,
+the left and right orthogonal transformations to compute
+singular value decompositions). Thus it appears that there
+is no satisfactory algorithm to compute minimal dynamic
+covers and the associated feedback/feedforward matrices.
+In this paper we propose a numerically reliable and compu-
+tationally efﬁcient approach to compute a feedback matrix F
+and a possibly nonzero feedforward matrix G to achieve the
+desired cancellation of maximum number of uncontrollable
+poles in (1). We solve the problems of determining both F
+and G or only F which lead to cancellation of maximum
+number of uncontrollable poles. Solving these problems in-
+volves to compute bases for subspaces representing minimal
+dimension dynamic covers of Type II and Type I, respectively
+(see [4]). The main computational ingredient in these compu-
+tations is bringing the system matrices into special condensed
+forms which exhibit the structural information necessary to
+solve the problem. For the matrices in these condensed forms
+the computation of appropriate F and G is a simple, almost
+trivial task.
+The algorithm to compute the condensed form has two
+stages: (1) an orthogonal reduction of the structured pair
+(A, [B1, B2]) to a special controllability staircase form;
+and (2) a non-orthogonal transformation to zero addition-
+ally a minimum number of elements followed by special
+row/column block permutations. The orthogonal reduction
+part is based on employing techniques similar to that used
+in the controllability staircase form algorithms for standard
+systems [9], [8]. This part involves many rank decisions
+which can be computed by using reliable techniques (e.g.,
+singular values based rank evaluations). The non-orthogonal
+part of the reduction does not involve any rank computations
+and is performed to allow an easy computation of appropriate
+feedback/feedforward matrices. The overall algorithm has a
+low computational complexity and is provably numerically
+reliable.
+In the last part we also address shortly the solution
+of minimum cover problems with stability constraints. In
+the case the minimum cover problem with stabilization is
+solvable, we propose a reliable computational solution to this
+problem by exploiting the existing parametric freedom in the
+cover determination problem.
+II. COMPUTATION OF TYPE II MINIMAL
+DYNAMIC COVERS
+The computational problem which we solve is the follow-
+ing: given the pair (A, B) with A ∈ I Rn×n, B ∈ I Rn×m,
+and B partitioned as B = [ B1 B2 ] with B1 ∈ I Rn×m1,
+B2 ∈ I Rn×m2, determine the matrices F and G such
+that the pair (A + B1F, B1G + B2) has maximal number
+of uncontrollable eigenvalues. This problem is essentially
+equivalent [6] to compute a subspace V having least possible
+dimension satisfying
+(A + B1F )V ⊂ V
+span (B1G + B2) ⊂ V
+If we denote B1 = span B1 and B2 = span B2, then the above
+conditions can be rewritten also as conditions deﬁning a Type
+II dynamic cover [2], [4]
+AV ⊂ V + B1
+B2 ⊂ V + B1
+(2)
+The computation of the minimal dynamic covers relies
+on the reduction of the pair (A, [B1, B2]) to a particular
+condensed form, for which the solution of the problem
+is simple. This reduction is performed in two stages. The
+ﬁrst stage is an orthogonal reduction which represents a
+particular instance of the controllability staircase procedure
+of [9], [8] applied to the pair (A, [B1, B2]). This procedure
+can be seen as an orthogonal variant of the basis selection
+approach of [4] and therefore will be useful to construct
+both Type II and Type I minimal covers. In the second
+stage, additional zero blocks are generated in the reduced
+matrices using non-orthogonal transformations and by
+applying appropriate feedback and feedforward matrices.
+From the resulting overall transformation matrix, a basis
+for the minimum dynamic cover can be easily obtained. In
+what follows we present in detail these two stages.
+Stage I: Special Controllability Staircase Algorithm
+1. Set j = 1, r = 0, k = 2, ν(0)1 = m1, ν(0)2 = m2, A(0) =
+A, B(0)1 = B1, B(0)2 = B2, Z = In.
+2. Compute the orthogonal matrix U1 to compress the matrix
+B(j−1)1 ∈ I R(n−r)×ν(j−1)1 to a full row rank matrix
+U T1 B(j−1)1 :=
+[ Ak−1,k−3
+0
+] ν(j)1
+ρ(j)1
+ν(j−1)1
+3. Compute U T1 B(j−1)2 and partition it in the form
+U T1 B(j−1)2 :=
+[
+Ak−1,k−2
+X
+]
+ν(j)1
+ρ(j)1
+ν(j−1)2
+4. Compute the orthogonal matrix U2 to compress the matrix
+X ∈ I R(n−r−ν(j)1 )×ν(j−1)2 to a full row rank matrix
+U T2 X :=
+[
+Ak,k−2
+0
+]
+ν(j)2
+ρ(j)2
+ν(j−1)2
+5. Compute diag (I, U T2 )U T1 A(j−1)U1diag(I, U2) and parti-
+tion it in the form
+
+
+Ak−1,k−1 Ak−1,k Ak−1,k+1
+Ak,k−1 Ak,k Ak,k+1
+B(j)1 B(j)2 A(j)
+
+
+ν(j)1
+ν(j)2
+ρ(j)2
+ν(j)1 ν(j)2 ρ(j)2
+6. Compute for i = 1, . . . , k− 2
+Ai,k−1U1diag(I, U2) := [ Ai,k−1 Ai,k Ai,k+1 ]
+ν(j)1 ν(j)2 ρ(j)2
+7. Z ← Zdiag(Ir, U1) diag(Ir+ν(j)1 , U2).
+8. r ← r + ν(j)1 + ν(j)1 ; if ρ(j)2 = 0 then 𝓁 = j and Exit 1.
+9. If ν(j)1 + ν(j)2 = 0 then k ← k − 2, 𝓁 = j − 1, Exit 2;
+else, j ← j + 1, k ← k + 2, and go to Step 2.
+At the end of this algorithm ˆA = Z T AZ and ˆB = Z T B
+have the following form
+ˆA =
+[ Ac ∗
+O A ¯c
+] r
+n − r
+r n − r
+, ˆB =
+[ Bc
+O
+] r
+n − r
+where the pair (Ac, Bc) has only controllable eigenvalues,
+and A¯c contains the uncontrollable eigenvalues of A. The
+pair (Ac, Bc) is in the special staircase form with
+[ Bc|Ac ] =
+
+
+A1,−1 A1,0 A11 A12 · · · A1,2𝓁−2 A1,2𝓁−1 A1,2𝓁
+O A 2,0 A21 A22 · · · A2,2𝓁−2 A2,2𝓁−1 A2,2𝓁
+O O A31 A32 · · · A3,2𝓁−2 A3,2𝓁−1 A3,2𝓁
+O O O A 42 · · · A4,2𝓁−2 A4,2𝓁−1 A4,2𝓁
+... ... ... ... ... ... ... ...
+O O O O · · ·A2𝓁,2𝓁−2 A2𝓁,2𝓁−1 A2𝓁,2𝓁
+
+
+where A2j−1,2j−3 ∈ I Rν(j)1 ×ν(j−1)1 and A2j,2j−2 ∈
+I Rν(j)2 ×ν(j−1)2 are full row rank matrices for j = 1, . . . , 𝓁.
+To compute a Type II minimal cover, in the second
+reduction stage we use non-orthogonal upper triangular
+transformation matrices U = diag (Uc, In−r), respectively,
+to annihilate a minimum set of blocks in Ac. Assume Uc has
+a supra-diagonal block structure identical to that of Ac. The
+following procedure performs the second reduction stage
+by exploiting the full row rank of submatrices A2k−1,2k−3
+to zero the blocks A2k−1,2j, for j = k − 1, k, . . . , 𝓁 in row
+2k − 1 of Ac.
+Stage II: Special reduction for Type II Covers
+Set U = I.
+for k = 𝓁, 𝓁 − 1, . . . ,2
+for j = k − 1, k, . . . , 𝓁
+Compute U2k−3,2j such that
+A2k−1,2k−3U2k−3,2j + A2k−1,2j = 0
+For i = 1, 2, . . . ,2k − 1 compute
+Ai,2j ← Ai,2j + Ai,2k−3U2k−3,2j
+For i = 2j − 2, . . . ,2𝓁 compute
+A2k−3,i ← A2k−3,i − U2k−3,2jA2j,i
+end
+end
+At the end of Stage II, the upper triangular matrix Uc
+contains the accumulated non-orthogonal transformations
+performed in the reduction. Let ~Ac := U −1c AcUc, and ~Bc =
+[ ~Bc,1 ~Bc,2 ] := U −1c Bc be the system matrices resulted at the
+end of Stage II. Deﬁne also the feedback matrix ~Fc ∈ I Rm1×r
+partitioned column-wise compatibly with ~Ac
+~Fc = [ O F 2 · · · F2𝓁−2 O F 2𝓁 ]
+where F2j are chosen such that A1,−1F2j + A1,2j = 0 for
+j = 1 , . . . , 𝓁. Choose also G such that A1,−1G + A1,0 = 0.
+These choices are always possible since A1,−1 has full row
+rank.
+With the computed ~F and G we achieved that
+[
+~Bc,1 ~Bc,1G + ~Bc,2
+]
+=
+
+
+A1,−1 O
+O A 2,0
+O O
+O O
+... ...
+O O
+
+
+~Ac + ~Bc,1 ~Fc =
+
+
+A11 O · · · O A1,2𝓁−1 O
+A21 A22 · · · A2,2𝓁−2 A2,2𝓁−1 A2,2𝓁
+A31 O · · · O A3,2𝓁−1 O
+O A 42 · · · A4,2𝓁−2 A4,2𝓁−1 A4,2𝓁
+... ... ... ... ... ...
+O O · · · A2𝓁,2𝓁−2 A2𝓁,2𝓁−1 A2𝓁,2𝓁
+
+
+where the elements with bars have been modiﬁed in Stage
+II.
+Consider now the permutation matrix deﬁned by
+P T =
+
+
+O I ν(1)2 · · · O O O... ... ... ... ... ...
+O O · · · O I ν(𝓁)2 O
+Iν(1)1 O · · · O O O... ... ... ... ... ...
+O O · · · Iν(𝓁)1 O O
+O O · · · O O In−r
+
+ (3)
+If we deﬁne V = ZU P and F = [ ~Fc O ]V −1, then overall
+we achieved that
+V −1(B1G + B2) =
+
+
+˘B1
+O
+O
+
+
+V −1(A + B1F )V =
+
+
+˘A1 ∗ ∗
+O ˘A2 ∗
+O O A ¯c
+
+ ,
+where
+[ ˘B1 ˘A1 ] =
+
+
+A2,0 A2,2 A2,4 · · · A2,2𝓁
+O A4,2 A4,4 . . . A4,2𝓁
+... ... ... ... ...
+O O O A 2𝓁,2𝓁−2 A2𝓁,2𝓁
+
+
+˘A2 =
+
+
+A1,1 A1,3 · · · A1,2𝓁−1
+A3,1 A3,3 . . . A3,2𝓁−1
+... ... ... ...
+O O A 2𝓁−1,2𝓁−3 A2𝓁−1,2𝓁−1
+
+
+It follows by inspection that the pair ( ˘A1, ˘B1) is con-
+trollable. Thus, by the above choice of F and G, we
+made ∑𝓁i=1 ν(i)1 eigenvalues of A + B1F uncontrollable via
+B2G + B1, additionally to the n − r uncontrollable original
+eigenvalues. The ﬁrst nc = ∑𝓁i=1 ν(i)2 columns V1 of V
+satisfy
+AV1 = V1 ˘A1 − B1F V1, B 2 = V1 ˘B1 − B1G
+and thus, according to (2), span a Type II dynamic cover of
+dimension nc for the pair (A, [ B1 B2 ]). The following result
+can be shown using the results of [4]:
+Theorem 1: The Type II dynamic cover V = span V1 has
+minimum dimension.
+III. COMPUTATION OF TYPE I MINIMAL
+DYNAMIC COVERS
+The computational problem which we solve in this section
+is the following: given the pair (A, B) with A ∈ I Rn×n,
+B ∈ I Rn×m, and B partitioned as B = [ B1 B2 ] with
+B1 ∈ I Rn×m1, B2 ∈ I Rn×m2, determine the matrix F
+such that the pair (A + B2F, B1) has maximal number
+of uncontrollable eigenvalues. This problem is essentially
+equivalent [17] to compute a subspaceV having least possible
+dimension satisfying
+(A + B2F )V ⊂ V
+span B1 ⊂ V
+These conditions can be rewritten also as conditions deﬁning
+a Type I minimum dynamic cover [2], [4]
+AV ⊂ V + B2
+B1 ⊂ V (4)
+To compute Type I covers, we perform ﬁrst the Stage I
+orthogonal reduction on the pair (A, [B1, B2]), as done in
+the previous section. However, at Stage II the non-orthogonal
+reduction annihilates a different set of blocks in Ac. The
+following procedure performs the second reduction stage by
+exploiting the full row rank of submatrices A2k,2k−2 to zero
+the blocks A2k,2j−1, for j = k, k + 1, . . . , 𝓁 in row 2k of
+Ac.
+Stage II: Special reduction for Type I Covers
+Set U = I.
+for k = 𝓁, 𝓁 − 1, . . . ,2
+for j = k, k + 1, . . . , 𝓁
+Compute U2k−2,2j−1 such that
+A2k,2k−2U2k−2,2j−1 + A2k,2j−1 = 0
+For i = 1, 2, . . . ,2k compute
+Ai,2j−1 ← Ai,2j−1 + Ai,2k−2U2k−2,2j−1
+For i = 2j − 3, . . . ,2𝓁 compute
+A2k−2,i ← A2k−2,i − U2k−2,2j−1A2j−1,i
+end
+end
+Let ~Ac := U −1c AcUc and ~Bc = [ ~Bc,1 ~Bc,2 ] := U −1c Bc be
+the system matrices resulted at the end of Stage II. Deﬁne
+also the feedback matrix ~Fc ∈ I Rm2×r partitioned column-
+wise compatibly with ~Ac
+~Fc = [ F1 O F 3 · · · O F 2𝓁−1 O ]
+where F2j−1 are such that A2,0F2j−1 + A2,2j−1 = 0 for
+j = 1, . . . , 𝓁.
+Consider now the permutation matrix deﬁned by
+P T =
+
+
+Iν(1)1 O · · · O O O... ... ... ... ... ...
+O O · · · Iν(𝓁)1 O O
+O I ν(1)2 · · · O O O... ... ... ... ... ...
+O O · · · O I ν(𝓁)2 O
+O O · · · O O In−r
+
+
+If we deﬁne V = ZU P and F = [ ~Fc O ]V −1, then overall
+we achieved that
+V −1B1 =
+
+
+˘B1
+O
+O
+
+
+V −1(A + B2F )V =
+
+
+˘A1 ∗ ∗
+O ˘A2 ∗
+O O A ¯c
+
+ ,
+where
+[ ˘B1 ˘A1 ] =
+
+
+A1,−1 A1,1 A1,3 · · · A1,2𝓁−1
+O A3,1 A3,3 . . . A3,2𝓁−1
+... ... ... ... ...
+O O O A 2𝓁−1,2𝓁−3 A2𝓁−1,2𝓁−1
+
+
+˘A2 =
+
+
+A2,2 A2,4 · · · A2,2𝓁
+A4,2 A4,4 . . . A4,2𝓁
+... ... ... ...
+O O A 2𝓁,2𝓁−2 A2𝓁,2𝓁
+
+
+It follows by inspection that the pair ( ˘A1, ˘B1) is control-
+lable. Thus, by the above choice of F , we made ∑𝓁i=1 ν(i)2
+eigenvalues of A + B2F uncontrollable via B1, additionally
+to the n − r uncontrollable original eigenvalues. The ﬁrst
+nc = ∑𝓁i=1 ν(i)1 columns V1 of V satisfy
+AV1 = V1 ˘A1 − B1F V1, B 1 = V1 ˘B1
+and thus span a Type I dynamic cover of dimension nc for
+the pair (A, [ B2 B1 ]). The following result can be shown
+using the results of [4]:
+Theorem 2: The Type I dynamic cover V = span V1 has
+minimum dimension.
+IV. NUMERICAL ASPECTS
+The key reduction of system matrices to the special
+controllability form can be performed by using exclusively
+orthogonal similarity transformations. It can be shown that
+the computed condensed matrices ˆA and ˆB are exact for
+matrices which are nearby to the original matrices A and B,
+respectively. Thus this part of the reduction is numerically
+backward stable . In implementing the algorithm, the row
+compressions are usually performed using rank revealing
+QR-factorizations with column pivoting [3]. To make rank
+determinations even more reliable, QR-decompositions and
+singular value decompositions can be combined (see [9]).
+The rank revealing QR-decomposition is performed by
+employing Householder transformations, and these transfor-
+mations are immediately applied to B, A and Z, without
+accumulating them in U1 and U2. Thus, the reduction is
+essentially the same as that required to compute the Hessen-
+berg form of the matrix A, which amounts to about 7/3n3
+ﬂoating-point operations (ﬂops). Note that for solving the
+problem (1), the accumulation of Z is not even necessary,
+since all right transformations can be directly applied to C.
+The computations at Stage II to determine a basis for
+the minimal dynamic cover and the computation of fead-
+back/feedforward matrices involve the solution of many,
+generally overdetermined, linear equations. For the compu-
+tation of the basis for V, we can estimate the condition
+numbers of the overall transformation matrix by computing
+‖V ‖2F = ‖U ‖2F . If this norm is relatively small (e.g.,
+‖V ‖2F ≤ 10000) then practically there is no danger for a
+signiﬁcant loss of accuracy due to nonorthogonal reduction.
+Note that it is very important to compute these condition
+numbers, since large values of them provide a clear hint
+of possible accuracy losses. In practice, it sufﬁces to look
+at the largest magnitudes of elements of U used at Stage
+II to obtain equivalent information. For the computation of
+the feedback/feedforward matrices, condition numbers for
+solving the underlying equations can be also easily estimated.
+For the Stage II reduction, a simple operation count is
+possible by assuming all blocks 1 × 1 and this amounts to
+about n3/4 ﬂops.
+V. MINIMUM COVERS WITH STABILIZATION
+In some applications it is important to achieve simultane-
+ously that the resulting feedback is stabilizing. For a Type II
+cover, this amounts to determine F , G and V such that the
+resulting ˘A1 has all eigenvalues in an appropriate stability
+domain |C−. This goal can not always be achieved, but it is
+always possible to move a maximum number of eigenvalues
+in this domain. To show how this is possible, consider the
+matrix pair (P T ~AP, P T ~B), where ~A and ~B are the resulting
+matrices at the end of Stage II and P T is the permutation
+matrix (3). The matrices of this pair have the form
+P T ~B =
+
+
+O ~B12
+~B21 ~B22
+O O
+O O
+
+
+P T ~AP =
+
+
+~A11 ~A12 ~A13 ∗
+~A21 ~A22 ~A23 ∗
+O ~A32 ~A33 ∗
+O O O A¯c
+
+
+where the pair ( ~A11, ~B12) is controllable, and ~B21 and
+has full row rank. Note that the Stage II special reduction
+achieves basically to zero the block ~A31, while the feedback
+matrix F and feedforward matrix G achieve additionally to
+zero ~A21 and ~B22, respectively, by exploiting the full rank
+property of ~B21.
+Consider the transformation matrix
+T =
+
+
+I O O O
+X I O O
+O O I O
+O O O I
+
+
+partitioned in accordance with the structure of P T ~AP . It
+follows that
+T −1P T ~B =
+
+
+O ~B12
+~B21 B22
+O O
+O O
+
+
+T −1P T ~AP T =
+
+
+~A11 + ~A12X ~A12 ~A13 ∗
+A21 A22 A23 ∗
+~A32X ~A32 ~A33 ∗
+O O O A¯c
+
+
+where we denoted with bars the changed quantities. If we
+choose X such that ~A32X = 0, we can preserve the structure
+of the original pair (P T ~AP, P T ~B). Thus, deﬁning V as
+V = ZU P T, we can compute the feedback and feedforward
+matrices F and G exactly as before.
+With T chosen as above, the resulting ˘A1 is ~A11 + ~A12X
+and we can try to exploit this parametric freedom to move
+the eigenvalues of ~A11 to stable locations. The following
+straightforward computations are necessary for this purpose:
+1) Compute XN with orthonormal columns such that
+span XN is the right nullspace of ~A32.
+2) Compute ~F to place a maximum number of eigenval-
+ues of ~A11 + ~A12XN ~F into the stability domain |C−.
+3) Deﬁne X = XN ~F .
+All steps of this algorithms can be performed using nu-
+merically reliable computations. The computation of XN is
+straightforward, since ~A32 is part of a staircase form. Thus,
+no further rank determination is necessary and XN results
+from an RQ-like decomposition of ~A32 which exploits the
+full row rank of its leading nonzero rows. To determine
+~F , the most appropriate method is to apply a partial pole
+assignment technique like that of [10]. This approach can
+easily accommodate with non-stabilizable pairs, by moving
+only the controllable unstable eigenvalues of ~A11 into |C−. If
+the pair ( ~A11, ~A12XN ) is stabilizable then this algorithm can
+assign all unstable eigenvalues to arbitrary stable locations
+using minimum norm local feedbacks. In this way, the norm
+of X is minimized as well and thus also the condition
+number of the transformation matrix T . A similar approach
+can be devised for determining Type I minimal covers with
+stabilization.
+A speciﬁc aspect of determining minimal dynamic cov-
+ers is the non-uniqueness of the resulting solution triple
+(F, G, V ). This non-uniqueness manifests at several points
+of the proposed approach and can have negative or positive
+inﬂuence on the stabilizability properties determined by the
+triple ( ~A11, ~A12, ~A32). For example, selecting differently at
+Stage I the linearly independent columns in B(j−1)1 and
+B(j−1)2 or computing differently the blocks of U at Stage
+II when solving the underdetermined linear systems can
+lead to different minimal covers and different stabilizability
+properties. For numerical implementations, we recommend
+those solutions which ensure the best numerical properties of
+the proposed approach (e.g., selecting independent columns
+using column pivoting or determining least-norm solutions
+of all underdetermined linear systems).
+VI. CONCLUSIONS
+We proposed efﬁcient algorithms to compute two types
+of minimal dynamic covers, which have many important
+applications in various structural synthesis problems of linear
+systems. The proposed algorithms rely on the extensive use
+of orthogonal transformations. The use of non-orthogonal
+transformations at the ﬁnal step of the reduction process
+allows also to obtain a precise estimation of possible accuracy
+losses induced by the overall reduction. Thus the proposed
+algorithm, although not numerically stable, can be considered
+numerically reliable.
+The proposed approach has been extended recently [15] to
+generalized system representations, relying on the orthogonal
+staircase algorithm for descriptor systems proposed in [11].
+It is certainly possible to extended our approach to periodic
+systems as well along the lines of the recently proposed
+periodic staircase algorithm in [12].
+The Stage I algorithms for both standard and descriptor
+systems [15] has been implemented in Fortran 77 and can
+be used via a mex-ﬁle interface from MATLAB . Furthermore,
+the Stage II of the proposed approach has been implemented
+in MATLAB and underlies the implementation of methods
+to compute least order left or right inverses and least order
+solutions of linear rational equations. All this software is part
+of the DESCRIPTOR SYSTEMS Toolbox for MATLAB 1.
+1http://www.robotic.dlr.de/control/num/desctool.html
+VII. REFERENCES
+[1] E. Emre and L. M. Silverman. Minimal dynamic
+inverses for linear systems with arbitrary initial states.
+IEEE Trans. Autom. Control , 21:766 – 769, 1976.
+[2] E. Emre, L. M. Silverman, and K. Glover. Generalized
+dynamic covers for linear systems with applications
+to deterministic identiﬁcation and realization problems.
+IEEE Trans. Autom. Control , 22:26 – 35, 1977.
+[3] G. H. Golub and C. F. Van Loan. Matrix Computations.
+John Hopkins University Press, Baltimore, 1989.
+[4] G. Kimura. Geometric structure of observers for linear
+feedback control laws. IEEE Trans. Autom. Control ,
+22:846–855, 1977.
+[5] V . Klema and A. Laub. The singular value decompo-
+sition: Its computation and some applications. IEEE
+Trans. Autom. Control, 25:164 – 176, 1980.
+[6] A. S. Morse. Minimal solutions to transfer matrix
+equations. IEEE Trans. Autom. Control , 21:131–133,
+1976.
+[7] C. C. Paige. Properties of numerical algorithms related
+to computing controllability. IEEE Trans. Autom. Con-
+trol, 26:130 – 138, 1981.
+[8] P. Van Dooren. The generalized eigenstructure problem
+in linear systems theory. IEEE Trans. Autom. Control ,
+26:111–129, 1981.
+[9] A. Varga. Numerically stable algorithm for standard
+controllability form determination. Electron. Lett. ,
+17:74–75, 1981.
+[10] A. Varga. A Schur method for pole assignment. IEEE
+Trans. Autom. Control, 26:517–519, 1981.
+[11] A. Varga. Computation of irreducible generalized state-
+space realizations. Kybernetika, 26:89–106, 1990.
+[12] A. Varga. Computation of Kalman decompositions of
+periodic systems. Proc. of ECC’2003, Cambridge, UK ,
+2003.
+[13] A. Varga. New computational approach for the design
+of faul detection and isolation ﬁlters. In M. V oicu (Ed.),
+Advances in Automatic Control , pp. 367–381, Kluwer
+Academic Publishers, 2003.
+[14] A. Varga. On computing least order fault detectors
+using rational nullspace bases. Prepr. of IFAC Symp.
+SAFEPROCESS’2003, Washington D.C., 2003.
+[15] A. Varga. Reliable algorithms for computing minimal
+dynamic covers for descriptor systems (in preparation),
+2003.
+[16] W. M. Wonham. Linear Multivariable Control: a
+Geometric Approach. Springer Verlag, New York, 1979.
+[17] W. M. Wonham and A. S. Morse. Feedback invariants
+of linear multivariable systems. Automatica, 8:93–100,
+1972.

@@ -160,8 +160,8 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 4. 若专家建议算法：优先 FPT 定理，固定 $q$ 作为第二定理。
 
 > **下一阶段方案（2026-11-28）**：见 [workspace/support/project_management/12_next_stage_plan.md](workspace/support/project_management/12_next_stage_plan.md)。
-> 结论：上界缺"坏集在分层下闭"（⇒ 内层 PIT），下界缺"可行集是薄的"（⇒ gadget 底座）；
-> 先做 A1/A2（分层 + 内层 PIT，目标"固定 $U$ 的可行性 $\in\mathrm{RP}$"），并行保留薄集构造。
+> **内层已闭合**：固定 $U$ 的可行性 $\iff$ $\gcd$（全部 $d'$-子式，在 $\mathbb C(t)[\lambda]$ 上）次数为 $0$——[773](workspace/q1_false/feasibility_geometry/attempts/773_generic_gcd_dichotomy.md)，[已证-纸面]。
+> 因此"薄可行"不存在，682 的随机化路线作废；**唯一剩下的是外层 $\exists U$（Grassmann）与位复杂度**。
 
 ---
 

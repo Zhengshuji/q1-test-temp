@@ -122,14 +122,26 @@ def check(name, A, C, W, Zp, H, Gp, params, witness):
     # --- the pencil and its generic gcd ------------------------------------
     P = lam * H - H * Zpp - Gp
     f = minors_of(P, H.rank())
+
+    # hypothesis of the (=>) direction: some d'-minor has a NONZERO CONSTANT
+    # lambda-leading coefficient (it is the corresponding minor of H)
+    lead = [sp.Poly(fi, lam).coeff_monomial(lam**d) if sp.Poly(fi, lam).degree() == d else 0
+            for fi in f]
+    lead = [sp.simplify(x) for x in lead]
+    nonzero_const = [x for x in lead if x != 0 and not sp.sympify(x).free_symbols]
+    assert nonzero_const, f"{name}: no d'-minor with a nonzero constant leading coeff"
+    assert all(not sp.sympify(x).free_symbols for x in lead if x != 0), \
+        f"{name}: a leading coefficient depends on theta (hypothesis violated)"
+
     g = generic_gcd(f, params)
     deg = g.degree()
     dimU, dimT = H.rank(), Wbot.rank()
     dim_sum = sp.Matrix.vstack(*[sp.Matrix(v) for v in U + T]).rank()
     a = dimU + dimT - dim_sum
     print(f"{name}: d'={dimU}, a=dim(U cap T)={a}, "
-          f"#{len(params)} fibre params, generic gcd degree = {deg}")
-    assert deg == 0, f"{name}: generic gcd has positive degree (branch ii/iii)"
+          f"#{len(params)} fibre params, lam^{d}-coefficients {nonzero_const}, "
+          f"generic gcd degree = {deg}")
+    assert deg == 0, f"{name}: generic gcd has positive degree => infeasible (773)"
 
     # --- specialisation at the documented witness --------------------------
     fs = [sp.expand(fi.subs(witness)) for fi in f]
@@ -144,7 +156,7 @@ def main() -> int:
     for name, build in (("733", instance_733), ("764", instance_764)):
         A, C, W, Zp, H, Gp, params, witness = build()
         check(name, A, C, W, Zp, H, Gp, params, witness)
-    print("PASS: both instances have generic gcd 1 (branch (i) of the dichotomy)")
+    print("PASS: both instances have generic gcd 1, hence are feasible (773)")
     return 0
 
 

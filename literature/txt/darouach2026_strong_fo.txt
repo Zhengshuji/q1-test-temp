@@ -1,0 +1,726 @@
+1
+Strong Functional Observability and Strong
+Functional Detectability: Applications to Functional
+Observer Design for Systems with Unknown Inputs
+M. Darouach
+Abstract—This paper investigates strong functional observ-
+ability, strong functional detectability, and strong ∗ functional
+detectability for continuous-time linear systems with unknown
+inputs in both the state and measurement equations. Extending
+Kratz’s finite algebraic approach [26], zero-output trajectories
+are characterized through the projected kernel of a finite matrix,
+without differentiating the unknown inputs. This characterization
+yields a necessary and sufficient rank condition for strong
+functional observability. For strong functional detectability, a
+frequency-dependent rank criterion involving only the original
+system matrices is derived, along with an equivalent finite test
+based on reduced zero-output dynamics. Strong ∗ functional
+detectability is then characterized by an additional algebraic
+rank condition, and its relationship with the existence of stable
+functional observers is examined. A constructive observer design
+procedure based on constrained Sylvester equations is also
+developed. Particular cases and a numerical process example
+illustrate the theoretical results.
+Keywords.Strong functional observability, strong func-
+tional detectability, strong ∗ functional detectability, functional
+unknown-input observer, constrained Sylvester equations.
+I. INTRODUCTION
+Observability is a fundamental structural property of dy-
+namical systems and plays a central role in estimation, control,
+monitoring, and fault diagnosis. Since the pioneering contri-
+butions of Kalman [1] and Luenberger [2], [3], observability
+theory has become a cornerstone of modern systems and
+control theory. Classical observability concerns the recon-
+struction of the complete state vector from available output
+measurements and provides the theoretical foundation for
+state observer design. In many practical applications, however,
+only a prescribed linear functionz(t) =Lx(t)needs to
+be estimated. Such a function may represent a performance
+variable, a physical quantity of interest, a fault indicator, or a
+combination of state variables used for monitoring and control.
+Direct estimation of these quantities can reduce the observer
+order and computational complexity, particularly in large-scale
+and interconnected systems, without requiring complete state
+observability [4]-[21], [29], [33]-[34] .
+These considerations have motivated the development of
+functional observabilityand functional observer design, no-
+tably through the contributions of Fernando and coauthors
+[7]–[10]; see also [15]-[17]. Functional observability concerns
+M. Darouach is with the Universit ´e de Lorraine, Centre de Recherche
+en Automatique de Nancy (CRAN UMR-7039, CNRS), IUT de Longwy,
+186 rue de Lorraine 54400, Cosnes et Romain, France. (email:
+mohamed.darouach@univ-lorraine.fr)
+the reconstruction of a prescribed function of the state rather
+than the entire state vector. Various algebraic and geometric
+characterizations, together with constructive observer design
+methods, have been developed in [16]–[19]. A closely related
+concept isfunctional detectability, which ensures the asymp-
+totic reconstruction of the prescribed linear function of the
+state [16], [28].
+In practice, many engineering systems are affected by
+unknown disturbances, faults, or unmeasured inputs, which
+further complicate state estimation. In particular, unknown
+inputs may generate nonzero state trajectories while leaving
+the measured outputs identically zero. This difficulty has moti-
+vated the study ofstrong observabilityandstrong detectability
+[30]-[32]. Hautus [28] investigated strong detectability and
+its relationship with observer design, while Kratz [26], [27]
+developed a finite algebraic construction for strong observ-
+ability without requiring differentiability of the unknown in-
+puts. These developments provide an important theoretical
+foundation for unknown-input observer (UIO) design [35],
+[38]-[41], whose objective is to estimate the system state
+despite the presence of unknown disturbances. When only a
+prescribed function of the state is required, this leads naturally
+tofunctional unknown-input observers. Their design has been
+investigated, in particular, by Darouach [22], Fernando and
+coauthors [23], and [25].
+Despite these developments, the structural relationships
+between functional observability, detectability, and unknown-
+input estimation remain less fully understood. A central ques-
+tion is to determine under which conditions a prescribed
+linear function of the state can be uniquely recovered or
+asymptotically determined in the presence of unknown inputs
+affecting both the state and measurement equations. Equally
+important is establishing how these conditions relate to the
+existence and design of stable functional observers.
+Motivated by Kratz’s approach [26], [27], this paper de-
+velops finite algebraic characterizations ofstrong functional
+observability(SFO),strong functional detectability(SFD), and
+strong∗ functional detectability(S ∗FD) for continuous-time
+linear systems with unknown inputs. The proposed approach
+characterizes the initial states of admissible zero-output trajec-
+tories through the projected kernel of a block matrix, without
+differentiating the unknown inputs, and yields a necessary
+and sufficient rank condition for SFO. For SFD, generalized
+coefficient chains lead to a frequency-dependent rank con-
+dition involving only the original system matrices, together
+with an equivalent finite computational test based on reduced
+arXiv:2611.27296v1  [eess.SY]  20 Nov 2026
+2
+zero-output dynamics. S ∗FD is subsequently characterized by
+combining SFD with an additional algebraic rank condition.
+The relationships between these properties and stable func-
+tional observers are then examined, and a constructive observer
+design procedure based on constrained Sylvester equations
+is developed. The proposed approach extends the results of
+[16] to the analysis of strong functional observability and
+detectability, as well as to the design of functional observers
+for systems with unknown inputs.
+Throughout this paper,RandCdenote the real and
+complex fields, respectively, and ⊤ denotes transposition.
+The symbolsI n and0denote identity and zero matrices of
+appropriate dimensions. For a matrixM,rank(M),kerM,
+ImM, andRow(M)denote its rank, null space, column space,
+and row space, respectively. The notationcol(M 1, . . . , Mh)
+denotes vertical concatenation ande i theith canonical basis
+vector. A generalized inverseM − satisfiesM M−M=M.
+ForG∈R p×d, letG ⊥ ∈R (p−rankG)×p be a full-row-rank
+matrix satisfyingG ⊥G= 0, so thatkerG ⊥ = ImG. For a
+square matrixA,σ(A)denotes its spectrum,Re(λ)the real
+part ofλ, andC − ={λ∈C: Re(λ)<0}. A matrix is
+Hurwitz if its spectrum lies inC −, while eigenvalues with
+nonnegative real parts are called nonstable. Forλ∈σ(A),
+mA(λ)denotes its algebraic multiplicity,A λ =A−λI n,
+andE A(λ) = kerA mA(λ)λ the corresponding generalized
+eigenspace. Spectral spaces and rank conditions involving
+complexλare understood overC.
+II. PRELIMINARIES
+We first introduce the system model and the finite Kratz
+construction used throughout the paper.
+Consider the continuous-time linear system
+˙x(t) =Ax(t) +Bu(t) +F d(t),(1a)
+y(t) =Cx(t) +Gd(t),(1b)
+z(t) =Lx(t),(1c)
+with initial statex(0)∈R n. The system matrices are real
+and have the following dimensions:A∈R n×n,B∈R n×m,
+F∈R n×d,C∈R p×n,G∈R p×d, andL∈R r×n. We
+assume that the unknown inputd(t)∈L 1loc([0,∞);R d)and
+that the corresponding state trajectoryx(t)is continuous. Let
+M∈R s×n andΓ∈R s×d. For each integerh≥1, define
+O(M,A,h) =
+
+
+M
+M A
+...
+M Ah−1
+
+ and the lower block-triangular matrix
+T(M,F,Γ,h) =
+
+
+Γ 0· · ·0
+M FΓ . . . ...
+... . . . . . . 0
+M Ah−2F· · ·M FΓ
+
+ .
+More precisely, its(i, j)block,0≤i, j < h, is
+ 
+T(M,F,Γ,h)
+
+ij =
+
+
+
+M Ai−j−1F, j < i,
+Γ, j=i,
+0, j > i.
+Define
+S(M,F,Γ,h) =
+O(M,A,h) T(M,F,Γ,h)  .(2)
+The dimensions are
+O(M,A,h) ∈R hs×n,
+T(M,F,Γ,h) ∈R hs×hd,
+S(M,F,Γ,h) ∈R hs×(n+hd).
+In particular,S (C,F,G,1) =
+C G  ,andS (C,F,G,2) = C G0
+CA CF G
+
+.The notions of SFO, SFD, and S ∗FD are
+considered for system (1) withu(t) = 0. The corresponding
+zero-output dynamics are governed by
+˙x(t) =Ax(t) +F d(t), Cx(t) +Gd(t) = 0.(3)
+Our objective is to determine, through finite matrix com-
+putations, whether zero output implies thatLx(t)vanishes
+identically or converges to zero ast→ ∞. Following Kratz’s
+approach [26], consider the finite algebraic relations associated
+with (3):
+xj+1 =Ax j +F dj,
+0 =Cx j +Gd j, j= 0, . . . , h−1.(4)
+Here,x j ∈R n andd j ∈R d are algebraic Kratz coefficients.
+The Kratz construction is not a time discretization of the
+continuous-time system, and the indexjdoes not represent
+a discrete-time instant. In particular,x 0 denotes the first alge-
+braic coefficient and should not be confused with the initial
+statex(0)of an arbitrary trajectory. The equalityx(0) =x 0
+holds only when a trajectory with this initial state is explicitly
+constructed. From (4), we obtain
+xj =A jx0 +
+j−1X
+i=0
+Aj−1−iF di.(5)
+Substituting into the zero-output constraint yields
+CA jx0 +
+j−1X
+i=0
+CA j−1−iF di +Gd j = 0.(6)
+Introducingχ h = col(x0, d0, . . . , dh−1), the equations (6) can
+be written in the compact form
+S(C,F,G,h)χh = 0.(7)
+The following lemma establishes the equivalence between
+equation (7) and the algebraic chain (4).
+Lemma 1.For a prescribedx 0 ∈R n andh≥1, there
+existd 0, . . . , dh−1 satisfying(7)if and only if there exist
+x1, . . . , xh andd 0, . . . , dh−1 satisfying(4). For each fixed
+(x0, d0, . . . , dh−1), the algebraic coefficientsx 1, . . . , xh are
+uniquely determined.
+Proof.Suppose first that (4) holds. Successive substitution of
+the state equations gives (5). The zero-output equations then
+yield (6), which is equivalent to (7).
+Conversely, we proceed by induction onh. Forh= 1, the
+equationS (C,F,G,1)χ1 = 0reduces toCx 0 +Gd 0 = 0.Taking
+x1 =Ax 0 +F d0 gives both equations in (4). Forh= 2, the
+equationS (C,F,G,2)χ2 = 0givesCx 0+Gd0 = 0, CAx 0+
+CF d0 +Gd 1 = 0.Introduce the algebraic coefficientx 1 =
+3
+Ax0 +F d0. The second equation then becomesCx 1 +Gd 1 =
+0.Introducingx 2 =Ax 1 +F d1 completes the algebraic chain
+forh= 2. Now suppose that the equivalence holds for some
+h≥2, and considerS (C,F,G,h+1)χh+1 = 0.Its firsthblock
+rows giveS (C,F,G,h) col(x0, d0, . . . , dh−1) = 0.By the induc-
+tion hypothesis, there exist uniquely determined coefficients
+x1, . . . , xh satisfyingx j+1 =Ax j +F dj, Cx j +Gd j =
+0,0≤j < h.The last block row ofS (C,F,G,h+1)χh+1 = 0
+isCA hx0 + Ph−1i=0 CA h−1−iF di +Gd h = 0.Using (5), this
+becomesCx h+Gdh = 0.Introducing the algebraic coefficient
+xh+1 =Ax h+F dh completes the chain. Thus, the equivalence
+holds forh+ 1, and the proof follows by induction.
+Forh≥1, defineΠ 0,h =
+In 0n×hd ,X h =
+Π0,h kerS (C,F,G,h),and setX 0 =R n. Forh=n, set
+Π0 = Π0,n and let
+ImV=X n = Π0 kerS (C,F,G,n),(8)
+whereV∈R n×w has full column rank andw= dimX n.
+Thus, a basis ofX n is obtained from the null space of a single
+matrix. For eachh≥0, choose a full-row-rank matrixQ h ∈
+R(n−dimX h)×n such thatX h = kerQ h. In particular,ImV=
+Xn = kerQ n. The following lemma establishes the properties
+of the subspacesX h and their relationship with admissible
+zero-output trajectories.
+Lemma 2.The following properties hold:
+1)The spacesX h satisfyX 0 ⊇ X1 ⊇ · · · ⊇ Xn =X n+1 =
+· · ·.
+2)Every admissible zero-output trajectory on[0, T]satis-
+fiesx(t)∈ Xn, t∈[0, T].
+3)Everyv∈ X n is the initial state of an admissible zero-
+output trajectory. Moreover, there exist matricesK∈
+Rd×w andA h ∈R w×w, wherew= rankV, such that
+CV+GK= 0, AV+F K=V A h.(9)
+Proof. 1)Recall thatX h = Π 0,h kerS (C,F,G,h).By the
+definition of the projected kernel and Lemma 1, a vectorv
+belongs toX h+1 if and only if there exist algebraic coefficients
+x0, . . . , xh+1 andd 0, . . . , dh satisfying
+x0 =v,
+xj+1 =Ax j +F dj,
+Cx j +Gd j = 0, j= 0, . . . , h.
+The equations forj= 0giveCv+Gd 0 = 0, x 1 =
+Av+F d0.The remaining equations, forj= 1, . . . , h, form a
+chain of lengthhwith initial coefficientx 1; by Lemma 1 and
+the projected-kernel definition, they are equivalent tox 1 ∈ Xh.
+Conversely, such a chain can be preceded by the pair(v, d 0)
+wheneverCv+Gd 0 = 0andx 1 =Av+F d 0. Therefore,
+Xh+1 =
+
+
+v∈R n : ∃δ∈R d such thatCv+Gδ= 0,Av+F δ∈ Xh  .
+Any Kratz chain of lengthh+ 1contains a chain of lengthh,
+which impliesX h+1 ⊆ Xh. Moreover, the recursion shows that
+ifX h+1 =X h, thenX h+2 =X h+1. SinceX 0 =R n, there can
+be at mostnstrict inclusions. Therefore,X n =X n+1 =· · ·.
+2)Let(x(t), d(t))be an admissible zero-output trajec-
+tory on[0, T]. We prove by induction thatx(t)∈ X h for
+everyh. The result is immediate forh= 0. Suppose that
+x(t)∈ X h for allt∈[0, T], and chooseQ h such that
+kerQ h =X h. SinceQ hx(t) = 0, the integral state equation
+gives
+R t
+s Qh(Ax(τ)+F d(τ))dτ= 0for every0≤s≤t≤T.
+ThusQ h(Ax+F d) = 0along the trajectory wherever the
+state equation holds. Together with the zero-output relation,
+the recursion in part 1 givesx(t)∈ X h+1. By continuity
+ofxand closedness ofX h+1, this inclusion holds for every
+t∈[0, T]. Consequently,x(t)∈ X n, t∈[0, T].
+3)SinceX n =X n+1, the recursion shows that for every
+v∈ Xn, there existsδ∈R d such that
+Cv+Gδ= 0, Av+F δ∈ X n.
+Applying this property to each columnv i ofV, we obtain
+vectorsk i ∈R d anda i ∈R w satisfying
+Cv i +Gk i = 0, Av i +F ki =V ai.
+Collecting these vectors intoKandA h gives (9). Now, let
+v∈ Xn and chooseη(0)such thatv=V η(0). Define
+x(t) =V eAhtη(0),
+d(t) =Ke Ahtη(0). (10)
+Using (9), we obtain˙x(t) =V A heAhtη(0) = (AV+
+F K)eAhtη(0) =Ax(t) +F d(t),andCx(t) +Gd(t) =
+(CV+GK)e Ahtη(0) = 0.Thus,(x(t), d(t))is an admissible
+zero-output trajectory satisfyingx(0) =v. Forw= 0, the
+zero trajectory gives the same conclusion.
+Lemma 2 shows thatX n characterizes exactly the initial
+states of admissible zero-output trajectories and contains their
+states at all times. This result provides the basis for the
+subsequent characterization of SFO and SFD. The following
+example illustrates Lemma 2.
+Example 1.Consider the system described by the following
+matrices:A=
+
+
+−3 1 0
+0−3 1
+1 0−3
+
+ , F=
+
+
+1
+1
+1
+
+ , C=
+−1 0 0
+1−1 0
+
+andG=
+1
+0
+
+.Forh= 1, the equations
+S(C,F,G,1)χ1 = 0gived 0 =x 0,1 andx 0,2 =x 0,1. Then
+X1 = Π 0,1 kerS (C,F,G,1) = span{(1,1,0) ⊤, e3}.Forh= 2,
+writex 0 = (a, a, b)⊤ andd 0 =a. The state recursion gives
+x1 =Ax 0 +F d0 = (−a, b−2a,2a−3b) ⊤.The second
+component ofCx 1+Gd1 = 0requiresx 1,1 =x 1,2, thenb=a.
+ThereforeX 2 = Π 0,2 kerS (C,F,G,2) = span{(1,1,1) ⊤}.
+Forx 0 =a(1,1,1) ⊤, the choiced 0 =agivesx 1 =
+−a(1,1,1) ⊤; choosingd 1 =−asatisfies the next output
+equation. ThusX 3 =X 2. WithΠ 0 = [I 3 03×3 ], we obtain
+Π0 kerS (C,F,G,3) = ImV, V= (1,1,1) ⊤.By solving the
+following equationsCV+GK= 0, AV+F K=V A h.
+we obtainK= 1andA h =−1. Consequently, for every
+a∈R,x(t) =ae −tV, d(t) =ae −t is an admissible zero-
+output trajectory withx(0) =aV. Fora̸= 0, all three state
+components and the unknown input are nonzero.
+This example illustrates Lemma 2: the subspacesX h,
+obtained from the finite Kratz construction, stabilize atImV.
+Moreover, every initial state inImVgenerates an admissible
+zero-output trajectory, as established in Lemma 2.
+4
+We close the preliminaries with a standard linear-algebraic
+criterion used repeatedly in the sequel (see [24] and references
+therein). Consider the following consistent algebraic equations
+for the unknown vectorsxandz.
+Ax=b,(11a)
+z=Lx,(11b)
+wherex∈R n,z∈R r andb∈R m withA ∈R m×n and
+L ∈Rr×n. LetS={x∈R n :Ax=b} ̸=∅be the solution
+set.
+Lemma 3.The following assertions are equivalent:
+1)The functionalzis uniquely determined from(11a).
+2)Row(L)⊆Row(A).
+3)rank
+L
+A
+
+= rank(A).
+4)ker(A)⊆ker(L).
+Proof.Letx ∗ be one solution of the consistent equations
+Ax=b. Every solution isx=x ∗+v, wherev∈kerA. There-
+foreLx=Lx ∗ +Lvis independent of the solution exactly
+whenkerA ⊆kerL. The orthogonal-complement identity
+(kerA) ⊥ = Row(A)makes this equivalent to inclusion of
+row spaces. Adding the rows ofLthen does not increase the
+rank, proving the equivalence with the stacked rank condition.
+Conversely, equality of the ranks means that each added row is
+a linear combination of the original rows, soL= ΩAfor some
+Ω. This also gives the unique functional valueLx= Ωb.
+III. STRONG FUNCTIONAL OBSERVABILITY, STRONG
+FUNCTIONAL DETECTABILITY ANDSTRONG ∗ FUNCTIONAL
+DETECTABILITY
+This section considers SFO, SFD, and S ∗FD for system (1)
+withu(t) = 0, namely,
+˙x(t) =Ax(t) +F d(t),(12a)
+y(t) =Cx(t) +Gd(t),(12b)
+z(t) =Lx(t),(12c)
+A. Strong functional observability
+We first define the SFO.
+Definition 1.System(12)is strongly functionally observable
+with respect toz(t) =Lx(t)if, for every admissible unknown
+inputd(t), every initial state, and everyT >0,
+y(t) = 0on[0, T] =⇒Lx(t) = 0for allt∈[0, T].
+LetL 0 =
+L0 r×nd .
+The following theorem provides a necessary and sufficient
+condition for the SFO of system (12).
+Theorem 1.System(12)is strongly functionally observable
+with respect toz(t) =Lx(t)if and only if
+rank
+
+S(C,F,G,n)
+L0
+
+= rankS (C,F,G,n).(13)
+Proof.By Lemma 2, every admissible zero-output trajectory
+satisfiesx(t)∈ Xn, and everyv∈ Xn is realizable asx(0) =v
+along such a trajectory. Therefore, SFO is equivalent to
+Xn ⊆kerL.
+SinceX n = Π0 kerS (C,F,G,n), this inclusion is equivalent to
+kerS (C,F,G,n) ⊆ker(LΠ 0).
+UsingL 0 =LΠ 0, the kernel–rank equivalence of Lemma 3
+gives
+rank
+
+S(C,F,G,n)
+L0
+
+= rankS (C,F,G,n),
+which completes the proof.
+Particular cases of SFO
+Now, we can apply the result of Theorem 1 to some
+particular cases:
+Corollary 1.ForL=I n andG= 0, letS n =S (C,F,0,n)
+Then the SFO condition of Theorem 1 reduces to
+rank
+Sn
+Π0
+
+= rankS n,(14)
+which yields the strong-observability rank criterion established
+by Kratz [2]6.
+Corollary 2.IfF= 0andG= 0, the system is functionally
+observable with respect toLx(t)if and only if
+rank
+O(C, A, n)
+L
+
+= rankO(C, A, n),(15)
+or, equivalently,kerO(C, A, n)⊆kerL.
+This recovers the functional observability criterion in [8],
+[9] and [17].
+Corollary 3.IfF= 0,G= 0and in addition,L=I n, SFO
+is equivalent to
+rankO(C, A, n) =n,(16)
+the classical Kalman observability condition.
+B. Strong functional detectability
+SFO requires the functional to vanish whenever the mea-
+sured output is zero. SFD requires only that the functional
+converge to zero along every zero-output trajectory.
+Definition 2.System(12)is strongly functionally detectable
+with respect toz(t) =Lx(t)if every admissible trajectory
+satisfyingy(t) = 0on[0,∞)also satisfieslim t→∞ Lx(t) = 0.
+Before establishing the necessary and sufficient conditions
+for SFD of system (12), we introduce some preliminary
+algebraic constructions.
+Recall thatA λ =A−λI n. Forλ∈Candk≥1, define
+Tk(λ) =
+Ok(λ)H k(λ)
+Akλ Pk(λ)
+
+,
+Fk(λ) =
+
+OLk (λ)H Lk (λ) , (17)
+5
+where
+Ok(λ) =
+
+
+C
+CA λ
+...
+CA k−1λ
+
+ ,
+OLk (λ) =
+
+
+L
+LAλ
+...
+LAk−1λ
+
+ ,
+Pk(λ) =
+
+Ak−1λ F A k−2λ F· · ·F  .
+(18)
+Thus,O k(λ)andO Lk (λ)are block-column matrices, whereas
+Pk(λ)is a block-row matrix.
+The matricesH k(λ)andH Lk (λ)are lower block-triangular
+matrices. Their(i, j)blocks, indexed from0tok−1, are
+defined by
+(Hk(λ))ij =
+
+
+
+CA i−j−1λ F, j < i,
+G, j=i,
+0, j > i,
+(HLk (λ))ij =
+(
+LAi−j−1λ F, j < i,
+0, j≥i.
+(19)
+In particular,
+Hk(λ) =
+
+
+G0· · ·0
+CF G . . . ...
+CA λF CF . . . 0
+... ... . . . G
+
+ ,
+and
+HLk (λ) =
+
+
+0 0· · ·0
+LF0 . . . ...
+LAλF LF . . . 0
+... ... . . . 0
+
+ .
+The dimensions of these matrices are
+Ok ∈C kp×n,O Lk ∈C kr×n,
+Hk ∈C kp×kd,H Lk ∈C kr×kd ,
+Pk ∈C n×kd.
+Consequently,
+Tk(λ)∈C (kp+n)×(n+kd),
+Fk(λ)∈C kr×(n+kd) .
+The following lemma establishes an exact reduced repre-
+sentation of the zero-output dynamics, which will be used to
+characterize SFD.
+Lemma 4.LetV,K, andA h be defined as in Lemma 2.
+Consider the vector subspace
+Uh ={δ∈R d :Gδ= 0, F δ∈ImV},
+and let the columns ofD h ∈R d×ℓh form a basis ofU h, where
+ℓh = dimU h. SinceIm(F D h)⊆ImV, there existsB h ∈
+Rw×ℓh such that
+F Dh =V Bh.
+SetC h =LV.
+Then every admissible zero-output trajectory admits the
+representation
+x(t) =V η(t), d(t) =Kη(t) +D hν(t),
+whereηis continuous,ν∈L 1loc([0,∞);R ℓh ), and
+˙η(t) =Ahη(t) +B hν(t), z(t) =C hη(t).(20)
+Conversely, every solution of(20), together with the above
+representation ofxandd, defines an admissible zero-output
+trajectory of the original system.
+Proof.By Lemma 2, every zero-output trajectory satisfies
+x(t)∈ImVand can therefore be written asx(t) =V η(t),
+withηcontinuous. Using the system equations andCV+
+GK= 0,AV+F K=V A h, we obtain
+G(d−Kη) = 0,
+F(d−Kη) =V( ˙η−A hη).
+Thend−Kη∈ U h, so thatd=Kη+D hνfor someν∈
+L1loc. Substitution yieldsV˙η=V(A hη+B hν).SinceVhas
+full column rank,˙η=A hη+B hν, z=LV η=C hη.
+Conversely, letη, νsatisfy (20) and definex=V η,d=
+Kη+D hν. The identitiesV A h =AV+F K, V B h =
+F Dh, CV+GK= 0,andGD h = 0give˙x=Ax+
+F d, Cx+Gd= 0.Thus, the reduced system provides an
+exact representation of all admissible zero-output trajectories.
+Remark 1.The reduced system matrices can be computed by
+first determiningVfrom(8), then solving
+CV+GK= 0, AV+F K=V A h,
+GDh = 0, F D h =V Bh,
+Ch =LV,
+(21)
+where the columns ofD h form a basis ofU h. The procedure
+is summarized in Algorithm 1.
+IfrankV= 0, SFD holds automatically. Otherwise, the
+reduced system(20)can be used to test SFD.
+The following theorem provides necessary and sufficient
+conditions for SFD.
+Theorem 2.The following statements are equivalent:
+1)System(12)is strongly functionally detectable with
+respect toz(t) =Lx(t).
+2)For everyλ∈CwithReλ≥0,
+rank
+
+Tn(λ)
+Fn(λ)
+
+= rankT n(λ).(22)
+3)The reduced system(20)satisfies
+ChRh = 0,(23)
+rank
+
+(Ah −λI w)mh(λ)
+Ch
+
+= rank(Ah −λI w)mh(λ),
+(24)
+for everyλ∈σ(A h)withReλ≥0, where
+Rh = [B h AhBh · · ·Aw−1h Bh ],
+andm h(λ)denotes the algebraic multiplicity ofλin
+Ah.
+6
+Proof. (1)⇒(2).
+Assume SFD and letλ∈CsatisfyReλ≥0. Consider any
+χn = col(x0, d0, . . . , dn−1)∈kerT n(λ).
+Starting fromx 0, define recursivelyx j+1 =A λxj +
+F dj,0≤j < n.Successive substitution givesx j =
+Ajλx0 + Pj−1i=0 Aj−1−iλ F di,1≤j≤n.By the block
+structure ofT n(λ), its firstnblock rows are precisely
+Cx j +Gd j = 0,0≤j < n,
+while its last block row givesx n =A nλx0 +Pn−1
+i=0 An−1−iλ F di = 0.We now show that these algebraic
+relations yield a zero-output trajectory of the original system.
+To this end, consider
+x(t) =e λt
+n−1X
+j=0
+tj
+j! xj,
+d(t) =e λt
+n−1X
+j=0
+tj
+j! dj.
+(25)
+Differentiatingx(t)and usingx n = 0andA λ =A−λI n, we
+obtain
+˙x(t) =eλt
+n−1X
+j=0
+tj
+j! (λxj +x j+1)
+=e λt
+n−1X
+j=0
+tj
+j! (Axj +F dj)
+=Ax(t) +F d(t).
+Moreover,
+Cx(t) +Gd(t) =e λt
+n−1X
+j=0
+tj
+j! (Cx j +Gd j)
+= 0.
+Consequently, the functions in (25) satisfy the zero-output
+system. Ifλor the coefficients are complex, their real and
+imaginary parts provide admissible real zero-output trajecto-
+ries.
+By SFD, the corresponding functional outputs converge to
+zero. Consequently,Lx(t) =e λt Pn−1j=0 tjj! Lxj − →0.Since
+Reλ≥0, an exponential-polynomial function of this form
+can converge to zero only if all its polynomial coefficients
+vanish. Thus,Lx j = 0,0≤j < n.By the definition of
+Fn(λ), these equalities implyF n(λ)χn = 0. Sinceχ n was
+arbitrary, we conclude thatkerT n(λ)⊆kerF n(λ),Applying
+Lemma 3, we obtain the equivalent condition (22).
+(2)⇒(3).Assume (22) andw >0. First, choose any
+sufficiently large realλ >0such thatλI w −A h is invertible.
+For anyv∈R ℓh, setη ∗ = (λI w −A h)−1Bhvand define
+x0 =V η ∗, d 0 =Kη ∗ +D hv,withx j =d j = 0for
+1≤j < nandx n = 0. Using equations (21), we obtain
+Aλx0 +F d0 =V(A h −λI w)η∗ +V Bhv= 0,
+Cx 0 +Gd 0 = 0.
+It follows thatT n(λ)χn = 0. By (22),F n(λ)χn = 0, and
+henceLx 0 = 0. Sincex 0 =V(λI w −A h)−1BhvandC h =
+LV, we obtain
+Ch(λIw −A h)−1Bhv= 0.
+Since the argument applies to every sufficiently large realλ,
+the identity holds on an interval. The resolvent expansion
+(λIw −A h)−1 = P∞j=0 Ajhλj+1 therefore givesC hAjhBh =
+0, j≥0.In particular,C hRh = 0, proving (23).
+Next, letλ∈σ(A h)withReλ≥0, and setm=m h(λ).
+For anyv∈ker(A h −λI w)m, define
+ηj = (Ah −λI w)jv,0≤j≤m.
+Sinceη m = 0, choose
+xj =V ηj, d j =Kη j,0≤j < m,
+and extend these coefficients by zero to lengthn.
+By (21),
+Aλxj +F dj =V(A h −λI w)ηj =x j+1,
+Cx j +Gd j = 0.
+Sincem≤w≤n, this gives a generalized chain of lengthn.
+Condition (22) yieldsLx 0 =C hv= 0. Asvis arbitrary,
+ker(Ah −λI w)m ⊆kerC h,
+Applying Lemma 3, we obtain (24).
+(3)⇒(1).Consider any admissible zero-output trajectory. By
+(20), it admits the representation
+˙η(t) =Ahη(t) +B hν(t), z(t) =C hη(t).
+Condition (23) and the Cayley–Hamilton theorem give
+CheAhtBh = 0, t≥0.
+Moreover, (24) implies thatC h annihilates all generalized
+eigenspaces ofA h associated with eigenvalues satisfying
+Reλ≥0. Consequently,
+CheAht − →0 (t→ ∞).
+On the other hand, we have
+z(t) =C heAhtη(0)
++
+Z t
+0
+CheAh(t−τ) Bhν(τ)dτ
+=C heAhtη(0)− →0.
+Thus, the system is strongly functionally detectable.
+Finally, ifw= 0, Lemma 2 implies that every zero-output
+trajectory satisfiesx(t) = 0. Hence SFD holds, condition (2)
+follows from the already established implication(1)⇒(2),
+and condition (3) is automatically satisfied.
+Remark 2.The two conditions in item 3 are independent of
+the admissible reduced matrices. For a fixedV, two choices
+ofKgiveA h,2 =A h,1 +B hUh for someU h. State feedback
+preserves the reachable subspace of(A h, Bh); hence the first
+condition is unchanged. When it holds,C hAjh,2 =C hAjh,1 for
+allj≥0, soC heAh,2t =C heAh,1t. Thus the spectral decay
+condition is unchanged as well. Different bases ofImVand
+Uh only change coordinates.
+The following algorithm provides a step-by-step procedure
+for testing SFD.
+Algorithm 1
+1) Compute a basis matrixK n ofkerS (C,F,G,n) and choose
+ImV= Im(Π 0Kn),(26)
