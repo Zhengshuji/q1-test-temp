@@ -224,3 +224,35 @@ $$\boxed{\ \mathcal B\cap\{\text{该薄层的相容轨迹}\}=\varnothing\ }$$
 所以任何指望"薄层必然不可行"来构造硬度归约的想法都必须放弃，归约得真正编码约束。
 
 等级：[精确验证]（12 个具体点，覆盖两条线上的 4 个 $s$ 值）+ 前节的 [已证-纸面] 覆盖 $t\notin\{0,-1\}$ 的开稠密集合。
+
+## 更正（重要）：变 $U$ 时必须同时重算 $H$
+
+Paper V 里 $H$ 固定、$U=\operatorname{row}H$ 是**同一个对象**。我在上面几节的图卡扫描里
+只变 $U(s,t,u)$ 而固定 $H$（取基点的 $H$），这违反了 $U=\operatorname{row}H$：
+对非基点，$H$ 的行空间已经不是 $U$ 了。症状是出现了 `EMPTY FIBRE`——与定理 2
+（$\mathcal F_U\ne\varnothing\iff UZ''\subseteq U+T$）矛盾，正是这个建模错误暴露出来的。
+
+**修正后的做法**：图卡点取 $U=\operatorname{row}(u_1,u_2)$，同时取 $H=(u_1;u_2;u_1+u_2)$
+（$q=3$、$\operatorname{rank}H=2=d'$，且 $\operatorname{row}H=U$）。用 `thin_perturb3.py` 重跑
+（网格 $s,t,u\in\{-1,0,1,2\}$，$Z''$ 与 $H$ 两组扰动）：
+
+```
+base                        incompatible 48,  feasible 16
+Z'' += e1 e4^T              incompatible 48,  feasible 16
+Z'' += e2 e3^T              incompatible 48,  feasible 16
+Z'' += e2 e4^T              incompatible 60,  feasible 4
+Z'' += e3 e4^T              incompatible 64
+Z'' += e1 e2^T              incompatible 48,  feasible 16
+Z'' += e4 e3^T              incompatible 48,  feasible 16
+Z'' += e3 e1^T              incompatible 48,  feasible 16
+```
+
+**结论**：在一致的建模下，**相容点全部可行**——没有出现"相容但坏"的点。
+于是上两节里"整片可行"的说法需要降级：它是在**不一致的 $(H,U)$ 配对**下算出来的，
+不能用；正确的、成立的说法只有**基点那一个反例**（$H$ 与 $U=\operatorname{row}H$ 一致，已逐项核对）。
+
+### 仍然站得住的
+
+- 基点反例（$H$ 的行是 $e_1,(e_2+e_3),(e_1+e_2+e_3)$，$U=\operatorname{row}H$，$Z''=e_1e_3^\top$）
+  ⟹ [精确验证]，并且已可实现为 $n=8$ 的 $(A,C,L_0)$；
+- 相容性在该图卡里是 $u=0$（手算，且与 $H$ 的选择无关，因为 $UZ''$ 只依赖 $U$）。
