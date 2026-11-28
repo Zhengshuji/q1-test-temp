@@ -74,8 +74,9 @@ for tag, V in Vs.items():
     print(f"\n=== {tag}   P = {P.tolist()}")
     def rowbasis(vecs):
         return sp.Matrix.hstack(*vecs).T if vecs else sp.zeros(0, k)
-    K0 = rowbasis(P.nullspace())                    # ker P
-    K1 = rowbasis((P - sp.eye(4)).nullspace())      # im P
+    # row-vector convention: ker of the action v |-> v P is the LEFT nullspace, i.e. nullspace of P^T
+    K0 = rowbasis(P.T.nullspace())                       # {x : x P = 0}
+    K1 = rowbasis((P - sp.eye(4)).T.nullspace())         # {x : x (P - I) = 0}
     print("  ker P basis:", [list(K0.row(i)) for i in range(K0.rows)])
     print("  im P  basis:", [list(K1.row(i)) for i in range(K1.rows)])
     comp = feas = bad = 0

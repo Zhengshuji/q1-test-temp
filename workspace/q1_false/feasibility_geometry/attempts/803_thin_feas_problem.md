@@ -359,3 +359,31 @@ $\lambda=1$ 处同理可构造秩 2。所以该点应当**可行**，脚本判�
 3. 该 $P$ 的 $\operatorname{im}P$ 与 $T$ 有非平凡交，图卡的分母（$1+t$ 等）在 $t=-1$ 处退化，需单独处理。
 
 **在修好之前，一般幂等 $Z''$ 的数据一律不引用。**
+
+## 上一节的冲突已查明并修好：左/右零空间的约定错误（本轮）
+
+**根因**：脚本用 `P.nullspace()` 算 `ker P`，那是**列作用** $Px=0$ 的核；而本文所有矩阵都是**行向量作用**
+$v\mapsto vP$，其核是**左零空间**，即 $P^{\mathsf T}$ 的零空间。所以上一轮打印的
+"$\ker P=\operatorname{span}\{e_3,e_4\}$" 是错的：对
+$P=[[1,0,0,0],[0,1,0,0],[1,0,0,0],[0,1,0,0]]$ 正确的核是
+$\{x:xP=0\}=\operatorname{span}\{(1,0,-1,0),(0,1,0,-1)\}$。
+
+改用 `P.T.nullspace()`（及 $(P-I)^{\mathsf T}$）后重跑：
+
+```
+coord       compatible 36: bad  9, feasible 27   bad & meets an eigenspace  9;  meets none 0
+general A   compatible 36: bad  6, feasible 30   bad & meets an eigenspace  6;  meets none 0
+general B   compatible 36: bad  9, feasible 27   bad & meets an eigenspace  9;  meets none 0
+general C   compatible 36: bad  0, feasible  0   （无相容点）
+```
+
+**结论**：一例都没有"坏却不交特征空间"——与核形式完全一致。上一轮的"冲突"是我的约定错误，不是数学问题。
+于是**一般幂等 $Z''$ 的数据可以用了**：三个一般幂等的 36 个相容点上，坏点全部落在某个特征空间上。
+
+同时注意"可行但交特征空间"的点大量存在（27/30 例）：**交特征空间是坏的必要条件，远不充分**——
+这与核形式的陈述一致（充分方向是"不交 ⟹ 可行"，不是"交 ⟹ 坏"）。
+
+### 教训（值得写进规范）
+
+**行向量作用的核是左零空间。** 用 `nullspace()` 前必须先问"这个矩阵是按行作用还是按列作用"，
+否则"核"会算成另一个东西——本次差点把它当成"核形式被反例推翻"。
