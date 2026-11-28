@@ -162,3 +162,15 @@ Theorem 11 的 incidence 维数、Theorem 12 的闭性、Theorem 15 的 Schwartz
 - 本文：**[冻结]**（定义 + 定理清单 + 框架 + Lean 计划 + 资产）；
 - 不含新定理；所有条目指向已有卷宗；
 - 待办：按 §六 的分层做 $0<a<t$，以及 P1/P2/P3 的 Lean。
+
+### 七之补充：定稿前状态（2026-11-28 晚，artifact 提交 `fba474f`）
+
+- **论文**：`paper/paper_V_fibre.tex`，8 页，两栏；`pdflatex` 两遍无 warning；
+- **Lean**：`Q1Paper/PaperV/` 九个模块，**28 条声明**全部通过公理审计（只含 `propext` / `Classical.choice` / `Quot.sound`，无 `sorryAx`）；`lake build` 9063 jobs 成功；
+- **覆盖**：Theorem 1（逐行 coset、非空判据、乘积维数 $q\,a$）、Lemma 2 + Corollary 8（特化不降次）、Theorem 4 的代数核（首项系数 $=\det H$、gcd 单位 ⟺ 无公共根）、Proposition 14 全链（零列 + 秩步 + 结论步）、Proposition 18 秩核、Proposition 15 系数形式、Theorem 17 结构步；
+- **纸面（已说明理由）**：Theorem 11（incidence 维数）、Theorem 12（坏集闭，用 $\mathbb P^1$ 紧投影）、Theorem 13（NO 刻画，逻辑推论）；
+- **精确验证**：`verification/fibre.py` + `ci/c773_paperV_fibre.py`，三个例子（可行 / $\gcd=\lambda+3$ / $d'+t-k<s$ 仍可行）全部通过；
+- **审读**：三轮（ChatGPT 两轮 + 子 agent 一轮）共 **39 项**，全部闭环，台账见 `workspace/q1_false/feasibility_geometry/attempts/800_paperV_audit_ledger.md`；
+- **仓库门**：`check_consistency`、`check_pdf_fresh`、`paper_lean_index --check`、`generate_*_check`、`check_audit_coverage`、`check_paperI_axioms` 全绿。
+
+**定稿判据**（我采用的）：论文每句话都能归到"文本证明 / 明确引用 / Lean 声明 / 精确验证"四类之一；已用第三轮检查逐句核过。
