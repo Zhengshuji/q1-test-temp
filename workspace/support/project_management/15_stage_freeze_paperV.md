@@ -136,6 +136,27 @@
 
 ---
 
+## 七、落地情况（2026-11-28）：Paper V 已进入 artifact 仓库
+
+Paper V 的正文、Lean 与精确证书已经写进 **artifact 仓库** `q1-functional-observer`（有远端，已推送）：
+
+| 产物 | 位置 |
+|---|---|
+| 论文（IEEEtran 两栏，5 页）+ PDF | `paper/paper_V_fibre.tex`、`paper/paper_V_fibre.pdf` |
+| Lean（Theorem 1、Lemma 2、Corollary 8） | `Q1Paper/PaperV/{Fibre,Specialize,MainTheorems,Claims,ClaimsCheck,Audit,Read/*}.lean` |
+| 公理审计 | `Q1Paper/PaperV/Audit.lean`（8 条声明，只含 `propext`/`Classical.choice`/`Quot.sound`） |
+| 精确证书（三个例子） | `verification/fibre.py`、`verification/ci/c773_paperV_fibre.py` |
+| 阅读导引 | `docs/PAPER_V_GUIDE.md` |
+
+**Lean 的实际覆盖**（与论文 §VI 的证据段落一致）：Theorem 1（纤维的 coset 描述、非空判据、逐行乘积）、
+Lemma 2（特化不降次 + 整除保持）、Corollary 8。**未形式化**并已在论文里写明：Theorem 4 的 gcd 判据主体、
+Theorem 11 的 incidence 维数、Theorem 12 的闭性、Theorem 15 的 Schwartz–Zippel。
+
+`scripts/check.sh` 与 CI 已接入 Paper V 的构建与公理审计；仓库的门（`check_consistency`、`check_pdf_fresh`、
+`paper_lean_index --check`、`generate_*_claims --check`、`check_audit_coverage`）全部通过。
+
+本仓库（？？？）不再维护 Paper V 的正文与 Lean；后续改动一律在 artifact 仓库进行。
+
 ## 状态
 
 - 本文：**[冻结]**（定义 + 定理清单 + 框架 + Lean 计划 + 资产）；
