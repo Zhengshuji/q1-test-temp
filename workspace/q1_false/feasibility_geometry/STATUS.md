@@ -419,3 +419,4 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   `certificates/foundations_check.py`（回归：fiber 随机 55 例 + 764 的 F_i，PASS）。
 - [772](attempts/772_degree_strata_733.md)：**次数分层首例（733 属「厚」）**——见证层 $(1,2,2)$ 的跌落是**结构性**的（$H$ 的子式为零，$\theta$ 不动它），343 点中 322 可行、失败点恰为第一个子式恒零的退化层；把「结构性 vs 参数性跌落」写成可执行断言。
 - [773](attempts/773_generic_gcd_dichotomy.md)：**固定 $U$ 的判据闭合**（generic-gcd，**[已证-纸面]**）——$U$ 可行 $\iff$ $\gcd_{\mathbb C(t)[\lambda]}$（全部 $d'$-子式）的次数为 $0$。证明只用 Gauss 引理 + 特化：$\lambda$-首项系数是 $\det H_{I,J}\ne0$ 的常数 ⟹ 本原代表首项系数是常数 ⟹ 特化永不降次 ⟹ $\deg g\ge1$ 时处处不可行。**推论**：不存在"薄可行"（765 不是 Q1 实例）；682 的随机化路线作废；只剩外层 $\exists U$。
+- [774](attempts/774_outer_t_stratification.md)：**外层分层**（[已证-纸面]）——$t=\dim T$ 与 $Z$ 是否保 $T$ 把外层切成：$t=0$ 无自由；一般 $Z$ 下相容 $\Rightarrow T\subseteq U\Rightarrow U$ 不变（**有限**，定理 C）；只有保 $T$ 的 $Z$ 才有连续族。$k=5,t=2,d'=2,a=1$ 的相容方程 Gröbner 恒为 $[1]$（三个随机 $Z$，精确消元）。

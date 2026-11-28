@@ -778,3 +778,4 @@ num	file	title	direction	subdirection	strategy
 771	771_retrospective.md	整理与反思：无用功的成因与 R1-R8 规则	q1_false	feasibility_geometry	summary
 772	772_degree_strata_733.md	次数分层：733 族的层表与「厚」证据（结构性 vs 参数性跌落）	q1_false	feasibility_geometry	experiment
 773	773_generic_gcd_dichotomy.md	厚/薄二分是定理：generic-gcd 判据与 (iii) 支的猜想 GPC	q1_false	feasibility_geometry	prove
+774	774_outer_t_stratification.md	外层 ∃U 分层：t=1 有限、一般 Z 相容必含 T（定理 C）	q1_false	feasibility_geometry	prove
