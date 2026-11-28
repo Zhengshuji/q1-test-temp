@@ -784,3 +784,4 @@ num	file	title	direction	subdirection	strategy
 777	777_t_ge_2_continuous_layer.md	冲 t≥2 连续层：三次尝试都落到空集或结构退化；提出猜想 G1	q1_false	feasibility_geometry	experiment
 778	778_basis_invariance_761.md	内层剩余项：761 的基不变性只对块三角 S 成立（更正）	q1_false	feasibility_geometry	prove
 779	779_g1_refuted.md	G1 被推翻：t=2,a=1 的可行实例（含可实现 A,C,L）；P=(λX−B)V	q1_false	feasibility_geometry	prove
+780	780_grassmann_all_feasible.md	779 实例在 Gr(2,3) 上处处可行；提出 G2（a≥1 且 q>d' ⇒ 可行）	q1_false	feasibility_geometry	experiment
