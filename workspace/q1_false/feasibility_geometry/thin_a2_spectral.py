@@ -94,3 +94,31 @@ for (a1, a2, g, d) in grid:
     bad += 1 if b else 0
 print(f"a=2, idempotent Z''=diag(1,1,0,0,0): compatible {comp}, bad {bad}")
 print(f"spec-restricted criterion: match {ok}, mismatch {mm}")
+
+print("\n--- scan over coordinate idempotents diag(1_S), looking for mixed cases ---")
+for mask in range(32):
+    Zs = sp.zeros(k, k)
+    for i in range(k):
+        if mask >> i & 1:
+            Zs[i, i] = 1
+    comp = badn = feasn = ok2 = mm2 = 0
+    for (a1, a2, g, d) in grid:
+        U, H = build(a1, a2, g, d)
+        UT = sp.Matrix.vstack(U, Tmat)
+        if sp.Matrix.vstack(UT, U * Zs).rank() != UT.rank():
+            continue
+        Sdim = Tmat.rank() + U.rank() - sp.Matrix.vstack(U, Tmat).rank()
+        if Sdim != 2:
+            continue
+        b = fibre_bad(Zs, U, H)
+        if b is None:
+            continue
+        comp += 1
+        pred = (rho(Zs, U, H, 0) < dp) or (rho(Zs, U, H, 1) < dp)
+        ok2 += 1 if pred == b else 0
+        mm2 += 0 if pred == b else 1
+        badn += 1 if b else 0
+        feasn += 0 if b else 1
+    if comp and 0 < badn < comp:
+        S = [i + 1 for i in range(k) if mask >> i & 1]
+        print(f"  MIXED S={S}: compat {comp}, bad {badn}, feasible {feasn}, match {ok2}, mismatch {mm2}")

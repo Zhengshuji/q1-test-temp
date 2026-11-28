@@ -431,3 +431,22 @@ spec-restricted criterion: match 32, mismatch 0
 
 即"坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$ 使 $\rho(\lambda)<d'$"在 $a=2$ 上同样成立（32/32）。
 本案例里全部相容点都坏，所以这是**较弱**的一次检验（只覆盖"全坏"一侧）；要做强检验需要找 $a=2$ 下混合的例子。
+
+### $a=2$ 的强检验：找到混合例子（本轮）
+
+上一节只有"全坏"的弱检验。本轮把 $Z''$ 扫遍 32 个坐标幂等 $\operatorname{diag}(1_S)$（$k=5$），
+找到**八个混合配置**（$5\in S$ 的八个），每个都有 16 个相容点、其中 8 坏 8 可行：
+
+```
+MIXED S=[5]          compat 16, bad 8, feasible 8, match 16, mismatch 0
+MIXED S=[1,5]        ...  同上
+MIXED S=[2,5]        ...
+MIXED S=[1,2,5]      ...
+MIXED S=[3,5]        ...
+MIXED S=[1,3,5]      ...
+MIXED S=[2,3,5]      ...
+MIXED S=[1,2,3,5]    ...
+```
+
+**8 个配置 × 16 点 = 128 个点，谱限制判据 128/128 全中、0 处不符**，且同时覆盖了坏点与可形点。
+于是"坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$ 使 $\rho(\lambda)<d'$"在 $a=2$ 上有了**强检验**。
