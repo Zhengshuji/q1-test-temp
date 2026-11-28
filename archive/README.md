@@ -34,3 +34,14 @@
 | `q1_false/archive_attack_log/` | 更早的 D1–D52 攻击日志（7 份）|
 
 **仍在 `workspace/` 的活方向**：L1（S1 容器唯一区）、L2（T11 有限化）、L3（$P$ 收尾）、L4（Löfberg 硬度）、R1（铅笔完成，参考）。
+
+## paperV_attempts_20261128
+
+Paper V 阶段的 40 个开发日志（`760`–`799`），2026-11-28 从
+`workspace/q1_false/feasibility_geometry/attempts/` 移入。**归档后只读。**
+
+- 为什么归档：这一阶段的结论已提炼进 Paper V（artifact 仓库 `q1-functional-observer` 的
+  `paper/paper_V_fibre.tex`、`Q1Paper/PaperV/`），工作区只保留经验总结；
+- 经验总结：`workspace/q1_false/feasibility_geometry/LESSONS_paperV.md`；
+- 指针：`workspace/support/project_management/16_paperV_source_of_truth.md`；
+- 目录内文件：`760_…md`–`799_…md` 共 40 篇，含全部失败记录与被推翻的猜想（g1、g2、O 等）。

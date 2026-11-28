@@ -392,32 +392,9 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   638/733/747 保留、661 改用 $Z''$、693 撤回待重算；726/749/753 需重述；审计清单已列。
 - [759](attempts/759_audit_results.md)：**独立审计**（子 agent）——733/747/739/753 四组全部通过；
   修正 733 特征值（实数 $(-1\pm4\sqrt{11})/5$）与 739 符号（$t_i\equiv+H_iM$）；补充 747 实例族说明。
-- [760](attempts/760_centering_restatement.md)：**中心化重述**——697/726/749/753 在 $Z''=Z'+W_{\mathrm{top}}$、$G'\in T^q$ 下逐字成立；
-  693 的不可行证书：$H_1Z''=e_2\notin U+T$ ⇒ $(5a)$ 无解。
-- [761](attempts/761_fixed_U_existence.md)：**固定 $U$ 的仿射存在性定理**——在 $Z'',G'$ 下
-  $U$ 可行 $\iff\mathcal F_U=\prod_i(T\cap(U-H_iZ''))\ne\varnothing$ 且 $\exists G'\in\mathcal F_U$ 使 $\gcd=1$；含 $L=[H|M]$ 构造与基不变性。
-- [762](attempts/762_lean_rowspace.md)：**Lean**——753 的 $({\star\star})$ $\operatorname{row}(HA)\subseteq\operatorname{row}A$ 入构建图；
-  `lake build MyProof` BUILD=0（9119 jobs），公理干净；$({\star})$ 待形式化。
-- [763](attempts/763_nondegenerate_obstruction.md)：**非退化 $(5a)$ 的不可能性**（$n=4,k=2,q=3$）——秩亏强迫 $CA\propto C$，与 $\dim K_0=2$ 矛盾；
-  需 $n\ge5$；子 agent `nondeg-5a` 搜索中。
-- [764](attempts/764_nondegenerate_instance.md)：**非退化 $(5a)$ 实例**（$n=6,k=2,d'=1$，$W_{\mathrm{top}}\ne0$）——$\operatorname{rank}[L;CA;C]=5<6$、$(5a)$ 非平凡、$\gcd=1$；
-  结构恒等式 $\operatorname{rank}[L;CA;C]=(n-k)+\operatorname{rank}H$ ⇒ 非退化 $\iff d'<k$。
-- [765](attempts/765_B_bezout_interface.md)：**B 的 Bézout 接口**——$\gcd=1\iff\exists u_j,\sum u_jf_j=1$；参数化后为有限系数方程组；
-  记录 $K(x)$ 泛型 gcd 陷阱（$f_1=(x\lambda+1)(\lambda+1)$ 例）；算法层仍开放。
-- [766](attempts/766_lean_orthogonal.md)：**Lean $({\star})$ 抽象部分**——$(U\sqcup T)^\perp=U^\perp\cap T^\perp$ 与 $\operatorname{finrank}(U\sqcup T)=k-\operatorname{finrank}(U^\perp\cap T^\perp)$；
-  BUILD=0（9120 jobs），公理干净；$\operatorname{row}A^\perp=\ker A$ 的桥接待补。
-- [767](attempts/767_d_eq_k_trivial_5a.md)：**$d'=k$ 时 $(5a)$ 自动成立**——标准块形下 $\dim\operatorname{row}[L;CA;C]=(n-k)+d'$；
-  非退化区域恰为 $d'<k$（764 的实例）；733/747 只检验 $(5b)$。
-- [768](attempts/768_FU_affine_geometry.md)：**$\mathcal F_U$ 的仿射几何**——$F_i=g_i+(U\cap T)$、$\dim\mathcal F_U=q\,a$，
-  并给出显式参数化 $G'_i(\theta)$ 与坏集 $\mathcal B_U$；B 等价于 $\mathcal B_U\ne K^{qa}$。
-- [769](attempts/769_paper_lean_reuse.md)：**阶段整理 + Paper I/II Lean 复用**——移植 `Q1BezoutDeg`/`Q1HyperplaneAvoid`/`Q1BezoutFamily`，
-  `lake build MyProof` BUILD=0（9123 jobs），`exists_bezout_family` 公理干净；并列出可复用的行空间/秩/gcd 引理清单。
-- [770](attempts/770_self_assessment.md)：**阶段自评**——产出是“结构约化 + 精确维数 + 两个实例 + 更正”，非 Q1 答案；
-  ChatGPT 评估：以 761 为中心、739 为核心维数、764 为非退化实例；**768 的坏集应为构造集而非代数集**（已更正）。
-- [771](attempts/771_retrospective.md)：**整理与反思**——无用功的分类（重复 Paper I/II、枚举代证、基础未验下推）与规则 R1–R8；
-- 基础设施：[FOUNDATIONS.md](FOUNDATIONS.md)（基础事实清单）、[RETRACTIONS.tsv](RETRACTIONS.tsv)（7 条撤回台账）、
-  `certificates/foundations_check.py`（回归：fiber 随机 55 例 + 764 的 F_i，PASS）。
-- [772](attempts/772_degree_strata_733.md)：**次数分层首例（733 属「厚」）**——见证层 $(1,2,2)$ 的跌落是**结构性**的（$H$ 的子式为零，$\theta$ 不动它），343 点中 322 可行、失败点恰为第一个子式恒零的退化层；把「结构性 vs 参数性跌落」写成可执行断言。
-- [773](attempts/773_generic_gcd_dichotomy.md)：**固定 $U$ 的判据闭合**（generic-gcd，**[已证-纸面]**）——$U$ 可行 $\iff$ $\gcd_{\mathbb C(t)[\lambda]}$（全部 $d'$-子式）的次数为 $0$。证明只用 Gauss 引理 + 特化：$\lambda$-首项系数是 $\det H_{I,J}\ne0$ 的常数 ⟹ 本原代表首项系数是常数 ⟹ 特化永不降次 ⟹ $\deg g\ge1$ 时处处不可行。**推论**：不存在"薄可行"（765 不是 Q1 实例）；682 的随机化路线作废；只剩外层 $\exists U$。
-- [774](attempts/774_outer_t_stratification.md)：**外层分层**（[已证-纸面]）——$t=0$ 无自由（定理 B）；$t=1$ 时可行 $\Rightarrow a\ge1\Rightarrow T\subseteq U\Rightarrow U$ 不变，故外层**有限**（定理 A，现无条件）；一般 $Z$ 下"相容 $\Rightarrow T\subseteq U$"的初版**已撤回**（真闭子空间的并可以是全空间），只保留定理 C′（相容层的 $Z$-集合闭）。
-- [776](attempts/776_lemmaE_proof_v2.md)：**引理 E 补全——726 与 774 定理 A 转为无条件**（[已证-纸面]）——$\Pi G'=\Pi ZXV$（用 $\Pi X=0$），故 $\operatorname{row}(BV)\subseteq U\cap T$，再用 $V$ 满行秩得 $\operatorname{rank}(\Pi ZX)\le a$；**不需要**商空间，故不需要 $T$ 在 $Z''$ 下不变。证书 30 例 + 负控制。
+- **Paper V 阶段（760–799，共 40 篇）已归档**：`archive/paperV_attempts_20261128/`。
+  留下的结论与教训见 [LESSONS_paperV.md](LESSONS_paperV.md)；Paper V 的正文、Lean 与证书在 artifact 仓库
+  `q1-functional-observer`（指针：`workspace/support/project_management/16_paperV_source_of_truth.md`）。
+  该阶段的要点：固定 $U$ 的仿射纤维与 $q\,a$ 维数（760/761/768）、$\gcd$ 判据（773/787）、
+  可达集的内在形式（790）、共同方向下的固定谱因子（786）、$t=1$ 的有限性（774/776）、
+  内层单边随机测试（793/794）、两个秩机制（783/784）；被推翻的是 g1/g2/O 三个外层刻画（779/782/799）。

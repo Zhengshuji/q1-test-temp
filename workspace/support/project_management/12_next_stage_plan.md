@@ -12,7 +12,7 @@ Paper I / II 已把"设计问题"压成**两层存在性 + 一条 FPT 上界**�
 
 > 固定 $U$ 时，可行 $\iff$ $\gcd_{\mathbb C(t)[\lambda]}$（全部 $d'$-子式）的次数为 $0$。
 
-（[773](../../q1_false/feasibility_geometry/attempts/773_generic_gcd_dichotomy.md)：$\lambda$-首项系数是 $\det H_{I,J}\ne0$ 的常数 ⟹ 本原代表的首项系数是常数 ⟹ 特化**永不**降次 ⟹ $\deg g\ge1$ 时处处不可行。）
+（[773](../../../archive/paperV_attempts_20261128/773_generic_gcd_dichotomy.md)：$\lambda$-首项系数是 $\det H_{I,J}\ne0$ 的常数 ⟹ 本原代表的首项系数是常数 ⟹ 特化**永不**降次 ⟹ $\deg g\ge1$ 时处处不可行。）
 
 由此两条旧的猜想都被消掉：
 
@@ -143,7 +143,7 @@ res at x=0  = 1
 
 | 流 | 谁 | 时长 | 产出 | 状态 |
 |---|---|---|---|---|
-| **W1** 固定 $U$ 的判据 | 主会话 | 本周 | [772](../../q1_false/feasibility_geometry/attempts/772_degree_strata_733.md)（733 的层表，网格部分 **[初步验证]**）、[773](../../q1_false/feasibility_geometry/attempts/773_generic_gcd_dichotomy.md)（充要判据，**[已证-纸面]**） | **完成** |
+| **W1** 固定 $U$ 的判据 | 主会话 | 本周 | [772](../../../archive/paperV_attempts_20261128/772_degree_strata_733.md)（733 的层表，网格部分 **[初步验证]**）、[773](../../../archive/paperV_attempts_20261128/773_generic_gcd_dichotomy.md)（充要判据，**[已证-纸面]**） | **完成** |
 | **W2** 薄集搜索 | — | — | 原计划搜"$\deg g\ge1$ 但 drop point 可行"的实例 | **取消**：773 已证这种实例不存在 |
 | **W3** 文献核对 | 主会话 | 1 天 | 773 的文献节：parametric GCD 分层 / subresultant 特化 | **首轮完成**（引而不自证） |
 | **W4** 761 严格化（基不变性 + 一般 $N$） | 主会话或子 agent | 2–3 天 | attempt；可选 Lean 内核 | 待做（优先级下降：773 只用 761 的框架） |

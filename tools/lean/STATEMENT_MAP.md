@@ -995,7 +995,7 @@
 > 其余（矩阵→子空间、纤维的仿射性、gcd 的构造）仍为纸面。
 
 - `natDegree_map_eval_of_leadingCoeff_const` —— 设 $h\in(\mathbb C[t])[\lambda]$，若 $\operatorname{lc}_\lambda h$ 是非零常数 $c$，则对任意 $t_0$，$\operatorname{natDegree}\bigl(h(t_0,\cdot)\bigr)=\operatorname{natDegree}(h)$。
-  **出处**：[attempts/773](../../workspace/q1_false/feasibility_geometry/attempts/773_generic_gcd_dichotomy.md)（"首项系数为常数 $\det H_{IJ}\ne0$ ⟹ 特化不降次"），亦用于 [791](../../workspace/q1_false/feasibility_geometry/attempts/791_find_height_bound.md)。
+  **出处**：[attempts/773](../../archive/paperV_attempts_20261128/773_generic_gcd_dichotomy.md)（"首项系数为常数 $\det H_{IJ}\ne0$ ⟹ 特化不降次"），亦用于 [791](../../archive/paperV_attempts_20261128/791_find_height_bound.md)。
   **意义**：保证"generic 的公共因子在特化后不会消失"，是 773 判据（可行 $\iff\deg_\lambda g=0$）的支点。
 - `map_dvd_of_dvd` —— $h\mid f$ ⟹ $h(t_0)\mid f(t_0)$（`Polynomial.map_dvd` 的直接实例）。
   **出处**：同 773；**意义**：把"$h$ 整除每个 $d'$-子式"传送到特化。
