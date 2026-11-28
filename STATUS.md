@@ -19,7 +19,7 @@
 > **2026-11-28 薄层阶段（801–804）**：薄层（$d'+t-k<a<d'$）已有结构性判据——$\rho$ 判据与**谱形式**（坏 $\iff$ 存在 $Z''$ 的特征值使 $\rho<d'$，已 Lean 化）、**核形式**（与特征空间平凡相交 ⟹ 可行）、**交数形式**（任意 $a$，803，$a=2$ 上 48/48）；整层坏与整层可行都有实例；难点集中在 THIN-FEAS 的复杂度。
 > **804（反例）**：坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**——$a=1$ 层整层坏、极限点 $U=T$ 可行；逐层闭成立（Paper V Cor. 12），全局闭为否。788 的全局断言已按 [proof/refuted R24](proof/refuted/README.md) 撤回。小结见 [workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md](workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md)。
 > **2026-11-29 薄层判据**：803 的 `THIN-FEAS 属 XP` 论证撤回——它检验的是 S_a 的一般点，而问题是 C_a⊆B_a；C_a 真闭时该检验不提供信息（[805](workspace/q1_false/feasibility_geometry/attempts/805_thin_generic_point_gap.md)，证书 thin_generic_gap.py）。THIN-FEAS 仍可由量词消去判定，XP 未证；$C_a$ 可约且分支数无常数界（$T=0$ 时 $\binom{k}{d'}$ 个，805）；805 的两条核心事实已 Lean 化（artifact `ThinCounterexample.lean`）。**806** 进一步用严格薄层反例
-> 否定 802/803 的 $\rho$ 判据必要性（$\rho<d'\Rightarrow$ 坏，反之不成立）；依赖"谱形式充要"的分类需重审。806 已 Lean 化（`RhoCounterexample.lean`）；$T=0$ 分支分类与 $\binom{k}{d'}$ 计数也 Lean 化（`DiagonalComponents.lean`）。
+> 否定 802/803 的 $\rho$ 判据必要性（$\rho<d'\Rightarrow$ 坏，反之不成立）；依赖"谱形式充要"的分类需重审。806 已 Lean 化（`RhoCounterexample.lean`）；同一反例也否定 803 的幂等充要条件；商空间最大秩判据（$\max_G rank=a+\operatorname{rank}(\pi_S P_0)$）已[已证-纸面]、Lean 待做；$T=0$ 分支分类与 $\binom{k}{d'}$ 计数已 Lean 化（`DiagonalComponents.lean`）。
 ---
 
 ## 0. 一句话
