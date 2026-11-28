@@ -76,12 +76,15 @@ Paper V 的纤维函数域 gcd（`CriterionNecessity.lean`）。
 
 ## 等级与后续
 
-- 反例：**[精确验证]**（`thin_rho_gap.py`，有理/符号算术；$k=4$ 版本同型）。
-- 待办：把这个反例 Lean 化（有限维线性代数 + 多项式 gcd），并重写 802/803 的判据为
-  "充分条件 + 正确判据（纤维 gcd）"。
+- 反例：**[精确验证]**（`thin_rho_gap.py`）+ **[Lean]**（artifact 仓库
+  `Q1Paper/PaperV/RhoCounterexample.lean`：`rank_P_lt_two`、`rho_zero = rho_one = 2`、
+  `rho_criterion_necessity_fails`；exit 0，三条标准公理）。
+  Lean 版用 `{0,1}` 作为谱的替身（`spec(Z)={0,1}` 只在 docstring），gcd 未形式化。
+- 待办：按 806 重写 802/803 的判据为"充分条件（待重审）+ 正确判据（纤维 gcd / 仿射最大秩 $r_U$）"；
+  若要采用 $r_U$，需先 Lean 化它依赖的固定谱因子定理。
 
 ## 相关文件
 
 - [802](802_thin_two_extremes.md)、[803](803_thin_feas_problem.md)、[805](805_thin_generic_point_gap.md)；
-- 证书：[thin_rho_gap.py](../thin_rho_gap.py)；
+- 证书：[thin_rho_gap.py](../thin_rho_gap.py)；Lean：artifact `Q1Paper/PaperV/RhoCounterexample.lean`；
 - Paper V 的正确判据：`Q1Paper/PaperV/CriterionNecessity.lean`、`Gauss.lean`。
