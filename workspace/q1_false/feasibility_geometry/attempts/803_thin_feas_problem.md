@@ -68,6 +68,12 @@
 
 ## 上界方向：一个 XP 型判定（本轮）
 
+> **2026-11-29 更正**：以下 XP 论证**不成立**。THIN-FEAS 问的是 $C_a\subseteq B_a$，
+> 不是 $X=C_a\cap B_a$ 是否等于整条 $S_a$；$C_a$ 真闭时 $S_a$ 的一般点不在 $C_a$ 里，
+> 该检验不提供信息。详见 [805](805_thin_generic_point_gap.md) 与证书
+> [thin_generic_gap.py](../thin_generic_gap.py)。本节的"XP 已证"结论撤回；
+> 可判定性仍由代数闭域的量词消去给出。
+
 **命题（可判定性，XP 型）.** 在 $q>d'$ 的前提下，THIN-FEAS 可判定；更具体地，它等价于
 **在一个一般点（generic point）上做一次检验**，而这一次检验由有限次 gcd 计算组成。
 
