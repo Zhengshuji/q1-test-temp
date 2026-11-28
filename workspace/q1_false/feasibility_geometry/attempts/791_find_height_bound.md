@@ -9,23 +9,21 @@
 
 **证明**（对 $N$ 归纳）：$N=1$ 时非零多项式至多 $\delta$ 个根，$\{0,\dots,\delta\}$ 有 $\delta+1$ 个点，必有一点非零 ✓。一般 $N$：写 $D=\sum_j D_j(t_1,\dots,t_{N-1})\,t_N^j$，取 $j$ 使 $D_j\ne0$；由归纳取 $t'\in\{0,\dots,\delta\}^{N-1}$ 使 $D_j(t')\ne0$；则 $D(t',t_N)$ 是 $t_N$ 的非零多项式、次数 $\le\delta$，再由 $N=1$ 取 $t_N$ ✓。$\square$
 
-## 实例化到纤维
+## 实例化到纤维（用 resultant，不用多多项式 Bézout）
 
-773 的证明给出：$\deg g=0$ 时存在 $0\ne D\in\mathbb C[t]$ 与 $B_j$ 使
+$\deg g=0$ 即 $\gcd_{\mathbb C(t)[\lambda]}(f_1,\dots,f_m)=1$。取**常数系数的两个线性组合**
 
-$$\sum_j B_j(t,\lambda)\,f_j(t,\lambda)=D(t),$$
+$$F=\sum_j c_jf_j,\qquad G=\sum_j e_jf_j\qquad(c,e\in\mathbb C^m\ \text{generic})$$
 
-且 $D$ 的 $t$-次数由 $f_j$ 的次数与 Bézout 系数次数控制：$f_j$ 对 $t$ 的次数 $\le d'$、对 $\lambda$ 的次数 $\le d'$；子结式（subresultant）理论给 Bézout 系数是输入系数的多项式、次数 $O(d')$，故
+使 $\gcd_{\mathbb C(t)[\lambda]}(F,G)=1$（存在性：若某个不可约 $h$ 同时整除所有 generic 组合，则 $h$ 整除每个 $f_j$，与总 gcd 为 $1$ 矛盾）。设 $\lambda$-次数 $r,s\le d'$，则
 
-$$\delta:=\deg_t D\ \le\ O(d'^2)\quad(\text{待核：这里的 }O(d')\text{ 来自 subresultant 的系数次数界})\ .$$
+$$D(t):=\operatorname{Res}_\lambda(F,G)\ne0,\qquad \deg_t D\le (r+s)\,d'\le 2d'^2 .$$
 
-> **诚实标注**：$\delta\le\operatorname{poly}(d')$ 这一点只用到"Bézout 系数是系数的多项式且次数有界"，属标准；但具体常数没有逐项核。本文只需要 $\delta$ 是多项式，不依赖具体常数。
+（Sylvester 矩阵阶 $r+s\le2d'$，每个元素 $t$-次数 $\le d'$；伴随矩阵给 $UF+VG=D$，$U,V$ **多项式**——不需要清分母。）
 
-由小点引理，取 $t\in\{0,\dots,\delta\}^{q a}$ 即有 $\gcd_\lambda f_j(t,\cdot)=1$，即该纤维点可行。故
+由小点引理，取 $t\in\{0,\dots,\delta\}^{q a}$ 即有 $D(t)\ne0$。而 $D(t_0)\ne0$ 蕴含特化后 $\gcd=1$：若 $h(\lambda)$ 同时整除所有 $f_j(t_0,\lambda)$，则 $h\mid F(t_0)$、$h\mid G(t_0)$，故 $h\mid D(t_0)$（用 $UF+VG=D$ 的特化），而 $D(t_0)$ 是非零常数，矛盾。于是该纤维点可行。
 
-$$\boxed{\text{给定有理 }U\text{ 且可行，存在见证 }G'\text{ 使每个坐标是分母为 }O(1)\text{、分子为 }O(\delta)\text{ 的有理数}}$$
-
-（$G'$ 的坐标是 $t$ 的仿射函数，系数来自纤维的基，位长 $\operatorname{poly}(\mathcal L)$。）
+$$\boxed{\text{给定有理 }U\text{ 且可行，存在见证 }G'\text{ 的坐标分母一致有界，位长 }\operatorname{poly}(\mathcal L,d')}$$
 
 ## 再升到 $R$
 
