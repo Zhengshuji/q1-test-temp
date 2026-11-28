@@ -83,6 +83,10 @@ $P_G(\lambda)=\lambda H-HZ''-G$，$\pi_S:V\to V/S$，$P_0=P_{G_0}(\lambda)$。
 > 因此 $\forall G\in\mathcal F,\ \operatorname{rank}P_G(\lambda)<d'
 > \iff \operatorname{rank}\bigl(\pi_S P_0(\lambda)\bigr)<d'-a$。
 
+> **锐化（[811](811_max_rank_min_form.md)）**：对任意 $q$，最大值应为
+> $\min\bigl(q,\ a+\operatorname{rank}(\pi_S P_0(\lambda))\bigr)$；本节的 $q\ge a+r$ 是其特例。
+> 应用场景（$r<d'-a$、$q>d'$）恒满足 $q\ge a+r$，故下面的判据不变。
+
 **证明.** 记 $r=\operatorname{rank}(\pi_S P_0)$。
 
 *上界*：$P_G\equiv P_0\pmod S$（逐行差在 $S$ 中），故 $\operatorname{rank}P_G
