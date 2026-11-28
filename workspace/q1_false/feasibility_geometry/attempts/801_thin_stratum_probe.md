@@ -74,3 +74,25 @@ Paper V 已把固定 $U$ 的问题闭合（定理 4：可行 $\iff\gcd$ 次数�
   $\mathcal F_U$ 定义；§VI(A) 的 open case）；
 - 指针：`workspace/support/project_management/16_paperV_source_of_truth.md`；
 - 经验：`workspace/q1_false/feasibility_geometry/LESSONS_paperV.md`。
+
+## 可实现性的第一道约束（本轮新增）
+
+反推 $(A,C,L_0)$ 时先要弄清 $Z''$ 与 $T$ 的自由度。记 $c=n-k$（$K_0=\ker[C;CA]$ 的余维）。
+取 $N$ 为 $K_0$ 的基、$N_2$ 为补（$c\times n$），则
+
+$$AN = N Z'' + N_2 R,\qquad Z''=P_1AN,\quad T=\operatorname{row}(R),\quad R=N_2AN .$$
+
+由 $K_0\subseteq\ker C$ 得 $CN=0$，于是
+
+$$CA N = C\,AN = (CN)Z''+(CN_2)R = (CN_2)R = 0,$$
+
+因为 $N$ 的列在 $K_0=\ker[C;CA]$ 里。所以
+
+$$\operatorname{row}(R)\subseteq\ker(CN_2)\ \Longrightarrow\ t=\dim T\le c-\operatorname{rank}(CN_2)\le c-1\quad(C\ne0).$$
+
+**推论**：要得到 $t=2$ 且 $k=4$ 的实例，必须有 $c=n-k\ge3$，即 $n\ge7$；
+我用 $n=k+2=6$ 的第一次尝试在代数上就不可能实现（$C\ne0$ 时 $t\le1$）。
+因此下一轮的可实现化必须从 $n\ge7$ 起步（例如 $n=7,k=4,c=3,m=1$，$\operatorname{rank}(CN_2)=1$、$\operatorname{rank}R=2$，
+并要求 $\operatorname{rank}[C;CA]=c=3$）。
+
+这条约束本身对 Paper V 也有意义：它说明**薄层实例不能取任意大的 $t$**，$t$ 与 $n-k$ 挂钩。
