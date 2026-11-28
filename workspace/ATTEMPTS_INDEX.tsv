@@ -798,3 +798,4 @@ num	file	title	direction	subdirection	strategy
 791	791_find_height_bound.md	FIND 的有理见证有多项式高度界（给定有理 U）：小点引理 + Bézout 次数界	q1_false	feasibility_geometry	prove
 792	792_rational_vs_algebraic_witness.md	见证的代数性只在有限层出现；正维层可行 ⇒ 有理 U 与有理 R	q1_false	feasibility_geometry	prove
 793	793_inner_RP.md	内层判定 ∈ RP：坏 ⇔ resultant 恒零（100 例验证）	q1_false	feasibility_geometry	prove
+794	794_RP_regime.md	DEC 在 d'+t>=k+1 的 regime 内 ∈ RP（相容自动 + 坏薄 + 内层 RP）	q1_false	feasibility_geometry	prove
