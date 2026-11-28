@@ -418,3 +418,16 @@ general B  compatible 36, bad 9:  match 36, mismatch 0
 命题的证明用的是 $a=1,d'=2$（于是 $\rho<d'$ 只能由"掉到 $S$"实现）；$a\ge2$ 时 $S$ 更大，
 "部分掉进 $S$"也可能使 $\rho<d'$，届时条件要换成一般的维数不等式
 $$\dim\operatorname{span}\bigl(S,\ U(\lambda I-P)\bigr)<d' .$$
+
+## $a=2$ 上的谱形式检验（本轮）
+
+在 $k=5,t=3,d'=3,q=4$、$T=\operatorname{span}\{e_1,e_2,e_3\}$、$U=\operatorname{span}\{e_1,e_2,w\}$、
+$w=(a_1,a_2,1,g,d)$、$Z''=\operatorname{diag}(1,1,0,0,0)$（幂等，谱 $\{0,1\}$）上，只取 $a=\dim(U\cap T)=2$ 的点：
+
+```
+a=2, idempotent Z''=diag(1,1,0,0,0): compatible 32, bad 32
+spec-restricted criterion: match 32, mismatch 0
+```
+
+即"坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$ 使 $\rho(\lambda)<d'$"在 $a=2$ 上同样成立（32/32）。
+本案例里全部相容点都坏，所以这是**较弱**的一次检验（只覆盖"全坏"一侧）；要做强检验需要找 $a=2$ 下混合的例子。
