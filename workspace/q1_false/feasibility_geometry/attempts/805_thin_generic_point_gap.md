@@ -112,6 +112,12 @@ $\binom{k}{d'}$ 个分支，不能给出 XP。
 （这也说明 803 的"难度只能来自 $d'$ 或 $Z''$ 的编码规模"需要更精确的表述：
 分支枚举本身在 $k$ 上就是指数级的。）
 
+> **Lean 证书（2026-11-29）**：artifact 仓库 `Q1Paper/PaperV/DiagonalComponents.lean`
+> 机器验证了线性代数内核——$Z=\operatorname{diag}(1,\dots,k)$ 的不变子空间必是坐标子空间
+> （`invariant_subspace_eq_coordinate`），且不变 $d'$-子空间与 $d'$-元指标集有显式双射、
+> 后者计数为 $\binom{k}{d'}$（`card_invariant_subspaces`）；exit 0，三条标准公理。
+> 尚未形式化的是 Grassmann 层 $C_a$ 与 $T=0$ 归约本身（只在 docstring 说明）。
+
 ## 下一步的技术问题（ChatGPT 建议，待做）
 
 不在 $C_a$ 的全部分支上逐一检验，而是证明：在每个分支 $C_{a,i}$ 上，临界谱值
