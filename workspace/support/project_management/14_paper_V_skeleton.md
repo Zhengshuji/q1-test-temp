@@ -21,7 +21,10 @@
 
 ## 二、写之前必须补的（缺口）
 
-1. **$N$ 归一化的严格性**：$x\mapsto Sx$ 下 $A\mapsto SAS^{-1}$、$L\mapsto LS^{-1}$、$N\mapsto SN$，于是 $H=LN$ 与 $HZ''=LAN$ 不变 ⟹ $N=[I_k;0]$ 是 WLOG。**五行，但必须逐条写**（含 $T$、$\mathcal T$、$U_0$ 的相应变换）。
+1. **$N$ 归一化的严格性**（**比原先估计的难**）：取基底使 $N=[I_k;0]$ 后，
+   $$AN=\begin{bmatrix}A_{11}\\ A_{21}\end{bmatrix},\quad NZ'=\begin{bmatrix}Z'\\0\end{bmatrix}\ \Longrightarrow\ W_{\mathrm{bot}}=A_{21},\quad T=\operatorname{row}(A_{21}).$$
+   但 $A_{21}$ **依赖补空间的选择**：换补空间 $x\mapsto Sx$（$S=\begin{bmatrix}I_k&0\\ M&I\end{bmatrix}$）后 $A_{21}$ 变为 $A_{21}+MA_{11}-A_{22}M-MA_{12}M$，于是 $T$ 变、$H=LN$ 与 $HZ''=LAN$ 也变。
+   而原问题的可行性不变。**所以必须证明：判据在补空间变化下不变**（或把 $T$ 改成内蕴定义）。这是本轮发现的新缺口，不是五行能补的。
 2. **符号 $\gcd$（或系数判据 #9）的位复杂度**：变量数 $q\,a$，多项式次数 $\le d'$，系数高度要记账。**论文里若声称"多项式时间"必须给位界**；否则只能写"算术复杂度"。
 3. **FIND 的高度界**：#4 给了有理见证的存在性，但"找到它"的高度界（Schwartz–Zippel 型）没写。
 4. **$\mathrm{DEC}$ 的复杂度结论**：
