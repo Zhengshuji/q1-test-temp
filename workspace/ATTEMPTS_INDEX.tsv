@@ -767,3 +767,4 @@ num	file	title	direction	subdirection	strategy
 801	801_thin_stratum_probe.md	薄层坐标化探针：Z''≠0 且真正薄的实例可行（条件性反例）	q1_false	feasibility_geometry	probe
 802	802_thin_two_extremes.md	薄层的两种极端：整层可行与整层坏（机制 HZ''⊆(T∩U)^q）	q1_false	feasibility_geometry	probe
 803	803_thin_feas_problem.md	THIN-FEAS：薄层可行性问题的陈述与结构（问题框架，无复杂度结论）	q1_false	feasibility_geometry	problem
+804	804_bad_not_closed.md	坏集在 Grassmannian 上不闭（回答 Paper V §VI(E)）：整层坏累积到可行点	q1_false	feasibility_geometry	counterexample

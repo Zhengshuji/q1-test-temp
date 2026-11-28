@@ -415,3 +415,6 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
 801–803 关于薄层（$d'+t-k<a<d'$）的结果已整理成 [THIN_STRATUM_SUMMARY.md](THIN_STRATUM_SUMMARY.md)：
 已证（$\rho$ 判据、谱形式、核形式、$\lambda_0=0$ 的充分条件、两条可实现性约束）、
 有强证据未证（整层坏/整层可行并存、投影族 384/384）、开放（整层坏的组合谓词、THIN-FEAS 的复杂度、位复杂度）。
+- [804](attempts/804_bad_not_closed.md)：**坏集不闭**（[精确验证]）——$Z''=e_1e_1^\top$、$T=\operatorname{span}\{e_1,e_2\}$ 时 $a=1$ 层整层坏，
+  但极限点 $U^\ast=T$（$a=2$）**可行**（显式 $G'$ 使 18 个 $2$-阶子式的 $\gcd$ 次数为 $0$）；
+  故 $\mathcal B$ 在 $\mathrm{Gr}(d',k)$ 上不闭、可行集不开，**Paper V §VI(E) 的答案是否**。
