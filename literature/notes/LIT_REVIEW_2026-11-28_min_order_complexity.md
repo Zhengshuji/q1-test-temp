@@ -65,9 +65,9 @@
 | `pdf/observer/Varga_2004_min_dynamic_covers_descriptor.pdf` + `txt/varga2004_dynamic_covers_descriptor.txt` | DLR elib 12061 | / 27k | descriptor 版本（本地原有一份误命名的同一篇，见 INDEX 勘误）|
 | `pdf/observer/Darouach_2026_strong_fo_unknown_input.pdf` + `txt/darouach2026_strong_fo.txt` | arXiv:2611.27296 | 16 页 | 2026-11 最新，未知输入方向；无最小阶/复杂度主张 |
 | `txt/varga2003_dynamic_covers.txt` 等 | 上述 PDF 的 pypdf 抽取 | — | 检索用 |
-| `pdf/1-s2.0-S0005109810004413-main.pdf` + `txt/rotella2011_single_functional.txt` | Automatica 47(1):164–169（ScienceDirect 正本）| 6 页 / 22k | **单功能**最小阶的构造（用户补入）|
-| `pdf/Asian Journal of Control - 2015 - Mohajerpoor ....pdf` + `txt/mohajerpoor2015_oi.txt` | Asian J. Control 18(3):842–857 | 16 页 / 60k | **多功能**最小阶的 Algorithm 1（用户补入）|
-| `pdf/exaly_article-63454639-citation-report.pdf` + `txt/exaly_citation_report.txt` | Mohajerpoor 2015 的引文报告（Exaly 生成）| 3 页 | 35 篇引用文献清单：**全是时滞/模糊等应用**，唯一相关的是 IEEE TAC 2020 的未知输入功能观测器；**无复杂度跟进** |
+| `pdf/observer/Rotella_2011_min_single_functional.pdf` + `txt/rotella2011_single_functional.txt` | Automatica 47(1):164–169（ScienceDirect 正本）| 6 页 / 22k | **单功能**最小阶的构造（用户补入；已按命名约定移入 `observer/`）|
+| `pdf/observer/Mohajerpoor_2016_min_multifunctional_observers.pdf` + `txt/mohajerpoor2015_oi.txt` | Asian J. Control 18(3):842–857 | 16 页 / 60k | **多功能**最小阶的 Algorithm 1（用户补入；同上）|
+| `pdf/observer/Mohajerpoor_2016_citation_report.pdf` + `txt/exaly_citation_report.txt` | Mohajerpoor 2015 的引文报告（Exaly 生成）| 3 页 | 35 篇引用文献清单：**全是时滞/模糊等应用**，唯一相关的是 IEEE TAC 2020 的未知输入功能观测器；**无复杂度跟进** |
 
 **拿不到**：Rotella–Zambettakis 2011（HAL 反爬、OATAO 502）、Mohajerpoor 2015/2016（Wiley closed，Unpaywall 无 OA）。
 按 13 号文件的获取预算处理：只登记"待核"，不写其复杂度或最小性断言。

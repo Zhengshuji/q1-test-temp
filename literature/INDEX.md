@@ -32,6 +32,9 @@
 | `observer/Varga_2003_min_dynamic_covers.pdf` | Varga, CDC 2003 | 最小 dynamic cover 的快速算法；"minimum order functional observer" 的归约 |
 | `observer/Varga_2004_min_dynamic_covers_descriptor.pdf` | Varga, MTNS 2004（与 `pencils/` 下误命名的那份同篇） | descriptor 版 cover 算法 |
 | `observer/Darouach_2026_strong_fo_unknown_input.pdf` | Darouach, arXiv:2611.27296（2026-11） | 未知输入下的强功能可观测/构造（无最小阶复杂度主张） |
+| `observer/Rotella_2011_min_single_functional.pdf` | Rotella–Zambettakis, Automatica 47(1):164–169, 2011 | **单功能**最小阶的判据（Theorem 1）+ 直接迭代构造；无复杂度分析 |
+| `observer/Mohajerpoor_2016_min_multifunctional_observers.pdf` | Mohajerpoor–Abdi–Nahavandi, Asian J. Control 18(3):842–857, 2016 | **多功能**最小阶的 Algorithm 1（递归 OI）；Step 6 只从 $\operatorname{row}(CA)$ 取行；**全文无计算复杂度陈述** |
+| `observer/Mohajerpoor_2016_citation_report.pdf` | Exaly 生成的引文报告（35 篇引用文献）| 确认引用者集中在时滞/模糊应用，**无复杂度跟进** |
 | `pencils/Dodig_2008_matrix_pencils_completion.pdf` | Dodig, LAA 428 (2008) | 铅笔补全背景 |
 | `pencils/Reduction_and_Normal_Forms_of_Matrix_Pencils.pdf` | Verdier | 铅笔标准形 |
 | `pencils/On_computing_root_polynomials_and_minimal_bases.pdf` | LAA 658 (2023) | 极小基/根多项式 |
