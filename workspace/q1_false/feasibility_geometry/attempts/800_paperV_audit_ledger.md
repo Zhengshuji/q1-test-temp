@@ -143,3 +143,22 @@ m unif}$）；:445 与 :761 把系数族与子式族混用。
 - §VI 新增 open problem (E)：整体闭性，列出两条可行路线（层排序 / 无坐标行刻画 $\operatorname{row}(f_I(\lambda_0,\cdot))\subseteq\operatorname{row}(\Lambda(p))$）。
 
 **当前状态**：论文无已知错误陈述；未解决项集中在 (E)。
+
+
+## 第九轮（终读：过度声称）12 项，全部处理 2026-11-28，提交 `5ca8f3c`、`f2f65fe`
+
+| 位置 | 过强的词 | 处理 |
+|---|---|---|
+| 摘要 | bad set「closed」（全空间） | 改为「每个 $a$ 恒定的层上闭（整体留 open）」 |
+| 摘要 | 维数 $q\,a$ 无条件 | 加「when nonempty」 |
+| 关键词 | randomised **decision** procedure | 改 one-sided test |
+| §I-A | 「bad set is closed」 | 加「on each stratum」 |
+| §I-A | 「settles $t=1$ by enumeration」 | 加「当不变子空间有限时」 |
+| Thm 14 陈述 | 「closed in $\mathrm{Gr}$」 | 降为「每层闭」，整体留 §VI |
+| Thm 14 证明 | 「feasible points arbitrarily close」 | 改「五个显式验证的邻近值」 |
+| Thm 15 | 「dense in some component of $\mathcal C$」 | 限定到 $a$ 恒定的层 |
+| Cor 12 证明末句 | 「hence closed」（与同段「general case as open」矛盾） | 改「on every stratum」 |
+| Prop 16（drop） | 「then $U$ is bad」 | 改「infeasible：或空或 bad」 |
+| §VI(E) | 「would have to encode」 | 改「could target …；不声称 must」 |
+
+累计约 **64 项**，全部闭环。
