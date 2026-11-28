@@ -780,3 +780,4 @@ num	file	title	direction	subdirection	strategy
 773	773_generic_gcd_dichotomy.md	厚/薄二分是定理：generic-gcd 判据与 (iii) 支的猜想 GPC	q1_false	feasibility_geometry	prove
 774	774_outer_t_stratification.md	外层 ∃U 分层：t=1 有限、一般 Z 相容必含 T（定理 C）	q1_false	feasibility_geometry	prove
 775	775_audit_725_726.md	复核 725/726：引理 F 成立、引理 E 的商空间一步有缺口	q1_false	feasibility_geometry	audit
+776	776_lemmaE_proof_v2.md	引理 E 的完整证明（不用商空间、不假设 T-不变性）：rank(PiZX)≤a	q1_false	feasibility_geometry	prove
