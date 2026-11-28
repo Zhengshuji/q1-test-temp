@@ -176,10 +176,21 @@ $P(0)=-(HZ''+G')$ 的所有 $d'$-子式为零。对每个 $G'$ 成立 ⟹ $\lamb
 
 > **观察（[初步验证]，待证）**：在本族里，$U$ 坏 $\iff UZ''\subseteq T\cap U$（在 $a<d'$ 的薄层点上）。
 
+> **2026-11-29 更正（806）**：该观察**假**。$Z''=\operatorname{diag}(0,0,1,0)$、$U=\operatorname{span}\{e_1,e_2+e_3\}$
+> （即本族 $s=0,t=0,u=1$）时 $UZ''=\mathbb Ce_3\not\subseteq T\cap U=\mathbb Ce_1$，但 $U$ 坏（gcd $\lambda-1$）。
+> 因此"坏与否取决于 $UZ''\subseteq T\cap U$"不能作为分界；它只是充分条件。
+
 这正是我们要找的分界：**坏与否取决于 $UZ''$ 是否落进 $T\cap U$**。若这个等价成立，
 "整层坏/整层可行"就变成"图卡里 $UZ''\subseteq T\cap U$ 是否处处成立"的纯线性代数问题。
 
 ## 可行性判据：一个维数函数 $\rho(\lambda)$（本轮）
+
+> **2026-11-29 更正（806）**：下面把 $\rho(\lambda)$ 说成"纤维参数任意取值时铅笔能达到的最大秩"
+> **不成立**。纤维的每一行是**仿射 coset** $\lambda H_i-(T\cap(U-H_iZ''))$，它的基点带有
+> $H_iZ''$ 的分量；把方向取成 $S=T\cap U$ 的线性张成会**高估**最大秩。反例：
+> $Z''=\operatorname{diag}(0,0,1,0)$、$U=\operatorname{span}\{e_1,e_2+e_3\}$ 时 $\rho(0)=\rho(1)=2=d'$，
+> 但整条纤维在 $\lambda=1$ 处 rank $=1$，$U$ 坏。详见 [806](806_rho_criterion_not_necessary.md)。
+> 因此"坏 $\iff\exists\lambda:\rho<d'$"与 802 的"干净判据"观察都需要重审。
 
 把上一节的必要条件升级为**充要**的形式。对固定 $U$（$U=\operatorname{row}H$，$S=T\cap U$）定义
 

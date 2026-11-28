@@ -59,8 +59,9 @@ Paper V 的纤维函数域 gcd（`CriterionNecessity.lean`）。
 
 ## 结论
 
-- **$\rho<d'$ $\Rightarrow$ 坏**：仍成立（802 的"$\Leftarrow$"方向不受影响）。
-- **坏 $\Rightarrow\exists\lambda:\rho<d'$**：**假**（本反例）。
+- **坏 $\Rightarrow\exists\lambda:\rho<d'$**：**假**（本反例），这是本文确认的部分。
+- **$\rho<d'$ $\Rightarrow$ 坏**：802 的证明把 $G'$ 的行当作落在 $S=T\cap U$ 里；一般纤维中
+  $G'$ 还可以有 $T/S$ 方向的分量，因此这个方向也**没有**被证明。本文不声称它成立。
 - 因此 802 的"可行 $\iff\deg g_\rho=0$"、803 的谱形式与交数判据都**不能**当充要判据；
   依赖它们的"整层坏/整层可行"分类需要重新审计。
 

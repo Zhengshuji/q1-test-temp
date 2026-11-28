@@ -17,7 +17,7 @@
 
 | 结论 | 表述 | 出处 / 验证 |
 |---|---|---|
-| **$\rho$ 判据（方向 i）** | 若某 $\lambda_0$ 使 $\rho(\lambda_0)<d'$，则 $\lambda-\lambda_0$ 整除每个 $d'$-子式，$U$ 坏 | 802 |
+| **$\rho$ 判据**（充分方向待重审） | 若某 $\lambda_0$ 使 $\rho(\lambda_0)<d'$，802 的证明称 $U$ 坏；但证明把 $G'$ 的行当作落在 $S=T\cap U$ 里，一般纤维还有 $T/S$ 分量，故该方向未证 | 802；806 指出证明缺口 |
 | **谱形式（仅充分，必要性被 806 否定）** | $\rho(\lambda_0)<d'$ $\Rightarrow$ 坏；反之不成立：806 的严格薄层反例中坏、但 $\rho(0)=\rho(1)=d'$ | 802/803 的 $\Leftarrow$；反例 [806](attempts/806_rho_criterion_not_necessary.md)，证书 `thin_rho_gap.py` |
 | **核形式（必要）** | $U$ 坏 $\Rightarrow$ 存在特征值使 $U\cap\ker(\lambda I-Z'')\ne0$；对偶地，与全部特征空间平凡相交 ⟹ 可行 | 803；一般幂等 3×36 点全部吻合 |
 | **幂等情形的充要条件**（$a=1,d'=2$） | $Z''=P$ 幂等时 $U$ 坏 $\iff\operatorname{row}(UP)\subseteq S$ 或 $\operatorname{row}(U(I-P))\subseteq S$，$S=T\cap U$ | 803；108/108 |
