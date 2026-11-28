@@ -800,3 +800,4 @@ num	file	title	direction	subdirection	strategy
 793	793_inner_RP.md	内层判定 ∈ RP：坏 ⇔ resultant 恒零（100 例验证）	q1_false	feasibility_geometry	prove
 794	794_RP_regime.md	DEC 在 d'+t>=k+1 的 regime 内 ∈ RP（相容自动 + 坏薄 + 内层 RP）	q1_false	feasibility_geometry	prove
 795	795_t1_algorithm.md	t=1 的完整算法：枚举不变子空间 + 内层判据（最坏 binom(k,d')）	q1_false	feasibility_geometry	prove
+796	796_open_region_boundary.md	开放区的精确边界 d'+t-k<s；r0=0 且 d'+t>=k 落在 RP	q1_false	feasibility_geometry	prove
