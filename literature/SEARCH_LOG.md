@@ -353,3 +353,25 @@ Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存
 应来自谱/纤维条件。这与 808 的"余维 1 线性化、硬度只能来自 a≤d'-2"一致，
 但还没有给出归约或算法。下一步若做 q1_true，应从 a≤d'-2 的二次/行列式条件
 构造 ∃R-hard 归约；若做 q1_false，应寻找该层的多项式判定。
+## 2026-11-29：q1_true 的候选归约目标（a=d'-2）
+
+**查询式**：
+- ffine subspace containing rank one matrix NP-hard
+- ank one completion matrix NP-hard complexity
+- matrix pencil rank one existence NP-hard
+
+**命中**：
+1. "Minimal Rank-1 Matrix Subspace"（Lekheng 的问题清单）：在有限域上 NP-complete、在 Q 上 NP-hard；
+   即"给定仿射矩阵空间，是否含秩 1 矩阵"是硬的。
+2. rank-one matrix completion 的逼近版本 NP-hard（HAL 03364668）。
+3. 矩阵 pencil 的秩 1 存在性有结构理论（rank-one perturbations），但没有直接给出 q1 形式。
+
+**与 q1 的关系**：
+- a=d'-2 时坏性等价于"存在 λ 使 π_S P_0(λ) 的秩 ≤1"，即一个**矩阵 pencil** 在某 λ 处秩 1。
+- 若能把"仿射空间含秩 1 矩阵"编码成"某个 pencil 在某 λ 处秩 1"，就得到 q1_true 的 NP-hard 归约。
+- 障碍：pencil 的 λ 项 π_S H 秩为 2（d'-a=2），不能令其为零；λ≠0 时 λπH−K 的秩降
+  由 K 的特征值控制，不能任意屏蔽。这正是 812 的秩 ≤4 结构限制的延续。
+
+**结论**：候选目标明确（rank-1 affine subspace），但还没有变量编码；下一步应尝试
+"把目标仿射空间嵌入 K(x)，并让 λ≠0 的根对应平凡解/可控辅助变量"，或证明该嵌入被
+πH 的秩 2 结构挡住。
