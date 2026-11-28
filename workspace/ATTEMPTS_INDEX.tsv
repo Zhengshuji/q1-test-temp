@@ -769,3 +769,4 @@ num	file	title	direction	subdirection	strategy
 803	803_thin_feas_problem.md	THIN-FEAS：薄层可行性问题的陈述与结构（问题框架，无复杂度结论）	q1_false	feasibility_geometry	problem
 804	804_bad_not_closed.md	坏集在 Grassmannian 上不闭（回答 Paper V §VI(E)）：整层坏累积到可行点	q1_false	feasibility_geometry	counterexample
 805	805_thin_generic_point_gap.md	薄层 XP 论证的缺口：一般点检验 S_a 而非 C_a（803 的 XP 撤回）	q1_false	feasibility_geometry	audit
+806	806_rho_criterion_not_necessary.md	ρ 判据只是充分条件：严格薄层反例否定谱形式的必要性	q1_false	feasibility_geometry	counterexample

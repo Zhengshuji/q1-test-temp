@@ -184,6 +184,12 @@ $$\operatorname{row}(HM)=U\cdot M,\qquad \dim(U\cdot M)=\dim U=d' .$$
 
 > **定理（判据的谱形式）.** $$U\ \text{坏}\iff \exists\lambda_0\in\operatorname{spec}(Z''):\ \rho(\lambda_0)<d' .$$
 
+> **2026-11-29 更正（806）**：本定理的"$\Rightarrow$"方向**假**。反例：
+> $k=4,T=\operatorname{span}\{e_1,e_2\},Z''=\operatorname{diag}(0,0,1,0),U=\operatorname{span}\{e_1,e_2+e_3\}$，
+> 严格薄层 $a=1$；$U$ 坏（gcd $\lambda-1$）但 $\rho(0)=\rho(1)=2=d'$。
+> 只有"$\Leftarrow$"（$\rho<d'\Rightarrow$ 坏）成立。详见 [806](806_rho_criterion_not_necessary.md)
+> 与证书 [thin_rho_gap.py](../thin_rho_gap.py)；下面依赖必要性的推论需重审。
+
 **证明.** "$\Leftarrow$"：这样的 $\lambda_0$ 处所有 $d'$-子式对一切 $G'$ 为零，故 $\lambda-\lambda_0\mid$ 每个子式，坏。
 "$\Rightarrow$"：802 的判据给出某个 $\lambda_0$ 使 $\rho(\lambda_0)<d'$；由引理，$\lambda_0$ 必在 $\operatorname{spec}(Z'')$ 里。$\square$
 

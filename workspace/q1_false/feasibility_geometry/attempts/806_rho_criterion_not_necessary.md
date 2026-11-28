@@ -1,0 +1,68 @@
+# 806 $\rho$ 判据只是充分条件：802/803 的谱形式必要性被反例否定
+
+## 目标
+
+审计 [802](802_thin_two_extremes.md) 与 [803](803_thin_feas_problem.md) 的 $\rho$ 判据：
+
+$$\text{802/803：}\quad U\ \text{坏}\iff\exists\lambda_0\in\operatorname{spec}(Z''):\ \rho(\lambda_0)<d',
+\qquad \rho(\lambda)=\dim\operatorname{span}\bigl(T\cap U,\{\lambda H_i-H_iZ''\}\bigr).$$
+
+本文给出一个 [精确验证] 的反例，说明 **$\Leftarrow$ 成立、$\Rightarrow$ 不成立**；因此
+802 的"可行 $\iff\deg g_\rho=0$"与 803 的谱形式/交数判据都不能作为充要判据。
+
+## 反例
+
+取 $k=4$、$q=3$、$d'=2$、$t=2$、$T=\operatorname{span}\{e_1,e_2\}$、$Z''=\operatorname{diag}(0,0,1,0)$，
+
+$$H=\begin{pmatrix}e_1\\ e_2+e_3\\ e_1+e_2+e_3\end{pmatrix},\qquad U=\operatorname{row}H=\operatorname{span}\{e_1,e_2+e_3\}.$$
+
+- $a=\dim(U\cap T)=1$，且 $d'+t-k=0<a=1<2=d'$：**严格薄层**。
+- **相容**：$UZ''=\mathbb Ce_3\subseteq U+T=\operatorname{span}\{e_1,e_2,e_3\}$。
+- **纤维**（`fibre.py` 精确求解）：$G'$ 的行形如
+  $$(c_1,0,0,0),\quad(c_2,1,0,0),\quad(c_3,1,0,0).$$
+- **坏**：在 $\lambda=1$ 处 $P(1)=H-HZ''-G'$ 的三行都落在 $\mathbb Ce_1$，故
+  $\operatorname{rank}P(1)=1<d'=2$ 对**每个** $G'$ 成立；$2$-阶子式的 gcd 是 $\lambda-1$。
+- **$\rho$ 判据失效**：$T\cap U=\mathbb Ce_1$，
+  $$\rho(0)=\dim\operatorname{span}\{e_1,e_3\}=2,\qquad
+    \rho(1)=\dim\operatorname{span}\{e_1,e_2\}=2,$$
+  没有 $\rho<d'$。按 802/803 的判据，$U$ 应"可行"；实际 $U$ 坏。
+
+证书：[thin_rho_gap.py](../thin_rho_gap.py)（断言相容、纤维、$\gcd=\lambda-1$、$\rho(0)=\rho(1)=2$）。
+
+## 为什么 $\rho$ 判据会漏掉坏性
+
+$\rho$ 只看 $T\cap U$ 与 $H(\lambda I-Z'')$ 的和空间，**丢掉了每个纤维行
+$G_i'\in T\cap(U-H_iZ'')$ 可以沿 $T$ 平移的方向**。在反例里，$G_i'$ 的 $e_2$ 分量恰好抵消
+$H_i(1-Z'')$ 的 $e_2$ 分量，使整行落进 $\mathbb Ce_1$；这个方向不在 $T\cap U=\mathbb Ce_1$ 里，
+所以 $\rho$ 看不到。
+
+正确的对象是 Paper V 的纤维函数域 gcd（对所有 $G'$ 同时取子式 gcd），它在反例中给出 $\lambda-1$，
+与坏性一致；802 的 $g_\rho$ 只用了 $[T\cap U;\lambda H-HZ'']$，是**更弱**的对象。
+
+## 结论
+
+- **$\rho<d'$ $\Rightarrow$ 坏**：仍成立（802 的"$\Leftarrow$"方向不受影响）。
+- **坏 $\Rightarrow\exists\lambda:\rho<d'$**：**假**（本反例）。
+- 因此 802 的"可行 $\iff\deg g_\rho=0$"、803 的谱形式与交数判据都**不能**当充要判据；
+  依赖它们的"整层坏/整层可行"分类需要重新审计。
+
+## 受影响的下游
+
+- [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md) 的"谱形式（已证）"、"幂等充要"、
+  "坐标投影族谓词"等行都建立在谱形式上，需逐条重查；本文只否定必要性，不否定那些行本身的
+  数据/充分方向。
+- [805](805_thin_generic_point_gap.md) 的 $C_a$ 结构、$S_a$ 一般点论证不依赖 $\rho$ 的必要性，
+  不受影响；但"坏性只依赖 $U\cap T$"之类的说法若出现，必须撤回。
+- Paper V 的 Theorem 4 判据用的是纤维函数域 gcd，不是 $g_\rho$，不受本反例影响。
+
+## 等级与后续
+
+- 反例：**[精确验证]**（`thin_rho_gap.py`，有理/符号算术；$k=4$ 版本同型）。
+- 待办：把这个反例 Lean 化（有限维线性代数 + 多项式 gcd），并重写 802/803 的判据为
+  "充分条件 + 正确判据（纤维 gcd）"。
+
+## 相关文件
+
+- [802](802_thin_two_extremes.md)、[803](803_thin_feas_problem.md)、[805](805_thin_generic_point_gap.md)；
+- 证书：[thin_rho_gap.py](../thin_rho_gap.py)；
+- Paper V 的正确判据：`Q1Paper/PaperV/CriterionNecessity.lean`、`Gauss.lean`。

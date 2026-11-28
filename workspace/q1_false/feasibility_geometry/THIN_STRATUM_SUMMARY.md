@@ -18,7 +18,7 @@
 | 结论 | 表述 | 出处 / 验证 |
 |---|---|---|
 | **$\rho$ 判据（方向 i）** | 若某 $\lambda_0$ 使 $\rho(\lambda_0)<d'$，则 $\lambda-\lambda_0$ 整除每个 $d'$-子式，$U$ 坏 | 802 |
-| **谱形式** | $U$ 坏 $\iff\exists\lambda_0\in\operatorname{spec}(Z'')$ 使 $\rho(\lambda_0)<d'$（谱外从不掉秩：右乘可逆矩阵保行空间维数） | 803；Lean `SpectralRank.lean`；投影族 384/384 |
+| **谱形式（仅充分，必要性被 806 否定）** | $\rho(\lambda_0)<d'$ $\Rightarrow$ 坏；反之不成立：806 的严格薄层反例中坏、但 $\rho(0)=\rho(1)=d'$ | 802/803 的 $\Leftarrow$；反例 [806](attempts/806_rho_criterion_not_necessary.md)，证书 `thin_rho_gap.py` |
 | **核形式（必要）** | $U$ 坏 $\Rightarrow$ 存在特征值使 $U\cap\ker(\lambda I-Z'')\ne0$；对偶地，与全部特征空间平凡相交 ⟹ 可行 | 803；一般幂等 3×36 点全部吻合 |
 | **幂等情形的充要条件**（$a=1,d'=2$） | $Z''=P$ 幂等时 $U$ 坏 $\iff\operatorname{row}(UP)\subseteq S$ 或 $\operatorname{row}(U(I-P))\subseteq S$，$S=T\cap U$ | 803；108/108 |
 | **坐标投影族的整层谓词**（任意 $k$） | $Z''=\operatorname{diag}(1_S)$ 时薄层整层坏 $\iff[2\in S]=[3\in S]$ | 803；$k=4$ 16/16、$k=5$ 32/32 |
@@ -30,6 +30,10 @@
 | **$C_a$ 可约，分支数无常数界** | $T=0,a=0,Z''=\operatorname{diag}(1,\dots,k)$ 时 $C_a$ 恰是 $\binom{k}{d'}$ 个坐标子空间，薄层条件成立 | 805（ChatGPT 提示，已核对） |
 
 其中 $\rho(\lambda)=\dim\operatorname{span}\bigl(S,\{\lambda H_i-H_iZ''\}\bigr)$，$S=T\cap U$。
+
+> **2026-11-29 注（806）**：表中"幂等情形的充要条件""坐标投影族谓词""$a=2$ 的判据验证""交数形式判据"
+> 都依赖谱形式的**必要性**；806 的严格薄层反例表明必要性不成立。它们的数据与充分方向仍有效，
+> 但"充要"表述在重审前不可用。
 
 ## 三、有强证据但未证
 
