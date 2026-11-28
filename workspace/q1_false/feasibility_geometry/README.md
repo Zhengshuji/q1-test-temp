@@ -53,3 +53,5 @@
 - 增广族的参数化与抽样脚本（`tools/verification/p1_family.py`、`z_generator.py`）；
 - 早期压缩链/子空间语言的前身，读历史时用；
 - `certificates/` 下的精确对照脚本（746/747）。
+
+- [THIN_STRATUM_SUMMARY.md](THIN_STRATUM_SUMMARY.md)：薄层（801–803）的结构小结：已证 / 有证据 / 开放。
