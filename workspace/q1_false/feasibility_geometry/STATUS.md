@@ -418,3 +418,4 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
 - 基础设施：[FOUNDATIONS.md](FOUNDATIONS.md)（基础事实清单）、[RETRACTIONS.tsv](RETRACTIONS.tsv)（7 条撤回台账）、
   `certificates/foundations_check.py`（回归：fiber 随机 55 例 + 764 的 F_i，PASS）。
 - [772](attempts/772_degree_strata_733.md)：**次数分层首例（733 属「厚」）**——见证层 $(1,2,2)$ 的跌落是**结构性**的（$H$ 的子式为零，$\theta$ 不动它），343 点中 322 可行、失败点恰为第一个子式恒零的退化层；把「结构性 vs 参数性跌落」写成可执行断言。
+- [773](attempts/773_generic_gcd_dichotomy.md)：**厚/薄二分是定理（generic-gcd）**——固定 $U$ 时先算 $g=\gcd_{\mathbb C(\theta)[\lambda]}(f_j)$：$\deg g=0$ ⟹ 可行且好集开稠密；$g$ 有 $\mathbb C[\lambda]$ 正次数因子 ⟹ 不可行；否则好集被压在 $\{c=0\}$。733/764 证书确认 $\deg g=0$。由此提出**猜想 GPC**（可行 ⟺ 一般点可行），判死条件 = 找到一个 (iii) 支可行的 Q1 实例。
