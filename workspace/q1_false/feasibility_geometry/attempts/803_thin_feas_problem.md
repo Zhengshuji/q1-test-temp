@@ -450,3 +450,30 @@ MIXED S=[1,2,3,5]    ...
 
 **8 个配置 × 16 点 = 128 个点，谱限制判据 128/128 全中、0 处不符**，且同时覆盖了坏点与可形点。
 于是"坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$ 使 $\rho(\lambda)<d'$"在 $a=2$ 上有了**强检验**。
+
+## $a\ge2$：判据的"交数形式"（本轮）
+
+$a=1$ 时坏意味着"投影后的 $U$ 整条落进 $S$"。$a\ge2$ 时这是过强的要求，正确的形式是**维数记账**：
+
+$$\rho(\lambda)=\dim S+\dim U(\lambda I-Z'')-\dim\bigl(S\cap U(\lambda I-Z'')\bigr),\qquad
+\dim U(\lambda I-Z'')=d'-\dim\bigl(U\cap\ker(\lambda I-Z'')\bigr),$$
+
+于是
+
+> **判据（交数形式）.** $U$ 坏 $\iff\exists\lambda\in\operatorname{spec}(Z'')$：
+> $$\dim S+\bigl[d'-\dim(U\cap K_\lambda)\bigr]-\dim\bigl(S\cap U(\lambda I-Z'')\bigr)<d',\qquad K_\lambda=\ker(\lambda I-Z'').$$
+
+即坏性只依赖**两个交数**：$\dim(U\cap K_\lambda)$ 与 $\dim(S\cap U(\lambda I-Z''))$。
+
+**在 $a=2,d'=3$ 上的检验**（`thin_a2_formula.py`，$k=5$、$q=4$、$T=\operatorname{span}\{e_1,e_2,e_3\}$、幂等 $Z''$）：
+
+```
+diag(1,1,1,0,0)   compatible 32, bad 0:  match 32, mismatch 0
+diag(1,1,0,0,1)   compatible 16, bad 8:  match 16, mismatch 0
+```
+
+两个幂等（一个全可行、一个混合）合计 **48/48 全中**。于是 $a\ge2$ 的判据与 $a=1$ 的"落进 $S$"相容：
+后者正是 $\dim U(\lambda I-Z'')=1$ 且该直线等于 $S$ 的特例。
+
+**它把 THIN-FEAS 的困难部分进一步收窄**：判定"整层坏"现在只需比较**两个交维数**，
+即 Grassmann 变量 $U$ 与给定子空间 $K_\lambda$、$U(\lambda I-Z'')$ 的相交结构。
