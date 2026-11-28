@@ -19,7 +19,7 @@ Paper II 不是"没有构造"，而是**构造只在算术模型下成立、位�
 | 层 | 要求 | 谁给了 |
 |---|---|---|
 | **DEC** | 判断 $\exists L:\Phi(A,C,L_0,L,q)$ | Paper I（XP / FPT / $r=0$ / $\exists\mathbb R$）；本文仓库的固定 $H$、固定 $U$ 判据 |
-| **SEARCH** | 存在时**输出**一个具体的 $L$ | Fernando–Trinh–Jennings 2010（子集枚举）；Mohajerpoor 2015（递归，待核）；Paper II 的 FIND（算术模型） |
+| **SEARCH** | 存在时**输出**一个具体的 $L$ | Fernando–Trinh–Jennings 2010（子集枚举）；Rotella 2011（单功能，直接迭代）；Mohajerpoor 2015（递归 OI，全文已核）；Paper II 的 FIND（算术模型） |
 | **OPT** | 证明输出的 $L$ 达到**全局最小**阶 | Paper II（$q_{\min}=r_0+t_{\min}$ + 二分）；2010 的 Theorem 4；2015 声称对其设计条件最小 |
 
 一个"只给 chart 覆盖 + 存在性判据"的结果，不能算 SEARCH；一个"给了参数化但没说明怎么取点"的结果，也不能算 SEARCH。
@@ -33,8 +33,8 @@ Paper II 不是"没有构造"，而是**构造只在算术模型下成立、位�
 | 工作 | 我手上有什么 | 读到什么程度 | 能写进论文的话 |
 |---|---|---|---|
 | **Fernando–Trinh–Jennings 2010** | 全文 PDF + 提取文本（`literature/pdf/observer/`、`literature/txt/fernando2010.txt`） | 已读 §V 的 Lemma 1–7、Theorem 3/4、Remark 2、式 (11)–(28) | 可写"Theorem 4 给出最小 $L$ 的形状；Remark 2 的候选数是二项式系数" |
-| **Rotella–Zambettakis 2011** | 只有题录与摘要（HAL `hal-02106726`、zbMATH Zbl 1209.93025、OATAO 记录）；**全文未取得**（HAL 反爬、OATAO 502/连不上） | 摘要级 | 只能说"摘要称给出直接 + 迭代的构造，处理单个线性功能"；**不能**说它的复杂度、也不能说它是否覆盖多功能 |
-| **Mohajerpoor–Abdi–Nahavandi 2015/2016** | 只有题录与摘要（Wiley，Unpaywall 判定 closed，无 OA 副本）；**全文未取得** | 摘要级 | 只能说"摘要称递归增加辅助函数、给出数值例子"；**不能**说"无复杂度分析"，也**不能**说它最小性有缺口 |
+| **Rotella–Zambettakis 2011** | **全文**（ScienceDirect 正本，用户 2026-11-28 补入；`literature/txt/rotella2011_single_functional.txt`） | 已读摘要 + Theorem 1（最小 $q$ 的判据）+ 第 3 节设计过程 | 可写"单功能、直接迭代、不用 Sylvester/标准形；Theorem 1 给最小 $q$；无复杂度分析" |
+| **Mohajerpoor–Abdi–Nahavandi 2015/2016** | **全文**（Wiley 正本，用户 2026-11-28 补入；`literature/txt/mohajerpoor2015_oi.txt`） | 已读摘要 + Algorithm 1 + Remark 3/4 + §III 首段 | 可写"Algorithm 1 递归追加最少行；**Step 6 只从 $\operatorname{row}(CA)$ 取行**；全文无计算复杂度陈述" |
 | **Fernando 2026a/2026b** | 全文（`literature/papers/2609.33615`、`2609.37992`） | 已读相关章节 + 本地对照笔记 | 可写 |
 | **Paper I / II** | 全文（artifact 仓库 `.tex`） | 已读 | 可写 |
 
@@ -47,8 +47,8 @@ Paper II 不是"没有构造"，而是**构造只在算术模型下成立、位�
 | 工作 | 真出矩阵？ | 多功能？ | 最小性 | 复杂度 |
 |---|---|---|---|---|
 | **Fernando–Trinh–Jennings 2010**（IEEE TAC 55(5)）**全文已核** | 是 | 是 | **是**（Theorem 3/4 给出最小 $L$ 的形状） | **有限子集枚举**：Theorem 4 要在 $W_\Gamma$ 的行中选 $\beta_1$ 行、在 $W_{\Gamma_{\mu_2+}}$ 的行中选 $\beta_2(i)$ 行；Remark 2 明说候选数是二项式系数 $\binom{\nu(W_\Gamma)}{\beta_1}$、$\binom{\nu\Gamma_\mu}{k}$ ⟹ 最坏指数。**没有位复杂度界** |
-| **Rotella–Zambettakis 2011**（Automatica 47）**摘要级** | 摘要称"direct and iterative procedure" | 摘要称单功能 | 摘要称最小阶 | **未核验**；不要写复杂度 |
-| **Mohajerpoor–Abdi–Nahavandi 2015/2016**（Asian J. Control 18(3):842–857）**摘要级** | 摘要称递归增加辅助函数 | 摘要称多功能 | 摘要称 minimal | **未核验**；不要写"无复杂度分析" |
+| **Rotella–Zambettakis 2011**（Automatica 47）**全文已核** | 是：Theorem 1 给最小 $q$ 的判据 + 第 3 节直接迭代设计（不用 Sylvester/标准形；含固定极点版） | **否**：单功能 | 是（最小 $q$） | 全文无复杂度分析（可写） |
+| **Mohajerpoor–Abdi–Nahavandi 2015/2016**（Asian J. Control 18(3):842–857）**全文已核** | 是：Algorithm 1 递归追加最少行；Step 4/5 满足 Condition I（$\Pi_i$ 加 $a_i$ 不加 $b_i$，$\Lambda_i$ 两者都加），**Step 6 满足 Condition II 且只从 $\operatorname{row}(CA)$ 取行**（要求 $qA\in\operatorname{range}(H_{\beta 2})$） | 是 | 作者声称最小；**但 Step 6 的候选族是否穷尽没有定理** | **全文无任何计算复杂度陈述**（grep "computational" 零命中，可写） |
 | **Fernando 2026a/2026b** **全文已核** | **否**（无一般 witness extraction） | 是 | 存在性刻画（阶谱、逐阶充要） | chart 枚举，$\binom{n-p-q}{q-r}$ 个参数/图卡，随 $n$ 增长 |
 | **Paper I** **全文已核** | 否（DEC；affirmative 证书含见证，但算法层是判定） | 是 | — | XP($q$)、FPT($\ell$)、$r=0$ 多项式 |
 | **Paper II** **全文已核** | **是，但只在算术模型**：FIND 用 BPR 采样点取 $W$，再解线性方程升到 $R$ | 是 | 是（$q_{\min}=r_0+t_{\min}$，二分为最优） | 算术复杂度 $f(\ell)\operatorname{poly}$，**位复杂度开放**；输出是代数数 |
@@ -78,7 +78,10 @@ Paper II 不是"没有构造"，而是**构造只在算术模型下成立、位�
 - **A1 条件判定（DEC）**：已由 Paper I 覆盖（XP/FPT/$\exists\mathbb R$），不重复。
 - **A2 构造（FIND）**：见问题 B。
 - **A3 特定构造的成本（只对已读全文的 2010 做）**：把 Theorem 4 的"在 $W_\Gamma$ 中选 $\beta_1$ 行、在 $W_{\Gamma_{\mu_2+}}$ 中选 $\beta_2(i)$ 行"形式化，写出枚举量的公式，并在 733 / 764 / Paper II 的公开例子上算实际的候选数。**本周可做，且有原文依据。**
-- **A4 待全文的两篇（2011 / 2015）**：只登记"待核"，**不进** related work 的任何"它有没有复杂度分析""它的最小性对不对"的断言。
+- **A4（原为"待全文"，2026-11-28 已解决）**：两篇全文已取得（Rotella 2011、Mohajerpoor 2015），
+  结论写进 2.1 与 `literature/notes/LIT_REVIEW_2026-11-28_min_order_complexity.md`。
+- **A5（新，可立即做）**：把 Mohajerpoor **Algorithm 1** 跑在"$q_{\min}>q_0$"的实例上（Paper II 公开例子 $q_0=3,q_{\min}=4$；733、764），
+  输出 $L$ 过 `check_candidate`+gcd。它是"Step 6 的候选族是否穷尽"的直接检验。
 
 - **判据**：A3 的产出 = 枚举量公式 + 两三个实例上的真实候选数。
 - **判死**：若这个数在 $n$ 上确实指数，则"2010 的构造可多项式化"被否掉（只针对 2010），不需要 2015 的全文就能下这一条结论。

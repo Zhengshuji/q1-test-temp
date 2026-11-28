@@ -1,0 +1,883 @@
+Automatica47(2011)164–169
+Contents lists available at ScienceDirect
+Automatica
+journal homepage: www.elsevier.com/locate/automatica
+Briefpaper
+Minimalsinglelinearfunctionalobserversforlinearsystems
+✩
+FrédéricRotella a,∗,IrèneZambettakis b
+aEcoleNationaled’IngénieursdeTarbes,LaboratoiredeGéniedeproduction,47avenued’Azereix,65016TarbesCEDEX,France
+bInstitutUniversitairedeTechnologiedeTarbes,UniversitéPaulSabatierdeToulouse,1rueLautréamont,65016TarbesCEDEX,France
+a r t i c l e i n f o
+Articlehistory:
+Availableonline4December2010
+Keywords:
+Linearsystem
+Singlefunctionalobserver
+Luenbergerobserver
+a b s t r a c t
+Aconstructiveproceduretodesignasinglelinearfunctionalobserverforatime-invariantlinearsystemis
+given.TheproposedprocedureissimpleandisnotbasedonthesolutionofaSylvesterequationoronthe
+useofcanonicalstatespaceforms.Bothstableobserversorfixedpolesobserversproblemsareconsidered
+forminimality.
+©2010ElsevierLtd.Allrightsreserved.
+1. Introduction
+Since Luenberger’s works (Luenberger, 1963, 1964, 1966) a
+significantamountofresearchhasbeendevotedtotheproblem
+ofobservingalinearfunctional
+v(t) =Lx(t), (1)
+whereLisaconstantfullrowrank (l×n)matrix,and,foreverytime
+tin R+,x(t)isthe n-dimensionalstatevectorofthestatespace
+system
+˙x(t) =Ax(t) +Bu(t),
+y(t) =Cx(t), (2)
+where u(t) is thep-dimensional control, andy(t) is them-
+dimensionalmeasure.A(n×n),B(n×p)andC(m×n)areconstant
+matrices.Forasurveyofthemainresultsseeforinstance( Aldeen
+&Trinh,1999;O’Reilly,1983;Trinh&Fernando,2007;Tsui,1998)
+andthereferencestherein.
+Theobservationof v(t)canbecarriedoutwiththedesignofthe
+Luenbergerobserver
+˙z(t) =Fz(t) +Gu(t) +Hy(t),
+w(t) =Pz(t) +Vy(t), (3)
+wherez(t)isthe q-dimensionalstatevector.Constantmatrices
+F ,G,H,PandVaredeterminedsuchthat
+✩ This paper was not presented at any IFAC meeting. This paper was
+recommendedforpublicationinrevisedformbyAssociateEditorDelinChuunder
+thedirectionofEditorIanR.Petersen.
+∗ Correspondingauthor.Tel.:+330562442763;fax:+330562442716.
+E-mailaddresses: rotella@enit.fr(F.Rotella), izambettakis@iut-tarbes.fr
+(I.Zambettakis).
+lim
+t→∞
+(v(t) − w(t)) =0.
+Thisasymptotictrackingisensuredif F isaHurwitzmatrix.
+Namely,ifalltheeigenvaluesof Faresuchthattheirrealpartis
+negative.
+Weknowfrom FortmannandWilliamson(1972)thatthelinear
+functionalobserver (3)existsifandonlyifthereexistsa (q ×n)
+matrixTsuchthat:
+G =TB,
+TA −FT =HC, (4)
+L =PT +VC, (5)
+FisaHurwitzmatrix. (6)
+Noticethatarigorousproofofthisresulthasbeenestablished
+inFuhrmannandHelmke(2001)forthecase V =0.Accordingto
+thevalueof q,wedistinguishseveralobservers:
+•q =n:theKalmanobserver;
+•q =n −m:thereduced-orderobserverorCumming–Gopinath
+observer(Cumming,1969;Gopinath,1971);
+•l <q <n −mandqissuchthatnoobserverof v(t)withan
+orderlessthan qexists:theminimal-orderobserverorminimal
+observer;
+•l = q:theminimum-orderobserverorminimumobserver.
+With(Roman&Bullock,1975;Sirisena,1979),weknowthat
+lisalowerboundfortheorderoftheobserver (3).
+Untilnowthedirectdesignofaminimalobserverofagivenlinear
+functionalisanopenquestion.Since( Fortmann&Williamson,
+1972),designschemeshavebeenproposedtoreducetheorder
+oftheobserver (3)withrespecttothereduced-orderobserver.
+Mainly, these designs are based on the determination of the
+matricesTandFsuchthattheSylvesterequation (4)isfulfilled
+(Trinh,Nahavandi,&Tran,2008;Tsui,2004).Unfortunately,the
+problemrestsinsatisfyingconditions (4)–(6)withthedimension
+0005-1098/$–seefrontmatter ©2010ElsevierLtd.Allrightsreserved.
+doi:10.1016/j.automatica.2010.10.027
+F.Rotella,I.Zambettakis/Automatica47(2011)164–169 165
+ofF minimal.Moreoverthedistinctionbetweenthefixed-pole
+observerproblemwherethepolesarespecifiedattheoutsetand
+thestableobserverproblemwherethepolesarepermittedto
+lieanywhereinthelefthalf-planeisnotwelldefined.Indeed,in
+severalcases,necessaryandsufficientexistenceconditionsfora
+candidateobservertobeminimalareobtainedforthefixed-pole
+observerproblemonly.
+Apart from results on the multifunctional case(l > 1),
+for simplification purpose several authors have considered the
+observation of a single linear functional(l = 1). Luenberger
+hasshownin Luenberger(1966)thatanyspecifiedsinglelinear
+functionalofthestatevectormaybeobtainedbymeansofan
+observeroforder (ν −1),witharbitrarydynamics,where νisthe
+observabilityindexofthesystem.Namely, νisthesmallestinteger
+forwhichthematrix
+O(A,C),ν =
+
+
+C
+CA
+...
+CAν−1
+
+
+hasrankn.InMurdoch(1973),aneffectivedesignprocedureispro-
+posedtodesignanobserveroforder (ν −1),witharbitrarydynam-
+ics.Someconstraintsareimposedonthechoiceoftheobserver
+polesoronstructuresofsomematrices.Inaddition,amethodto
+applythisresulttothemultifunctionalcasehasbeenproposed
+inMurdoch(1974). Some years later, based on simplifications
+broughtaboutbyconsidering( Roman&Bullock,1975)
+C =
+
+0m×(n−m) Im
+
+,
+anecessaryandsufficientconditionisproposedin Gupta,Fair-
+mann,andHinamoto(1981)forthedesignofasinglefunctional
+observerinafixed-poleproblem.Anotherconditionfortheex-
+istenceofa q-orderobservercanbefoundin KondoandSunaga
+(1986)whichcanberelatedtotheFortmann–Williamsoncondi-
+tion(Fortmann&Williamson,1972).Intheparticularcaseofasin-
+glefunctional,theminimumorderobserverisaone-orderfilter
+andmaynotexist.Someconditionsfortheexistenceofasecond
+orderobserveraregivenin TrinhandZhang(2005).Basedonthe
+DuanproceduretosolveaSylvesterequation( Duan,1993),thede-
+signofageneralorderobserverforasinglefunctionalisproposed
+inTrinh,Tran,andNahavandi(2006).Toapplythismethod,which
+isextendedtothemultifunctionalobserverin Trinhetal. (2008),
+thepolesoftheobserverhavetobedistinctandmustbefixedatthe
+outset.Nevertheless,theproposedproceduresarebasedontheso-
+lutionoftheSylvesterequationandsomenumericalalgorithmsex-
+isttoincreasethenumericalrobustnessinthedesign( Datta,2004;
+Datta&Sarkissian,2000).
+Thepresentpaperdescribesadirectanditerativeprocedureto
+getaminimalorderforasinglelinearfunctionalobserver.Onthe
+onehandtheword directmeansthatthedesignmethodisnot
+basedonthesolutionoftheSylvesterequation (4).Ithasbeen
+underlinedin Tsui(1998),thatthecalculusofthematrix Tisnot
+anecessarystep.Thispointisaspecificfeatureoftheprocedure
+wepropose.Ontheotherhandtheworditerativeindicatesthat
+wetestanincreasingsequencefortheordersoftheobserversto
+obtainminimality.Moreover,theprocedurepointsoutifwefaceto
+thestableobservercaseorifsomepolescanbefixedattheoutset.
+Thepaperisorganisedasfollows.Inthefirstplace,anecessary
+andsufficientconditionisoutlinedfortheexistenceofasingle
+functionalobserver.Fromtheseconditions,inthesecondsectiona
+designmethodfortheobserverisproposed.Anexampleillustrates
+theprocedureandpointsoutthattheminimalorderdependson
+constraintsonthepolesoftheobserver.
+Noticethat,inallthefollowing,wesuppose
+rank
+[
+C
+L
+]
+=m +1.
+Thisconditionrulesoutthedesignofanobviousnondynamic
+observerandcanbeverifiedeasily.
+2. Minimal observers existence condition
+Letusdefine qasthesmallestintegersuchthat
+rank Σq =rank
+[
+Σq
+LAq
+]
+, (7)
+with
+Σq =
+
+
+C
+L
+CA
+LA
+...
+CAq−1
+LAq−1
+CAq
+
+ .
+Afterqderivativesof v(t) =Lx(t)weobtain
+v(q)(t) =LAqx(t) +
+q−1−
+i=0
+LAiBu(q−1−i)(t). (8)
+From(7)thereexist Γ(i),fori =0toq,and Λi,fori =0toq −1,
+suchthat
+LAq =
+q−
+i=0
+Γ(i)CAi +
+q−1−
+i=0
+ΛiLAi. (9)
+Thus(8)canbewritten
+v(q)(t) =
+q−
+i=0
+Γ(i)CAix(t) +
+q−1−
+i=0
+ΛiLAix(t) +
+q−1−
+i=0
+LAiBu(q−1−i)(t).
+Toeliminatethestate x(t)wehavetheequalities
+Lx(t) = v(t),
+LAx(t) = ˙v(t) −LBu(t),
+...
+LA(q−1)x(t) = v(q−1) −
+q−2−
+i=0
+LAiBu(q−2−i)(t),
+Cx(t) =y(t),
+CAx(t) = ˙y(t) −CBu(t),
+CA2x(t) = ¨y(t) −CABu(t) −CB˙u(t),
+...
+CA(q)x(t) =y(q) −
+q−1−
+i=0
+CAiBu(q−1−i)(t).
+Ityields
+v(q)(t) = Γ(0)y(t) +
+q−
+i=1
+Γ(i)
+
+y(i) −
+i−1−
+j=0
+CAjBu(i−1−j)(t)
+
++ Λ0v(t) +
+q−1−
+i=1
+Λi
+
+v(i) −
+i−1−
+j=0
+LAjBu(i−1−j)(t)
+
++
+q−1−
+i=0
+LAiBu(q−1−i)(t),
+=
+q−
+i=0
+Γ(i)y(i) +
+q−1−
+i=0
+Λiv(i) +
+q−1−
+i=0
+Φiu(i)(t), (10)
+166 F.Rotella,I.Zambettakis/Automatica47(2011)164–169
+wherefori =0toq −2
+Φi =
+
+LAq−1−i −
+q−
+j=i+1
+Γ(j)CAj−i−1 −
+q−1−
+j=i+1
+ΛjLAj−i−1
+
+B,
+and
+Φq−1 =
+
+L − Γ(q)C
+
+B.
+Theinput–outputdifferentialequation (10)canberealizedas
+theq-orderstatespaceobservablesystem
+˙z(t) =
+
+
+0 Λ0
+1
+. . . Λ1
+. . . 0 ...
+1 Λq−1
+
+z(t) +
+
+
+Φ0
+Φ1
+...
+Φq−1
+
+u(t)
++
+
+
+Γ(0) + Λ0Γ(q)
+Γ(1) + Λ1Γ(q)
+...
+Γ(q−1) + Λq−1Γ(q)
+
+y(t),
+v(t) =
+
+0 · · ·0 1
+
+z(t) + Γ(q)y(t).
+(11)
+Theorem 1. Letusdefineqasthesmallestintegersuchthatthere
+exist Γi,fori =0toq,and Λi,fori =0toq −1,suchthat
+LAq =
+q−
+i=0
+Γ(i)CAi +
+q−1−
+i=0
+ΛiLAi,
+andthematrix
+F =
+
+
+0 Λ0
+1
+. . . Λ1
+. . . 0 ...
+1 Λq−1
+
+
+isaHurwitzmatrix.Thentheq-orderLuenbergerobserver (11)isa
+minimalobserverofthesinglelinearfunctional (1)forthesystem (2).
+Proof.AsG =TB,theformofthe Φileadstothematrix
+T =
+
+
+LAq−1 − Γ(1)C − · · · −Γ(q)CAq−1
+−Λ1L − · · · −Λq−1LAq−1
+...
+LA − Γ(q−1)C − Γ(q)CA − Λq−1L
+L − Γ(q)C
+
+ .
+Somecalculationspointoutthat (5)and(4)areverified.When F
+isaHurwitzmatrix,thenecessaryandsufficientconditionsfor
+theexistenceofasinglefunctionalobserverofthesinglelinear
+functional(1)forthesystem (2)arefulfilled.Toproveminimality
+letusconsiderthatthereexistsa p-observersolvingthesame
+problemwithp <q.Thenthereexistmatricessuchthat
+v(p)(t) =
+p−
+i=0
+Riy(i) +
+p−1−
+i=0
+Siv(i) +
+p−1−
+i=0
+Tiu(i)(t).
+Takingintoaccount
+v(t) =Lx(t),
+˙v(t) =LAx(t) +LBu(t),
+...
+v(p) =LA(p)x(t) +
+p−1−
+i=0
+LAiBu(p−1−i)(t),
+y(t) =Cx(t),
+˙y(t) =CAx(t) +CBu(t),
+...
+y(p) =CApx(t) +
+p−1−
+i=0
+CAiBu(p−1−i)(t),
+andsupposing,forsimplicitysake,that u(t)vanishesforevery t,
+weget
+LApx(t) =
+p−
+i=0
+RiCAix(t) +
+p−1−
+i=0
+SiLAix(t).
+Thisrelationmustbefulfilledforallsolutionsof ˙x(t) = Ax(t).
+ConsequentlyLApislinearlydependentontherows CAiandLAi.
+Letussupposethatthematrix
+
+
+0 S0
+1
+. . . S1
+. . . 0 ...
+1 Sp−1
+
+
+isaHurwitzmatrix.Thispointisacontradiction,because qisthe
+smallestintegersuchthatthewriting (9)exists. 
+Forcompleteness,letusdescribetheexistenceconditionof
+aminimumorderobserverforasinglelinearfunctional.Inthis
+case,itcanreadilybeseenthatthe Theorem1 gives:aone-order
+observerforLx(t)existsifandonlyifwecanwrite
+LA = Γ(0)C + Λ0L + Γ(1)CA, (12)
+where Λ0isstrictlynegative.Itcanbeenshownthatthiscondition
+isequivalenttotheconditionestablishedin Darouach(2000).
+3. Design procedure and pole placement
+3.1. Designprocedure
+Wedevelopinthissectiontheproceduretodesigna q-order
+singlefunctionalobserverwhentheconditionsfortheexistence
+ofa p-ordersinglefunctionalobserverwith1 ≤ p < qarenot
+fulfilled.Inordertoexamineifsomeofthepolesoftheobserver
+canbefixedattheoutsetweintroducethefollowingpartitions
+C =C0 =
+[
+C1
+C ∗1
+]
+=
+[
+C2
+C ∗2
+]
+= · · · =
+[
+Cq
+C ∗q
+]
+, (13)
+whereqisdefinedby (9)andfor i =1to q,therowsof CiandC ∗i
+aresuchthat
+•CiAiislinearlyindependentof C,L,CA,LA, . . . ,CAi−1;
+•C ∗iAiislinearlydependentof C,L,CA,LA, . . . ,CAi−1.
+Itisobviousthatthepreviouspartitionsof Cpossiblynecessitates
+apermutationinthemeasurevariables.Letusdenote πi,i =1to
+q,thenumberofrowsin C ∗i.Wehave0 ≤ π1 ≤ π2 ≤ · · · ≤πq.
+Associatedwiththepartitions (13)wehavethepartitions,for
+i =1to q, Γ(i) =
+
+Γi Γ ∗i ,where Γ ∗i isa (l × πi)matrix.From
+(9),ityields
+F.Rotella,I.Zambettakis/Automatica47(2011)164–169 167
+LAq =
+q−
+i=0
+ΓiCiAi +
+q−
+i=1
+Γ ∗i C ∗iAi +
+q−1−
+i=0
+ΛiLAi. (14)
+Thematrix
+Σ ∗q =
+
+
+C
+L
+C1A
+LA
+...
+Cq−1Aq−1
+LAq−1
+CqAq
+
+ ,
+isafull-rowrankmatrixwith
+rank Σ ∗q = (q +1)m +q −
+q−
+i=1
+πi.
+Thus,thematrices Πiand ∆idefinedby
+LAq =
+q−
+i=0
+ΠiCiAi +
+q−1−
+i=0
+∆iLAi, (15)
+andthematrices Γi,jand Λi,jdefined,fori =1toq,by
+C ∗iAi =
+i−
+j=0
+Γi,jCjAj +
+i−1−
+j=0
+Λi,jLAj, (16)
+areunique.Takingintoaccount (16)in(14)yields
+LAq =
+
+Γ0 +
+q−
+i=1
+Γ ∗i Γi,0
+
+C0 +
+q−
+i=1
+
+Γi +
+q−
+j=i
+Γ ∗j Γj,i
+
+CiAi
++
+q−1−
+i=0
+
+Λi +
+q−
+j=i+1
+Γ ∗j Λj,i
+
+LAi.
+Fromtheuniquepropertyin (15)wededucethecoefficientsfor
+theminimalobserver
+Γ0 = Π0 −
+q−
+i=1
+Γ ∗i Γi,0,
+fori =1toq, Γi = Πi −
+q−
+j=i
+Γ ∗j Γj,i,
+fori =0toq −1, Λi = ∆i −
+q−
+j=i+1
+Γ ∗j Λj,i,
+wherethe Γ ∗i aredesignparameters.Specifically,thecharacteristic
+polynomialofthematrix
+F =
+
+
+0 Λ0
+1
+. . . Λ1
+. . . 0 ...
+1 Λq−1
+
+
+isgivenby
+pF (λ) = λq −
+q−1−
+i=0
+
+∆i −
+q−
+j=i+1
+Γ ∗j Λj,i
+
+λi.
+Thetotalnumberofdesignparameterstoobtainstablepoles
+fortheobserverortosolvethefixed-poleobserverproblemis
+σ = ∑qi=1 πi.When σ ≥ q,allthepolescanbefixedatthe
+outset.Ontheoppositeside,when σ <q, σindicatesthenumber
+ofpoleswhichcanbefixedattheoutset.Inthiscase,whenthe
+stableobserverproblemcannotbesolved,thesolutionconsists
+inincreasingtheorderoftheobserver.Thisstepisperformed
+bytakingthederivativeof v(q).Namely,theprocedurewehave
+detailedinthissectionisappliedon
+v(q+1)(t) =LAq+1x(t) +
+q−
+i=0
+LAiBu(q−i)(t).
+Wecanremarkthatthedecomposition (9)yields
+LAq+1 =LAqA =
+
+q−
+i=0
+Γ(i)CAi +
+q−1−
+i=0
+ΛiLAi
+
+A,
+=
+q+1−
+i=1
+Γ(i−1)CAi +
+q−
+i=1
+Λi−1LAi.
+Thusthisdecompositionisimmediateandthepreviousmethod
+canbeusedtodesignaminimalobserverwithsomeconstraints
+onthepoles.
+3.2. Illustrativeexample
+With(Trinhetal., 2006),letusconsiderthesystem (2)andthe
+singlefunctional(1)definedby
+A =
+
+
+−1 0 0 1 −2
+0 −5 3 4 0
+1 1 −8 3 0
+−4 0 2 −6 0
+0 0 0 1 −1
+
+ , B =
+
+
+0
+0
+0
+0
+1
+
+ ,
+C =
+
+1 0 0 0 0
+
+,
+L =
+
+1 14 42 79 2
+
+.
+(17)
+Thefollowingstepsillustratethedesignprocedureofminimal
+observers.
+(1)Testfortheminimumobserver.As
+CA =
+−1 0 0 1 −2 ,
+LA =
+−275 −28 −136 −289 −4 ,
+weobtainrank (Σ1) =3and
+rank
+[
+Σ1
+LA
+]
+=4.
+Thusafirst-orderminimumobservercannotbedesigned.
+(2)Testsforasecond-orderobserver.As
+CA2 = −3 0 2 −9 4  ,
+LA2 = 1295 4 426 935 554  ,
+wegetrank (Σ2) =5and
+rank
+[Σ2
+LA2
+]
+=5.
+As
+LA2Σ −12 = −1343.7 −16.6 −301 −8.4 −12.1 ,
+wededuce Λ0 = −16.6and Λ1 = −8.4.Ityields
+F =
+[
+0 −16.6
+1 −8.4
+]
+.
+The eigenvalues ofF are {−3.12, −5.22}. Thus a minimal
+second-orderobservercanbedesigned.
+168 F.Rotella,I.Zambettakis/Automatica47(2011)164–169
+(3)Designoftheminimalsecond-orderobserver.From LA2Σ −12
+weget Γ(0) = −1343.7, Γ(1) = −301and Γ(2) = −12.1.From
+(11)weobtain
+G =
+[
+22.29 90 218 389 −11.42
+13.14 14 42 79 2
+]
+B =
+[
+−11.42
+2
+]
+,
+H =
+[
+−1142.5
+−198.7
+]
+, P =
+
+0 1
+
+, V = −12.1.
+The design of this observer is finished and the procedure
+canbestopped.Neverthelessthepolesarefixed.Ifthepoles
+{−3.12, −5.22}arenotacceptablewehavetoaugmentthe
+orderoftheobserver.Inthenextstepwetacklethispoint.
+(4)Designofaminimalthird-orderobserverwithpartiallyfixed
+poles.Inordertoillustratethedesignprocedurewedetail
+somecalculationshere.From
+CA3 = Γ20 Λ20 Γ21 Λ21 Γ22 Σ2,
+LA2 = Π0 ∆0 Π1 ∆1 Π2 Σ2,
+wededuce,ontheonehand
+LA3 =LA2A = Π0CA + ∆0LA + Π1CA2 + 1LA2 + Π2CA3,
+= Π0CA + ∆0LA + Π1CA2
++ ∆1
+Π0 ∆0 Π1 ∆1 Π2 Σ2
++ Π2
+Γ20 Λ20 Γ21 Λ21 Γ22 Σ2,
+= [∆1Π0 + Π2Γ20 ∆1∆0 + Π2Λ20 Π0 + ∆1Π1 + Π2Γ20
+∆0 + ∆1∆1 + Π2Λ21 Π1 + ∆1Π2 + Π2Γ22]Σ2,
+andontheotherhand
+LA3 = Γ0C + Λ0L + Γ(1)CA + Λ1LA + Γ(2)CA2 + Λ2LA2 + Γ(3)CA3,
+= [Γ0 + Λ2Π0 + Γ(3)Γ20 Λ0 + Λ2∆0 + Γ(3)Λ20
+Γ(1) + Λ2Π1 + Γ(3)Γ21 Λ1 + Λ2∆1 + Γ(3)Λ21
+Γ(2) + Λ2Π2 + Γ(3)Γ22]Σ2,
+where Λ2and Γ(3)aretwodesignparameters.Ityields
+Γ0 = ∆1Π0 + Π2Γ20 − Λ2Π0 − Γ(3)Γ20,
+Γ(1) = Π0 + ∆1Π1 + Π2Γ21 − Λ2Π1 − Γ(3)Γ21,
+Γ(2) = Π1 + ∆1Π2 + Π2Γ22 − Λ2Π2 − Γ(3)Γ22,
+and
+Λ0 = ∆1∆0 + Π2Λ20 − Λ2∆0 − Γ(3)Λ20,
+Λ1 = ∆0 + ∆1∆1 + Π2Λ21 − Λ2∆1 − Γ(3)Λ21.
+When Λ2and Γ(3)arechosen,thesefiveparametersareknown
+andwecanimplementtheobserver (11)forq =3.Thepoles
+ofthematrix Faretherootsofthecharacteristicpolynomial
+pF (λ) = λ3 − Λ2λ2 − Λ1λ − Λ0whichdependsonthe
+parameters Λ2and Γ(3).Inourexample
+CA3 = 41 2 −34 61 2  ,
+LA3 = −4609 406 −1526 −2467 −3144 .
+WithCA3Σ −12 andLA3Σ −12 weobtainthevalues
+Γ20 =55.14, Γ21 = −26, Γ22 = −12.57,
+Λ20 =0.71, Λ21 =0.29,
+∆1Π0 + Π2Γ20 =10656 ,
+Π0 + ∆1Π1 + Π2Γ21 =1509,
+Π1 + ∆1Π2 + Π2Γ22 = −46,
+∆1∆0 + Π2Λ20 =131,
+∆0 + ∆1∆1 + Π2Λ21 =51.
+As ∆1 = −8.4and ∆0 = −16.6,itcanberead
+Λ0 =131 +16.6Λ2 −0.71Γ(3),
+Λ1 =51 +8.4Λ2 −0.29Γ(3),
+Fig. 1. Simulationresultsfortheimplementationofthereducedorderobservers
+for(17).
+andthepolynomial
+pF (λ) = λ3 −51λ −131 − Λ2(λ2 +8.4λ +16.6)
++ Γ(3)(0.29λ +0.71).
+Inordertocompareitwith( Trinhetal.,2006)wheretheroots
+ofpF (λ)are {−3, −4, −5}weget Λ2 = −12, Λ1 = −47and
+Λ0 = −60.Theseequalitiesareconsistentandyield Γ(3) =
+−11.Despitethisresultitisnotobvioustogivethreepolesat
+theoutsetsuchthattheconstraintsaresatisfied.Inorderto
+comparewith( Trinhetal., 2006)wecanfix Λ2 = −12.We
+arethenledto
+pF (λ) = λ3 +12λ2 +50.14λ +67.86 + Γ(3)(0.29λ +0.71).
+The use of the root locus method yields to the poles
+{−3.3, −3.3, −5.4}for Γ(3) = −12.56.Forthesevalueswe
+gettheLuenbergerobserverdefinedby
+G =
+83.8 319 .8 774 .4 1381 .3 −49.9
+74.1 140 368 671 .6 −5.1
+13.6 14 42 79 2
+
+B,
+=
+−49.92
+−5.12
+2
+
+, F =
+0 0 −58.88
+1 0 −46.55
+0 1 −12
+
+,
+H =
+−4036.1
+−1844.8
+−198.9
+
+, P =
+
+0 0 1
+
+, V = −12.56.
+In Fig. 1the simulation results are displayed showing the
+performancesofthesecond-orderandthethird-orderdesigned
+observers.
+4. Conclusion
+Wehaveproposedanewanddirectdesignprocedureofa
+minimalLuenbergerobserverforasinglelinearfunctional.Our
+algorithmisbasedonlinearalgebraicoperationsinastatespace
+setting.Withrespecttootherproceduresthedesignprocedure
+doesnotrequirethesolutionofaSylvesterequation.Moreover,
+theproposedsolutionexhibitsdesignparametersforthecandidate
+observertoachieveasymptoticstabilityorpoleplacementwhen
+somepolesarefixedattheoutset.Letusmentionthatwedo
+notsupposeanycanonicalformeitherforthesystemorforthe
+observer.Theproposedconstructiveprocedureissimplerthan
+theTrinhprocedure( Trinhetal., 2006)whichisbasedonthe
+resolutionoftheSylvesterequationwiththeDuanmethod.
+F.Rotella,I.Zambettakis/Automatica47(2011)164–169 169
+Theproposeddesignprinciplecanbeextendedtwofold.Onthe
+onehandtotime-varyinglinearsystems.Ontheotherhandforthe
+multifunctionalcase.Suchdevelopmentsareunderinvestigation
+andwillbethesubjectsoffutureworks.Neverthelessitcanbeen
+shownthatinthemultifunctionalcasetheexistenceconditionof
+aminimumobservercanbegivenbyanobviousextensionofthe
+Theorem1.
+References
+Aldeen,M.,&Trinh,H.(1999).Reduced-orderlinearfunctionalobserversforlinear
+systems.IEEProceedings—ControlTheoryandApplications ,146(5),399–405.
+Cumming,S.D.G.(1969).Designofobserversofreduceddynamics. Electronics
+Letters,5(10),213–214.
+Darouach, M. (2000). Existence and design of functional observers for linear
+systems.IEEETransactionsonAutomaticControl ,AC-45(5),940–943.
+Datta,B.N.(2004). Numericalmethodsforlinearcontrolsystems .Elsevier.
+Datta,B.N.,&Sarkissian,D.(2000).Blockalgorithmsforstateestimationand
+functionalobservers.In Proc.IEEEInter.JointConf.ControlAppl.andComputer-
+aidedControlSystemsDesign (pp.19–23).
+Duan,G.-R.(1993).Solutionsoftheequation AV +BW =VFandtheirapplication
+toeigenstructureassignmentinlinearsystems. IEEETransactionsonAutomatic
+Control,AC-38(2),276–280.
+Fortmann, T. E., & Williamson, D. (1972). Design of low-order observers for
+linearfeedbackcontrollaws. IEEETransactionsonAutomaticControl ,AC-17(2),
+301–308.
+Fuhrmann,P.A.,&Helmke,U.(2001).Ontheparameterizationofconditioned
+invariantsubspacesandobservertheory. LinearAlgebraanditsApplications ,
+332–334,265–353.
+Gopinath, (1971).Onthecontroloflinearmultipleinput–outputsystems. Bell
+SystemTechnicalJournal,50,1063–1081.
+Gupta,R.D.,Fairmann,F.W.,&Hinamoto,T.(1981).Adirectprocedureforthe
+designofsinglefunctionalobservers. IEEETransactionsonCircuitsandSystems ,
+CAS-28(4),294–300.
+Kondo,E.,&Sunaga,T.(1986).Asystematicdesignoflinearfunctionalobservers.
+InternationalJournalofControl ,44(3),597–611.
+Luenberger,D.G.(1963).Determiningthestateofalinearsystemwithobserversof
+lowdynamicorder. Ph.D.dissertation.StandfordUniversity.
+Luenberger,D.G.(1964).Observingthestateofalinearsystem. IEEETransactions
+onMilitaryElectronics,MIL-8(2),74–80.
+Luenberger,D.G.(1966).Observersformultivariablesystems. IEEETransactionson
+AutomaticControl,AC-11(2),190–197.
+Murdoch,P.(1973).Observerdesignforalinearfunctionalofthestatevector. IEEE
+TransactionsonAutomaticControl ,AC-18(3),308–310.
+Murdoch,P.(1974).Designofdegenerateobservers. IEEETransactionsonAutomatic
+Control,AC-19(3),441–442.
+O’Reilly,J.(1983). Observersforlinearsystems .AcademicPress.
+Roman,J.R.,&Bullock,T.E.(1975).Designofminimalordersstableobservers
+forlinearfunctionsofthestateviarealizationtheory. IEEETransactionson
+AutomaticControl,AC-20(5),613–622.
+Sirisena,H.R.(1979).Minimalorderobserversforlinearfunctionsofastatevector.
+InternationalJournalofControl ,29(2),235–254.
+Trinh,H.,&Fernando,T.(2007).Ontheexistenceanddesignoffunctionalobservers
+for linear systems. InProc. IEEE Int. Conf. on Mechatronics and Automation
+(pp.1974–1979).
+Trinh,H.,Nahavandi,S.,&Tran,T.D.(2008).Algorithmsfordesigningreduced-
+orderfunctionalobserversoflinearsystems. InternationalJournalofInnovative
+Computing,InformationandControl ,4(2),321–333.
+Trinh,H.,Tran,T.D.,&Nahavandi,S.(2006).Designofscalarfunctionalobservers
+oforderlessthan (ν −1).InternationalJournalofControl ,79(12),1654–1659.
+Trinh,H.,&Zhang,J.(2005).Designofreduced-orderscalarfunctionalobservers.
+InternationalJournalofInnovativeComputing,InformationandControl ,1(4).
+Tsui,C.C.(1998).Whatistheminimumfunctionobserverorder? Journalofthe
+FranklinInstitute,SeriesB ,335(4),623–628.
+Tsui,C.C.(2004).Anoverviewoftheapplicationsandsolutionofafundamental
+matrixequationpair. JournaloftheFranklinInstitute ,341,465–475.
+Frédéric Rotella received his Ph.D. in 1983 and his
+Doctoratd’Etatin1987fromtheUniversityofScienceand
+Technology of Lille-Flandres-Artois, France. During this
+period,heservedattheEcoleCentraledeLille,France,
+asassistantprofessorinautomaticcontrol.In1994,he
+joinedtheEcoleNationaled’IngénieursdeTarbes,France,
+asprofessorofautomaticcontrolwhereheisincharge
+oftheDepartmentofElectricalEngineering.Hispersonal
+fieldsofinterestareaboutcontrolofnonlinearsystems
+and linear time-varying systems. Professor Rotella has
+coauthoredsevenFrenchtextbooksinautomaticcontrol
+(e.g.Automatiqueélémentaire,Hermés-Lavoisier,2008)orinappliedmathematics
+(e.g.ThéorieetPratiqueduCalculMatriciel,Technip,1995).
+Irène Zambettakis receivedherPh.D.in1983andher
+Doctoratd’Etatin1987fromtheUniversityofScienceand
+Technology of Lille-Flandres-Artois, France. During this
+period,sheservedattheEcoleCentraledeLille,France,
+first as lecturer and then as assistant professor from
+1988to1994,inautomaticcontrol,imageprocessingand
+mathematics.In1994,shejoinedtheInstitutUniversitaire
+de Technologie de Tarbes (University Paul Sabatier,
+Toulouse,France)whereshebecameprofessorin2000
+inautomaticcontrolandsignalprocessing.Herresearch
+interestsincludedistributedparametersystemsandlinear
+andnonlinearsystemscontrol.ProfessorZambettakishascoauthoredsixFrench
+textbooksinautomaticcontrol.Thelastone,coauthoredwithProfessorRotella,is
+entitledAutomatiqueélémentaire(Hermés-Lavoisier,2008).

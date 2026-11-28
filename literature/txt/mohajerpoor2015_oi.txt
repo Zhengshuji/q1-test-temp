@@ -1,0 +1,2240 @@
+Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+Published online 2 July 2015 in Wiley Online Library (wileyonlinelibrary.com) DOI: 10.1002/asjc.1179
+A NEW ALGORITHM TO DESIGN MINIMAL MULTI-FUNCTIONAL
+OBSERVERS FOR LINEAR SYSTEMS
+Reza Mohajerpoor, Hamid Abdi, and Saeid Nahavandi
+ABSTRACT
+Designingminimumpossibleorder(minimal)observersformulti-inputmulti-output(MIMO)linearsystemshave
+always been an interesting subject. In this paper, a new methodology to design minimal multi-functional observers for
+linear time invariant (LTI) systems is proposed. The approach is applicable, and it also helps in regulating the conver-
+gence rate of the observed functions. It is assumed that the system is functional observable or functional detectable,
+whichislessconservativethanassumingtheobservabilityordetectabilityofthesystem.Tosatisfytheminimalityofthe
+observer,arecursivealgorithmisprovidedthatincreasestheorderoftheobserverbyappendingtheminimumrequired
+auxiliary functions to the desired functions that are going to be estimated. The algorithm increases the number of
+functionssuchthatthenecessaryandsufficientconditionsfortheexistenceofafunctionalobserveraresatisfied.More-
+over, a new methodology to solve the observer design interconnected equations is elaborated. Our new algorithm has
+advantageswithregardtotheotheravailablemethodsindesigningminimalorderfunctionalobservers.Specifically,itis
+comparedwiththemostcommonschemes,whicharetransformationbased.Usingnumericalexamplesitisshownthat
+underspecialcircumstances,theconventionalmethodshavesomedrawbacks.Theproblempartlyliesinthelackofsuffi-
+cientnumericaldegreesoffreedomproposedbytheconventionalmethods.Itisshownthatourproposedalgorithmcan
+resolvethisissue.Arecursivealgorithmisalsoproposedtosummarizetheobserverdesignprocedure.Severalnumerical
+examples and simulation results illustrate the efficacy, superiority and different aspects of the theoretical findings.
+Key Words: Functional observer, functional observability and detectability, generalized inverse, constrained
+Sylvester equations.
+I. INTRODUCTION
+A functional observer is a general form of a
+Luenberger observer that can be used for estimation of
+one or multiple functions of the states of a system. This
+subject has recently been the focus of much research
+[1–4].Itiscosteffectivetousefunctionalobserverswhen-
+everthenumberofthestatesofasystemareconsiderably
+largerthanthenumberoftheoutputsandwedonotneed
+to observe all of them. For example, in fault detection
+and isolation of a large scale electromechanical system,
+mostly the states related to the current, velocity, and
+acceleration are desired.
+Recently, one of the important research directions
+in this field has been devoted to finding the least possi-
+bleorderforafunctionalobserver[3,5–8],anddesigning
+an observer with that order. In [3,6] the concept of func-
+tional observability is introduced and the necessary and
+Manuscript received November 9, 2014; revised February 24, 2015; accepted
+April 28, 2015.
+The authors are with the Centre for Intelligent Systems Research (CISR),
+Deakin University, Waurn Ponds, Australia.
+Reza Mohajerpoor is the corresponding author (e-mail: rmohajer-
+@deakin.edu.au).
+sufficientconditionsforfunctionalobservabilityorfunc-
+tional detectability of a system are derived. Fernando
+and Trinh [9], propose a scheme for designing functional
+observers for linear systems if the necessary and suffi-
+cient conditions of Darouach [1] are not satisfied, and
+even the system is not observable/detectable, but it is
+functionalobservable/detectable.Althoughtheproposed
+method might lead to the design of a reduced order
+observer,theresultingobserverisnotnecessarilyminimal
+(of minimum order).
+In the present paper, to address the minimality
+requirement of the functional observer, the definitions
+of functional observability are revisited. As one of our
+contributions, we elaborate an algorithm to increase the
+order of the functional in a way that the necessary and
+sufficient conditions of the existence of a functional
+observeraresatisfied.Thisisaccomplishedbyappending
+the minimum required number of auxiliary functions to
+be observed.
+As the second contribution, we derive a new
+methodology to obtain the observer parameters. One
+important problem that is addressed in most of the sig-
+nificant previous works in this field, is solving a number
+of coupled matrix equations called interconnected gen-
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 843
+eralized (or constrained) Sylvester equations [10]. This
+set of equations might have an infinite number of solu-
+tions and each solution is a set of observer parameters
+forthesystemthatshouldsatisfytheobserverequations.
+However, to the best of our knowledge, there are three
+state of the art methodologies to solve the constrained
+Sylvester equations in the literature: (i) transforma-
+tion based approach [1,2,5,11]; (ii) parametric approach
+[8,10]; and (iii) direct approach [7].
+The first method, which has been the most popular
+one,isbasedonanumberofmatrixtransformationsthat
+break the unknown matrices into smaller sub-matrices
+and increase the number of observer equations [1,2].
+This approach can also be classified into three differ-
+ent schemes that are illustrated further in Section 2.1.
+Thetransformation-basedapproacheshavebeenapplied
+to single and multi functional observers, as well as
+unknown-input functional observers [12–16]. It can be
+stated that most of the recent contributions in this
+field of research have used one of the schemes of this
+approach in their design procedures. This is because the
+methodologies in this class can be simply converted to
+numerical algorithms, and can also be applied to gen-
+eral multi-input multi-output (MIMO) linear systems as
+wellasaclassofnonlinearsystems.However,itisshown
+in this paper that the schemes of this class have differ-
+entnumericalpropertiesandmighthavesomenumerical
+issues in special situations. Motivated by this observa-
+tion, we have tried to partly fill this gap by present-
+ing a new transformation-based design algorithm that
+improvesperformanceoftheobserver.Thecontributions
+in this regard are explained further in Section III.
+Hence, the main novelty of the present paper lies in
+the development of a new methodology to design min-
+imal multi-functional observers for linear systems via
+solving the constrained Sylvester equations. Our obser-
+vations show that the proposed algorithm can be more
+reliable and effective than the other available meth-
+ods. The necessary and sufficient conditions are derived
+for the existence of an asymptotic functional observer
+for the system using the novel design approach. The
+equivalence between the obtained new conditions and
+the renown conditions proposed by Darouach [1] are
+also verified. Numerical examples and simulation results
+show the effectiveness of our design algorithms as well
+as some of the issues related to the other conventional
+design schemes.
+Notation. throughout the paper, the following simplified
+notations are used. The expression[A1;A2] is equivalent
+to
+[
+A1
+A2
+]
+;r o w s(X) indicates the number of rows of the
+matrixX;Ik andIk×l,k,l ∈ Nrespectivelydenotethe k×k
+andk×l identitymatrices,and 𝐚k×l denotesa k×l matrix
+with elements all equal to number “a". Furthermore,X†
+representstheMoore-Penrosepseudo-inverseorthegen-
+eralizedinverseofthematrix X,and X ⟂ denotestheright
+orthogonal matrix ofX,i nw h i c hXX ⟂ = 𝟎.I na d d i -
+tion, denote(M) and (M) as the row space and the
+nullspaceofthematrix M,respectively.Inaddition, [[S]]
+denotes a matrix of row bases vectors for the subspace
+S. Furthermore, let us defineH2 ∶= [[([C;CA;L])]],
+H3 ∶=
+[[
+
+([
+H2
+LA
+])]]
+,a ∶=rank(H2),b ∶=rank(H3).
+II. PROBLEM STATEMENT AND
+PRELIMINARIES
+Our problem is to propose a new algorithm to
+design a minimal functional observer for a linear time
+invariant (LTI) system described by
+̇x(t)= Ax(t)+ Bu(t)
+y(t)= Cx(t)
+z(t)= Lx(t)
+(1)
+where A ∈ Rn×n, B ∈ Rn×m, C ∈ Rp×n and L ∈ Rl×n
+are constant and known matrices. The main aim of the
+observeristoreconstructafunctional z0(t)= L0x(t)with
+z0 ∈ Rl0,w h e r el0 ≤ l.T h em a t r i xL =[ L0;R1;R2]
+is defined in a way that a stable functional observer can
+be designed for the system. Ifl > l0, auxiliary functions
+havebeenaddedtothevector z0(⋅)toformthenewvector
+z(⋅) in an effort to design the minimum order functional
+observerforthenew system.Apparently,ifanyauxiliary
+functionsareaddedtothesystem’snominalvector z0,the
+designed observer could be of minimal order instead of
+theminimumone.Oneofourgoalsisthustofind R1 and
+R2 with the minimum possible number of rows.
+The following assumptions are considered in
+the paper:
+A. The matricesC andL0 are of full row rank. More-
+over,rank([C;L0]) =p+l0.
+B. The number of functions to be observed are not
+larger than the difference between the number of
+states and outputs of the system (l ≤n−p).
+C. The tripleΣ=( A,C,L0)is functional observable or
+at least functional detectable.
+Assumptions A and B do not fail the generality of
+the paper. For example, if Assumption B is not satis-
+fied, the least possible order for the functional observer
+isn−p, which is already solved using the reduced order
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+844 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+Luenberger observer [17,18]. Furthermore, if Assump-
+tion C does not hold, then it is not possible to design
+a functional observer for the triplet Σ [3,19]. On the
+otherhand,ifAssumptionCissatisfied,thentherowsof
+R1 and R2 can be determined (this is later described in
+Algorithm 1).
+The following theorem shows a simple method for
+checking the functional observability/detectability of the
+systemΣ.
+Theorem II.1([3,6]). The system(A,C,L0) is functional
+detectable if and only if
+𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢⎣
+sIn −A
+C
+L0
+⎤
+⎥
+⎥
+⎥⎦
+= 𝑟𝑎𝑛𝑘
+[sIn −A
+C
+]
+, ∀s ∈ C+ (2)
+Moreover, it is functional observable if and only
+if 2 holds for alls ∈ C. Equivalently,Σ is functional
+observable if and only if
+𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+C
+CA
+⋮
+CAn−1
+L0
+L0A
+⋮
+L0An−1
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+= 𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+C
+CA
+⋮
+CAn−1
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+(3)
+Remark 1. The condition 2 can be readily testified by
+matlab using the invariant zeros of the Rosenbrock’s
+matrix. If the matrices of both sides of 2 have similar
+invariant zeros, then their ranks are equal.
+Thefollowing( lthorder)functionalobserverstruc-
+ture, which is the minimal order observer for the system
+Σis given as below:
+̇𝜔(t)= F𝜔(t)+ Gu(t)+ Hy(t)
+̂z(t)= 𝜔(t)+ Vy(t)
+(4)
+with F ∈ Rl×l, G ∈ Rl×m , H ∈ Rl×p and V ∈ Rl×p
+as the design parameters to be defined. Let us define the
+following error signal,e(t)∶ = ̂z(t)− z(t).T h e nf r o m[ 1 ]
+the necessary and sufficient conditions of the existence
+of a stable functional observer 4 for the system 1 are
+as follows:
+Condition I.
+𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+LA
+CA
+C
+L
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+= 𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢⎣
+CA
+C
+L
+⎤
+⎥
+⎥
+⎥⎦
+(5)
+Condition II.
+𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢⎣
+sL−LA
+CA
+C
+⎤
+⎥
+⎥
+⎥⎦
+= 𝑟𝑎𝑛𝑘
+⎡
+⎢
+⎢
+⎢⎣
+CA
+C
+L
+⎤
+⎥
+⎥
+⎥⎦
+∀s ∈ C+ (6)
+In fact, the matricesR1 andR2 inL are added to satisfy
+the above-mentioned Conditions I and II, respectively.
+Note that Condition I is equivalent to(H2)= (H3),
+ora =b.If Conditions IandIIarefulfilled, thenthefol-
+lowingnecessaryandsufficientconditionsforasymptotic
+stability of the observer 4, in the sense that limt→∞ e(t)=
+0can be satisfied by appropriately choosing the observer
+parameters [1],
+(i) The observer matrixF is Hurwitz.
+(ii) There exists a matrixT ∈ Rl×n, such that the set
+of equations
+FT −TA+HC = 0 (7a)
+G =TB (7b)
+L−T −VC = 0 (7c)
+are satisfied using appropriate design matrices
+F,H,G andV.
+2.1 Conventional observer design approaches
+Although the set of matrix equations 7 might have
+an infinite number of solutions if they are solvable, find-
+ingasuitablesolutionforthemisdifficult.Thereasonfor
+thisliesinthedifficultiesarisingfromtheinterconnected
+Sylvesterequations7aand7c.TheSylvesterequation7a
+confersthatmatrix ̄H ∶=TA−FT ∈ Rl×n mustlieinthe
+row space spanned by matrix C. It means that although
+̄H can be of rankl, it must be at most of rankp, i.e.
+the rank of matrixC.H o w e v e r ,l might be larger thanp
+andthemainchallengeinsolving7aistofindmatrices T
+andF such that ̄H lies in the row space of matrixC,a n d
+F be Hurwitz. MoreoverT must also satisfy 7c, which
+is thus tangled to 7a that increases the complexity of
+the problem.
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 845
+From the main three approaches proposed to solve
+this problem and briefly mentioned in the introduction,
+thetransformation-basedapproach[2,8,11]islikelytobe
+moreeffectiveandeasiertodesignandapply.Thatiswhy
+this method has been the most commonly used one in
+solving 7. This approach can also be classified into three
+different methods; two of them are briefly studied here,
+and the third one, which is the most recent method, will
+be briefly described in Remark 9.
+First, a square matrix̄C ∈ Rn×n, which is always of
+full rank (due to Assumption A) is defined as
+̄C ∶= [C† C⟂ ] (8)
+where C† and C⟂ are the generalized inverse and
+right-orthogonal matrices ofC, respectively. Next,T1 ∈
+Rl×p,T2 ∈ Rl×(n−p),A11 ∈ Rp×p,A12 ∈ Rp×(n−p),A21 ∈
+R(n−p)×p,A22 ∈ R(n−p)×(n−p),L1 ∈ Rl×p,a n dL2 ∈ Rl×(n−p)
+are defined as below:
+[T1 T2 ] ∶=T ̄C
+[A11 A12
+A21 A22
+]
+∶= ̄C−1ĀC
+[L1 L2 ] ∶=L̄C
+Finally, the interconnected Sylvester equations 7a
+and 7c are post-multiplied bȳC that results
+V =L1 −T1 (9)
+T2 =L2 (10)
+and,
+H =T1A11 +T2A21 −FT1 (11)
+FT2 −T1A12 −T2A22 = 0 (12)
+Now from 10 and 12 we have
+[F −T1 ]Ω1 =L2A22 (13)
+whereΩ1 ∶= [L2;A12]∈ R(l+p)×(n−p).Accordingto[1,20],
+the relation 13 has a solution forF andT1 if and only if
+L2A22
+(
+In−p −Ω†1Ω1
+)
+= 0 (14)
+whereΩ†1 is the generalized inverse ofΩ1. This is equiva-
+lent to,
+rank
+([
+Ω1
+L2A22
+])
+=rank (Ω1) (15)
+It can be shown using the same methodology as in
+[1,2,21], that 15 is equivalent to Condition I described in
+5. Hence, if Condition I is satisfied, then from 13
+[F −T1 ] =U1 +Z1U2 (16)
+whereU1 ∶= L2A22Ω†1 ∈ Rl×(p+l), U2 = Ip+l −Ω 1Ω†1 ∈
+R(p+l)×(p+l),a n dZ1 ∈ Rl×(p+l) is an arbitrary design
+matrix,whichisusedtoobtain F andT1 later.Byappro-
+priately partitioningU1 andU2 asU1 = [U11 U12 ],a n d
+U2 = [U21 U22 ]the following are obtained from 16:
+T1 =−U12 −Z1U22 (17)
+F =U11 +Z1U21 (18)
+To define Z1 in 18 in a way that the matrix F
+becomes Hurwitz, it is necessary and sufficient that the
+pair (U11,U21) to be observable or at least detectable.
+It can be shown by some algebraic manipulations as
+described in [1,2,21] that this is equivalent to Condition
+II proposed in 6. If Condition II is satisfied, the matrix
+Z1 can be computed in a way that the matrixF is Hur-
+witz with the most possible predefined eigenvalues. The
+eigenvalues are defined to achieve the required observer
+performance. Accordingly,T1,H,V,a n dG are obtained
+from 17, 11, 9, and 7b, respectively.
+Darouach in [1] proposes another transformation
+based method to solve the interconnected equations 7.
+The transformation matrix̄L = [L†, In −L†L ] is used
+in this methodology. Post-multiplying 7a bȳLgives
+F =TAL† −KCL† (19)
+T ̄A =K ̄C (20)
+where ̄A = A(In − L†L), ̄C = C(In − L†L),a n dK =
+H −FV. SubstitutingT from 7c into 20, gives
+[VK ] ̄Σ= L ̄A (21)
+where ̄Σ=
+[C ̄A
+̄C
+]
+. If Condition I is satisfied, then rank
+[
+L ̄A
+̄Σ
+]
+= rank̄Σ. Consequently
+[VK ] =L ̄ĀΣ† +Z2(I2p − ̄Σ̄Σ†) (22)
+Further, after some algebraic manipulations it is
+obtained that
+F =N1 −Z2N2 (23)
+whereN1 = LAL† −L ̄AΣ†
+[
+CAL†
+CL†
+]
+, N2 =( I2p −Σ Σ†)
+[
+CAL†
+CL†
+]
+,a n dZ2 ∈ Rl×2p is the observer design matrix
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+846 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+withsimilarroleto Z1 inthepreviousscheme.Itisshown
+in [1] that the detectability of the pair(N1,N2) is equiva-
+lenttoConditionII,whichisthenecessaryandsufficient
+condition for the existence of a matrixZ2 such thatF
+in 23 becomes Hurwitz. By finding a suitable matrixZ2
+throughapole-placementapproach,thematrix F andthe
+other observer parameters are found accordingly.
+Remark 2. Although the conventional approaches
+described above solve the same problem, they use
+different approaches, and have distinct numerical prop-
+erties, and give different results for the same observer
+features. The observer equations usually have infinite
+number of solutions even for a specific convergence
+rate. Each method finds a set of these solutions. How-
+ever, there are also some sources of numerical error
+generation, such as multiple pseudo-inverses, inverses,
+and null space calculations that are performed during
+the design procedure. In addition, the pole-placement
+technique that is employed in the final step is a numer-
+ical method that can induce some errors. Hence,
+lacking enough degrees of freedom provided by the
+design parameter, can result in insufficient perfor-
+mance of the observer. Both of these approaches
+suffer from some numerical issues in special situa-
+tions. This is illustrated via some numerical examples in
+Section IV.
+To exemplify, the first approach usually faces
+numerical issues, whenever the matrixC is not in the
+canonical form C =[ Ip,0] (see Examples 2 and 4 in
+Section IV). The second conventional method on the
+other hand can confront with numerical deficiencies
+whenever ̄Σin 21 is close to a singular configuration (see
+Example 3 in Section IV). These phenomena have insti-
+gated a desire to increase the numerical flexibility of the
+observerdesignparameter(matrices Z1 andZ2 inthefirst
+and second conventional algorithms, respectively).
+III. MAIN RESULTS
+First, a recursive algorithm to obtain the minimal
+matrix L is proposed using the concept of functional
+observability [3]. Then, the new functional observer
+design approach is illustrated, and compared to the
+conventional schemes. Finally, a recursive algorithm for
+designing a functional observer using the new method-
+ology is presented.
+Algorithm 1 (a procedure for finding the minimal
+matrixL).
+1. Testify whether condition 2 of Theorem II.1 is sat-
+isfied. If it is satisfied, then seti = 0,Li = L0,a n d
+gotothenextstep.Otherwise,thereisnofunctional
+observer for the system and the algorithm stops.
+2. Check for Condition I. If it is satisfied setL𝛽 =L0,
+and go to Step 6. Otherwise go to the next step.L𝛽
+is the (modified) matrixLthat satisfies Conditon I.
+3. Define Hi2 ∶= [[([C;CA;Li])]], Hi3 ∶= [[([Hi2;
+LiA])]],ai =rank(Hi2),a n dbi =rank(Hi3).
+4. Calculate Πi ∶= [[(Θi)⟂]]ΦiHi3,w h e r eΦi and Θi
+are calculated as follows,
+[Φi Ψi ] ∶= [[ ([Hj3AHj3 ])]] (24)
+and
+[Θi Γi ] ∶= [[ ([ΦiHi3Hi2 ])]] (25)
+Next, for j ={ 1,··· ,rows(Πi)} define Lji =
+[Lj−1i ;qj],a n dL1i =[ Li;q1],w h e r eqj is thej′th row
+ofΠi.If Lji satisfiesConditionI,thenselect L𝛽 =Lji
+andgotoStep6.Otherwiseproceedtothenextstep.
+5. Construct Λi∶=
+[[
+(Hi3)∩ 
+([Hi2
+Πi
+])⟂]]
+.N e x t
+defineLi+1 =[Li;Πi;Λi],s e ti =i+1, and go back
+to Step 3.
+6. Examine Condition II. If it is satisfied, chooseL =
+L𝛽 and the algorithm stops. Otherwise, calculate
+[Ξ1 Δ1 ] ∶= [[ ([CA2H𝛽2 ])]],inwhichthenum-
+ber of columns ofΞ1 is equal to the number of the
+rows ofC. Moreover, defineΠ= (Ξ1CA).N o w ,
+for j ={ 1,··· ,rows(Π)},l e tLj𝛽 =[ Lj−1𝛽 ;qj],a n d
+L1𝛽 =[ L𝛽;q1],w h e r eqj is thej′th row of the matrix
+Π.If Lj𝛽 satisfiesConditionII,thenset L =Lj𝛽,and
+the algorithm is terminated.
+AsanillustrationofAlgorithm1,itisworthwhileto
+mentionthatSteps4and5aregiventofindtheminimum
+number of rows to append toL0 such that Condition I
+is satisfied. Besides, 24 and 25 simply indicateΦiHj3A +
+ΨiHj3 = 0 and ΘiΦiHi3 +ΓiHi2 = 0, respectively. To sat-
+isfy Condition I, it is required that each appended row
+toL0 increase the right-hand side of 5, while keeping its
+left-hand side unaltered. Hence, each selected row must
+be in the product space spanned byHi3 and Φi, while
+orthogonal toΘi. This is exactly whatΠi defined in Step
+4 demonstrates. In other words, each row selected from
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 847
+Πi in Step 4 increasesai by one, while does not alterbi.
+On the other hand, each row selected fromΛi in Step 5,
+increases bothai andbi by one [3].
+Analogously, Step 6 of the algorithm is aimed at
+finding the minimum number of rows to be appended to
+L𝛽 to satisfy Condition II, whereas Condition I is not
+violated. It can be shown that each of these row vectors
+(namedqforexample),shouldlieintherowspaceof CA
+[3], and to simultaneously satisfy Condition I,qA must
+be in the range space ofH𝛽2. This results in the last step
+of the algorithm.
+Remark 3. The concept of functional observability
+works as a certificate for the existence of a functional
+observer for the system 1. In fact in Step 1 of the algo-
+rithm,itisassuredthatthereexistsafunctionalobserver
+for the system. Then it is looked for the minimum pos-
+sible number of rows to be appended toL, such that
+Conditions I and II are satisfied.
+Remark 4. In Step 6 of the algorithm, Condition II can
+be checked for all variables in the complex plane. Then
+asymptoticstabilityoftheobserver4canbeassuredwith
+arbitrary convergence rate. Hence, this step is flexible
+and the minimum required order of the observer can be
+increasedforincreasingtheperformanceoftheobserver.
+Remark 5. Algorithm 1 is independent of the method
+chosen to solve the interconnected equations 7. After
+findingasuitablematrix LthatsatisfiesConditionsIand
+II,anyeffectivemethodcanbeusedtosolve7,including
+the conventional methods summarized in Section 2.1.
+Remark 6. Although Algorithm 1 might look alge-
+braically complicated at the first glance, it can be sim-
+ply implemented in any matrix programming software
+like MATLAB.
+3.1 New observer design approach
+If Conditions I and II are satisfied, the design
+parameters F,H,V,G and T can always be found such
+that equations 7 are satisfied. Unlike the conventional
+approaches explained in the previous section that start
+with equation 7a, our design procedure starts with
+equation 7c, which is rearranged as
+[TV ] [In
+C
+]
+=L (26)
+Denote M ∶= [In;C] ∈ R(n+p)×n.S i n c en +p > n,
+andthematrix M isoffullcolumnrank,from26wehave
+[TV ] =LM† +Z (In+p −MM†) (27)
+where M† is the Moore-Penrose pseudo-inverse ofM,
+and Z ∈ Rl×(n+p) is an arbitrary matrix of appropri-
+ate dimension, which is ourfirst design parameter. In
+fact, it plays the same role as the matrixT in what fol-
+lows. In addition, let us partition the matricesM†,a n d
+In+p −MM† as
+[M1 M2 ] ∶=M†
+and,
+[𝜇1 𝜇2 ] ∶=In+p −MM†
+whereM1,M2,𝜇1,and 𝜇2 aren×n, n×p,(n+p)× n,and
+(n+p)× pconstant matrices, respectively. It gives,
+T =LM1 +Z𝜇1 (28)
+V =LM2 +Z𝜇2 (29)
+If the left hand side of 7a is post-multiplied bȳC
+defined as in 8, the following are obtained:
+H =−FTC† +TAC† (30)
+and,
+FTC⟂ =TAC⟂ (31)
+SubstitutingT from 28 into 31 yields
+FLM1C⟂ +FZ𝜇1C⟂ =LM1AC⟂ +Z𝜇1AC⟂ (32)
+It can be shown by some algebraic manipulations
+that the matrix𝜇1 is orthogonal toC⟂, i.e. 𝜇1C⟂ = 0.
+This isproved in Appendix 6.1.Hence, 32is modified as,
+FLM1C⟂ =LM1AC⟂ +Z𝜇1AC⟂ (33)
+Now,tofindsuitablematrices F andZfrom33such
+that the Sylvester equation is satisfied andF is Hurwitz,
+33 is reformulated as below:
+[F −Z ] [LM1C⟂
+𝜇1AC⟂
+]
+=LM1AC⟂ (34)
+Denoting Ω∶ =
+[
+LM1C⟂
+𝜇1AC⟂
+]
+∈ R(n+p+l)×(n−p) and
+Φ∶ =LM1AC⟂ ∈ Rl×(n−p), 34 becomes
+[F −Z ]Ω=Φ (35)
+Itiswell-knownthat35hasasolutionifandonlyif
+thefollowingimportantrankconditionissatisfied[2,20].
+Condition III.
+rank
+([
+Ω
+Φ
+])
+=rank(Ω) (36)
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+848 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+Hence, if Condition III is satisfied, the matricesF,
+andZ can be obtained from
+[F −Z ] =Φ Ω† + ̃Z (In+p+l −ΩΩ†) (37)
+where ̃Z ∈ Rl×(n+p+l) is an arbitrary matrix that is to be
+defined in the following. Let us denoteN1 ∶= ΦΩ† ∈
+Rl×(n+p+l),a n dN2 ∶= (In+p+l −Ω Ω†)∈ R(n+p+l)×(n+p+l).
+Moreover, partitionN1 andN2 asN1 =
+[N11 N12 ],a n d
+N2 = [N21 N22 ],w h e r eN11,N12,N21,a n dN22 are of
+dimensionsl×l,l×(n+p),(n+p+l)×l,and (n+p+l)×(n+p),
+respectively. As a result we have,
+F =N11 + ̃ZN21 (38)
+and
+Z =−N21 − ̃ZN22 (39)
+If the pair (N11,N21) is observable or detectable,
+the matrix ̃Z can be defined such that the observer
+gain F is Hurwitz. This satisfies the condition (a) that
+was mentioned in Section II. Hence the second nec-
+essary condition for the existence of an asymptotic
+observer with structure 4 for the system is the following
+rank condition.
+Condition IV.
+rank
+([
+sIl −N11
+N21
+])
+=l ∀s ∈ C+ (40)
+Apparently, if 37 is satisfied for all complex values
+ofs ∈ C, then the pair(N11,N21) is observable and arbi-
+trary eigenvalues can be assigned forF. Otherwise, only
+the observable poles can be placed in arbitrary positions
+of the complex plane.
+Remark 7. If the matrixL that is the augmented ver-
+sionof L0,R1,andR2 isdefinedbyemployingAlgorithm
+1, then Conditions III and IV are automatically satis-
+fied. Hence, it will be sufficient to use the conventional
+rankconditions5and6insteadoftheobtainednewones
+(conditions 36 and 37). To show this, it is sufficient to
+display the equivalence between 36 and 5, as well as the
+equivalence between 37 and 6.
+As a conclusion of the above descriptions, the fol-
+lowing theorem and lemmas are proposed.
+Theorem III.1. Conditions III and IV together are the
+necessary and sufficient conditions for the existence of
+an asymptotic functional observer with structure 4 for
+the system 1.
+Lemma III.2. The rank condition 36 is equivalent to
+Condition I described in 5.
+Proof.This lemma is verified in Appendix 6.2.
+Showing the equivalence between 37 and 6 is
+straightforward.
+Lemma III.3. The rank condition 37 is equivalent to
+Condition II described in (6).
+Proof. The lemma is proved using contradiction. Sup-
+pose that these conditions are not equivalent. Since
+Conditions I and II are necessary and sufficient for the
+existence of an asymptotic functional observer [1], and
+ConditionsIandIIIareequivalent(LemmaIII.2),itcan
+be concluded that Conditions III and IV are not nec-
+essary and sufficient for the existence of an asymptotic
+functional observer. This is a contradiction according to
+Theorem III.1, and the result follows.
+To summarize the aforementioned design method-
+ology, a recursive algorithm is given as below that cov-
+ers both of the functional observability and functional
+detectability scenarios of the tripletΣ.
+Algorithm 2.
+1. SetL =L0
+2. Computethematrices M,M1,M2,𝜇1,𝜇2, ̄C,Ω,and
+Φfrom their corresponding definitions.
+3. Check if Condition III is satisfied. If so, then go to
+thenextstep.Otherwiseappendarowvectortothe
+matrixLasarticulatedinAlgorithm1andgoback
+to Step 2.
+4. Testify Condition IV. If it holds, then continue to
+thenextstep.Otherwiseappendarowvectortothe
+matrixL, selected according to Algorithm 1. Then
+go back to Step 2.
+5. Examinetheobservabilityorthedetectabilityofthe
+pair (N11,N21). If it is observable, then go to the
+nextstep.Ifitisdetectableandthetriplet Σisfunc-
+tional detectable, or if it is not essential to assign
+all of the poles of the dynamic observer, then go to
+Step7.Otherwise,ifthepair (N11,N21)isdetectable,
+but the tripletΣ is functional observable, and in
+addition we need to assign all the observer’s eigen-
+values, then increase the order of the observer by
+one. To do this, append another row vector to the
+latest updated matrixL as instructed in Algorithm
+1, and go back to Step 2.
+6. Solve for ̃Z in 38 by employing a pole-placement
+algorithm such that the matrixF is Hurwitz with
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 849
+pre-defined eigenvalues that are selected by the
+designer.
+7. Solve for̃Z in 38 using a pole-placement approach
+such that the observable eigenvalues of N11 are
+assigned with the desired values.
+8. Compute the remaining observer parameters
+Z,T,V,H,a n d G from 39, 28, 29, 30, and
+7b, respectively.
+Remark 8. To compare the design Algorithm 2 and the
+conventional ones summarised in Section 2.1, it is noted
+that each of these schemes use a different approach to
+solve the observer problem. It is clear that by using the
+new design method (Algorithm 2) the dimension of the
+observerdesignparameterisincreased(thatis l×(n+p+l)
+instead of l ×( p + l) and l × 2p in the first and sec-
+ond conventional schemes, respectively). In addition, in
+35 the matrixΩ has the size of(n + p + l)×( n − p).
+In other words it cannot have more columns than rows.
+Additionally,letuscallthesituationsresultingtonumer-
+ical issues that some of them summarised in Remark 2
+asnear-singularconfigurations. These configurations are
+created partly due to the size of the free matrix param-
+eters that should satisfy the resulted observer equations.
+By increasing the number of the free elements in these
+matrices, more accurate mathematical operations that
+are approximate in nature would follow, due to obtain-
+ing numerically better-behaved matrices. As a result, by
+employingthenewmethodology,suchnear-singularcon-
+figurationsarelesslikelytoappear,becausetheincreased
+size of the observer parameter (as our free parameter)
+helps the mathematical operations to be more reliable.
+This helpful point is more explained and exemplified in
+Section IV.
+Remark 9. Recently Fernando and Trinh [5] have
+also proposed a methodology to design a minimal
+multi-functionalobserverforLTIsystemsonlyifthesys-
+temΣisfunctionalobservableandevenConditionsIand
+II are not satisfied. To the best of our knowledge, this is
+theonlypublishedpaperintheliteraturethataddressthis
+specific problem. The proposed approach designs a min-
+imumpossibleorderfunctionalobserverforthesystem1
+usingthereducedorderLuenbergerobserverdesigntech-
+nique, and system decomposition based on some matrix
+transformations proposed in [22]. Although it solves a
+similar problem as ours, the methodology of [5] involves
+complex algebraic and numeric processes. Moreover, it
+does not cover the case when the systemΣ is functional
+detectable but not functional observable. In addition, it
+is not clear that if it is possible to extend the developed
+method to unknown-input functional observer design as
+well as the other classes of dynamical systems such as
+linear-time-varying, nonlinear, and time-delay systems.
+IV. NUMERICAL EXAMPLES
+The following input signal was arbitrarily selected
+in all of the upcoming examples, which is further illus-
+trated in Fig. 1. Since observer design is conceptually
+independent of the controller design, controllability and
+stability of the studied systems are not of our concern in
+the present paper.
+u(t)= 2+10e−0.4tcos(2t), t ≥ 0 (41)
+Example 1. In this example, the capabilities of Algo-
+rithm 1 are shown using a numerical example. Consider
+matricesA,C,L0 as follows:
+A =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+1 1 1 0000 00 0
+0 2 0 1000 00 0
+0 0 2 0100 00 0
+0 0 0 2010 00 0
+0 0 0 0201 00 0
+0 0 0 0020 10 0
+0 0 0 0002 01 0
+0 0 0 0000 21 0
+0 0 0 0000 01 0
+0200 −30 −4 −101
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+C =
+[[01
+11
+]
+,02×8
+]
+,L0=
+[0000 −1 −11100
+0000 −111 1 0 0
+]
+0 5 10 15−4
+−2
+0
+2
+4
+6
+8
+10
+12
+Time (sec)
+Input u(t)
+Fig. 1. The arbitrary input of the system u(t).
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+850 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+By checking condition (3) of Theorem II.1, it can
+be shown that the systemΣ=( A,C,L0) is functional
+observable. However, Condition I is not satisfied forL =
+L0, becausea = rank(H2)= 5b u tb = rank(H3)= 7.
+Hence, Algorithm 1 should be used to find two auxil-
+iary rows to be appended toL0. The result was obtained
+as below:
+L𝛽 =
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+00 0 0 −1 −11 1 0 0
+00 0 0 −11 1 1 0 0
+0.0948 −0.0948 −0.1897 −0.0222 0.0948 0.0948 −0.0636 0.1908 −0.0625 0
+0.1030 −0.1030 −0.2061 −0.0554 0.1030 0.1030 0.0637 −0.1911 −0.3335 0
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+ExaminingConditionII,itisfoundthat L𝛽 doesnot
+satisfythiscondition.HenceusingStep6ofAlgorithm1,
+anadditionalrowvector q = [0201000000 ]was
+found, such thatL =[ L𝛽;q] satisfies both Conditions I
+and II. That is a functional observer of order five is the
+minimum possible order observer for this system, which
+is still less than the order of a reduced order Luenberger
+observer that isn−p = 8 for this case.
+Example 2. Consider the following system:
+A =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+100 −60 1 0 2 −2
+0 −12 91 3 6−64 −64 −123 −91 112
+1010 0 0 0 0 1
+210 −23 2 0 1 −2
+−31 0 1 0 −11 10
+−10 1 3 0 −11 10
+0021 0 4 −51 −1
+1110 1 −2 −300
+−11 1 0 0 −12 4 −3
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+L0 = [1412 1 −16 −16 −9 −15 20],B =[ 1;−3;
+−5;5;−2;0;−1;3;8],and C=
+[[
+20
+01
+]
+, 02×7
+]
+.Thetriple
+(A,C,L0) is functional observable that can be simply
+checked via Theorem 2. However,L0 does not satisfy
+Condition II. Using Algorithm 1 it was obtained that
+appending q = [200 −1 20204 −4 ], which lies in
+the eigen-space ofCA,t oL0, resolves this issue. Hence,
+L =[ L0;q] satisfies both Conditions I and II. Now,
+the three methodologies explained in the paper are used
+to design a functional observer for the system(A,C,L).
+Since Σ is functional observableit is possible to assign
+arbitrary eigenvalues to the observer dynamics. Hence,
+the pair (−3,−6) was selected as the arbitrary eigen-
+values for the observer. By performing Algorithm 2,
+the following observer parameters were obtained:̃Z =
+[[
+0 −14.0833 28.1667
+0 −11 22
+]
+, 02×8,
+[
+−14.0833 0
+−11 0
+]]
+, F =
+[
+1 −14
+2 −10
+]
+, T =
+[
+−2 811 2 1 −16 −16 −9 −15 20
+−2 200 −1 2 0 204 −4
+]
+,
+V =
+[
+14.53
+12 0
+]
+,H =
+[
+−118 8
+−102 −14
+]
+,a n dG =
+[
+225
+−102
+]
+.
+The obtained parameters satisfy the con-
+strained Sylvester equations 7. On the other hand,
+using the first conventional design approach
+(equations 9-18), the following observer parameters
+were obtained: Z1 =
+[
+0 −14 14 0
+0 −10.51 0.50
+]
+, T =
+[
+−1 411 2 1 −16 −16 −9 −15 20
+−1 100 −1 2 0 204 −4
+]
+, F =
+[
+1 −14
+2 −10
+]
+,
+V =
+[
+14.53
+12 0
+]
+, H =
+[
+−118 8
+−102 −14
+]
+,a n dG =
+[
+239
+−91
+]
+.
+However, surprisingly in this case equations 7a and
+7c are not satisfied. That isE1 ∶= TA − FT − HC =[
+154 0 0−8 401 402 8 −28
+93 0 0 −6 601 102 2 −22
+]
+,a n dE2 ∶= L − PT−
+VC =
+[
+−14
+−11 𝟎2×8
+]
+. This example shows that it is pos-
+sible that Conditions I and II are satisfied, while the
+first conventional method does not work properly due
+to numerical deficiencies. On the other hand, the sec-
+ond conventional algorithm (equations 19-23) was also
+tested to solve equations 7 that resulted in the follow-
+ing observer parameters: Z2 =
+[
+21.5000
+14 0 0 0
+]
+, T =
+[
+−4 211 2 1 −16 −16 −9 −15 20
+−2 600 −1 2 0 204 −4
+]
+, V =
+[
+21.53
+14 0
+]
+,
+F =
+[
+1 −21
+2 −12
+]
+, H =
+[
+−118 8
+−102 −14
+]
+,a n dG =
+[
+211
+−106
+]
+.
+In this case, the observer parameters satisfy equations 7,
+and as a result the algorithm works properly.
+Simulation results conducted in theSimulink envi-
+ronmentusingtheinputsignal41,withinitialconditions
+x0 = 29×1 andz0 = 22×1 are reported in Fig. 2. It shows
+that the designed observers using the new algorithm
+and the second conventional method are asymptotically
+stable, while the observer obtained from the first con-
+ventional algorithm is not asymptotically stable. More-
+over,theobserverobtainedfromournewalgorithmhave
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 851
+0 0.5 1 1.5 2 2.5 3 3.5 4−120
+−100
+−80
+−60
+−40
+−20
+0
+20
+40
+New algorithm
+First conventional algorithm
+Second conventional algorithm
+0 0.5 1 1.5 2 2.5 3 3.5 4−80
+−70
+−60
+−50
+−40
+−30
+−20
+−10
+0
+10
+New algorithm
+First conventional algorithm
+Second conventional algorithm
+Fig. 2. The estimation errors of the functions of example 2 using different design algorithms.
+better performance characteristics compared to the
+observer obtained via the second conventional scheme.
+Example3. Inthisexample,amatrix AsimilartoExam-
+ple 1 is considered, but the other system parameters are
+as follows:
+B =[ 1;−3;−5;5;−2;3;5;8;2;1], C =C1 = [I2 𝟎2×8 ]
+L0 =
+⎡
+⎢
+⎢⎣
+00111111 1 0
+0000 −1 −11 1 0 0
+−0.1767 −0.0256 −0.2836 −0.2836 −0.2886 −0.2886 −0.3662 −0.3662 1 0
+⎤
+⎥
+⎥⎦
+It can be readily tested that the pair(A,C) is not
+observable, but the triple(A,C,L0) is functional observ-
+able. Nevertheless, it can be shown that Condition I is
+satisfied with L = L0, but Condition II is not satis-
+fied. Hence, Algorithm 1 was used to add an auxiliary
+row toL0 to satisfy Condition II. The auxiliary row was
+obtained as q = [1311000000 ].A sar e s u l t ,
+L =[L0;q] satisfies both Conditions I and II.
+Now, the results of applying the new and con-
+ventional algorithms to solve the observer problem
+are reported. By applying Algorithm 2, the follow-
+ing observer parameters were obtained for assigning
+the eigenvalues of the matrix F to arbitrary values
+(−3,−6,−7,−8):
+̃Z=103
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+𝟎4×3,
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−2.9692 2.9692 2.9692
+−1.2379 1.2379 1.2379
+−0.3192 0.3192 0.3192
+−0.0315 0.0315 0.0315
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+, 𝟎4×8,
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−2.9692 −2.9692
+−1.2379 −1.2379
+−0.3192 −0.3192
+−0.0315 −0.0315
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,
+T=
+⎡
+⎢
+⎢
+⎢⎣
+−2969 −2969 1 1 1 1 1 1 10
+−1238 −1238 0 0 −1 −11 1 0 0
+−319.3 −319.3−0.3−0.3−0.3−0.3−0.4 −0.410
+−31 −3 1110000 0 0
+⎤
+⎥
+⎥
+⎥⎦
+,
+F =
+⎡
+⎢
+⎢
+⎢⎣
+300 −2970
+0.11 .61 .9 −1237.6
+−0.60 0 .9 −319
+0.4 −0.5 −0.4 −29.5
+⎤
+⎥
+⎥
+⎥⎦
+,
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+852 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+V =
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+2969 2969
+1238 1238
+319.1 319.3
+32 34
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,H = 104
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−8.6132 −9.207
+−3.6708 −3.9184
+−1.188 −1.2519
+−0.0584 −0.0646
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,
+and G = 103
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+5.954
+2.488
+0.6355
+0.062
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+. The obtained parameters
+satisfy the equations 7, which guarantees the asymptotic
+stability of the observer.
+Similarly, using the first conventional design
+scheme in obtaining the unknown observer parameters,
+yielded in the same results as the previous algorithm
+except forZ1 = 103
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+𝟎4×3,
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−2.9693 2.9693 2.9693
+−1.2379 1.2379 1.2379
+−0.3192 0.3192 0.3192
+−0.0305 0.0305 0.0305
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+.
+Likewise,theconstrainedSylvesterequationsarefulfilled
+in this case.
+However, unlike the previous algorithms, the sec-
+ondconventionalalgorithmisnotsuccessfulinsatisfying
+the Sylvester equation 7a. The following results were
+obtained from this methodology:
+Z2 = 104
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−7.3704 −1.2073 −4.5181 3.157
+−1.2334 −0.4398 −0.6454 0.1751
+0.1446 0 .0405 0 .0808 −0.037
+−0.2118 −0.0027 −0.1447 0.1382
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,
+T =
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+−605.9603 376.4509 1 1 1 1 1 1 1 0
+−20.8024 160.3568 0 0 −1 −11 1 0 0
+6.0902 −14.3731 −0.2836 −0.2836 −0.2886 −0.2886 −0.3662 −0.3662 1 0
+−29.8792 −3.9329 1 1 0 0 0 0 0 0
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,
+F =
+⎡
+⎢
+⎢
+⎢⎣
+−12.3376 3.2237 83 .0857 −25.6485
+−2.7117 2 .1675 17 .2046 86 .8105
+−0.3233 −0.1119 −0.8202 −5.6845
+−0.0284 −0.4295 1.8177 −13.0097
+⎤
+⎥
+⎥
+⎥⎦
+,
+V =
+⎡
+⎢
+⎢
+⎢⎣
+605.9603 −376.4509
+20.8024 −160.3568
+−6.2669 14 .3475
+30.8792 6 .9329
+⎤
+⎥
+⎥
+⎥⎦
+,H =
+⎡
+⎢
+⎢
+⎢⎣
+−8720.7 5144.8
+974.7 1520 .7
+−368.88 7 .5
+−440.81 0 .9
+⎤
+⎥
+⎥
+⎥⎦
+,
+andG =
+⎡
+⎢
+⎢
+⎢⎣
+−1719.3
+−489.9
+46.2
+−18.1
+⎤
+⎥
+⎥
+⎥⎦
+. Substituting the above parameters
+in 7a yields:
+E1 =
+⎡
+⎢
+⎢
+⎢⎣
+−566.6306 223.0139 −542.4112 440 42 .5398 42.5398 42.5398 42.5398 −67.7481 0
+−104.4881 41.1243 −100.022 81.1371 7 .8445 7 .8445 7 .8445 7 .8445 −12.4929 0
+11.8028 −4.6453 11 .2983 −9.1651 −0.8861 −0.8861 −0.8861 −0.8861 1 .4112 0
+−14.9652 5 .89 −14.3255 11.6208 1 .1235 1 .1235 1 .1235 1 .1235 −1.7893 0
+⎤
+⎥
+⎥
+⎥⎦
+This example shows that in some cases the sec-
+ond conventional approach does not work successfully,
+even when Conditions I and II are satisfied. To mag-
+nify these findings, simulation results obtained from the
+SimulinkenvironmentareillustratedinFigs3and4.As
+shown in Fig. 3 the performance of our new methodol-
+ogy and the first conventional method are similar, which
+was expected due to their similarly obtained observer
+parameters.However,theobserverworkingbasedonthe
+parametersobtainedfromthesecondconventionalalgo-
+rithm is not convergent that is clear from Fig. 4 that
+reports 0.1 seconds of the simulation time.
+Example 4. In this example, the following system matri-
+ces are considered:
+A =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+−5 −25 0 1
+2 −61 0 −3
+0 −2 −80 0
+−65 7 −5 −5
+−20 −40 0
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+, B =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+1
+−3
+−5
+5
+−2
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+,
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 853
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5−60
+−50
+−40
+−30
+−20
+−10
+0
+10
+20
+ 
+ 
+New algorithm
+First conventional algorithm
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5−25
+−20
+−15
+−10
+−5
+0
+5
+10
+ 
+ 
+New algorithm
+First conventional algorithm
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5−7
+−6
+−5
+−4
+−3
+−2
+−1
+0
+1
+2
+3
+ 
+ 
+New algorithm
+First conventional algorithm
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5−0.6
+−0.5
+−0.4
+−0.3
+−0.2
+−0.1
+0
+0.1
+ 
+ 
+New algorithm
+First conventional algorithm
+Fig. 3. The estimation errors of the functions of example 3 obtained from using different design algorithms.
+C =
+[[ 01
+11
+]
+, 02×3
+]
+, L0 =
+[00100
+00010
+]
+Here the systemΣ is not functional observable, but
+it is functional detectable. This can be shown via condi-
+tion 2 of Theorem II.1. ConsideringL = L0, Condition
+I is satisfied, but Condition II is practically not satis-
+fied. This is because the system is nearly undetectable.
+To resolve this issue, Algorithm 1 was used to increase
+the order of the observer. As a result, a row vectorq =[−3 −860 −2 ] was obtained as an auxiliary row to
+be appended toL0. Hence,L =[ L0;q] satisfies both
+Conditions I and II, or analogously Conditions III and
+IV. Calculating the invariant zeros of the matrix pencil
+S =
+⎡
+⎢
+⎢⎣
+sIn −A 𝟎n×d[
+C
+L
+]
+𝟎(p+l)×d
+⎤
+⎥
+⎥⎦,w i t hd as an arbitrary integer, it
+is obtained that the invariant zero of the Rosenbrock’s
+matrixofthesystemisequalto }}− 5ε.Hence, 𝜆 =− 5is
+the undetectable eigenvalue of the system and should be
+included in the desired observer’s eigenvalues list.
+Applying Algorithm 2 for obtaining the observer
+parameters to assign the observer’s pole locations to
+{−10.2648,−5,−9},w h e r e{−10.2648,−9} were selected
+arbitrarily, the following parameters were obtained:
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1−50
+0
+50
+100
+150
+200
+Fig. 4. The estimation errors of the functions of example 3
+obtained from using the second conventional method.
+̃Z =
+⎡
+⎢
+⎢⎣
+⎡
+⎢
+⎢⎣
+−8.6776 0 0.8397 0.7873 −0.2974
+0.06 0 −1.0066 0.9953 1.0028
+1.2371 0 −5.2751 5.0432 5.1978
+⎤
+⎥
+⎥⎦
+𝟎3
+⎡
+⎢
+⎢⎣
+1.0847 −0.7873
+−0.0075 −0.9953
+−0.1546 −5.0432
+⎤
+⎥
+⎥⎦
+⎤
+⎥
+⎥⎦,
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+854 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+0 0.5 1 1.5 2 2.5 3
+−0.8
+−0.6
+−0.4
+−0.2
+0
+0.2
+0.4
+0.6
+ 
+ 
+New algorithm
+First conventional algorithm
+Second conventional algorithm
+0 0.5 1 1.5 2 2.5 3−6
+−4
+−2
+0
+2
+4
+6
+ 
+ New algorithm
+First conventional algorithm
+Second conventional algorithm
+0 0.5 1 1.5 2 2.5 3
+−20
+−15
+−10
+−5
+0
+5
+10
+15
+20
+ 
+ 
+New algorithm
+First conventional algorithm
+Second conventional algorithm
+Fig. 5. The estimation errors of the functions of Example 4 obtained from using different design algorithms.
+T =
+⎡
+⎢
+⎢⎣
+−0.1875 −0.0625 1 0 0
+−1 −20 1 0
+−2.7648 −7.7648 6 0−2
+⎤
+⎥
+⎥⎦,
+F =
+⎡
+⎢
+⎢⎣
+−90 0
+0 −50
+00 −10.2648
+⎤
+⎥
+⎥⎦,V=
+⎡
+⎢
+⎢⎣
+−0.125 0.1875
+11
+0 −0.2352
+⎤
+⎥
+⎥⎦,
+H =
+⎡
+⎢
+⎢⎣
+−0.9375 −0.875
+19 −10
+−13.5 −26.0857
+⎤
+⎥
+⎥⎦,
+and G =
+⎡
+⎢
+⎢⎣
+−5
+10
+−5.4704
+⎤
+⎥
+⎥⎦. Apparently, these parameters sat-
+isfy the equations 7. Likewise, using the second conven-
+tional algorithm resulted in the same observer param-
+eters satisfying 7, except for the matrix Z2 that was
+obtained asZ2 =
+⎡
+⎢
+⎢
+⎢⎣
+−0.148 0.1875 −0.074 0 .9619
+1.046 1 0 .523 −6.7989
+4.1034 −0.2352 2.0517 −26.6724
+⎤
+⎥
+⎥
+⎥⎦
+.
+On the contrary, applying the first conventional scheme
+yields in the observer parameters that does not satisfy
+conditions 7a and 7c:
+Z1 =
+⎡
+⎢
+⎢
+⎢⎣
+−8.7429 0 0.7259 −1.0929 0.9134
+0.0302 0 −0.5028 0.0038 0.4972
+1.2854 0 −6.6353 0.1607 6.3943
+⎤
+⎥
+⎥
+⎥⎦
+, T =
+⎡
+⎢
+⎢
+⎢⎣
+0.125 −0.1875 1 0 0
+−1 −10 1 0
+−5 −2.7648 6 0−2
+⎤
+⎥
+⎥
+⎥⎦
+, G =
+⎡
+⎢
+⎢
+⎢⎣
+−4.3125
+7
+−22.7056
+⎤
+⎥
+⎥
+⎥⎦
+, and the
+other parameters were obtained as the previous algo-
+rithms.Substitutingtheobtainedparametersin7aand7c
+givesE1 =
+⎡
+⎢
+⎢⎣
+1 −11 .4375 0 0 .6875
+2 −11 0 −3
+−1.7679 25.7944 −6.176 0 −17.2352
+⎤
+⎥
+⎥⎦,a n d
+E2 =
+⎡
+⎢
+⎢⎣
+⎡
+⎢
+⎢⎣
+−0.3125 0.125
+0 −1
+2.2352 −5
+⎤
+⎥
+⎥⎦ 𝟎3
+⎤
+⎥
+⎥⎦, respectively.
+Simulation results are illustrated in Fig. 5. As
+this figure shows, the observers obtained from the new
+algorithm and the second conventional scheme have
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 855
+the same tracking performance, which was expected
+due to their similar observer parameters. However, the
+observer designed via the first conventional algorithm is
+not convergent.
+V. CONCLUSIONS
+Theproblemofdesigningminimalmulti-functional
+observers for LTI systems has been addressed. A new
+design algorithm has been proposed that allows find-
+ing a new and more reliable way to solve the observer
+equations. Our observer scheme has only assumed
+the functional observability/detectability of the system,
+which is necessary and sufficient for the existence of an
+asymptoticfunctionalobserverforthesystem.Inthenew
+observer design scheme, more numerical degrees of free-
+dom are obtained for the design parameter that results
+in better performance and simplicity with higher relia-
+bility with regard to the other available approaches. The
+necessary and sufficient conditions have been obtained
+for the existence of an asymptotic observer when using
+the new methodology, and the equivalence of these con-
+ditions to renown Conditions I and II has been verified.
+Anappropriaterecursivealgorithmfordesigningafunc-
+tional observer has been given to summarize the design
+procedure. Several numerical examples and simulation
+resultsclarifiedtheusefulnessandsuperiorityofthepro-
+posed design method, as well as some drawbacks of the
+conventional observer design schemes.
+Future work will benchmark all of the avail-
+able methodologies for solving the functional observer
+equations by applying them on a large-scale electrome-
+chanical system. Finding the exact numerical conditions
+under which each methodology fails, needs an extensive
+research that might result in better design techniques.
+In addition, the extension of the proposed methodol-
+ogy to unknown-input functional observers is another
+ongoing study.
+VI. APPENDIX
+6.1 Proof of the statement:𝝁1C⟂ = 0
+Toshowthis,weshowthat 𝜇1 liesintherangespace
+ofthematrix C.Recallingthecomputationofthematrix
+𝜇1 we have,
+[𝜇1 𝜇2 ] =
+(
+In+p −
+[
+In
+C
+][
+In
+C
+]†)
+(42)
+There are a variety of approaches in computing
+of the generalized inverse of a matrix ([20,23]). One
+well-known method in calculating the pseudo-inverse
+of a matrix X ∈ Rk×s, k > s, k,s ∈ N,i st h e
+following relation:
+X† = (XTX )−1 XT (43)
+Using 43, we haveX†X = Il if and only ifX is of
+full column rank. However, noting thatk >s, the multi-
+plicationXX† is not the identity matrix. Taking 43 into
+account, 42 is reformulated as
+[𝜇1,𝜇 2 ] =In+p − [InC ] (In +CTC)−1 [In CT ] (44)
+that is equivalent to
+[𝜇1,𝜇 2 ] =
+In+p −
+[ (
+In +CTC)−1 (In +CTC)−1 CT
+C
+(
+In +CTC)−1 C (In +CTC)−1 CT
+] (45)
+Hence, the matrix𝜇1 is given as below:
+𝜇1 =
+[
+In −
+(
+In +CTC)−1
+−C (In +CTC)−1
+]
+(46)
+Now, noting that
+(In +CTC)−1 =In − (In +CTC)−1 CTC (47)
+equation 46 can be written as
+𝜇1 =
+[ (In +CTC)−1 CTC
+C −C (In +CTC)−1 CTC
+]
+(48)
+Accordingly, it is clear that sinceCC⟂ = 0,t h e
+multiplicative term𝜇1C⟂ is zero.
+6.2 Proof of Lemma III.2
+To prove Lemma III.2, first it is noticed that
+rank
+([
+Ω
+Φ
+])
+=rank
+⎛
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢⎣
+LM1C⟂
+𝜇1AC⟂
+LM1AC⟂
+⎤
+⎥
+⎥
+⎥⎦
+⎞
+⎟
+⎟
+⎟⎠
+(49)
+According to its definition and 47, M1 can be
+written as
+M1 =(In +CTC)−1
+=In −(In +CTC)−1CTC (50)
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+856 Asian Journal of Control, Vol. 18, No. 3, pp. 842–857, May 2016
+Accordingly,
+LM1C⟂ =L(In −(In +CTC)−1CTC)C⟂
+=LC⟂
+(51)
+In addition, since the matrix(In + CTC)−1 is full
+rank, we have
+rank [LM1AC⟂] =rank [L(In +CTC)−1AC⟂]
+=rank [LAC⟂] (52)
+Moreover, according to the definition of𝜇1 in 46
+andtheusefulrelation47,thefollowingcanbeobtained:
+rank [𝜇1AC⟂] =rank [CTCAC⟂−CAC⟂ ]
+=rank [CAC⟂]
+(53)
+As a result, the rank condition 49 can be written as
+rank
+([Ω
+Φ
+])
+=rank
+⎛
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢⎣
+LC⟂
+CAC⟂
+LAC⟂
+⎤
+⎥
+⎥
+⎥⎦
+⎞
+⎟
+⎟
+⎟⎠
+(54)
+Inasimilarway,therighthandsideof36isequiva-
+lent to
+rank[Ω] =rank
+([ LC⟂
+CAC⟂
+])
+(55)
+On the other side, the left hand side of 5 is manipu-
+lated as
+rank
+⎛
+⎜
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+L
+C
+CA
+LA
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+⎞
+⎟
+⎟
+⎟
+⎟⎠
+=rank
+⎛
+⎜
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+LA
+CA
+C
+L
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+[C† C⟂ ]
+⎞
+⎟
+⎟
+⎟
+⎟⎠
+=rank
+⎛
+⎜
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+LAC† LAC⟂
+CAC† CAC⟂
+Ip 0p
+LC† LC⟂
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+⎞
+⎟
+⎟
+⎟
+⎟⎠
+=p+rank
+⎛
+⎜
+⎜
+⎜⎝
+⎡
+⎢
+⎢
+⎢⎣
+LC⟂
+CAC⟂
+LAC⟂
+⎤
+⎥
+⎥
+⎥⎦
+⎞
+⎟
+⎟
+⎟⎠
+(56)
+Likewise, the right hand side of 5 is obtained as
+rank
+⎛
+⎜
+⎜⎝
+⎡
+⎢
+⎢⎣
+L
+C
+CA
+⎤
+⎥
+⎥⎦
+⎞
+⎟
+⎟⎠ =p+rank
+([
+LC⟂
+CAC⟂
+])
+(57)
+Hence, from 54, 55, 56, and 57, it is clear that the
+condition 36 can always be concluded from 5, and the
+proof is complete.
+REFERENCES
+1. Darouach, M., “Existence and design of functional
+observersforlinearsystems,” IEEETrans.Autom.Con-
+trol, Vol. 45, No. 5, pp. 940–943 (2000).
+2. Trinh, H. and T. Fernando,Functional Observers for
+Dynamical Systems, Vol. 420, Springer-Verlag, Berlin
+Heidelberg (2011).
+3. Fernando, T. L., T. Hieu Minh, and L. Jennings,
+“Functional observability and the design of minimum
+orderlinearfunctionalobservers,” IEEETrans.Autom.
+Control, Vol. 55, No. 5, pp. 1268–1273 (2010).
+4. Lungu, M. and R. Lungu, “Design of full-order
+observersforsystemswithunknowninputsbyusingthe
+eigenstructure assignment,”Asian J. Control, Vol. 16,
+No. 5, pp. 1470–1481 (2014).
+5. Fernando, T. and H. Trinh, “A system decomposition
+approach to the design of functional observers,”Int.J.
+Control, Vol. 87, No. 9, pp. 1846–1860 (2014).
+6. Jennings,L.S.,T.L.Fernando,andH.M.Trinh,“Ex-
+istence conditions for functional observability from an
+eigenspace perspective,”IEEE Trans. Autom. Control,
+Vol. 56, No. 12, pp. 2957–2961 (2011).
+7. Rotella,F.andI.Zambettakis,“Minimalsinglelinear
+functional observers for linear systems,”Automatica,
+Vol. 47, No. 1, pp. 164–169 (2011).
+8. Trinh, H., S. Nahavandi, and T. D. Tran, “Algorithms
+fordesigningreduced-orderfunctionalobserversoflin-
+ear systems,”Int. J. Innov. Comput. I.,V o l .4 ,N o .2 ,
+pp. 321–334 (2008).
+9. Fernando,T.andH.Trinh,“Aprocedurefordesigning
+linearfunctionalobservers,” Appl.Math.Lett. ,Vol.26,
+No. 2, pp. 240–243 (2013).
+10. Trinh, H., T. Tran, and S. Nahavandi, “Design of
+scalar functional observers of order less than (1),”Int.
+J.Control, Vol. 79, No. 12, pp. 1654–1659 (2006).
+11. Aldeen,MandHTrinh,“Reduced-orderlinearfunc-
+tionalobserverforlinearsystems,” IEE P-Contr. Theor.
+Ap., Vol. 146, No. 5, pp. 399–405 (1999).
+12. Trinh, H., T. Fernando, and S. Nahavandi, “De-
+sign of reduced-order functional observers for linear
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+R. Mohajerpoor et al.: Minimal Multi-Functional Observers for Linear Systems 857
+systemswithunknowninputs,” AsianJ.Control ,V ol.6,
+No. 4, pp. 514–520 (2004).
+13. Darouach, M., “Unknown inputs observers design
+for delay systems,” Asian J. Control,V o l .9 ,N o .4 ,
+pp. 426–434 (2007).
+14. Fernando, T., S. MacDougall, V. Sreeram, and H.
+Trinh, “Existence conditions for unknown input func-
+tional observers,” Int. J. Control, Vol. 86, No. 1,
+pp. 22–28 (2012).
+15. Eskandari, N., Z. J. Wang, and G. A. Dumont, “On
+the existence and design of functional observers for lti
+systems, with application to user modeling,”Asian J.
+Control (2014). DOI: 10.1002/asjc.1002.
+16. Lungu, M. and R. Lungu, “Reduced order observer
+for linear time-invariant multivariable systems with
+unknown inputs,” Circuits Syst. Signal Process. ,
+Vol. 32, No. 6, pp. 2883–2898 (2013).
+17. Luenberger, D, “Observers for multivariable sys-
+tems,” IEEE Trans. Autom. Control, Vol. 11, No. 2,
+pp. 190–197 (1966).
+18. Luenberger, D., “An introduction to observers,”
+IEEE Trans. Autom. Control , Vol. 16, No. 6,
+pp. 596–602 (1971).
+19. Fernando, T. L., L. S. Jennings, and H. M. Trinh,
+“Generality of functional observer structures,” 50th
+IEEEConferenceonDecisionandControlandEuropean
+Control Conference (CDC-ECC), Orlando, Florida,
+USA, pp. 4000–4004 (2011).
+20. Rao, C. R. and S. K. Mitra,Generalized inverse of
+matrices and its applications, Vol. 7, Wiley, New York
+(1971).
+21. Teh, P. S. and H. Trinh, “Partial state and unknown
+input estimation for time-delay systems,”Int. J. Syst.
+Sci., Vol. 43, No. 4, pp. 748–763 (2012).
+22. O’Reilly, J.,Observers for linear systems, Vol. 170,
+Academic Press, Society for Industrial and Applied
+Mathematics, New York (1983).
+23. Lovass-Nagy,V.,R. Miller,andR. Mukundan, “On
+the application of matrix generalized inverses to the
+designofobserversfortime-varyingandtime-invariant
+linear systems,”IEEE Trans. Autom. Control, Vol. 25,
+No. 6, pp. 1213–1218 (1980).
+Reza Mohajerpoor received B.Sc. in
+Mechanical Engineering and M.Sc. in
+Mechatronics Engineering from Amirk-
+abir University, Tehran, Iran. He is
+currently working on his Ph.D. degree at
+the centre for intelligent systems research
+(CISR),DeakinUniversity,Australia.He
+has won some awards and scholarships during his stud-
+ies, such as the International Postgraduate Research
+Scholarship (IPRS) granted by the Australian govern-
+ment. Rezas research interests are functional observers,
+time-delay systems, nonlinear and adaptive control sys-
+tems, robotics, and tele-operation.
+Hamid Abdi B.Sc. and M.Sc. in Con-
+trol, Sharif University of Technology,
+Tehran-Iran, and Ph.D., Deakin Univer-
+sity, Australia. Currently Hamid is work-
+ingwiththeCentreforIntelligentSystems
+Research, and he is an associate mem-
+ber of ECE in Colorado State University
+USA. He has worked with the Department of Electrical
+Engineering, Iran University of Science and Technol-
+ogy,Arak-Iran,2000-2008.Hamidhaspublishedseveral
+journalandconferencepapersandreceivedseveralscien-
+tific awards including Iran’s minister of petroleum award
+and minister of science and technology certificates, the
+UNESCO entrepreneurship award, the gold medal of
+SheikhBahaee,andtheAlfredDeakinmedal.Hamidhas
+been selected in the top ten researchers in Markazi-Iran
+2005, best doctoral thesis at Deakin University in 2012,
+finalist of the best paper in IEEE ICIA2010, and best
+inventor in several invention and pitching competitions.
+Hamid’s research interests include advanced industrial
+control systems, fault-tolerant systems, robotics, and
+energy systems.
+Saeid Nahavandi received a Ph.D. from
+Durham University, U.K. He is Alfred
+Deakin Professor, Chair of Engineering,
+and the Director of the Centre for Intelli-
+gent Systems Researchat Deakin Univer-
+sity, Australia. He has published over 550
+papers in various international journals
+andconferences.Hisresearchinterestsincludemodelling
+of complex systems, robotics and haptics.
+© 2015 Chinese Automatic Control Society and John Wiley & Sons Australia, Ltd
+ 19346093, 2016, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/asjc.1179 by Beijing Institution Of, Wiley Online Library on [27/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

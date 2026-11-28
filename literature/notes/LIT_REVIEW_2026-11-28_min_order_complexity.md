@@ -26,6 +26,8 @@
 |---|---|---|---|---|
 | 最小阶的充要条件（(4)(5) 型）| Fernando–Trinh–Jennings, IEEE TAC 55(5):1268, 2010 | 存在性与最小性 | 复杂度 | **[全文]**（本地 txt） |
 | 最小阶的数值实现：迭代 SVD + 组合搜索，$O(n^4)$ | Fernando–Jennings–Trinh, APCCAS 2010 | 具体构造 | 可扩展性（作者自述）| **[转述]**（Yuan 2022 正文） |
+| 单功能最小阶：Theorem 1 给"最小 $q$"的判据 + 直接迭代构造（不用 Sylvester/标准形）；含固定极点版 | Rotella–Zambettakis, Automatica 47(1):164–169, 2011 | **单功能**的最小阶 | 多功能；复杂度 | **[全文]**（新到，2026-11-28） |
+| 多功能最小阶：Algorithm 1（递归 OI）。Step 4/5 为满足 Condition I 追加最少行（$\Pi_i$ 加 $a_i$ 不加 $b_i$，$\Lambda_i$ 两者都加）；Step 6 为满足 Condition II 追加行，且**只从 $\operatorname{row}(CA)$ 中取**（并要求 $qA\in\operatorname{range}(H_{\beta 2})$） | Mohajerpoor–Abdi–Nahavandi, Asian J. Control 18(3):842–857, 2016（online 2015-07） | 多功能最小阶（作者声称）| **Step 6 的候选族是否穷尽未证**；**全文无任何计算复杂度陈述**（grep "computational" 零命中）| **[全文]**（新到，2026-11-28） |
 | 最小阶的结构/图论算法：最大匹配，$O(n^{2.5})$ | Yuan et al., PNAS 119(1):e2113750119, 2022 | 结构功能可观测 + 自环假设下 | 一般矩阵（非结构）情形 | **[全文]**（arXiv 2201.07256） |
 | 最小 dynamic cover 的数值算法（含 descriptor 系统）| Varga, CDC 2003 / MTNS 2004 | cover 维数与反馈/前馈矩阵 | 指定极点下的精确最小阶（只有界）| **[全文]**（DLR elib） |
 | dynamic cover 理论：最小阶的上下界 | Kimura, IEEE TAC 22(5):846–855, 1977 | 几何刻画 | 精确值 | **[摘要]**（scilit/zbMATH） |
@@ -63,6 +65,9 @@
 | `pdf/observer/Varga_2004_min_dynamic_covers_descriptor.pdf` + `txt/varga2004_dynamic_covers_descriptor.txt` | DLR elib 12061 | / 27k | descriptor 版本（本地原有一份误命名的同一篇，见 INDEX 勘误）|
 | `pdf/observer/Darouach_2026_strong_fo_unknown_input.pdf` + `txt/darouach2026_strong_fo.txt` | arXiv:2611.27296 | 16 页 | 2026-11 最新，未知输入方向；无最小阶/复杂度主张 |
 | `txt/varga2003_dynamic_covers.txt` 等 | 上述 PDF 的 pypdf 抽取 | — | 检索用 |
+| `pdf/1-s2.0-S0005109810004413-main.pdf` + `txt/rotella2011_single_functional.txt` | Automatica 47(1):164–169（ScienceDirect 正本）| 6 页 / 22k | **单功能**最小阶的构造（用户补入）|
+| `pdf/Asian Journal of Control - 2015 - Mohajerpoor ....pdf` + `txt/mohajerpoor2015_oi.txt` | Asian J. Control 18(3):842–857 | 16 页 / 60k | **多功能**最小阶的 Algorithm 1（用户补入）|
+| `pdf/exaly_article-63454639-citation-report.pdf` + `txt/exaly_citation_report.txt` | Mohajerpoor 2015 的引文报告（Exaly 生成）| 3 页 | 35 篇引用文献清单：**全是时滞/模糊等应用**，唯一相关的是 IEEE TAC 2020 的未知输入功能观测器；**无复杂度跟进** |
 
 **拿不到**：Rotella–Zambettakis 2011（HAL 反爬、OATAO 502）、Mohajerpoor 2015/2016（Wiley closed，Unpaywall 无 OA）。
 按 13 号文件的获取预算处理：只登记"待核"，不写其复杂度或最小性断言。
@@ -84,10 +89,13 @@
 
 ## 6. 待办
 
-1. 读 Kimura 1977 全文（需馆际互借）：确认"上下界"的确切陈述与假设；
-2. 读 Yuan 2022 的 Methods（Algorithm 2 + SI Section IV）：把它的"组合搜索"与我们的 $t=\dim(W/W_0)$ 对齐；
-3. 核 [42]（Fernando–Jennings–Trinh, APCCAS 2010）的 $O(n^4)$ 与"组合搜索"的具体形式；
-4. 把第 5 节第 3 条写成 attempt（`workspace/q1_false/decision_algorithms/`），先找文献里的"$(4)\Rightarrow(5)$ 充分条件"清单。
+1. **（新，可立即做）把 Mohajerpoor Algorithm 1 跑在我们的 2-gap 实例上**（Paper II 公开例子 $q_0=3,q_{\min}=4$；733、764），
+   输出 $L$ 过 `check_candidate`+gcd。判据：若它返回 $q>q_{\min}$ 或 $L$ 违反 $(5b)$，则"Step 6 的候选族不穷尽"被坐实；
+   若恒等于 $q_{\min}$，则它是真正的实现级算法，Paper II 必须把它列为 prior art 并说明差别。
+2. 读 Kimura 1977 全文（需馆际互借）：确认"上下界"的确切陈述与假设；
+3. 读 Yuan 2022 的 Methods（Algorithm 2 + SI Section IV）：把它的"组合搜索"与我们的 $t=\dim(W/W_0)$ 对齐；
+4. 核 [42]（Fernando–Jennings–Trinh, APCCAS 2010）的 $O(n^4)$ 与"组合搜索"的具体形式；
+5. 把第 5 节第 3 条写成 attempt（`workspace/q1_false/decision_algorithms/`），先找文献里的"$(4)\Rightarrow(5)$ 充分条件"清单。
 
 ---
 

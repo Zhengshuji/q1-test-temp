@@ -1,0 +1,50 @@
+A New Algorithm to Design Minimal Multi-Functional Observers for Linear Systems
+Asian Journal of Control
+18, 842-857
+DOI: 10.1002/asjc.1179
+Citation Report
+Citation Report
+2
+# Article IF Citations
+1 Minimal Multi-Functional Observers for Linear Systems Using a Direct Approach. , 2015, . 3
+2 Functional Observer Design With Application to Pre-Compensated Multi-Variable Systems. , 2015, . 6
+3 A New Approach to Functional Observer Design for Linear Time-Delay Systems. , 2016, . 3
+4 Partial State Estimation of LTI Systems With Multiple Constant Time-Delays. Journal of the Franklin Institute,2016, 353, 541-560. 3.8 4
+5 Minimum-Order Filter Design for Partial State Estimation of Linear Systems With Multiple Time-Varying StateDelays and Unknown Input Delays. International Journal of Robust and Nonlinear Control, 2017, 27, 393-409. 3.1 17
+6 Functional Observer Design for Retarded System With Interval Time-Varying Delays. International Journal ofSystems Science, 2017, 48, 1060-1070. 4.7 12
+7 Functional Observer-Based Fuzzy Controller Design for Continuous Nonlinear Systems. International Journal ofSystems Science, 2018, 49, 1047-1060. 4.7 16
+8 Functional Observer Based Controller for Stabilizing Takagi–Sugeno Fuzzy Systems With Time-Delays. Journal ofthe Franklin Institute, 2018, 355, 3619-3640. 3.8 29
+9 Delay-Dependent Functional Observer Design for Linear Systems With Unknown Time-Varying State Delays.IEEE Transactions on Cybernetics, 2018, 48, 2036-2048. 12.3 31
+10 Functional Interval Observer for the Linear Systems With Disturbances. IET Control Theory and Applications,2018, 12, 2562-2568. 2.2 62
+11 Reduced-Order Observer Design for a Class of Generalized Lipschitz Nonlinear Systems With Time-VaryingDelay. Applied Mathematics and Computation, 2018, 337, 267-280. 2.4 25
+12
+Optimal Design of Reduced-Order Observers With Specified Eigenvalues and Performance Measurement of
+Minimizing Estimation Errors Using Evolutionary Optimization. Journal of Low Frequency Noise Vibration and
+Active Control, 2019, 38, 728-739.
+2.9 4
+13 Robust H∞ Interval Observer for Linear Systems With a Controllable Convergence Rate: A Parametric Method.IEEE Access, 2019, 7, 123922-123933. 6.2 5
+14 Dynamic Systems With Time Delays: Stability and Control. , 2019, . 109
+15 Functional Observer Design for Time-Delayed Systems With Application to Fault Diagnosis. IEEE Access, 2019,7, 14558-14568. 6.2 4
+16 Design of Optimal Linear Reduced-Order Observers for Suppressing Transient Estimation Error. IETE Journal ofResearch, 2021, 67, 935-944. 2.1 2
+17 Optimal Observer Design of State Delay Systems. Mathematical Problems in Engineering, 2019, 2019,8493298. 1.7 3
+18 Robust Functional Observer for Stabilising Uncertain Fuzzy Systems With Time-Delay. Granular Computing,2020, 5, 55-69. 4.4 3
+3
+Citation Report
+# Article IF Citations
+19 Robust Fault Detection of T-S Fuzzy Systems With Time-Delay Using Fuzzy Functional Observer. Fuzzy Sets andSystems, 2020, 392, 1-23. 3.1 39
+20 H∞ Robust Perimeter Flow Control in Urban Networks With Partial Information Feedback. TransportationResearch Part B: Methodological, 2020, 137, 47-73. 6.4 75
+21 Mechatronics 2019: Recent Advances Towards Industry 4.0. Advances in Intelligent Systems and Computing,2020, . 0.0 69
+22 Design Procedure for Linear Unknown Input Functional Observers. IEEE Transactions on Automatic Control,2020, 65, 831-838. 7.5 22
+23 Design of Optimal Interval Observers Using Set-Theoretic Methods for Robust State Estimation. InternationalJournal of Robust and Nonlinear Control, 2020, 30, 3692-3705. 3.1 22
+24 Recent Advances in Control Problems of Dynamical Systems and Networks. Studies in Systems, Decision andControl, 2021, . 0.0 34
+25 Functional Observers Design for Linear Systems With Non-Commensurate Time Varying Delays. Circuits,Systems, and Signal Processing, 2021, 40, 598-625. 2.9 11
+26 Nonfragile Observer-Based Control for Markovian Jump Systems Subject to Asynchronous Modes. IEEETransactions on Systems, Man, and Cybernetics: Systems, 2021, 51, 3533-3540. 9.9 27
+27 Tensor Product Model Transformation-Based Control for Fractional-Order Biological Pest Control Systems. AsianJournal of Control, 2021, 23, 1340-1351. 2.6 11
+28 Optimal Design of Luenberger Reduced-Order Observer With Low Sensitivity for Linear Multivariable Systems.Measurement and Control, 2024, 57, 806-812. 2.6 4
+29 Stabilization With Unknown-Input Estimation for Time-Delayed Systems Using Functional-Observer-BasedFeedback Control Design. Journal of the Franklin Institute, 2024, 361, 106794. 3.8 2
+30 Design of Finite-Time Convergent Functional Observer for Descriptor Systems: Application to Fault Estimation.Asian Journal of Control, 2024, 26, 2843-2853. 2.6 6
+31 Partial Detectability and Generalized Functional Observer Design for Linear Descriptor Systems. Franklin Open,2025, 10, 100238. 3.8 3
+32 Design of a Minimum Functional Observer-Based Controller for Linear Disturbed Systems. , 2025, . 0
+33 Contribution à la surveillance d'un module d'électronique de puissance sous sollicitations actives par mesuresthermiques. , 0, . 0
+34 Robust State Estimation for Switched Systems : Application to Fault Detection. , 2020, . 0
+35 Bond Graph Linear Functional Observer for Sensor Fault Diagnosis. , 2026, . 0
