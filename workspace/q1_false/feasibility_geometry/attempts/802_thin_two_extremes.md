@@ -1,0 +1,85 @@
+# 802 薄层的两个极端：整层可行 与 **整层坏**
+
+## 目标
+
+上一轮（[801](801_thin_stratum_probe.md)）用一致的建模（$U=\operatorname{row}H$）修好图卡扫描后，
+只试了 $Z''=e_1e_3^\top$ 一族，得到"相容点全部可行"。本文要回答更基本的问题：
+
+> 薄层里能不能出现"**整层坏**"？如果能，那 q1 的硬度归约就仍然可以build在薄层上。
+
+## 设想与理由
+
+$Z''$ 的形状决定 $HZ''$（即纤维的平移向量）。若 $HZ''$ 的行落在纤维方向 $T\cap U$ 里，
+则 $G'=0$ 本身是可行点，铅笔退化成 $\lambda H-HZ''$，其 $d'$-子式都带因子…于是 gcd 有正次数。
+这提示：**$Z''$ 的像落在 $T\cap U$ 会导致整层坏**。反过来，若 $HZ''$ 把纤维推出 $T\cap U$，就可能可行。
+
+## 做法
+
+对 $Z''$ 做扫描（20 个秩一或秩二矩阵），图卡仍取 $T=\operatorname{span}\{e_1,e_2\}$、
+$U=\operatorname{row}\{e_1,(s,1+t,1,u)\}$（$a=1$、$U\supsetneq U_0$，即薄层），
+**并按 $U$ 重建 $H=(u_1;u_2;u_1+u_2)$**（$q=3$、秩 $2$，保证 $U=\operatorname{row}H$）。
+网格 $s\in\{0,1,2\}$、$t\in\{-1,0,1,2\}$、$u\in\{-1,0,1\}$，共 36 点/每个 $Z''$。
+每个相容点用定理 4 判可行性。脚本：`thin_scan_allbad.py`。
+
+## 进展（精确验证）
+
+```
+Z''                 compat  feas  BAD  verdict
+e1 e1^T                 36     0   36  ALL BAD
+e1 e2^T                 36    36    0  ALL FEASIBLE
+e1 e3^T                 12    12    0  ALL FEASIBLE
+e2 e1^T                 36     0   36  ALL BAD
+e2 e2^T                 36    27    9  mixed
+e2 e3^T                 18     9    9  mixed
+e2 e4^T                  9     0    9  ALL BAD
+e3 e1^T                 36     0   36  ALL BAD
+e3 e2^T                 36    36    0  ALL FEASIBLE
+e3 e3^T                 12     9    3  mixed
+e4 e1^T                 36     0   36  ALL BAD
+e4 e2^T                 36    24   12  mixed
+e4 e3^T                 12     0   12  ALL BAD
+e4 e4^T                 12     0   12  ALL BAD
+e1e3^T + e2e4^T          3     3    0  ALL FEASIBLE
+...
+```
+
+**7 个 $Z''$ 给出"整层坏"**（$e_1e_1^\top$、$e_2e_1^\top$、$e_2e_4^\top$、$e_3e_1^\top$、$e_4e_1^\top$、
+$e_4e_3^\top$、$e_4e_4^\top$），另有"整层可行"与"混合"两类。三种行为都出现。
+
+## 整层坏的机制（已证-纸面 + 精确验证）
+
+取 $Z''=e_1e_1^\top$（$vZ''=v_1e_1$）。此时 $HZ''$ 的每一行都是 $(H_i)_1e_1\in\mathbb Ce_1=T\cap U$，
+而 $T\cap U$ 正是纤维方向。于是**平移被方向吸收**：$G'=0$ 是纤维里的点（$T\cap U$ 中的平移不改变陪集），
+铅笔变成 $\lambda H-HZ''$。在 $s=1,t=1,u=0$ 处直接算出其非零 $2$-阶子式为
+
+$$2\lambda(\lambda-1),\ \lambda(\lambda-1),\ -2\lambda(\lambda-1),\ -\lambda(\lambda-1),$$
+
+$$\gcd=\lambda(\lambda-1),\qquad \deg_\lambda=2>0\ \Longrightarrow\ \text{坏}.$$
+
+一般地：若 $HZ''\subseteq (T\cap U)^q$，则 $G'=0$ 可行、铅笔 $\lambda H-HZ''$ 的 $d'$-子式都含因子…，
+从而 gcd 有正次数 ⟹ 该 $U$ 坏。这就是"整层坏"的结构性来源。
+
+## 最终结论
+
+- **薄层可以整层坏，也可以整层可行，也可以混合**——三种都出现了具体例子；
+- 因此 [801](801_thin_stratum_probe.md) 末尾"薄层不能用来做硬度归约"的推断**不成立**，
+  那一句已就地更正；硬度归约仍有空间，关键是要让"整层坏"由组合结构决定；
+- "整层坏"的充分机制：$HZ''\subseteq(T\cap U)^q$（平移被纤维方向吸收）。
+
+## 遗留与边界
+
+- 全部结果是对**有限网格**（36 点/每 $Z''$）的 [精确验证]，"整层"的断言只对网格；
+  要升级需对 $s,t,u$ 做符号处理（下一步）；
+- 图卡固定 $T=\operatorname{span}\{e_1,e_2\}$ 与 $H=(u_1;u_2;u_1+u_2)$ 这一族，未穷尽所有 $(H,Z'')$；
+- 没有给出复杂度结论。
+
+## 残留价值
+
+- 一个**可复用的判据级实验台**：给定 $(T,Z'',\text{图卡})$，能批量判"相容/可行/坏"，并已抓到三种极端的实例；
+- 一条结构性机制（$HZ''\subseteq(T\cap U)^q$ ⟹ 整层坏），这是后续把组合约束编码进 $Z''$ 的抓手。
+
+## 相关文件
+
+- 脚本：[thin_scan_allbad.py](../thin_scan_allbad.py)、[thin_perturb3.py](../thin_perturb3.py)（修正建模的版本）；
+- 前序：[801](801_thin_stratum_probe.md)；
+- Paper V：artifact 仓库（§VI(A) 的薄层问题）。

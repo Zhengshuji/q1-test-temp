@@ -402,3 +402,7 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   相容性 $\iff\gamma=0$ 是真约束、$d'+t-k=0<s=1$；在该 $U$ 上 $18$ 个 $2$-阶子式的 $\gcd=1$（对 $\lambda$ 次数 $0$）
   ⟹ 该薄层实例**可行**，与"薄层恒坏"的猜想相反。**可实现化已完成**：$n=8$ 的显式 $(A,C,L_0)$（`thin_realise.py`）复现同一结论 ⟹ **无条件反例**；
   两条可实现性约束：$t\le c-\mathrm{rank}(CN_2)$ 与 $t\le c/2$（故 $t=2,k=4$ 需 $n\ge8$）。
+- [802](attempts/802_thin_two_extremes.md)：**薄层的两种极端**（[精确验证]，36 点/每 $Z''$，20 个 $Z''$）——
+  一致的建模（$U=\operatorname{row}H$）下，薄层可以**整层坏**（$Z''=e_1e_1^\top$ 等 7 例）、**整层可行**（$Z''=e_1e_3^\top$ 等）
+  或**混合**（$Z''=e_2e_2^\top$ 等）；整层坏的机制是 $HZ''\subseteq(T\cap U)^q$（平移被纤维方向吸收，$\gcd$ 得 $\lambda(\lambda-1)$）。
+  由此 [801](attempts/801_thin_stratum_probe.md) 末尾"薄层不能做硬度归约"的推断**不成立**，已更正。

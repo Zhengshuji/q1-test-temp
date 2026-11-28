@@ -765,3 +765,4 @@ num	file	title	direction	subdirection	strategy
 758	758_chatgpt_centering_audit.md	ChatGPT 对 757 的裁决与中心化审计清单	q1_false	feasibility_geometry	summary
 759	759_audit_results.md	独立审计：733/747/739/753 通过与两处笔误更正	q1_false	feasibility_geometry	experiment
 801	801_thin_stratum_probe.md	薄层坐标化探针：Z''≠0 且真正薄的实例可行（条件性反例）	q1_false	feasibility_geometry	probe
+802	802_thin_two_extremes.md	薄层的两种极端：整层可行与整层坏（机制 HZ''⊆(T∩U)^q）	q1_false	feasibility_geometry	probe
