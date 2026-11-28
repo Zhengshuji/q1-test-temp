@@ -788,3 +788,4 @@ num	file	title	direction	subdirection	strategy
 781	781_chatgpt_audit_g2.md	ChatGPT 独立复核：G1 反例确认、G2 朴素形式否掉；零列机制在 a≥1 时不可实现	q1_false	feasibility_geometry	audit
 782	782_g2_refuted_observer_level.md	G2 在原问题层也被推翻：a=1、q>d' 但整条纤维不可行（gcd=λ+3）	q1_false	feasibility_geometry	experiment
 783	783_column_drop_criterion.md	列掉落判据（充分不必要）：k−d'+1 列同时被 HZ 吃掉 ⇒ 不可行；反例见列依赖型	q1_false	feasibility_geometry	prove
+784	784_uniformity_conjecture.md	均匀性观察：整族坏时 gcd 与纤维参数无关（215 例，0 个移动根）	q1_false	feasibility_geometry	experiment
