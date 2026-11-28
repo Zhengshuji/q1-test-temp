@@ -3,13 +3,19 @@
 > 2026-11-28。793 给内层 RP，788 说坏集薄、可行集开。两者合起来，在"相容自动"的 regime 里外层也是 RP。
 > 状态：**[已证-纸面]**（随机化算法 + 单边正确 + 完备性）+ 需注意的抽样前提。
 
-## Regime 与几何
+## Regime 与几何（经 ChatGPT 复核后修正）
 
-固定 $d'$，设 $d'+t\ge k+1$（$t=\dim T$）。对 $\mathrm{Gr}(d',k)$ 的**一般** $U$：$a=\dim(U\cap T)=d'+t-k\ \ge1$，且
+固定 $d'$，记 $u=\dim U_0$、$s=\dim(U_0\cap T)$。对**含 $U_0$** 的一般 $U$：
 
-$$\dim(U+T)=d'+t-a=k\ \Longrightarrow\ U+T=\mathbb C^k\ \Longrightarrow\ \text{相容 }UZ''\subseteq U+T\ \text{自动}.$$
+$$\dim(U\cap T)=s+\max\{0,\ d'+t-s-k\}\quad(\text{商掉 }U_0\text{ 后算 }(W\cap \bar T))，$$
 
-于是外层量词退化为"$\exists U\in\mathrm{Gr}(d',k),\ U\supseteq U_0$，使纤维不坏"。由 788：坏集闭且薄、可行集（在 $\mathrm{Gr}$ 里）**开**；非空则稠密。
+于是
+
+$$U+T=\mathbb C^k\iff d'+t-k\ \ge\ s .$$
+
+> **更正（复核指出）**：初版写的是"$d'+t\ge k+1$ ⟹ $a=d'+t-k\ge1$ 且 $U+T=\mathbb C^k$"，忽略了 $U\supseteq U_0$ 会抬高一般位置的交维数。正确条件是 $d'+t-k\ge s$（$s=0$ 时即 $d'+t\ge k$）。
+
+在该条件下，相容 $UZ''\subseteq U+T$ 对一般 $U$ 自动成立；由 788，坏集闭、可行集开、非空即稠密。
 
 ## 算法（RP）
 
@@ -22,16 +28,30 @@ $$\dim(U+T)=d'+t-a=k\ \Longrightarrow\ U+T=\mathbb C^k\ \Longrightarrow\ \text{�
 **正确性**：
 
 - **单边**：只有在拿到具体见证（$U$ 相容、$t$ 使 resultant 非零）时才输出 YES ⟹ 不会把 NO 判成 YES ✓；
-- **完备性**：若该 $d'$ 层可行（即 $\mathrm{Gr}\setminus\mathcal B\ne\varnothing$），由 788 它是开集、故稠密，随机 $U$ 落在其中的概率 $\ge1-\varepsilon$；落在其中时 793 的测试以高概率给出见证 ⟹ 接受 ✓。
+- **完备性（需要定量的避让界，复核指出初版缺这一环）**：在含 $U_0$ 的图卡里，坏集由"$D(t)$ 的全部 $t$-系数为零"定义，每个系数是 $U$ 的 Plücker 坐标的多项式、次数 $\le\deg_t D\le2d'^2$。于是有非零定义多项式 $h$、$\deg h\le2d'^2$；取网格 $|S|\ge4d'^2$ 时
+  $$\Pr[h=0]\le \frac{2d'^2}{|S|}\le\frac12 .$$
+  故"随机 $U$ 可行"的概率 $\ge1/2$，再由 793 的内层测试以 $\ge1/2$ 给见证 ⟹ 常数次重复后接受概率 $\ge1-\varepsilon$ ✓。
 
-故在该 regime 里，固定 $d'$ 的判定 $\in\mathrm{RP}$；对 $\mathrm{DEC}(q)$ 只需对每个 $d'\le\min(q,k)$ 且满足 $d'+t\ge k+1$ 的层各跑一次（有限多个）。
+故在该 regime 里，固定 $d'$ 的判定 $\in\mathrm{RP}$；对 $\mathrm{DEC}(q)$ 只需对每个 $d'\le\min(q,k)$ 且 $d'+t-k\ge s$ 的层各跑一次（有限多个）。
+
+## 一个容易搞错的逻辑点（复核指出）
+
+"坏集薄"不蕴含"该 regime 内恒为 YES"：**$q=d'$ 的层整层坏**（586：方阵铅笔必有根），所以该 regime 里确实存在 NO 实例。RP 不是把 P 说成更弱的形式，而是当前能给出的最强单边结论。
 
 ## 适用范围与缺口
 
-$$\boxed{d'+t\ge k+1:\ \mathrm{DEC}\ \text{的该层}\in\mathrm{RP};\qquad d'+t\le k:\ \text{仍开放}}$$
+$$\boxed{d'+t-k\ge s:\ \mathrm{DEC}\ \text{的该层}\in\mathrm{RP};\qquad d'+t-k<s:\ \text{仍开放}}$$
 
-- $d'+t\le k$ 时相容**不自动**：相容集是行列式型/Schubert 型子簇（$t=1$ 时甚至有限，见 774 定理 A），随机抽样会在它上面失败——需要枚举或符号方法；
-- 特别地，$t=1$（733/764 所在）不在 RP regime 里，这与 774 的"有限"结论一致（有限层用枚举更像 P 而不是 RP）。
+- $d'+t-k<s$ 时相容**不自动**：相容集是行列式型/Schubert 型子簇（$t=1$ 时甚至有限，见 774 定理 A），随机抽样会在它上面失败——需要枚举或符号方法；
+- $t=1$（733/764 所在）一般是 $d'+t-k<s$ 或接近边界，与 774 的"有限"结论一致。
+
+## 复核记录（ChatGPT，2026-11-28）
+
+它指出三处，均已落实到上面：
+
+1. **测度**："闭且薄"不足以给 RP 的概率下界；需要"图卡 + 非零定义多项式 + 次数界 + 网格"，即 Schwartz–Zippel 的定量形式（已补：$\deg h\le2d'^2$、$|S|\ge4d'^2$）。
+2. **$U\supseteq U_0$ 抬高一般位置**：正确条件是 $d'+t-k\ge s=\dim(U_0\cap T)$，不是 $d'+t\ge k+1$（已更正）。
+3. **逻辑**：若"薄"在受约束的参数空间里也成立，则该 regime 恒为 YES、应属 P；但 $q=d'$ 的层整层坏（586），故 NO 实例存在，RP 是有内容的（已补这一段）。
 
 ## 与 682、793 的关系
 
