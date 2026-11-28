@@ -164,3 +164,28 @@ $\rho(\lambda)=d'$ 自动成立（$H$ 行满秩时 $H(\lambda I-Z'')$ 的行空�
 - 802 里 7 个"整层坏"的例子用的都是 $\lambda_0=0$——它们的 $Z''=e_ie_j^\top$ 都是幂零的，
   $\operatorname{spec}=\{0\}$ ✓ 与猜想一致；
 - 802 的可形例子 $Z''=e_1e_3^\top$ 也是幂零的，$\lambda_0=0$ 处 $\rho=2=d'$ 不掉 ✓ 也一致。
+
+## 猜想的一半已证：谱外的 $\lambda_0$ 永不掉秩（本轮）
+
+> **引理.** 设 $H$ 行满秩（$\operatorname{rank}H=d'$，行空间 $U$），$Z''\in\mathbb C^{k\times k}$，
+> $\lambda_0\in\mathbb C$。若 $\lambda_0 I-Z''$ 可逆，则
+> $$\rho(\lambda_0)=\dim\operatorname{span}\bigl(T\cap U,\ \{\lambda_0H_i-H_iZ''\}\bigr)\;\ge\;d' .$$
+
+**证明.** $\{\lambda_0H_i-H_iZ''\}$ 是 $H(\lambda_0 I-Z'')$ 的行。令 $M=\lambda_0I-Z''$，$M$ 可逆，
+故右乘 $M$ 是 $\mathbb C^{k}$ 的自同构，于是
+$$\operatorname{row}(HM)=U\cdot M,\qquad \dim(U\cdot M)=\dim U=d' .$$
+把 $T\cap U$ 的行并进去只会让张成变大，不会变小，故 $\rho(\lambda_0)\ge d'$。$\square$
+
+> **定理（判据的谱形式）.** $$U\ \text{坏}\iff \exists\lambda_0\in\operatorname{spec}(Z''):\ \rho(\lambda_0)<d' .$$
+
+**证明.** "$\Leftarrow$"：这样的 $\lambda_0$ 处所有 $d'$-子式对一切 $G'$ 为零，故 $\lambda-\lambda_0\mid$ 每个子式，坏。
+"$\Rightarrow$"：802 的判据给出某个 $\lambda_0$ 使 $\rho(\lambda_0)<d'$；由引理，$\lambda_0$ 必在 $\operatorname{spec}(Z'')$ 里。$\square$
+
+**意义.** 薄层的坏/可行判定从"对所有 $\lambda$ 检验"退化成"**在 $Z''$ 的有限个特征值上各算一次秩**"。
+谱外的 $\lambda$ 完全不必看。这与上一轮的 384/384 数据一致（投影的谱是 $\{0,1\}$，两处都查）。
+
+**与数据的一致性**：$e_1e_3^\top$ 幂零（谱 $\{0\}$），$\rho(1)=3\ge2=d'$ ✓ 谱外不掉；
+$\rho(0)=2=d'$ 也不掉 ⟹ 可行 ✓，与 802 的判定一致。
+
+**边界**：本定理依赖 802 判据的两向（其中"坏 $\Rightarrow$ 存在掉秩的 $\lambda_0$"用了 Paper V 定理 13 的逆否，
+前提 $q>d'$）。定理本身是纯线性代数 + 该前提，没有新的未证假设。
