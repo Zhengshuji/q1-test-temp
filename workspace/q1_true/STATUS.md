@@ -14,7 +14,8 @@
 >
 > **2026-11-29 复盘（819/820/821）**：乘法门线关闭的原因升级为**四类**——无效门（598/601/602/613：门侧 $(5a)$ 不成立，
 > 见 820）、数据分离（520/528/530）、自由可满足（暂无有效例子）、秩 1 逃逸（605–611，其中 $W=0$ 的秩一逃逸已被
-> 821 的 L1-W0 否定，$W\ne0$ 的秩一逃逸由 822 给判据/实例（初步验证），823 推广到 rank $r$——rank floor 只挡 $r=1$）；框架见
+> 821 的 L1-W0 否定，$W\ne0$ 的秩一逃逸由 822 给判据/实例（初步验证），823 推广到 rank $r$——rank floor 只挡 $r=1$；
+> 824 给出秩夹逼 $\operatorname{rank}(L_0N)\le r\le\rho_{\rm cap}$，并证明 530 门外结构性不可行、门上秩钉为 2）。框架见
 > [821](multiplication_gate/attempts/821_reliability_framework_v0.md) 与 [822](multiplication_gate/attempts/822_rank1_realization.md)。
 
 ## 一句话

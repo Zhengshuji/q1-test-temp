@@ -63,7 +63,9 @@ $$\operatorname{rank}H\ \ge\ \operatorname{rank}(L_0N)=:\rho_0\quad\text{对一�
 **推论.** 若 $\rho_0\ge2$，则任何 $H$ 都不可能秩 1，L1-full 的秩一逃逸被**结构性阻断**。
 
 这解释了：
-- 530 免疫秩一逃逸：它的 $L_0$ 秩为 3（$\rho_0=3$）；
+- 530 的 $\rho_0=\operatorname{rank}(L_0N)$ 在门上为 2、门外为 3；且 [824](824_rank_ceiling_530.md) 给出
+  $\rho_{\rm cap}=\min_\lambda\operatorname{rank}(\lambda N-AN)=2$——门外直接不可行、门上秩被钉为 2
+  （不是"$\rho_0=3$ 免疫"）；
 - 598/601/613 脆弱：它们 $L_0=0$，$\rho_0=0$，允许秩一 $H$。
 
 **设计原则**：门构造应让 $L_0N$ 的秩 $\ge2$（rank floor），再用自由行编码变量；

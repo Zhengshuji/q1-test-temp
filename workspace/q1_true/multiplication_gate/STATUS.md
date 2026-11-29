@@ -142,7 +142,11 @@
   实例分类：530 数据分离，598/601/602/613 无效门。
 - [822](attempts/822_rank1_realization.md)：**L1-realization 的判据与一个实例**——$n=4,q=2,L_0=0,Z'=0$ 的显式实例
   （[初步验证]），$H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$、$a\notin\operatorname{span}\{u\}$；
-  并给出 **rank-floor 原则**：$\operatorname{rank}(L_0N)\ge2$ 阻断秩一逃逸（530 的 $\rho_0=3$ 即此）。
+  并给出 **rank-floor 原则**：$\operatorname{rank}(L_0N)\ge2$ 阻断秩一逃逸。
 - [823](attempts/823_rank_r_escape.md)：**rank-$r$ 逃逸引理**——$(5a)\iff H_A=A'V^{\mathsf T}$、$(5b)\iff\operatorname{rank}(\lambda U-A')=r\ \forall\lambda$；
   取 $A'=UC+W$（$\operatorname{col}W\cap\operatorname{col}U=0$）即得秩 $r$ 逃逸。
   故 rank floor 只挡 $r=1$，不挡 $r\ge2$ [已证-纸面]；实现约束开放。
+- [824](attempts/824_rank_ceiling_530.md)：**秩夹逼与 530 no-go**——$P(\lambda)=L(\lambda N-AN)$ 给出
+  $\operatorname{rank}(L_0N)\le r\le\rho_{\rm cap}=\min_\lambda\operatorname{rank}(\lambda N-AN)$；
+  530 的 $\rho_{\rm cap}=2$，门外结构性不可行、门上秩钉为 2；与 575 合并得自由行扩展 no-go。
+  更正 822 的 $\rho_0$（530 门上 2、门外 3）。
