@@ -1,4 +1,4 @@
-﻿# 05 · 开放问题
+# 05 · 开放问题
 
 > 只列**真的开放**的。已解决的见 [docs/02](02_theorems_proven.md)；已死的见 `proof/refuted/` 与 `workspace/q1_true/attempts/`。
 
@@ -420,4 +420,27 @@ $U=\operatorname{im}H\in\operatorname{Gr}(\omega,q)$：
 
 **开放**：变量 $q$；线性消去的显式秩判据；实/复与比特长细节。见
 [attempts/274](../workspace/q1_false/decision_algorithms/attempts/274_fixed_q_polynomial.md)。
+
+---
+
+## Q12 · 薄层 THIN-FEAS 与 $\mathcal C_a$ 的分量数（2026-11-29）
+
+**对象.** 固定 $Z'',T,U_0$；$U\le V=\mathbb C^k$，$d'=\dim U$，$a=\dim(U\cap T)$，薄层 $d'+t-k<a<d'$。
+相容：$UZ''\subseteq U+T$；$\mathcal C_a$ 为薄层里相容的 $U$，$\mathcal B_a$ 为坏的 $U$。
+**THIN-FEAS**：是否 $\mathcal C_a\subseteq\mathcal B_a$（即不存在既相容又可行的 $U$）。
+
+**已知.**
+- $\mathcal B_a$ 在固定 $a$ 层上**闭**（Paper V 推论 12 / [803](../workspace/q1_false/feasibility_geometry/attempts/803_thin_feas_problem.md)）；整条 $\mathrm{Gr}(d',k)$ 上不闭（804）。
+- [805](../workspace/q1_false/feasibility_geometry/attempts/805_thin_generic_point_gap.md)：$\mathcal C_a\subseteq\mathcal B_a$ $\iff$ 每个不可约分支的一般点坏；代价 = 分量分解。
+- [818](../workspace/q1_false/feasibility_geometry/attempts/818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a$ 不可约，只需一次一般点检验。
+- [806](../workspace/q1_false/feasibility_geometry/attempts/806_rho_criterion_not_necessary.md)/[811](../workspace/q1_false/feasibility_geometry/attempts/811_max_rank_min_form.md)：固定 $\lambda$ 的整纤维坏 $\iff$ $\operatorname{rank}(\pi_S P_0(\lambda))<d'-a$；最大秩 $=\min(q,a+r)$。
+- 815 的 $\binom{t}{a}$ 分量计数已撤回（纤维指标，不是分量）。
+
+**开放.**
+1. $Z''\ne0$ 时 $\mathcal C_a$ 的分量数是否有 $k,d',t$ 的多项式界？（有 $\Rightarrow$ 805 的判定给出 XP）
+2. $q=d'$ 的边界：Theorem 13 的"逐点坏 $\Rightarrow$ 一致坏"需 $q>d'$，该情形需单独处理。
+3. 位复杂度与一般点判定的去随机化。
+
+**验收**：一条分量界命题（纸面或 Lean），或一个指数分量反例 + 精确证书。
+
 
