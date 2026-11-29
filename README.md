@@ -99,15 +99,20 @@ HISTORY.md   项目脉络（怎么走到 q1；已撤回结论、论文叙述框�
 
 ## 4.5 复杂度类与底域（写论文前**必须**先钉住）
 
-> 2026-10-30 补（HANDOVER2 的 Q4/Q5，作者与接手者一致同意）。
+> 2026-10-30 补（HANDOVER2 的 Q4/Q5，作者与接手者一致同意）；**2026-11-29 更正 (a) 的包含关系**
+> （原写"$\exists\mathbb R$-hard 但不是 NP-hard"有误，见下）。
 
 **（a）目标类：NP-hard 还是 $\exists\mathbb R$-hard？**
 "层 $(\rho,c)$ 可行"是 $\exists(\mathcal U,\mathcal H,\tau)$ 的**半代数可行性**
 （$\mathcal U$ 在 Grassmannian 上、$\tau$ 在仿射空间上，条件为多项式等式/不等式），
-所以它**自然落在 $\exists\mathbb R$**。要得到 **NP-hard**，必须把连续量词显式消掉
-（Grädel–Vorobjov 型的坑；旧笔记 `archive/session_history/proof/01_初始审查.md` 已警告过两次）。
+所以它**自然落在 $\exists\mathbb R$**。
 
-$$\boxed{\ \text{两种结局都算 }q1\text{ 的答案：NP-hard；或 }\exists\mathbb R\text{-hard（"强 hard"但不是 NP-hard）}\ }$$
+**包含关系**：$\mathrm{NP}\subseteq\exists\mathbb R$，因此 **$\exists\mathbb R$-hard $\Rightarrow$ NP-hard**；
+两者**不是互斥结局**，$\exists\mathbb R$-hard 是更强的那一个（反之不成立）。
+要**直接**证 NP-hard 才需要消去连续量词（Grädel–Vorobjov 型的坑；
+旧笔记 `archive/session_history/proof/01_初始审查.md` 已警告过两次）；走 $\exists\mathbb R$-hard 则不必。
+
+$$\boxed{\ \text{两种结局都算 }q1\text{ 的答案：多项式算法；或 }\exists\mathbb R\text{-hard（自动蕴含 NP-hard）}\ }$$
 
 **（a'）已取得的上界（2026-10-31）**：$\mathrm{DEC}(q)\in\exists\mathbb R$ —— chart-free 编码，
 变量与方程 $O(n^3)$、次数 $\le n$、只有 $O(n)$ 个 $s$ 的分支，见 [proof/dec_q_existsR/](proof/dec_q_existsR/README.md)。
