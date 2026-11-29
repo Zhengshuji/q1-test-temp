@@ -53,6 +53,21 @@
 - 把 "primitive representative" 改为 "representative with denominator $D$; no primitivity is
   needed."
 
+## 2026-11-29 二次审读（与 ChatGPT 交互）：商的分母清除
+
+上面的审读漏了一步：$g\mid f_j$ 是在分式域 $F[\lambda]$ 中，清 $g$ 的分母得到 $G=Dg$，
+但商 $h_j=f_j/g$ 的分母没有清，不能直接把 $G\mid Df_j$ 合法地特化。
+
+**补丁**：对每个 minor $f_j$，取非零 $E_j\in\mathbb C[Y]$ 使 $E_jh_j\in\mathbb C[Y][\lambda]$；
+令 $E_0=\prod_j E_j\ne0$。则
+$$E_0D\,f_j=G\,H_j,\qquad H_j\in\mathbb C[Y][\lambda].$$
+在 $D(Y)E_0(Y)\ne0$ 的稠密开集上，$G(Y,\cdot)\mid f_j(Y,\cdot)$；又
+$\operatorname{lc}_\lambda G(Y,\cdot)=D(Y)\ne0$，故 $G(Y,\cdot)/D(Y)$ 是 monic 次数 $k$ 的
+公因子。后面的 $A$、$\varphi$、有限值论证不变；开集改为 $D E_0\ne0$。
+
+**与 ChatGPT 的往返**：它起初认为必须对 $G$ 取本原部分并用 Gauss 引理；我用上面的
+"清商的分母"论证追问后，它核对并**撤回**了该主张，确认无需本原性。论文已按此补段。
+
 ## 等级
 
 - 审读结论：**[审读]**，不是新定理；它确认 Theorem 13 的纸面证明在标准 AG 事实下可用，
