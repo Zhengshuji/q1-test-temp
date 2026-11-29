@@ -778,3 +778,4 @@ num	file	title	direction	subdirection	strategy
 812	812_a_dminus2_rank4.md	a=d'-2 的二阶子式是秩≤4 二次型：朴素 ∃R 归约被挡	q1_false	feasibility_geometry	proof
 813	813_rank1_embedding_failure.md	直接嵌入 rank-1 仿射子空间的反例：秩 2 家族无秩 1 矩阵但 pencil 坏	q1_false	feasibility_geometry	experiment
 814	814_a_dminus2_decision_plan.md	a=d'-2 判定：坏集是构造集（不必闭），路线缩到分量数+一般点	q1_false	feasibility_geometry	plan
+815	815_component_count_exponential.md	Z''=0 时 C_a 至少 C(t,a) 个分量：分量枚举路线在 a=d'-2 指数爆炸	q1_false	feasibility_geometry	proof
