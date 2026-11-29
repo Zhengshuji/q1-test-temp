@@ -358,7 +358,9 @@ $q1$ 的答案取决于它更靠近哪一端。
 
 ### 10.8 2026-11-29：相邻复杂度结果的"形状迁移"综述
 
-本轮按**问题形状**（$\exists$ 参数 + 开代数条件）重查相邻结果，结论写在
+本轮按**问题形状**（$\exists$ 参数 + 开代数条件）重查相邻结果，**总综述**见
+[literature/notes/LIT_REVIEW_2026-11-29_q1_complexity.md](../literature/notes/LIT_REVIEW_2026-11-29_q1_complexity.md)；
+专题"形状迁移"见
 [literature/notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md](../literature/notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md)：
 
 - **最近的形状**是 SOF/固定阶输出反馈一线：Löfberg（NP-hard，Betweenness）、Barkai–Shames（NP-hard，Subset Sum）、
