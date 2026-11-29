@@ -14,6 +14,12 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 
 记最优值 $q_{\min}$。**q1**：计算 $q_{\min}$ 是多项式可解还是 NP-hard？
 
+> **模型口径（2026-11-29 补）**：本定义要求 $\mathcal L$ **行满秩**（$q$ = 行数，且不允许冗余/零行）。
+> **Paper II 的“行槽模型”是另一个问题**：那里允许冗余/零行，补一行零不改变 $(5a)(5b)$，故
+> $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$ 平凡成立、可以二分；**在本定义（行满秩）下单调性未证**，
+> §0.1.2 的“逐个扫、不二分”只对本模型成立。引用 Paper II 的 $q_{\min}=r_0+t_{\min}$ 时必须写明是行槽模型，
+> 不能直接搬回本定义的 $q_{\min}$。
+
 > **不是每个实例都有解**（2026-10-30 补）：若 $\min_\lambda\dim\pi(\mathbb C^n(\lambda I-A))<\rho_{ci}$，
 > 则不存在任何 $\mathcal L$（[docs/02 F.2](02_theorems_proven.md)；实例见
 > [proof/rank_barrier/no_solution_certificate.py](../proof/rank_barrier/no_solution_certificate.py)）。
@@ -48,7 +54,8 @@ $$\begin{aligned}
 $$\mathrm{FIND}\ \ge\ \mathrm{OPT}\ \equiv\ \mathrm{DEC}.$$
 
 * $\mathrm{DEC}\Rightarrow\mathrm{OPT}$：**逐个扫**全部 $n-r+1$ 个候选 $q$（多项式多个），取最小可行者；
-  **不要**用二分——二分需要"可行性对 $q$ 单调"，而这一点**未证**（专家 2026-11-07 明确指出）；
+  **不要**用二分——二分需要"可行性对 $q$ 单调"，而这一点**未证**（专家 2026-11-07 明确指出；
+  行槽模型除外，见 §0.1 的模型口径注）；
 * $\mathrm{OPT}\Rightarrow\mathrm{DEC}$：比较 $q_{\min}\le q$；
 * $\mathrm{FIND}\Rightarrow\mathrm{OPT}$：见证带最小性；
 * **$\mathrm{OPT}\Rightarrow\mathrm{FIND}$ 不自动成立**——它要求判定算法**构造性**地返回层/图卡数据。

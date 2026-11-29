@@ -100,6 +100,8 @@ $\ell=\operatorname{rank}(AN)\le k$。这一支已是 **Paper II** 的内容（�
 
 **范围**：只对**行槽模型**（$q$ = $L$ 的行数，允许冗余/零行）成立；控制论文献的
 约化阶 $\operatorname{rank}[C;L]-\operatorname{rank}C$ 是另一个问题，本文未解决。
+**注意**：$q1$ 的主体定义（[docs/00 §0.1](docs/00_problem.md)）要求 $\mathcal L$ **行满秩**，
+与行槽模型不可混用——前者的 $q_{\min}$ 不能直接取 Paper II 的 $r_0+t_{\min}$（见 docs/00 的模型口径注）。
 
 **专家裁决链**：89（归约与结构界确认）→ 90（五处修正，含 $2^k\to2^\ell$）→ 92（三处客观错误 +
 FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
