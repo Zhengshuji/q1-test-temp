@@ -150,3 +150,5 @@
   $\operatorname{rank}(L_0N)\le r\le\rho_{\rm cap}=\min_\lambda\operatorname{rank}(\lambda N-AN)$；
   530 的 $\rho_{\rm cap}=2$，门外结构性不可行、门上秩钉为 2；与 575 合并得自由行扩展 no-go。
   更正 822 的 $\rho_0$（530 门上 2、门外 3）。
+- [825](attempts/825_rho_cap_screen.md)：**$\rho_{\rm cap}$ 粗筛**——598/601/613 的 $\rho_{\rm cap}$ 为 $1/2/2$，
+  均不排除门侧秩，故"门侧不可行"只能由 $(5a)$（820）解释，不是秩夹逼。
