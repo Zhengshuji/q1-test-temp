@@ -34,6 +34,23 @@
 **下一步（参数无关）**：先尝试证明"区域 4 的可行扩展集若含开集，则任意非平凡 $H$-门被绕过"；
 若这个也失败，转算法侧。
 
+### 几何判据（ChatGPT 建议，2026-11-29）
+
+令 $\mathcal X_{\rm feas}=\{(U,A',V):H=UV^{\mathsf T},H_A=A'V^{\mathsf T},\text{固定行匹配},\text{自由行}\in\operatorname{row}(M),\operatorname{rank}(\lambda U-A')=r\ \forall\lambda\}$，
+$\pi_H$ 投影到 $H$。则对多项式门 $g$：
+
+$$\boxed{\text{sound}(g)\iff \overline{\pi_H(\mathcal X_{\rm feas})}^{\rm Zar}\subseteq V(g).}$$
+
+**饱和情形（区域 3）的推论**：831 给可行 $H$ 的行都在 $S=\operatorname{row}(H_0)$ 中，且反向也对（任意 $RN\subseteq S$ 可行），故
+$$\pi_H(\mathcal X_{\rm feas})=\{H:\ \operatorname{rows}(H)\subseteq S\},$$
+是线性子空间。于是 sound 的 $g$ 必须在该子空间上恒零，即 $g$ 属于"$H$ 的行在 $S$ 内"这一线性条件的消去理想的根。
+而 $S$ 由固定数据 $H_0$ 决定，故**饱和情形的 sound 门不携带任何自由行变量信息**。
+
+**其余情形**：闭包要么是全空间（无 sound 门，$L_0=0$ 为极端），要么是点/低维集（无变量自由度）；
+区域 4 是唯一可能"既非全空间、又有足够变化"的窗口，但目前没有一般维数界。
+
+**下一步**：若不能给出 $\pi_H$ 闭包在区域 4 的一般维数界，则停止门线，转算法侧。
+
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
 - **缺乘法门**：复制整行会强制 $y_1=1$；单坐标复制无机制。
 - 最近判断（391–392）：钉住 ⟹ 线性；不钉住 ⟹ 逃逸；可行集是线性空间的 Zariski 开集。
