@@ -38,6 +38,9 @@ Mathlib 没有现成的簇/构造集维数理论，但可以用**代数相关性
 - `AlgebraicDependence.lean`：
   `exists_aeval_eq_zero_of_card_gt_trdeg`：若 $\#\iota>\operatorname{trdeg}_K L$，
   则存在非零 $p$ 使 $\operatorname{aeval} x\,p=0$。
+- `ChartParam.lean`：`pivotSolve` / `chartParam`——在域上给定 $w_l\ne0$，行方程
+  $\sum_r y_r w_r=c$ 可用自由坐标解出 $y_l=(c-\sum_{r\ne l}y_rw_r)/w_l$，
+  并证明解满足方程。
 
 这两个是 ChatGPT 建议先做的两个编译测试中的第一个；它确认了
 `IsTranscendenceBasis.mvPolynomial` + `algebraMap_comp` 在 pinned Mathlib 下可用，
