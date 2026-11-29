@@ -31,13 +31,13 @@ $$
 $$
 
 **与论文区间的等价**：$B\le C$（因 $B=\rho^{-1}(0)\le\rho^{-1}(W)$），故
-$\dim C-\dim B=\dim W$，$\dim A-\dim(A\cap B)=\dim W_0=s_0$。于是右端两个不等式分别等价于
+$\dim C-\dim B=\dim W$，$\dim A-\dim(A\cap B)=\dim W_0=s_0$，$\kappa=\dim B$。
+代入 $\dim C=\dim W+\kappa$、$\dim(A\cap B)=r_0-s_0$：
 
-$$
-q-\kappa\le\dim W,\qquad \dim W\le s_0+q-r_0 ,
-$$
+- 第一个不等式 $\dim(A\cap B)+\dim C\le q+\dim B$ 化为 $\dim W\le s_0+q-r_0$（**上界**）；
+- 第二个不等式 $q\le\dim C$ 化为 $q-\kappa\le\dim W$（**下界**）。
 
-即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) 的区间（$\kappa=\dim B$）。
+合起来即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) 的区间。
 
 ### 1.3 证明
 
@@ -76,8 +76,9 @@ $\square$
 
 `lake build MyProof` exit 0；`#print axioms` 仅 `propext`、`Classical.choice`、`Quot.sound`。
 
-**陈述保真**：Lean 版把 $\dim(A\cap B)+\dim C\le q+\dim B$ 作为左端（避免 $\mathbb N$ 截断减法），
-在 $B\le C$ 时与 $q-\kappa\le\dim W$ 等价。定理本身不涉及 $W$ 与 $\rho$：
+**陈述保真**：Lean 版把 $\dim(A\cap B)+\dim C\le q+\dim B$ 作为第一个不等式（避免 $\mathbb N$ 截断减法），
+在 $B\le C$ 时它等价于**上界** $\dim W\le s_0+q-r_0$；**下界** $q-\kappa\le\dim W$ 由第二项
+$q\le\dim C$ 给出。定理本身不涉及 $W$ 与 $\rho$：
 $C=\rho^{-1}(W)$ 的建模属于原始输入接口（[PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) §环境铅笔），
 不在本定理的覆盖范围内。
 
@@ -157,11 +158,28 @@ $$
 \boxed{\ K_d/(K_{d-1}+tK_{d-1})\ \cong\ \bigoplus_{a_r=d}K\cdot g_r\ \cong\ K^{m_d}.\ }
 $$
 
-**推论（"商代表只在等长块上产生可逆的常数混合"）.** 商空间的一组代表元就是
-$\{g_r:a_r=d\}$ 的类；在系数链 $(v_0,\dots,v_d)$ 的坐标下，取 $t^d$ 的系数给出线性映射
-$K_d\to T$，它在该商上的限制是到 $\operatorname{span}\{g_r:a_r=d\}$ 的同构。
-故：把有理代表元的系数按块排列，同指标块上的系数矩阵是可逆常数矩阵；指标 $<d$ 的项只落在
-$K_{d-1}+tK_{d-1}$ 里，不贡献商类。
+**注意：最高系数映射不能直接下降到该商.** 虽然 $\tau_d$ 杀掉 $K_{d-1}$，但对 $g\in K_{d-1}$ 有
+$\tau_d(tg)=\tau_{d-1}(g)$，一般非零。正确的自然同构是
+
+$$
+K_d/(K_{d-1}+tK_{d-1})\ \cong\ \operatorname{im}\tau_d/\operatorname{im}\tau_{d-1},
+$$
+
+由 $\varphi(f)=\tau_df \bmod \operatorname{im}\tau_{d-1}$ 给出：$K_{d-1}\subseteq\ker\varphi$；
+$tK_{d-1}\subseteq\ker\varphi$，因为 $\tau_d(tg)=\tau_{d-1}(g)$；反过来若
+$\tau_df=\tau_{d-1}(h)$（$h\in K_{d-1}$），则 $f-th$ 的最高系数为 $0$，故 $f-th\in K_{d-1}$，
+即 $f\in K_{d-1}+tK_{d-1}$。
+
+**推论（坐标恢复）.** 在标准块坐标下，
+$\operatorname{im}\tau_d=\operatorname{span}\{v_{r,a_r}:a_r\le d\}$（取 $g_r$ 乘以适当的
+$t^{d-a_r}$ 即得最高系数 $v_{r,a_r}$），故
+
+$$
+\operatorname{im}\tau_d/\operatorname{im}\tau_{d-1}\cong\operatorname{span}\{v_{r,a_r}:a_r=d\},
+$$
+
+与上面的直和计算一致。于是：把有理代表元的系数按块排列，**等长块**上的系数矩阵是可逆常数矩阵
+（在这些块上该同构就是恒等），短块项只进入分块三角变换的非对角部分。
 
 ### 2.5 与原始输入的对应
 
@@ -175,17 +193,25 @@ $$
 即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) §"用多项式核取得有理块坐标"的滑窗坐标。
 这一步只用 Kronecker 标准形的**存在性**；实际计算全部是有理线性代数。
 
-### 2.6 Lean 状态
+### 2.6 Lean 状态与下一步
 
-接口 2 **尚未 Lean 化**，原因是两处基础设施：
+接口 2 **尚未 Lean 化**。Kronecker 标准形的存在性继续按文献引用；值得形式化的是这次实际出错的那一步。
 
-1. $T[t]$（系数在向量空间里的多项式）与 $K_d$ 的模结构：Mathlib 有 `PolynomialModule`，
-   但与本项目"逐点求值的铅笔"接口尚未接通；
-2. Kronecker 标准形（引理 3 的黑箱）在 Mathlib 中没有现成陈述。
+**目标（验收门槛）**：用有限系数序列（`Fin (d+1) → T`）建模，证明
 
-可以独立形式化的是引理 1–2（纯系数比较 + 秩-零化度，用 `Fin (d+1) → T` 与 `Fin.snoc`）；
-引理 3 依赖标准形，建议留作纸面接口。当前 §2 的证明按项目标准标为 **[已证-纸面]**，
-不是 `[Lean]`。
+$$
+K_{d+1}/(K_d+tK_d)\ \cong\ \operatorname{im}\tau_{d+1}/\operatorname{im}\tau_d
+$$
+
+（$d=0$ 单独处理，避免 $\mathbb N$ 截断）。所需引理都是有限维线性代数：
+两个嵌入（末尾补零 $K_d\to K_{d+1}$、开头补零 $tK_d\to K_{d+1}$）、
+$\ker\tau_{d+1}=\operatorname{im}(\text{末尾补零})$、$\tau_{d+1}(tg)=\tau_d(g)$；
+然后用线性映射第一同构定理。这样不需要 `PolynomialModule`，也不需要标准形。
+
+**可选的第二步（条件性定理）**：把标准块分解作为显式输入，证明截断商的一组基代表在等长块上给出
+可逆的常数对角块、短块项只进入三角非对角部分。这条验证的是"给定标准块分解后坐标恢复算法为何正确"。
+
+当前 §2 的证明按项目标准标为 **[已证-纸面]**（2026-11-30 更正了截断商的表述），不是 `[Lean]`。
 
 ---
 

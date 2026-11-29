@@ -28,6 +28,8 @@
 
 两项接口的形式化状态见 [PINNED_FORMAL.md](PINNED_FORMAL.md)：**行满秩提升的双边维数条件已在 Lean 完成**
 （`MyProof.PinnedLift` 的 `pinned_lift_iff`，`lake build MyProof` exit 0，公理仅三条标准公理）；
-**多项式核截断商与系数链的对应**已给出完整纸面证明（同文 §2，[已证-纸面]），
-Lean 化受限于 Kronecker 标准形与 $T[t]$ 基础设施。
+**多项式核截断商与系数链的对应**给出完整纸面证明（同文 §2，[已证-纸面]），
+2026-11-30 更正了其中"最高系数映射下降到截断商"的错误表述——正确的自然同构是
+$K_d/(K_{d-1}+tK_{d-1})\cong\operatorname{im}\tau_d/\operatorname{im}\tau_{d-1}$。
+Lean 化目标定为该商同构本身（有限系数序列建模，不依赖 Kronecker 标准形）。
 分裂定理、选列的余维充分性和整体位复杂度仍各自需要独立复核。项目全局复杂度结论未变。

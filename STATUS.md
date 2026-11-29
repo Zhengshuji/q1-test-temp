@@ -8,7 +8,9 @@
 >
 > **2026-11-30**：PINNED DEC 的两个形式化接口——接口 1（行满秩提升的双边维数区间）已在 Lean 完成
 > （`MyProof.PinnedLift` 的 `pinned_lift_iff`，`lake build MyProof` exit 0，公理仅三条标准公理）；
-> 接口 2（多项式核截断商与系数链）给出完整纸面证明（[已证-纸面]），Lean 化受限于 Kronecker 标准形。
+> 接口 2（多项式核截断商与系数链）给出完整纸面证明（[已证-纸面]），
+> 2026-11-30 更正了截断商表述（正确同构 $K_d/(K_{d-1}+tK_{d-1})\cong\operatorname{im}\tau_d/\operatorname{im}\tau_{d-1}$）；
+> Lean 目标定为该商同构本身（有限系数序列，不依赖 Kronecker 标准形）。
 > 见 [workspace/kronecker/PINNED_FORMAL.md](workspace/kronecker/PINNED_FORMAL.md)。
 >
 > **2026-11-29 最新（811–816，含一处更正）**：$a=d'-2$ 的"两条路线都判死"是**过度结论**，已收回。
