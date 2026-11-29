@@ -172,3 +172,5 @@
 - [832](attempts/832_quotient_extension.md)：**商空间扩展定理**——$Q=\mathbb C^{1\times k}/S$，$X=\pi(RN)$、$Y=\pi(RAN)$；
   完整可行 $\iff\operatorname{row}X=\operatorname{row}Y$ 且 $\operatorname{rank}(\lambda X-Y)=t\ \forall\lambda$（(Q)）。
   推论：一条自由行不可能非冗余；$m\ge t+1$。830 的 $Y=0$ 重证 831。
+- [833](attempts/833_minimal_extension_criterion.md)：**$m=2,t=1$ 的精确判据**——需同一方向 $v$ 上的两对系数
+  $(\alpha_i,\beta_i)$ 使 $2\times2$ 行列式非零；充分条件 $(v,0),(0,v)\in\mathcal E$。设计目标：该相交 $\iff z=xy$。
