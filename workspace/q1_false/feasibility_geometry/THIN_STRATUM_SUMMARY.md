@@ -34,7 +34,8 @@
 | **全局闭性：否**（反例） | 坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**：$a=1$ 层整层坏，极限点 $U=T$（$a=2$）可行（显式 $G'$，gcd 次数 $0$） | 804；`thin_boundary_limit.py` |
 | **$C_a$ 可约，分支数无常数界** | $T=0,a=0,Z''=\operatorname{diag}(1,\dots,k)$ 时 $C_a$ 恰是 $\binom{k}{d'}$ 个坐标子空间，薄层条件成立 | 805；线性代数内核 Lean：`DiagonalComponents.lean` |
 | **商空间最大秩判据（[已证-纸面] + [Lean]）** | $\max_{G\in G_0+S^q}\operatorname{rank}P_G(\lambda)=a+\operatorname{rank}(\pi_S P_0(\lambda))$，故固定 $\lambda$ 整纤维坏 $\iff\operatorname{rank}(\pi_S P_0(\lambda))<d'-a$；只用线性代数 | 806；Lean：`QuotientRank.lean`（抽象形式，矩阵实例化待做） |
-| **余维 1（$a=d'-1$）线性化** | 条件于 Theorem 13：$U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$；故硬度只能来自 $a\le d'-2$ | 808 |
+| **余维 1（$a=d'-1$）线性化** | 条件于 Theorem 13：$U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$（**固定 $U$**；"硬度只能来自 $a\le d'-2$"是过强表述，见 808 顶部注） | 808 |
+| **$Z''=0$ 时 $\mathcal C_a$ 不可约** | $\{\dim(U\cap T)\ge a\}$ 是入射簇的像、闭且不可约，$\dim=a$ 是其非空开子集；故该情形"分量 + 一般点"只需一次检验 | 818 |
 
 其中 $\rho(\lambda)=\dim\operatorname{span}\bigl(S,\{\lambda H_i-H_iZ''\}\bigr)$，$S=T\cap U$。
 

@@ -780,4 +780,5 @@ num	file	title	direction	subdirection	strategy
 814	814_a_dminus2_decision_plan.md	a=d'-2 判定计划（撤回「B_a 非闭」：固定层上 B_a 闭）	q1_false	feasibility_geometry	plan
 815	815_component_count_exponential.md	撤回：Z''=0 时 C_a 不可约，binom(t,a) 是纤维指标非分量	q1_false	feasibility_geometry	proof
 816	816_constructible_not_generic.md	撤回（依赖 814 的非闭前提）：805 的一般点判据仍成立	q1_false	feasibility_geometry	proof
+818	818_Z0_irreducible.md	Z''=0 时 C_a 不可约（815 的更正；分量路线只需一次检验）	q1_false	feasibility_geometry	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
