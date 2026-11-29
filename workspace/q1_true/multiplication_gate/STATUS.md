@@ -166,3 +166,6 @@
   $s_0=2/3$、$\rho_{\rm cap}=2$，故门外不可行、门上 $\operatorname{rank}P(\lambda)=2\ \forall\lambda$，
   q1 可行 $\iff z=xy$（无坏参数）。另收两条引理：图型 $\Gamma_V$ no-go、秩一泄漏可观测性判据。
   **仍未解决变量编码**（无自由行）。
+- [831](attempts/831_saturated_extension_rigidity.md)：**饱和门扩展刚性**——门上若 $\operatorname{rank}P_0(\lambda)=\operatorname{rank}H_0=\rho$
+  且 $\operatorname{row}(AN)\subseteq\operatorname{row}(H_0)$，则任何自由行扩展都只能冗余或不可行；
+  830 满足此条件，故**不能加自由行变成变量编码器**。变量编码的必要条件：$\operatorname{row}(AN)\not\subseteq\operatorname{row}(H_0)$。

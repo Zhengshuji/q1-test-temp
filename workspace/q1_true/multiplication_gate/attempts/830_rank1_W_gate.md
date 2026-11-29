@@ -29,6 +29,8 @@ $K_0=\ker[C;CA]=\operatorname{span}\{e_1,e_2,e_3\}=\operatorname{im}N$ ✓（$[C
 $$H_0=L_0N=\begin{bmatrix}z&x&0\\ y&1&0\\ 0&0&1\end{bmatrix},\qquad
 H_{A,0}=L_0AN=\begin{bmatrix}y&1&1\\0&0&0\\0&0&1\end{bmatrix}.$$
 
+记 $h_2=(y,1,0)$、$h_3=(0,0,1)$（$H_0$ 的第二、三行）。
+
 $Z'=\operatorname{diag}(0,0,1)$，$AN-NZ'=e_4\,(y,1,1)$，故 $\operatorname{rank}W=1$（且 $w=(y,1,1)\ne0$ 恒成立）。
 
 ## 定理（[已证-纸面]）
