@@ -195,18 +195,26 @@ $$
 
 ### 2.6 Lean 状态与下一步
 
-接口 2 **尚未 Lean 化**。Kronecker 标准形的存在性继续按文献引用；值得形式化的是这次实际出错的那一步。
+接口 2 **尚未完成 Lean 化**。Kronecker 标准形的存在性继续按文献引用；值得形式化的是这次实际出错的那一步。
 
 **目标（验收门槛）**：用有限系数序列（`Fin (d+1) → T`）建模，证明
 
 $$
-K_{d+1}/(K_d+tK_d)\ \cong\ \operatorname{im}\tau_{d+1}/\operatorname{im}\tau_d
+K_{d+1}/(K_d+tK_d)\ \cong\ \operatorname{im}\tau_{d+1}/\operatorname{im}\tau_d,
 $$
 
-（$d=0$ 单独处理，避免 $\mathbb N$ 截断）。所需引理都是有限维线性代数：
-两个嵌入（末尾补零 $K_d\to K_{d+1}$、开头补零 $tK_d\to K_{d+1}$）、
-$\ker\tau_{d+1}=\operatorname{im}(\text{末尾补零})$、$\tau_{d+1}(tg)=\tau_d(g)$；
-然后用线性映射第一同构定理。这样不需要 `PolynomialModule`，也不需要标准形。
+接口规格为 $[f]\mapsto[\tau_{d+1}(f)]$。不需要 `PolynomialModule`，也不需要标准形。
+
+**已完成的链层（2026-11-30，WSL `MyProof/PinnedChains.lean`，单文件编译 exit 0）**：
+
+- `chainK H G d`：有限系数链空间（`Fin (d+1) → T`）与三条方程；
+- `snocLM`（末尾补零）、`consLM`（开头补零）两个线性嵌入；
+- `top H G d`（最高系数）、`top_snoc`、`top_cons`（$\tau_{d+1}(tg)=\tau_d(g)$）；
+- `eq_snoc_of_top_eq_zero`：$\ker\tau_{d+1}=\operatorname{im}(\text{末尾补零})$。
+
+**尚未完成**：截断商同构本身。自然映射 $\varphi$ 与分母 $D=K_d+tK_d$ 已定义，
+剩余是元素追逐 $\ker\varphi=D$（即"$\tau_{d+1}f\in\operatorname{im}\tau_d\Rightarrow f\in K_d+tK_d$"）
+与 $\operatorname{range}\varphi=\top$ 的收尾；文件尚未接入构建图。
 
 **可选的第二步（条件性定理）**：把标准块分解作为显式输入，证明截断商的一组基代表在等长块上给出
 可逆的常数对角块、短块项只进入三角非对角部分。这条验证的是"给定标准块分解后坐标恢复算法为何正确"。
