@@ -1,6 +1,9 @@
 # 项目现状（一页纸）
 
 > **更新**：2026-11-29。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
+> **权威顺序**：本文件 = 现状；[README](README.md) = 问题与地图；[CLAUDE](CLAUDE.md) = 规范；
+> [ATTEMPTS.md](ATTEMPTS.md) + [ATTEMPTS_INDEX](workspace/ATTEMPTS_INDEX.tsv) = 历史索引；
+> [workspace/ROADMAP.md](workspace/ROADMAP.md) = 历史（2026-11-08），不作现状依据。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 >
 > **2026-11-29 最新（811–816，含一处更正）**：$a=d'-2$ 的"两条路线都判死"是**过度结论**，已收回。
@@ -189,12 +192,14 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 > **内层已闭合**：固定 $U$ 的可行性 $\iff$ $\gcd$（全部 $d'$-子式，在 $\mathbb C(t)[\lambda]$ 上）次数为 $0$——[773](archive/paperV_attempts_20261128/773_generic_gcd_dichotomy.md)，[已证-纸面]。
 > 因此"薄可行"不存在，682 的随机化路线作废；**唯一剩下的是外层 $\exists U$（Grassmann）与位复杂度**。
 
-> **2026-11-29 执行计划（取代上面 1–4）**：
-> 1. **先做 Theorem 13 的代数独立性内核**（Paper V 线；807 已审读、808 已给余维 1 线性化）。
-> 2. 若转算法：只找**不枚举分量**的整体判据（805 末尾的"临界谱分支"路线）；
->    不再用"分量枚举 + 一般点"（815/816 已否定）。
-> 3. 若转硬度：只在"秩 $\le4$ 二次型 + 合取 + $\exists\lambda$"里找 $\exists\mathbb R$-hard 子问题（812 的残留口）；
->    不再直接嵌入 rank-1 仿射子空间（813 反例）。
+> **2026-11-29 起两周计划（取代上面 1–4）**：
+> 1. **核心数学：推广 818**——研究 $Z''\ne0$ 时相容切片 $\mathcal C_a$ 的分量数
+>    （目标：$k,d',t$ 的多项式界，或一个反例）。验收：一条命题（界）或反例 + 精确证书；不新开分支。
+> 2. **形式化：Theorem 13**——沿 [817](workspace/q1_false/feasibility_geometry/attempts/817_theorem13_formalization_plan.md)
+>    的 trdeg + 代数相关性路线，把核心引理推进到可入 build graph。验收：`lake build` 0 error + `#print axioms` 干净，
+>    或写清卡在哪一步。
+> 3. **知识整理**：RESULTS / STATUS / ATTEMPTS_INDEX 三者对齐。验收：四道门 0 issue、索引与文件一一对应。
+> 原则：**一个核心问题 + 一个形式化任务 + 一次整理**；不以新增 attempts 数量计进度。
 
 ---
 

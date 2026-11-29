@@ -10,9 +10,9 @@
 | 固定 $q$ 的 XP | $\mathrm{DEC}(q)\in\mathrm P$，$\mathcal L^{O(q^2)}$ | **Paper I**, Theorem 1 |
 | 固定 $\ell$ 的 FPT | $\exp(O(\ell^2\log(\ell+2)))\operatorname{poly}(\mathcal L)$，与 $r$ 无关；$r=0$ 多项式 | **Paper I**, Theorem 2 + Proposition 4 |
 | $\exists\mathbb R$ 上界 | chart-free 编码，$O(n^3)$ 变量/方程 | **Paper I**, Theorem 5 |
-| 最小阶 | $q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | **Paper II**, Proposition 1 |
+| 最小阶（行槽模型） | $q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$；**不是**行满秩模型的 $q_{\min}$（见 docs/00 模型口径注） | **Paper II**, Proposition 1 |
 | 谱下界 | $\operatorname{rank}[U_0;V_0]\le\omega\le s_0+t-1$ | **Paper II**, Proposition 2 |
-| 单调/饱和 | $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$；饱和到 $\dim(T/W_0)$ | **Paper II**, Claim 5 |
+| 单调/饱和（行槽模型） | $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$；饱和到 $\dim(T/W_0)$；行满秩模型下单调性**未证** | **Paper II**, Claim 5 |
 
 ## 本地独立结果
 
