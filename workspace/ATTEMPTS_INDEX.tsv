@@ -782,4 +782,5 @@ num	file	title	direction	subdirection	strategy
 816	816_constructible_not_generic.md	撤回（依赖 814 的非闭前提）：805 的一般点判据仍成立	q1_false	feasibility_geometry	proof
 818	818_Z0_irreducible.md	Z''=0 时 C_a 不可约（815 的更正；分量路线只需一次检验）	q1_false	feasibility_geometry	proof
 819	819_diagnosis_and_next.md	乘法门线复盘：三种形态（数据分离/自由可满足/逃逸）、sound 清单与 A/B/C 路线	q1_true	multiplication_gate	audit
+820	820_5a_gap_right_pencil.md	右铅笔门的 (5a) 缺口：598/601/613 门侧不成立，602 失效（证书 verify_5a_right_pencil.py）	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan

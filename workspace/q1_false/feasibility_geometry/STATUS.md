@@ -142,7 +142,8 @@
   需 $Z'$ 带非零特征值才能产生掉秩条件。
 - [598](attempts/598_right_pencil_product_gate.md)：**右铅笔乘积等式门**——$H=[[r_1,z,0],[1,r_2,0],[0,0,0]]$、
   $Z'=\operatorname{diag}(0,1,0)$、$H_A=HZ'$，**可行 $\iff r_1r_2=z$**（q1 可实现：$n=5,C=e_5^T,A$ 在前 3 坐标取 $Z'$、$Ae_4=e_5$）；
-  Lean `det2_P`、sympy 四点验证。**注意**：$(0,0,0)$ 是退化点（$\omega=1$ 但 $\lambda=0$ 秩 0），须排除。
+  Lean `det2_P`、sympy 四点验证。**2026-11-29 更正（820）**：门侧 $(5a)$ **不成立**
+  （$\operatorname{rank}[LA;L;CA;C]>\operatorname{rank}[L;CA;C]$），故 q1 不可行；"可行 $\iff r_1r_2=z$" 只对 $(5b)$ 成立。
 - [599](attempts/599_right_pencil_conjunction_linear_gate.md)：右铅笔合取（链验证通过）+ **线性门的两种尝试失败**；
   猜想：右铅笔下线性等式门不可能（$H$ 可逆 ⇒ $(5b)$ 自动）。
 - [600](attempts/600_diagonal_linear_gate_impossible.md)：对角 $H$ 的线性门不可能（$H$ 可逆 ⇒ 自动；$Z'$ 特征向量与 $W$ 的关系与 $\ell$ 无关）；
