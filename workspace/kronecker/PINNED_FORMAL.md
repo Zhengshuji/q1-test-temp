@@ -1,0 +1,195 @@
+# PINNED DEC：两个接口的形式化状态
+
+> 2026-11-30。对象是 [PINNED_DEC_AUDIT.md](PINNED_DEC_AUDIT.md) 末尾点名的两个接口：
+> (1) 行满秩提升的双边维数条件；(2) 多项式核截断商与系数链的对应。
+>
+> **状态**：接口 1 已在 Lean 中完成（`MyProof.PinnedLift`，标准公理）；
+> 接口 2 给出完整纸面证明（§2），Lean 化尚未做（原因见 §2.6）。
+
+---
+
+## 1. 接口 1：双边维数区间（Lean 完成）
+
+### 1.1 建模
+
+设 $V$ 是域 $K$ 上的有限维空间，$\rho:V\to T$ 是满射，$B=\ker\rho$，$A\le V$ 是给定的行空间
+（应用中 $A=\operatorname{row}L_0$），$W\le T$ 是压缩后的目标子空间，$C=\rho^{-1}(W)$。
+一个行空间 $X$（$X$ 的维数就是独立原始行数 $q$）实现该压缩，当且仅当
+
+$$
+A\le X\le C,\qquad X+B=C .
+$$
+
+（$X+B=C$ 就是说 $X$ 在 $C/B\cong W$ 下的像是整个 $W$；$X\le C$ 保证像落在 $W$ 内。）
+
+### 1.2 定理
+
+$$
+\exists X:\ A\le X\le C,\ X+B=C,\ \dim X=q
+\iff
+\dim(A\cap B)+\dim C\le q+\dim B\ \wedge\ q\le\dim C .
+$$
+
+**与论文区间的等价**：$B\le C$（因 $B=\rho^{-1}(0)\le\rho^{-1}(W)$），故
+$\dim C-\dim B=\dim W$，$\dim A-\dim(A\cap B)=\dim W_0=s_0$。于是右端两个不等式分别等价于
+
+$$
+q-\kappa\le\dim W,\qquad \dim W\le s_0+q-r_0 ,
+$$
+
+即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) 的区间（$\kappa=\dim B$）。
+
+### 1.3 证明
+
+**必要性.** 设 $X$ 如所设。由 $X+B=C$ 与维数公式
+$\dim(X+B)+\dim(X\cap B)=\dim X+\dim B$ 得 $\dim(X\cap B)=q-\dim W$。
+又 $A\le X$ 给 $A\cap B\le X\cap B$，故 $\dim(A\cap B)\le q-\dim W$，即
+$\dim(A\cap B)+\dim C\le q+\dim B$。另一侧 $q=\dim X\le\dim C$ 由 $X\le C$ 直接得到。
+
+**充分性.** 设两个不等式成立。
+
+1. 取 $E_0$ 使 $(A\cap B)\oplus E_0=V$（存在性：任何子空间都有补空间），令
+   $A'=A\cap E_0$。则 $A=(A\cap B)\oplus A'$（模律），且 $A'\cap B=0$。
+2. 取 $F$ 使 $(B+A')\oplus F=V$，令 $D_0=A'+F$。则 $B\oplus D_0=V$ 且 $A'\le D_0$。
+   （$B\cap D_0=0$ 的验证：若 $b=a'+f$，则 $f=b-a'\in(B+A')\cap F=0$，于是 $b=a'\in A'\cap B=0$。）
+3. 令 $D=C\cap D_0$。模律给 $B+D=C$；又 $B\cap D\le B\cap D_0=0$，故 $B\oplus D=C$。
+   于是 $\dim D=\dim C-\dim B=\dim W$，且 $A'\le D$。
+4. 取 $Z$ 使 $A\cap B\le Z\le B$、$\dim Z=q-\dim W$。存在性由两个不等式保证
+   （这是"中间维数"引理：区间 $[\dim(A\cap B),\dim B]$ 中每个整数都可由某个中间子空间实现）。
+5. 令 $X=Z+D$。则：
+   - $X\le C$：$Z\le B\le C$，$D\le C$；
+   - $X+B=Z+D+B=D+B=C$；
+   - $A=(A\cap B)+A'\le Z+D=X$；
+   - $\dim X=\dim Z+\dim D=(q-\dim W)+\dim W=q$（$Z\le B$ 与 $D\cap B=0$ 给出 $Z\cap D=0$）。
+
+$\square$
+
+### 1.4 Lean
+
+模块 `MyProof.PinnedLift`（`namespace PinnedLift`），已接入聚合图：
+
+| 声明 | 内容 |
+|---|---|
+| `pinned_lift_iff` | 上述定理（无减法的和形式） |
+| `exists_between` | 中间维数引理 |
+| `finrank_sup_of_inf_bot` | 不交子空间之和的维数可加 |
+
+`lake build MyProof` exit 0；`#print axioms` 仅 `propext`、`Classical.choice`、`Quot.sound`。
+
+**陈述保真**：Lean 版把 $\dim(A\cap B)+\dim C\le q+\dim B$ 作为左端（避免 $\mathbb N$ 截断减法），
+在 $B\le C$ 时与 $q-\kappa\le\dim W$ 等价。定理本身不涉及 $W$ 与 $\rho$：
+$C=\rho^{-1}(W)$ 的建模属于原始输入接口（[PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) §环境铅笔），
+不在本定理的覆盖范围内。
+
+---
+
+## 2. 接口 2：多项式核截断与系数链（纸面完成）
+
+### 2.1 设定
+
+设 $T,Y$ 是 $K$ 上的有限维空间，$H,G:T\to Y$ 线性，$P(t)=tH-G\in\operatorname{Hom}_K(T,Y)[t]$。
+对 $d\ge0$ 令
+
+$$
+K_d=\{f\in T[t]:\ \deg f\le d,\ P(t)f(t)=0\},\qquad K_{-1}=0 .
+$$
+
+记 $T[t]_{\le d}$ 为次数 $\le d$ 的向量多项式空间。
+
+### 2.2 引理 1（系数链）
+
+写 $f=\sum_{i=0}^d v_i t^i$（$v_i\in T$）。则
+
+$$
+P(t)f(t)=\sum_{j=0}^{d+1}c_jt^j,\qquad
+c_0=-Gv_0,\quad c_j=Hv_{j-1}-Gv_j\ (1\le j\le d),\quad c_{d+1}=Hv_d .
+$$
+
+因此
+
+$$
+f\in K_d\iff Gv_0=0,\quad Gv_j=Hv_{j-1}\ (1\le j\le d),\quad Hv_d=0 .
+$$
+
+*证明*：$tH\cdot\sum v_it^i=\sum Hv_i t^{i+1}$，$G\cdot\sum v_it^i=\sum Gv_it^i$，逐项相减并按 $t$ 的幂合并。$\square$
+
+### 2.3 引理 2（截断正合）
+
+自然的包含 $K_{d-1}\subseteq K_d$（次数 $\le d-1$）与"最高系数"映射
+$\tau_d:K_d\to T,\ f\mapsto v_d$ 是线性的，且 $\ker\tau_d=K_{d-1}$。于是
+
+$$
+0\longrightarrow K_{d-1}\longrightarrow K_d\xrightarrow{\ \tau_d\ }\operatorname{im}\tau_d\longrightarrow0
+$$
+
+正合，从而 $\dim K_d=\dim K_{d-1}+\dim\operatorname{im}\tau_d$。
+
+*证明*：$\tau_d$ 线性显然；$\tau_d f=0$ 即 $v_d=0$，此时 $f$ 的次数 $\le d-1$ 且仍满足 2.2 的方程，
+即 $f\in K_{d-1}$；反之显然。维数公式由秩-零化度。$\square$
+
+### 2.4 引理 3（标准块分解与商）
+
+**标准形假设**（Kronecker 标准形，存在性作为黑箱引用；本项目的铅笔只有列最小指标块）：
+$T=\bigoplus_r T_r$，$Y=\bigoplus_r Y_r$，每个块 $I_{a_r}$ 有一个核生成元
+$g_r\in K_{a_r}$（$\deg g_r=a_r$，$Pg_r=0$），其系数链 $g_r=\sum_{i=0}^{a_r}v_{r,i}t^i$ 满足 2.2 的方程，
+且各 $g_r$ 的源坐标互相独立（不同块不共享坐标）。此时
+
+$$
+K_d=\bigoplus_{a_r\le d} g_r\cdot K[t]_{\le d-a_r}.
+$$
+
+*证明*：在标准形中，$P$ 限制到每个块是移位的伴随；每个块的多项式核恰是 $g_r\cdot K[t]$，
+次数约束给出 $\le d-a_r$。块之间无最高次消去（源坐标独立），故直和。$\square$
+
+于是，记 $m_d=\#\{r:a_r=d\}$，
+
+$$
+K_{d-1}+tK_{d-1}
+=\bigoplus_{a_r\le d} g_r\cdot\bigl(K[t]_{\le d-1-a_r}+tK[t]_{\le d-1-a_r}\bigr)
+=\bigoplus_{a_r<d} g_r\cdot K[t]_{\le d-a_r},
+$$
+
+这里用了：$a_r<d$ 时 $K[t]_{\le d-1-a_r}+tK[t]_{\le d-1-a_r}=K[t]_{\le d-a_r}$
+（任一次数 $\le d-a_r$ 的多项式写成常数项加 $t\cdot$ 低一次多项式）；
+$a_r=d$ 时两项都是 $0$。因此
+
+$$
+\boxed{\ K_d/(K_{d-1}+tK_{d-1})\ \cong\ \bigoplus_{a_r=d}K\cdot g_r\ \cong\ K^{m_d}.\ }
+$$
+
+**推论（"商代表只在等长块上产生可逆的常数混合"）.** 商空间的一组代表元就是
+$\{g_r:a_r=d\}$ 的类；在系数链 $(v_0,\dots,v_d)$ 的坐标下，取 $t^d$ 的系数给出线性映射
+$K_d\to T$，它在该商上的限制是到 $\operatorname{span}\{g_r:a_r=d\}$ 的同构。
+故：把有理代表元的系数按块排列，同指标块上的系数矩阵是可逆常数矩阵；指标 $<d$ 的项只落在
+$K_{d-1}+tK_{d-1}$ 里，不贡献商类。
+
+### 2.5 与原始输入的对应
+
+把 $K_d$ 的有理基按 2.4 的商逐层取出代表元，其系数链给出源基；目标基取
+$Hv_0,\dots,Hv_{d-1}$。由引理 1，这些 $v_i$ 满足
+
+$$
+Gv_0=0,\qquad Gv_i=Hv_{i-1}\ (1\le i\le d),\qquad Hv_d=0,
+$$
+
+即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) §"用多项式核取得有理块坐标"的滑窗坐标。
+这一步只用 Kronecker 标准形的**存在性**；实际计算全部是有理线性代数。
+
+### 2.6 Lean 状态
+
+接口 2 **尚未 Lean 化**，原因是两处基础设施：
+
+1. $T[t]$（系数在向量空间里的多项式）与 $K_d$ 的模结构：Mathlib 有 `PolynomialModule`，
+   但与本项目"逐点求值的铅笔"接口尚未接通；
+2. Kronecker 标准形（引理 3 的黑箱）在 Mathlib 中没有现成陈述。
+
+可以独立形式化的是引理 1–2（纯系数比较 + 秩-零化度，用 `Fin (d+1) → T` 与 `Fin.snoc`）；
+引理 3 依赖标准形，建议留作纸面接口。当前 §2 的证明按项目标准标为 **[已证-纸面]**，
+不是 `[Lean]`。
+
+---
+
+## 3. 仍未闭合的部分（不变）
+
+分裂定理（[PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md)）、选列的余维充分性、
+整体位复杂度：仍各自需要独立复核，本文不涉及。

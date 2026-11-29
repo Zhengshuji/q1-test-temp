@@ -1001,3 +1001,23 @@
   **出处**：同 773；**意义**：把"$h$ 整除每个 $d'$-子式"传送到特化。
 - `specialized_common_factor` —— 合并形式：$h$ 的首项为非常数、$\deg h\ge1$ ⟹ 每个特化的次数仍 $\ge1$。
   **出处**：同 773；**意义**：这正是"整族坏 ⟹ 每个纤维点都有公共因子"的 Lean 内核。
+
+## PinnedLift.lean —— 接口 1：行满秩提升的双边维数区间（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedLift.lean`，`namespace PinnedLift`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> `#print axioms` 两条均只含 `propext`、`Classical.choice`、`Quot.sound`。
+> **出处**：[PINNED_ORIGINAL_DEC](../../workspace/kronecker/PINNED_ORIGINAL_DEC.md) 的"固定阶筛选"；
+> 形式化说明见 [PINNED_FORMAL](../../workspace/kronecker/PINNED_FORMAL.md) §1。
+
+- `pinned_lift_iff` —— 设 $A\le C$、$B\le C$，则
+  $\exists X:\ A\le X\le C,\ X\sqcup B=C,\ \dim X=q$
+  $\iff \dim(A\sqcap B)+\dim C\le q+\dim B\ \wedge\ q\le\dim C$。
+  **对应**：固定阶筛选的双边区间（取 $A=\operatorname{row}L_0$、$B=\ker\rho$、$C=\rho^{-1}(W)$，
+  即 $q-\kappa\le\dim W\le s_0+q-r_0$）。**差异**：写成无减法的和形式；
+  从 $(A,C,L_0)$ 到 $(A,B,C)$ 的建模（$C=\rho^{-1}(W)$）属于原始输入接口，不在本定理内。
+
+- `exists_between` —— $P\le B$、$\dim P\le d\le\dim B$ ⟹ 存在 $P\le Z\le B$、$\dim Z=d$。
+  **意义**：区间论证用到的中间维数引理。
+
+- `finrank_sup_of_inf_bot` —— 不交子空间之和的维数可加。
