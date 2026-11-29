@@ -184,6 +184,7 @@
   推论：一条自由行不可能非冗余；$m\ge t+1$。830 的 $Y=0$ 重证 831。
 - [833](attempts/833_minimal_extension_criterion.md)：**（示例性判据，不作路线目标）**——$m=2,t=1$ 的精确判据：
   需同一方向 $v$ 上的两对系数 $(\alpha_i,\beta_i)$ 使 $2\times2$ 行列式非零；充分条件 $(v,0),(0,v)\in\mathcal E$。
-- [834](attempts/834_non_saturated_counterexample.md)：**反例**——$n=3,C=e_3^{\mathsf T},A=\operatorname{diag}(1,1,0),L_0=e_1^{\mathsf T}$：
-  非饱和、固定门可行，但任何自由行扩展在 $\lambda=1$ 使 $P(1)$ 落到 $\operatorname{span}\{e_3\}$，秩不匹配 ⇒ 无可行扩展。
-  故"非饱和 ⇒ 存在违反门的可行扩展"为假。
+- [834](attempts/834_non_saturated_counterexample.md)：**反例（修正版）**——$n=3,C=e_3^{\mathsf T},A=\operatorname{diag}(1,1,0),L_0=e_3^{\mathsf T}$：
+  非饱和（$\operatorname{row}(AN)=\mathbb C^2\not\subseteq S=0$）、固定门 $q=1$ 可行（$H_0=H_{A,0}=0$），
+  但任何行满秩 $q\ge2$ 扩展有 $H_A=H\ne0$、$P(1)=0$，$(5b)$ 在 $\lambda=1$ 失败 ⇒ 无可行扩展。
+  故"非饱和 ⇒ 存在违反门的可行扩展"为假。（早先 $L_0=e_1^{\mathsf T}$ 版本错误：$P_0(1)=0$，固定门不可行。）
