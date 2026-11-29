@@ -159,3 +159,6 @@
   推论：$AN=NZ'$ 时**不存在任何 $r>0$ 完整解**（一般 rank 的 L1-W0）；单行泄漏族说明 $\operatorname{rank}W=1$ 已足够。
 - [828](attempts/828_W0_unified_nogo.md)：**$W=0$ 统一 no-go**——$A K_0\subseteq K_0$ 时可行 $\iff L_0N=0\iff\operatorname{rank}H=0$；
   598/601/613 都 $AN=NZ'$，故无正秩解（比 820 的指定 witness 更强）；边界：只有 $W\ne0$ 可能有正秩解。
+- [829](attempts/829_single_leak_H_universal.md)：**单行泄漏族 $H$-通用**——$L_0=0$、$\operatorname{rank}W=1$ 时，
+  任意满列秩 $U$ 都可实现为 $H$（$H_A=UJ_r+te_1^{\mathsf T}$，$t\notin\operatorname{col}U$）；
+  故**任何只约束 $H$ 的门都可被绕过**。下一步：$L_0\ne0$ 且 $s_0<\rho_{\rm cap}$ 的族。
