@@ -140,3 +140,6 @@
   **L1-full**：秩一 $H$ 的 $(5a)\wedge(5b)\iff H_A=av^{\mathsf T},a\notin\operatorname{span}\{u\}$；
   推论 L1-W0：$W=0$ 时无秩一完整解（更正 605）；609 情形 B 有误（已加横幅）；
   实例分类：530 数据分离，598/601/602/613 无效门。
+- [822](attempts/822_rank1_realization.md)：**L1-realization = YES**——$n=4,q=2,L_0=0,Z'=0$ 的显式实例，
+  $H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$、$a\notin\operatorname{span}\{u\}$，$(5a)(5b)$ 成立；
+  并给出 **rank-floor 原则**：$\operatorname{rank}(L_0N)\ge2$ 阻断秩一逃逸（530 的 $\rho_0=3$ 即此）。

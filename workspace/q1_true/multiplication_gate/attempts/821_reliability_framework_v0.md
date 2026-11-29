@@ -57,9 +57,11 @@ $$(5a)\wedge(5b)\iff \exists a\in\mathbb C^q:\ H_A=av^{\mathsf T},\quad a\notin\
 **推论（L1-W0，即 L1a）.** 若 $H_A=HZ'$，则 $H_A=av^{\mathsf T}$ 迫使 $v^{\mathsf T}Z'\parallel v^{\mathsf T}$
 （$v$ 是左特征向量），此时 $a\in\operatorname{span}\{u\}$，$(5b)$ 失败。故 $W=0$ 时无秩一完整解。$\square$
 
-**L1-realization（开放）.** 当 $W\ne0$（$H_A=HZ'+LW$）时，问题化为：能否选自由行 $L$ 使
-$HZ'+LW=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$。这是 607/609 的逃逸情形；
-609 的分类有误（见其更正横幅），需按 L1-full 重做。
+**L1-realization（已由 [822](822_rank1_realization.md) 解决：YES）.** 当 $W\ne0$（$H_A=HZ'+LW$）时，
+问题化为：能否选自由行 $L$ 使 $HZ'+LW=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$。
+822 给出显式实例（$n=4,q=2,L_0=0,Z'=0$）：$H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$、$a\notin\operatorname{span}\{u\}$，
+且 $(5a)(5b)$ 成立。故秩一逃逸在 $W\ne0$ 下**可实现**；822 同时给出 rank-floor 原则：
+$\operatorname{rank}(L_0N)\ge2$ 阻断所有秩一 $H$。
 
 ## 三、L2：存在可满足 $\ne$ 可靠性
 
@@ -96,7 +98,7 @@ $HZ'+LW=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$。这是 607/609 �
 
 - D1–D3：定义，[已定]；
 - L1-full：**[已证-纸面]**；L1-W0 是它的推论；
-- L1-realization（$W\ne0$ 的实际化）：**开放**；
+- L1-realization：**已解决（822，YES）**；rank-floor 原则见 822；
 - L2：定义展开，[已证-纸面]；
 - 分类表：基于 820 的 [精确验证] 与 609 的更正。
 
