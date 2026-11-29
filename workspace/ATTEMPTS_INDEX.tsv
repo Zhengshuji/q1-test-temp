@@ -795,5 +795,5 @@ num	file	title	direction	subdirection	strategy
 830	830_rank1_W_gate.md	rank-one W 的 sound 乘法门（数据分离型，q=r0）+ 图型 Γ_V no-go、秩一泄漏可观测性判据	q1_true	multiplication_gate	proof
 831	831_saturated_extension_rigidity.md	饱和门扩展刚性：row(AN)⊆row(H0) 时扩展可行⇔row(RN)⊆row(H0)；830 不能变量化	q1_true	multiplication_gate	proof
 832	832_quotient_extension.md	商空间扩展定理：完整可行⇔rowX=rowY 且 rank(λX−Y)=t；一条自由行不可能非冗余，m≥t+1	q1_true	multiplication_gate	proof
-833	833_minimal_extension_criterion.md	m=2,t=1 的精确判据：需 α,β 行列式非零；充分条件 (v,0),(0,v)∈E	q1_true	multiplication_gate	proof
+833	833_minimal_extension_criterion.md	（示例性判据，非路线目标）m=2,t=1：需 α,β 行列式非零；充分条件 (v,0),(0,v)∈E	q1_true	multiplication_gate	example
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
