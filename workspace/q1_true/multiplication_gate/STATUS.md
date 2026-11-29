@@ -136,3 +136,6 @@
 - [820](attempts/820_5a_gap_right_pencil.md)：**$(5a)$ 缺口**——$H_A=HZ'$ 不蕴含 $(5a)$；正确形式是
   $HZ'(\ker H)=0$。598/601/613 的门侧都不满足（证书 `verify_5a_right_pencil.py`，三例），
   故"可行 $\iff$ 门"只对 $(5b)$ 成立；602 整体失效。819 的 sound 清单与"三种形态"据此更正。
+- [821](attempts/821_reliability_framework_v0.md)：**统一可靠性框架 v0**——D1 数据分离、D2 门可靠性、D3 sound/complete；
+  L1a（$W=0$ 时秩一 $H$ 的 $(5a)$ 与 $(5b)$ 互斥，更正 605）、L1b（$W\ne0$ 开放）、L2（存在可满足 $\ne$ 可靠性）；
+  实例分类：530 数据分离，598/601/602/613 无效门。
