@@ -21,26 +21,40 @@ $$H=LN=\begin{bmatrix}1&1\\0&0\end{bmatrix}=uv^{\mathsf T},\quad u=\binom10,\ v=
 
 $$H_A=LAN=\begin{bmatrix}0&0\\1&1\end{bmatrix}=av^{\mathsf T},\quad a=\binom01\notin\operatorname{span}\{u\}.$$
 
-## 验证
+## 验证（初步验证）
 
 - **$(5a)$**：$\operatorname{rank}[LA;L;CA;C]=4=\operatorname{rank}[L;CA;C]$（脚本输出）。
 - **$(5b)$**：$P(\lambda)=\lambda L-LA=\begin{bmatrix}\lambda&\lambda&-1&-1\\0&0&\lambda&\lambda\end{bmatrix}$；
-  与 $CA=0$、$C$ 堆叠后秩恒为 $4=\operatorname{rank}[L;CA;C]$（$\lambda=0,\tfrac12,1,2$ 已精确核验；
-  一般 $\lambda$ 由下面两行独立得到）。
+  由于 $CA=e_1,e_2$、$C=e_3,e_4$ 都是堆叠矩阵的行，$\operatorname{rank}[P(\lambda);CA;C]=4$ 对**所有** $\lambda$（纸面一步）；
+  脚本只抽查了 $\lambda=0,\tfrac12,1,2$，属**[初步验证]**。
 - **L1-full**：$H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$ ✓。
 
-等级：**[已证-纸面] + [精确验证]**；未 Lean。证书：[verify_822_rank1_realization.py](../verify_822_rank1_realization.py)。
+等级：**[初步验证]**（单个实例；脚本仅作检查，不作可靠依据）。可靠内容见下面的判据（[已证-纸面]）。
 
-## 结论 1：L1-realization = 是
+## 一般判据（[已证-纸面]）
 
-$W\ne0$ 时秩一逃逸**可实现**。因此：
+设 $L_0=0$，$M=[N\mid AN]\in\mathbb C^{n\times2k}$。给定 $u,a\in\mathbb C^q$、$v\in\mathbb C^k$，秩一目标
+$[H\mid H_A]=[uv^{\mathsf T}\mid av^{\mathsf T}]$ 可由某个 $L$ 实现，当且仅当对每个 $i=1,\dots,q$，
 
-- "q1 没有秩一逃逸"是**假的**；
-- 605 的机制在 $W\ne0$ 下成立（尽管它的 $W=0$ 版本被 821 的 L1-W0 否定）；
-- 611 的方向（块对角 $\Rightarrow$ 逃逸）在 $Z'=0$ 这个最简块对角情形下得到正确见证；
-  但其原证明经 609 的情形 B 有误，应以本构造为准。
+$$\big(u_i v^{\mathsf T},\ a_i v^{\mathsf T}\big)\in\operatorname{row}(M)\subset\mathbb C^{1\times2k}.$$
 
-## 结论 2：rank floor 原则
+**证明.** $LM$ 的第 $i$ 行是 $l_iM\in\operatorname{row}(M)$，故必要性；反之若每行 $y_i\in\operatorname{row}(M)$，
+写 $y_i=x_i^{\mathsf T}M$，取 $L$ 的第 $i$ 行为 $x_i^{\mathsf T}$，则 $LM=[uv^{\mathsf T}\mid av^{\mathsf T}]$。$\square$
+
+$L_0\ne0$ 时前 $r_0$ 行固定为 $L_0$，还需前 $r_0$ 个目标行等于 $L_0M$。
+
+> **范围**：本实例只是判据可满足的一个检查（[初步验证]）；它**不**证明"所有 $W\ne0$ 的 q1 实例都能实现秩一逃逸"。
+
+## 结论 1：L1-realization 有判据；实例上为 YES（初步验证）
+
+**在本实例上**，$W\ne0$ 的秩一逃逸满足 L1-full 且 $(5a)(5b)$ 成立（[初步验证]）。因此：
+
+- "q1 在所有情形都没有秩一逃逸"是**假的**（已有一个反例实例）；
+- 605 的机制在 $W\ne0$ 下可能成立（其 $W=0$ 版本被 821 的 L1-W0 否定）；
+- 611 的方向（块对角 $\Rightarrow$ 逃逸）在 $Z'=0$ 这个最简块对角情形下有一个正确见证；
+  但其原证明经 609 的情形 B 有误，不能直接引用。
+
+## 结论 2：rank floor 原则（[已证-纸面]）
 
 设 $H=\begin{bmatrix}L_0N\\ RN\end{bmatrix}$。因为 $L_0N$ 是固定的前 $r_0$ 行，
 
@@ -54,6 +68,9 @@ $$\operatorname{rank}H\ \ge\ \operatorname{rank}(L_0N)=:\rho_0\quad\text{对一�
 
 **设计原则**：门构造应让 $L_0N$ 的秩 $\ge2$（rank floor），再用自由行编码变量；
 但这要求固定行与门条件相容——这是下一步的构造问题。
+
+> **2026-11-29 追加（823）**：rank floor **只挡 $r=1$**。对任意 $r\ge\rho_0$，L-$r$-escape 仍给出秩 $r$ 的可行 $H$，
+> 绕过门。故 rank floor 不是可靠性修复，只是把逃逸的秩抬高。
 
 ## 待办
 

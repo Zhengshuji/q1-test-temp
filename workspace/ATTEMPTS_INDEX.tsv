@@ -784,5 +784,6 @@ num	file	title	direction	subdirection	strategy
 819	819_diagnosis_and_next.md	乘法门线复盘：三种形态（数据分离/自由可满足/逃逸）、sound 清单与 A/B/C 路线	q1_true	multiplication_gate	audit
 820	820_5a_gap_right_pencil.md	右铅笔门的 (5a) 缺口：598/601/613 门侧不成立，602 失效（证书 verify_5a_right_pencil.py）	q1_true	multiplication_gate	proof
 821	821_reliability_framework_v0.md	统一可靠性框架 v0：D1–D3 定义、L1-full（秩一判据）、L1-W0、609 更正	q1_true	multiplication_gate	proof
-822	822_rank1_realization.md	L1-realization=YES：W≠0 的秩一逃逸显式实例 + rank-floor 原则（rank(L0N)≥2 阻断）	q1_true	multiplication_gate	proof
+822	822_rank1_realization.md	L1-realization 判据 + 一个实例（初步验证）+ rank-floor（只挡 r=1）	q1_true	multiplication_gate	proof
+823	823_rank_r_escape.md	rank-r 逃逸引理：rank floor 只挡秩一，r≥2 仍可逃逸 [已证-纸面]	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
