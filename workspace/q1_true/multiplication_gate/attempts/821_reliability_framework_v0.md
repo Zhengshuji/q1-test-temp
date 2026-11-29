@@ -42,12 +42,24 @@ Sound：$\forall d,R,\ F\Rightarrow g$；Complete：$\forall d,\ g\Rightarrow\ex
 **推论.** 605 的"秩一逃逸"在 $W=0$ 模型下**不成立**；605 §"下一步"第 1 条
 "$(5a)$ 对秩 1 自动成立"是错的（与 820 同型的缺口）。
 
-### L1b（$W\ne0$，$H_A=HZ'+G$）
+### L1-full（一般秩一判据；取代旧 L1b）
 
-此时 $(5a)$ 变为 $\ker H\subseteq\ker(HZ'+G)$，$G=LW$ 由自由行给出。
-秩一 $H$ 能否可行，取决于是否存在 $G$ 使 $v^{\mathsf T}Z'+g^{\mathsf T}$ 落在 $\operatorname{span}\{v^{\mathsf T}\}$ 上
-（$g$ 为 $G$ 的对应行）。这是 607/609 的"逃逸仍存活"情形，**目前只有分类，没有构造**。
-故 L1b 记为**开放**。
+**定理.** 设 $\operatorname{rank}H=1$，$H=uv^{\mathsf T}$（$u,v\ne0$）。则
+
+$$(5a)\wedge(5b)\iff \exists a\in\mathbb C^q:\ H_A=av^{\mathsf T},\quad a\notin\operatorname{span}\{u\}.$$
+
+**证明.** 由 820 的一般形式 $(5a)\iff\ker H\subseteq\ker H_A$；$\ker H=v^\perp$，
+故 $H_A$ 的每一行都湮灭 $v^\perp$，即属于 $(v^\perp)^\perp=\operatorname{span}\{v^{\mathsf T}\}$，
+于是 $H_A=av^{\mathsf T}$。反之若 $H_A=av^{\mathsf T}$，则 $\ker H\subseteq\ker H_A$。
+此时 $P(\lambda)=\lambda H-H_A=(\lambda u-a)v^{\mathsf T}$，其秩为 $1$ $\iff\lambda u-a\ne0$；
+对一切 $\lambda$ 成立 $\iff a\notin\operatorname{span}\{u\}$（若 $a=\mu u$，则 $\lambda=\mu$ 处为零）。$\square$
+
+**推论（L1-W0，即 L1a）.** 若 $H_A=HZ'$，则 $H_A=av^{\mathsf T}$ 迫使 $v^{\mathsf T}Z'\parallel v^{\mathsf T}$
+（$v$ 是左特征向量），此时 $a\in\operatorname{span}\{u\}$，$(5b)$ 失败。故 $W=0$ 时无秩一完整解。$\square$
+
+**L1-realization（开放）.** 当 $W\ne0$（$H_A=HZ'+LW$）时，问题化为：能否选自由行 $L$ 使
+$HZ'+LW=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$。这是 607/609 的逃逸情形；
+609 的分类有误（见其更正横幅），需按 L1-full 重做。
 
 ## 三、L2：存在可满足 $\ne$ 可靠性
 
@@ -65,26 +77,28 @@ Sound：$\forall d,R,\ F\Rightarrow g$；Complete：$\forall d,\ g\Rightarrow\ex
 | 528/530 | 固定数据，$q=r_0$ | 数据分离，exact（530 全参数）| 528/530 |
 | 531/532 | 固定数据组合 | 数据分离的合取/电路检查器 | 531/532 |
 | 598/601/602/613 | $W=0$，witness 内部 | **无效门**：门侧 $(5a)$ 失败 | 820 |
-| 605 | $W=0$ 的秩一主张 | **不成立**（L1a）| 本文 |
-| 605/607/609（$W\ne0$）| 逃逸 | 条件性开放 | 607/609 |
+| 605 | $W=0$ 的秩一主张 | **不成立**（L1-W0）| 本文 |
+| 609 | $W\ne0$ 的情形 B | **分类有误**（$x_1$ 在 $v^\perp$ 上不恒零）| 本文/609 横幅 |
+| 605/607/609（$W\ne0$）| 逃逸 | 按 L1-full 重做；开放 | 607/609 |
 
 **结论**：目前**没有**一个同时满足 $(5a)$、$(5b)$ 且能编码输入变量的 witness-dependent 乘法门。
 数据分离型（$q=r_0$）是唯一 valid 的乘法检查器，但它没有 $R$，不能承载归约。
 
 ## 五、下一步（按成本排序）
 
-1. **L1b**：$W\ne0$ 时秩一逃逸的充要条件；若存在，写构造；若不存在，并入 L1a 得完整 no-go。
-2. **重审 605/606/609–611**：把"$(5a)$ 自动"的句子按 L1a 更正。
+1. **L1-realization**：$W\ne0$ 时按 L1-full 判据 $H_A=av^{\mathsf T},a\notin\operatorname{span}\{u\}$ 判断
+   自由行 $L$ 能否实现；若存在，写构造；若不存在，并入 L1-W0 得完整 no-go。
+2. **重审 605/606/609–611**：把"$(5a)$ 自动"的句子按 820/821 更正；609 情形 B 重做。
 3. **任何新门的验收清单**：先算 $(5a)$（820 引理），再算 $(5b)$，最后才谈 soundness。
-4. **Lean**：L1a 是纯线性代数（$v^\perp$ 与左特征向量），可形式化；暂未做。
+4. **Lean**：L1-full 是纯线性代数（$v^\perp$、外积秩），可形式化；暂未做。
 
 ## 六、等级与状态
 
 - D1–D3：定义，[已定]；
-- L1a：**[已证-纸面]**（依赖 820 的引理）；
-- L1b：**开放**；
+- L1-full：**[已证-纸面]**；L1-W0 是它的推论；
+- L1-realization（$W\ne0$ 的实际化）：**开放**；
 - L2：定义展开，[已证-纸面]；
-- 分类表：基于 820 的 [精确验证]。
+- 分类表：基于 820 的 [精确验证] 与 609 的更正。
 
 ## 相关文件
 

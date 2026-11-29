@@ -137,5 +137,6 @@
   $HZ'(\ker H)=0$。598/601/613 的门侧都不满足（证书 `verify_5a_right_pencil.py`，三例），
   故"可行 $\iff$ 门"只对 $(5b)$ 成立；602 整体失效。819 的 sound 清单与"三种形态"据此更正。
 - [821](attempts/821_reliability_framework_v0.md)：**统一可靠性框架 v0**——D1 数据分离、D2 门可靠性、D3 sound/complete；
-  L1a（$W=0$ 时秩一 $H$ 的 $(5a)$ 与 $(5b)$ 互斥，更正 605）、L1b（$W\ne0$ 开放）、L2（存在可满足 $\ne$ 可靠性）；
+  **L1-full**：秩一 $H$ 的 $(5a)\wedge(5b)\iff H_A=av^{\mathsf T},a\notin\operatorname{span}\{u\}$；
+  推论 L1-W0：$W=0$ 时无秩一完整解（更正 605）；609 情形 B 有误（已加横幅）；
   实例分类：530 数据分离，598/601/602/613 无效门。
