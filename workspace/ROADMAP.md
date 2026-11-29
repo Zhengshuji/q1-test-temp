@@ -2,6 +2,11 @@
 
 > 目的：把"**已证 / 待证 / 该 Lean / 该纸面+专家 / 只算实验**"分开，作为继续推进的底座。
 > 规范见 [CLAUDE.md](../CLAUDE.md)，现状见 [STATUS.md](../STATUS.md)，尝试总表见 [ATTEMPTS.md](../ATTEMPTS.md)。
+>
+> **2026-11-29 注**：本文的"当前优先级"停在 2026-11-08（CLP / pinned no-go），已不是当前主线。
+> 现状以 [STATUS.md](../STATUS.md) 顶部与
+> [feasibility_geometry/STATUS.md](q1_false/feasibility_geometry/STATUS.md) 为准；
+> §4–§5 的排序保留作历史，**不要**按它排任务。
 
 > **当前优先级（专家 98 号审计后；取代 93–97 号的排序与本文 §5 的旧顺序）**：
 > ⓪ **候选线性原理（CLP）**：固定 $(A,C,L_0)$ 与秩 $\omega$，在每个秩 $\omega$ 的可行轨迹的不可约分量上，

@@ -1,22 +1,37 @@
 # feasibility_geometry · 现状
 
-> 上级：[q1_false](../STATUS.md)。**当前活跃**（2026-11-27 起）：attempts 282 个文件（编号至 755）；早期 001–098 为历史；阶段固定见 [754](attempts/754_stage_freeze.md)。
+> 上级：[q1_false](../STATUS.md)。**当前活跃**（2026-11-27 起）：attempts **326** 个文件（编号至 **816**）；早期 001–098 为历史；阶段固定见 [754](attempts/754_stage_freeze.md)，薄层判据综述见 [THIN_STRATUM_SUMMARY.md](THIN_STRATUM_SUMMARY.md)。
 
 ## 2026-11-29 当前边界（q1 相关）
 
+- **805**：803 的"THIN-FEAS 属 XP"论证**撤回**——它检验的是 $S_a$ 的一般点，而问题是 $C_a\subseteq B_a$；
+  $C_a$ 真闭时该检验不提供信息（证书 `thin_generic_gap.py`；两条核心事实已 Lean 化，artifact `ThinCounterexample.lean`）。
 - **806**：旧 $\rho$ 谱判据、幂等充要条件被反例否定；固定 $\lambda$ 的正确判据是商空间最大秩
   $\max_G\operatorname{rank}P_G=a+\operatorname{rank}(\pi_S P_0)$（纸面 + `QuotientRank.lean` 抽象 Lean）。
-- **807**：Theorem 13 证明审读；补 $k\ge1$ 的隐含步骤，去掉不必要的"本原代表"。
+- **807**：Theorem 13 证明审读；补 $k\ge1$ 的隐含步骤，去掉不必要的"本原代表"；
+  二次审读补"清商分母 $E_0$"（开集 $D E_0\ne0$）。结论：证明在标准 AG 事实下成立。
 - **808**：余维 1（$a=d'-1$）在 Theorem 13 下线性化：
   $U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$；硬度只能来自 $a\le d'-2$。
 - **809/810**：$D_c$ 的非零见证（generic combination）与 $c$-次数界 $\deg_c D_c\le d'$，[已证-纸面]；
   与 Lean 的 soundness/概率内核合成 Theorem 8/19 的单侧判定链。
-- **q1 外层**：兼容性 $UZ''\subseteq U+T$ 在文献中多为受控不变子空间（通常多项式）；若硬度存在，
-  应来自谱/纤维条件。当前没有 $a\le d'-2$ 的归约或多项式判定。
-- **下一步（二选一，先写骨架再验证）**：
-  1. q1_true：把 $a\le d'-2$ 的二次/行列式条件编码成 $\exists\mathbb R$-hard（变量编码 + 多项式列表 + 量词方向）；
-  2. q1_false：把 808 的线性判据推广到 $a=d'-2$，寻找多项式判定。
+- **811**：商空间最大秩锐化为 $\max_\sigma\operatorname{rank}=\min(q,a+r)$（[已证-纸面]；
+  Lean 只覆盖 $q\ge a+r$ 的一半）。
+- **812**：$a=d'-2$ 的每个二阶子式是**秩 $\le4$ 的二次型**；"一方程对一子式"的 $\exists\mathbb R$ 归约被结构挡住
+  ——**不是**不可能性定理，合取 + $\exists\lambda$ 仍可能表达更多。
+- **813**：rank-1 仿射子空间的直接嵌入**被反例挡住**——秩 2 仿射族可以不含秩 1 矩阵，却仍使 pencil 在某 $\lambda$
+  处秩 $<2$（`thin_rank1_embed.py`）。q1_true 该候选目标目前不成立。
+- **814–816**：坏集 $\mathcal B_a$ 是**构造集、非闭**（814，$x\lambda-1$ 反例）；$Z''=0$ 时 $\mathcal C_a$ 至少有
+  $\binom{t}{a}$ 个分量（815，分量枚举指数爆炸）；构造集包含**不能只查一般点**（816）。
+  故"分量枚举 + 一般点"路线在 $a=d'-2$ 不成立。
 
+- **当前缺口**：$a\le d'-2$ **既没有归约、也没有算法骨架**。THIN-FEAS 只知"可判定"（代数闭域量词消去），
+  XP / 多项式均未证；正确对象是 $\mathcal C_a\setminus\mathcal B_a$ 的构造集空判定，而不是分量枚举。
+- **下一步（先定一个再动手）**：
+  1. q1_false：找**不分解分量**的整体判据（805 末尾的"临界谱分支"路线：$\lambda_i$ 作为 $\mathbb C(C_{a,i})$ 上的代数函数 + 次数界）；
+  2. q1_true：只在"秩 $\le4$ 二次型 + 合取 + $\exists\lambda$"里找 $\exists\mathbb R$-hard 子问题（812 的残留口）。
+
+
+## 早期线索（545–662，历史）
 
 - 增广族参数化、$\Omega$-抽样、闭包与 $q_0$ 扫描、$Z$-生成。
 - 已撤回：闭包不是精确最小维数；$q_{\min}\in\{\mathrm{cl},\mathrm{cl}+1\}$ 被反例推翻。
@@ -427,6 +442,8 @@ $v\in E=S\cap(Z'^{\mathsf T})^{-1}S$ 时可构造，$q\ge2$ 下秩一可行 $\if
   结构上"相容且坏"是闭集，"可行"是开集，故问题等价于"该闭集是否等于整条薄层"。含三条候选归约路径与各自的障碍。
 
 ## 薄层阶段小结（2026-11-28）
+
+> **2026-11-29 注**：本节是 11-28 的快照；804 之后的修正（805–816）见顶部"当前边界"。
 
 801–803 关于薄层（$d'+t-k<a<d'$）的结果已整理成 [THIN_STRATUM_SUMMARY.md](THIN_STRATUM_SUMMARY.md)：
 已证（$\rho$ 判据、谱形式、核形式、$\lambda_0=0$ 的充分条件、两条可实现性约束）、

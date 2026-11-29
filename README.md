@@ -1,8 +1,8 @@
 # 最小增广行数问题（q1）—— 项目入口
 
-> 最后更新：2026-11-27。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，项目脉络见 [HISTORY.md](HISTORY.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)，阶段论文见 [paper/](paper/README.md)，
-> 证明 / Lean / 专家审的分工与下一步见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
-> **2026-11-27 主线**：算法侧活跃方向已迁到 [workspace/q1_false/feasibility_geometry](workspace/q1_false/feasibility_geometry/README.md)（编号 545–662）；
+> 最后更新：2026-11-29。规范见 [CLAUDE.md](CLAUDE.md)，现状见 [STATUS.md](STATUS.md)，项目脉络见 [HISTORY.md](HISTORY.md)，方向总表见 [ATTEMPTS.md](ATTEMPTS.md)，阶段论文见 [paper/](paper/README.md)，
+> 证明 / Lean / 专家审的分工与下一步见 [STATUS.md](STATUS.md)（历史路线图见 [workspace/ROADMAP.md](workspace/ROADMAP.md)）。
+> **2026-11-27 主线**：算法侧活跃方向为 [workspace/q1_false/feasibility_geometry](workspace/q1_false/feasibility_geometry/README.md)（2026-11-29 起在薄层 801–816）；
 > 硬度侧的“自由行 gadget”路线已关闭（见 [workspace/q1_true/multiplication_gate](workspace/q1_true/multiplication_gate/STATUS.md) 的 627/628）。
 
 ---
@@ -49,9 +49,10 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 - **可能独有**（先查文献再声称）：秩屏障 $\rho\le\min_\lambda r(\lambda)$、$\exists\mathbb R$ 框架、$d=4$ 的有限性观察。
 - **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约、**"可控性"刻画**（$\beta(\mathcal H)\subseteq B$ 恒为零）。
 
-> **2026-11-08 最近（M2，未升 M3）**：$k=\omega\in\mathbf{RP}$、自由区 $q=3,\omega=2$ 的充要判据、
-> 约束区一个 $n=5$ 层的全坏定理（其 $q_{\min}=4$ 结论已撤回，正确值 $q_{\min}=2$）。
-> 三件的 Lean / 纸面 / 专家审分工见 [workspace/ROADMAP.md](workspace/ROADMAP.md)。
+> **2026-11-29 最近**：薄层（$d'+t-k<a<d'$）是当前主线；$a=d'-2$ 的"$\exists\mathbb R$ 编码"与
+> "分量枚举 + 一般点"两条候选路线先后被判死（812/813、814–816），THIN-FEAS 的复杂度仍开放；
+> 下一里程碑**建议**为 Theorem 13 的代数独立性内核。现状与逐条记录见 [STATUS.md](STATUS.md) 与
+> [feasibility_geometry/STATUS.md](workspace/q1_false/feasibility_geometry/STATUS.md)。
 
 ---
 
@@ -70,7 +71,7 @@ workspace/   核心工作空间
                multiplication_gate/ rank_gates/ arm_reduction/
   q1_false/    算法侧：README/STATUS/RESULTS/LESSONS + 子方向
                c_stratification/ decision_algorithms/ feasibility_geometry/
-  ATTEMPTS_INDEX.tsv  501 篇 attempts 的分层索引
+  ATTEMPTS_INDEX.tsv  781 篇 attempts 的分层索引
   support/     功能目录：project_management/ fer26b_example_audit/ chatgpt_notes/
   _exchange/   Windows ↔ WSL 临时交换区（不入 git）
 paper/       只放 Paper III / IV；Paper I/II 在 q1-functional-observer

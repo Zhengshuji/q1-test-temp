@@ -1,11 +1,19 @@
 # 项目现状（一页纸）
 
-> **更新**：2026-11-27。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
+> **更新**：2026-11-29。**定位**：本文件只讲“现在在哪、手里有什么、下一步试什么”。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
+>
+> **2026-11-29 最新（811–816）**：$a=d'-2$ 的两条候选路线都被判死。
+> **硬度侧**：812（每个二阶子式是秩 $\le4$ 的二次型，"一方程对一子式"的编码被结构挡住）+
+> 813（rank-1 仿射子空间直接嵌入的反例：秩 2 家族无秩 1 矩阵，却在某 $\lambda$ 使 pencil 秩 $<2$）。
+> **算法侧**：814（坏集是构造集、非闭）、815（$Z''=0$ 时 $C_a$ 至少有 $\binom{t}{a}$ 个分量，分量枚举指数爆炸）、
+> 816（构造集包含不能只查一般点）。故 **$a\le d'-2$ 目前既无归约、也无算法骨架**；
+> 下一里程碑**建议**定为 **Theorem 13 的代数独立性内核**（Paper V 线），不再把"分量枚举 + 一般点"当候选。
+>
 > **2026-11-29 进展**：Paper V 审计 **79** 条（三条标准公理）；Theorem 13 证明补「清商分母 E0」步骤（开集 D E0≠0）；806/807/808 更正并收束薄层线
 > （旧 $\rho$ 判据与幂等充要被反例否定；Theorem 13 审计补 $k\ge1$；余维 1 线性化）；
-> 809/810 给 $D_c$ 非零见证与 $c$-次数界 [已证-纸面]。薄层线暂停：q1 外层在 $a\le d'-2$
-> 仍缺可辩护的归约或算法骨架，下一步二选一见
+> 809/810 给 $D_c$ 非零见证与 $c$-次数界 [已证-纸面]。薄层线一度暂停（该"二选一"随后由
+> 811–816 试过：两侧均未成功，见上）；逐条现状见
 > [feasibility_geometry/STATUS.md](workspace/q1_false/feasibility_geometry/STATUS.md)。
 > **2026-11-27 进展**：算法侧主线迁到 `q1_false/feasibility_geometry`（545–662）：
 > $K_\infty/T_\infty$ 秩界、实例级不可行反例（661，满足 651 必要条件）、仿射铅笔问题（659/660/662）；
@@ -21,7 +29,7 @@
 > Paper I/II 的旧版、合并稿与拆分/Lean 计划已归档到 [archive/paper_drafts/](archive/paper_drafts/)。
 
 
-> **2026-11-28 薄层阶段（801–804）**：薄层（$d'+t-k<a<d'$）已有结构性判据——$\rho$ 判据与**谱形式**（坏 $\iff$ 存在 $Z''$ 的特征值使 $\rho<d'$，已 Lean 化）、**核形式**（与特征空间平凡相交 ⟹ 可行）、**交数形式**（任意 $a$，803，$a=2$ 上 48/48）；整层坏与整层可行都有实例；难点集中在 THIN-FEAS 的复杂度。
+> **2026-11-28 薄层阶段（801–804）**：薄层（$d'+t-k<a<d'$）的结构判据——**谱形式**（$\rho<d'$ ⟹ 坏；**仅充分**，806 反例否定必要性）、**核形式**（与特征空间平凡相交 ⟹ 可行）、**交数形式**（任意 $a$，803；由谱形式导出，必要性待重审）；整层坏与整层可行都有实例；难点集中在 THIN-FEAS 的复杂度。
 > **804（反例）**：坏集在整条 $\mathrm{Gr}(d',k)$ 上**不闭**——$a=1$ 层整层坏、极限点 $U=T$ 可行；逐层闭成立（Paper V Cor. 12），全局闭为否。788 的全局断言已按 [proof/refuted R24](proof/refuted/README.md) 撤回。小结见 [workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md](workspace/q1_false/feasibility_geometry/THIN_STRATUM_SUMMARY.md)。
 > **2026-11-29 薄层判据**：803 的 `THIN-FEAS 属 XP` 论证撤回——它检验的是 S_a 的一般点，而问题是 C_a⊆B_a；C_a 真闭时该检验不提供信息（[805](workspace/q1_false/feasibility_geometry/attempts/805_thin_generic_point_gap.md)，证书 thin_generic_gap.py）。THIN-FEAS 仍可由量词消去判定，XP 未证；$C_a$ 可约且分支数无常数界（$T=0$ 时 $\binom{k}{d'}$ 个，805）；805 的两条核心事实已 Lean 化（artifact `ThinCounterexample.lean`）。**806** 进一步用严格薄层反例
 > 否定 802/803 的 $\rho$ 判据必要性（$\rho<d'\Rightarrow$ 坏，反之不成立）；依赖"谱形式充要"的分类需重审。806 已 Lean 化（`RhoCounterexample.lean`）；同一反例也否定 803 的幂等充要条件；商空间最大秩判据（$\max_G rank=a+\operatorname{rank}(\pi_S P_0)$）[已证-纸面] + [Lean]（`QuotientRank.lean`，抽象形式；矩阵实例化待做）；**807** 审读 Theorem 13 并补 $k\ge1$；**808** 余维 1（$a=d'-1$）在 Theorem 13 下线性化；**809/810** $D_c$ 非零见证与 $c$-次数界 $\deg_c D_c\le d'$（[已证-纸面]）；$T=0$ 分支分类与 $\binom{k}{d'}$ 计数已 Lean 化（`DiagonalComponents.lean`）。
@@ -83,7 +91,7 @@ $\ell=\operatorname{rank}(AN)\le k$。这一支已是 **Paper II** 的内容（�
 |---|---|---|
 | 沙包 / 可实现性 / 条件只依赖 $W$ | M3（纸面）+ Lean | `Q1Subspace`、`Q1RowSpace`、`Q1Pencil` |
 | 结构界 $\omega+1\le\dim W\le2\omega$ | M3（纸面，专家两次确认） | PROOF 引理 4 |
-| $q_$q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | M3（纸面）+ 精确验证 36/36 | PROOF 引理 6 + `c322` |
+| $q_{\min}=r_0+t_{\min}$，$t_{\min}\le2\ell$ | M3（纸面）+ 精确验证 36/36 | PROOF 引理 6 + `c322` |
 | $\mathrm{DEC}\in\mathrm{FPT}(\ell)$，$f=\exp(O(\ell^2\log(\ell+2)))$ | M3（纸面 + 专家 92 审计） | PROOF §6 |
 | $\mathrm{OPT}\in\mathrm{FPT}(\ell)$（二分，$O(\log\ell)$ 次判定） | M3 | PROOF §7 |
 | $\mathrm{FIND}$ **算术**复杂度 $f(\ell)$ + 输出位长界 | M3 | PROOF §8 引理 9（BPR 2006 Thm 13.11） |
@@ -137,7 +145,11 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 
 ---
 
-## 3. 当前尝试方向
+## 3. 当前尝试方向（历史：2026-10 的 Phase A/B/C）
+
+> **历史注（2026-11-29）**：本节写于 2026-10；Phase A（两条算法成文）已完成（Paper I），
+> Phase B/C 未启动。当前的执行计划见 §4 末尾的"2026-11-29 执行计划"与
+> [feasibility_geometry/STATUS.md](workspace/q1_false/feasibility_geometry/STATUS.md)。
 
 ### 方向 1（主，Phase A）：把两条算法写成完整定理
 
@@ -172,6 +184,13 @@ FIND 位复杂度缺口）。全部归档在 `workspace/for_expert/archive/`。
 > **下一阶段方案（2026-11-28）**：见 [workspace/support/project_management/12_next_stage_plan.md](workspace/support/project_management/12_next_stage_plan.md)。
 > **内层已闭合**：固定 $U$ 的可行性 $\iff$ $\gcd$（全部 $d'$-子式，在 $\mathbb C(t)[\lambda]$ 上）次数为 $0$——[773](archive/paperV_attempts_20261128/773_generic_gcd_dichotomy.md)，[已证-纸面]。
 > 因此"薄可行"不存在，682 的随机化路线作废；**唯一剩下的是外层 $\exists U$（Grassmann）与位复杂度**。
+
+> **2026-11-29 执行计划（取代上面 1–4）**：
+> 1. **先做 Theorem 13 的代数独立性内核**（Paper V 线；807 已审读、808 已给余维 1 线性化）。
+> 2. 若转算法：只找**不枚举分量**的整体判据（805 末尾的"临界谱分支"路线）；
+>    不再用"分量枚举 + 一般点"（815/816 已否定）。
+> 3. 若转硬度：只在"秩 $\le4$ 二次型 + 合取 + $\exists\lambda$"里找 $\exists\mathbb R$-hard 子问题（812 的残留口）；
+>    不再直接嵌入 rank-1 仿射子空间（813 反例）。
 
 ---
 
