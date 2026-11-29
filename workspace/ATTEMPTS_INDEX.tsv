@@ -788,4 +788,5 @@ num	file	title	direction	subdirection	strategy
 823	823_rank_r_escape.md	rank-r 逃逸引理：rank floor 只挡秩一，r≥2 仍可逃逸 [已证-纸面]	q1_true	multiplication_gate	proof
 824	824_rank_ceiling_530.md	秩夹逼 rank(L0N)≤r≤ρ_cap；530 门外结构性不可行、门上秩钉 2；更正 822 的 ρ0	q1_true	multiplication_gate	proof
 825	825_rho_cap_screen.md	ρ_cap 对 598/601/613 为 1/2/2：均不排除门侧；秩夹逼只是粗筛	q1_true	multiplication_gate	audit
+826	826_screening_table.md	三门筛选表：ρ_cap 排除门外（598/613）与完整 q1 排除（(5a)）的分界	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
