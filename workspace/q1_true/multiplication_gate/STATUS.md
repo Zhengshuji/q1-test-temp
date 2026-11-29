@@ -167,5 +167,8 @@
   q1 可行 $\iff z=xy$（无坏参数）。另收两条引理：图型 $\Gamma_V$ no-go、秩一泄漏可观测性判据。
   **仍未解决变量编码**（无自由行）。
 - [831](attempts/831_saturated_extension_rigidity.md)：**饱和门扩展刚性**——门上若 $\operatorname{rank}P_0(\lambda)=\operatorname{rank}H_0=\rho$
-  且 $\operatorname{row}(AN)\subseteq\operatorname{row}(H_0)$，则任何自由行扩展都只能冗余或不可行；
+  且 $\operatorname{row}(AN)\subseteq\operatorname{row}(H_0)$，则扩展可行 $\iff\operatorname{row}(RN)\subseteq\operatorname{row}(H_0)$；
   830 满足此条件，故**不能加自由行变成变量编码器**。变量编码的必要条件：$\operatorname{row}(AN)\not\subseteq\operatorname{row}(H_0)$。
+- [832](attempts/832_quotient_extension.md)：**商空间扩展定理**——$Q=\mathbb C^{1\times k}/S$，$X=\pi(RN)$、$Y=\pi(RAN)$；
+  完整可行 $\iff\operatorname{row}X=\operatorname{row}Y$ 且 $\operatorname{rank}(\lambda X-Y)=t\ \forall\lambda$（(Q)）。
+  推论：一条自由行不可能非冗余；$m\ge t+1$。830 的 $Y=0$ 重证 831。

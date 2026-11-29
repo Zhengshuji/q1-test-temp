@@ -793,5 +793,6 @@ num	file	title	direction	subdirection	strategy
 828	828_W0_unified_nogo.md	W=0 统一 no-go：A K0⊆K0 时可行⇔L0N=0⇔rank H=0；598/601/613 无正秩解	q1_true	multiplication_gate	proof
 829	829_single_leak_H_universal.md	单行泄漏族 H-通用：任意满列秩 H 可行，H-门不可能 sound	q1_true	multiplication_gate	proof
 830	830_rank1_W_gate.md	rank-one W 的 sound 乘法门（数据分离型，q=r0）+ 图型 Γ_V no-go、秩一泄漏可观测性判据	q1_true	multiplication_gate	proof
-831	831_saturated_extension_rigidity.md	饱和门扩展刚性：row(AN)⊆row(H0) 时加自由行只能冗余或不可行；830 不能变量化	q1_true	multiplication_gate	proof
+831	831_saturated_extension_rigidity.md	饱和门扩展刚性：row(AN)⊆row(H0) 时扩展可行⇔row(RN)⊆row(H0)；830 不能变量化	q1_true	multiplication_gate	proof
+832	832_quotient_extension.md	商空间扩展定理：完整可行⇔rowX=rowY 且 rank(λX−Y)=t；一条自由行不可能非冗余，m≥t+1	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan

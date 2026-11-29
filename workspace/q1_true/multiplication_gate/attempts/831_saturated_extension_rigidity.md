@@ -1,5 +1,9 @@
 # 831 饱和门的扩展刚性：830 不能加自由行变成变量编码器
 
+> **2026-11-29 修订**：原证明有一步循环风险（用 $(5a)$ 推 $\operatorname{row}(H_{A,0})\subseteq\operatorname{row}(H_0)$），
+> 已改用条件 2，并把结论加强为**充要条件** $(5a)\wedge(5b)\iff\operatorname{row}(RN)\subseteq\operatorname{row}(H_0)$。
+> 精确的商空间版本见 [832](832_quotient_extension.md)。
+
 ## 目标
 
 830 给了数据分离型 sound 门（$q=r_0$）。自然的问题是：能否加自由行把它变成变量编码器？
@@ -17,17 +21,26 @@ $L=\begin{bmatrix}L_0\\R\end{bmatrix}$，$H=LN$，$H_A=LAN$，$P(\lambda)=\lambd
 1. $\operatorname{rank}H_0=\rho$，且 $\operatorname{rank}P_0(\lambda)=\rho$ 对所有 $\lambda$；
 2. $\operatorname{row}(AN)\subseteq\operatorname{row}(H_0)$（$AN$ 的每一行都在 $H_0$ 的行空间中）。
 
-则对任何自由行扩展 $L=[L_0;R]$：若可行，则 $RN\subseteq\operatorname{row}(H_0)$（即扩展行在行空间意义下冗余）；
-否则不可行。
+则对任何自由行扩展 $L=[L_0;R]$：
 
-**证明.** 先看 $\lambda=0$：$P(0)=-H_A=-\begin{bmatrix}H_{A,0}\\RAN\end{bmatrix}$。
-由 $(5a)$（门的成立侧）有 $\operatorname{row}(H_{A,0})\subseteq\operatorname{row}(V^{\mathsf T})=\operatorname{row}(H_0)$；
-由条件 2，$\operatorname{row}(RAN)\subseteq\operatorname{row}(H_0)$。故 $\operatorname{rank}P(0)\le\rho$。
-可行性要求 $\operatorname{rank}P(0)=\operatorname{rank}H$。而 $\operatorname{rank}H\ge\rho$，等号成立 iff $RN\subseteq\operatorname{row}(H_0)$。
-- 若某自由行使 $RN\not\subseteq\operatorname{row}(H_0)$：$\operatorname{rank}H>\rho\ge\operatorname{rank}P(0)$，矛盾，不可行。
-- 若 $RN\subseteq\operatorname{row}(H_0)$：$\operatorname{rank}H=\rho$，且所有新增行不增加行空间（冗余）；此时
-  $\operatorname{rank}P(\lambda)\le\rho$ 且 $\ge\operatorname{rank}P_0(\lambda)=\rho$，故 $(5b)$ 仍成立；
-  是否可行还需 $(5a)$ 另行检查，但**即使可行也无新行空间**。$\square$
+$$\boxed{(5a)\wedge(5b)\iff \operatorname{row}(RN)\subseteq\operatorname{row}(H_0).}$$
+
+即扩展要么在行空间意义下冗余、要么不可行。
+
+**证明.** 记 $S=\operatorname{row}(H_0)$，$\dim S=\rho$。
+由条件 2，$\operatorname{row}(H_{A,0})\subseteq\operatorname{row}(AN)\subseteq S$，且 $\operatorname{row}(RAN)\subseteq S$ 对任意 $R$。
+又 $P_0(0)=-H_{A,0}$，条件 1 给 $\operatorname{rank}H_{A,0}=\rho$；结合 $\operatorname{row}(H_{A,0})\subseteq S$ 与 $\dim S=\rho$，得
+$\operatorname{row}(H_{A,0})=S$。于是对任意 $R$，$\operatorname{row}(H_A)=S$、$\operatorname{rank}H_A=\rho$。
+
+- 若可行：$(5b)$ 在 $\lambda=0$ 给 $\operatorname{rank}H=\operatorname{rank}P(0)=\operatorname{rank}H_A=\rho$。
+  而 $H=\begin{bmatrix}H_0\\RN\end{bmatrix}$、$\operatorname{rank}H_0=\rho$，故 $\operatorname{row}(RN)\subseteq S$。
+- 反之若 $\operatorname{row}(RN)\subseteq S$：$\operatorname{row}H=S=\operatorname{row}H_A$，故 $(5a)$（行包含）成立；
+  又 $P(\lambda)=\begin{bmatrix}P_0(\lambda)\\\lambda RN-RAN\end{bmatrix}$ 的所有行都在 $S$ 中，故
+  $\operatorname{rank}P(\lambda)\le\rho$，而 $\ge\operatorname{rank}P_0(\lambda)=\rho$，故 $=\rho=\operatorname{rank}H$，$(5b)$ 成立。$\square$
+
+> **修订说明（2026-11-29）**：原证明用 $(5a)$ 推 $\operatorname{row}(H_{A,0})\subseteq\operatorname{row}(V^{\mathsf T})=\operatorname{row}(H_0)$，
+> 其中 $\operatorname{row}(V^{\mathsf T})=\operatorname{row}(H)$ 而非先验等于 $\operatorname{row}(H_0)$，有循环风险。
+> 正确做法是直接用条件 2：$\operatorname{row}(H_{A,0})\subseteq\operatorname{row}(AN)\subseteq S$；并利用 $\lambda=0$ 把"$\subseteq$"加强为"$=$"。
 
 ## 应用到 830
 
@@ -36,7 +49,11 @@ $L=\begin{bmatrix}L_0\\R\end{bmatrix}$，$H=LN$，$H_A=LAN$，$P(\lambda)=\lambd
 $$AN=\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\\ y&1&1\\0&0&0\\0&0&0\\0&0&0\end{bmatrix},\qquad
 \operatorname{row}(AN)=\operatorname{span}\{e_3,\ (y,1,1)\}\subseteq\operatorname{span}\{h_2,h_3\}=\operatorname{row}(H_0).$$
 
-所以 830 满足引理条件。**任何加自由行的扩展都只能冗余或不可行**；830 不能变成变量编码器。
+所以 830 满足引理条件（且这里 $\operatorname{row}(AN)=\operatorname{row}(H_0)$，是等式不是包含），故对任意扩展：
+
+$$\boxed{830\text{ 的扩展可行}\iff \operatorname{row}(RN)\subseteq\operatorname{span}\{h_2,h_3\}.}$$
+
+新增行不增加行空间；**830 不能变成变量编码器**。
 
 ## 推论：变量编码的必要条件
 
@@ -45,7 +62,8 @@ $$AN=\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\\ y&1&1\\0&0&0\\0&0&0\\0&0&0\end{bmatrix
 $$\boxed{\operatorname{row}(AN)\not\subseteq\operatorname{row}(H_0)\ \text{（在门的成立侧）}.}$$
 
 直观上：泄漏方向 $W$ 必须有分量落在门的行空间**之外**，否则自由行在 $\lambda=0$ 处无法提供新的秩。
-这解释了：
+这只是**必要条件**，不是充分条件：还需要 $rN$ 与 $rAN$ 在 $\operatorname{row}(H_0)$ 之外的方向相容（见 827 的联合行空间判据）。
+它解释了：
 
 - 827/829 的 $L_0=0$（$\operatorname{row}(H_0)=0$）为什么 $H$ 完全自由——条件 2 平凡失败；
 - 830 为什么刚性——它的 $AN$ 行全落在 $\operatorname{row}(H_0)$ 里；
