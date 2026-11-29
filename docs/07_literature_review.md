@@ -356,3 +356,18 @@ $q1$ 的答案取决于它更靠近哪一端。
 **与本项目的关系**：NP-hard（弱于 Liu 的 ∃R-complete）；但“增益有界 + 频率分离 + 近似离散选择”
 对处理 spurious witness 与全 $\lambda$ 谱条件有技术参考价值。不能替代 ARM(3)/SOF 的完全性来源。
 
+### 10.8 2026-11-29：相邻复杂度结果的"形状迁移"综述
+
+本轮按**问题形状**（$\exists$ 参数 + 开代数条件）重查相邻结果，结论写在
+[literature/notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md](../literature/notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md)：
+
+- **最近的形状**是 SOF/固定阶输出反馈一线：Löfberg（NP-hard，Betweenness）、Barkai–Shames（NP-hard，Subset Sum）、
+  Liu（$\exists\mathbb R$-complete，残差进系数）、Ahmadi et al.（NP-hard）、Fu–Luo（矩阵不等式 NP-hard）、
+  Toker–Özbay（BMI / 同时镇定 NP-hard）、Blondel–Tsitsiklis 综述。
+- **最可迁移的技术**是 Liu 的 $2\times2$ 残差块：$q1$ 在方阵情形（$q=t$）据笔记有
+  “$\det[U\mid P]$ 的非首项系数全零 + 常数项非零”（**待核**），与 Liu 的形状逐项对应；障碍是 $H=LN,H_A=LAN$ 的同源耦合。
+- **仍未命中**最小阶功能观测器的 NP-hard / $\exists\mathbb R$-hard 结果（与 2026-11-28 的检索一致）。
+- 一个可自研的开放问题：**pencil-minor 映射的像是否通用**（任意多项式系统能否编码成“极大子式无公根”）。
+  812 只给出单个二阶子式的秩 $\le4$ 限制；合取 + $\exists\lambda$ 的整体像未刻画。
+
+

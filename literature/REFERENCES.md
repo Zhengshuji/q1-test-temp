@@ -35,9 +35,9 @@
 
 | # | 文献 | 结论 | 全文 |
 |---|---|---|---|
-| 14 | **Blondel, Tsitsiklis**, *A survey of computational complexity results in systems and control*, Automatica 36, 2000（及 1997 论文）| 区间约束镇定 NP-hard；**无约束静态输出反馈当时开放** | 待获取 |
-| 15 | **Toker, Özbay**, *On the NP-hardness of solving bilinear matrix inequalities and simultaneous stabilization with static output feedback*, ACC 1995 | BMI 可行性、多对象同时镇定 NP-hard | 待获取 |
-| 16 | **Fu, Luo**, fixed-order 输出反馈的矩阵不等式 NP-hard | 同族 | 待获取 |
+| 14 | **Blondel, Tsitsiklis**, *A survey of computational complexity results in systems and control*, Automatica 36(9), 2000, 1249–1274 | 区间约束镇定 NP-hard；**无约束静态输出反馈当时开放**；控制复杂度总表 | 待获取（本轮检索命中题录）|
+| 15 | **Toker, Özbay**, *On the NP-hardness of solving bilinear matrix inequalities and simultaneous stabilization with static output feedback*, ACC 1995 | BMI 可行性、多对象同时镇定 NP-hard | 待获取（本轮检索命中题录）|
+| 16 | **Fu, Luo**, *Computational complexity of a problem arising in fixed order output feedback design*, Systems & Control Letters 30(5), 1997, 191–195；zbMATH Zbl 0901.93023 | 固定阶输出反馈的矩阵不等式 **NP-hard** | 待获取（本轮检索命中题录）|
 | 17 | **FOCS 2017**, *Hardness Results for Structured Linear Systems* | **结构型**（0/1）线性系统的硬度总纲 | 待获取 |
 | 18 | **Pequito, Kar, Aguiar** 2014；**Olshevsky** 2013 | 结构型最小输入/传感器选择 NP-hard | `notes/05_相关工作检索.md` 有引 |
 | 19 | **Löfberg**, *Static output-feedback stabilization is NP-hard*, arXiv:2609.16886, 2026 | **SOF1（数值数据）NP-hard**；by-product：仿射多项式族含 Hurwitz 成员 NP-hard | `pdf/Static output-feedback stabilization is NP-hard.pdf`；`txt/lofberg2026_static_output_feedback.txt`；gadget 清单 [notes/LOFBERG_2026_GADGETS.md](notes/LOFBERG_2026_GADGETS.md) |

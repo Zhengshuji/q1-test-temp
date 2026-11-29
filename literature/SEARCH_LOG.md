@@ -375,3 +375,36 @@ Mendis 2008 综述、奇异系统的最小阶功能观测器文献。均为**存
 **结论**：候选目标明确（rank-1 affine subspace），但还没有变量编码；下一步应尝试
 "把目标仿射空间嵌入 K(x)，并让 λ≠0 的根对应平凡解/可控辅助变量"，或证明该嵌入被
 πH 的秩 2 结构挡住。
+
+## 2026-11-29（第二轮）· 相邻复杂度结果的形状迁移
+
+**触发**：用户要求暂缓推进，先做文献收集/整理，重点扩展思路（可看控制器 NP-hard 等相邻方向）。
+
+**查询式**（web + 本地笔记）：
+- minimum order functional observer computational complexity NP-hard
+- static output feedback stabilization existential theory of the reals complete
+- fixed-order controller design NP-hard complexity survey
+- observer design NP-hard linear systems
+- constant rank matrix pencil subspace existence complexity
+- matrix pencil completion problem NP-hard prescribed Kronecker
+- Fu Luo NP-hard fixed order output feedback matrix inequality
+- Toker Ozbay NP-hard BMI simultaneous stabilization
+- Blondel Tsitsiklis survey computational complexity systems control
+- decentralized control design NP-hard
+
+**命中**：
+1. SOF 稳定化 $\exists\mathbb R$-complete：Liu 2026（arXiv:2610.00390）；Zenodo 23074149 同题。
+2. 固定阶输出反馈矩阵不等式 NP-hard：Fu–Luo, Systems & Control Letters 30(5), 1997（zbMATH Zbl 0901.93023）。
+3. BMI 可解性 / 同时镇定（SOF）NP-hard：Toker–Özbay, ACC 1995。
+4. 控制复杂度总表：Blondel–Tsitsiklis, Automatica 36 (2000) 1249–1274。
+5. 分散控制 NP-hard、可行集连通性：[SIAM 2019](https://epubs.siam.org/doi/10.1137/19M123765X)。
+6. 常秩仿射子空间：arXiv:2111.14997（结构定理，非复杂度）。
+7. 矩阵 pencil 完成：结构理论（Kronecker 不变量），**未查到 NP-hard**。
+8. 传感器放置/结构可观测：已在前几轮入库（2307.08923、Dey 2021）。
+
+**未命中**：最小阶功能观测器 / q1 的 NP-hard 或 $\exists\mathbb R$-hard 结果（与 2026-11-28 一致）。
+
+**结论**：相邻结果的"形状"分三类——谱条件（SOF/BMI）、离散选择（传感器/分散）、秩约束（ARM/拟阵）。
+q1 的形状最接近第一类，但谓词是"无公根"（复代数、开条件），不是 Hurwitz。
+可迁移技术首选 Liu 的残差块；详见
+[notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md](notes/SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md)。

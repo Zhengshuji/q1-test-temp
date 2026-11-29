@@ -84,7 +84,8 @@
 `DODIG_2008_row_completion.md`、`AHMADI_2026_OUTPUT_FEEDBACK.md`、`DESCRIPTOR_CONTROLLABILITY_INDICES.md`、
 `LIT_SMITH_HERMITE_2026-11-01.md`、`LIT_REVIEW_2026-10-31_QA21_refs.md`、`P1P2_ASSUMPTIONS_CHECK.md`、
 `OBSERVABILITY_REDUCTION_VS_LITERATURE.md`、`01_概念总结.md`、`02_文献摘录_证明相关.md`、`03_网络检索来源表.md`、`05_相关工作检索.md`、
-`LIT_REVIEW_2026-11-28_min_order_complexity.md`（最小阶三层定位：刻画 / 数值与结构算法 / 最坏情况复杂度）。
+`LIT_REVIEW_2026-11-28_min_order_complexity.md`（最小阶三层定位：刻画 / 数值与结构算法 / 最坏情况复杂度）、
+`SURVEY_2026-11-29_COMPLEXITY_TRANSFER.md`（相邻复杂度结果的形状迁移：SOF/BMI/分散/秩约束 + 可迁移 gadget）。
 
 ## 已知勘误与缺口
 
