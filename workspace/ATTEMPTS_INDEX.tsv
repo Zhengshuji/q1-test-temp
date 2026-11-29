@@ -780,3 +780,4 @@ num	file	title	direction	subdirection	strategy
 814	814_a_dminus2_decision_plan.md	a=d'-2 判定：坏集是构造集（不必闭），路线缩到分量数+一般点	q1_false	feasibility_geometry	plan
 815	815_component_count_exponential.md	Z''=0 时 C_a 至少 C(t,a) 个分量：分量枚举路线在 a=d'-2 指数爆炸	q1_false	feasibility_geometry	proof
 816	816_constructible_not_generic.md	构造集包含不能只查一般点：814 的分量+一般点路线不充分	q1_false	feasibility_geometry	proof
+817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
