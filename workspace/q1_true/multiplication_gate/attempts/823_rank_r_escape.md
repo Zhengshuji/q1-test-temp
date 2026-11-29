@@ -41,6 +41,13 @@ $U(\lambda I-C)z=Wz$。左边属于 $\operatorname{col}U$，右边属于 $\opera
 **推论.** 对任意 $1\le r\le\min(q,k)$，只要存在这样的 $U,W$（即 $q-r\ge r$，$\operatorname{col}W$ 与 $\operatorname{col}U$ 互补），
 就有一个秩 $r$ 的 $H=UV^{\mathsf T}$ 满足 $(5a)(5b)$，且 $H_A=A'V^{\mathsf T}$ 与门条件无关。
 
+> **注（$q\ge2r$ 只是充分条件）**：抽象上 $q>r$ 即可。取 $U=\begin{bmatrix}I_r\\0\end{bmatrix}$、
+> $A'=\begin{bmatrix}\operatorname{diag}(\alpha_1,\dots,\alpha_r)\\ 1\cdots1\end{bmatrix}$（$\alpha_i$ 互异），则
+> $Q(\lambda)=\lambda U-A'=\begin{bmatrix}\operatorname{diag}(\lambda-\alpha_i)\\ -1\cdots-1\end{bmatrix}$：
+> $\lambda\ne\alpha_i$ 时前 $r$ 行可逆；$\lambda=\alpha_j$ 时第 $j$ 个对角元为零，但末行的第 $j$ 个分量 $-1$ 补上该方向。
+> 故 $\operatorname{rank}Q(\lambda)=r\ \forall\lambda$。[已证-纸面]（构造性证明，不是采样）。
+> 这说明 823 的 $q\ge2r$ 条件不是必要的；真正的约束是实现，不是抽象维数。
+
 ## 与 rank floor 的关系
 
 822 的 rank-floor：$\operatorname{rank}H\ge\rho_0=\operatorname{rank}(L_0N)$。它只排除 $r<\rho_0$ 的逃逸；
