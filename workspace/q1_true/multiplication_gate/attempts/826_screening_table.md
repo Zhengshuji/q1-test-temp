@@ -50,7 +50,7 @@ $$\rho_{\rm cap}=\min_{\lambda}\operatorname{rank}(\lambda N-AN)=\min_{\lambda}\
 
 ## 相关文件
 
-- [598](../../q1_false/feasibility_geometry/attempts/598_right_pencil_product_gate.md)、
-  [601](../../q1_false/feasibility_geometry/attempts/601_linear_gate_exists.md)、
+- [598](../../../q1_false/feasibility_geometry/attempts/598_right_pencil_product_gate.md)、
+  [601](../../../q1_false/feasibility_geometry/attempts/601_linear_gate_exists.md)、
   [613](613_irreducible_gate.md)；
 - [820](820_5a_gap_right_pencil.md)、[821](821_reliability_framework_v0.md)、[824](824_rank_ceiling_530.md)、[825](825_rho_cap_screen.md)。
