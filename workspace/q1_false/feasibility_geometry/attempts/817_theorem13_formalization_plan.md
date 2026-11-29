@@ -40,7 +40,8 @@ Mathlib 没有现成的簇/构造集维数理论，但可以用**代数相关性
   则存在非零 $p$ 使 $\operatorname{aeval} x\,p=0$。
 - `ChartParam.lean`：`pivotSolve` / `chartParam`——在域上给定 $w_l\ne0$，行方程
   $\sum_r y_r w_r=c$ 可用自由坐标解出 $y_l=(c-\sum_{r\ne l}y_rw_r)/w_l$，
-  并证明解满足方程。
+  并证明解满足方程；进一步有矩阵形式
+  `chartParam_row_identity : (αX-B0)v = Y(Mv)` 与 `chartParam_incidence`。
 - `ImageCoordRing.lean`（完成）：定义 `imageCoordRing = Algebra.adjoin K (Set.range y)`、
   `imageCoordEval = codRestrict (aeval y)`；证明 `imageCoordEval_surjective` 与
   `trdeg_imageCoordRing_le`（三条公理）。
