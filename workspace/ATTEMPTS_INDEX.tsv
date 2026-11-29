@@ -790,4 +790,5 @@ num	file	title	direction	subdirection	strategy
 825	825_rho_cap_screen.md	ρ_cap 对 598/601/613 为 1/2/2：均不排除门侧；秩夹逼只是粗筛	q1_true	multiplication_gate	audit
 826	826_screening_table.md	三门筛选表：ρ_cap 排除门外（598/613）与完整 q1 排除（(5a)）的分界	q1_true	multiplication_gate	proof
 827	827_joint_rowspace_criterion.md	一般 rank-r 联合行空间判据（822 矩阵化）：固定行匹配+自由行行空间，K1/K2 判死	q1_true	multiplication_gate	proof
+828	828_W0_unified_nogo.md	W=0 统一 no-go：A K0⊆K0 时可行⇔L0N=0⇔rank H=0；598/601/613 无正秩解	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan

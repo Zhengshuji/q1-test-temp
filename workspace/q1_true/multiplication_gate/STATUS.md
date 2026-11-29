@@ -157,3 +157,5 @@
 - [827](attempts/827_joint_rowspace_criterion.md)：**一般 rank-$r$ 联合行空间判据**——$LM=[H|H_A]$；
   固定行匹配 + 自由行 $y_i\in\operatorname{row}(M)$；判死 K1（$s_0>r$）、K2（线性不相容）。
   推论：$AN=NZ'$ 时**不存在任何 $r>0$ 完整解**（一般 rank 的 L1-W0）；单行泄漏族说明 $\operatorname{rank}W=1$ 已足够。
+- [828](attempts/828_W0_unified_nogo.md)：**$W=0$ 统一 no-go**——$A K_0\subseteq K_0$ 时可行 $\iff L_0N=0\iff\operatorname{rank}H=0$；
+  598/601/613 都 $AN=NZ'$，故无正秩解（比 820 的指定 witness 更强）；边界：只有 $W\ne0$ 可能有正秩解。
