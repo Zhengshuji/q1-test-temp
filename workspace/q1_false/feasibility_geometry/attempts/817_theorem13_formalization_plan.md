@@ -48,6 +48,8 @@ Mathlib 没有现成的簇/构造集维数理论，但可以用**代数相关性
 - `Dependence.lean`：`paramCount q a d'=qa-q+d'<qa`（需 $q>d'$、$a\le d'$、$a\ge1$）；
   `exists_dependence_of_chart` 把这些参数代入 `exists_aeval_eq_zero_of_card_gt_trdeg`，
   得到非零 $F(Y)$ 使 `aeval y F=0`。
+- `ChartIndex.lean`：`ChartParams = Unit ⊕ Fin(d'-1) ⊕ (Fin q × Fin(a-1))`；
+  `card_chartParams` 证明其基数 $=qa-q+d'$（需 $a\ge1$、$a\le d'$）。
 
 这两个是 ChatGPT 建议先做的两个编译测试中的第一个；它确认了
 `IsTranscendenceBasis.mvPolynomial` + `algebraMap_comp` 在 pinned Mathlib 下可用，
