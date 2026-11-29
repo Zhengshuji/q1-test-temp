@@ -1,5 +1,11 @@
 # 816 构造集包含不能只查一般点：814 的“分量 + 一般点”路线不充分
 
+> **2026-11-29 更正（前提不成立）**：本文依赖 814 的"$\mathcal B_a$ 非闭"，该前提已撤回
+> （$\mathcal B_a$ 在固定层上闭，见 803 / Paper V 推论 12）。[805](805_thin_generic_point_gap.md)
+> 的命题"每个不可约分支的一般点在 $\mathcal B_a$ 中 ⟹ $C_a\subseteq\mathcal B_a$"用的正是闭性，
+> 故"一般点不足以判包含"的结论对本题**不成立**。$x\lambda-1$ 仍是一般构造集的警示例，
+> 但与 THIN-FEAS 无关。
+
 ## 目标
 
 修正 [814](814_a_dminus2_decision_plan.md) 的一个逻辑漏洞：坏集 $\mathcal B_a$ 是构造集而不是闭集，

@@ -34,7 +34,7 @@ $\mathrm{DEC}\in\exists\mathbb R$、固定阶 XP、固定 $\ell$ 的 FPT、$q_{\
 
 ---
 
-## 2. 当前图景（一句话，2026-10-30 更新）
+## 2. 当前图景（一句话，2026-11-29 更新）
 
 > **刻画已完成（文献）**：Fernando 2026 两篇（[P1] arXiv:2609.33615、[P2] arXiv:2609.37992）给出**逐阶完整刻画**：
 > 阶谱 $\Sigma_{FO}\subseteq[q_0,n_0-p]$、每阶充要条件、$\nu_{\min}=\min\Sigma_{FO}$、构造；$q_0=\sum_j\eta_j$ 多项式可算。
@@ -49,8 +49,9 @@ $$\boxed{\ \textbf{唯一还开放的}：\ \exists\Theta\ \text{（图卡}\times
 - **可能独有**（先查文献再声称）：秩屏障 $\rho\le\min_\lambda r(\lambda)$、$\exists\mathbb R$ 框架、$d=4$ 的有限性观察。
 - **已死**：四个闭式（[proof/refuted/](proof/refuted/README.md)）、拟阵/TAP 归约、**"可控性"刻画**（$\beta(\mathcal H)\subseteq B$ 恒为零）。
 
-> **2026-11-29 最近**：薄层（$d'+t-k<a<d'$）是当前主线；$a=d'-2$ 的"$\exists\mathbb R$ 编码"与
-> "分量枚举 + 一般点"两条候选路线先后被判死（812/813、814–816），THIN-FEAS 的复杂度仍开放；
+> **2026-11-29 最近**：薄层（$d'+t-k<a<d'$）是当前主线；$a=d'-2$ 的**朴素** $\exists\mathbb R$ 编码
+> 被秩 $\le4$ 的二次型结构与 rank-1 嵌入反例挡住（812/813）；"分量枚举 + 一般点"的反论
+> （814–816）因与逐层闭性冲突已更正。THIN-FEAS 的复杂度仍开放，缺口是分量分解成本与整体判据。
 > 下一里程碑**建议**为 Theorem 13 的代数独立性内核。现状与逐条记录见 [STATUS.md](STATUS.md) 与
 > [feasibility_geometry/STATUS.md](workspace/q1_false/feasibility_geometry/STATUS.md)。
 

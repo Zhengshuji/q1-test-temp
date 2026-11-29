@@ -777,7 +777,7 @@ num	file	title	direction	subdirection	strategy
 811	811_max_rank_min_form.md	商空间最大秩的锐化形式 max=min(q,a+r)	q1_false	feasibility_geometry	proof
 812	812_a_dminus2_rank4.md	a=d'-2 的二阶子式是秩≤4 二次型：朴素 ∃R 归约被挡	q1_false	feasibility_geometry	proof
 813	813_rank1_embedding_failure.md	直接嵌入 rank-1 仿射子空间的反例：秩 2 家族无秩 1 矩阵但 pencil 坏	q1_false	feasibility_geometry	experiment
-814	814_a_dminus2_decision_plan.md	a=d'-2 判定：坏集是构造集（不必闭），路线缩到分量数+一般点	q1_false	feasibility_geometry	plan
-815	815_component_count_exponential.md	Z''=0 时 C_a 至少 C(t,a) 个分量：分量枚举路线在 a=d'-2 指数爆炸	q1_false	feasibility_geometry	proof
-816	816_constructible_not_generic.md	构造集包含不能只查一般点：814 的分量+一般点路线不充分	q1_false	feasibility_geometry	proof
+814	814_a_dminus2_decision_plan.md	a=d'-2 判定计划（撤回「B_a 非闭」：固定层上 B_a 闭）	q1_false	feasibility_geometry	plan
+815	815_component_count_exponential.md	撤回：Z''=0 时 C_a 不可约，binom(t,a) 是纤维指标非分量	q1_false	feasibility_geometry	proof
+816	816_constructible_not_generic.md	撤回（依赖 814 的非闭前提）：805 的一般点判据仍成立	q1_false	feasibility_geometry	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan

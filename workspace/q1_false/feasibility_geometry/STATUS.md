@@ -7,27 +7,31 @@
 - **805**：803 的"THIN-FEAS 属 XP"论证**撤回**——它检验的是 $S_a$ 的一般点，而问题是 $C_a\subseteq B_a$；
   $C_a$ 真闭时该检验不提供信息（证书 `thin_generic_gap.py`；两条核心事实已 Lean 化，artifact `ThinCounterexample.lean`）。
 - **806**：旧 $\rho$ 谱判据、幂等充要条件被反例否定；固定 $\lambda$ 的正确判据是商空间最大秩
-  $\max_G\operatorname{rank}P_G=a+\operatorname{rank}(\pi_S P_0)$（纸面 + `QuotientRank.lean` 抽象 Lean）。
+  $\max_G\operatorname{rank}P_G=a+\operatorname{rank}(\pi_S P_0)$（纸面 + `QuotientRank.lean` 抽象 Lean）；
+  **811 锐化**为 $\min(q,a+r)$（806 的 $a+r$ 形式需 $q\ge a+r$）。
 - **807**：Theorem 13 证明审读；补 $k\ge1$ 的隐含步骤，去掉不必要的"本原代表"；
   二次审读补"清商分母 $E_0$"（开集 $D E_0\ne0$）。结论：证明在标准 AG 事实下成立。
-- **808**：余维 1（$a=d'-1$）在 Theorem 13 下线性化：
-  $U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$；硬度只能来自 $a\le d'-2$。
+- **808**：余维 1（$a=d'-1$）在 Theorem 13 下把**固定 $U$** 的坏性线性化：
+  $U$ 坏 $\iff\exists\lambda:\pi_S(\lambda H-HZ''-G_0)=0$。外层 $\exists U$ 与复杂度仍开放（见 808 顶部注）。
 - **809/810**：$D_c$ 的非零见证（generic combination）与 $c$-次数界 $\deg_c D_c\le d'$，[已证-纸面]；
-  与 Lean 的 soundness/概率内核合成 Theorem 8/19 的单侧判定链。
+  精确 $d'$ 界**未 Lean 化**（Lean 只有 $\le2d'$ 弱界 `MvDetDegree`；概率/单侧性内核已有 Lean）。
 - **811**：商空间最大秩锐化为 $\max_\sigma\operatorname{rank}=\min(q,a+r)$（[已证-纸面]；
   Lean 只覆盖 $q\ge a+r$ 的一半）。
-- **812**：$a=d'-2$ 的每个二阶子式是**秩 $\le4$ 的二次型**；"一方程对一子式"的 $\exists\mathbb R$ 归约被结构挡住
+- **812**：$a=d'-2$ 的每个二阶子式是**秩 $\le4$ 的二次型**；"一方程对一子式"的**朴素** $\exists\mathbb R$ 编码被结构挡住
   ——**不是**不可能性定理，合取 + $\exists\lambda$ 仍可能表达更多。
-- **813**：rank-1 仿射子空间的直接嵌入**被反例挡住**——秩 2 仿射族可以不含秩 1 矩阵，却仍使 pencil 在某 $\lambda$
-  处秩 $<2$（`thin_rank1_embed.py`）。q1_true 该候选目标目前不成立。
-- **814–816**：坏集 $\mathcal B_a$ 是**构造集、非闭**（814，$x\lambda-1$ 反例）；$Z''=0$ 时 $\mathcal C_a$ 至少有
-  $\binom{t}{a}$ 个分量（815，分量枚举指数爆炸）；构造集包含**不能只查一般点**（816）。
-  故"分量枚举 + 一般点"路线在 $a=d'-2$ 不成立。
+- **813**：rank-1 仿射子空间的**直接**嵌入被反例挡住——秩 2 仿射族可以不含秩 1 矩阵，却仍使 pencil 在某 $\lambda$
+  处秩 $<2$（`thin_rank1_embed.py`）。这只是"直接嵌入"不成立，不是硬度路线整体被否。
+- **814–816（已更正）**：814 的"$\mathcal B_a$ 非闭"**不成立**——$\mathcal B_a$ 在固定层上闭
+  （803 / Paper V 推论 12），$x\lambda-1$ 只是一般投影的警示例；815 把 $U\mapsto U\cap T$ 的纤维当成不可约分量，
+  而 $Z''=0$ 时 $\mathcal C_a$ 不可约；816 依赖 814 的前提，随之撤回。
+  故"分量枚举 + 一般点"**没有**被否定（805 的分支一般点判据仍成立），开放的是分量分解的成本。
 
-- **当前缺口**：$a\le d'-2$ **既没有归约、也没有算法骨架**。THIN-FEAS 只知"可判定"（代数闭域量词消去），
-  XP / 多项式均未证；正确对象是 $\mathcal C_a\setminus\mathcal B_a$ 的构造集空判定，而不是分量枚举。
+- **当前缺口**：$a\le d'-2$ 目前**既没有归约、也没有可用判据**。THIN-FEAS 只知"可判定"（代数闭域量词消去），
+  XP / 多项式均未证；正确对象是 $C_a\subseteq B_a$（$B_a$ 闭），可行路线是"分量分解 + 每分量一般点"（805），
+  缺口是分量数/参数化是否有与 $k,d',t$ 无关的界。
 - **下一步（先定一个再动手）**：
-  1. q1_false：找**不分解分量**的整体判据（805 末尾的"临界谱分支"路线：$\lambda_i$ 作为 $\mathbb C(C_{a,i})$ 上的代数函数 + 次数界）；
+  1. q1_false：找**不分解分量**的整体判据（805 末尾的"临界谱分支"路线：$\lambda_i$ 作为 $\mathbb C(C_{a,i})$ 上的代数函数 + 次数界），
+     或给出 $a=d'-2$ 时 $\mathcal C_a$ 的分量界；
   2. q1_true：只在"秩 $\le4$ 二次型 + 合取 + $\exists\lambda$"里找 $\exists\mathbb R$-hard 子问题（812 的残留口）。
 
 
