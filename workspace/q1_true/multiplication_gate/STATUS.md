@@ -162,3 +162,7 @@
 - [829](attempts/829_single_leak_H_universal.md)：**单行泄漏族 $H$-通用**——$L_0=0$、$\operatorname{rank}W=1$ 时，
   任意满列秩 $U$ 都可实现为 $H$（$H_A=UJ_r+te_1^{\mathsf T}$，$t\notin\operatorname{col}U$）；
   故**任何只约束 $H$ 的门都可被绕过**。下一步：$L_0\ne0$ 且 $s_0<\rho_{\rm cap}$ 的族。
+- [830](attempts/830_rank1_W_gate.md)：**rank-one $W$ 的 sound 乘法门**（数据分离型，$q=r_0=3$）——
+  $s_0=2/3$、$\rho_{\rm cap}=2$，故门外不可行、门上 $\operatorname{rank}P(\lambda)=2\ \forall\lambda$，
+  q1 可行 $\iff z=xy$（无坏参数）。另收两条引理：图型 $\Gamma_V$ no-go、秩一泄漏可观测性判据。
+  **仍未解决变量编码**（无自由行）。
