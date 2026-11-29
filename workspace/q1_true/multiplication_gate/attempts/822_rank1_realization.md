@@ -1,5 +1,9 @@
 # 822 L1-realization：$W\ne0$ 的秩一逃逸可实现，以及 rank-floor 原则
 
+> **2026-11-29 更正（重要）**：原来的 $n=4$ 实例**不满足** $K_0=\operatorname{im}N$——那里 $[C;CA]$ 满秩，
+> $K_0=0$，所以它不是合法 q1 实例，原脚本的秩检查是平凡通过。**修正实例见下文 §"修正实例（$n=6$）"**。
+> 822 的**判据**与 **rank-floor 不等式**不受影响；失效的只是那个实例与脚本。
+
 ## 目标
 
 回答 821 留下的开放问题：$W\ne0$ 时，能否选自由行 $L$ 实现 $H_A=av^{\mathsf T}$ 且 $a\notin\operatorname{span}\{u\}$？
@@ -44,6 +48,20 @@ $$\big(u_i v^{\mathsf T},\ a_i v^{\mathsf T}\big)\in\operatorname{row}(M)\subset
 $L_0\ne0$ 时前 $r_0$ 行固定为 $L_0$，还需前 $r_0$ 个目标行等于 $L_0M$。
 
 > **范围**：本实例只是判据可满足的一个检查（[初步验证]）；它**不**证明"所有 $W\ne0$ 的 q1 实例都能实现秩一逃逸"。
+
+## 修正实例（$n=6$，[已证-纸面]）
+
+$n=6$，$A e_1=e_3$、$A e_2=e_4$、$A e_3=e_5$、$A e_4=e_6$，其余为 $0$；
+$C=\begin{bmatrix}e_5^{\mathsf T}\\e_6^{\mathsf T}\end{bmatrix}$，$N=[e_1\ e_2]$。
+则 $CA=\begin{bmatrix}e_3^{\mathsf T}\\e_4^{\mathsf T}\end{bmatrix}$，故
+$$K_0=\ker[C;CA]=\operatorname{span}\{e_1,e_2\}=\operatorname{im}N\ \checkmark .$$
+取 $L=\begin{bmatrix}1&1&0&0&0&0\\0&0&1&1&0&0\end{bmatrix}$，则
+$$H=LN=\begin{bmatrix}1&1\\0&0\end{bmatrix}=uv^{\mathsf T},\qquad
+H_A=LAN=\begin{bmatrix}0&0\\1&1\end{bmatrix}=av^{\mathsf T},$$
+其中 $u=(1,0)$、$a=(0,1)$、$v=(1,1)$，$a\notin\operatorname{span}\{u\}$。
+$(5a)$：$\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]=5$；
+$(5b)$：$CA,C$ 给出 $e_3,e_4,e_5,e_6$，$P(\lambda)$ 的两行补 $e_1+e_2$ 方向，故秩恒为 $5$（纸面）。
+该实例仍是[初步验证]级（单例），但 $K_0=\operatorname{im}N$ 已按定义检查。
 
 ## 结论 1：L1-realization 有判据；实例上为 YES（初步验证）
 

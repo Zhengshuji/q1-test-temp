@@ -140,9 +140,9 @@
   **L1-full**：秩一 $H$ 的 $(5a)\wedge(5b)\iff H_A=av^{\mathsf T},a\notin\operatorname{span}\{u\}$；
   推论 L1-W0：$W=0$ 时无秩一完整解（更正 605）；609 情形 B 有误（已加横幅）；
   实例分类：530 数据分离，598/601/602/613 无效门。
-- [822](attempts/822_rank1_realization.md)：**L1-realization 的判据与一个实例**——$n=4,q=2,L_0=0,Z'=0$ 的显式实例
-  （[初步验证]），$H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$、$a\notin\operatorname{span}\{u\}$；
-  并给出 **rank-floor 原则**：$\operatorname{rank}(L_0N)\ge2$ 阻断秩一逃逸。
+- [822](attempts/822_rank1_realization.md)：**L1-realization 的判据与一个实例**——原 $n=4$ 实例经核验**无效**
+  （$K_0=0\ne\operatorname{im}N$），已换成修正的 $n=6$ 实例（[初步验证]），$H=uv^{\mathsf T}$、$H_A=av^{\mathsf T}$、$a\notin\operatorname{span}\{u\}$；
+  判据与 rank-floor 原则不受影响。
 - [823](attempts/823_rank_r_escape.md)：**rank-$r$ 逃逸引理**——$(5a)\iff H_A=A'V^{\mathsf T}$、$(5b)\iff\operatorname{rank}(\lambda U-A')=r\ \forall\lambda$；
   取 $A'=UC+W$（$\operatorname{col}W\cap\operatorname{col}U=0$）即得秩 $r$ 逃逸。
   故 rank floor 只挡 $r=1$，不挡 $r\ge2$ [已证-纸面]；实现约束开放。
@@ -156,3 +156,4 @@
   601 不排除；门上三者仍由 $(5a)$ 排除。结论：秩上界是粗筛，不能把"允许"当成"可实现"。
 - [827](attempts/827_joint_rowspace_criterion.md)：**一般 rank-$r$ 联合行空间判据**——$LM=[H|H_A]$；
   固定行匹配 + 自由行 $y_i\in\operatorname{row}(M)$；判死 K1（$s_0>r$）、K2（线性不相容）。
+  推论：$AN=NZ'$ 时**不存在任何 $r>0$ 完整解**（一般 rank 的 L1-W0）；单行泄漏族说明 $\operatorname{rank}W=1$ 已足够。

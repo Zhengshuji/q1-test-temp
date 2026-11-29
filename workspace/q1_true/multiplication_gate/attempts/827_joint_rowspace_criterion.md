@@ -47,6 +47,40 @@ $$s_0\le r\le\rho_{\rm cap},\qquad \text{且 }(U,A',V)\text{ 满足固定行匹�
 2. **$r_0\ge2$ + 一条自由行的族**：固定行给出 $s_0$，自由度只有一行。先算 $s_0$ 与 $\rho_{\rm cap}$；
    若 $s_0=\rho_{\rm cap}=r$，则自由行必须落在固定行张成里（K2 退化），可望得到 no-go。
 
+## 推论（$W=0$ 的一般 rank-$r$ no-go，[已证-纸面]）
+
+若 $AN=NZ'$，则**不存在任何 $r>0$ 的完整可行解**。
+
+**证明.** 此时 $\operatorname{row}(M)=\{(h,hZ'):h\in\operatorname{row}(N)\}$。目标行在 $\operatorname{row}(M)$ 中给出
+$A'V^{\mathsf T}=UV^{\mathsf T}Z'$。$V$ 列满秩，右乘 $V(V^{\mathsf T}V)^{-1}$：
+$$A'=UT,\qquad T:=V^{\mathsf T}Z'V(V^{\mathsf T}V)^{-1}.$$
+于是 $\lambda U-A'=U(\lambda I-T)$，在 $T$ 的任一特征值处掉秩 ⇒ $(5b)$ 失败。$\square$
+
+这覆盖 598/601/613 全体（它们都 $AN=NZ'$），且不依赖 $Z'$ 的谱结构；
+它是 821 的 L1-W0 的**一般 rank 版本**。
+
+## 单行泄漏族（$\operatorname{rank}W=1$ 已足够，[已证-纸面]）
+
+$n=r+2$、$k=r$、$q=r+1$；$N=[I_r;0;0]$、$C=e_{r+2}^{\mathsf T}$，
+
+$$A=\begin{bmatrix}J_r&0&0\\ e_1^{\mathsf T}&0&0\\ 0&1&0\end{bmatrix}\qquad(J_r\ \text{幂零 Jordan}).$$
+
+则 $CA=e_{r+1}^{\mathsf T}$，$K_0=\operatorname{im}N$，$W=AN-NJ_r$ 的秩为 **1**。
+取 $L=\begin{bmatrix}I_r&0&0\\0&1&0\end{bmatrix}$，得 $H=[I_r;0]$、$H_A=[J_r;e_1^{\mathsf T}]$，
+
+$$P(\lambda)=\begin{bmatrix}\lambda I_r-J_r\\ -e_1^{\mathsf T}\end{bmatrix}$$
+
+对一切 $\lambda$ 列满秩（$\lambda=0$ 时 $J_r$ 的核由末行打掉）。故 $\operatorname{rank}W=1$ 即可支持任意 $r$ 的完整解。$\square$
+
+这说明**实现约束不能普遍阻断**高秩逃逸；823 的 $q\ge2r$ 只是充分条件。
+
+## 切片 $\Gamma_V$（供逐族计算）
+
+$$\Gamma_V=\{(u,a):(uV^{\mathsf T},aV^{\mathsf T})\in\operatorname{row}(M)\}.$$
+
+若 $\Gamma_V$ 是图（即 $D_V:=\{a:(0,a)\in\Gamma_V\}=\{0\}$），则 $A'=UT$，$(5b)$ 必败；
+故完整可行的一个必要条件是 $D_V\ne\{0\}$。
+
 ## 与已有结果的关系
 
 - 822：$r=1$ 的判据与一个实例（初步验证）；
