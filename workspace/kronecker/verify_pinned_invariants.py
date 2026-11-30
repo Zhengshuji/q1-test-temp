@@ -3,7 +3,7 @@
 from itertools import combinations
 from math import factorial
 
-from sympy import Matrix, Poly, QQ, Rational, diag, eye, zeros
+from sympy import Matrix, Poly, QQ, Rational, diag, eye, symbols, zeros
 
 from verify_pinned_pipeline import (
     generic_specialization, plucker_defects, polynomial_pivots, rank_strata,
@@ -126,3 +126,21 @@ if __name__ == "__main__":
                 minor_checks += 1
     print("PASS: 6 determinant-divisor computations vs exact Smith, modular rank strata, "
           f"and {minor_checks} minors at one generic specialization")
+
+    # The older witness-shrinkage argument claimed that substituting
+    # u_s = z * u_{s-1} preserves nonvanishing.  That is false: a 2x2 minor is
+    # nonzero but vanishes on the diagonal.  The repair uses a single-column
+    # hyperplane instead (PINNED_HYPERPLANE_RESTRICTION.md).
+    us1, us2, us3, us4, z = symbols("us1 us2 us3 us4 z")
+    diagonal_minor = us1 * us4 - us3 * us2
+    assert diagonal_minor != 0
+    assert diagonal_minor.subs({us3: z * us1, us4: z * us2}) == 0
+
+    # Hyperplane factor counting: for deg C <= 2 in the shrinking block, three
+    # non-proportional hyperplanes must contain one with nonzero restriction.
+    certificate = (us3 - us1) * (us4 - us2) + us3
+    restrictions = [
+        certificate.subs({us3: c * us1, us4: c * us2}) for c in range(3)
+    ]
+    assert any(r != 0 for r in restrictions)
+    print("PASS: diagonal-substitution counterexample and hyperplane restriction counts")
