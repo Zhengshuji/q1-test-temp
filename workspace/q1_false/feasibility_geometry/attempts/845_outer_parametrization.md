@@ -158,8 +158,16 @@ $A_Q(e_3)=e_3,A_Q(e_4)=2e_4$，$S=\mathbb Ce_1$。
 $E=\mathbb Ce_3\subseteq R_T$ 时 Kalman 秩 $1=b$（可控，good）；
 $E=\bar V$（$\not\subseteq R_T$）时 Kalman 秩 $1<2$（不可控，bad）。
 
+> **推论（商不变情形的完整判据）.** 若 $A_Q(R_T)\subseteq R_T$，则
+> $$U\ \text{good}\iff E\subseteq R_T,\ E\ \text{是}\ A_Q\text{-不变},\ \operatorname{rank}\mathcal K(A_Q|_E,A_T|_S)=b,\ q>d'.$$
+> 即：$E$ 取遍 $R_T$ 中 $A_Q$-不变的 $b$ 维子空间，逐个检查 Kalman 可控性。
+
+**证明.** 由上面的定理，$U$ 可控的必要条件是 $E\subseteq R_T$；此时 $Q_E=0$，相容性自动，
+并且 $\Gamma|_E=A_Q|_E$（差一个落在 $E$ 内的反馈项，不影响可控性）。再由 836 的分类
+"good $\iff$ 可控且 $q>d'$" 即得。$\square$
+
 **意义**：在 $A_Q(R_T)\subseteq R_T$ 的约化下，外层只剩
-$$E\subseteq R_T\ \text{且}\ A_Q\text{-不变},\quad \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{可控},$$
+$$E\subseteq R_T,\ A_Q\text{-不变},\ \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{可控},$$
 即一个**有限维不变子空间 + 可控性**问题；$b>\tau$ 时整层直接 NO。
 
 ## 秩分层（下一步的载体）
@@ -195,7 +203,8 @@ $b\le\tau$ 时只需看 $E\subseteq R_T$ 的 $A_Q$-不变子空间与可控性�
 $\dim T_E=t-\tau+\dim(R_T\cap E)$ 与 $\rho(E)=\dim(R_T+E)-b$ 两个公式。
 
 [verify_quotient_regime.py](../verify_quotient_regime.py)：$A_Q(R_T)\subseteq R_T$ 的小例子，
-$E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏（不可控）。
+$E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏（不可控）；
+并对 $E=\mathbb Ce_3$、$q=3>d'=2$ 的实例算出纤维 gcd $=1$（good）——与推论一致。
 
 ## 最终结论
 

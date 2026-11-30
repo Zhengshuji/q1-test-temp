@@ -60,4 +60,29 @@ print("E1=Ce3  Kalman rank =", kalman_rank(E1, S), " (期望 1, 可控)")
 print("E2=V̄    Kalman rank =", kalman_rank(E2, S), " (期望 1 < 2, 不可控)")
 assert kalman_rank(E1, S) == 1
 assert kalman_rank(E2, S) < 2
+
+# --- 端到端：E=Ce3（⊆R_T）的纤维 gcd 应为 1（good）---
+from itertools import combinations
+
+lam = sp.symbols("lam")
+Z = sp.zeros(k, k)
+Z[0, 2] = 1   # e1 -> e3
+Z[2, 2] = 1   # e3 -> e3
+Z[3, 3] = 2   # e4 -> 2 e4
+H = sp.Matrix.vstack(e[0], e[2], e[0] + e[2])  # q=3 > d'=2
+g1, g2, g3 = sp.symbols("g1 g2 g3")
+G = sp.Matrix.vstack(g1 * e[0], g2 * e[0], g3 * e[0])
+P = sp.expand(lam * H - H * Z - G)
+mins = []
+for ri in combinations(range(3), 2):
+    for ci in combinations(range(k), 2):
+        d = sp.expand(P[list(ri), list(ci)].det())
+        if d != 0:
+            mins.append(d)
+g = sp.Integer(0)
+for d in mins:
+    g = sp.gcd(g, d)
+print("纤维 gcd =", sp.factor(g), " deg =", sp.degree(g, lam))
+assert sp.degree(g, lam) == 0, "E=Ce3 应当 good"
 print("OK")
+
