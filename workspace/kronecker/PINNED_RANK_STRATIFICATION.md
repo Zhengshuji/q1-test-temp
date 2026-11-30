@@ -82,8 +82,8 @@ $\le\deg f$，节点数 $O(\deg f)$。
 $s_1\mid\cdots\mid s_\rho$。行列式因子与 Smith 对角元的关系是
 $\delta_j=\prod_{i\le j}s_i$（$j\le\rho$），$j>\rho$ 时 $\delta_j=0$；一次 Smith 计算即得全部 $\delta_j$。
 方阵非奇异情形的确定性多项式时间算法见 Kaltofen–Krishnamoorthy–Saunders
-（*SIAM J. Alg. Disc. Meth.* 8 (1987), 683–690）Thm 4.1；矩形/秩亏情形按该文 §3 的说明推广。
-**矩形秩亏推广的完整位长记账仍需独立写出**（见 §5）。
+（*SIAM J. Alg. Disc. Meth.* 8 (1987), 683–690）Thm 4.1；**矩形/秩亏情形不能把该定理原样引用**，
+需用 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §3 的 Bézout 秩保持引理（引理 4）推广。
 
 **三方面的界.**
 

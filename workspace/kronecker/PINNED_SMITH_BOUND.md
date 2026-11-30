@@ -1,86 +1,152 @@
-# 矩形秩亏 Smith：位长记账草案
+# 矩形秩亏 Smith：清分母、坏素数与位长记账
 
-> 2026-11-30。对象是 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) §5 第 1 项：
-> 把"$\delta_j$ 可由确定性 Smith 算法给出"补成带位长记账的引理。
-> 本文只做**可以严格写出的部分**（清分母、次数/高度界、素数个数下界），
-> 把坏素数判定与重构验证标为待补；**不是**已完成的复杂度定理。
+> 2026-11-30（按审阅意见重写）。对象是 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md)
+> §5 第 1 项。本文把位长记账写到可引用的程度：归一化、次数/高度界、坏素数的 Bézout 判据与计数、
+> 多数票 + CRT。仍不声称实现常数与模素数 Smith 的具体算法细节（后者引用 Kannan）。
 
-## 1. 输入与清分母
+## 1. 编码与归一化
 
-设 $M\in\mathbb Q[t]^{m\times n}$，$\deg M_{ij}\le d$，元素的分子、分母整数绝对值 $\le 2^\tau$。
-取公共分母 $D=\operatorname{lcm}$（各元素分母），$M^\ast=D\,M\in\mathbb Z[t]^{m\times n}$。
+设 $M\in\mathbb Q[t]^{m\times n}$，逐系数写成
 
-- $D\le 2^{mn\tau}$，故 $M^\ast$ 的系数高度 $H\le 2^{\tau(mn+1)}$，位长 $\tau'=O(mn\tau)$。
-- 每个 $j$ 阶子式满足 $\det M^\ast_{I,J}=D^j\det M_{I,J}$，故
-  $$\delta_j(M^\ast)=D^j\,\delta_j(M)$$
-  （两边都取首一；首项系数同时乘 $D^j$）。
-- 因此只需对 $M^\ast\in\mathbb Z[t]^{m\times n}$ 计算 $\delta_j$，最后按 $D^{-j}$ 还原。
+$$
+M_{ij}(t)=\sum_{\ell=0}^{d}\frac{u_{ij\ell}}{v_{ij\ell}}t^\ell,
+\qquad |u_{ij\ell}|,|v_{ij\ell}|\le 2^\tau .
+$$
 
-## 2. 次数与高度界（严格）
+令 $s=mn(d+1)$，$D$ 为全部系数分母的最小公倍数：
+
+$$
+D\le\prod_{i,j,\ell}v_{ij\ell}\le 2^{s\tau},\qquad
+M^\ast=D\,M\in\mathbb Z[t]^{m\times n},\qquad
+H\le 2^{\tau}D\le 2^{(s+1)\tau}.
+$$
+
+记 $\tau^\ast=\lceil\log_2 H\rceil=O\bigl(mn(d+1)\tau\bigr)$。
+
+**首一 gcd 在标量缩放下的不变性.** 每个 $j$ 阶子式满足
+$\det M^\ast_{I,J}=D^j\det M_{I,J}$；所有 $j$ 阶子式同乘 $D^j$，而 $\delta_j$ 取**首一** gcd，
+故
+
+$$
+\boxed{\ \delta_j(M^\ast)=\delta_j(M)\ }
+$$
+
+（不是 $D^j\delta_j(M)$；最后也不需要除以 $D^j$）。
+
+> **编码约定**：上面的 $D$ 按**逐系数**分母取。若输入约定为每个矩阵元素只有一个公共分母，
+> 则 $D\le 2^{mn\tau}$、$\tau^\ast=O(mn\tau)$。论文必须写明采用哪一种。
+
+## 2. 次数与高度界
 
 **引理 1.** $\deg\delta_j\le jd$。
 
-*证明*：$j$ 阶子式是 $j$ 个次数 $\le d$ 的多项式之积的和，次数 $\le jd$；gcd 不增次。$\square$
+**引理 2（子式高度）.** 任一 $j$ 阶子式的系数满足
+$|c|\le H_j:=j!\,(d+1)^{j-1}H^{j}$（排列展开；每个乘积的单个系数至多 $(d+1)^{j-1}$ 项）。
 
-**引理 2.** 设 $f\in\mathbb Z[t]$ 是某个 $j$ 阶子式，$\deg f\le jd$，系数 $|f_k|\le H_j$。
-若 $\delta_j\mid f$（在 $\mathbb Q[t]$ 中）且 $\delta_j$ 首一，则
-$$\operatorname{bitsize}(\delta_j)\le jd+\log_2 H_j+O(1).$$
+**引理 3（Mignotte）.** 设 $g_j$ 是全部 $j$ 阶子式的整数本原 gcd（正首项），$f$ 是其中任一非零子式。
+则
+$$
+\|g_j\|_1\le 2^{\deg g_j}\|f_{\mathrm{prim}}\|_2
+\le 2^{jd}\sqrt{jd+1}\,H_j ,
+$$
+其中 $\|f_{\mathrm{prim}}\|_2\le\sqrt{jd+1}\,H_j$。于是首一 gcd $\delta_j=g_j/\operatorname{lc}(g_j)$
+的每个有理系数的分子、分母均不超过 $C_j=2^{jd}\sqrt{jd+1}\,H_j$，位长
 
-*证明*：Mignotte 界：整系数多项式的整系数因子 $g\mid f$ 满足
-$\|g\|_\infty\le 2^{\deg g}\|f\|_\infty$。取 $g$ 为 $f/\operatorname{lc}(f)\cdot$（首一化的因子），
-分母由 $\operatorname{lc}(f)$ 控制，位长多 $\log H_j$。$\square$
+$$
+B_j\le jd+\log_2 H_j+\tfrac12\log_2(jd+1)+O(1).
+$$
 
-**推论.** 任一 $j$ 阶子式的系数满足
-$|f_k|\le j!\,(d+1)^{j-1}H^j$（排列展开；每个乘积的单个系数至多 $(d+1)^{j-1}$ 项）。
-故
-$$\operatorname{bitsize}(\delta_j)\le jd+j\tau'+j\log_2(j(d+1))+O(1)
-=O\bigl(jd+j\,mn\tau+j\log(j(d+1))\bigr).$$
+记 $B=\max_{1\le j\le\rho}B_j=O\bigl(\rho d+\rho\tau^\ast+\rho\log(\rho(d+1))\bigr)$。
 
-## 3. 模算法骨架与素数个数
+## 3. 坏素数：判据与计数
 
-**骨架**（KKS 1987 的确定性框架）：对一组素数 $p$，
+### 3.1 秩不降、首项非零**不够**
 
-1. 约化 $M^\ast\bmod p$ 得 $M_p\in\mathbb F_p[t]^{m\times n}$；
-2. 在 $\mathbb F_p[t]$ 上算 Smith 形，取前 $j$ 个不变因子之积 $\delta_{j,p}$；
-3. 对 $\delta_{j,p}$ 的系数做 CRT 重构（有理重构），得到 $\delta_j$ 的候选；
-4. 用"多数票 + 验证"排除坏素数。
+$M(t)=\operatorname{diag}(t,t+2)$：$\delta_1=1$，$\delta_2=t(t+2)$。模 $p=2$ 后
+$M_2=\operatorname{diag}(t,t)$，秩仍为 $2$、首项系数非零，但 $\delta_{1,2}=t\ne1$。
+原因：模约化可能让原本互素的多项式出现新的公因子。所以坏素数的判据必须更强。
 
-**坏素数.** $p$ 坏，当且仅当 $\operatorname{rank}_{\mathbb F_p(t)}M_p<\rho$，或某个不变因子的首项系数在
-$\bmod p$ 下为零。坏素数集合是有限个非零整数的素因子之并：这些整数是某个非零 $\rho$ 阶子式的系数
-与各 $\delta_j$ 的首项系数。它们的绝对值 $\le 2^{\operatorname{bitsize}}$，故**不同坏素数的个数**
-不超过这些整数的总位长，即 $O\bigl(mn\tau+md\bigr)$（多项式）。
+### 3.2 Bézout 线性系统与秩保持证书
 
-**素数个数.** 要重构分子分母位长 $\le B=O(jd+jmn\tau+j\log(j(d+1)))$ 的有理数，需
-$\prod p>2^{2B+1}$。取 $p\le P$，则素数个数
-$$O\bigl(B/\log P\bigr).$$
-取 $P$ 为与输入位长同阶的多项式（例如 $P=2^{\lceil\log_2 B\rceil+2}$），则素数个数为多项式。
+设 $f_{j,1},\dots,f_{j,T_j}$ 为全部 $j$ 阶子式（$T_j=\binom{m}{j}\binom{n}{j}$），
+$g_j$ 为它们的本原 gcd（正首项）。因 $g_j\mid f_{j,\nu}$，存在 $u_\nu\in\mathbb Q[t]$ 使
 
-## 4. 各环节的位代价（在 $\S3$ 的素数集固定后）
+$$
+\sum_{\nu=1}^{T_j}u_\nu f_{j,\nu}=g_j,\qquad \deg u_\nu<D_j:=jd .
+$$
 
-| 环节 | 代价 |
-|---|---|
-| 约化 $\bmod p$ | $O(mn\,d\log P)$ 位 |
-| $\mathbb F_p[t]$ 上 Smith | $\operatorname{poly}(m,n,d,\log P)$ 位（标准 Euclid 消元；次数 $\le n d$） |
-| 每个系数的 CRT | $O(\#P\cdot\log P)$ 位 |
-| 有理重构 | $O(B^2)$ 位 |
-| 验证 | 待补（见 §5） |
+把 $u_\nu$ 的系数（$T_j\cdot D_j$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数（至多 $2D_j$ 个），
+得整数矩阵 $F_j$（$2D_j$ 行）。令 $b=\operatorname{coeff}(g_j)$，$r_j=\operatorname{rank}_{\mathbb Q}F_j$。
+Bézout 方程给出 $\operatorname{rank}F_j=\operatorname{rank}[F_j\mid b]$；取一个非零的 $r_j$ 阶子式
+$\Delta_j\in\mathbb Z\setminus\{0\}$ 作为**秩保持证书**。另取一个非零 $j$ 阶子式 $f_j^0$，
+记 $\ell_j=\operatorname{lc}(f_j^0)\ne0$。
 
-合计在素数集固定后为 $\operatorname{poly}(m,n,d,\tau)$。
+**引理 4（模素数 gcd 保持）.** 若 $p\nmid\Delta_j\ell_j$，则
+$$
+\gcd_\nu(f_{j,\nu}\bmod p)\ =\ g_j\bmod p
+$$
+（允许差非零常数；两边首一后严格相等）。因此 $\delta_{j,p}=\delta_j\bmod p$。
 
-## 5. 仍待补的两点（本文不声称）
+*证明要点*：$p\nmid\Delta_j$ 使 $F_j$ 与增广矩阵模 $p$ 后秩仍相等，Bézout 方程模 $p$ 有解，
+故 $\gcd_\nu(\bar f_{j,\nu})\mid\bar g_j$；又 $g_j\mid f_{j,\nu}$ 给反向整除。$p\nmid\ell_j$ 保证
+$\bar g_j$ 次数不下降。$\square$
 
-1. **坏素数的确定性排除**：§3 只给了坏素数个数的上界；"多数票 + 验证"如何在不枚举子式的前提下
-   给出确定性证书，需要 KKS 的构造（其 Thm 4.1 的并行算法）或一个显式的验证子程序。
-2. **矩形秩亏的降秩处理**：$\rho$ 需先在 $\mathbb Q(t)$ 上算出（Bareiss 无分数消元，位长多项式；
-   见 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) §4 的引用）；
-   $j>\rho$ 时 $\delta_j=0$ 直接赋值。降秩输入下 Smith 形在 $\mathbb F_p[t]$ 上的非零不变因子个数
-   可能随 $p$ 变化，需与 $\rho$ 对齐后才能逐 $j$ 比较。
+### 3.3 坏素数个数的上界
 
-## 6. 结论
+Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le2D_j$，故
 
-- 清分母、$\deg\delta_j\le jd$、$\operatorname{bitsize}(\delta_j)$ 的界与素数个数的多项式界
-  都可以严格写出（§1–3）。
-- 真正未闭合的是**确定性验证**与**降秩对齐**（§5）；这两点决定 §4 的表能否升级为完整的位复杂度定理。
+$$
+\log_2|\Delta_j|\le 2D_j\log_2H_j+D_j\log_2(2D_j),\qquad
+\log_2|\ell_j|\le \log_2H_j .
+$$
+
+所有坏素数都包含在 $E=\prod_{j=1}^{\rho}\Delta_j\ell_j$ 的素因子中，于是不同坏素数的个数
+
+$$
+B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(2jd+1)\log_2H_j+jd\log_2(2jd)\Bigr]
+\ =\ O\Bigl(d\rho^3\bigl(\tau^\ast+\log(\rho(d+1)+2)\bigr)\Bigr).
+$$
+
+$d=0$ 时所有非零行列式因子为 $1$，单独处理。**注意**：$\Delta_j$ 只用于计数，不必实际构造或枚举子式。
+
+## 4. 确定性重构：多数票 + CRT
+
+取前 $K=2B_{\mathrm{bad}}+2B+3$ 个素数。对每个素数 $p$：
+
+1. 若 $p\mid E_0:=\prod_{j=1}^{\rho}\ell_j$，跳过（只需 $\gcd(p,E_0)$，不必分解 $E_0$）；
+2. 计算 $M^\ast\bmod p$ 的矩形 Smith 形（$\mathbb F_p[t]$ 上，引用 Kannan 的多项式矩阵算法），
+   记录次数向量 $\mathbf d(p)=(\deg s_{1,p},\dots,\deg s_{\rho_p,p})$。
+
+坏素数至多 $B_{\mathrm{bad}}$ 个，故至少 $K-B_{\mathrm{bad}}>K/2$ 个素数保持全部行列式因子，
+它们的次数向量相同且等于真实值。取严格多数票的次数向量，得集合 $G$，$|G|>K/2$。
+对 $p\in G$，若次数向量与真实值一致，则 $\delta_{j,p}=\delta_j\bmod p$（引理 4）。
+
+CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（分子、分母 $\le 2^B$）
+可唯一有理重构。最后的确定性检查：
+
+- 逐 $p\in G$ 比较重构的 $\delta_j\bmod p$ 与 $\delta_{j,p}$；
+- 首一性；$\delta_{j-1}\mid\delta_j$；次数向量与多数票一致；
+- $j>\rho$ 直接返回 $0$。
+
+这些检查不枚举子式，全部是多项式位运算。
+
+## 5. 矩形、秩亏与 KKS 的引用范围
+
+- 先算 $\rho=\operatorname{rank}_{\mathbb Q(t)}M^\ast$（Bareiss 无分数消元，位长多项式）；
+  $j>\rho$ 时 $\delta_j=0$ 直接赋值。
+- 模素数 Smith 在 $\mathbb F_p[t]$ 上计算；降秩输入下非零不变因子个数可能随 $p$ 变化，
+  用次数向量的多数票与 $\rho$ 对齐。
+- **KKS 1987 的引用范围**：其 §4 Theorem 4.1 给出**非奇异方阵**的确定性模素数重构算法；
+  本文把其 Bézout 线性系统论证推广到全部 $j$ 阶子式的集合（引理 4），从而覆盖矩形、秩亏输入。
+  不应把方阵定理原样写成矩形定理。
+
+## 6. 仍未闭合
+
+1. **Bézout 次数界** $\deg u_\nu<D_j$ 的严格证明（从 $g_j\mid f_{j,\nu}$ 与
+   $\gcd_\nu f_{j,\nu}=g_j$ 推出）；
+2. **$\ell_j$ 的确定性计算**（找一个非零 $j$ 阶子式；用 $\mathbb Q(t)$ 上的消元主元即可，需写出位长）；
+3. 模素数 Smith 算法在矩形、秩亏输入下的复杂度引用与常数；
+4. 与 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) 的秩对齐细节。
 
 ## 7. 相关文件
 
