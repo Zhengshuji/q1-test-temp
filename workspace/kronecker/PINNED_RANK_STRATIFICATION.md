@@ -64,7 +64,8 @@ $$
 ## 3. 用到拟阵交查询上
 
 设当前分支的根集合由平方自由因子 $f\mid p$ 表示。一次独立性查询涉及列子矩阵
-$M_S(t)$（$|S|=h$）。令
+$M_S(t)$（$|S|=h$）。查询流程：先算 $M_S$ 在 $\mathbb Q(t)$ 上的秩；若 $<h$，直接返回"依赖"；
+否则取一个非零 $h$ 阶参考子式，把它的根按独立性二分。令
 
 $$
 d_S=\gcd\bigl(f,\ \delta_h(M_S)\bigr).
@@ -86,9 +87,16 @@ $\bigoplus_{i=1}^{m}S_{a_i}$（维数 $N_0=\sum_i(a_i+1)=A+b\le n$）。
   清分母后整数高度同为 $\operatorname{poly}(\mathcal L)$。
 
 于是 $M_S$ 是 $N_0\times h$（$h\le N_0$）的多项式矩阵，元素次数 $\le n$、高度
-$\operatorname{poly}(\mathcal L)$。$\delta_h(M_S)$ 的次数 $\le hn\le n^2$、位长为
-$\operatorname{poly}(\mathcal L)$；$\gcd(f,\delta_h)$ 的位成本由
-[PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §2–4 的界控制，仍是 $\operatorname{poly}(\mathcal L)$。
+$\operatorname{poly}(\mathcal L)$。$\delta_h(M_S)$ 的粗界为 $\deg\le hn\le n^2$、位长
+$\operatorname{poly}(\mathcal L)$。
+
+**结构化行次数.** 对主定理中的 $M_S$，第 $i$ 行来自块 $a_i-e_j$，故一个 $h$ 阶子式满足
+$\deg\le\sum_{i\in I}a_i-\sum_{j\in J}e_j\le a_\Sigma\le n$；这个更紧的界只在结构化的 $M_S$ 上成立
+（一般查询用上面的 $hn$ 粗界）。两者不冲突。
+
+$\gcd(f,\delta_h)$ 的位成本：主算法走 §8 的模 $f$ Schur 分支（不先算全局 $\delta_h$）；
+若用全局 $\delta_h$，则由 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §2–4 的界控制。两条路都是
+$\operatorname{poly}(\mathcal L)$。
 这关闭了原先 §5.2 的接口。
 
 ## 4. $\delta_j$ 的计算：Smith 标准形路线
@@ -177,7 +185,12 @@ $$
 
 **根集合细化。** 初始以 $p$ 表示所有根。对每个 $h$，用加边子式和 gcd 按 $J_h$ 的特化秩细化每个当前因子。当前主元子式须在分支的全部根上非零。一个加边子式的 gcd 给出其消失的根，在其余根上升级主元。若所有加边子式都消失，则由 Schur 补得到该分支的秩。每层始终划分同一个 $p$ 的根集合，故最多有 $\deg p$ 个非空因子。各末端因子上的赋值序列恒定，用上式计算其在 $\delta_j$ 中的指数，再相乘即可。
 
-**位界。** $L\le\rho d$。Taylor 系数由原有理系数乘二项式系数得到，所以矩阵尺寸、次数与位长均受 $\operatorname{poly}(r,s,d,\mathcal L)$ 控制。加边子式可直接在当前矩阵上用有理行列式和插值计算。每个根至多经历 $h\min(r,s)$ 次主元升级，所有真分裂按根分割，因此每一层的总节点数是多项式。分支因子始终整除同一个 $p$，位长由其因子高度界控制。输出的每个 $\delta_j$ 整除 $\Delta$，重构也保持多项式次数与位长。
+**位界。** $L\le\rho d$。$J_h$ 是 $rh\times sh$ 的块矩阵，$h\le L\le\rho d\le n^2$，故尺寸至多
+$\rho n^2\times\rho n^2$；元素次数 $\le n$（Taylor 系数为原系数乘二项式系数），清分母后位长
+$\operatorname{poly}(\mathcal L,\log n)$。加边子式可直接在当前矩阵上用有理行列式和插值计算。
+每个根至多经历 $h\min(r,s)$ 次主元升级，所有真分裂按根分割，因此每一层的总节点数是多项式。
+分支因子始终整除同一个 $p$，位长由其因子高度界控制。输出的每个 $\delta_j$ 整除 $\Delta$，
+重构也保持多项式次数与位长。
 
 [精确回归](verify_pinned_invariants.py)在 6 支铅笔上与 Smith 形的累计因子完全一致，覆盖矩形秩亏、重复根、非实根及参考子式的多余根。Kronecker 主定理继续使用更小的局部加边秩查询和所需的最高子式总重数。
 
@@ -186,6 +199,11 @@ $$
 ## 8. 模平方自由因子的 Schur 消元
 
 主算法的局部秩查询可以直接维护模 $f$ 的 Schur 补。这里 $f$ 是原平方自由参考因子的分支因子。节点保存已消去的主元数 $k$，以及 Schur 补各项在 $\mathbb Q[t]/(f)$ 中的标准余式。初始化取原矩阵模 $f$，令 $k=0$。
+
+**循环不变量.** 节点写为 $(f,I,J,\Delta_{I,J},S)$：$f$ 平方自由；$I,J$ 是已消去的原始行、列索引；
+$\Delta_{I,J}$ 是当前主元子式；$\gcd(f,\Delta_{I,J})=1$（主元在当前根集上可逆）；$S$ 是标准余式矩阵，且
+$$S_{ij}\equiv\frac{\det M_{I+i,J+j}}{\Delta_{I,J}}\pmod f .$$
+这条恒等式由 Schur 补公式与 bordered minor 恒等式直接得出，是下面高度界的基础。
 
 若全部余式为零，则每个根处的秩均为 $k$。否则取一个非零余式 $v$，令 $d=\gcd(v,f)$。在 $d$ 的根上保留当前主元数并将现有矩阵模 $d$。在 $f/d$ 的根上，$v$ 是单位，可以用模逆作一次 Schur 更新、删除一行一列，并把 $k$ 加一。每个根上都与相同标量主元的消元一致，因此返回的秩分层与加边子式算法相同。其节点数由根数和主元数的乘积界住。
 

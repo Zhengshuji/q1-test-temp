@@ -89,7 +89,7 @@ $N=\max_i\deg h_i\ge1$。则存在 $u_i$，$\deg u_i\le N-1$，且 $\sum_i u_i h
 
 （界的尖锐性：$h_1=t^N$、$h_2=(t-1)^N$ 时任何 Bézout 系数都有 $\deg u_i\ge N-1$。）
 
-对 $h_\nu=f_{j,\nu}/g_j$ 应用引理 4（$N=D_j$，$D_j\ge1$），得到 $B_u=D_j-1$。
+对 $h_\nu=f_{j,\nu}/g_j$ 应用引理 4（$N=D_j:=jd$，$D_j\ge1$），得到 $B_u=D_j-1$。
 乘积 $u_\nu f_{j,\nu}$ 的次数 $\le(D_j-1)+D_j=2D_j-1$，故线性系统取
 $R_j=2D_j$ 行（系数 $t^0,\dots,t^{2D_j-1}$；$b=\operatorname{coeff}(g_j)$ 补零对齐）。
 $D_j=0$（即 $d=0$）时所有子式为常数、$\delta_j$ 为常数，不需要这一支。
@@ -143,7 +143,12 @@ $d=0$ 时所有非零行列式因子为 $1$，单独处理。**注意**：$\Delt
 
 坏素数至多 $B_{\mathrm{bad}}$ 个，故至少 $K-B_{\mathrm{bad}}>K/2$ 个素数保持全部行列式因子，
 它们的次数向量相同且等于真实值。取严格多数票的次数向量，得集合 $G$，$|G|>K/2$。
-对 $p\in G$，若次数向量与真实值一致，则 $\delta_{j,p}=\delta_j\bmod p$（引理 4）。
+对 $p\in G$，模 $p$ 的 Smith 次数向量与真实值一致，故 $\deg\delta_{j,p}=\deg\delta_j$。
+另一方面 $p\nmid E_0$ 给出 $p\nmid\ell_j$，而 $\operatorname{lc}(g_j)\mid\operatorname{lc}(f_j^0)=\ell_j$，
+故 $\deg(\bar g_j)=\deg g_j$；又 $\bar g_j\mid\gcd_\nu(\bar f_{j,\nu})=\delta_{j,p}$。
+于是两个首一多项式次数相同且一个整除另一个，故
+$\delta_{j,p}=\operatorname{monic}(\bar g_j)=\delta_j\bmod p$。
+**这一步不需要 $p\nmid\Delta_j$**（引理 5 只用于给出坏素数的上界）。
 
 CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（分子、分母 $\le 2^B$）
 可唯一有理重构。最后的确定性检查：
@@ -156,9 +161,10 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
 
 ## 5. 矩形、秩亏与 KKS 的引用范围
 
-- **秩**：先算 $\rho=\operatorname{rank}_{\mathbb Q(t)}M^\ast$。用 Bareiss 无分数消元（每步消去只做
-  乘减，不做除法），第 $j$ 个主元对应某个 $j$ 阶子式的行列式；消元过程中间量都是原矩阵的子式，
-  由引理 2 界住，步数与位长均为多项式。$j>\rho$ 时 $\delta_j=0$ 直接赋值。
+- **秩**：先算 $\rho=\operatorname{rank}_{\mathbb Q(t)}M^\ast$。用 Bareiss 无分数消元（每步做乘、减与
+  **精确除法**：除以上一主元，整除性由 Sylvester 恒等式保证；不做一般有理数除法），第 $j$ 个主元对应
+  某个 $j$ 阶子式的行列式；消元过程中间量都是原矩阵的子式，由引理 2 界住，步数与位长均为多项式。
+  $j>\rho$ 时 $\delta_j=0$ 直接赋值。
 - **$\ell_j$ 的计算**：同一消元的第 $j$ 个主元给出一个非零 $j$ 阶子式 $f_j^0$；其系数由引理 2 界住，
   $\ell_j=\operatorname{lc}(f_j^0)$ 是其中一个非零系数，故 $\log_2|\ell_j|\le\log_2H_j+O(1)$；
   确定它只需读出该主元多项式的首项，代价已含在消元里。
@@ -168,7 +174,8 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
   Prop. 7.16 给出任意 $m\times n$、任意秩 $r$、任意主理想环（含 $\mathbb F_p[t]$）上的**确定性**
   Smith 算法：$S$ 用 $O(nm\,r^{\theta-2}\log r)$ 次环运算，含变换 $(U,V)$ 用
   $O(nm\,r^{\theta-1}(\log n+m))$。对 $\mathbb F_p[t]$，每次 Arith/Gcdex/Stab 的位代价由次数
-  $O(nd)$ 与 $\log p$ 控制，故总位复杂度为多项式。
+  $O(nd)$ 与 $\log p$ 控制（Storjohann 的复杂度模型保证中间矩阵次数为 $O(nd)$；引用时须把这一步
+  与 Prop. 7.16 的操作模型逐项对齐），故总位复杂度为多项式。
   - KKS 1987 Theorem 4.1 只覆盖 $\mathbb Q[x]$ 的**非奇异方阵**，且只写 "in P"（无显式界）；
     §1 末段的矩形推广只是 remark（cf. KKS 1990）。
   - KKS 1990（*Linear Algebra Appl.* 136:189–208）覆盖任意形状/秩，但为 **Las Vegas**。
