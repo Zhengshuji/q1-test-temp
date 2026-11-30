@@ -111,10 +111,15 @@ $$\mathcal E_a=\mathrm{Gr}(2,3)\setminus\{R_T\}$$
 3. 若 $A_Q(R_T)\not\subseteq R_T$，没有诱导 endomorphism；审读把它化为 Kronecker 表示
    $(p,D):Q\rightrightarrows Q/S$（$S=\operatorname{im}(qA_Q|_{R_T})$），并断言原条件等价于
    $B(F)\subseteq W$、$D(W)\subseteq p(W)$（$F=E\cap R_T$、$W=q(E)$）。
-   **本文核对了这一条**：在 $m=3,b=2,R_T=\mathbb Ce_1$ 的 112 组随机 $(A_Q,E)$ 上两者一致
-   （[初步验证]，见 [verify_kronecker_check.py](../verify_kronecker_check.py)）。
-   精确条件显然是 $q(A_Q(E))\subseteq W$；Kronecker 形式多了一步"用 $S$ 吸收"，
-   这一步的纸面等价还没有写出来，因此目前只当**样本支持的必要条件**使用。
+   **核对结果：它只是必要条件，不是等价。** 反例（[verify_kronecker_check.py](../verify_kronecker_check.py)）：
+   $$\bar V=\mathbb C^4,\quad R_T=\mathbb Ce_1,\quad
+   A_Q=\begin{pmatrix}-2&-2&-2&0\\-1&0&0&2\\-1&2&-2&2\\-1&1&1&2\end{pmatrix},\quad
+   E=\operatorname{span}\{(0,2,1,2)^{\mathsf T},(0,-2,-2,0)^{\mathsf T}\}.$$
+   此时 $F=E\cap R_T=0$（故 $B(F)\subseteq W$ 自动），$D(W)\subseteq p(W)$ 也成立，
+   但 $A_Q(E)\not\subseteq R_T+E$。
+   原因：$D$ 只控制模 $S$ 的像，$S=q(A_Q(R_T))$ 的分量未必能用 $F$ 吸收。
+   **精确条件仍是 $q(A_Q(E))\subseteq W$**；Kronecker 形式只能当必要条件的筛子。
+   （注：$m=3,b=2$ 时 $W=Q$，条件退化，看不出差别；反例要 $m=4,b=2$。）
 
 ## 可控性的 $(S,E,\phi)$ 形式
 
