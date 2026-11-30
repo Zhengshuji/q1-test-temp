@@ -163,6 +163,25 @@ $$a\ge1,\qquad Z''(T)\not\subseteq T,\qquad (A,B)\ \text{可控}$$
 $J$ 为 $\pi_U$ 的坐标、$C$ 为 $F_U$ 的坐标，则纤维条件等价于 $MJ=RC$，good 等价于
 $\gcd_I\det(\lambda R-M)_I=1$（[已证-纸面] 的等价改写，见 665/666 的同一判据）。
 
+### $r=1$ 的化简（$d'=a+1$）
+
+此时 $U=S\oplus\langle u_0\rangle$（取 $u_0\notin T$），$W$ 是一维，$A$ 是标量，
+$(A,B)$ 可控 $\iff B=F_U|_S\ne0$。
+
+把 $T=S\oplus T'$、$U+T=S\oplus\langle u_0\rangle\oplus T'$ 分解。每行
+$h_i=s_i+t_i u_0$，$h_iZ''=p_i+q_i u_0+\tau_i$（$p_i\in S,\ q_i\in\mathbb C,\ \tau_i\in T'$），
+纤维点 $G_i=-\tau_i+\sigma_i$（$\sigma_i\in S$ 自由）。于是
+$$P_i(\lambda)=\bigl(\lambda t_i-q_i\bigr)u_0+\bigl(\lambda s_i-p_i-\sigma_i\bigr),$$
+每行由一对标量
+$$\bigl(\ell_i(\lambda),\,S_i(\lambda)\bigr)=\bigl(\lambda t_i-q_i,\ \lambda s_i-p_i-\sigma_i\bigr)$$
+决定。因为所有行都在二维空间 $S\oplus\langle u_0\rangle$ 里，
+$$\operatorname{rank}P(\lambda)=2\iff\{(\ell_i(\lambda),S_i(\lambda))\}_i\ \text{张成}\ \mathbb C^2,$$
+所以
+$$\boxed{U\ \text{bad}\iff\exists\lambda:\ \text{所有}\ (\ell_i(\lambda),S_i(\lambda))\ \text{共线}.}$$
+$\ell_i$ 与纤维无关，$\sigma_i$ 只平移 $S_i$；$B\ne0$ 时 $\ell$ 不全为零（PBH 可控），
+此时 bad 完全由"能否选 $\sigma_i$ 使某 $\lambda$ 处共线"决定。
+$q=d'$ 时仍恒 bad（665），故 $r=1$ 的 good 只能在 $q\ge d'+1$ 出现。
+
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
 原本想用 $k=4,T=\mathbb Ce_1,d'=1,a=0,Z''=\operatorname{diag}(1,2,3,4)$、
@@ -194,8 +213,9 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **PBH 可控区域**：$(A,B)$ 可控是 good 的必要条件；此时把问题写成 $MJ=RC$ 与
-   $\gcd_I\det(\lambda R-M)_I=1$，先在小 $r$ 上判这个受约束铅笔。
+1. **$r=1$（$d'=a+1$）**：用上面的共线判据，决定是否存在 $\sigma_i$ 使所有 $\lambda$ 处
+   $\{(\ell_i(\lambda),S_i(\lambda))\}$ 都不共线；这是 $MJ=RC$ 与 $\gcd_I\det(\lambda R-M)_I=1$
+   在 $r=1$ 的具体化，且只在 $q\ge d'+1$ 时可能有 good。
 2. **一般 $Z''$ 的分量结构**：$Z''(T)\not\subseteq T$ 时 $q(UZ'')\ne\delta(q(U))$，$\mathcal C_a$ 不再是
    $\delta$-不变子空间的并；分量是否由某个仿射作用分类仍开放。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
