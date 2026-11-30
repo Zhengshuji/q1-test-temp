@@ -11,6 +11,9 @@ $\mathcal C_a$ 就有多个分量；分量恰好由该算子的不变子空间�
 $\binom{k-t}{d'-a}$（指数级）。[815](815_component_count_exponential.md) 的
 $\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍然成立**。
 
+另有一个参数无关的 no-go：**$a=0$ 时整层坏**（对任意 $q,d',Z''$，见下文定理），
+所以 THIN-FEAS 只需考虑 $a\ge1$。
+
 ## 先前工作与核对
 
 - [818](818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a=\mathcal S_a\setminus\mathcal S_{a+1}$ 不可约；
@@ -70,6 +73,25 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 覆盖范围：只这两组矩阵；命题本身是纸面证明。
 
+## $a=0$ 时整层坏（定理）
+
+> **命题.** 设 $a=\dim(U\cap T)=0$ 且 $U$ 相容（$UZ''\subseteq U+T$）。则 $U$ 是 bad 的，
+> 即 $\mathcal C_0\subseteq\mathcal B_0$。对任意 $q,d',Z'',T$ 成立。
+
+**证明.** 由 $U\cap T=0$，分解 $hZ''=\varphi(h)+\tau(h)$（$\varphi(h)\in U$、$\tau(h)\in T$）唯一。
+纤维点 $G\in T$ 满足 $hZ''+G\in U$，即 $\tau(h)+G=0$，故 $G=-\tau(h)$ 唯一确定（$a=0$ 时纤维本就是单点）。
+于是
+$$P(\lambda)h=\lambda h-hZ''-G=\lambda h-\varphi(h)=(\lambda I-\varphi)(h).$$
+$H$ 的行是 $U$ 的基，故 $\operatorname{rank}P(\lambda)=\operatorname{rank}(\lambda I-\varphi)$。
+$\varphi:U\to U$ 是复线性算子，必有特征值 $\lambda^\ast$，于是 $\operatorname{rank}P(\lambda^\ast)<d'$，
+即存在 $\lambda$ 使秩下降。$\square$
+
+**推论.** 薄层里 $a=0$（即 $d'+t<k$）的情形**自动整层坏**，THIN-FEAS 只需考虑 $a\ge1$。
+这也把 [715](715_d1_U_in_T.md) 的 $d'=1$ 结论（可行 ⇒ $U\subseteq T$）推广到任意 $d'$。
+
+**验证**：[verify_qd_a0.py](../verify_qd_a0.py) 在 $q=d'=2$、$q=3>d'=2$、$q=2,d'=1$ 三组上
+（$a=0$，不同 $Z''$）都得到 gcd 次数 $\ge1$。
+
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
 原本想用 $k=4,T=\mathbb Ce_1,d'=1,a=0,Z''=\operatorname{diag}(1,2,3,4)$、
@@ -115,6 +137,8 @@ $$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分支}\ \leftrightarr
 $$
 特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形
 不能靠"$\mathcal C_a$ 不可约"来消去枚举；"badness 在分支上是否常数"仍开放（$a=0$ 的尝试失败）。
+
+另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$），故外层只剩 $a\ge1$。
 
 ## 放弃原因
 
