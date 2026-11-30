@@ -38,12 +38,18 @@ $$UZ''\subseteq U+T\quad\Longleftrightarrow\quad \delta(W')\subseteq W'.$$
 
 **分量.** 固定 $\delta$-不变的 $W'\le V/T$（$\dim W'=d'-a$），令
 $$X_{W'}=\{U\in\mathrm{Gr}(d',V):\ q(U)=W',\ \dim(U\cap T)=a\}.$$
-则 $X_{W'}$ 是 $\mathrm{Gr}(d',q^{-1}(W'))$ 的开子集（条件 $U+T=q^{-1}(W')$ 与
-$\dim(U\cap T)=a$ 都是开条件），因而**不可约**，维数 $d'(t-a)$。
-由命题，$\mathcal C_a=\bigsqcup_{W'\ \delta\text{-不变}}X_{W'}$，且不同的 $W'$ 给出不交的 $X_{W'}$
-（$U$ 决定 $q(U)$）。因此：
+记 $E=q^{-1}(W')$（$\dim E=t+d'-a$）。$\dim(U\cap T)=a$ 在 $U+T=E$ 时自动成立
+（$d'+t-\dim E=a$），故
+$$X_{W'}=\{U\in\mathrm{Gr}(d',E):\ U+T=E\},$$
+是 $\mathrm{Gr}(d',E)$ 的**开**子集（$U+T\subseteq E$ 恒成立，$U+T=E$ 是开条件），
+因而**不可约**，维数 $d'(t-a)$。
+由命题，$\mathcal C_a=\bigsqcup_{W'\in I_r(\delta)}X_{W'}$，$I_r(\delta)=\{W'\in\mathrm{Gr}(r,V/T):\delta(W')\subseteq W'\}$，
+且不同的 $W'$ 给出不交的 $X_{W'}$（$U$ 决定 $q(U)$）。
 
-> **$\mathcal C_a$ 的不可约分支 = $\delta$ 在 $V/T$ 上的 $(d'-a)$ 维不变子空间。**
+> **分支的准确说法.** $I_r(\delta)$ 本身是闭子簇，可以可约、可以是正维的
+> （$\delta=\lambda I$ 时 $I_r=\mathrm{Gr}(r,V/T)$；$\delta$ 为单个 Jordan 块时每个 $r$ 至多一个点）。
+> 因此 $\mathcal C_a$ 的不可约分支对应 **$I_r(\delta)$ 的不可约分支**，而不是"每个不变子空间一个分支"；
+> 只有 $I_r(\delta)$ 有限时两者才一致。（此点经 ChatGPT 2026-11-30 核对后修正。）
 
 **推论（计数）.** 若 $\delta$ 在 $\mathbb C$ 上可对角化且特征值互异，则
 $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
@@ -64,7 +70,7 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 ## 含义
 
 - **"$Z''\ne0$ 时不可约"是假的**；但分量结构比一般分量分解简单得多：它只依赖**一个算子**
-  $\delta=Z''|_{V/T}$ 的不变子空间，而不是 $\mathcal C_a$ 的抽象分解。
+  $\delta=Z''|_{V/T}$ 的不变子空间簇 $I_r(\delta)$，而不是 $\mathcal C_a$ 的抽象分解。
 - 因此"分量枚举"在最坏情形确实可能指数（$\binom{k-t}{d'-a}$），但它现在是**可计算、可参数化**的：
   每个分支是一族 $U$（$\mathrm{Gr}(d',q^{-1}(W'))$ 的开集）。
 - 对 THIN-FEAS：若"坏性在每个 $X_{W'}$ 上是常数"（例如只依赖 $W'$ 与 $\delta$），
@@ -82,9 +88,9 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 ## 最终结论
 
-$$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分量}\ \leftrightarrow\ \delta=Z''|_{V/T}\ \text{的}\ (d'-a)\text{ 维不变子空间；}\ }
+$$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分支}\ \leftrightarrow\ I_r(\delta)\ \text{的分支},\ \ I_r(\delta)=\{W':\delta(W')\subseteq W'\};\ }
 $$
-特征值互异时分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形不能靠
+特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形不能靠
 "$\mathcal C_a$ 不可约"来消去枚举；正确的下一步是判断 badness 在每支上是否常数。
 
 ## 放弃原因
