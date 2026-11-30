@@ -1155,7 +1155,7 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 > `namespace FeasibilityReachability`。
 > **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
 > 两条声明均只含 `propext, Quot.sound`。
-> **出处**：[845](../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
+> **出处**：[845](../../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
 > §"定理：good ⇒ E ⊆ R_T^∞"。
 
 - `good_implies_le_of_invariant` —— 抽象形式：若 $N$ 是 $A_Q$-不变、$R_T\le N$、
