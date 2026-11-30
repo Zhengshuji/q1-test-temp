@@ -2,7 +2,7 @@
 
 > 2026-11-30（按审阅意见重写）。对象是 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md)
 > §5 第 1 项。本文把位长记账写到可引用的程度：归一化、次数/高度界、坏素数的 Bézout 判据与计数、
-> 多数票 + CRT。仍不声称实现常数与模素数 Smith 的具体算法细节（后者引用 Kannan）。
+> 多数票 + CRT。仍不声称实现常数与模素数 Smith 的具体算法细节（后者引用 Storjohann 2000 与 KKS 1987）。
 > 这份记录讨论完整 Smith 计算路线。主定理走局部加边秩分支。全部行列式因子可另用[截断 Taylor 秩](PINNED_RANK_STRATIFICATION.md#7-用截断-taylor-秩恢复全部行列式因子)确定性计算。
 
 ## 1. 编码与归一化
@@ -164,25 +164,26 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
   确定它只需读出该主元多项式的首项，代价已含在消元里。
 - **降秩对齐**：对每个素数 $p$，若 $\rho_p<\rho$ 丢弃；否则把长度 $\rho$ 的次数向量与多数票比较。
   这样 $j\le\rho$ 的不变因子逐项对齐，$j>\rho$ 不参与重构。
-- **模素数 Smith（$\mathbb F_p[t]$，确定性）**：现有引用不足以直接支撑。
-  KKS 1987 的 Theorem 4.1 只写 "SMITH FORM over $\mathbb Q[x]$ is in P"，且全篇以**非奇异方阵**为前提
-  （§4 Lemma 4.1："non-singular $n$ by $n$"）；§1 末段只说"推广到矩形、非满秩没有大困难（cf. [23]）"，
-  这是**无证明的声明**，[23] 指 KKS 1990（*Linear Algebra Appl.* 136:189–208），
-  而后者覆盖任意形状/秩却是 **Las Vegas**（可失败、不会错），不是确定性。
-  KKS 1987 §4 把 $\mathrm{GF}(p)[x]$ 上 Smith $\in\mathbf P$ 作为 Kannan 的结果引用；
-  Kannan 1985（*Theoret. Comput. Sci.* 39(1):69–88）覆盖 $\mathbb Q[x]$ 上矩形 Hermite，
-  其 Smith 部分的"多项式时间"被 KKS 1987 §1 明确质疑。
+- **模素数 Smith（$\mathbb F_p[t]$，确定性）**：Storjohann 2000（ETH Diss. No. 13922）
+  Prop. 7.16 给出任意 $m\times n$、任意秩 $r$、任意主理想环（含 $\mathbb F_p[t]$）上的**确定性**
+  Smith 算法：$S$ 用 $O(nm\,r^{\theta-2}\log r)$ 次环运算，含变换 $(U,V)$ 用
+  $O(nm\,r^{\theta-1}(\log n+m))$。对 $\mathbb F_p[t]$，每次 Arith/Gcdex/Stab 的位代价由次数
+  $O(nd)$ 与 $\log p$ 控制，故总位复杂度为多项式。
+  - KKS 1987 Theorem 4.1 只覆盖 $\mathbb Q[x]$ 的**非奇异方阵**，且只写 "in P"（无显式界）；
+    §1 末段的矩形推广只是 remark（cf. KKS 1990）。
+  - KKS 1990（*Linear Algebra Appl.* 136:189–208）覆盖任意形状/秩，但为 **Las Vegas**。
+  - Kannan 1985 的 Hermite 是确定性的；其 Smith 部分的多项式时间被 KKS 1987 §1 质疑。
+  - **快速**确定性 Smith（$\tilde O(n^\omega d)$）仍是公开问题（Labahn–Neiger–Zhou 2017 §1），
+    但不影响这里的 $\mathbf P$ 成员性。
 - **KKS 1987 的引用范围**：*SIAM J. Algebraic Discrete Methods* **8(4):683–690, 1987**
   （DOI 10.1137/0608057）；Theorem 4.1 = "SMITH FORM over $\mathbb Q[x]$ is in P"（确定性、串行、
   **未给显式复杂度界**）；本文把其 Bézout 线性系统论证推广到全部 $j$ 阶子式的集合
-  （引理 4–5），从而覆盖矩形、秩亏输入。不应把方阵定理原样写成矩形定理。
+  （引理 4–5），从而给出模素数 gcd 保持的判定。不应把方阵定理原样写成矩形定理。
 
 ## 6. 仍未闭合
 
-1. **确定性矩形/秩亏 Smith（$\mathbb F_p[t]$）**：KKS 1987 只覆盖非奇异方阵且未给显式界；
-   KKS 1990 覆盖任意形状/秩但是 Las Vegas；Kannan 1985 覆盖矩形 Hermite，其 Smith 多项式时间有争议。
-   若最终只能用 Las Vegas，则本文与 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) 的"确定性多项式位时间"
-   必须降级为"随机化（Las Vegas 或单侧）"，或在 $\mathbb F_p[t]$ 上补一个确定性矩形 Smith 算法。
+1. **快速确定性 Smith**：Storjohann 2000 已给确定性多项式算法（basic-operation 界），
+   但确定性 $\tilde O(n^\omega d)$ 仍 open（LNJ 2017）；本文只需要 $\mathbf P$ 成员性，故不阻塞。
 2. 上述消元/重构各环节的显式位长常数（本文只给渐近多项式界）。
 
 ## 7. 相关文件

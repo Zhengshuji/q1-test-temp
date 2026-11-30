@@ -89,9 +89,10 @@ $s_1\mid\cdots\mid s_\rho$（Smith 对角元；勿与 [PINNED_FIXED_SPLITTING](P
 $\delta_j=\prod_{i\le j}s_i$（$j\le\rho$），$j>\rho$ 时 $\delta_j=0$；一次 Smith 计算即得全部 $\delta_j$。
 方阵非奇异情形的确定性多项式时间算法见 Kaltofen–Krishnamoorthy–Saunders
 （*SIAM J. Algebraic Discrete Methods* **8(4):683–690, 1987**，DOI 10.1137/0608057）Theorem 4.1；
-**矩形/秩亏情形不能把该定理原样引用**（该文只做非奇异方阵），需用
-[PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §3 的引理 4–5（统一 Bézout 次数界 +
-模素数 gcd 保持）推广。
+**矩形/秩亏情形不能把该定理原样引用**（该文只做非奇异方阵）。矩形/秩亏的确定性 Smith 见
+Storjohann 2000（ETH Diss. No. 13922）Prop. 7.16（任意主理想环、$O(nm\,r^{\theta-2}\log r)$ 环运算）；
+判定层面另可用 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §3 的引理 4–5（统一 Bézout 次数界 +
+模素数 gcd 保持）。
 
 **三方面的界**（详细记账见 SB §2–4）。
 
