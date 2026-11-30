@@ -1228,6 +1228,18 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 
 全频率版本（$c(e)=\min_x\dim V_e(x)$）仍纸面。
 
+## PinnedTightSets.lean —— 紧集合对并/交封闭（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedTightSets.lean`，`namespace PinnedTightSets`。
+> **构建**：已接入聚合图；`lake build MyProof` exit 0；两条声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_FIXED_SPLITTING](../../workspace/kronecker/PINNED_FIXED_SPLITTING.md) §"最大紧集合"。
+
+- `tight_union` —— Hall 下两个紧集合的并仍紧。
+- `tight_inter` —— Hall 下两个紧集合的交仍紧。
+
+用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$ 与秩的次模等式。
+最大紧集 $B$ 的存在性（有限并）仍是下一步。
+
 ## PinnedOrder.lean —— 阶数区间的两端（2026-12-01）
 
 > **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedOrder.lean`，`namespace PinnedOrder`。
