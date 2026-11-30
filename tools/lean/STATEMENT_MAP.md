@@ -1096,3 +1096,21 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
   Lean 定理以规范化编号（$0$ 与 $X_j$）给出。
 - `[CharZero K]` 必要：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率取零；
   项目的系数域 $\mathbb Q$ 满足。
+
+## PinnedRankSurplus.lean —— 最大紧集合的严格秩余量（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedRankSurplus.lean`，
+> `namespace PinnedRankSurplus`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 三条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/PINNED_NEXT_STEPS.md) 的 Lean 任务，
+> 对应 [PINNED_MAIN_THEOREM](../../workspace/kronecker/PINNED_MAIN_THEOREM.md) §4 的严格秩余量。
+
+- `union_sup` —— $S(B\cup J)=S(B)\sqcup S(J)$（`Finset.sup_union`）。
+- `strict_of_maximal` —— 若 $J$ 非空且与最大紧集合 $B$ 不交，则
+  $|B\cup J|<\dim S(B\cup J)$：Hall 给 $\le$，最大性排除等号。
+- `strict_surplus_card` —— 推论 $|J|+1\le\dim S(B\cup J)-|B|$。
+
+**尚未形式化**：商维数恒等式
+$\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})+\operatorname{finrank}(S B)
+=\operatorname{finrank} S(B\cup J)$，以及异常点接口（取商后代表仍独立）。
