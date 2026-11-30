@@ -11,8 +11,11 @@ $\mathcal C_a$ 就有多个分量；分量恰好由该算子的不变子空间�
 $\binom{k-t}{d'-a}$（指数级）。[815](815_component_count_exponential.md) 的
 $\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍然成立**。
 
-另有一个参数无关的 no-go：**$a=0$ 时整层坏**（对任意 $q,d',Z''$，见下文定理），
-所以 THIN-FEAS 只需考虑 $a\ge1$。
+另有两个参数无关的 no-go：
+
+- **$a=0$ 时整层坏**（任意 $q,d',Z''$），故 THIN-FEAS 只需 $a\ge1$；
+- **$Z''(T)\subseteq T$ 时整层坏**（任意 $q,d'$，$a<d'$），故剩下的只有
+  $Z''(T)\not\subseteq T$ **且** $a\ge1$。
 
 ## 先前工作与核对
 
@@ -73,6 +76,32 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 覆盖范围：只这两组矩阵；命题本身是纸面证明。
 
+## 定理：$Z''(T)\subseteq T$ $\Rightarrow$ 整层坏
+
+> **命题.** 设 $Z''(T)\subseteq T$ 且 $a<d'$。则每个相容 $U$ 都 bad，即 $\mathcal C_a\subseteq\mathcal B_a$。
+
+**证明.** 取 $W'=q(U)$（$\delta$-不变，$\dim r=d'-a$），$\lambda_0$ 为 $\delta|_{W'}$ 的复特征值，
+$R(\lambda)=\lambda I-\delta|_{W'}$。对任意行组合 $c\in\mathbb C^q$，
+$$q\bigl(cP(\lambda)\bigr)=\lambda q(cH)-q(cHZ'')=R(\lambda)\bigl(q(cH)\bigr),$$
+这里用了 $cG\in T$ 与 $Z''(T)\subseteq T$。又
+$$cP(\lambda)=\lambda cH-(cHZ''+cG)\in U,$$
+因为每行 $h_iZ''+G_i\in U$（纤维关系），求和仍在 $U$。故
+$$\operatorname{im}P(\lambda)\subseteq U\cap q^{-1}\bigl(R(W')\bigr),$$
+后者维数 $=a+\operatorname{rank}R(\lambda)$（$q|_U$ 的核是 $S=U\cap T$，$\dim a$）。
+在 $\lambda_0$ 处 $R$ 奇异，$\operatorname{rank}R\le r-1$，于是
+$$\operatorname{rank}P(\lambda_0)\le a+r-1=d'-1<d'. \qquad\square$$
+
+**推论.** $T$-不变（$Z''(T)\subseteq T$）的薄层数据一律 NO：$\mathcal C_a\subseteq\mathcal B_a$。
+这与 818（$Z''=0$ 时 $\mathcal C_a$ 不可约）相容——不可约不等于可行；$Z''=0$ 时 $P(0)$ 的行全在 $S$ 中，
+秩 $\le a<d'$。
+
+**验证**：[verify_tinv_all_bad.py](../verify_tinv_all_bad.py) 在四个 $T$-不变数据上
+（806 例、$e_3\mapsto e_1$、$\operatorname{diag}(1,\dots,4)$、$\operatorname{diag}(1,\dots,5)$）
+随机 $U$ 与纤维参数的 gcd 次数都 $\ge1$。
+
+**边界**：证明只用了 $Z''(T)\subseteq T$。若 $Z''(T)\not\subseteq T$，$q\circ Z''\ne\delta\circ q$，
+上面的包含失效——这正是剩下的开放区域（配合 $a\ge1$）。
+
 ## $a=0$ 时整层坏（定理）
 
 > **命题.** 设 $a=\dim(U\cap T)=0$ 且 $U$ 相容（$UZ''\subseteq U+T$）。则 $U$ 是 bad 的，
@@ -123,8 +152,8 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **去掉 $Z''(T)\subseteq T$**：一般 $Z''$ 下 $q(UZ'')\ne\delta(q(U))$，相容条件变成
-   "仿射/斜"版本。问题：分量是否仍由某个映射（例如 $T$ 上的一个仿射作用）分类？
+1. **只剩 $Z''(T)\not\subseteq T$ 且 $a\ge1$**：此时 $q(UZ'')\ne\delta(q(U))$，上面的 $\operatorname{im}$ 包含失效。
+   问题：分量是否仍由某个映射（例如 $T$ 上的一个仿射/斜作用）分类？
 2. **一般点 badness 是否只依赖 $W'$ 的 $\delta$-共轭类？** 若只依赖（例如 $Z''$ 在 $W'$ 上的
    谱/若尔当型），则 $I_r(\delta)$ 的指数枚举可以按共轭类去重；若不依赖，需要给出同一 $W'$
    但不同一般点的差别从何而来。
@@ -138,7 +167,8 @@ $$
 特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形
 不能靠"$\mathcal C_a$ 不可约"来消去枚举；"badness 在分支上是否常数"仍开放（$a=0$ 的尝试失败）。
 
-另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$），故外层只剩 $a\ge1$。
+另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$）与 $Z''(T)\subseteq T$ 的整层坏定理（任意 $q,d'$），
+故外层只剩 **$Z''(T)\not\subseteq T$ 且 $a\ge1$**。
 
 ## 放弃原因
 
@@ -156,5 +186,6 @@ $$
   [806](806_rho_criterion_not_necessary.md)、[802](802_thin_two_extremes.md)；
 - 撤回记录：[814](814_a_dminus2_decision_plan.md)、[815](815_component_count_exponential.md)、
   [816](816_constructible_not_generic.md)；
-- 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)；
+- 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
+  [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
