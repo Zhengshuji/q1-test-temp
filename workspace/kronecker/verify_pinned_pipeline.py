@@ -202,22 +202,40 @@ class Sections:
             other[:, selected], Poly(t ** (1 + self.degree_sum), t, domain=QQ))
         return g, c, g * e + finite_degree + infinity_order
 
+    def splitting_layers(self):
+        """Store the greatest attainable last degree for each layer and sum."""
+        profiles = [self.profile(e) for e in range(len(self.spaces))]
+        layers = [[max(self.spaces, default=0)] + [-1] * self.degree_sum]
+        for j in range(1, self.size + 1):
+            following = [-1] * (self.degree_sum + 1)
+            for total, last in enumerate(layers[-1]):
+                for e in range(last + 1):
+                    g, c, degree = profiles[e]
+                    s = total + e
+                    if s <= self.degree_sum and c >= j:
+                        if g > j or s == degree:
+                            following[s] = max(following[s], e)
+            layers.append(following)
+        return layers
+
     def dimensions(self):
         """Return one splitting type for each attainable source dimension."""
-        profiles = {e: self.profile(e) for e in self.spaces}
-        layer = {(max(self.spaces, default=-1) + 1, 0): ()}
-        dimensions = {self.source_dim: ()}
-        for j in range(1, self.size + 1):
-            following = {}
-            for (last, total), prefix in layer.items():
-                for e, (g, c, degree) in profiles.items():
-                    s = total + e
-                    if e <= last and s <= self.degree_sum and c >= j:
-                        if g > j or s == degree:
-                            following.setdefault((e, s), prefix + (e,))
-            for (_, s), prefix in following.items():
-                dimensions[self.source_dim - s - j] = prefix
-            layer = following
+        layers = self.splitting_layers()
+        terminals = {self.source_dim: (0, 0)}
+        for j, layer in enumerate(layers[1:], start=1):
+            for s, last in enumerate(layer):
+                if last >= 0:
+                    terminals[self.source_dim - s - j] = (j, s)
+
+        dimensions = {}
+        for w, (j, s) in terminals.items():
+            reversed_degrees = []
+            while j:
+                e = layers[j][s]
+                reversed_degrees.append(e)
+                j -= 1
+                s -= e
+            dimensions[w] = tuple(reversed(reversed_degrees))
         return dimensions
 
     def fixed_type_feasible(self, degrees, spaces):
@@ -291,6 +309,35 @@ class Sections:
                 inf = Matrix.hstack(*(infinity[i][:, j] for i, j in zip(labels, choice)))
                 return rank_profile(f, inf)[1] == len(labels)
         raise AssertionError("Tight labels passed the pointwise criterion without representatives")
+
+    def reference_generic_gcd(self, degrees, spaces):
+        """Tiny exact oracle using the entire symbolic family, without Hall tests."""
+        if not degrees:
+            return True
+        if len(degrees) > self.size or any(not space for space in spaces):
+            return False
+        parameters = symbols(f"u:{sum(map(len, spaces))}")
+        finite_columns, infinity_columns = [], []
+        offset = 0
+        for degree, space in zip(degrees, spaces):
+            end = offset + len(space)
+            vector = Matrix.hstack(*space) * Matrix(parameters[offset:end])
+            finite_columns.append(self.evaluate(degree, [vector]))
+            infinity_columns.append(self.evaluate(degree, [vector], True).subs(t, 0))
+            offset = end
+        finite = Matrix.hstack(*finite_columns)
+        infinity = Matrix.hstack(*infinity_columns)
+        row_sets = list(combinations(range(self.size), len(degrees)))
+        if not any(infinity[list(rows), :].det().expand() != 0 for rows in row_sets):
+            return False
+        domain = QQ.frac_field(*parameters)
+        common = Poly(0, t, domain=domain)
+        for rows in row_sets:
+            minor = Poly(finite[list(rows), :].det(), t, domain=domain)
+            common = common.gcd(minor)
+            if common.degree() == 0:
+                return True
+        return False
 
     def choose_columns(self, degrees):
         """Perform the bounded line restrictions of the paper construction."""
@@ -534,6 +581,45 @@ if __name__ == "__main__":
                             by_list.add(width - sum(degrees) - k)
             assert set(sections.dimensions()) == by_list
 
+    # Enumerate all types in these tiny cases with the independent gcd oracle,
+    # so the reference reachable dimensions do not assume the prefix criterion.
+    generic_types = 0
+    for lengths, pinned in [
+        ((1, 1), zeros(0, 4)),
+        ((1, 1), Matrix([[1, 0, 0, 1]])),
+        ((2, 1), Matrix([[1, 0, 1, 1, 0]])),
+        ((1, 1, 1), Matrix([[1, 0, 0, -1, 0, 0], [0, 0, 1, 0, 1, 0]])),
+    ]:
+        sections = Sections(lengths, pinned)
+        expected_dimensions = set()
+        for count in range(len(lengths) + 1):
+            for increasing in combinations_with_replacement(range(max(lengths) + 1), count):
+                degrees = increasing[::-1]
+                if sum(degrees) > sections.degree_sum:
+                    continue
+                spaces = [sections.spaces[e][1] for e in degrees]
+                if sections.reference_generic_gcd(degrees, spaces):
+                    expected_dimensions.add(sections.source_dim - sum(degrees) - count)
+                generic_types += 1
+        assert set(sections.dimensions()) == expected_dimensions
+
+    # Three one-dimensional V_0 spaces with the same total determinant degree:
+    # a double finite root, a double root at infinity, and two nonreal roots.
+    for pinned in [
+        eye(3)[[0, 1], :],
+        eye(3)[[1, 2], :],
+        Matrix([[0, 1, 0], [1, 0, -1]]),
+    ]:
+        assert Sections((2,), pinned).profile(0) == (1, 0, 2)
+
+    # Both (3, 0) and (2, 1) reach layer 2 at sum 3. Only the latter can
+    # accept a further 1, and (2, 1, 1) is feasible in this environment.
+    sections = Sections((3, 2, 1, 1, 0), zeros(0, 12))
+    for degrees in [(3, 0), (2, 1), (2, 1, 1)]:
+        assert sections.fixed_type_feasible(degrees, [sections.spaces[e][1] for e in degrees])
+    layers = sections.splitting_layers()
+    assert layers[2][3] == layers[3][4] == 1
+
     sections = Sections((2, 2, 1), zeros(0, 8))
     random = Random(1904)
     for degrees in [(2, 1), (1, 1), (1, 0), (2, 1, 0)]:
@@ -543,8 +629,21 @@ if __name__ == "__main__":
                 terms = len(sections.spaces[degree][0])
                 candidates = Matrix(terms, 2, lambda i, j: random.randrange(-1, 2))
                 spaces.append(candidates.columnspace())
-            assert sections.fixed_type_feasible(degrees, spaces) == (
-                sections.reference_fixed_type_feasible(degrees, spaces))
+            expected = sections.reference_generic_gcd(degrees, spaces)
+            assert sections.fixed_type_feasible(degrees, spaces) == expected
+            assert sections.reference_fixed_type_feasible(degrees, spaces) == expected
+
+    # Moving root, nonreal root, infinity-only root, and a positive case
+    # that needs both coordinates to cover the projective line.
+    for lengths, space, expected in [
+        ((1,), [Matrix([1, 0]), Matrix([0, 1])], False),
+        ((2, 2), [Matrix([1, 0, 1, 0, 0, 0])], False),
+        ((2, 2), [Matrix([1, 0, 0, 0, 1, 0])], False),
+        ((1, 1), [Matrix([1, 0, 0, 0]), Matrix([0, 0, 0, 1])], True),
+    ]:
+        sections = Sections(lengths, zeros(0, sum(lengths) + len(lengths)))
+        assert sections.reference_generic_gcd((0,), [space]) == expected
+        assert sections.fixed_type_feasible((0,), [space]) == expected
 
     # In E = O(2) + O(1) + O(1), the section (Y, 1, 0) spans O(1).
     # Check both annihilators against explicit quotient maps, with different
@@ -615,5 +714,6 @@ if __name__ == "__main__":
                 assert source.col_join(observer * realization).rank() == source.rows
                 orders.add(order)
     assert orders == set(range(3, 13))
+    print(f"PASS: independent DP comparison over {generic_types} generic splitting types")
     print("PASS: all three order conventions, observability, rank and exchange cases, 12 DP comparisons, "
-          "24 restricted-space comparisons, bundle cases, and complete order family from one witness")
+          "28 generic-gcd comparisons, bundle cases, and complete order family from one witness")

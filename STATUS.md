@@ -7,13 +7,14 @@
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 >
 > **Kronecker 主线汇总**：目前已有从原始行满秩固定阶问题到确定性多项式位算法的完整候选证明链，尚待独立复核。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
-> [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。下一里程碑是独立核对固定型充分性、动态规划完备性和位界。达到稳定节点后，再增补 Lean 和整理 Paper II 的关系。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
+> [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。已补全充分性的代数复核、动态规划不变量和异常分支位界，并对照 31 个符号分裂型。[PinnedDP.lean](workspace/kronecker/PinnedDP.lean) 已验证状态合并、回溯和可达维数。独立纸面审阅优先核对全频率充分性及总位界。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
 >
 > - **输入压缩**：设环境铅笔正常秩为 $r$。任取 $r+1$ 个互异正常秩频率，核之和就是最大可行源空间。先检验指定空间是否包含于其中，再由有理核链恢复标准块坐标。已有独立纸面推导和精确交叉算例。[原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 >   新的预解式证明给出 $\rho^{-1}(W_{\max})=\operatorname{row}[C;CA;\ldots;CA^{n-1}]$，可直接用可观测行空间压缩输入。若有解，行满秩模型最大阶为 $n_0$；额外要求与输出独立时最大阶为 $n_0-p$；Paper II 的行槽模型只使用提升区间的下界。
 >   可观测秩增量 $d_j$ 还给出右块 $I_a$ 的重数 $d_{a+2}-d_{a+3}$，原型用它限定核链截断长度。模掉最大可行部分后，剩余正则铅笔为不可观测动态的对偶。
 >   标准块坐标现在从一次最大次数截断核求解恢复。按自由坐标过滤核基，再用各层最高系数的商挑选链。逐阶求解保留为精确对照。
-> - **一般分裂型搜索**：固定型以逐点独立代表和最大紧集合判定。允许列的求值像形成嵌套旗后，紧集合只能是前缀，动态规划只保存列数、末项与次数和。可达维数逐一接入双边行满秩提升区间，无需逐型枚举。已自审取商后的异常频率与一般频率的关联维数，尚待独立复核。[固定型判据](workspace/kronecker/PINNED_FIXED_SPLITTING.md) · [动态规划](workspace/kronecker/PINNED_SPLITTING_DP.md)
+> - **一般分裂型搜索**：固定型以逐点独立代表和最大紧集合判定。允许列的求值像形成嵌套旗后，紧集合只能是前缀，动态规划只保存列数、末项与次数和。可达维数逐一接入双边行满秩提升区间，无需逐型枚举。全频率充分性另有超越次数证明，并由 28 个符号泛型 gcd 样本交叉检验。[固定型判据](workspace/kronecker/PINNED_FIXED_SPLITTING.md) · [动态规划](workspace/kronecker/PINNED_SPLITTING_DP.md)
+>   原型进一步为每个列数与次数和只保留最大末项。表缩到 $O(n^2)$ 个槽位及 $O(n^3)$ 次前缀检查，三字段表的 Lean 验证仍作为基线。
 > - **有理见证**：固定型判定已改用拟阵交和 gcd 分支，逐步缩小列空间后恢复指定阶或最小阶见证。精确回归覆盖 4 组原始输入、12 组动态规划对照和 24 组受限列空间对照。通用充分性和位复杂度仍依据纸面证明。[见证提取](workspace/kronecker/PINNED_WITNESS.md) · [精确原型](workspace/kronecker/verify_pinned_pipeline.py)
 > - **独立小实例对照**：原始坐标 Gröbner 判定与 Kronecker 原型在 61 项行满秩、4 项输出独立和 3 项行槽测试上全部一致。35 个有理见证均直接通过未压缩增广矩阵校验。单个长滑窗块给出固定行下任意长的阶数空档。[对照证明](workspace/kronecker/PINNED_DEC_AUDIT.md) · [原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 > - **阶谱覆盖**：一个最小见证的核丛列可任意删除，得到压缩维数的子集和族。结合统一提升宽度 $\delta$，全局最长内部缺口不超过 $\max(0,D-\delta)$，并可用实际见证的各列次数精细化。一个原始例子复用同一最小见证覆盖了全部 $3$ 到 $12$ 阶。[推导与构造](workspace/kronecker/PINNED_ORIGINAL_DEC.md)

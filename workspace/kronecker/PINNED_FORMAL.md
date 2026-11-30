@@ -225,6 +225,20 @@ $$
 
 证据层级为 **[Lean]** 自然截断商同构，**[已证-纸面]** 标准块下的坐标恢复。
 
+## 3. 动态规划的状态合并与回溯
+
+[PinnedDP.lean](PinnedDP.lean) 给出与论文记号对应的有限表。配置中的块数、最大次数和次数预算分别取 $b,a_{\max},a_\Sigma$。利用 splittingConfig 把 $c(e)$、$g(e)$、$D_{\det}(e)$ 三张表实例化为布尔前缀测试。
+
+| Lean 定理 | 覆盖 |
+| --- | --- |
+| PinnedDP.table_state_iff | 表中状态恰为所有合法次数列表的终态。合并可替换回溯代表，但保留该终态 |
+| PinnedDP.table_readback_dimension_iff | 表中维数恰为具有合法前缀、对应长度和次数和的列表给出的维数。回溯列表倒序存储 |
+| PinnedDP.Valid.sourceDim_exact | 用原始源大小 $a_\Sigma+b$ 时，预算保证维数减法无截断误差 |
+
+这里的数学输入是[前缀充要条件](PINNED_SPLITTING_DP.md)。Lean 证明覆盖有限表及回溯。求值像嵌套、前缀条件的几何充分性、三张数值表的计算和整体位界由纸面证明给出。
+
+在 MyProof 的 Mathlib 环境中，将本文件以 UTF-8 送入 lake env lean --stdin，已编译通过。状态等价与回溯维数定理的公理仅为 propext、Classical.choice、Quot.sound，减法边界仅为 propext。文件末尾保留三条公理查询。源码随本项目保存为可单独编译的文件。
+
 ---
 
 ## 3. 仍未闭合的部分（不变）
