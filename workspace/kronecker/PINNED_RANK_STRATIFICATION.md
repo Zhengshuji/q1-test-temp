@@ -74,6 +74,23 @@ $$
 若两支都非空，就在两支上分别重启拟阵交；由于 $f$ 平方自由，非平凡二分树的叶子数
 $\le\deg f$，节点数 $O(\deg f)$。
 
+### 3.1 查询子矩阵 $M_S(t)$ 的规模与位长
+
+地面集 $\mathcal G$ 的每个元素是某个 $V_{e_j}$ 的一个基向量，统一嵌入公共坐标空间
+$\bigoplus_{i=1}^{m}S_{a_i}$（维数 $N_0=\sum_i(a_i+1)=A+b\le n$）。
+
+- **列数**：若 $|S|=h>N_0$，则这 $h$ 列自动相关（列数超过环境维数），查询直接返回"不独立"，
+  不构造矩阵。故只需处理 $h\le N_0\le n$。
+- **次数**：$V_{e}$ 的分量落在 $S_{a_i-e}$，故 $M_S$ 的元素次数 $\le a_{\max}\le n$。
+- **位长**：$V_e$ 由块结构与 $W_0$ 的线性方程组定义，解出的基向量系数位长为 $\operatorname{poly}(\mathcal L)$；
+  清分母后整数高度同为 $\operatorname{poly}(\mathcal L)$。
+
+于是 $M_S$ 是 $N_0\times h$（$h\le N_0$）的多项式矩阵，元素次数 $\le n$、高度
+$\operatorname{poly}(\mathcal L)$。$\delta_h(M_S)$ 的次数 $\le hn\le n^2$、位长为
+$\operatorname{poly}(\mathcal L)$；$\gcd(f,\delta_h)$ 的位成本由
+[PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §2–4 的界控制，仍是 $\operatorname{poly}(\mathcal L)$。
+这关闭了原先 §5.2 的接口。
+
 ## 4. $\delta_j$ 的计算：Smith 标准形路线
 
 **命题（依赖矩形推广；原为"定理"）.** 设 $M\in\mathbb Q[t]^{m\times n}$，元素次数 $\le d$，
@@ -107,11 +124,12 @@ Storjohann 2000（ETH Diss. No. 13922）Prop. 7.16（任意主理想环、$O(nm\
 
 1. **显式常数**：矩形秩亏 Smith 的位长记账已在 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §1–4
    给出渐近界；显式常数与模素数 Smith 的确定性引用仍见 SB §6；
-2. **每次查询的子矩阵**：$M_S(t)$ 的列数 $h$ 与前缀长度有关，需说明其次数与位长仍被输入规模多项式控制；
-3. **拟阵交分支的常数与位长记账**：叶子 $\le\deg p$ 的计数见
+2. **拟阵交分支的常数与位长记账**：叶子 $\le\deg p$ 的计数见
    [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"位复杂度与结论范围"，这里缺的是显式常数；
-4. **与前缀条件的接口**：$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D_{\det}(e_j)$ 中的
+3. **与前缀条件的接口**：$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D_{\det}(e_j)$ 中的
    $c,g,D_{\det}$ 都要由同一套秩分层/饱和行列式给出。
+
+（$M_S(t)$ 的规模与位长已由 §3.1 关闭。）
 
 ## 6. 与现有文本的关系
 
