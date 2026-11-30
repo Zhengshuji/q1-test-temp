@@ -61,14 +61,19 @@ $\pi_S(\ell AN)$ 丢掉了自由行在 $S/\operatorname{row}P_0(\lambda_0)$ 中�
 
 $$K_S=\{\ell:\ell N\in S,\ \ell AN\in S\},$$
 
-若 $K_S(\lambda N-AN)\subseteq\operatorname{row}P_0(\lambda)$ 对一切 $\lambda$ 成立，则 $\mathcal E_S$ 足够；否则需补谱缺陷数据。
+若 $K_S(\lambda N-AN)\subseteq\operatorname{row}P_0(\lambda)$ 对一切 $\lambda$ 成立，则 $\mathcal E_S$ 足够。这只是一个**充分**条件。
 
 **835 不满足**：$S=\operatorname{span}\{e_1\}$，$K_S=\{\ell=(\ell_1,0,0,0,\ell_5)\}$，
 $$\ell(\lambda N-AN)=((\lambda-1)\ell_1-\ell_5,\ -\ell_5,\ 0).$$
 在 $\lambda=1$ 为 $(-\ell_1-\ell_5,-\ell_5,0)$，而 $\operatorname{row}P_0(1)=0$；取 $\ell_5\ne0$ 即不满足包含。
-所以 835 的精确改写必须使用 $B$ 或补上 $\lambda=1$ 的缺陷数据；837 的 (IC) 不能直接当作 835 的等价刻画。
 
-**结论**：定理 1/2 用 $B$ 表述，不受此 caveat 影响；837 的 (IC) 应以 $B$ 为基准重述，或在 $K_S$ 条件成立时使用。
+**但 835 的 (IC) 仍然精确**（直接核验）：可行 $\iff c=0$、$\det[b,s]\ne0$ 时，
+$X$ 的行是 $(b_i,0)$、$Y$ 的行是 $(s_i,0)$，故 $\operatorname{row}X=\operatorname{row}Y=\operatorname{span}\{e_2\}$（$b,s\ne0$），
+$\operatorname{rank}(\lambda X-Y)=1$ 对一切 $\lambda$（$s\not\parallel b$），与 $\operatorname{rank}[H_0;X]=2$、$\operatorname{rank}[P_0;\lambda X-Y]=2$ 一致。
+所以 (IC) 对 835 成立；**先前"835 必须用 $B$ 重述、IC 不能当等价刻画"的说法过强，撤回**。
+
+**结论**：$K_S$ 包含是 (IC) 精确的**充分**条件，不是必要条件；定理 1/2 用 $B$ 表述不受影响。
+$S_*\subsetneq S$ 时 (IC) 仍可能精确（835 即例），840 只给充分判据。
 
 ## Lean（代数核心，[Lean]）
 

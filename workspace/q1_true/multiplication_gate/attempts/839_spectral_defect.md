@@ -32,11 +32,10 @@ $$\boxed{S_*^{\perp}=\sum_{\lambda\in\mathbb C}\ker P_0(\lambda)}.$$
 ## 与 $\mathcal E_S$ 精确性的对应
 
 - 830、834：$S_*=S$；838 已核对的 $\mathcal E_S$ 在这两例是精确的（830 的 $Q\oplus0$、834 的恒等图）。
-- 835：$S_*\subsetneq S$；838 已核对 $K_S(\lambda N-AN)\not\subseteq\operatorname{row}P_0(\lambda)$，$\mathcal E_S$ 不精确。
+- 835：$S_*\subsetneq S$；$K_S$ 包含不成立，但 (IC) **仍然精确**（838 已直接核验并更正）。
 
-**判据（840 已证充分方向）**：固定门可行时，$S_*=S$ $\Longrightarrow$ $\mathcal E_S$ 对可行 $H$ 的刻画精确。
-证明见 [840](840_Sstar_exact.md)：$S\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 时，把自由行换成商代表不改变两个秩条件。
-835 说明 $S_*\subsetneq S$ 时确实可能失败（本例即失败），但本文不声称一般必要性。
+**充分判据（840）**：固定门可行时，$S_*=S$ $\Longrightarrow$ $\mathcal E_S$ 对可行 $H$ 的刻画精确。
+反过来不成立：835 就是 $S_*\subsetneq S$ 而 (IC) 精确的例子，所以 $S_*$ 判据不是必要的。
 
 ## 等级与状态
 
