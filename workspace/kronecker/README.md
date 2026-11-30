@@ -23,6 +23,7 @@
 - [端到端复杂度账本](PINNED_END_TO_END_COMPLEXITY.md)：A–F 六模块的尺寸/次数/位长/调用次数，DEC、OPT、FIND 三个独立定理，逐阶段高度不变量。
 - [最大子式 gcd 次数的直接计算](PINNED_MAX_MINOR_GCD.md)：$\deg g_\rho=\rho\deg\Delta-\operatorname{rank}_{\mathbb Q}(M\bmod\Delta)$，不经 Smith 形。
 - [超平面限制下的确定性见证提取](PINNED_HYPERPLANE_RESTRICTION.md)：用单块超平面 + 因子计数修补 $u_s=z u_{s-1}$ 的失效论证。
+- [全链条终审清单](PINNED_FINAL_AUDIT.md)：从原始输入到 FIND 的走查表、三处已修复问题、未闭合项与外部审阅顺序。
 
 ## 1. 为什么是这个问题
 

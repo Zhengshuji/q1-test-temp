@@ -1,0 +1,62 @@
+# PINNED 全链条终审清单
+
+> 2026-11-30。用途：给外部审阅者一条**从原始有理矩阵到有理观测器**的完整走查路线，
+> 标出每一环的陈述、证据等级、依赖与仍未闭合处。这不是新定理，只是审计索引。
+
+## 1. 链条
+
+$$
+(A,C,L_0)\ \xrightarrow{\text{A}}\ (M,W_0)\ \xrightarrow{\text{B}}\ W_{\max},(b,a_i)
+\ \xrightarrow{\text{C}}\ V_e\ \xrightarrow{\text{D}}\ \text{分裂型}\
+\xrightarrow{\text{E}}\ \text{判定}\ \xrightarrow{\text{F}}\ R
+$$
+
+| 环 | 陈述 | 证据 | 指针 | 依赖 |
+|---|---|---|---|---|
+| A | 原始输入压缩：$K_0=\ker[C;CA]$、$M=[N\ AN]$、$W_0=\operatorname{row}(L_0M)$ | 纸面 + 精确算例 | [MAIN §2](PINNED_MAIN_THEOREM.md)、[ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) | 有理消元 |
+| B | 最大可行空间 $W_{\max}$ 与右块 $(b,a_i)$，$b+a_\Sigma\le n$ | 纸面 | [MAIN §2](PINNED_MAIN_THEOREM.md) | 截断核 $\mathscr N_d$ |
+| C | 允许列空间 $V_e\subseteq\bigoplus_i S_{a_i-e}$ | 纸面 | [FS](PINNED_FIXED_SPLITTING.md)、[DP](PINNED_SPLITTING_DP.md) | 线性系统 |
+| D | 前缀条件 $c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$；DP 状态合并 | 纸面 + Lean + 回归 | [DP](PINNED_SPLITTING_DP.md)、`PinnedDP.lean` | $g,c,D$ 的计算 |
+| E | 固定型判据：逐点 Hall + 最大紧集 $B$ 处处独立 | 纸面（两条独立证明）+ 回归 | [FS](PINNED_FIXED_SPLITTING.md)、[SELECTION](PINNED_SELECTION_PROOF.md) | 拟阵交 + 秩查询 |
+| F | 有理见证提取：超平面收缩 | 纸面 + 回归 | [WITNESS](PINNED_WITNESS.md)、[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) | E 的判定器 |
+
+**局部工具**：秩分层（[RANK §1–3](PINNED_RANK_STRATIFICATION.md)）、Taylor 秩（§7）、
+模 $f$ Schur 消元（§8）、最大子式 gcd 商环公式（[MAX_MINOR](PINNED_MAX_MINOR_GCD.md)）、
+两种 Smith 记账（[SMITH_BOUND](PINNED_SMITH_BOUND.md)）。
+
+## 2. 三处曾出错、现已修复
+
+1. **§4/§5 的层次混用**：§4 以"紧列处处独立"为独立输入，§5 只在嵌套情形用零次数等式提供它；
+   不能反过来用 §5 保证 §4。已在 MAIN §4 写明（[REVIEW §后续处理](PINNED_REVIEW_2026-11-30.md)）。
+2. **见证收缩的 $u_s=z u_{s-1}$ 代换**：核含 $2\times2$ 子式，旧论证失效；改为单块超平面
+   $\ell_c(x)=x_s-c x_{s-1}$ + 因子计数（[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md)），
+   并补 $D=0$ 的 $B=\max(1,2D)$ 边界。回归钉住反例。
+3. **查询矩阵维数**：$N_0=A+b$ 是系数空间；逐点独立用纤维求值矩阵 $M_S\in\mathbb Q[t]^{b\times h}$
+   （$h\le b$）。已在 [RANK §3.1](PINNED_RANK_STRATIFICATION.md) 区分，并给出"系数独立 ≠ 逐点独立"警告。
+
+## 3. 仍未闭合
+
+1. **显式常数**：账本只给 $\operatorname{poly}$ 阶；$O(n^8)$ 查询数的系数与每层常数未写。
+2. **Storjohann 中间次数界**：[SMITH §5](PINNED_SMITH_BOUND.md) 的 $O(nd)$ 需与 Prop. 7.16 的操作模型逐项对齐。
+3. **独立复核**：整链仍是"候选证明链"；本文档不改变这一点。
+4. **Lean**：建议先形式化两条独立的核心引理——最大子式 gcd 商环恒等式、超平面因子计数引理；
+   §4 判据与 §3 几何暂不形式化。
+
+## 4. 外部审阅者的检查顺序
+
+1. [MAIN §3](PINNED_MAIN_THEOREM.md)：$H^1(K)=H^1(K(-1))=0$、$K=\bigoplus\mathcal O(e_j)$、$\dim W$ 公式、逆向嵌入；
+2. [MAIN §4](PINNED_MAIN_THEOREM.md)：必要性（线丛平凡）、充分性（关联簇维数）、三条小引理、异常点与无穷远；
+3. [DP](PINNED_SPLITTING_DP.md)：前缀条件、最大末项压缩、完备性；
+4. [RANK §2](PINNED_RANK_STRATIFICATION.md)：$\delta_j$ 分层与望远镜乘积；
+5. [RANK §7](PINNED_RANK_STRATIFICATION.md)：Taylor 秩公式 $z_h$ 与 $\operatorname{ord}\delta_j$；
+6. [RANK §8](PINNED_RANK_STRATIFICATION.md)：Schur 循环不变量与统一高度界；
+7. [MAX_MINOR](PINNED_MAX_MINOR_GCD.md)：全局 Smith 证明与无穷远局部截断；
+8. [HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md)：引理 1 与 $D=0$ 边界；
+9. [账本](PINNED_END_TO_END_COMPLEXITY.md)：六模块规模、四层计数、三种 DEC 约定。
+
+## 5. 相关文件
+
+- [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)、[PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)
+- [PINNED_SPLITTING_DP.md](PINNED_SPLITTING_DP.md)、[PINNED_RANK_STRATIFICATION.md](PINNED_RANK_STRATIFICATION.md)
+- [PINNED_WITNESS.md](PINNED_WITNESS.md)、[PINNED_HYPERPLANE_RESTRICTION.md](PINNED_HYPERPLANE_RESTRICTION.md)
+- [PINNED_MAX_MINOR_GCD.md](PINNED_MAX_MINOR_GCD.md)、[PINNED_END_TO_END_COMPLEXITY.md](PINNED_END_TO_END_COMPLEXITY.md)
