@@ -103,7 +103,9 @@ $O(n^3)$ 次判定。
    Schur 节点数、拟阵交查询数写成显式多项式（下一步）。
 2. **Storjohann 中间次数界**：[Smith §5](PINNED_SMITH_BOUND.md) 引用 Prop. 7.16 时，"中间矩阵次数
    $O(nd)$"须与原文操作模型逐项对齐。
-3. **见证收缩的证书次数**：[PINNED_WITNESS](PINNED_WITNESS.md) 的 $2D_*$ 界在基变换后仍需逐轮核。
+3. **见证收缩的证书次数**：[PINNED_WITNESS](PINNED_WITNESS.md) 的 $2D_*$ 界依赖"代换
+   $u_s=z u_{s-1}$ 保持证书非零"。该论断按字面一般不成立（核含 $2\times2$ 子式，见
+   WITNESS 的"基变换后的证书非零性（待核）"节）；在修补前，§6 的 $B+1$ 次界只能算条件成立。
 
 ## 10. 后续（按优先级）
 
