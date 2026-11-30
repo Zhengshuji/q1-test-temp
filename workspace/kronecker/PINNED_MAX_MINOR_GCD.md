@@ -19,8 +19,6 @@ $$
 
 （$\operatorname{rank}_{\mathbb Q}$ 指把商环当作有限维 $\mathbb Q$-向量空间后的秩）。
 
-## 2. 证明
-
 ## 2. 证明（全局 Smith 形）
 
 令 $D=\deg\Delta$。在 PID $\mathbb Q[t]$ 上取 Smith 形
@@ -71,12 +69,10 @@ $U,V$ 模 $t^B$ 仍可逆，逐个 $s_i$ 的乘法核维数为 $v_i$。
 
 ## 4. 与 DP 的接口
 
-DP 需要 $D(e)=ge+\deg g_g(E_e)+v_\infty$（[RANK §4.1](PINNED_RANK_STRATIFICATION.md#41-与-dp-前缀条件的接口)）。
-DP 需要 $D(e)=ge+\deg g_{g(e)}(E_e)+v_\infty$（[RANK §4.1](PINNED_RANK_STRATIFICATION.md#41-与-dp-前缀条件的接口)），
-其中 $g_{g}(E_e)$ 是 $E_e$ 的全部 $g$ 阶子式的 gcd（$g=g(e)$）。它直接用 §1 的恒等式算：
-取一个非零 $g$ 阶子式 $\Delta$，
-$$\deg g_g=g\deg\Delta-\operatorname{rank}_{\mathbb Q}(E_e\bmod\Delta).$$
-无穷远在另一图表重复一次，$v_\infty$ 同理（局部坐标 $0$ 处的赋值）。
+取求值矩阵的 $g=g(e)$ 个一般独立列组成标架 $B_e$，两张图使用相同列。标架外积是 $\det F_e\otimes\mathcal O(-ge)$ 的非零截面。取其有限图表的一个非零满阶子式 $\Delta$，得到
+$D(e)=ge+\deg g_g(B_e)+v_\infty,\qquad
+\deg g_g(B_e)=g\deg\Delta-\operatorname{rank}_{\mathbb Q}(B_e\bmod\Delta).$
+无穷远的 $v_\infty$ 按 §3.5 对同一标架作局部截断。$g=0$ 时取 $D(e)=0$。例如 $E=\mathcal O(1)$、$e=0$，全截面矩阵在两图都是无公共零点的一行，直接用它会得到零。取标架 $X$，其外积总零阶为一，给出正确的 $D(0)=1$。全截面矩阵用于最低求值秩 $c(e)$。
 
 于是 $D(e)$ 的计算只需**两次**（两张图表）§3 的线性代数，不需要 §7 的全部 $\delta_j$、
 也不需要 §8 的整棵 Schur 树；后者仍可用于需要全部 $\delta_j$ 的场合。
@@ -85,10 +81,7 @@ $$\deg g_g=g\deg\Delta-\operatorname{rank}_{\mathbb Q}(E_e\bmod\Delta).$$
 
 - 该恒等式也解释了为什么"最大子式 gcd 的次数"比"全部行列式因子"容易：它只依赖
   **一个**参考子式与商环上的秩，不依赖每个 $\delta_j$ 的完整赋值。
-- 若把 $\Delta$ 换成它的**平方自由部分** $\Delta_{\rm sf}$，则 $m_\alpha=1$，关键不等式
-  $m_\alpha\ge\max_i v_i$ 可能失败；此时同一推导给出的是 $\deg\operatorname{rad}(g_\rho)$
-  （即 $g_\rho$ 的不同根数），**不是重数**。要得到 $\deg g_\rho$ 必须保留原来的 $\Delta$
-  （或至少保留 $\ge\max_i v_i$ 的幂次）。
+- 用平方自由部分 $\Delta_{\rm sf}$ 时，缺陷变为 $\sum_{\alpha:\Delta(\alpha)=0}(\rho-\operatorname{rank}M(\alpha))$。每个丢秩点按秩亏计数。例如 $M=tI_2$、$\Delta=t^2$，平方自由模数给出缺陷 $2$，但不同坏根只有一个。要保持原零阶，使用 $\Delta$，或保证每个根的模数指数至少为该根处最大的局部 Smith 赋值。
 
 ## 6. 相关文件
 

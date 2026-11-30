@@ -52,6 +52,8 @@ $$
 
 这里仅用 [Kronecker 标准形](https://perso.uclouvain.be/paul.vandooren/publications/VDooren79.pdf)、[射影直线的分裂定理](https://ir.cwi.nl/pub/10154) 和[线丛上同调](https://stacks.math.columbia.edu/tag/01XS)。
 
+[展开证明](PINNED_GEOMETRY_CLOSURE.md)第 1–3 节给出两个环境湮灭空间、箭头限制的交换图论证，以及核丛分裂的归纳证明。逆向构造明确得到同一个目标 $U=\pi_1(W)=\pi_2(W)$。
+
 ## 4. 固定分裂型的全频率判据
 
 先允许每个标签有任意给定的有理列空间，记其在频率 $x$ 的求值像为 $E_j(x)$。一般频率处定义 $g(J)=\dim\sum_{j\in J}E_j(x)$。若逐点不能选出独立代表则失败。假定逐点可选，即每一点都满足 Hall 秩不等式。一般频率的紧集合满足 $g(J)=|J|$。由次模性，紧集合对并封闭，设最大者为 $B$。判据还要求 $B$ 的一组一般独立列处处独立。
@@ -65,6 +67,8 @@ $$
 在每个异常频率，逐点独立代表组中的 $B$ 代表和已固定的 $B$ 列张成同一空间，因此其余代表在取商后仍独立。无穷远处在另一图的原点作求值，使用同一个逐点条件。每个异常频率只再排除一个真闭集。仿射参数空间中存在同时避开所有坏集的点。好集为有理数据定义的非空开集，因而有有理点。
 
 充分性另有一条[超越次数证明](PINNED_FIXED_SPLITTING.md#全频率充分性的代数复核)。它直接证明带代数独立参数的列在参数函数域的代数闭包上处处独立，并经 Bézout 恒等式清分母得到有理特化。
+
+[坏参数的有理参数化证明](PINNED_GEOMETRY_CLOSURE.md#4-用坏参数的有理参数化证明全频率充分性)直接由非零主元消去参数，对每个相关支撑给出非零有理多项式障碍，并把异常频率的障碍经共轭乘积降回有理域。
 
 **三条形式化引理.** (i) *共同一般频率*：有限个秩函数 $r_J$ 各自在稠密开集上取一般值，有限个稠密开集之交非空，取 $x_*$ 即可。(ii) *商空间维数*：在 (i) 的开集上，$\dim\sum_{j\in J}\bar E_j(x)=g(B\cup J)-|B|$ 对全部 $J\subseteq B^c$ 同时成立。(iii) *异常点兼容*：在异常频率 $x_i$，逐点独立代表组的 $B$ 部分与固定的 $B$ 列张成同一子空间（固定 $B$ 列由第二假设处处独立，且 $g(B)=|B|$）。
 
@@ -138,6 +142,12 @@ $$
 
 下端来自提升商基的行数，上端来自 $\rho^{-1}(W)$ 的维数。先提升商基再添实现核中的独立行，得到充分性。若进一步要求 $\operatorname{rank}[C;L]=p+q$，固定行须模 $\operatorname{row}C$ 独立，而上端把 $\kappa$ 换成 $\kappa-p$，因为 $\operatorname{row}C\subseteq\ker\rho$。遍历所有可达维数的对应区间即可决定指定阶、最小阶及最小阶见证。阶谱空档、最大阶及多阶见证复用见[原始输入接口](PINNED_ORIGINAL_DEC.md)。
 
+> **上端与下端已 Lean 化**：[PinnedOrder.lean](PinnedOrder.lean) 的
+> `finrank_le_map_add_ker`（$\dim L\le\dim(L.\mathrm{map}\,\rho)+\dim\ker\rho$，
+> 用 $\rho|_L$ 的秩零度与 $\ker(\rho|_L)=L\cap\ker\rho$）与 `finrank_map_le`
+> （$\dim(L.\mathrm{map}\,\rho)\le\dim L$）。即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；
+> 升降商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。
+
 ## 审读入口
 
 - **全频率充分性**优先复核第 4 节的两个推理。在异常点，逐点代表组的 $B$ 代表与已固定紧列在同一个纤维中张成同一子空间。在一般频率，给定相关系数后的线性约束具有 $g(B\cup J)-g(B)$ 的秩。可用超越次数证明分别核对代数频率和随参数移动的频率。
@@ -150,7 +160,7 @@ $E=\bigoplus\mathcal O(a_i)$、$K=\bigoplus\mathcal O(e_j)$，不调用 $C_a$ �
 $E\subseteq R_T^\infty$ 判据。两条线的对象不同（本主链的 $W\subseteq\mathcal T=\operatorname{row}M$；
 845 的 $U\le V$ 且 $UZ''\subseteq U+T$），结论不能互相替代。
 
-- **现有验证**见[阶段审计](PINNED_DEC_AUDIT.md)。两个线性接口已有 Lean 验证。[PinnedDP.lean](PinnedDP.lean) 验证按三个数值合并相同状态的表、回溯与维数边界。最大末项裁剪另有纸面证明和精确回归。原始坐标 Gröbner 复核覆盖 68 项逐阶判定，35 个有理见证直接核验了原始增广矩阵。主定理仍处于待独立复核的纸面阶段。
+- **现有验证**见[阶段审计](PINNED_DEC_AUDIT.md)。主链的代数核心（提升接口、DP 合并与末项压缩、超平面限缩、严格秩余量、取商独立、前缀条件、阶数区间）已有 12 个 Lean 模块验证。[PinnedDP.lean](PinnedDP.lean) 验证按三个数值合并相同状态的表、回溯与维数边界。最大末项裁剪另有纸面证明和精确回归。原始坐标 Gröbner 复核覆盖 68 项逐阶判定，35 个有理见证直接核验了原始增广矩阵。主定理仍处于待独立复核的纸面阶段。
 
 ### 饱和行列式次数的直接计算（纸面引理）
 

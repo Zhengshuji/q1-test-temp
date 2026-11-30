@@ -20,9 +20,10 @@ $$
 | E | 固定型判据：逐点 Hall + 最大紧集 $B$ 处处独立 | 纸面（两条独立证明）+ Lean（严格秩余量、取商独立）+ 回归 | [FS](PINNED_FIXED_SPLITTING.md)、[SELECTION](PINNED_SELECTION_PROOF.md) | 拟阵交 + 秩查询 |
 | F | 有理见证提取：超平面收缩 | 纸面 + Lean（超平面因子计数）+ 回归 | [WITNESS](PINNED_WITNESS.md)、[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) | E 的判定器 |
 
-**Lean 覆盖（9 个模块，`lake build MyProof` 9137 jobs exit 0）**：
+**Lean 覆盖（12 个模块，`lake build MyProof` 9140 jobs exit 0）**：
 `PinnedLift`、`PinnedChains`、`PinnedDP`、`PinnedMaxLast`、`PinnedHyperplaneUnivariate`、
-`PinnedHyperplaneMultivariate`、`PinnedRankSurplus`、`PinnedExceptional`、`PinnedHyperplaneRename`。
+`PinnedHyperplaneMultivariate`、`PinnedRankSurplus`、`PinnedExceptional`、`PinnedHyperplaneRename`、
+`PinnedPrefix`、`PinnedPrefixColumns`、`PinnedOrder`。
 另 4 个模块（`FeasibilityReachability`、`Feedback`、`LinearLift`、`RelativeChart`）属于
 845/`feasibility_geometry` 投影空间线，**不计入本主链**。
 §4 的关联集维数与 §3 几何仍是纸面。
@@ -64,6 +65,10 @@ $$
 9. [账本](PINNED_END_TO_END_COMPLEXITY.md)：六模块规模、四层计数、三种 DEC 约定。
 
 ## 5. 相关文件
+
+- [几何主链的展开证明](PINNED_GEOMETRY_CLOSURE.md)明确写出两个湮灭空间与箭头交换关系，给出核丛分裂的归纳，以及基于主元消元的全频率充分性复核。
+
+- [位复杂度收尾](PINNED_BIT_CLOSURE.md)核对原始行满秩接口、有理原语、加边秩分支、调用次数及持续基的高度。
 
 - [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)、[PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)
 - [PINNED_SPLITTING_DP.md](PINNED_SPLITTING_DP.md)、[PINNED_RANK_STRATIFICATION.md](PINNED_RANK_STRATIFICATION.md)

@@ -16,9 +16,7 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 
 > **模型口径（2026-11-29 补）**：本定义要求 $\mathcal L$ **行满秩**（$q$ = 行数，且不允许冗余/零行）。
 > **Paper II 的“行槽模型”是另一个问题**：那里允许冗余/零行，补一行零不改变 $(5a)(5b)$，故
-> $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$ 平凡成立、可以二分；**在本定义（行满秩）下单调性未证**，
-> §0.1.2 的“逐个扫、不二分”只对本模型成立。引用 Paper II 的 $q_{\min}=r_0+t_{\min}$ 时必须写明是行槽模型，
-> 不能直接搬回本定义的 $q_{\min}$。
+> $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$ 平凡成立、可以二分；**行满秩版本的精确可行阶可能有空档**，见 [Kronecker 原始输入接口](../workspace/kronecker/PINNED_ORIGINAL_DEC.md)。引用 Paper II 的阶数公式时应写明是行槽模型。
 
 > **不是每个实例都有解**（2026-10-30 补）：若 $\min_\lambda\dim\pi(\mathbb C^n(\lambda I-A))<\rho_{ci}$，
 > 则不存在任何 $\mathcal L$（[docs/02 F.2](02_theorems_proven.md)；实例见
@@ -31,7 +29,7 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 两者**不等价** ✗：例如 $A=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ 在 $\mathbb C^2$ 上有一维不变子空间（$\pm i$ 的特征向量），
 在 $\mathbb Q^2$ 上**没有**（$x^2+1$ 在 $\mathbb Q$ 上不可约）。
 
-本项目的全部层判据都是在 $\mathbb C$ 上写的 ✓。若要做"$R\in\mathbb Q$"的版本，需要额外讨论有理性（未做 ✗）。
+此处仍以 $\mathbb C$ 上的存在性定义 DEC。对有理输入，[Kronecker 候选主定理](../workspace/kronecker/PINNED_MAIN_THEOREM.md) 给出了同阶有理见证的构造推导，待独立复核。
 
 
 ---
@@ -44,24 +42,17 @@ $$(5a)\quad \operatorname{rank}\begin{pmatrix}\mathcal LA\\ \mathcal L\\ CA\\ C\
 三种表述：
 
 $$\begin{aligned}
-\mathrm{DEC}(q):\quad&\text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists R\in\mathbb C^{(q-r)\times n}\ \text{使 }(5a),(5b);\\
+\mathrm{DEC}(q):\quad&\text{给定 }(A,C,L_0)\text{ 与 }q,\ \text{判定 }\exists R\in\mathbb C^{(q-r)\times n}\ \text{使 }\operatorname{rank}L=q\text{ 且满足 }(5a),(5b);\\
 \mathrm{OPT}:\quad&\text{计算 }q_{\min}=\min\{q:\ \mathrm{DEC}(q)\ \text{为真}\};\\
-\mathrm{FIND}:\quad&\text{在最小阶输出具体 }R\ \text{（并附最小性证书：连 }q_{\min}\text{ 一起给出）}.
+\mathrm{FIND}:\quad&\text{输出 }q_{\min}\text{ 和达到该阶的具体 }R.
 \end{aligned}$$
 
-**等价链**（$q\le n$，故候选只有 $n-r+1$ 个）：
+这三个接口有如下调用关系。
 
-$$\mathrm{FIND}\ \ge\ \mathrm{OPT}\ \equiv\ \mathrm{DEC}.$$
-
-* $\mathrm{DEC}\Rightarrow\mathrm{OPT}$：**逐个扫**全部 $n-r+1$ 个候选 $q$（多项式多个），取最小可行者；
-  **不要**用二分——二分需要"可行性对 $q$ 单调"，而这一点**未证**（专家 2026-11-07 明确指出；
-  行槽模型除外，见 §0.1 的模型口径注）；
-* $\mathrm{OPT}\Rightarrow\mathrm{DEC}$：比较 $q_{\min}\le q$；
-* $\mathrm{FIND}\Rightarrow\mathrm{OPT}$：见证带最小性；
-* **$\mathrm{OPT}\Rightarrow\mathrm{FIND}$ 不自动成立**——它要求判定算法**构造性**地返回层/图卡数据。
-  本项目框架内 Grassmann 判据是构造性的（给出 $S$ $\Rightarrow$ 得 $B_1,B_2$ $\Rightarrow$ 解线性系统得 $R$），故
-  $$\text{在 Grassmann 判据可用的范围内}\quad \mathrm{FIND}\equiv\mathrm{DEC}.$$
-* 必须允许 $q_{\min}=+\infty$（不存在任何可行阶；实例见 `docs/02 F.2` 与本卷宗 `proof/B.24` 的 $n=4$ 全阶障碍）。
+* OPT 可调用固定阶 DEC 依次查 $n-r+1$ 个候选阶数，取最小可行者。
+* 比较 $q_{\min}\le q$ 回答的是阈值问题「是否有某个不超过 $q$ 的可行阶」。原始行满秩 DEC 还要判断 $q$ 是否落在精确可行阶谱中。
+* FIND 的输出直接给出 OPT 的答案。构造 $R$ 还需要见证提取，项目的具体路线见 [Kronecker 构造与位界](../workspace/kronecker/PINNED_BIT_CLOSURE.md)。
+* 无可行阶时，OPT 返回 $+\infty$，FIND 返回 $\bot$。
 
 **两处真实差别（FIND 独有）**：
 

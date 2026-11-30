@@ -122,7 +122,7 @@ def reference_minor(frame):
     """Return a nonzero full-column minor of an independent polynomial frame."""
     rows = polynomial_pivots(frame.T)
     assert len(rows) == frame.cols
-    return Poly(frame[list(rows), :].det(), t, domain=QQ)
+    return interpolated_determinant(frame[list(rows), :])
 
 
 class SplitRoots(Exception):
@@ -199,6 +199,12 @@ def minor_degree_bound(frame):
     return sum(sorted(row_degrees, reverse=True)[:frame.cols])
 
 
+def interpolated_determinant(matrix):
+    """Compute a univariate determinant from exact rational evaluations."""
+    bound = minor_degree_bound(matrix)
+    return interpolate_integer_nodes([matrix.subs(t, j).det() for j in range(bound + 1)])
+
+
 def quotient_rank(matrix, modulus):
     """Q-rank of the map given by `matrix` modulo the monic polynomial `modulus`."""
     modulus = Poly(modulus, t, domain=QQ).monic()
@@ -273,7 +279,8 @@ class Sections:
                 result[i, j] += coefficient * t ** exponent
         return result
 
-    def profile(self, e):
+    def profile(self, e, determinant_degrees=None):
+        """Compute the full profile, or reuse only the degrees needed by the DP."""
         vectors = self.spaces[e][1]
         finite = self.evaluate(e, vectors)
         other = self.evaluate(e, vectors, True)
@@ -283,31 +290,39 @@ class Sections:
             return 0, 0, 0
         frame = finite[:, selected]
         reversed_frame = other[:, selected]
-        # Cross-check oracle: explicit Plücker gcd and diagonal Gram at infinity.
-        common, old_infinity_order = plucker_defects(frame, reversed_frame)
+        delta = reference_minor(frame).monic()
+        c = min(g, other.subs(t, 0).rank())
+        if c and delta.degree():
+            c = min(c, rank_at_roots(finite, delta.sqf_part()))
+        if determinant_degrees is not None:
+            if c < g:
+                return g, c, None
+            if g in determinant_degrees:
+                return g, c, determinant_degrees[g]
 
         # Finite part: deg(g_g) = g*deg(Delta) - rank_Q(frame mod Delta).
-        rows = list(polynomial_pivots(frame.T))
-        delta = Poly(frame.extract(rows, list(range(g))).det(), t, domain=QQ).monic()
         if delta.degree() == 0:
             finite_degree = 0
         else:
             finite_degree = g * delta.degree() - quotient_rank(frame, delta)
-        assert finite_degree == common.degree(), (finite_degree, common.degree())
 
         # Infinity: local truncation v_infinity = g*B - rank_Q(reverse mod t^B).
         truncation = Poly(t ** (minor_degree_bound(reversed_frame) + 1), t, domain=QQ)
         infinity_order = g * truncation.degree() - quotient_rank(reversed_frame, truncation)
-        assert infinity_order == old_infinity_order, (infinity_order, old_infinity_order)
-
-        c = min(g, other.subs(t, 0).rank())
-        if common.degree():
-            c = min(c, rank_at_roots(finite, common.sqf_part()))
-        return g, c, g * e + finite_degree + infinity_order
+        degree = g * e + finite_degree + infinity_order
+        if determinant_degrees is None:
+            common, gram_order = plucker_defects(frame, reversed_frame)
+            assert (finite_degree, infinity_order) == (common.degree(), gram_order)
+        else:
+            determinant_degrees[g] = degree
+        return g, c, degree
 
     def splitting_layers(self):
         """Store the greatest attainable last degree for each layer and sum."""
-        profiles = [self.profile(e) for e in range(len(self.spaces))]
+        determinant_degrees = {}
+        profiles = {}
+        for e in reversed(self.spaces):
+            profiles[e] = self.profile(e, determinant_degrees)
         layers = [[max(self.spaces, default=0)] + [-1] * self.degree_sum]
         for j in range(1, self.size + 1):
             following = [-1] * (self.degree_sum + 1)
@@ -578,8 +593,7 @@ def solve(a, c, pinned, q=None, *, independent_of_output=False):
     target_rank = h.rank()
     _, independent_rows = h.T.rref()
     _, independent_cols = h.rref()
-    reference = Poly((t * h - g)[list(independent_rows), list(independent_cols)].det(),
-                     t, domain=QQ)
+    reference = interpolated_determinant((t * h - g)[list(independent_rows), list(independent_cols)])
     assert not reference.degree() or rank_at_roots(t * h - g, reference.sqf_part()) == target_rank
     return orders, result
 
@@ -716,6 +730,25 @@ if __name__ == "__main__":
         Matrix([[0, 1, 0], [1, 0, -1]]),
     ]:
         assert Sections((2,), pinned).profile(0) == (1, 0, 2)
+        assert Sections((2,), pinned).profile(0, {}) == (1, 0, None)
+
+    # Equal generic ranks have the same saturation degree across degree layers.
+    sections = Sections((2, 1), zeros(0, 5))
+    determinant_degrees = {}
+    assert sections.profile(2, determinant_degrees) == (1, 1, 2)
+    assert sections.profile(1, determinant_degrees) == (2, 2, 3)
+    assert sections.profile(0, determinant_degrees) == sections.profile(0) == (2, 2, 3)
+    assert determinant_degrees == {1: 2, 2: 3}
+
+    # All fibres admit a representative at degree zero in O(1), yet no
+    # single representative works. The finite-chart constant vanishes at infinity.
+    sections = Sections((1,), zeros(0, 2))
+    frame = sections.evaluate(0, [Matrix([1, 0])])
+    infinity = sections.evaluate(0, [Matrix([1, 0])], True).subs(t, 0)
+    assert reference_minor(frame).degree() == 0 and infinity.rank() == 0
+    assert sections.profile(0) == (1, 1, 1)
+    assert not sections.fixed_type_feasible((0,), [sections.spaces[0][1]])
+    assert sections.dimensions() == {2: (), 0: (1,)}
 
     # Both (3, 0) and (2, 1) reach layer 2 at sum 3. Only the latter can
     # accept a further 1, and (2, 1, 1) is feasible in this environment.

@@ -138,22 +138,11 @@ Storjohann 2000（ETH Diss. No. 13922）Prop. 7.16（任意主理想环、$O(nm\
 
 ### 4.1 与 DP 前缀条件的接口
 
-DP 的三项数据 $g(e),c(e),D(e)$ 都从同一个秩分层读出：
+DP 的三项数据共用求值矩阵，但计算所用的列集有所区别。
 
 - $g(e)$：$V_e$ 的求值矩阵在 $\mathbb Q(\lambda)$ 上的秩（函数域消元）。
-- $c(e)=\min_{\lambda\in\mathbb P^1}\operatorname{rank}E_e(\lambda)$：有限处 $\delta_r(E_e)$ 无根
-  $\iff$ 每点秩 $\ge r$；无穷远在另一图表检查。故 $c(e)$ 是使 $\delta_r$ 在两张图表都无根的最大 $r$。
-  **算法上**直接读 §8 的分支树：每个叶子秩恒定，$c(e)=\min(\text{叶子秩})$（两张图表取 min），
-  叶子数 $\le\deg p$。
-- $D(e)$：令 $g=g(e)$。秩下降除子是全部 $g$ 阶子式的公共零点（含无穷远），故
-  $$D(e)=ge+\deg\delta_g(E_e)+v_\infty,$$
-  其中 $v_\infty$ 是另一图表上 $\delta_g$ 在局部坐标 $0$ 处的赋值；与
-  [PINNED_SPLITTING_DP](PINNED_SPLITTING_DP.md) 的"$D(e)=ge+$秩下降除子总重数"一致。
-
-$\deg\delta_g(E_e)$ 的**主路径**是 [最大子式 gcd 的直接计算](PINNED_MAX_MINOR_GCD.md) 的商环秩公式
-（一次取 $\Delta$ + 商环上求秩）；$v_\infty$ 用其局部截断版本。§7 的 Taylor 秩与 §8 的 Schur 消元
-保留为需要全部 $\delta_j$ 或局部最小秩时的备选。三项都在同一多项式位预算内。
-于是 DP 的 $c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$ 不需要独立的计算路径。
+- $c(e)=\min_{\lambda\in\mathbb P^1}\operatorname{rank}E_e(\lambda)$。在参考子式的有限根上使用 §8 的分支树，对**全求值矩阵**求秩。其余有限点取一般秩，无穷远取反向图表在零处的秩。若参考子式为常数，有限处直接取一般秩。
+- $D(e)$。从 $E_e$ 选择 $g=g(e)$ 个一般独立列组成标架 $B_e$。标架的外积给出 $D(e)=ge+\deg\delta_g(B_e)+v_\infty$。有限部分使用[商环秩公式](PINNED_MAX_MINOR_GCD.md)，无穷远使用同一标架在反向图表上的局部截断。用全矩阵替换标架会漏计标架的零点，反例见该文第 4 节。
 
 > 注：$c(e)$ 由分支树的**叶子秩最小值**给出（§8），与 $D(e)$ 的商环秩公式是两次独立计算；
 > 前者问"每点秩的最小值"，后者问"最大子式 gcd 的次数"。
