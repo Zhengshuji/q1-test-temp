@@ -20,6 +20,7 @@
 - [选列判据充分性的独立复核](PINNED_SELECTION_PROOF.md)：与原文超越次数论证独立的关联集维数证明。
 - [有限频率的秩分层](PINNED_RANK_STRATIFICATION.md)：行列式因子方案的精确分层（正确性），并把位复杂度归约到 $\delta_j$ 的计算。
 - [矩形秩亏 Smith 的位长记账](PINNED_SMITH_BOUND.md)：清分母、次数/高度界、素数个数的多项式界；坏素数排除与降秩对齐待补。
+- [端到端复杂度账本](PINNED_END_TO_END_COMPLEXITY.md)：A–F 六模块的尺寸/次数/位长/调用次数，DEC、OPT、FIND 三个独立定理，逐阶段高度不变量。
 
 ## 1. 为什么是这个问题
 
