@@ -1,76 +1,101 @@
-# 835 外层：$\mathcal C_a\subseteq\mathcal B_a$ 在 $Z''\ne0$ 时的分支问题
+# 836 外层：$Z''\ne0$ 时 $\mathcal C_a$ 的分量分类（否决"不可约"）
 
 ## 目标
 
-[818](818_Z0_irreducible.md) 已证 $Z''=0$ 时 $\mathcal C_a$ 不可约，于是"分量 + 一般点"退化为
-**一次**纤维 gcd 判定。本文处理剩下的情形：
+[818](818_Z0_irreducible.md) 已证 $Z''=0$ 时 $\mathcal C_a$ 不可约。本文处理 $Z''\ne0$，回答：
 
-> **Q1.** $Z''\ne0$ 时 $\mathcal C_a=\{U:\dim(U\cap T)=a,\ UZ''\subseteq U+T\}$ 是否仍不可约？
-> 若可约，分支数由什么控制？
+> **Q1.** $Z''\ne0$ 时 $\mathcal C_a=\{U:\dim(U\cap T)=a,\ UZ''\subseteq U+T\}$ 是否不可约？
 
-这决定 THIN-FEAS 是否必须做分量枚举；不提出新判据。
+**答案是否定的**：只要 $Z''(T)\subseteq T$ 且 $Z''$ 在 $V/T$ 上的诱导算子有 $\ge2$ 个不同特征值，
+$\mathcal C_a$ 就有多个分量；分量恰好由该算子的不变子空间分类，个数可以是
+$\binom{k-t}{d'-a}$（指数级）。[815](815_component_count_exponential.md) 的
+$\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍然成立**。
 
 ## 先前工作与核对
 
-- [818](818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a=\mathcal S_a\setminus\mathcal S_{a+1}$ 不可约
-  （$\mathcal S_a$ 是 Schubert 闭集，818 用入射簇投影证明），任意 $a$。
-- [815](815_component_count_exponential.md) 的"$\binom{t}{a}$ 个分量"**已撤回**：那是 $U\mapsto U\cap T$ 的纤维指标数。
-- [805](805_thin_generic_point_gap.md)：一般点须取 $\mathcal C_a$ 的不可约分支，且该判定依赖 $\mathcal B_a$ **闭**。
-- [803](803_thin_feas_problem.md) 引 Paper V 推论 12：$\mathcal B_a$ 在固定 $a$ 层上闭；
-  [804](804_bad_not_closed.md) 只否定整条 $\mathrm{Gr}(d',k)$ 上的全局闭性。
-- [814](814_a_dminus2_decision_plan.md)/[816](816_constructible_not_generic.md) 的"$\mathcal B_a$ 非闭、一般点不足"
-  已撤回（前提不成立）。
-- [806](806_rho_criterion_not_necessary.md)：不存在"单点 $\rho<d'$"式的必要判据。
-- [802](802_thin_two_extremes.md)：$UZ''\subseteq T\cap U$ 且 $a<d'$ $\Rightarrow$ $\lambda=0$ 处整层坏
-  ——目前少数**可证**的整层坏机制。
+- [818](818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a=\mathcal S_a\setminus\mathcal S_{a+1}$ 不可约；
+  本文的命题在 $\delta=0$ 时退化为它，因此与 818 相容。
+- [805](805_thin_generic_point_gap.md)：一般点须取 $\mathcal C_a$ 的不可约分支；判定依赖 $\mathcal B_a$ 闭。
+- [803](803_thin_feas_problem.md) 引 Paper V 推论 12：$\mathcal B_a$ 在固定 $a$ 层上闭；804 只否定全局闭性。
+- [814](814_a_dminus2_decision_plan.md)/[816](816_constructible_not_generic.md) 的"$\mathcal B_a$ 非闭、一般点不足"已撤回。
+- [815](815_component_count_exponential.md) 的计数已撤回（纤维指标数，不是分量数）。
+- [806](806_rho_criterion_not_necessary.md)：不存在单点 $\rho<d'$ 的必要判据。
+- [802](802_thin_two_extremes.md)：$UZ''\subseteq T\cap U$ 且 $a<d'$ $\Rightarrow$ $\lambda=0$ 处整层坏（可证的整层坏机制）。
 
-## 设想与理由
+## 命题（$Z''(T)\subseteq T$ 的分量分类）
 
-$\mathcal C_a=\mathcal S_a\cap\{\text{相容}\}$，其中 $\mathcal S_a$ 不可约（818），相容条件是闭条件。
-**闭子集可以可约**，所以 818 的论证不能直接搬到 $Z''\ne0$。
+设 $Z''(T)\subseteq T$，令 $q:V\to V/T$，$\delta:V/T\to V/T$ 为 $Z''$ 的诱导算子。
+对 $U$ 记 $W'=q(U)\le V/T$（$\dim W'=d'-a$）。则
 
-结构上，固定 $S=U\cap T\in\operatorname{Gr}(a,T)$，有 $U=\pi_S^{-1}(W)$，$W\le V/S$，$\dim W=d'-a$，
-$W\cap(T/S)=0$。相容性写成对 $W$ 的条件
-$$WZ''\subseteq W+T/S\quad(\text{在 }V/S\text{ 中}).$$
-若 $TZ''\subseteq T$，则 $SZ''\subseteq T$，上式化简为 $\pi_S(WZ'')\subseteq W+T/S$；
-这是关于 $W$ 的闭条件，可能把纤维 $\mathrm{Gr}(d'-a,V/S)$ 切成多块。
+$$UZ''\subseteq U+T\quad\Longleftrightarrow\quad \delta(W')\subseteq W'.$$
 
-于是有两个可判死的问题：
+**证明.** （$\Rightarrow$）$q(UZ'')=q(U)\delta$（因为 $Z''(T)\subseteq T$，$q$ 与 $Z''$ 可交换），
+而 $UZ''\subseteq U+T$ 给出 $q(UZ'')\subseteq q(U)+q(T)=W'$，故 $\delta(W')=W'\delta\subseteq W'$。
 
-- **Q1a（反例）**：是否存在 $Z''\ne0$、$a\ge1$ 使 $\mathcal C_a$ 有 $\ge2$ 个不可约分支？
-- **Q1b（证明）**：若总是不可约，能否把 $\mathcal C_a$ 写成某个不可约参数空间的纤维/像
-  （例如相容条件在纤维方向线性，则 $\mathcal C_a$ 是子丛）？
+（$\Leftarrow$）若 $\delta(W')\subseteq W'$，则 $q^{-1}(W')$ 包含 $U$（因为 $q(U)=W'$）与 $T$，
+且 $\dim q^{-1}(W')=t+\dim W'=t+d'-a=\dim(U+T)$；所以 $q^{-1}(W')=U+T$。
+对 $u\in U$，$q(uZ'')=\delta(q(u))\in\delta(W')\subseteq W'$，故 $uZ''\in q^{-1}(W')=U+T$。$\square$
 
-## 做法
+**分量.** 固定 $\delta$-不变的 $W'\le V/T$（$\dim W'=d'-a$），令
+$$X_{W'}=\{U\in\mathrm{Gr}(d',V):\ q(U)=W',\ \dim(U\cap T)=a\}.$$
+则 $X_{W'}$ 是 $\mathrm{Gr}(d',q^{-1}(W'))$ 的开子集（条件 $U+T=q^{-1}(W')$ 与
+$\dim(U\cap T)=a$ 都是开条件），因而**不可约**，维数 $d'(t-a)$。
+由命题，$\mathcal C_a=\bigsqcup_{W'\ \delta\text{-不变}}X_{W'}$，且不同的 $W'$ 给出不交的 $X_{W'}$
+（$U$ 决定 $q(U)$）。因此：
 
-1. **先找反例**：$k=4$、$d'=2$、$t=2$、$a=1$ 的图卡上取若干 $Z''$，精确解相容条件，
-   看 $\mathcal C_a$ 是否出现两块（例如两个不同的 $S$-纤维各成一支）。
-2. **结构化尝试**：在 $TZ''\subseteq T$ 的情形把条件写成 $\pi_S(WZ'')\subseteq W+T/S$，
-   检查它对 $W$ 是否为线性条件（若是，$\mathcal C_a\to\operatorname{Gr}(a,T)$ 是子丛，不可约）。
-3. **若找到可约例**：记录两个分支的一般点给出的不同结论（一个坏、一个好），
-   这直接给出 THIN-FEAS 需要分量枚举的实例结构，也给 805 的判定流程一个真实用例。
+> **$\mathcal C_a$ 的不可约分支 = $\delta$ 在 $V/T$ 上的 $(d'-a)$ 维不变子空间。**
 
-## 进展
+**推论（计数）.** 若 $\delta$ 在 $\mathbb C$ 上可对角化且特征值互异，则
+$$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
+特别地 $t=0,a=0$ 给 $\binom{k}{d'}$（正是 805 的 $T=0$ 例）；$\delta=0$（含 $Z''=0$）
+给唯一分支，回到 818；$\delta$ 为数量算子也给唯一分支（所有子空间不变）。
 
-- 复核 818：证明成立（入射簇投影 + 纤维丛不可约），815 的计数确为纤维指标数。
-- 把开放问题精确定位到 $Z''\ne0$ 的相容切片；此前 814–816 的"非闭/一般点不足"不成立。
-- 未做：小实例枚举、$TZ''\subseteq T$ 情形下的线性性证明。
+## 例子（[精确验证]）
+
+[verify_ca_components.py](../verify_ca_components.py)：
+
+| 参数 | $\delta$ | 预测分支数 | 结果 |
+|---|---|---|---|
+| $k=4,t=2,d'=2,a=1$，$Z''=\operatorname{diag}(1,2,3,4)$ | $\operatorname{diag}(3,4)$ | $\binom21=2$ | 等价性 590 个随机 $U$ 全部一致；两支各有相容代表；非不变 $W'$ 失败 |
+| $k=5,t=2,d'=3,a=1$，$Z''=\operatorname{diag}(1,2,3,4,5)$ | $\operatorname{diag}(3,4,5)$ | $\binom32=3$ | 同上 |
+
+覆盖范围：只这两组矩阵；命题本身是纸面证明。
+
+## 含义
+
+- **"$Z''\ne0$ 时不可约"是假的**；但分量结构比一般分量分解简单得多：它只依赖**一个算子**
+  $\delta=Z''|_{V/T}$ 的不变子空间，而不是 $\mathcal C_a$ 的抽象分解。
+- 因此"分量枚举"在最坏情形确实可能指数（$\binom{k-t}{d'-a}$），但它现在是**可计算、可参数化**的：
+  每个分支是一族 $U$（$\mathrm{Gr}(d',q^{-1}(W'))$ 的开集）。
+- 对 THIN-FEAS：若"坏性在每个 $X_{W'}$ 上是常数"（例如只依赖 $W'$ 与 $\delta$），
+  则判定只需枚举 $\delta$ 的不变子空间；否则每支仍需一次纤维 gcd。
+- 815 的错误计数被替换为正确的 $\binom{k-t}{d'-a}$；这也解释了为什么 805 的 $T=0$ 例给 $\binom{k}{d'}$。
+
+## 下一步
+
+1. **去掉 $Z''(T)\subseteq T$**：一般 $Z''$ 下 $q(UZ'')$ 不等于 $q(U)\delta$，相容条件变成
+   "仿射/斜"版本。问题：分量是否仍由某个映射（例如 $T$ 上的一个仿射作用）分类？
+2. **坏性在 $X_{W'}$ 上是否常数**：若常数，THIN-FEAS 化为在 $\delta$ 的不变子空间上的组合判定；
+   若不是，给出同一分支内一好一坏的例子。
+3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
+   $W'=0$ 且 $q(UZ'')=0$，是 $X_0$ 这一支的整支坏。
 
 ## 最终结论
 
-目前只能说：$Z''=0$ 已解决（818）；$Z''\ne0$ 时 $\mathcal C_a$ 的不可约性**开放**，
-而它决定 THIN-FEAS 是否需要分量枚举。在 Q1 解决前，不应把"分量数指数"（815）当已知，
-也不应把 802 的整层分类当已知（依赖 806 否定的判据）。
+$$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分量}\ \leftrightarrow\ \delta=Z''|_{V/T}\ \text{的}\ (d'-a)\text{ 维不变子空间；}\ }
+$$
+特征值互异时分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形不能靠
+"$\mathcal C_a$ 不可约"来消去枚举；正确的下一步是判断 badness 在每支上是否常数。
 
 ## 放弃原因
 
-不适用（路线刚确定，尚未失败）。
+不适用（正面分类 + 反例）。
 
 ## 残留价值
 
-- 把"分量枚举 vs 不枚举"的争论压缩成一条不可约性命题（818 已给出 $Z''=0$ 的正面答案）。
-- 明确区分两件事：$\mathcal C_a$ 的**分支数**（几何）与**构造一般点的成本**（算法）。
-- 给出可判死的入口：先在小图卡上找可约例，再尝试把 $\mathcal C_a$ 写成子丛。
+- 给出 $\mathcal C_a$ 在 $Z''(T)\subseteq T$ 时的完整分量描述与正确计数，替换 815 的错误结论。
+- 把"不可约性"这个开放问题在 $T$-不变情形完全解决（答案：否）。
+- 为 THIN-FEAS 提供一个更小的枚举对象（$\delta$ 的不变子空间）。
 
 ## 相关文件
 
@@ -78,5 +103,5 @@ $$WZ''\subseteq W+T/S\quad(\text{在 }V/S\text{ 中}).$$
   [806](806_rho_criterion_not_necessary.md)、[802](802_thin_two_extremes.md)；
 - 撤回记录：[814](814_a_dminus2_decision_plan.md)、[815](815_component_count_exponential.md)、
   [816](816_constructible_not_generic.md)；
-- 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)；
-- 内层证书的定位：[workspace/direct_Find/AUDIT_2026-11-30.md](../../../direct_Find/AUDIT_2026-11-30.md)。
+- 精确验证：[verify_ca_components.py](../verify_ca_components.py)；
+- 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。

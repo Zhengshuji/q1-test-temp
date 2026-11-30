@@ -799,4 +799,4 @@ num	file	title	direction	subdirection	strategy
 834	834_non_saturated_counterexample.md	反例：非饱和 + 固定门可行，但任何自由行扩展在 λ=1 掉秩 ⇒ 无可行扩展	q1_true	multiplication_gate	counterexample
 835	835_R4_counterexample.md	反例：区域 4 存在非空非稠密可行集（H23=H33=0），并给出非平凡 sound 线性格；Σ0={1}	q1_true	multiplication_gate	counterexample
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
-835	835_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof
+836	836_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof

@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 2026-11-26 | `c_temp_2026-11-08/`（225 文件，1.0 MB）| `C:\Temp` | 旧探针 `.lean`、一次性补丁 `.py`、旧定理骨架（`theorems/`、`lean_sync/`、`pdftxt/`）。按 `workspace/CLAUDE.md` §4 这类文件应放 `workspace/_exchange/`；`C:\Temp` 已废弃。此处复制留档，`C:\Temp` 原目录由用户清理 |
 | 2026-11-26 | `root_cleanup_2026-11-26/`（`ScratchBareiss.lean`、`.playwright-mcp/`）| 仓库根目录 | 一个 Paper I 时期的 Lean scratch（内容已由 q1-functional-observer 覆盖）、一份浏览器自动化缓存；根目录只允许 5 个 md，故移出。同目录的 `=311`、`=625`（0 字节 shell 重定向残留）已于同日删除 |
+| 2026-11-30 | `835_outer_ca_ba_zneq0.md.20261130_185854.bak` | `workspace/q1_false/feasibility_geometry/attempts/835_outer_ca_ba_zneq0.md` | 改写为"Z''≠0 分量分类"版前的备份（`backup_before_edit`）|
 | 2026-11-11 | `literature_dupes/Fernando_2026a_min_order.pdf`、`literature_dupes/Fernando_2026b_complete_characterization.pdf` | `literature/pdf/observer/` | 与 `literature/papers_2026/2609.33615.pdf`、`2609.37992.pdf` **字节相同**（SHA256 一致），去重 |
 | 2026-11-11 | `88_genre_and_proof_detail-副本.md` | `workspace/for_expert/` | 写入 88 号文档时系统生成的同名副本，与 88 完全相同 |
 | 2026-11-11 | `87_lean_coverage-副本.md` | `workspace/for_expert/` | 移动 87 号文档到 archive 时系统生成的副本，内容与 archive/87_lean_coverage.md 相同 |
