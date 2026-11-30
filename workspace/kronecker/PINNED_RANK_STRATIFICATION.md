@@ -72,29 +72,47 @@ $$
 若两支都非空，就在两支上分别重启拟阵交；由于 $f$ 平方自由，非平凡二分树的叶子数
 $\le\deg f$，节点数 $O(\deg f)$。
 
-## 4. 正确性之外：仍缺的算法命题
+## 4. $\delta_j$ 的计算：Smith 标准形路线
 
-上面的分层是**精确**的，但要把"判定器多项式位时间"闭合，还需：
+**定理（行列式因子的确定性计算，矩形情形）.** 设 $M\in\mathbb Q[t]^{m\times n}$，元素次数 $\le d$，
+清分母后整数系数绝对值 $\le 2^\tau$，$\rho=\operatorname{rank}_{\mathbb Q(t)}M$。则存在确定性算法，
+在 $\operatorname{poly}(m,n,d,\tau)$ 位时间内计算 $\delta_0,\dots,\delta_\rho$（首一）。
 
-1. **$\delta_j(M)$ 的多项式时间计算**：不能枚举全部子式（组合爆炸）。需要
-   Smith 标准形 / 行列式因子算法（KKS 1987 的确定性方阵算法；矩形情形用
-   Storjohann–Labahn 的矩形 Hermite/Smith 约化），并给出**位长界**；
-2. **每次查询的子矩阵**：$M_S(t)$ 的列数 $h$ 与前缀长度有关，需说明它的次数与位长
-   仍被输入规模多项式控制；
-3. **拟阵交的重启预算**：每个节点只跑"单次多项式拟阵交的前缀"，总查询数为
-   $O(\deg p)$ 乘每次拟阵交的查询数；需给出常数与位长记账；
+*证明路线.* $\mathbb Q[t]$ 是 PID，Smith 形 $UMV=\operatorname{diag}(s_1,\dots,s_\rho,0,\dots,0)$，
+$s_1\mid\cdots\mid s_\rho$。行列式因子与 Smith 对角元的关系是
+$\delta_j=\prod_{i\le j}s_i$（$j\le\rho$），$j>\rho$ 时 $\delta_j=0$；一次 Smith 计算即得全部 $\delta_j$。
+方阵非奇异情形的确定性多项式时间算法见 Kaltofen–Krishnamoorthy–Saunders
+（*SIAM J. Alg. Disc. Meth.* 8 (1987), 683–690）Thm 4.1；矩形/秩亏情形按该文 §3 的说明推广。
+**矩形秩亏推广的完整位长记账仍需独立写出**（见 §5）。
+
+**三方面的界.**
+
+1. **次数**：$\deg\delta_j\le jd$（$j$ 阶子式次数 $\le jd$，gcd 不增次）。
+2. **位长**：任一 $j$ 阶子式的系数满足 $|c|\le j!\,(d+1)^{j-1}H^j$（$H=2^\tau$，排列展开/Hadamard）；
+   由 $\delta_j$ 整除任一非零 $j$ 阶子式与 Mignotte 型界，
+   $\operatorname{bitsize}(\delta_j)=O\bigl(jd+j\tau+j\log(j(d+1))\bigr)$。
+3. **时间**：$\operatorname{poly}(m,n,d,\tau)$（引用上述确定性 Smith 算法）。
+
+**加边子式的定位.** 它不作为全局 $\delta_j$ 计算的主引擎（避免组合爆炸），只保留在单次拟阵交的
+局部秩查询中（[PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) 的"加边"用法）。
+
+## 5. 仍未闭合的接口
+
+1. **矩形秩亏 Smith 推广的完整位长记账**：清分母、模素数筛选、CRT 重构三个环节；
+2. **每次查询的子矩阵**：$M_S(t)$ 的列数 $h$ 与前缀长度有关，需说明其次数与位长仍被输入规模多项式控制；
+3. **拟阵交重启预算**：每个节点只跑"单次多项式拟阵交的前缀"，总查询数为 $O(\deg p)$ 乘每次拟阵交的查询数；
 4. **与前缀条件的接口**：$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D_{\det}(e_j)$ 中的
    $c,g,D_{\det}$ 都要由同一套秩分层/饱和行列式给出。
 
-## 5. 与现有文本的关系
+## 6. 与现有文本的关系
 
 - 正确性部分（§2–3）是 [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"用 gcd 分支代替
-  不可约因子分解"的精确化：原文用"加边子式"做同一件事；这里改用行列式因子，便于引用标准算法。
-- 算法部分（§4）未闭合；这是 ChatGPT 建议的第二阶段目标（有限异常频率的确定性秩分层）。
+  不可约因子分解"的精确化：原文用"加边子式"做同一件事；这里改用行列式因子，便于引用标准 Smith 算法。
+- 算法部分（§4）把 $\delta_j$ 的计算归约到 Smith 标准形；矩形秩亏的记账是下一项待写工作。
 - 位复杂度、见证提取与原始模型对应仍见 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) §5–6 与
   [PINNED_WITNESS](PINNED_WITNESS.md)。
 
-## 6. 相关文件
+## 7. 相关文件
 
 - [PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)（固定分裂型判据与 gcd 分支）
 - [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md) §5（位复杂度）
