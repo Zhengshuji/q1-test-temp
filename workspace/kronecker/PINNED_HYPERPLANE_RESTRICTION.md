@@ -17,7 +17,12 @@ $\deg_x C\ge B+1>B$，矛盾。$\square$
 
 > **Lean 状态.** 一元情形已形式化（[PinnedHyperplaneUnivariate.lean](PinnedHyperplaneUnivariate.lean)：
 > `exists_eval_ne_zero`、`eq_zero_of_eval_eq_zero`，`lake build MyProof` exit 0，公理三条）。
-> 多变元的"$\ell_i\mid C$"与因子计数仍是纸面论证；Lean 化需要 `MvPolynomial` 的线性形式整除性 API。
+> 多变元情形也已形式化（[PinnedHyperplaneMultivariate.lean](PinnedHyperplaneMultivariate.lean)）：
+> 用 `MvPolynomial.finSuccEquiv` 把 $F$ 切成 $\bigl(\mathrm{MvPolynomial}(\mathrm{Fin}\,n)\,K\bigr)[X_0]$，
+> 限制 $X_0=cX_j$ 写成 `Polynomial.eval`，再用一元根计数定理。
+> 假设是 `[Field K] [CharZero K]` 与 `degreeOf 0 F ≤ B`（$F\neq0$）；$K=\mathbb Q$ 满足。
+> 任意域不成立：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率上取零。
+> 原编号（$X_s=cX_{s-1}$）经 `MvPolynomial.rename` 的变量置换接回。
 
 ## 2. 证书与次数界
 

@@ -1077,3 +1077,21 @@
 
 多变元的"$C$ 在超平面 $\ell_c=0$ 上为零 $\Rightarrow\ell_c\mid C$"以及因子计数仍是纸面论证；
 Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PINNED_HYPERPLANE_RESTRICTION](../../workspace/kronecker/PINNED_HYPERPLANE_RESTRICTION.md) §6）。
+
+## PinnedHyperplaneMultivariate.lean —— 多变元超平面限制（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedHyperplaneMultivariate.lean`，
+> `namespace PinnedHyperplaneMultivariate`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_HYPERPLANE_RESTRICTION](../../workspace/kronecker/PINNED_HYPERPLANE_RESTRICTION.md) 引理 1。
+
+- `exists_slope_restriction_ne_zero` —— `[Field K] [CharZero K]`，
+  $F\neq0$、`degreeOf 0 F ≤ B` ⟹ 存在 $c\in\{0,\dots,B\}$ 使
+  $(e F).\mathrm{eval}\,(C(c)\cdot X_j)\ne0$，其中 $e=$ `finSuccEquiv K n`。
+- 方法：`finSuccEquiv` 把 $F$ 切成 $(\mathrm{MvPolynomial}(\mathrm{Fin}\,n)\,K)[X_0]$，
+  限制 $X_0=cX_j$ 写成 `Polynomial.eval`，再用一元根计数
+  `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`。
+- 变量置换（`MvPolynomial.rename`）接回原编号 $X_s=cX_{s-1}$。
+- `[CharZero K]` 必要：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率取零；
+  项目的系数域 $\mathbb Q$ 满足。
