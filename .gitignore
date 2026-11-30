@@ -10,3 +10,4 @@ paper/v2_test.tex
 paper/current/*副本*
 
 .agent/
+.playwright-mcp/
