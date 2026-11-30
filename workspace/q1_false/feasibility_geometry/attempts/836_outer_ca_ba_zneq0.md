@@ -20,6 +20,9 @@ $\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍�
 两者是同一个 **PBH 商空间谱障碍**（$(A,B)$ 不可控 ⇒ 整层坏）的特例；加上 $(A,B)$ 可控这一层后，
 剩余区域收缩为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
 
+$r=d'-a=1$ 这一层已**完整解决**：存在 good 纤维点 $\iff B=F_U|_S\ne0$ 且 $q>d'$，
+且 good 参数是纤维参数空间的非空 Zariski 开稠密集。
+
 ## 先前工作与核对
 
 - [818](818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a=\mathcal S_a\setminus\mathcal S_{a+1}$ 不可约；
@@ -154,6 +157,8 @@ $$\operatorname{im}L_\lambda=\operatorname{im}(\lambda I-A)+\operatorname{im}B.$
   $A=0,B$ 满射（可控），但 $\det P=\lambda^2-t\lambda-s$ 必有根 ⇒ bad；
 - 同上但 $H=(e_1;e_2;e_1+e_2)$、$G=(0;0;e_1)$：$q=3>d'$，$\operatorname{rank}P(\lambda)=2$ 对所有 $\lambda$ ⇒ good。
 
+对 $r=1$，下一节证明加上 $q>d'$ 后可控变为**充分**；$r\ge2$ 时是否充分仍开放。
+
 验证：[verify_pbh_bound.py](../verify_pbh_bound.py)（例 1 的 $2$ 次行列式、例 2 的五个 $\lambda$、以及一个
 $Z''(T)\not\subseteq T$ 实例上的秩界）。
 
@@ -163,27 +168,53 @@ $$a\ge1,\qquad Z''(T)\not\subseteq T,\qquad (A,B)\ \text{可控}$$
 $J$ 为 $\pi_U$ 的坐标、$C$ 为 $F_U$ 的坐标，则纤维条件等价于 $MJ=RC$，good 等价于
 $\gcd_I\det(\lambda R-M)_I=1$（[已证-纸面] 的等价改写，见 665/666 的同一判据）。
 
-### $r=1$ 的化简（$d'=a+1$）
+### $r=1$ 的完整分类（$d'=a+1$）
 
 此时 $U=S\oplus\langle u_0\rangle$（取 $u_0\notin T$），$W$ 是一维，$A$ 是标量，
 $(A,B)$ 可控 $\iff B=F_U|_S\ne0$。
 
 把 $T=S\oplus T'$、$U+T=S\oplus\langle u_0\rangle\oplus T'$ 分解。每行
 $h_i=s_i+t_i u_0$，$h_iZ''=p_i+q_i u_0+\tau_i$（$p_i\in S,\ q_i\in\mathbb C,\ \tau_i\in T'$），
-纤维点 $G_i=-\tau_i+\sigma_i$（$\sigma_i\in S$ 自由）。于是
-$$P_i(\lambda)=\bigl(\lambda t_i-q_i\bigr)u_0+\bigl(\lambda s_i-p_i-\sigma_i\bigr),$$
-每行由一对标量
-$$\bigl(\ell_i(\lambda),\,S_i(\lambda)\bigr)=\bigl(\lambda t_i-q_i,\ \lambda s_i-p_i-\sigma_i\bigr)$$
-决定。因为所有行都在二维空间 $S\oplus\langle u_0\rangle$ 里，
-$$\operatorname{rank}P(\lambda)=2\iff\{(\ell_i(\lambda),S_i(\lambda))\}_i\ \text{张成}\ \mathbb C^2,$$
-所以
-$$\boxed{U\ \text{bad}\iff\exists\lambda:\ \text{所有}\ (\ell_i(\lambda),S_i(\lambda))\ \text{共线}.}$$
-$\ell_i$ 与纤维无关，$\sigma_i$ 只平移 $S_i$；$B\ne0$ 时 $\ell$ 不全为零（PBH 可控），
-此时 bad 完全由"能否选 $\sigma_i$ 使某 $\lambda$ 处共线"决定。
-$q=d'$ 时仍恒 bad（665），故 $r=1$ 的 good 只能在 $q\ge d'+1$ 出现。
+纤维点 $G_i=-\tau_i+\sigma_i$（$\sigma_i\in S$ 自由，$D=(p_i+\sigma_i)$ 可任意）。于是
+$$P_i(\lambda)=\ell_i(\lambda)u_0+S_i(\lambda),\qquad
+\ell_i(\lambda)=\lambda t_i-q_i,\quad S_i(\lambda)=\lambda s_i-p_i-\sigma_i.$$
+所有行都在 $U\simeq\mathbb C\oplus S$ 中，因此
+$$\operatorname{rank}P(\lambda)=\dim\operatorname{span}\{(\ell_i(\lambda),S_i(\lambda))\}_i\le a+1.$$
+- $a=1$：$(\ell_i,S_i)\in\mathbb C^2$，bad $\iff\exists\lambda$ 全共线；
+- $a>1$：bad $\iff\exists\lambda$ 张成维数 $\le a$；"全共线"只是充分条件
+  （$a=2$ 的反例：$V=\mathbb C^3,T=S=\operatorname{span}\{e_1,e_2\},U=V$，$e_1Z''=e_0$，
+  四行 $H=(e_0;e_1;e_2;e_0+e_1+e_2)$、$G=(e_1;0;0;e_1)$ 在 $\lambda=0$ 处秩 $2<3$，
+  但行只张成 $\operatorname{span}\{e_0,e_1\}$，不共线）。
 
-验证：[verify_r1_pairs.py](../verify_r1_pairs.py) 在例 2 的数据上取 30 组随机纤维参数 × 5 个 $\lambda$，
-核对 $\operatorname{rank}P(\lambda)=\operatorname{rank}\{(\ell_i,S_i)\}$（150 组全部一致）。
+**关键恒等式.** 设 $F_U(u_0)=\alpha w$、$F_U(s)=\beta(s)w$。由分解，$\pi(h_iZ'')=q_iw$，而
+$\pi(h_iZ'')=\beta(s_i)+\alpha t_i$，故 $q_i=\beta(s_i)+\alpha t_i$。写 $b$ 为 $\beta$ 的坐标、
+$X_S=(s_{ij})$、$X=(t\mid X_S)$，则
+$$Q=\alpha t+X_Sb,\qquad \ell(\lambda)=(\lambda-\alpha)t-X_Sb.$$
+因为 $\operatorname{row}(H)=U$ 使 $X$ 满列秩，$B\ne0\iff b\ne0$ 推出
+$$\boxed{B\ne0\Longrightarrow \ell(\lambda)\ne0\ \ \forall\lambda\in\mathbb C.}$$
+
+> **定理（$r=1$ 的纤维可行性分类）.** 设 $d'=a+1$，$B=F_U|_S$。则
+> $$\exists\ \text{good 纤维点}\iff B\ne0\ \text{且}\ q>d'.$$
+> 且当条件成立时，good 纤维参数构成纤维参数空间 $\mathbb C^{q\times a}$ 的**非空 Zariski 开稠密集**；
+> bad 参数闭包的余维至少 $q-d'$。
+
+**证明.** （充分性）设 $B\ne0,q>d'$。固定 $\lambda$，由 $B\ne0$ 知 $\ell(\lambda)\ne0$，
+在 $\mathbb C^q/\langle\ell(\lambda)\rangle$（维数 $q-1$）中看 $\widehat P_D(\lambda)=[\ell(\lambda)\mid\lambda X_S-D]$；
+满秩 $\iff$ $\lambda X_S-D$ 的类秩为 $a$。$D\mapsto\lambda X_S-D$ 在 $\mathbb C^{q\times a}$ 上是满射仿射映射，
+而 $(q-1)\times a$ 矩阵秩 $\le a-1$ 的簇余维 $(q-1-a+1)(a-a+1)=q-a$。
+故坏关联簇 $\mathfrak Z\subset\mathbb A^1\times\mathbb C^{q\times a}$ 满足
+$\dim\mathfrak Z\le qa+1-(q-a)=qa-(q-a-1)<qa$（因 $q>d'=a+1$）。投影不是满射，
+故存在非空 Zariski 开集，其中每个 $D$ 对所有 $\lambda$ 满秩。
+
+（必要性）$B=0$ 时 $b=0$，$\ell(\alpha)=0$，故 $\operatorname{rank}P(\alpha)\le a<d'$，任意 $D$ 都 bad。
+$q=d'$ 时 $\widehat P_D$ 是方阵，$\det(\lambda X-Y_D)$ 首项 $\det X\ne0$、次数 $d'$，必有复根，任意 $D$ 都 bad。$\square$
+
+**注意三点不能混**：存在 good 纤维点（已解决）、一般纤维点 good（已解决）、
+某个给定纤维点是否 good（仍需算最大子式 gcd）。
+
+验证：[verify_r1_classification.py](../verify_r1_classification.py) 在 $a=1$ 的三组数据上核对：
+$B\ne0,q=3$ 找到 good 点；$B=0$ 与 $q=d'=2$ 各 40 组随机纤维点全 bad。
+[verify_r1_pairs.py](../verify_r1_pairs.py) 核对 $\operatorname{rank}P=\operatorname{rank}\{(\ell_i,S_i)\}$（150 组）。
 
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
@@ -216,9 +247,9 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **$r=1$（$d'=a+1$）**：用上面的共线判据，决定是否存在 $\sigma_i$ 使所有 $\lambda$ 处
-   $\{(\ell_i(\lambda),S_i(\lambda))\}$ 都不共线；这是 $MJ=RC$ 与 $\gcd_I\det(\lambda R-M)_I=1$
-   在 $r=1$ 的具体化，且只在 $q\ge d'+1$ 时可能有 good。
+1. **$r\ge2$**：$r=1$ 已完整分类（$B\ne0$ 且 $q>d'$）。$r\ge2$ 时可控性不再是充分条件
+   （$S$ 方向的秩也要补），目标是把上面的维数计数推广：固定 $\lambda$ 时坏集在 $D$ 空间中的余维是多少？
+   若余维恒 $\ge q-d'$ 且 $q>d'$，则"一般点 good"对 $r\ge2$ 也成立；否则需要找可控但全坏的例子。
 2. **一般 $Z''$ 的分量结构**：$Z''(T)\not\subseteq T$ 时 $q(UZ'')\ne\delta(q(U))$，$\mathcal C_a$ 不再是
    $\delta$-不变子空间的并；分量是否由某个仿射作用分类仍开放。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
@@ -233,7 +264,8 @@ $$
 
 另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$）与 $Z''(T)\subseteq T$ 的整层坏定理（任意 $q,d'$）；
 两者是同一个 **PBH 商空间判据**的特例。故外层只剩
-**$Z''(T)\not\subseteq T$、$a\ge1$、且 $(A,B)$ 可控**的区域。
+**$Z''(T)\not\subseteq T$、$a\ge1$、且 $(A,B)$ 可控**的区域；其中 $r=1$ 已完整分类
+（good $\iff B\ne0$ 且 $q>d'$，且一般点 good）。
 
 ## 放弃原因
 
@@ -245,6 +277,8 @@ $$
 - 把"不可约性"这个开放问题在 $T$-不变情形完全解决（答案：否）。
 - 把两个孤立 no-go 统一为 $(A,B)$ 可控性判据：不可控 ⇒ 整层坏；可控只是必要条件，
   剩余区域为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
+- **$r=1$ 的完整纤维分类**：存在 good 纤维点 $\iff B\ne0$ 且 $q>d'$；条件成立时 good 参数是
+  Zariski 开稠密集，bad 参数闭包余维 $\ge q-d'$。
 - 为 THIN-FEAS 提供一个更小的枚举对象（$\delta$ 的不变子空间）。
 
 ## 相关文件
@@ -255,5 +289,6 @@ $$
   [816](816_constructible_not_generic.md)；
 - 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
   [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)、
-  [verify_pbh_bound.py](../verify_pbh_bound.py)、[verify_r1_pairs.py](../verify_r1_pairs.py)；
+  [verify_pbh_bound.py](../verify_pbh_bound.py)、[verify_r1_pairs.py](../verify_r1_pairs.py)、
+  [verify_r1_classification.py](../verify_r1_classification.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
