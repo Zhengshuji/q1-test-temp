@@ -109,6 +109,9 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
   $t=r-s_0>0$ 时 $m\ge t+1$（即 $r\le s_0+m-1$）且 $\eta_B\ge1$。834 的 $s_0=0,m=1$ 直接判死；835 的 $\eta_B=1$。
   另指出 837 的 $\mathcal E_S$ 在降秩谱点可能丢信息：835 不满足 $K_S(\lambda N-AN)\subseteq\operatorname{row}P_0(\lambda)$，
   故 (IC) 应以 $B$ 为基准重述。
+- [839](attempts/839_spectral_defect.md)：**谱缺陷空间 $S_*=\bigcap_\lambda\operatorname{row}P_0(\lambda)$**——
+  有零空间刻画 $S_*^\perp=\sum_\lambda\ker P_0(\lambda)$（可计算）；830/834 满足 $S_*=S$，835 为 $0\subsetneq S$。
+  猜想：$S_*=S\Rightarrow\mathcal E_S$ 精确（三例吻合，未证）。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。

@@ -800,5 +800,6 @@ num	file	title	direction	subdirection	strategy
 835	835_R4_counterexample.md	反例：区域 4 存在非空非稠密可行集（H23=H33=0），并给出非平凡 sound 线性格；Σ0={1}	q1_true	multiplication_gate	counterexample
 837	837_rank_budget.md	固定行秩预算 max{s0,q-(n-k)}≤r≤ρcomp + 联合关系 E_S（X_S,D_S,η_S）；830/834/835 核对	q1_true	multiplication_gate	proof
 838	838_necessary_conditions.md	非冗余扩展必要条件：m≥t+1（r≤s0+m-1）与 η_B≥1；835 的 K_S 不满足分因子条件	q1_true	multiplication_gate	proof
+839	839_spectral_defect.md	S_*=∩row P0 的零空间刻画 S_*^⊥=Σker P0；830/834 有 S_*=S，835 为 0⊊S；S_* 判据猜想	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
 836	836_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof
