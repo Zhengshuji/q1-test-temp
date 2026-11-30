@@ -67,13 +67,19 @@ $$K_S=\{\ell:\ell N\in S,\ \ell AN\in S\},$$
 $$\ell(\lambda N-AN)=((\lambda-1)\ell_1-\ell_5,\ -\ell_5,\ 0).$$
 在 $\lambda=1$ 为 $(-\ell_1-\ell_5,-\ell_5,0)$，而 $\operatorname{row}P_0(1)=0$；取 $\ell_5\ne0$ 即不满足包含。
 
-**但 835 的 (IC) 仍然精确**（直接核验）：可行 $\iff c=0$、$\det[b,s]\ne0$ 时，
-$X$ 的行是 $(b_i,0)$、$Y$ 的行是 $(s_i,0)$，故 $\operatorname{row}X=\operatorname{row}Y=\operatorname{span}\{e_2\}$（$b,s\ne0$），
-$\operatorname{rank}(\lambda X-Y)=1$ 对一切 $\lambda$（$s\not\parallel b$），与 $\operatorname{rank}[H_0;X]=2$、$\operatorname{rank}[P_0;\lambda X-Y]=2$ 一致。
-所以 (IC) 对 835 成立；**先前"835 必须用 $B$ 重述、IC 不能当等价刻画"的说法过强，撤回**。
+**而且 835 的 (IC) 确实不精确**（$\lambda=1$ 直接核验）：可行 $\iff c=0$、$\det[b,s]\ne0$ 时，
+$X$ 的行是 $(b_i,0)$、$Y$ 的行是 $(s_i,0)$（$Q$ 坐标），故
+$$\operatorname{rank}[H_0;X]=2\quad(\text{$H_0=e_1$ 与 $X$ 的 $e_2$ 方向独立}),$$
+而 $P_0(1)=0$、$\operatorname{rank}[P_0(1);X-Y]=\operatorname{rank}(X-Y)=1$（$X-Y$ 的行都在 $e_2$ 方向）。
+(IC) 在 $\lambda=1$ 给出 $1=2$，失败。
 
-**结论**：$K_S$ 包含是 (IC) 精确的**充分**条件，不是必要条件；定理 1/2 用 $B$ 表述不受影响。
-$S_*\subsetneq S$ 时 (IC) 仍可能精确（835 即例），840 只给充分判据。
+真正的 $P(1)=H-H_A$ 还含 $S$-分量 $-s_i e_1$，使秩回到 2；这个分量不在 $\mathcal E_S$ 里。
+**所以 838 最初的 caveat 成立**：$S_*\subsetneq S$ 时 $\mathcal E_S$ 可能丢信息（835 即失败例），
+需用 $B$ 基准或补 $\lambda=1$ 的谱缺陷数据。
+
+> **二次修正记录（2026-11-30）**：本轮中途曾误称"835 的 (IC) 精确"，原因是把
+> $\operatorname{rank}[H_0;X]$ 算成 1（用了错误的 $X$ 代表）。正确值是 2，IC 在 $\lambda=1$ 失败；
+> 该"修正"已撤回，838 原判断恢复。
 
 ## Lean（代数核心，[Lean]）
 

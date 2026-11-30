@@ -32,10 +32,10 @@ $$\boxed{S_*^{\perp}=\sum_{\lambda\in\mathbb C}\ker P_0(\lambda)}.$$
 ## 与 $\mathcal E_S$ 精确性的对应
 
 - 830、834：$S_*=S$；838 已核对的 $\mathcal E_S$ 在这两例是精确的（830 的 $Q\oplus0$、834 的恒等图）。
-- 835：$S_*\subsetneq S$；$K_S$ 包含不成立，但 (IC) **仍然精确**（838 已直接核验并更正）。
+- 835：$S_*\subsetneq S$；$K_S$ 包含不成立，且 (IC) 在 $\lambda=1$ 确实失败（838 已直接核验）。
 
 **充分判据（840）**：固定门可行时，$S_*=S$ $\Longrightarrow$ $\mathcal E_S$ 对可行 $H$ 的刻画精确。
-反过来不成立：835 就是 $S_*\subsetneq S$ 而 (IC) 精确的例子，所以 $S_*$ 判据不是必要的。
+835 说明 $S_*\subsetneq S$ 时 IC 可能失败；但本文不声称一般必要性。
 
 ## 等级与状态
 

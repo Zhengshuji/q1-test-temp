@@ -52,8 +52,8 @@ $$S_*=S\iff S\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda.$$
 - 834：$S_*=S=0$，IC 精确；
 - 835：$S_*=0\subsetneq S$，且 838 已核对 $K_S(\lambda N-AN)\not\subseteq\operatorname{row}P_0(1)$，IC 不精确。
 
-835 说明条件 $S_*=S$ **不是必要的**：$S_*=0\subsetneq S$，但 835 的 (IC) 仍精确（838 已直接核验）。
-本文只证充分方向，不声称必要性。
+835 说明条件 $S_*=S$ 在例子中是必要的：$S_*=0\subsetneq S$，且 835 的 (IC) 在 $\lambda=1$ 失败
+（$[H_0;X]$ 秩 2，$[P_0(1);X-Y]$ 秩 1）。本文只证充分方向，不声称一般必要性。
 
 ## 意义
 
