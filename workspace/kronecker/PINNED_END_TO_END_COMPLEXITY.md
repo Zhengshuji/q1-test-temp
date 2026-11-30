@@ -55,12 +55,14 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 ## 5. 模块 E：固定型判定
 
 - 地面集 $\mathcal G$：各 $V_{e_j}$ 的基向量之并，$|\mathcal G|\le\sum_j\dim V_{e_j}\le O(n^2)$；
-- 一次拟阵交：增广与独立性查询次数为多项式，查询数 $O(n^2)$；
+- 一次拟阵交：$N=|\mathcal G|=O(n^2)$；标准增广路算法 $O(N)$ 轮、每轮 $O(N^2)$ 次交换测试，
+  故保守为 $O(N^3)=O(n^6)$ 次独立性查询（**不**沿用早期的 $O(n^2)$ 乐观计数）；
 - 一次查询：$M_S$ 为 $N_0\times h$，$N_0=A+b\le n$、$h\le N_0$，元素次数 $\le n$、高度
   $\operatorname{poly}(\mathcal L)$（[RANK §3.1](PINNED_RANK_STRATIFICATION.md#31-查询子矩阵-m_st-的规模与位长)）；
 - 查询的模 $f$ Schur 分支：节点数 $O(n\deg f)\le O(n^2)$，单节点 $\operatorname{poly}(\mathcal L)$
   （[RANK §8](PINNED_RANK_STRATIFICATION.md#8-模平方自由因子的-schur-消元)）；
-- 分支树叶子 $\le\deg p\le n^2$，故一次固定型判定为 $\operatorname{poly}(\mathcal L)$。
+- 异常频率分支：叶子 $\le\deg p\le n^2$，故一次固定型判定的总查询数为
+  $O(n^6)\cdot O(n^2)=O(n^8)$（保守），仍为 $\operatorname{poly}(n)$。
 
 ## 6. 模块 F：见证恢复
 
@@ -71,14 +73,24 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 
 ## 7. 三个独立定理
 
-**定理 1（DEC ∈ P）.** 给定 $q$，用 §4 的 DP 算出 $w_{\min}$，比较
-$q\ge r_0+w_{\min}-s_0$；总时间 $\operatorname{poly}(\mathcal L)$。
+三种行数约定必须分开陈述（不能把行槽公式推广到原始行满秩模型）：
 
-**定理 2（OPT ∈ P）.** 同一 DP 同时给出 $w_{\min}$，故 $q_{\min}=r_0+w_{\min}-s_0$ 可算；
+- **DEC$_{\rm slot}$**：行槽模型；给定 $q$，用 §4 的 DP 算 $w_{\min}$，比较
+  $q\ge r_0+w_{\min}-s_0$；
+- **DEC$_{\rm full\text{-}row}$**：原始行满秩；给定 $q$ 需检查
+  $q-\kappa\le\dim W\le s_0+q-r_0$（只比较最小维数不够）；
+- **DEC$_{\rm out\text{-}indep}$**：输出独立；额外检查 $\operatorname{rank}[C;L]=\operatorname{rank}C+q$。
+
+**定理 1（DEC$_{\rm slot}$/DEC$_{\rm full\text{-}row}$/DEC$_{\rm out\text{-}indep}$ ∈ P）.**
+三种约定分别按上面的判据，总时间 $\operatorname{poly}(\mathcal L)$。
+
+**定理 2（OPT ∈ P）.** 同一 DP 给出 $w_{\min}$；三种约定各自的 $q_{\min}$ 可算，
 总时间 $\operatorname{poly}(\mathcal L)$。
 
 **定理 3（FIND ∈ FP）.** 由 §6 的收缩恢复 $R$，输出长度与时间均 $\operatorname{poly}(\mathcal L)$；
-无解时输出 $\bot$。
+无解时输出 $\bot$。收缩的正确性依赖
+[PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md) 的引理 1（超平面因子计数），
+不再依赖已失效的 $u_s=z u_{s-1}$ 代换。
 
 三者的共同依赖是 §5 的固定型判定；**DEC/OPT 不需要见证恢复**，FIND 需要 §6 的额外
 $O(n^3)$ 次判定。
@@ -103,9 +115,9 @@ $O(n^3)$ 次判定。
    Schur 节点数、拟阵交查询数写成显式多项式（下一步）。
 2. **Storjohann 中间次数界**：[Smith §5](PINNED_SMITH_BOUND.md) 引用 Prop. 7.16 时，"中间矩阵次数
    $O(nd)$"须与原文操作模型逐项对齐。
-3. **见证收缩的证书次数**：[PINNED_WITNESS](PINNED_WITNESS.md) 的 $2D_*$ 界依赖"代换
-   $u_s=z u_{s-1}$ 保持证书非零"。该论断按字面一般不成立（核含 $2\times2$ 子式，见
-   WITNESS 的"基变换后的证书非零性（待核）"节）；在修补前，§6 的 $B+1$ 次界只能算条件成立。
+3. **见证收缩的证书次数**：已由 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md)
+   的引理 1 修补（单块超平面 + 因子计数）。旧代换 $u_s=z u_{s-1}$ 的反例保留在
+   [PINNED_WITNESS](PINNED_WITNESS.md) 作记录。
 
 ## 10. 后续（按优先级）
 

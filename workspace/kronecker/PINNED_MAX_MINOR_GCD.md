@@ -21,30 +21,27 @@ $$
 
 ## 2. 证明
 
-在 $\overline{\mathbb Q}$ 上分解 $\Delta=c\prod_{\alpha}(t-\alpha)^{m_\alpha}$（$\Delta$ 非零，
-$m_\alpha\ge1$）。由中国剩余，
-$$\mathbb Q[t]/(\Delta)\otimes\overline{\mathbb Q}\cong\bigoplus_\alpha\overline{\mathbb Q}[\varepsilon]/(\varepsilon^{m_\alpha}).$$
-秩在扩域下不变，故只需逐 $\alpha$ 计算 $M(\alpha+\varepsilon)$ 在
-$\overline{\mathbb Q}[\varepsilon]/(\varepsilon^{m_\alpha})$ 上的秩。
+## 2. 证明（全局 Smith 形）
 
-设局部 Smith 因子为 $u_1\mid\cdots\mid u_\rho$（$\rho\times\rho$ 对角块），
-$v_i=\operatorname{ord}_{t=\alpha}u_i$。在 $\alpha+\varepsilon$ 处，$u_i$ 是单位乘以
-$\varepsilon^{v_i}$；乘以 $\varepsilon^{v_i}$ 在 $\overline{\mathbb Q}[\varepsilon]/(\varepsilon^{m})$
-上的秩为 $m-\min(m,v_i)$。矩形零块（$n-\rho$ 列、$m-\rho$ 行）贡献为零。故
-$$\operatorname{rank}\bigl(M(\alpha+\varepsilon)\bigr)=\sum_{i=1}^{\rho}\bigl(m_\alpha-\min(m_\alpha,v_i)\bigr).$$
+令 $D=\deg\Delta$。在 PID $\mathbb Q[t]$ 上取 Smith 形
+$$UMV=\operatorname{diag}(s_1,\dots,s_\rho,0,\dots,0),\qquad s_1\mid\cdots\mid s_\rho,$$
+$U,V$ 幺模。行列式因子的基本关系给出 $g_\rho=s_1\cdots s_\rho$（首一化）。因 $g_\rho\mid\Delta$
+（$\Delta$ 是其中一个 $\rho$ 阶子式），每个 $s_i\mid\Delta$。
 
-关键：$g_\rho\mid\Delta$（$g_\rho$ 是全部 $\rho$ 阶子式的 gcd，$\Delta$ 是其中之一），所以在每个 $\alpha$
-$$m_\alpha=\operatorname{ord}_\alpha\Delta\ \ge\ \operatorname{ord}_\alpha g_\rho=\sum_{i=1}^{\rho}v_i\ \ge\ \max_i v_i .$$
-于是 $\min(m_\alpha,v_i)=v_i$，从而
-$$\operatorname{rank}\bigl(M(\alpha+\varepsilon)\bigr)=\rho m_\alpha-\sum_i v_i .$$
+令 $R=\mathbb Q[t]/(\Delta)$。$U,V$ 模 $\Delta$ 后仍可逆，故 $M\bmod\Delta$ 与
+$\operatorname{diag}(s_1,\dots,s_\rho)$ 在 $R$ 上有相同的 $\mathbb Q$-线性秩。
 
-对 $\alpha$ 求和：
-$$\operatorname{rank}_{\mathbb Q}(M\bmod\Delta)
-=\sum_\alpha\Bigl(\rho m_\alpha-\sum_i v_i\Bigr)
-=\rho\deg\Delta-\sum_i\deg u_i
-=\rho\deg\Delta-\deg g_\rho . \qquad\square$$
+对单个 $s_i$：写 $\Delta=s_iq_i$。乘法 $x\mapsto s_ix$ 在 $R$ 上的核为理想 $(q_i)$，其
+$\mathbb Q$-维数为 $\deg\Delta-\deg q_i=\deg s_i$；故其秩为 $D-\deg s_i$。对 $i=1,\dots,\rho$ 求和：
 
-（最后一步用 $g_\rho=\prod_{i=1}^{\rho}u_i$ 的首一化，$\deg g_\rho=\sum_i\deg u_i$。）
+$$
+\operatorname{rank}_{\mathbb Q}(M\bmod\Delta)
+=\sum_{i=1}^{\rho}(D-\deg s_i)
+=\rho D-\deg(s_1\cdots s_\rho)
+=\rho D-\deg g_\rho . \qquad\square
+$$
+
+（$\rho=0$ 时两边为 $0$。该证明不需要在 $\overline{\mathbb Q}$ 上分解 $\Delta$，也不需要局部赋值。）
 
 ## 3. 算法与位成本
 
@@ -57,6 +54,17 @@ $$\operatorname{rank}_{\mathbb Q}(M\bmod\Delta)
 位成本：$\deg\Delta\le\rho d$，矩阵尺寸 $O(m\rho d)\times O(n\rho d)$，元素位长
 $\operatorname{poly}(\mathcal L)$；消元 $\operatorname{poly}(m,n,d,\mathcal L)$。
 **不需要任何 Smith 形、不需要枚举子式。**
+
+## 3.5 无穷远的局部截断
+
+有限图表用 $\Delta$；无穷远（局部坐标 $t=0$）**不能**直接套整个 $\deg g_\rho$——那会同时计入其他
+有限点。改用局部截断：设局部 Smith 赋值为 $v_1,\dots,v_\rho$ 且 $v_i\le A$，取 $B=A+1$，在
+$R_B=\mathbb Q[t]/(t^B)$ 上，$M_\infty\bmod t^B$ 的 $\mathbb Q$-秩为
+$$\sum_{i=1}^{\rho}(B-v_i)=\rho B-v_\infty,$$
+故
+$$\boxed{\ v_\infty=\rho B-\operatorname{rank}_{\mathbb Q}(M_\infty\bmod t^B)\ }$$
+（$t^B$ 不必是最大子式，只需 $B>\max_i v_i$）。证明与 §2 相同：在局部 DVR 上取 Smith 形，
+$U,V$ 模 $t^B$ 仍可逆，逐个 $s_i$ 的乘法核维数为 $v_i$。
 
 ## 4. 与 DP 的接口
 

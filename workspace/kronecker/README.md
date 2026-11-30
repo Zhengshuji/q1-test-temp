@@ -22,6 +22,7 @@
 - [矩形秩亏 Smith 的位长记账](PINNED_SMITH_BOUND.md)：清分母、次数/高度界、素数个数的多项式界；坏素数排除与降秩对齐待补。
 - [端到端复杂度账本](PINNED_END_TO_END_COMPLEXITY.md)：A–F 六模块的尺寸/次数/位长/调用次数，DEC、OPT、FIND 三个独立定理，逐阶段高度不变量。
 - [最大子式 gcd 次数的直接计算](PINNED_MAX_MINOR_GCD.md)：$\deg g_\rho=\rho\deg\Delta-\operatorname{rank}_{\mathbb Q}(M\bmod\Delta)$，不经 Smith 形。
+- [超平面限制下的确定性见证提取](PINNED_HYPERPLANE_RESTRICTION.md)：用单块超平面 + 因子计数修补 $u_s=z u_{s-1}$ 的失效论证。
 
 ## 1. 为什么是这个问题
 
