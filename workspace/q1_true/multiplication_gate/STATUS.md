@@ -122,6 +122,8 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
 - [842](attempts/842_finite_spectrum.md)：**$S_*$ 的有限谱公式**——固定门可行时取 $M_0$ 使 $H_{A,0}=M_0H_0$，
   则 $S_*=\bigcap_{\mu\in\sigma(M_0)}\operatorname{row}((\mu I-M_0)H_0)$；只需至多 $r_0$ 个特征值。
   841 因此把"$\forall\lambda$"化成有限谱点。
+- [843](attempts/843_two_quotients.md)：**两个商不能混用**——838 的 $m\ge t+1$ 必须用 $S=\operatorname{row}H_0$ 定义 $t=r-\dim S$；
+  改用 $S_*$ 时 835 会误判（$S$ 基准 $t=1,m=2$ 取等；$S_*$ 基准 $t_*=2,m=2<3$）。$S_*$ 只用于无损改写。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
