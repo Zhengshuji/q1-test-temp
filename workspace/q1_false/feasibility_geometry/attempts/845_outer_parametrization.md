@@ -246,6 +246,30 @@ $$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
 **例**（[verify_E_in_N.py](../verify_E_in_N.py)）：$\bar V=\mathbb C^3$、$R_T=\mathbb Cf_1$、$A_Qf_1=f_2$，
 $N=\operatorname{span}\{f_1,f_2\}$（$n=2$）；$b=3$ 时 Kalman 秩 $2<3$，与定理一致。
 
+## $R_T$-相对参数化（2026-11-30 审读提出，已核对）
+
+在 good locus $E\subseteq N$ 里，用 $R_T$（而不是 $N$）做下一层分解，可以保留内部信息而不退回 Kronecker。
+设 $K=E\cap R_T$、$Q=N/R_T$、$\rho:N\to Q$、$H=\rho(E)$。取截面 $\sigma:Q\to N$，写
+$$E=K\oplus\{\sigma(h)+\tilde\psi(h):h\in H\},\qquad \psi:H\to R_T/K.$$
+定义
+$$C_R=\rho A_Q|_{R_T}:R_T\to Q,\qquad D_R=\rho A_Q\sigma:Q\to Q.$$
+
+> **命题（精确）.** 在上述记号下，
+> $$A_Q(E)\subseteq R_T+E\iff C_R(K)\subseteq H\ \text{且}\ \bar C_{R,H}\circ\psi=-\bar D_{R,H}|_H,$$
+> 其中 $\bar C_{R,H}:R_T/K\to Q/H$ 由 $C_R$ 诱导（前提是 $C_R(K)\subseteq H$），$\bar D_{R,H}:H\to Q/H$ 是 $D_R|_H$ 的商。
+
+**证明.** 对 $e=k+\sigma(h)+\tilde\psi(h)$，
+$$\rho(A_Qe)=C_R(k)+D_R(h)+C_R(\psi(h)).$$
+$A_Qe\in R_T+E\iff\rho(A_Qe)\in H$。对 $h=0$ 的所有 $k\in K$ 要求 $C_R(K)\subseteq H$；
+在此前提下上式 $\in H$ 等价于 $\bar C_{R,H}(\psi(h))=-\bar D_{R,H}(h)$。$\square$
+
+**推论.** 固定 $K,H$ 后，$\psi$ 的方程是线性的：可解性为 $\bar D_{R,H}(H)\subseteq\operatorname{im}\bar C_{R,H}$，
+解空间维数 $\dim\ker\bar C_{R,H}$。这与 845 前面失败的 Kronecker 约化不同——那里用的是 $\bar V/R_T$，
+把 $N/R_T$ 外的信息也丢了；这里限制在 $N$ 内，公式精确。
+
+**核对**：[verify_rel_RT.py](../verify_rel_RT.py)：$N=\mathbb C^3,R_T=\mathbb Ce_1,A_Q=J_3,b=2$ 的 195 个随机 $E$ 上，
+两边（原条件 vs $C_R(K)\subseteq H$ 加提升方程）完全一致（[初步验证]，样本级；命题本身是纸面证明）。
+
 ## 饱和层的完整结构（2026-11-30 审读，已核对）
 
 设 $N=R_T^\infty$、$n=\dim N$、$r=\dim R_T$、$m=\dim\bar V$、$c$ 为交维数下界。
@@ -317,6 +341,9 @@ $E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏�
 
 [verify_E_in_N.py](../verify_E_in_N.py)：$b=3>\dim N=2$ 的实例 Kalman 秩 $2<3$（不可控），与"good $\Rightarrow E\subseteq N$"一致。
 
+[verify_rel_RT.py](../verify_rel_RT.py)：$N=\mathbb C^3,R_T=\mathbb Ce_1,A_Q=J_3,b=2$ 的 288 个随机 $E$ 上，
+"$A_Q(E)\subseteq R_T+E$"与"$C_R(K)\subseteq H$ + 提升方程"完全一致（[初步验证]）。
+
 ## 最终结论
 
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
@@ -352,5 +379,6 @@ $\mathcal K_d\times\operatorname{Inv}_h(\widehat A)$ 上的向量丛，维数 $b
 
 - [836](836_outer_ca_ba_zneq0.md)（分量与 no-go）、[818](818_Z0_irreducible.md)（$Z''=0$）、[805](805_thin_generic_point_gap.md)（分支一般点）；
 - [verify_parametrization.py](../verify_parametrization.py)、[verify_E_locus.py](../verify_E_locus.py)、
-  [verify_quotient_regime.py](../verify_quotient_regime.py)、[verify_rinf_counterexample.py](../verify_rinf_counterexample.py)；
+  [verify_quotient_regime.py](../verify_quotient_regime.py)、[verify_rinf_counterexample.py](../verify_rinf_counterexample.py)、
+  [verify_E_in_N.py](../verify_E_in_N.py)、[verify_rel_RT.py](../verify_rel_RT.py)；
 - [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
