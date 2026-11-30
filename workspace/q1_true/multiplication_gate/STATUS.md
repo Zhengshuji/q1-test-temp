@@ -112,6 +112,10 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
 - [839](attempts/839_spectral_defect.md)：**谱缺陷空间 $S_*=\bigcap_\lambda\operatorname{row}P_0(\lambda)$**——
   有零空间刻画 $S_*^\perp=\sum_\lambda\ker P_0(\lambda)$（可计算）；830/834 满足 $S_*=S$，835 为 $0\subsetneq S$。
   猜想：$S_*=S\Rightarrow\mathcal E_S$ 精确（三例吻合，未证）。
+- [840](attempts/840_Sstar_exact.md)：**$S_*=S$ 时商空间改写精确（充分方向已证）**——固定门可行且
+  $S\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 时，$(5a)\wedge(5b)\iff$ (IC)。
+  证明只用两个秩不变事实（$RN-X$、$(\lambda RN-RAN)-(\lambda X-Y)$ 的行落在 $S$ 中）。
+  835 的 $S_*\subsetneq S$ 对应 IC 失败；一般必要性未声称。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。

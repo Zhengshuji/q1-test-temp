@@ -34,10 +34,9 @@ $$\boxed{S_*^{\perp}=\sum_{\lambda\in\mathbb C}\ker P_0(\lambda)}.$$
 - 830、834：$S_*=S$；838 已核对的 $\mathcal E_S$ 在这两例是精确的（830 的 $Q\oplus0$、834 的恒等图）。
 - 835：$S_*\subsetneq S$；838 已核对 $K_S(\lambda N-AN)\not\subseteq\operatorname{row}P_0(\lambda)$，$\mathcal E_S$ 不精确。
 
-**猜想（$S_*$ 判据）**：$S_*=S$ $\Longrightarrow$ $\mathcal E_S$ 对可行 $H$ 的刻画是精确的。
-
-这是 838 分因子条件的一个充分判据候选；三例全部吻合，但尚未证明。
-若成立，则 837 的 (IC) 只需在 $S_*=S$ 时使用；否则以 $B$ 为基准或补谱缺陷。
+**判据（840 已证充分方向）**：固定门可行时，$S_*=S$ $\Longrightarrow$ $\mathcal E_S$ 对可行 $H$ 的刻画精确。
+证明见 [840](840_Sstar_exact.md)：$S\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 时，把自由行换成商代表不改变两个秩条件。
+835 说明 $S_*\subsetneq S$ 时确实可能失败（本例即失败），但本文不声称一般必要性。
 
 ## 等级与状态
 
