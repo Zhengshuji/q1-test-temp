@@ -239,6 +239,13 @@ $$\Gamma(e)-A_Q(e)=A_T(\tilde\phi(e))\in R_T,\qquad \Gamma(E\cap N)\subseteq E\c
 $$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
 （$B(S)\subseteq E\cap N$、$\Gamma(E\cap N)\subseteq E\cap N$ 归纳）。可控性要求 $\mathcal R=E$，故 $E\subseteq N$。$\square$
 
+> **Lean 验证（抽象形式）**：[FeasibilityReachability.lean](../FeasibilityReachability.lean) 的
+> `good_implies_le`（子空间形式）与 `good_implies_le_of_invariant`（一般线性映射形式）：
+> 若 $N$ 是 $A_Q$-不变、$R_T\le N$、$\Gamma e-A_Qe\in R_T$、$B(S)\subseteq R_T$，
+> 且每个含 $B(S)$ 的 $\Gamma$-不变子空间都是整个 $E$，则 $E\le N$。
+> `lake build MyProof` exit 0，公理仅 `propext, Quot.sound`。
+> 注意：这里用"最小不变子空间 = ⊤"作为可控性的形式化定义，未在 Lean 中构造 $R_T^\infty$ 本身。
+
 **推论.**
 - $b>n$ ⇒ 整层 NO（参数无关）；
 - $b=n$ ⇒ $E=N$：$E$ 方向的 Grassmannian 搜索消失；

@@ -1148,3 +1148,20 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 
 **仍未形式化**：把两条合成为原始环中的显式代入多项式 `aeval (X_a ↦ c X_b) F`
 （需要 `aeval_rename` 与 `rename σ.symm` 的一步合成）。
+
+## FeasibilityReachability.lean —— good ⇒ $E\subseteq R_T^\infty$（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/FeasibilityReachability.lean`，
+> `namespace FeasibilityReachability`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 两条声明均只含 `propext, Quot.sound`。
+> **出处**：[845](../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
+> §"定理：good ⇒ E ⊆ R_T^∞"。
+
+- `good_implies_le_of_invariant` —— 抽象形式：若 $N$ 是 $A_Q$-不变、$R_T\le N$、
+  $\Gamma e-A_Qe\in R_T$、$B(S)\subseteq R_T$，且每个含 $B(S)$ 的 $\Gamma$-不变子空间都是 $\top$，
+  则 $\iota(E)\subseteq N$。
+- `good_implies_le` —— 子空间形式：$E\le V$ 时同一结论写作 $E\le N$。
+
+可控性用"最小不变子空间 $=\top$"这一普遍性质表述，未构造 $R_T^\infty$ 本身；
+$R_T^\infty$ 的构造与三层分解仍是纸面。
