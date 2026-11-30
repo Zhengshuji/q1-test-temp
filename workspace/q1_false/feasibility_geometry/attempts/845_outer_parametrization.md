@@ -56,6 +56,10 @@ $$\mathcal B_a=\{(S,E):\ S\in\mathrm{Gr}(a,T),\ E\in\mathrm{Gr}(b,\bar V),\ A_T(
 - $\mathcal C_a$ 的不可约分支与 $\mathcal B_a$ 的分支一一对应（纤维不可约）；
 - $\dim\mathcal C_a=\dim\mathcal B_a+b(t-a-\rho)$（在 $\rho$ 常值的层上）。
 
+> **注意（2026-12-01 审阅）**：$\rho$ 随 $(S,E)$ 改变，上面两条只在 $\rho$ 常值的局部闭层上成立；
+> 不能仅凭每个纤维是仿射空间就断言整体是固定秩仿射丛，也不能不假设 $\rho$ 分层就断言分支一一对应。
+> 一般情形须按 $\rho$ 分层，在每层先证明核空间构成向量丛，再谈分支。
+
 **两个特例.**
 
 - $Z''=0$：$A_T=A_Q=0$，$\mathcal B_a=\mathrm{Gr}(a,T)\times\mathrm{Gr}(b,\bar V)$ 不可约，故 $\mathcal C_a$ 不可约——回到 818。
@@ -101,9 +105,11 @@ $$\mathcal E_a=\mathrm{Gr}(2,3)\setminus\{R_T\}$$
 是**开集而非闭集**。正确的说法：$\mathcal E_a$ 是构造集（局部闭集之并）。
 
 按 $d=\dim(E\cap R_T)$ 分层，$\mathcal E_a=\bigcup_d\mathcal E_{a,d}$，$d_{\min}=\max(a-t+\tau,\ b-(k-t-\tau),\ 0)$。
-审读给出的两条结论（待核对）：
+审读给出的两条结论：
 
-1. $\overline{\mathcal E_a}=\overline{\mathcal E_{a,d_{\min}}}$（闭包由最小交维层控制）；
+1. **（开放猜想，未证）** $\overline{\mathcal E_a}=\overline{\mathcal E_{a,d_{\min}}}$（闭包由最小交维层控制）。
+   注意 $\mathcal E_a$ 一般不是闭集（见上），按 $d$ 分层是对的，但"闭包完全由最小交维层控制"目前没有证明；
+   也可能存在最小交维层为空、较大交维层非空的例子。
 2. 若 $A_Q(R_T)\subseteq R_T$，令 $Q=\bar V/R_T$、$\bar A$ 为诱导算子，则
    $$\mathcal E_{a,d}\longrightarrow \mathrm{Gr}(d,R_T)\times\operatorname{Inv}_{b-d}(\bar A)$$
    是仿射丛，纤维 $\operatorname{Hom}(W,R_T/F)$（维 $(b-d)(\tau-d)$）；每个分支维数
@@ -181,6 +187,9 @@ $$E\subseteq R_T,\ A_Q\text{-不变},\ \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{�
 
 ## $R_T^\infty$ 三层分解（2026-11-30 审读，已核对）
 
+> **记号约定**：本节的 $(K,H,\psi,\sigma)$ 是 $N$-**relative**（$N=R_T^\infty$）；
+> 下节 $R_T$-relative 使用同名记号，两者不同，不要混用（详见下节开头的说明）。
+
 设 $N=R_T^\infty=\sum_{j\ge0}A_Q^j(R_T)$（于是 $A_Q(N)\subseteq N$），$Q_\infty=\bar V/N$、$\widehat A$ 为诱导算子。
 对 $E$ 记
 $$K=E\cap N,\qquad H=\pi_\infty(E),\qquad \dim K+\dim H=b.$$
@@ -236,7 +245,8 @@ $$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
 - $b<n$ ⇒ $E\in\mathrm{Gr}(b,N)$，且须"受控不变"：$A_Q(E)\subseteq E+R_T$；
 - 统一了旧 no-go：$T$-不变时 $N=0$；$A_Q(R_T)\subseteq R_T$ 时 $N=R_T$，回到"$b>\tau$ ⇒ NO"。
 
-**$b=n$ 的正向判据.** 若 $b=n$、$n-r\ge c$（相容自动，见饱和层），且存在 $S\subseteq T$ 使 $A_T(S)=R_T$，
+**$b=n$ 的正向判据.** 若 $b=n$、$r\ge c$（饱和层存在性 $b\ge n-r+c$ 在 $b=n$ 时化为 $r\ge c$；
+相容自动，见饱和层），且存在 $S\subseteq T$ 使 $A_T(S)=R_T$，
 则 $E=N$ 的候选在 $q>d'$ 时 good：$(\Gamma|_N,A_T|_S)$ 的可达子空间正是 $N=\sum_jA_Q^jR_T$，而反馈不改变可控性。
 
 **但要保留的边界**：$E\subseteq N$ 只是把 $E$ 的搜索降维；$S$、$\phi$、相容方程与 Kalman 秩仍然是独立条件。
@@ -247,6 +257,11 @@ $$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
 $N=\operatorname{span}\{f_1,f_2\}$（$n=2$）；$b=3$ 时 Kalman 秩 $2<3$，与定理一致。
 
 ## $R_T$-相对参数化（2026-11-30 审读提出，已核对）
+
+> **记号约定**：本节的 $(K,H,\psi,\sigma)$ 是 $R_T$-**relative**
+> （$K=E\cap R_T$、$H=\rho(E)\subseteq N/R_T$）；上一节的是 $N$-relative
+> （$K_N=E\cap N$、$H_N=E\bmod N$）。两套分解不要混用；本节公式中的 $C_R,D_R,\sigma_R$ 均指 $R_T$-relative。
+> 建议论文中写全为 $(K_R,H_R,\psi_R,\sigma_R)$ 与 $(K_N,H_N,\psi_N,\sigma_N)$。
 
 在 good locus $E\subseteq N$ 里，用 $R_T$（而不是 $N$）做下一层分解，可以保留内部信息而不退回 Kronecker。
 设 $K=E\cap R_T$、$Q=N/R_T$、$\rho:N\to Q$、$H=\rho(E)$。取截面 $\sigma:Q\to N$，写
@@ -263,8 +278,15 @@ $$\rho(A_Qe)=C_R(k)+D_R(h)+C_R(\psi(h)).$$
 $A_Qe\in R_T+E\iff\rho(A_Qe)\in H$。对 $h=0$ 的所有 $k\in K$ 要求 $C_R(K)\subseteq H$；
 在此前提下上式 $\in H$ 等价于 $\bar C_{R,H}(\psi(h))=-\bar D_{R,H}(h)$。$\square$
 
+> **截面变换（待证引理）**：换一个截面 $\sigma_R'$，$D_R$ 与 $\psi_R$ 会相应改变，但"$C_R(K)\subseteq H$
+> 与提升方程可解"这组条件不变。这保证参数化不依赖坐标选择；证明应是把 $\sigma_R'-\sigma_R$ 的
+> $R_T$ 分量吸收进 $\psi_R$。目前按纸面推导使用，尚未写成引理。
+
 **推论.** 固定 $K,H$ 后，$\psi$ 的方程是线性的：可解性为 $\bar D_{R,H}(H)\subseteq\operatorname{im}\bar C_{R,H}$，
-解空间维数 $\dim\ker\bar C_{R,H}$。这与 845 前面失败的 Kronecker 约化不同——那里用的是 $\bar V/R_T$，
+解空间是 $\operatorname{Hom}(H,\ker\bar C_{R,H})$ 的仿射平移，维数
+$$\boxed{\ \dim H\cdot\dim\ker\bar C_{R,H}\ }$$
+（不是 $\dim\ker\bar C_{R,H}$——$\psi$ 取遍 $\operatorname{Hom}(H,R_T/K)$，每个自由方向都要乘 $\dim H$）。
+这与 845 前面失败的 Kronecker 约化不同——那里用的是 $\bar V/R_T$，
 把 $N/R_T$ 外的信息也丢了；这里限制在 $N$ 内，公式精确。
 
 **核对**：[verify_rel_RT.py](../verify_rel_RT.py)：$N=\mathbb C^3,R_T=\mathbb Ce_1,A_Q=J_3,b=2$ 的 195 个随机 $E$ 上，
@@ -349,7 +371,7 @@ $E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏�
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
 外层几何集中在
 $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\subseteq R_T+E\},$$
-一个**构造集**（一般不是闭集）；其闭包由最小交维层 $\mathcal E_{a,d_{\min}}$ 控制。
+一个**构造集**（一般不是闭集）；**（猜想，未证）** 其闭包由最小交维层 $\mathcal E_{a,d_{\min}}$ 控制。
 $S$ 与 $\phi$ 只是可计算维数的纤维。
 
 **商不变情形（$A_Q(R_T)\subseteq R_T$）**：还有更强的结论——
