@@ -1,0 +1,95 @@
+# 有限频率的秩分层：行列式因子方案
+
+> 2026-11-30。按 [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"用 gcd 分支代替不可约因子分解"
+> 与 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) §5 的路线，把"异常频率上的秩查询"归约到一个
+> 独立的代数命题。本文给出**正确性**（初等）与**剩余算法缺口**；不声称位复杂度已闭合。
+
+## 1. 命题（秩分层）
+
+设 $M(t)\in\mathbb Q[t]^{r\times s}$，$p(t)\in\mathbb Q[t]$ 平方自由。对 $j\ge0$ 定义
+$j$ 阶行列式因子
+
+$$
+\delta_j(M)=\gcd\{\text{全部 }j\times j\text{ 子式}\},\qquad \delta_0=1
+$$
+
+（约定全零族的 gcd 为 $0$）。令 $g_j=\gcd(p,\delta_j)$（取首一、平方自由），并置
+
+$$
+p_\rho=\frac{g_{\rho+1}}{g_\rho}\qquad(\rho=0,1,\dots).
+$$
+
+**命题.** 对 $p$ 的每个根 $\alpha$（在 $\overline{\mathbb Q}$ 中），
+
+$$
+p_\rho(\alpha)=0\iff \operatorname{rank}M(\alpha)=\rho .
+$$
+
+且 $p=\prod_\rho p_\rho$（差一个非零常数）。
+
+## 2. 证明
+
+**2.1 行列式因子判据.** 对任意 $\alpha$，
+
+$$
+\operatorname{rank}M(\alpha)<j
+\iff \text{全部 }j\times j\text{ 子式在 }\alpha\text{ 处为零}
+\iff \delta_j(\alpha)=0 .
+$$
+
+（$\delta_j$ 是全部 $j$ 阶子式的 gcd，其根恰为公共根。）
+
+**2.2 分层.** $g_j=\gcd(p,\delta_j)$ 的根是"$p$ 的根且 $\operatorname{rank}<j$"。
+由 $\operatorname{rank}<j\Rightarrow\operatorname{rank}<j+1$ 得 $g_j\mid g_{j+1}$（在 $p$ 平方自由时
+两者都平方自由）。于是 $p_\rho=g_{\rho+1}/g_\rho$ 的根恰为
+
+$$
+\{\alpha:p(\alpha)=0,\ \operatorname{rank}M(\alpha)<\rho+1\}\setminus
+\{\alpha:p(\alpha)=0,\ \operatorname{rank}M(\alpha)<\rho\}
+=\{\alpha:p(\alpha)=0,\ \operatorname{rank}M(\alpha)=\rho\}.
+$$
+
+又 $\bigcup_\rho\{\operatorname{rank}=\rho\}$ 覆盖 $p$ 的全部根，且各层不交，故
+$p=\prod_\rho p_\rho$（差常数）。$\square$
+
+## 3. 用到拟阵交查询上
+
+设当前分支的根集合由平方自由因子 $f\mid p$ 表示。一次独立性查询涉及列子矩阵
+$M_S(t)$（$|S|=h$）。令
+
+$$
+d_S=\gcd\bigl(f,\ \delta_h(M_S)\bigr).
+$$
+
+则 $d_S$ 的根是"这批列在该频率不独立"，$f/d_S$ 的根是"独立"（在 $f$ 的根上二分）。
+若两支都非空，就在两支上分别重启拟阵交；由于 $f$ 平方自由，非平凡二分树的叶子数
+$\le\deg f$，节点数 $O(\deg f)$。
+
+## 4. 正确性之外：仍缺的算法命题
+
+上面的分层是**精确**的，但要把"判定器多项式位时间"闭合，还需：
+
+1. **$\delta_j(M)$ 的多项式时间计算**：不能枚举全部子式（组合爆炸）。需要
+   Smith 标准形 / 行列式因子算法（KKS 1987 的确定性方阵算法；矩形情形用
+   Storjohann–Labahn 的矩形 Hermite/Smith 约化），并给出**位长界**；
+2. **每次查询的子矩阵**：$M_S(t)$ 的列数 $h$ 与前缀长度有关，需说明它的次数与位长
+   仍被输入规模多项式控制；
+3. **拟阵交的重启预算**：每个节点只跑"单次多项式拟阵交的前缀"，总查询数为
+   $O(\deg p)$ 乘每次拟阵交的查询数；需给出常数与位长记账；
+4. **与前缀条件的接口**：$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D_{\det}(e_j)$ 中的
+   $c,g,D_{\det}$ 都要由同一套秩分层/饱和行列式给出。
+
+## 5. 与现有文本的关系
+
+- 正确性部分（§2–3）是 [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"用 gcd 分支代替
+  不可约因子分解"的精确化：原文用"加边子式"做同一件事；这里改用行列式因子，便于引用标准算法。
+- 算法部分（§4）未闭合；这是 ChatGPT 建议的第二阶段目标（有限异常频率的确定性秩分层）。
+- 位复杂度、见证提取与原始模型对应仍见 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) §5–6 与
+  [PINNED_WITNESS](PINNED_WITNESS.md)。
+
+## 6. 相关文件
+
+- [PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)（固定分裂型判据与 gcd 分支）
+- [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md) §5（位复杂度）
+- [PINNED_SELECTION_PROOF.md](PINNED_SELECTION_PROOF.md)（选列充分性）
+- [PINNED_DEC_AUDIT.md](PINNED_DEC_AUDIT.md)
