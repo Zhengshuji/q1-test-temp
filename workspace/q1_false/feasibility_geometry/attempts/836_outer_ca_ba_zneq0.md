@@ -284,6 +284,7 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
    $$\exists U\in\mathcal C_a:\ \text{不存在相容的}\ S\subseteq U'\subsetneq U,\ \dim U'=d'-1.$$
    不可控集是闭集（相对超平面丛的 proper 像），故若 $\mathcal C_a$ 不可约且含一个可控点，
    则一般点可控 ⇒ THIN-FEAS = YES；$\mathcal C_a$ 可约时逐分支判。
+   外层已参数化为 $\mathcal B_a$ 上的仿射丛，见 [845](845_outer_parametrization.md)。
 2. **一般 $Z''$ 的 $\mathcal C_a$ 分量结构**：$Z''(T)\not\subseteq T$ 时不再是 $\delta$-不变子空间的并；
    若 $\mathcal C_a$ 可约，需逐支判可控性。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
@@ -322,6 +323,7 @@ good $\iff(A,B)$ 可控且 $q>d'$，且一般纤维点 good（任意 $r$）。
 
 - [818](818_Z0_irreducible.md)、[805](805_thin_generic_point_gap.md)、[803](803_thin_feas_problem.md)、
   [806](806_rho_criterion_not_necessary.md)、[802](802_thin_two_extremes.md)；
+- 外层参数化：[845](845_outer_parametrization.md)（$\mathcal C_a$ 是 $\mathcal B_a$ 上的仿射丛）；
 - 撤回记录：[814](814_a_dminus2_decision_plan.md)、[815](815_component_count_exponential.md)、
   [816](816_constructible_not_generic.md)；
 - 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
