@@ -1222,6 +1222,8 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 - `hall_iff_prefix` —— 对有限标签集 $L$：
   $\bigl(\forall J\subseteq L,\ \dim\sum_{e\in J}V_e\ge|J|\bigr)\iff
   \bigl(\forall e\in L,\ \dim V_e\ge\#\{e'\in L:e'\ge e\}\bigr)$。
+- `hall_iff_prefix_columns` —— 同一次数多列（列类型 $\iota$、次数映射 $d$）的版本：
+  $\bigl(\forall J\subseteq\iota,\ \dim V_{\min d(J)}\ge|J|\bigr)\iff
+  \bigl(\forall e,\ \dim V_e\ge\#\{i:e\le d_i\}\bigr)$。
 
-该版本按不同标签计数；同一次数重复时的列类型版本（$\#\{i:e\le d_i\}$）论证相同，尚未单独形式化；
 全频率版本（$c(e)=\min_x\dim V_e(x)$）仍纸面。
