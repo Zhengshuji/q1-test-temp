@@ -63,15 +63,50 @@ $$\mathcal B_a=\{(S,E):\ S\in\mathrm{Gr}(a,T),\ E\in\mathrm{Gr}(b,\bar V),\ A_T(
   故 $\mathcal B_a=\{S\}\times\{\delta\text{-不变 }E\}$，分支由 $E$ 的不变子空间给出，
   个数 $\binom{k-t}{b}$（特征值互异）——回到 836 的分量计数（那里 $b=r$）。
 
+## E-纤维化：外层几何进一步降到一个 Grassmannian
+
+固定 $U\mapsto E=\pi(U)$。记 $R_T=A_T(T)\subseteq\bar V$，$\tau=\dim R_T$。
+
+**命题 4（纤维只依赖 $E$）.**
+$$T_E:=T\cap A_T^{-1}(E),\qquad \dim T_E=t-\tau+\dim(R_T\cap E).$$
+对 $E\in\mathrm{Gr}(b,\bar V)$，$\pi^{-1}$ 下的纤维非空 $\iff$
+$$\dim T_E\ge a\quad\text{且}\quad A_Q(E)\subseteq R_T+E.$$
+非空时
+$$\{U:\pi(U)=E\}\ \cong\ \mathrm{Gr}(a,T_E)\times(\text{仿射空间}),\qquad
+\dim=\ a(\dim T_E-a)+b\,(t-a-\rho(E)),$$
+其中 $\rho(E)=\operatorname{rank}\bar A_T=\dim(R_T+E)-b=\tau-\dim(R_T\cap E)$ **只依赖 $E$**。
+
+**证明.** $\bar A_T:T/S\to\bar V/E$ 的像为 $(A_T(T)+E)/E$，与 $S$ 无关，故 $\rho$ 只依赖 $E$。
+$S\subseteq T_E$ 且 $\dim S=a$；$S$ 的选取是 $\mathrm{Gr}(a,T_E)$。给定 $S$，$\phi$ 的解空间维数 $b(t-a-\rho)$（命题 3）。
+可解性条件 $A_Q(E)\subseteq\operatorname{im}\bar A_T=(R_T+E)/E$ 也与 $S$ 无关。$\square$
+
+**推论.** $\mathcal C_a$ 是 $E$-簇
+$$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\ \dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\subseteq R_T+E\}$$
+上的族，逐 $E$ 的纤维不可约。于是
+
+- $Z''=0$：$A_T=0\Rightarrow R_T=0,\tau=0$，$\mathcal E_a=\mathrm{Gr}(b,\bar V)$，$\mathcal C_a$ 不可约（818）；
+- $Z''(T)\subseteq T$：条件退化为 $A_Q(E)\subseteq E$，$\mathcal E_a$ 是 $A_Q$ 的不变子空间簇，
+  特征值互异时是 $\binom{k-t}{b}$ 个点，逐点纤维 $\mathrm{Gr}(a,T)$（836 的分量计数）；
+- 一般情形：外层几何**全部集中在 $\mathcal E_a$**——一个 Grassmannian 里由
+  Schubert 型条件与秩条件切出的闭集；$S$ 与 $\phi$ 只是可计算维数的纤维。
+
+**推论（维度）.** 在 $E$ 处，$\dim\mathcal C_a=\dim\mathcal E_a+a(\dim T_E-a)+b(t-a-\rho(E))$
+（在 $\rho$ 与 $\dim T_E$ 常值的层上）。
+
 ## 秩分层（下一步的载体）
 
-$\mathcal B_a$ 上可用的分层参数：$\rho=\operatorname{rank}\bar A_T$（$0\le\rho\le\min(t-a,b)$？实际 $\bar A_T$ 是 $t\to\bar V/E$，$\rho\le\min(t-a,\,k-t-b)$）与
-$\operatorname{rank}\bar A_Q$、$\dim(A_T(S)\cap E)$ 等。在每个 $\rho$-层上，$\bar A_Q(E)\subseteq\operatorname{im}\bar A_T$ 是 $E$ 的闭条件，$\mathcal B_a$ 是 Grassmannian 乘积中的闭子集。
+由命题 4，$\mathcal E_a$ 上的自然分层参数是
+$$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\dim(R_T\cap E).$$
+在每个 $\rho$-层（即 $\dim(R_T\cap E)$ 固定）上：
+
+- $\mathcal E_a$ 由 $A_Q(E)\subseteq R_T+E$（$E$ 的闭条件）与 Schubert 条件 $\dim(R_T\cap E)\ge a-t+\tau$ 切出；
+- $\mathcal C_a$ 的纤维维数固定为 $a(d_E-a)+b(t-a-\rho)$。
 
 需要回答的两个问题：
 
-1. $\mathcal B_a$ 的分支数是否被 $k,t,a,b$ 的多项式界住？
-2. 每个分支是否有有理参数化（或至少可计算的一般点）？
+1. $\mathcal E_a$ 的分支数是否被 $k,t,a,b$ 的多项式界住？
+   （$T$-不变时是 $\binom{k-t}{b}$，但那类数据已被整层坏定理排除，见 836。）
+2. 每个分支是否有理参数化（或至少可计算的一般点）？
 
 ## 验证
 
@@ -84,11 +119,15 @@ $\operatorname{rank}\bar A_Q$、$\dim(A_T(S)\cap E)$ 等。在每个 $\rho$-层�
 
 覆盖范围仅此一组 $(S,E)$ 与 15 个 $Z''$；命题本身是纸面证明。
 
+[verify_E_locus.py](../verify_E_locus.py)：对 20 组随机 $(Z'',E)$ 核对
+$\dim T_E=t-\tau+\dim(R_T\cap E)$ 与 $\rho(E)=\dim(R_T+E)-b$ 两个公式。
+
 ## 最终结论
 
-$$\boxed{\mathcal C_a\ \text{是}\ \mathcal B_a\ \text{上的仿射丛，纤维维数}\ b\,(t-a-\rho).}$$
-外层的不可约性/分支问题完全转移到 $\mathcal B_a$；$\mathcal B_a$ 由 $A_T(S)\subseteq E$（Schubert 型）与
-$\bar A_Q(E)\subseteq\operatorname{im}\bar A_T$（秩条件）定义。
+$$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
+外层几何全部集中在
+$$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\subseteq R_T+E\},$$
+一个由 Schubert 型条件与秩条件切出的闭集；$S$ 与 $\phi$ 只是可计算维数的纤维。
 
 ## 放弃原因
 
@@ -96,12 +135,12 @@ $\bar A_Q(E)\subseteq\operatorname{im}\bar A_T$（秩条件）定义。
 
 ## 残留价值
 
-- 把外层从"Grassmannian 非线性约束"降为"底空间 + 仿射纤维"；
+- 把外层从"Grassmannian 非线性约束"降为"一个 Grassmannian 的闭集 $\mathcal E_a$ + 可计算纤维"；
 - 统一解释了 818（$Z''=0$ 不可约）与 836（$T$-不变时的 $\binom{k-t}{b}$ 分支）；
-- 给出后续秩分层与参数化研究的明确对象 $\mathcal B_a$。
+- 给出后续秩分层与参数化研究的明确对象 $\mathcal E_a$。
 
 ## 相关文件
 
 - [836](836_outer_ca_ba_zneq0.md)（分量与 no-go）、[818](818_Z0_irreducible.md)（$Z''=0$）、[805](805_thin_generic_point_gap.md)（分支一般点）；
-- [verify_parametrization.py](../verify_parametrization.py)；
+- [verify_parametrization.py](../verify_parametrization.py)、[verify_E_locus.py](../verify_E_locus.py)；
 - [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
