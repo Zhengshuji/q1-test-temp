@@ -22,7 +22,8 @@ $\deg_x C\ge B+1>B$，矛盾。$\square$
 > 限制 $X_0=cX_j$ 写成 `Polynomial.eval`，再用一元根计数定理。
 > 假设是 `[Field K] [CharZero K]` 与 `degreeOf 0 F ≤ B`（$F\neq0$）；$K=\mathbb Q$ 满足。
 > 任意域不成立：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率上取零。
-> 原编号（$X_s=cX_{s-1}$）经 `MvPolynomial.rename` 的变量置换接回。
+> 原编号（$X_s=cX_{s-1}$）经 `MvPolynomial.rename` 的变量置换接回；**该重编号接口本身尚未单独形式化**，
+> Lean 定理以规范化编号（变量 $0$ 与 $X_j$，$j:\mathrm{Fin}\,n$）给出。
 
 ## 2. 证书与次数界
 

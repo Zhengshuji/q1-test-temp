@@ -1092,6 +1092,7 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 - 方法：`finSuccEquiv` 把 $F$ 切成 $(\mathrm{MvPolynomial}(\mathrm{Fin}\,n)\,K)[X_0]$，
   限制 $X_0=cX_j$ 写成 `Polynomial.eval`，再用一元根计数
   `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`。
-- 变量置换（`MvPolynomial.rename`）接回原编号 $X_s=cX_{s-1}$。
+- 变量置换（`MvPolynomial.rename`）接回原编号 $X_s=cX_{s-1}$；该重编号接口本身尚未单独形式化，
+  Lean 定理以规范化编号（$0$ 与 $X_j$）给出。
 - `[CharZero K]` 必要：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率取零；
   项目的系数域 $\mathbb Q$ 满足。
