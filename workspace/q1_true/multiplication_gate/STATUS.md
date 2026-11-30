@@ -105,6 +105,10 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
 - [837](attempts/837_rank_budget.md)：**固定行秩预算（参数无关）**——$\max\{s_0,q-(n-k)\}\le r\le\rho_{\rm comp}$，
   $\rho_{\rm comp}=\min_\lambda\min\{\operatorname{rank}P_0+m,\operatorname{rank}(\lambda N-AN)\}$；
   并定义联合关系 $\mathcal E_S$、$X_S,D_S,\eta_S$。三例核对：830 钉死、834 预算空、835 有间隙且 $\eta_S=1$。
+- [838](attempts/838_necessary_conditions.md)：**非冗余扩展的两个必要条件（参数无关）**——以 $B=\operatorname{row}H_0+\operatorname{row}H_{A,0}$ 为基准，
+  $t=r-s_0>0$ 时 $m\ge t+1$（即 $r\le s_0+m-1$）且 $\eta_B\ge1$。834 的 $s_0=0,m=1$ 直接判死；835 的 $\eta_B=1$。
+  另指出 837 的 $\mathcal E_S$ 在降秩谱点可能丢信息：835 不满足 $K_S(\lambda N-AN)\subseteq\operatorname{row}P_0(\lambda)$，
+  故 (IC) 应以 $B$ 为基准重述。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
