@@ -140,8 +140,13 @@ DP 的三项数据 $g(e),c(e),D(e)$ 都从同一个秩分层读出：
   其中 $v_\infty$ 是另一图表上 $\delta_g$ 在局部坐标 $0$ 处的赋值；与
   [PINNED_SPLITTING_DP](PINNED_SPLITTING_DP.md) 的"$D(e)=ge+$秩下降除子总重数"一致。
 
-$\delta_g$ 用 §7 的 Taylor 秩或 §8 的模 $f$ Schur 消元计算，两张图表各一次；三项都在同一多项式位预算内。
+$\deg\delta_g(E_e)$ 的**主路径**是 [最大子式 gcd 的直接计算](PINNED_MAX_MINOR_GCD.md) 的商环秩公式
+（一次取 $\Delta$ + 商环上求秩）；$v_\infty$ 用其局部截断版本。§7 的 Taylor 秩与 §8 的 Schur 消元
+保留为需要全部 $\delta_j$ 或局部最小秩时的备选。三项都在同一多项式位预算内。
 于是 DP 的 $c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$ 不需要独立的计算路径。
+
+> 注：$c(e)$ 仍需**独立**的全频率最小秩计算（它问的是"每点秩的最小值"，不是最大子式 gcd 的次数）；
+> 本节的商环公式只解决 $D(e)$。
 
 ## 5. 仍未闭合的接口
 
