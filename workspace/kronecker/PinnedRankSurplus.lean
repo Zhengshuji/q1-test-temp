@@ -40,6 +40,60 @@ theorem union_sup (E : ι → Submodule K V) (B J : Finset ι) :
     S E (B ∪ J) = S E B ⊔ S E J := by
   simp [S, Finset.sup_union]
 
+/-- For `U ≤ W`, the preimage of `U` under `W.subtype` has the same dimension
+as `U`. -/
+theorem finrank_comap_subtype_of_le {U W : Submodule K V} (h : U ≤ W) :
+    finrank K (U.comap W.subtype) = finrank K U := by
+  let e : U ≃ₗ[K] U.comap W.subtype :=
+    { toFun := fun x => ⟨⟨x.1, h x.2⟩, x.2⟩
+      invFun := fun y => ⟨y.1.1, y.2⟩
+      map_add' := by intro x y; rfl
+      map_smul' := by intro c x; rfl
+      left_inv := by intro x; rfl
+      right_inv := by intro y; rfl }
+  exact e.finrank_eq.symm
+
+/-- The quotient dimension identity: the image of `S J` in `V / S B` has
+dimension `dim S (B ∪ J) - dim S B`. -/
+theorem finrank_map_mkQ_add (E : ι → Submodule K V) (B J : Finset ι) :
+    finrank K ((S E J).map (S E B).mkQ) + finrank K (S E B)
+      = finrank K (S E (B ∪ J)) := by
+  rw [union_sup]
+  let U : Submodule K V := S E B
+  let W : Submodule K V := U ⊔ S E J
+  let f : W →ₗ[K] V ⧸ U := U.mkQ.comp W.subtype
+  have hrange : LinearMap.range f = (S E J).map U.mkQ := by
+    ext x
+    constructor
+    · rintro ⟨w, hw⟩
+      have hmem : (w : V) ∈ U ⊔ S E J := w.2
+      rcases Submodule.mem_sup.mp hmem with ⟨u, hu, s, hs, hus⟩
+      refine Submodule.mem_map.mpr ⟨s, hs, ?_⟩
+      rw [← hw]
+      change U.mkQ s = U.mkQ (w : V)
+      rw [← hus, map_add]
+      have hu0 : U.mkQ u = 0 := by
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact hu
+      rw [hu0, zero_add]
+    · rintro ⟨s, hs, rfl⟩
+      exact ⟨⟨s, Submodule.mem_sup_right hs⟩, rfl⟩
+  have hker : LinearMap.ker f = U.comap W.subtype := by
+    ext x
+    constructor
+    · intro hx
+      have : U.mkQ (x : V) = 0 := hx
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at this
+      exact this
+    · intro hx
+      have : U.mkQ (x : V) = 0 := by
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact hx
+      exact this
+  have h := LinearMap.finrank_range_add_finrank_ker f
+  rw [hrange, hker, finrank_comap_subtype_of_le (le_sup_left : U ≤ W)] at h
+  exact h
+
 /-- Strict Hall inequality for a nonempty `J` disjoint from the maximal tight
 set `B`: `|B ∪ J| < dim S (B ∪ J)`. -/
 theorem strict_of_maximal {E : ι → Submodule K V} {B J : Finset ι}
@@ -68,8 +122,24 @@ theorem strict_surplus_card {E : ι → Submodule K V} {B J : Finset ι}
   have hBtight : finrank K (S E B) = B.card := hB.1
   omega
 
+/-- Main quotient form: the image of `S J` in `V / S B` has dimension at least
+`|J| + 1` for nonempty `J` disjoint from the maximal tight set `B`. -/
+theorem strict_surplus_quotient {E : ι → Submodule K V} {B J : Finset ι}
+    (hHall : Hall E) (hB : MaxTight E B)
+    (hne : J.Nonempty) (hdisj : Disjoint J B) :
+    J.card + 1 ≤ finrank K ((S E J).map (S E B).mkQ) := by
+  have hdim := finrank_map_mkQ_add E B J
+  have hstrict := strict_of_maximal hHall hB hne hdisj
+  have hcard : (B ∪ J).card = B.card + J.card :=
+    Finset.card_union_of_disjoint hdisj.symm
+  have hBtight : finrank K (S E B) = B.card := hB.1
+  omega
+
 end PinnedRankSurplus
 
 #print axioms PinnedRankSurplus.union_sup
+#print axioms PinnedRankSurplus.finrank_comap_subtype_of_le
+#print axioms PinnedRankSurplus.finrank_map_mkQ_add
 #print axioms PinnedRankSurplus.strict_of_maximal
 #print axioms PinnedRankSurplus.strict_surplus_card
+#print axioms PinnedRankSurplus.strict_surplus_quotient

@@ -1110,7 +1110,10 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 - `strict_of_maximal` —— 若 $J$ 非空且与最大紧集合 $B$ 不交，则
   $|B\cup J|<\dim S(B\cup J)$：Hall 给 $\le$，最大性排除等号。
 - `strict_surplus_card` —— 推论 $|J|+1\le\dim S(B\cup J)-|B|$。
+- `finrank_comap_subtype_of_le` —— $U\le W$ 时 $\operatorname{finrank}(U.\mathrm{comap}\,W.\mathrm{subtype})=\operatorname{finrank}U$。
+- `finrank_map_mkQ_add` —— 商维数恒等式
+  $\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})+\operatorname{finrank}(S B)=\operatorname{finrank}S(B\cup J)$。
+- `strict_surplus_quotient` —— 主结论 $|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$。
 
-**尚未形式化**：商维数恒等式
-$\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})+\operatorname{finrank}(S B)
-=\operatorname{finrank} S(B\cup J)$，以及异常点接口（取商后代表仍独立）。
+**尚未形式化**：异常点接口（固定代表与逐点代表在 $B$ 上都独立、都张成 $S(B)$ 时，
+$B$ 外代表取商后仍独立）。

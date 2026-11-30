@@ -38,9 +38,10 @@ have hstrict : (B ∪ J).card < Module.finrank K (S (B ∪ J)) := ...
 
 ## 进展（2026-11-30）
 
-- 严格秩余量的**集合层面**已 Lean 化（[PinnedRankSurplus.lean](PinnedRankSurplus.lean)）：
-  `strict_of_maximal`（$|B\cup J|<\dim S(B\cup J)$）、`strict_surplus_card`
-  （$|J|+1\le\dim S(B\cup J)-|B|$）。`lake build MyProof` 9131 jobs exit 0，公理三条。
-- **尚未形式化**：商维数恒等式
-  $\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})+\operatorname{finrank}(S B)
-  =\operatorname{finrank}S(B\cup J)$，以及异常点接口。这两条是下一轮 Lean 目标。
+- 严格秩余量已 Lean 化（[PinnedRankSurplus.lean](PinnedRankSurplus.lean)）：
+  `strict_of_maximal`（$|B\cup J|<\dim S(B\cup J)$）、`strict_surplus_card`、
+  商维数恒等式 `finrank_map_mkQ_add`，以及主结论 `strict_surplus_quotient`
+  （$|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$）。
+  `lake build MyProof` exit 0，公理三条。
+- **尚未形式化**：异常点接口——固定代表与逐点代表在 $B$ 上都独立、都张成 $S(B)$ 时，
+  把逐点代表中 $B$ 外的向量取商后仍独立。这是下一轮 Lean 目标。
