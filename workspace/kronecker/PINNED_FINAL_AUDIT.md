@@ -20,10 +20,10 @@ $$
 | E | 固定型判据：逐点 Hall + 最大紧集 $B$ 处处独立 | 纸面（两条独立证明）+ Lean（严格秩余量、取商独立）+ 回归 | [FS](PINNED_FIXED_SPLITTING.md)、[SELECTION](PINNED_SELECTION_PROOF.md) | 拟阵交 + 秩查询 |
 | F | 有理见证提取：超平面收缩 | 纸面 + Lean（超平面因子计数）+ 回归 | [WITNESS](PINNED_WITNESS.md)、[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) | E 的判定器 |
 
-**Lean 覆盖（13 个模块，`lake build MyProof` 9141 jobs exit 0）**：
+**Lean 覆盖（14 个模块，`lake build MyProof` 9142 jobs exit 0）**：
 `PinnedLift`、`PinnedChains`、`PinnedDP`、`PinnedMaxLast`、`PinnedHyperplaneUnivariate`、
 `PinnedHyperplaneMultivariate`、`PinnedRankSurplus`、`PinnedExceptional`、`PinnedHyperplaneRename`、
-`PinnedPrefix`、`PinnedPrefixColumns`、`PinnedOrder`、`PinnedTightSets`。
+`PinnedPrefix`、`PinnedPrefixColumns`、`PinnedOrder`、`PinnedTightSets`、`PinnedRado`。
 另 4 个模块（`FeasibilityReachability`、`Feedback`、`LinearLift`、`RelativeChart`）属于
 845/`feasibility_geometry` 投影空间线，**不计入本主链**。
 §4 的关联集维数与 §3 几何仍是纸面。

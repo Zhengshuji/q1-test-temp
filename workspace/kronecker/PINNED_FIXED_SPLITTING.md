@@ -41,6 +41,11 @@ $$
 > `tight_union`、`tight_inter`：在 Hall 条件 $\forall J,\ |J|\le\dim S(J)$ 下，
 > 两个紧集合的并、交仍紧；用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$
 > 与秩的次模等式。最大紧集合 $B$ 的**存在性**（对紧集合族取有限并）仍是纸面/下一步。
+>
+> **Rado 必要性已 Lean 化**：[PinnedRado.lean](PinnedRado.lean) 的 `hall_of_independent`：
+> 独立代表 $v_i\in E_i$ ⇒ 每个 $J$ 满足 $|J|\le\dim\sum_{i\in J}E_i$。
+> **充分性**（Hall ⇒ 独立代表）尚未形式化；紧集分支的商 Hall 条件已有
+> `PinnedTightSets.hall_sup_of_tight`。
 
 对每个 $j$，用两个不同标签表示同一个 $E_j$，再要求从扩大后的全部标签中选独立代表。此测试失败当且仅当某个含 $j$ 的原指标集是紧的。故只需 $k$ 次独立代表测试即可找到 $B$，无需枚举子集。独立代表可从各列空间的同标签基向量中选出，使用线性拟阵和分割拟阵的交来计算。[拟阵交算法接口](https://arxiv.org/abs/2209.14516)
 

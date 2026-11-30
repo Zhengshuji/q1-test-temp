@@ -1242,6 +1242,19 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$ 与秩的次模等式。
 最大紧集 $B$ 的存在性（有限并）仍是下一步。
 
+## PinnedRado.lean —— Rado 判据的必要性方向（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedRado.lean`，`namespace PinnedRado`。
+> **构建**：已接入聚合图；`lake build MyProof` exit 0；声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_FIXED_SPLITTING](../../workspace/kronecker/PINNED_FIXED_SPLITTING.md) §"最大紧集合"（Rado 判据）。
+
+- `hall_of_independent` —— **必要性**：若 $v_i\in E_i$ 且 $(v_i)$ 线性无关，则
+  对每个 $J$，$|J|\le\dim\sum_{i\in J}E_i$。
+  用 `finrank_span_eq_card`（独立族的张成维数 = 基数）与 `Submodule.finrank_mono`。
+
+**充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
+按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。
+
 ## PinnedOrder.lean —— 阶数区间的两端（2026-12-01）
 
 > **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedOrder.lean`，`namespace PinnedOrder`。
