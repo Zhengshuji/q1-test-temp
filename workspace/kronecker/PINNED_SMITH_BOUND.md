@@ -13,15 +13,18 @@ M_{ij}(t)=\sum_{\ell=0}^{d}\frac{u_{ij\ell}}{v_{ij\ell}}t^\ell,
 \qquad |u_{ij\ell}|,|v_{ij\ell}|\le 2^\tau .
 $$
 
-令 $s=mn(d+1)$，$D$ 为全部系数分母的最小公倍数：
+令 $N=mn(d+1)$，$D$ 为全部系数分母的最小公倍数：
 
 $$
-D\le\prod_{i,j,\ell}v_{ij\ell}\le 2^{s\tau},\qquad
+D\le\prod_{i,j,\ell}v_{ij\ell}\le 2^{N\tau},\qquad
 M^\ast=D\,M\in\mathbb Z[t]^{m\times n},\qquad
-H\le 2^{\tau}D\le 2^{(s+1)\tau}.
+H\le 2^{\tau}D\le 2^{(N+1)\tau}.
 $$
 
 记 $\tau^\ast=\lceil\log_2 H\rceil=O\bigl(mn(d+1)\tau\bigr)$。
+
+> **记号**：本文的 $H$ 是**系数高度**，与 [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md)
+> 铅笔里的线性映射 $H$ 无关；本文的 $B$（位长界）与那里的紧集合 $B$ 也无关。
 
 **首一 gcd 在标量缩放下的不变性.** 每个 $j$ 阶子式满足
 $\det M^\ast_{I,J}=D^j\det M_{I,J}$；所有 $j$ 阶子式同乘 $D^j$，而 $\delta_j$ 取**首一** gcd，
@@ -75,27 +78,29 @@ $$
 \sum_{\nu=1}^{T_j}u_\nu f_{j,\nu}=g_j .
 $$
 
-**引理 3（统一 Bézout 次数界）.** 设 $h_1,\dots,h_T\in K[t]$，$\gcd(h_1,\dots,h_T)=1$，
-$D=\max_i\deg h_i\ge1$。则存在 $u_i$，$\deg u_i\le D-1$，且 $\sum_i u_i h_i=1$。
+**引理 4（统一 Bézout 次数界）.** 设 $h_1,\dots,h_T\in K[t]$，$\gcd(h_1,\dots,h_T)=1$，
+$N=\max_i\deg h_i\ge1$。则存在 $u_i$，$\deg u_i\le N-1$，且 $\sum_i u_i h_i=1$。
 
 *证明*：取 $h_1$，$d=\deg h_1$；任取 Bézout 恒等式 $a_1h_1+\cdots+a_Th_T=1$。
 对 $i\ge2$ 作带余除法 $a_i=q_ih_1+u_i$，$\deg u_i<d$；令 $u_1=a_1+\sum_{i\ge2}q_ih_i$。
-则 $\sum_i u_ih_i=1$，且 $\deg\bigl(\sum_{i\ge2}u_ih_i\bigr)\le(d-1)+D$，
-故 $\deg(u_1h_1)\le D+d-1$，即 $\deg u_1\le D-1$。其余 $\deg u_i<d\le D$。$\square$
+则 $\sum_i u_ih_i=1$，且 $\deg\bigl(\sum_{i\ge2}u_ih_i\bigr)\le(d-1)+N$，
+故 $\deg(u_1h_1)\le N+d-1$，即 $\deg u_1\le N-1$。其余 $\deg u_i<d\le N$。$\square$
 
-（界的尖锐性：$h_1=t^D$、$h_2=(t-1)^D$ 时任何 Bézout 系数都有 $\deg u_i\ge D-1$。）
+（界的尖锐性：$h_1=t^N$、$h_2=(t-1)^N$ 时任何 Bézout 系数都有 $\deg u_i\ge N-1$。）
 
-对 $h_\nu=f_{j,\nu}/g_j$ 应用引理 3（$D=D_j$，$D_j\ge1$），得到 $B_u=D_j-1$，
-线性系统行数 $R_j=D_j+B_u=2D_j-1$。$D_j=0$（即 $d=0$）时所有子式为常数、$\delta_j$ 为常数，
-不需要这一支。若某个 $h_\nu$ 是非零常数，引理 3 的"常数情形"直接给出 $u_\nu=1/h_\nu$。
+对 $h_\nu=f_{j,\nu}/g_j$ 应用引理 4（$N=D_j$，$D_j\ge1$），得到 $B_u=D_j-1$。
+乘积 $u_\nu f_{j,\nu}$ 的次数 $\le(D_j-1)+D_j=2D_j-1$，故线性系统取
+$R_j=2D_j$ 行（系数 $t^0,\dots,t^{2D_j-1}$；$b=\operatorname{coeff}(g_j)$ 补零对齐）。
+$D_j=0$（即 $d=0$）时所有子式为常数、$\delta_j$ 为常数，不需要这一支。
+若某个 $h_\nu$ 是非零常数，引理 4 的"常数情形"直接给出 $u_\nu=1/h_\nu$。
 
-把 $u_\nu$ 的系数（$T_j(B_u+1)$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数（至多 $R_j$ 个），
-得整数矩阵 $F_j$（$R_j$ 行）。令 $b=\operatorname{coeff}(g_j)$，$r_j=\operatorname{rank}_{\mathbb Q}F_j$。
+把 $u_\nu$ 的系数（$T_j(B_u+1)$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数，
+得整数矩阵 $F_j$（$R_j$ 行）。令 $r_j=\operatorname{rank}_{\mathbb Q}F_j$。
 Bézout 方程给出 $\operatorname{rank}F_j=\operatorname{rank}[F_j\mid b]$；取一个非零的 $r_j$ 阶子式
 $\Delta_j\in\mathbb Z\setminus\{0\}$ 作为**秩保持证书**。另取一个非零 $j$ 阶子式 $f_j^0$，
 记 $\ell_j=\operatorname{lc}(f_j^0)\ne0$。
 
-**引理 4（模素数 gcd 保持）.** 若 $p\nmid\Delta_j\ell_j$，则
+**引理 5（模素数 gcd 保持）.** 若 $p\nmid\Delta_j\ell_j$，则
 $$
 \gcd_\nu(f_{j,\nu}\bmod p)\ =\ g_j\bmod p
 $$
@@ -107,22 +112,22 @@ $\bar g_j$ 次数不下降。$\square$
 
 ### 3.3 坏素数个数的上界
 
-Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le R_j=2D_j-1$，故
+Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le R_j=2D_j$，故
 
 $$
-\log_2|\Delta_j|\le R_j\log_2H_j+R_j\log_2(2R_j),\qquad
+\log_2|\Delta_j|\le R_j\log_2H_j+\tfrac{R_j}{2}\log_2R_j,\qquad
 \log_2|\ell_j|\le \log_2H_j .
 $$
 
-（引理 3 给 $R_j=2D_j-1$，即 $\log|\Delta_j|\le2D_j\log H_j+(2D_j-1)\log(4D_j)$。）
+即 $\log|\Delta_j|\le2D_j\log H_j+D_j\log(2D_j)$。
 
 所有坏素数都包含在 $E=\prod_{j=1}^{\rho}\Delta_j\ell_j$ 的素因子中，于是不同坏素数的个数
 
 $$
-B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(R_j+1)\log_2H_j+R_j\log_2(2R_j)\Bigr],
+B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(R_j+1)\log_2H_j+\tfrac{R_j}{2}\log_2R_j\Bigr],
 $$
 
-在 $R_j=2D_j-1$ 时 $B_{\mathrm{bad}}=O\bigl(d\rho^3(\tau^\ast+\log(\rho(d+1)+2))\bigr)$。
+在 $R_j=2D_j$ 时 $B_{\mathrm{bad}}=O\bigl(d\rho^3(\tau^\ast+\log(\rho(d+1)+2))\bigr)$。
 $d=0$ 时所有非零行列式因子为 $1$，单独处理。**注意**：$\Delta_j$ 只用于计数，不必实际构造或枚举子式。
 
 ## 4. 确定性重构：多数票 + CRT
@@ -158,15 +163,25 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
   确定它只需读出该主元多项式的首项，代价已含在消元里。
 - **降秩对齐**：对每个素数 $p$，若 $\rho_p<\rho$ 丢弃；否则把长度 $\rho$ 的次数向量与多数票比较。
   这样 $j\le\rho$ 的不变因子逐项对齐，$j>\rho$ 不参与重构。
-- **模素数 Smith**：在 $\mathbb F_p[t]$ 上计算，引用 Kannan 的多项式矩阵算法（多项式位时间）；
-  其常数与矩形/秩亏情形下的具体界仍需按原文核对（见 §6）。
-- **KKS 1987 的引用范围**：其 §4 Theorem 4.1 给出**非奇异方阵**的确定性模素数重构算法；
-  本文把其 Bézout 线性系统论证推广到全部 $j$ 阶子式的集合（引理 4），从而覆盖矩形、秩亏输入。
-  不应把方阵定理原样写成矩形定理。
+- **模素数 Smith（$\mathbb F_p[t]$，确定性）**：现有引用不足以直接支撑。
+  KKS 1987 的 Theorem 4.1 只写 "SMITH FORM over $\mathbb Q[x]$ is in P"，且全篇以**非奇异方阵**为前提
+  （§4 Lemma 4.1："non-singular $n$ by $n$"）；§1 末段只说"推广到矩形、非满秩没有大困难（cf. [23]）"，
+  这是**无证明的声明**，[23] 指 KKS 1990（*Linear Algebra Appl.* 136:189–208），
+  而后者覆盖任意形状/秩却是 **Las Vegas**（可失败、不会错），不是确定性。
+  KKS 1987 §4 把 $\mathrm{GF}(p)[x]$ 上 Smith $\in\mathbf P$ 作为 Kannan 的结果引用；
+  Kannan 1985（*Theoret. Comput. Sci.* 39(1):69–88）覆盖 $\mathbb Q[x]$ 上矩形 Hermite，
+  其 Smith 部分的"多项式时间"被 KKS 1987 §1 明确质疑。
+- **KKS 1987 的引用范围**：*SIAM J. Algebraic Discrete Methods* **8(4):683–690, 1987**
+  （DOI 10.1137/0608057）；Theorem 4.1 = "SMITH FORM over $\mathbb Q[x]$ is in P"（确定性、串行、
+  **未给显式复杂度界**）；本文把其 Bézout 线性系统论证推广到全部 $j$ 阶子式的集合
+  （引理 4–5），从而覆盖矩形、秩亏输入。不应把方阵定理原样写成矩形定理。
 
 ## 6. 仍未闭合
 
-1. 模素数 Smith 算法（Kannan）在矩形、秩亏输入下的复杂度引用与常数；
+1. **确定性矩形/秩亏 Smith（$\mathbb F_p[t]$）**：KKS 1987 只覆盖非奇异方阵且未给显式界；
+   KKS 1990 覆盖任意形状/秩但是 Las Vegas；Kannan 1985 覆盖矩形 Hermite，其 Smith 多项式时间有争议。
+   若最终只能用 Las Vegas，则本文与 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) 的"确定性多项式位时间"
+   必须降级为"随机化（Las Vegas 或单侧）"，或在 $\mathbb F_p[t]$ 上补一个确定性矩形 Smith 算法。
 2. 上述消元/重构各环节的显式位长常数（本文只给渐近多项式界）。
 
 ## 7. 相关文件
