@@ -15,6 +15,10 @@ $$C\big|_{\ell_i=0}\ne0 .$$
 两两不成比例给 $\ell_i$ 互不相同，故 $\prod_{i=0}^{B}\ell_i\mid C$，于是
 $\deg_x C\ge B+1>B$，矛盾。$\square$
 
+> **Lean 状态.** 一元情形已形式化（[PinnedHyperplaneUnivariate.lean](PinnedHyperplaneUnivariate.lean)：
+> `exists_eval_ne_zero`、`eq_zero_of_eval_eq_zero`，`lake build MyProof` exit 0，公理三条）。
+> 多变元的"$\ell_i\mid C$"与因子计数仍是纸面论证；Lean 化需要 `MvPolynomial` 的线性形式整除性 API。
+
 ## 2. 证书与次数界
 
 保持 [PINNED_WITNESS](PINNED_WITNESS.md) §"次数有界的非零证书"的记号：$k$ 列、次数 $e_1,\dots,e_k$，

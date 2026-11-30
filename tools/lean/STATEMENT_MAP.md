@@ -1062,3 +1062,18 @@
 
 压缩的具体实现（`insert` / `compress`）保留每个 `(count,total)` 中末项最大的那一项；
 `prefixOK` 仍是 Boolean 输入。
+
+## PinnedHyperplaneUnivariate.lean —— 超平面因子计数的一元核心（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedHyperplaneUnivariate.lean`，
+> `namespace PinnedHyperplaneUnivariate`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 两条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_HYPERPLANE_RESTRICTION](../../workspace/kronecker/PINNED_HYPERPLANE_RESTRICTION.md)
+> 引理 1 的一元情形（多变元情形仍是纸面）。
+
+- `exists_eval_ne_zero` —— 非零、次数 $\le B$ 的多项式不能在 $B+1$ 个互异点全部取零。
+- `eq_zero_of_eval_eq_zero` —— 其逆否形式。
+
+多变元的"$C$ 在超平面 $\ell_c=0$ 上为零 $\Rightarrow\ell_c\mid C$"以及因子计数仍是纸面论证；
+Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PINNED_HYPERPLANE_RESTRICTION](../../workspace/kronecker/PINNED_HYPERPLANE_RESTRICTION.md) §6）。
