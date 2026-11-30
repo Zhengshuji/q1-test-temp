@@ -214,6 +214,29 @@ $A_Q(E)\subseteq N+E$ 且商条件成立，但 $e_2\notin R_T+E$。
 **意义**：$R_T^\infty$ 不是 $R_T$ 的替代品，而是一个**精确的三层坐标**：内部 $K$、商空间 $H$、线性提升 $\psi$。
 真正的非线性只剩 $K$、$H$ 两个 Grassmannian 参数；固定它们后是线性方程。
 
+## 定理：good $\Rightarrow$ $E\subseteq R_T^\infty$（新强制约束）
+
+记 $N=R_T^\infty$、$n=\dim N$。对 $U=(S,E,\phi)$，836 的可控性对是
+$$\Gamma=A_U:E\to E,\qquad B=A_T|_S:S\to E,\qquad B(S)=A_T(S)\subseteq R_T\subseteq N,$$
+并且
+$$\Gamma(N)\subseteq A_Q(N)+A_T(T)\subseteq N+R_T=N.$$
+
+> **定理.** 若 $U$ 的纤维可行（即 $(\Gamma,B)$ 可控且 $q>d'$），则
+> $$E=\pi(U)\subseteq N.$$
+> 故若 $b=d'-a>\dim N$，整个薄层坏（THIN-FEAS = NO）。
+
+**证明.** 可达子空间
+$$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq N$$
+（$B(S)\subseteq N$、$\Gamma(N)\subseteq N$ 归纳）。可控性要求 $\mathcal R=E$，故 $E\subseteq N$。$\square$
+
+**推论.**
+- $b>n$ ⇒ 整层 NO（参数无关）；
+- 统一了旧 no-go：$T$-不变时 $N=0$；$A_Q(R_T)\subseteq R_T$ 时 $N=R_T$，回到"$b>\tau$ ⇒ NO"；
+- 外层因此只剩 **$E\subseteq N$**（维数 $n$）的子问题：相容性 $A_Q(E)\subseteq R_T+E$ + Kalman 可控。
+
+**例**（[verify_E_in_N.py](../verify_E_in_N.py)）：$\bar V=\mathbb C^3$、$R_T=\mathbb Cf_1$、$A_Qf_1=f_2$，
+$N=\operatorname{span}\{f_1,f_2\}$（$n=2$）；$b=3$ 时 Kalman 秩 $2<3$，与定理一致。
+
 ## 饱和层的完整结构（2026-11-30 审读，已核对）
 
 设 $N=R_T^\infty$、$n=\dim N$、$r=\dim R_T$、$m=\dim\bar V$、$c$ 为交维数下界。
@@ -283,6 +306,8 @@ $E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏�
 [verify_rinf_counterexample.py](../verify_rinf_counterexample.py)：$R_T^\infty$ 粗替换的反例
 （$A_Q(E)\subseteq N+E$ 但 $A_Q(E)\not\subseteq R_T+E$）。
 
+[verify_E_in_N.py](../verify_E_in_N.py)：$b=3>\dim N=2$ 的实例 Kalman 秩 $2<3$（不可控），与"good $\Rightarrow E\subseteq N$"一致。
+
 ## 最终结论
 
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
@@ -299,6 +324,9 @@ $$U\ \text{可控}\ \Longrightarrow\ E\subseteq R_T;$$
 $\mathcal K_d\times\operatorname{Inv}_h(\widehat A)$ 上的向量丛，维数 $b(r-d)+\dim C$；
 相容性在那里精确退化为 $\widehat A(H)\subseteq H$。$b<n-r+c$ 时饱和层为空，剩下非饱和层。
 
+**新强制约束（good $\Rightarrow E\subseteq N$）**：可达子空间总在 $N=R_T^\infty$ 内，
+故 $b>\dim N$ 时整层 NO。这把外层进一步压到 $E\subseteq N$（维数 $n$）的子问题。
+
 ## 放弃原因
 
 不适用（正面结构定理，第一步）。
@@ -308,7 +336,8 @@ $\mathcal K_d\times\operatorname{Inv}_h(\widehat A)$ 上的向量丛，维数 $b
 - 把外层从"Grassmannian 非线性约束"降为"一个 Grassmannian 的构造集 $\mathcal E_a$ + 可计算纤维"；
 - 统一解释了 818（$Z''=0$ 不可约）与 836（$T$-不变时的 $\binom{k-t}{b}$ 分支）；
 - 商不变约化下给出参数无关的强制约束 $E\subseteq R_T$（以及 $b>\tau$ 的整层 no-go）；
-- 饱和层给出完整的存在性判据、参数化与维数公式；剩余只余非饱和层的 (I)+(III)。
+- 饱和层给出完整的存在性判据、参数化与维数公式；剩余只余非饱和层的 (I)+(III)；
+- 新约束 good $\Rightarrow E\subseteq R_T^\infty$，把外层压到 $N$ 上（$b>\dim N$ 即整层 NO）。
 
 ## 相关文件
 
