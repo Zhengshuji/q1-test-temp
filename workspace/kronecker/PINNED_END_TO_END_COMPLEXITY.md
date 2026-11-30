@@ -126,7 +126,12 @@ $O(n^3)$ 次判定。
 ## 9. 显式常数与待核项
 
 1. **显式常数**：本文只给 $\operatorname{poly}$ 阶；若要写成可引用的定量定理，需把 $K$、素数个数、
-   Schur 节点数、拟阵交查询数写成显式多项式（下一步）。
+   Schur 节点数、拟阵交查询数写成显式多项式（下一步）。当前能写出的粗界（结构化 $\deg p\le n$）：
+   $$T\le \underbrace{(2n)}_{\text{实例}}\cdot\underbrace{8n^6}_{\text{每实例查询}}\cdot
+   \underbrace{n^2}_{\text{每查询 Schur 节点}}\cdot C(\mathcal L)
+   =O\bigl(n^9\,C(\mathcal L)\bigr),$$
+   其中 $C(\mathcal L)$ 是单节点（一元 gcd、模逆、余式）的位成本，$C(\mathcal L)=\operatorname{poly}(\mathcal L)$；
+   用粗界 $\deg p\le n^2$ 则换成 $O(n^{11}C(\mathcal L))$。
 2. **Storjohann 中间次数界**：[Smith §5](PINNED_SMITH_BOUND.md) 引用 Prop. 7.16 时，"中间矩阵次数
    $O(nd)$"须与原文操作模型逐项对齐。
 3. **见证收缩的证书次数**：已由 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md)
