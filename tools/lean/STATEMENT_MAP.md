@@ -1021,3 +1021,13 @@
   **意义**：区间论证用到的中间维数引理。
 
 - `finrank_sup_of_inf_bot` —— 不交子空间之和的维数可加。
+
+## PINNED DEC 的自然截断商同构
+
+模块为 `MyProof.PinnedChains`，声明命名空间为 `PinnedChains`。证明范围见 [PINNED_FORMAL §2.6](../../workspace/kronecker/PINNED_FORMAL.md#26-lean-验证范围)。
+
+- `ker_topToQuot` —— 最高系数后接上一层系数像的商映射，其核为头尾补零映射的像之和。
+- `quot_equiv` 与 `quot_equiv_mk` —— 自然线性同构和逐类公式 $[f]\mapsto[\tau_{d+1}(f)]$，对应截断商的完整陈述。
+- `zero_equiv` —— 次数零时链空间与最高系数像的线性同构。
+
+标准块下的坐标恢复、分裂次数判据和总位界仍是纸面证明。

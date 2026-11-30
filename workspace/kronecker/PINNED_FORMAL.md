@@ -4,7 +4,7 @@
 > (1) 行满秩提升的双边维数条件；(2) 多项式核截断商与系数链的对应。
 >
 > **状态**：接口 1 已在 Lean 中完成（`MyProof.PinnedLift`，标准公理）；
-> 接口 2 给出完整纸面证明（§2），Lean 化尚未做（原因见 §2.6）。
+> 接口 2 的自然截断商同构已在 Lean 完成。标准块下的坐标恢复见 §2 的纸面证明。
 
 ---
 
@@ -193,11 +193,11 @@ $$
 即 [PINNED_ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md) §"用多项式核取得有理块坐标"的滑窗坐标。
 这一步只用 Kronecker 标准形的**存在性**；实际计算全部是有理线性代数。
 
-### 2.6 Lean 状态与下一步
+### 2.6 Lean 验证范围
 
-接口 2 **尚未完成 Lean 化**。Kronecker 标准形的存在性继续按文献引用；值得形式化的是这次实际出错的那一步。
+接口 2 的**自然截断商同构**已在 `MyProof/PinnedChains.lean` 验证。Kronecker 标准形的存在性继续按文献引用。
 
-**目标（验收门槛）**：用有限系数序列（`Fin (d+1) → T`）建模，证明
+用有限系数序列（`Fin (d+1) → T`）建模，得到
 
 $$
 K_{d+1}/(K_d+tK_d)\ \cong\ \operatorname{im}\tau_{d+1}/\operatorname{im}\tau_d,
@@ -205,21 +205,25 @@ $$
 
 接口规格为 $[f]\mapsto[\tau_{d+1}(f)]$。不需要 `PolynomialModule`，也不需要标准形。
 
-**已完成的链层（2026-11-30，WSL `MyProof/PinnedChains.lean`，单文件编译 exit 0）**：
+链层：
 
 - `chainK H G d`：有限系数链空间（`Fin (d+1) → T`）与三条方程；
 - `snocLM`（末尾补零）、`consLM`（开头补零）两个线性嵌入；
 - `top H G d`（最高系数）、`top_snoc`、`top_cons`（$\tau_{d+1}(tg)=\tau_d(g)$）；
 - `eq_snoc_of_top_eq_zero`：$\ker\tau_{d+1}=\operatorname{im}(\text{末尾补零})$。
 
-**尚未完成**：截断商同构本身。自然映射 $\varphi$ 与分母 $D=K_d+tK_d$ 已定义，
-剩余是元素追逐 $\ker\varphi=D$（即"$\tau_{d+1}f\in\operatorname{im}\tau_d\Rightarrow f\in K_d+tK_d$"）
-与 $\operatorname{range}\varphi=\top$ 的收尾；文件尚未接入构建图。
+商层：
+
+- `PinnedChains.ker_topToQuot` 证明取最高系数再模上一层像，其核恰好是两个补零像之和。
+- `PinnedChains.quot_equiv` 给出商上的线性同构，`PinnedChains.quot_equiv_mk` 逐类验证 $[f]\mapsto[\tau_{d+1}(f)]$。
+- `PinnedChains.zero_equiv` 给出次数零时从链空间到其系数像的同构。
+
+`MyProof.PinnedChains` 已接入 A 块，`lake build MyProof` 通过（9126 jobs）。对 `quot_equiv_mk`、`ker_topToQuot` 和 `zero_equiv` 执行 `#print axioms`，均只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 **可选的第二步（条件性定理）**：把标准块分解作为显式输入，证明截断商的一组基代表在等长块上给出
 可逆的常数对角块、短块项只进入三角非对角部分。这条验证的是"给定标准块分解后坐标恢复算法为何正确"。
 
-当前 §2 的证明按项目标准标为 **[已证-纸面]**（2026-11-30 更正了截断商的表述），不是 `[Lean]`。
+证据层级为 **[Lean]** 自然截断商同构，**[已证-纸面]** 标准块下的坐标恢复。
 
 ---
 

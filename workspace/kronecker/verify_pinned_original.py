@@ -3,18 +3,24 @@
 from sympy import Matrix, eye, gcd, ones, symbols, zeros
 
 
-def coefficient_chains(first, second):
-    """Extract the rational kernel-chain representatives described in the proof."""
+def coefficient_system(first, second, degree):
+    rows, cols = first.shape
+    equations = zeros(rows * (degree + 2), cols * (degree + 1))
+    for index in range(degree + 1):
+        start = index * cols
+        equations[index * rows:(index + 1) * rows, start:start + cols] = -second
+        equations[(index + 1) * rows:(index + 2) * rows, start:start + cols] = first
+    return equations
+
+
+def coefficient_chains(first, second, max_degree=None):
+    """Reference extraction, solving the truncated kernel separately at each degree."""
     rows, cols = first.shape
     previous = []
     chains = []
-    for degree in range(rows + 1):
-        equations = zeros(rows * (degree + 2), cols * (degree + 1))
-        for index in range(degree + 1):
-            start = index * cols
-            equations[index * rows:(index + 1) * rows, start:start + cols] = -second
-            equations[(index + 1) * rows:(index + 2) * rows, start:start + cols] = first
-        current = equations.nullspace()
+    last = rows if max_degree is None else max_degree
+    for degree in range(last + 1):
+        current = coefficient_system(first, second, degree).nullspace()
         span = Matrix.hstack(
             zeros(cols * (degree + 1), 0),
             *(vector.col_join(zeros(cols, 1)) for vector in previous),
@@ -27,6 +33,35 @@ def coefficient_chains(first, second):
                     vector = current[pivot - span.cols]
                     chains.append([vector[i * cols:(i + 1) * cols, :] for i in range(degree + 1)])
         previous = current
+    return chains
+
+
+def filtered_coefficient_chains(first, second, max_degree):
+    """Extract all chains from one degree-ordered kernel and small endpoint ranks."""
+    if max_degree < 0 or first.cols == 0:
+        return []
+    width = first.cols
+    # Use the same row operations on both coefficient matrices.
+    _, independent_rows = first.row_join(second).T.rref()
+    first = first[list(independent_rows), :]
+    second = second[list(independent_rows), :]
+    kernel = coefficient_system(first, second, max_degree).nullspace()
+    by_degree = [[] for _ in range(max_degree + 1)]
+    # This nullspace basis is the RREF free-coordinate basis in column order.
+    for vector in kernel:
+        last = max(i for i, entry in enumerate(vector) if entry) // width
+        chain = [vector[i * width:(i + 1) * width, :] for i in range(last + 1)]
+        by_degree[last].append(chain)
+
+    previous_endpoints = zeros(width, 0)
+    chains = []
+    for candidates in by_degree:
+        endpoints = previous_endpoints.row_join(
+            Matrix.hstack(zeros(width, 0), *(chain[-1] for chain in candidates)))
+        _, pivots = endpoints.rref()
+        chains.extend(candidates[j - previous_endpoints.cols]
+                      for j in pivots if j >= previous_endpoints.cols)
+        previous_endpoints = endpoints[:, list(pivots)]
     return chains
 
 
@@ -53,6 +88,63 @@ def verify_mixed_blocks():
     for chain in chains:
         assert g * chain[0] == h * chain[-1] == zeros(first.rows, 1)
         assert all(g * right == h * left for left, right in zip(chain, chain[1:]))
+
+    filtered = filtered_coefficient_chains(h, g, 2)
+    assert [len(chain) - 1 for chain in filtered] == [0, 1, 2, 2]
+    filtered_source = Matrix.hstack(*(v for chain in filtered for v in chain))
+    assert filtered_source.rank() == filtered_source.row_join(source).rank() == 9
+    for chain in filtered:
+        assert g * chain[0] == h * chain[-1] == zeros(first.rows, 1)
+        assert all(g * right == h * left for left, right in zip(chain, chain[1:]))
+
+    specializations = [i * h - g for i in range(2 * h.rows + 1)]
+    ranks = [pencil.rank() for pencil in specializations]
+    normal_rank = max(ranks)
+    assert ranks[2] < normal_rank  # The finite regular block has eigenvalue 2.
+    sampled = zeros(h.cols, 0)
+    dimensions = []
+    for pencil, rank in zip(specializations, ranks):
+        if rank == normal_rank:
+            sampled = sampled.row_join(Matrix.hstack(*pencil.nullspace()))
+            dimensions.append(sampled.rank())
+            if len(dimensions) == normal_rank + 1:
+                break
+    assert len(dimensions) == normal_rank + 1
+    assert dimensions == [sum(min(s, a + 1) for a in (0, 1, 2, 2))
+                          for s in range(1, normal_rank + 2)]
+    assert sampled.rank() == sampled.row_join(source).rank() == source.rank()
+
+
+def verify_pinned_lift():
+    """A proper diagonal copy of I_2 in I_2 + I_2, lifted with one kernel row."""
+    from sympy import diag
+
+    shift = Matrix([[0, 0, 0, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]])
+    a = diag(shift, shift)
+    c = eye(8)[[3, 7], :]
+    n = Matrix.hstack(*c.col_join(c * a).nullspace())
+    realization = n.row_join(a * n)
+    assert realization.rank() == 6
+    basis = eye(8)
+    pinned = basis[0, :] + basis[4, :]
+
+    # Use the annihilator of the constant relation between the two blocks.
+    diagonal = eye(3).row_join(eye(3))
+    environment = realization[[0, 1, 2, 4, 5, 6], :]
+    w = diagonal * environment
+    assert w.rank() == 3 and pinned * realization == w[0, :]
+    # The first row remains pinned. Lift the remaining pair basis and add a kernel row.
+    lifted = pinned
+    for index in (1, 2):
+        solution, parameters = realization.T.gauss_jordan_solve(w[index, :].T)
+        lifted = lifted.col_join(solution.subs({p: 0 for p in parameters}).T)
+    lifted = lifted.col_join(realization.T.nullspace()[0].T)
+    assert lifted.rank() == 4 and lifted[0, :] == pinned
+    assert lifted * realization == w.col_join(zeros(1, realization.cols))
+    h, g = lifted * n, lifted * a * n
+    assert h.rank() == g.col_join(h).rank() == 2
+    t = symbols("t")
+    assert (t * h - g)[[1, 2], [0, 1]].det() == 1
 
 
 def verify_tight_prefix():
@@ -89,4 +181,6 @@ if __name__ == "__main__":
     verify_mixed_blocks()
     verify_tight_prefix()
     verify_fixed_order_gap()
-    print("PASS: mixed kernel chains, tight prefix obstruction, fixed-order gap")
+    verify_pinned_lift()
+    print("PASS: mixed kernel chains and sampled kernels, tight prefix obstruction, "
+          "fixed-order gap, pinned lift")

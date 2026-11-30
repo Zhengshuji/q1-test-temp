@@ -6,21 +6,34 @@
 > [workspace/ROADMAP.md](workspace/ROADMAP.md) = 历史（2026-11-08），不作现状依据。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 >
+> **Kronecker 主线汇总**：目前已有从原始行满秩固定阶问题到确定性多项式位算法的完整候选证明链，尚待独立复核。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
+> [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。下一里程碑是独立核对固定型充分性、动态规划完备性和位界。达到稳定节点后，再增补 Lean 和整理 Paper II 的关系。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
+>
+> - **输入压缩**：设环境铅笔正常秩为 $r$。任取 $r+1$ 个互异正常秩频率，核之和就是最大可行源空间。先检验指定空间是否包含于其中，再由有理核链恢复标准块坐标。已有独立纸面推导和精确交叉算例。[原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
+>   新的预解式证明给出 $\rho^{-1}(W_{\max})=\operatorname{row}[C;CA;\ldots;CA^{n-1}]$，可直接用可观测行空间压缩输入。若有解，行满秩模型最大阶为 $n_0$；额外要求与输出独立时最大阶为 $n_0-p$；Paper II 的行槽模型只使用提升区间的下界。
+>   可观测秩增量 $d_j$ 还给出右块 $I_a$ 的重数 $d_{a+2}-d_{a+3}$，原型用它限定核链截断长度。模掉最大可行部分后，剩余正则铅笔为不可观测动态的对偶。
+>   标准块坐标现在从一次最大次数截断核求解恢复。按自由坐标过滤核基，再用各层最高系数的商挑选链。逐阶求解保留为精确对照。
+> - **一般分裂型搜索**：固定型以逐点独立代表和最大紧集合判定。允许列的求值像形成嵌套旗后，紧集合只能是前缀，动态规划只保存列数、末项与次数和。可达维数逐一接入双边行满秩提升区间，无需逐型枚举。已自审取商后的异常频率与一般频率的关联维数，尚待独立复核。[固定型判据](workspace/kronecker/PINNED_FIXED_SPLITTING.md) · [动态规划](workspace/kronecker/PINNED_SPLITTING_DP.md)
+> - **有理见证**：固定型判定已改用拟阵交和 gcd 分支，逐步缩小列空间后恢复指定阶或最小阶见证。精确回归覆盖 4 组原始输入、12 组动态规划对照和 24 组受限列空间对照。通用充分性和位复杂度仍依据纸面证明。[见证提取](workspace/kronecker/PINNED_WITNESS.md) · [精确原型](workspace/kronecker/verify_pinned_pipeline.py)
+> - **独立小实例对照**：原始坐标 Gröbner 判定与 Kronecker 原型在 61 项行满秩、4 项输出独立和 3 项行槽测试上全部一致。35 个有理见证均直接通过未压缩增广矩阵校验。单个长滑窗块给出固定行下任意长的阶数空档。[对照证明](workspace/kronecker/PINNED_DEC_AUDIT.md) · [原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
+> - **阶谱覆盖**：一个最小见证的核丛列可任意删除，得到压缩维数的子集和族。结合统一提升宽度 $\delta$，全局最长内部缺口不超过 $\max(0,D-\delta)$，并可用实际见证的各列次数精细化。一个原始例子复用同一最小见证覆盖了全部 $3$ 到 $12$ 阶。[推导与构造](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
+> - **固定纤维旁线**：Gram–Sylvester 从给定有理 $H=LN$ 出发，在承诺可行时给出期望多项式位的有理见证。17 个压缩特化与直接 gcd 一致。原始固定行约束从线性方程直接推导。此结果供核验固定纤维，整体复杂度以 Kronecker 主线为当前复核对象。[固定纤维笔记](workspace/kronecker/FIXED_H_GRAM_SYLVESTER.md) · [讨论原稿](workspace/direct_Find/1.md)
+>
 > **2026-11-30**：PINNED DEC 的两个形式化接口——接口 1（行满秩提升的双边维数区间）已在 Lean 完成
 > （`MyProof.PinnedLift` 的 `pinned_lift_iff`，`lake build MyProof` exit 0，公理仅三条标准公理）；
-> 接口 2（多项式核截断商与系数链）给出完整纸面证明（[已证-纸面]），
-> 2026-11-30 更正了截断商表述（正确同构 $K_d/(K_{d-1}+tK_{d-1})\cong\operatorname{im}\tau_d/\operatorname{im}\tau_{d-1}$）；
-> Lean 目标定为该商同构本身（有限系数序列，不依赖 Kronecker 标准形）。
+> 接口 2 的自然截断商同构 $K_d/(K_{d-1}+tK_{d-1})\cong\operatorname{im}\tau_d/\operatorname{im}\tau_{d-1}$
+> 及其逐类公式已在 Lean 验证（`PinnedChains.quot_equiv`、`PinnedChains.quot_equiv_mk`）。
+> 标准块下的坐标恢复仍采用纸面证明。
 > 见 [workspace/kronecker/PINNED_FORMAL.md](workspace/kronecker/PINNED_FORMAL.md)。
 >
-> **2026-11-29 最新（811–816，含一处更正）**：$a=d'-2$ 的"两条路线都判死"是**过度结论**，已收回。
+> **2026-11-29 薄层历史节点（811–816，含一处更正）**：$a=d'-2$ 的"两条路线都判死"是**过度结论**，已收回。
 > **硬度侧**：812（二阶子式是秩 $\le4$ 的二次型）只否定"一方程对一子式"的**朴素**编码；
 > 813 只否定 rank-1 仿射子空间的**直接**嵌入；合取 + $\exists\lambda$ 的编码仍开放。
 > **算法侧**：814–816 试图否定"分量枚举 + 一般点"，但其前提（$\mathcal B_a$ 非闭、分量数指数）与
 > 803/804 的**逐层闭性**冲突，三条均已加更正（$\mathcal B_a$ 在固定层上闭；$\mathcal C_a$ 在 $Z''=0$ 时不可约；
 > 805 的分支一般点判据仍成立）。真正的开放点回到**分量分解的成本**与不枚举分量的整体判据；
 > **818** 进一步证：$Z''=0$ 时 $\mathcal C_a$ 不可约，该情形只需一次一般点检验（[已证-纸面]）。
-> 故 $a\le d'-2$ 仍**既无归约、也无可用判据**，但"路线已死"不成立；下一里程碑建议为 Theorem 13 的代数独立性内核。
+> 当时 $a\le d'-2$ 仍无归约或可用判据，建议复查 Theorem 13 的代数独立性内核。当前优先级见上方 Kronecker 主线。
 >
 > **2026-11-29 进展**：GitHub CI 恢复绿色（Paper II Complexity/Appendix、Paper V 研究模块先 lake build；LEAN_MAP 在公共 artifact 中可选）；Paper V 审计 **79** 条（三条标准公理）；Theorem 13 证明补「清商分母 E0」步骤（开集 D E0≠0）；806/807/808 更正并收束薄层线
 > （旧 $\rho$ 判据与幂等充要被反例否定；Theorem 13 审计补 $k\ge1$；余维 1 线性化）；
