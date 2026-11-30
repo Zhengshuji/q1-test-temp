@@ -1115,5 +1115,17 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
   $\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})+\operatorname{finrank}(S B)=\operatorname{finrank}S(B\cup J)$。
 - `strict_surplus_quotient` —— 主结论 $|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$。
 
-**尚未形式化**：异常点接口（固定代表与逐点代表在 $B$ 上都独立、都张成 $S(B)$ 时，
-$B$ 外代表取商后仍独立）。
+## PinnedExceptional.lean —— 取商后仍独立（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedExceptional.lean`，
+> `namespace PinnedExceptional`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/PINNED_NEXT_STEPS.md) 的异常点接口。
+
+- `linearIndependent_map_mkQ` —— 若 $u$ 张成 $U$、`Sum.elim u s` 线性无关，则
+  $s$ 在 $V/U$ 中的像线性无关（`hs.map (f := U.mkQ)`，用 `linearIndependent_sum` 的
+  $u$-$s$ 张成空间不相交性）。
+
+这是 [PINNED_MAIN_THEOREM](../../workspace/kronecker/PINNED_MAIN_THEOREM.md) §4 异常点补齐的线性步骤。
+一般频率、关联集维数与有理特化仍是纸面。

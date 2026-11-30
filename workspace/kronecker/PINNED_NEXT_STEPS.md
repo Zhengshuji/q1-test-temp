@@ -43,5 +43,8 @@ have hstrict : (B ∪ J).card < Module.finrank K (S (B ∪ J)) := ...
   商维数恒等式 `finrank_map_mkQ_add`，以及主结论 `strict_surplus_quotient`
   （$|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$）。
   `lake build MyProof` exit 0，公理三条。
-- **尚未形式化**：异常点接口——固定代表与逐点代表在 $B$ 上都独立、都张成 $S(B)$ 时，
-  把逐点代表中 $B$ 外的向量取商后仍独立。这是下一轮 Lean 目标。
+- **异常点接口已 Lean 化**（[PinnedExceptional.lean](PinnedExceptional.lean)）：
+  `linearIndependent_map_mkQ`——若 $u$ 张成 $U$ 且 `Sum.elim u s` 线性无关，
+  则 $s$ 在 $V/U$ 中的像线性无关（用 `linearIndependent_sum` 的 $u$-$s$ 不相交性 + `LinearIndependent.map`）。
+  `lake build MyProof` 9132 jobs exit 0，公理三条。
+- 两个 Lean 任务均已完成；一般点、关联集维数与有理特化仍由纸面证明承担。
