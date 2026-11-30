@@ -120,16 +120,29 @@ Storjohann 2000（ETH Diss. No. 13922）Prop. 7.16（任意主理想环、$O(nm\
 **加边子式的定位.** 它不作为全局 $\delta_j$ 计算的主引擎（避免组合爆炸），只保留在单次拟阵交的
 局部秩查询中（[PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) 的"加边"用法）。
 
+### 4.1 与 DP 前缀条件的接口
+
+DP 的三项数据 $g(e),c(e),D(e)$ 都从同一个秩分层读出：
+
+- $g(e)$：$V_e$ 的求值矩阵在 $\mathbb Q(\lambda)$ 上的秩（函数域消元）。
+- $c(e)=\min_{\lambda\in\mathbb P^1}\operatorname{rank}E_e(\lambda)$：有限处 $\delta_r(E_e)$ 无根
+  $\iff$ 每点秩 $\ge r$；无穷远在另一图表检查。故 $c(e)$ 是使 $\delta_r$ 在两张图表都无根的最大 $r$。
+- $D(e)$：令 $g=g(e)$。秩下降除子是全部 $g$ 阶子式的公共零点（含无穷远），故
+  $$D(e)=ge+\deg\delta_g(E_e)+v_\infty,$$
+  其中 $v_\infty$ 是另一图表上 $\delta_g$ 在局部坐标 $0$ 处的赋值；与
+  [PINNED_SPLITTING_DP](PINNED_SPLITTING_DP.md) 的"$D(e)=ge+$秩下降除子总重数"一致。
+
+$\delta_g$ 用 §7 的 Taylor 秩或 §8 的模 $f$ Schur 消元计算，两张图表各一次；三项都在同一多项式位预算内。
+于是 DP 的 $c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$ 不需要独立的计算路径。
+
 ## 5. 仍未闭合的接口
 
 1. **显式常数**：矩形秩亏 Smith 的位长记账已在 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §1–4
    给出渐近界；显式常数与模素数 Smith 的确定性引用仍见 SB §6；
 2. **拟阵交分支的常数与位长记账**：叶子 $\le\deg p$ 的计数见
-   [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"位复杂度与结论范围"，这里缺的是显式常数；
-3. **与前缀条件的接口**：$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D_{\det}(e_j)$ 中的
-   $c,g,D_{\det}$ 都要由同一套秩分层/饱和行列式给出。
+   [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"位复杂度与结论范围"，这里缺的是显式常数。
 
-（$M_S(t)$ 的规模与位长已由 §3.1 关闭。）
+（$M_S(t)$ 的规模与位长由 §3.1 关闭；DP 前缀数据 $g,c,D$ 的统一由 §4.1 关闭。）
 
 ## 6. 与现有文本的关系
 
