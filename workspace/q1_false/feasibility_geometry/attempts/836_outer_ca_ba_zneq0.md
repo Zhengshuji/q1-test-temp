@@ -21,7 +21,8 @@ $\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍�
 剩余区域收缩为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
 
 $r=d'-a=1$ 这一层已**完整解决**：存在 good 纤维点 $\iff B=F_U|_S\ne0$ 且 $q>d'$，
-且 good 参数是纤维参数空间的非空 Zariski 开稠密集。
+且 good 参数是纤维参数空间的非空 Zariski 开稠密集。更强地，**任意 $r$** 下固定 $U$ 的纤维可行性
+都有同一判据：good $\iff(A,B)$ 可控且 $q>d'$（见下文"固定 $U$ 的完整分类"）。
 
 ## 先前工作与核对
 
@@ -157,64 +158,63 @@ $$\operatorname{im}L_\lambda=\operatorname{im}(\lambda I-A)+\operatorname{im}B.$
   $A=0,B$ 满射（可控），但 $\det P=\lambda^2-t\lambda-s$ 必有根 ⇒ bad；
 - 同上但 $H=(e_1;e_2;e_1+e_2)$、$G=(0;0;e_1)$：$q=3>d'$，$\operatorname{rank}P(\lambda)=2$ 对所有 $\lambda$ ⇒ good。
 
-对 $r=1$，下一节证明加上 $q>d'$ 后可控变为**充分**；$r\ge2$ 时是否充分仍开放。
+对**任意** $r$，下一节证明加上 $q>d'$ 后可控变为**充分**（且一般纤维点 good）；
+所以"可控不充分"只发生在 $q=d'$。
 
 验证：[verify_pbh_bound.py](../verify_pbh_bound.py)（例 1 的 $2$ 次行列式、例 2 的五个 $\lambda$、以及一个
 $Z''(T)\not\subseteq T$ 实例上的秩界）。
 
 **剩余区域.** 只有同时满足
 $$a\ge1,\qquad Z''(T)\not\subseteq T,\qquad (A,B)\ \text{可控}$$
-的 $U$ 才可能 good。此时还要解决"纤维提升"：取 $U$ 的行基 $B_0$，写 $H=RB_0$、$HZ''+G=MB_0$，
-$J$ 为 $\pi_U$ 的坐标、$C$ 为 $F_U$ 的坐标，则纤维条件等价于 $MJ=RC$，good 等价于
-$\gcd_I\det(\lambda R-M)_I=1$（[已证-纸面] 的等价改写，见 665/666 的同一判据）。
+的 $U$ 才可能 good。下面的定理进一步说：只要可控且 $q>d'$，纤维点就是**一般 good**，
+不需要再算 $\gcd_I\det(\lambda R-M)_I$。
 
-### $r=1$ 的完整分类（$d'=a+1$）
+### 固定 $U$ 的完整分类（任意 $r$）
 
-此时 $U=S\oplus\langle u_0\rangle$（取 $u_0\notin T$），$W$ 是一维，$A$ 是标量，
-$(A,B)$ 可控 $\iff B=F_U|_S\ne0$。
-
-把 $T=S\oplus T'$、$U+T=S\oplus\langle u_0\rangle\oplus T'$ 分解。每行
-$h_i=s_i+t_i u_0$，$h_iZ''=p_i+q_i u_0+\tau_i$（$p_i\in S,\ q_i\in\mathbb C,\ \tau_i\in T'$），
-纤维点 $G_i=-\tau_i+\sigma_i$（$\sigma_i\in S$ 自由，$D=(p_i+\sigma_i)$ 可任意）。于是
-$$P_i(\lambda)=\ell_i(\lambda)u_0+S_i(\lambda),\qquad
-\ell_i(\lambda)=\lambda t_i-q_i,\quad S_i(\lambda)=\lambda s_i-p_i-\sigma_i.$$
-所有行都在 $U\simeq\mathbb C\oplus S$ 中，因此
-$$\operatorname{rank}P(\lambda)=\dim\operatorname{span}\{(\ell_i(\lambda),S_i(\lambda))\}_i\le a+1.$$
-- $a=1$：$(\ell_i,S_i)\in\mathbb C^2$，bad $\iff\exists\lambda$ 全共线；
-- $a>1$：bad $\iff\exists\lambda$ 张成维数 $\le a$；"全共线"只是充分条件
-  （$a=2$ 的反例：$V=\mathbb C^3,T=S=\operatorname{span}\{e_1,e_2\},U=V$，$e_1Z''=e_0$，
-  四行 $H=(e_0;e_1;e_2;e_0+e_1+e_2)$、$G=(e_1;0;0;e_1)$ 在 $\lambda=0$ 处秩 $2<3$，
-  但行只张成 $\operatorname{span}\{e_0,e_1\}$，不共线）。
-
-**关键恒等式.** 设 $F_U(u_0)=\alpha w$、$F_U(s)=\beta(s)w$。由分解，$\pi(h_iZ'')=q_iw$，而
-$\pi(h_iZ'')=\beta(s_i)+\alpha t_i$，故 $q_i=\beta(s_i)+\alpha t_i$。写 $b$ 为 $\beta$ 的坐标、
-$X_S=(s_{ij})$、$X=(t\mid X_S)$，则
-$$Q=\alpha t+X_Sb,\qquad \ell(\lambda)=(\lambda-\alpha)t-X_Sb.$$
-因为 $\operatorname{row}(H)=U$ 使 $X$ 满列秩，$B\ne0\iff b\ne0$ 推出
-$$\boxed{B\ne0\Longrightarrow \ell(\lambda)\ne0\ \ \forall\lambda\in\mathbb C.}$$
-
-> **定理（$r=1$ 的纤维可行性分类）.** 设 $d'=a+1$，$B=F_U|_S$。则
-> $$\exists\ \text{good 纤维点}\iff B\ne0\ \text{且}\ q>d'.$$
-> 且当条件成立时，good 纤维参数构成纤维参数空间 $\mathbb C^{q\times a}$ 的**非空 Zariski 开稠密集**；
+> **定理.** 设 $a=\dim(U\cap T)<d'$、$q\ge d'$，$L_\lambda=\lambda\pi_U-F_U$。则
+> $$\exists G\in\mathcal F_U:\ \operatorname{rank}P_G(\lambda)=d'\ \ \forall\lambda
+> \iff (A,B)\ \text{可控}\ \Bigl(\iff\operatorname{rank}L_\lambda=r\ \forall\lambda\Bigr)\ \text{且}\ q>d'.$$
+> 条件成立时，good 纤维点构成纤维（仿射空间 $\dim qa$）的**非空 Zariski 开稠密集**；
 > bad 参数闭包的余维至少 $q-d'$。
 
-**证明.** （充分性）设 $B\ne0,q>d'$。固定 $\lambda$，由 $B\ne0$ 知 $\ell(\lambda)\ne0$，
-在 $\mathbb C^q/\langle\ell(\lambda)\rangle$（维数 $q-1$）中看 $\widehat P_D(\lambda)=[\ell(\lambda)\mid\lambda X_S-D]$；
-满秩 $\iff$ $\lambda X_S-D$ 的类秩为 $a$。$D\mapsto\lambda X_S-D$ 在 $\mathbb C^{q\times a}$ 上是满射仿射映射，
-而 $(q-1)\times a$ 矩阵秩 $\le a-1$ 的簇余维 $(q-1-a+1)(a-a+1)=q-a$。
-故坏关联簇 $\mathfrak Z\subset\mathbb A^1\times\mathbb C^{q\times a}$ 满足
-$\dim\mathfrak Z\le qa+1-(q-a)=qa-(q-a-1)<qa$（因 $q>d'=a+1$）。投影不是满射，
-故存在非空 Zariski 开集，其中每个 $D$ 对所有 $\lambda$ 满秩。
+**证明.** （必要性）若存在 $\lambda_0$ 使 $\operatorname{rank}L_{\lambda_0}<r$，由秩界
+$\operatorname{rank}P_G(\lambda_0)\le a+\operatorname{rank}L_{\lambda_0}\le d'-1$，任意 $G$ 都 bad。
+若 $q=d'$：取 $U$ 的坐标后 $P_G(\lambda)=\lambda X-Y_D$ 是方阵（$X$ 满列秩、$q=d'$），
+$\det$ 是次数 $d'$、首项 $\det X\ne0$ 的多项式，必有复根，任意 $G$ 都 bad。
 
-（必要性）$B=0$ 时 $b=0$，$\ell(\alpha)=0$，故 $\operatorname{rank}P(\alpha)\le a<d'$，任意 $D$ 都 bad。
-$q=d'$ 时 $\widehat P_D$ 是方阵，$\det(\lambda X-Y_D)$ 首项 $\det X\ne0$、次数 $d'$，必有复根，任意 $D$ 都 bad。$\square$
+（充分性）设可控且 $q>d'$。固定 $U$ 的分解 $U=S\oplus W_0$，在 $U$ 的坐标下
+$$P_G(\lambda)=\bigl[\,L_\lambda\ \big|\ \lambda X_S-D\,\bigr]\in\mathbb C^{q\times(a+r)},$$
+其中 $X_S\in\mathbb C^{q\times a}$ 是 $H$ 各行的 $S$-坐标，$D\in\mathbb C^{q\times a}$ **自由**（纤维方向 $S^q$，
+$\sigma_i\mapsto p_i+\sigma_i$）。固定 $\lambda$，$\operatorname{rank}L_\lambda=r$。于是
+$$\operatorname{rank}P_G(\lambda)<r+a\iff \operatorname{rank}\bigl((\lambda X_S-D)\bmod\operatorname{col}L_\lambda\bigr)\le a-1.$$
+$D\mapsto(\lambda X_S-D)\bmod\operatorname{col}L_\lambda$ 是满射仿射映射，目标是 $(q-r)\times a$ 矩阵；
+秩 $\le a-1$ 的簇余维 $(q-r-a+1)(a-a+1)=q-d'+1$。故坏关联簇
+$\mathfrak Z\subset\mathbb A^1\times\mathbb C^{q\times a}$ 满足
+$$\dim\mathfrak Z\le qa+1-(q-d'+1)=qa-(q-d')<qa\qquad(q>d').$$
+投影 $\mathfrak Z\to\mathbb C^{q\times a}$ 不是满射，故存在非空 Zariski 开集，其中每个 $D$ 对所有 $\lambda$ 满秩。$\square$
 
-**注意三点不能混**：存在 good 纤维点（已解决）、一般纤维点 good（已解决）、
-某个给定纤维点是否 good（仍需算最大子式 gcd）。
+### 特例 $r=1$：$\ell(\lambda)\ne0$ 与"共线"判据
 
-验证：[verify_r1_classification.py](../verify_r1_classification.py) 在 $a=1$ 的三组数据上核对：
-$B\ne0,q=3$ 找到 good 点；$B=0$ 与 $q=d'=2$ 各 40 组随机纤维点全 bad。
-[verify_r1_pairs.py](../verify_r1_pairs.py) 核对 $\operatorname{rank}P=\operatorname{rank}\{(\ell_i,S_i)\}$（150 组）。
+$r=1$ 时 $L_\lambda:U\to W$ 是一维值域，可控 $\iff L_\lambda\ne0\ \forall\lambda$；把 $L_\lambda$ 写成标量
+$\ell_i(\lambda)=\lambda t_i-q_i$（行）与 $S$-分量 $S_i(\lambda)=\lambda s_i-p_i-\sigma_i$，则
+$$\operatorname{rank}P(\lambda)=\dim\operatorname{span}\{(\ell_i(\lambda),S_i(\lambda))\}_i\le a+1.$$
+- $a=1$：$(\ell_i,S_i)\in\mathbb C^2$，bad $\iff\exists\lambda$ 全共线；
+- $a>1$：bad 只是"张成维数 $\le a$"，全共线仅为充分条件（$a=2$ 的反例：$U=V=\mathbb C^3$、
+  $T=\operatorname{span}\{e_1,e_2\}$、$e_1Z''=e_0$，$H=(e_0;e_1;e_2;e_0+e_1+e_2)$、$G=(e_1;0;0;e_1)$
+  在 $\lambda=0$ 处秩 $2<3$，但行只张成 $\operatorname{span}\{e_0,e_1\}$）。
+
+**恒等式.** 设 $F_U(u_0)=\alpha w$、$F_U(s)=\beta(s)w$。由 $q_i=\beta(s_i)+\alpha t_i$ 得
+$$\ell(\lambda)=(\lambda-\alpha)t-X_Sb,$$
+$b$ 为 $\beta$ 的坐标。$X=(t\mid X_S)$ 满列秩，故 $B\ne0\iff b\ne0$ 推出
+$\ell(\lambda)\ne0\ \forall\lambda$——这正是定理中可控性在 $r=1$ 的显式形式。
+
+验证：[verify_general_classification.py](../verify_general_classification.py) 在一个
+$a=1,d'=3,q=4,r=2$ 的可控实例上得到 19/20 个随机纤维点 good，且 $q=d'=3$ 与 $B=0$ 各 10 组全 bad；
+[verify_r1_classification.py](../verify_r1_classification.py) 在 $a=1$ 上核对 $B\ne0,q=3$ 有 good、
+$B=0$ 与 $q=d'=2$ 全 bad；[verify_r1_pairs.py](../verify_r1_pairs.py) 核对秩等式（150 组）。
+
+> **对 836 早期结论的影响**：审读中的"PBH 可控不充分"由 $q=d'$ 的例子造成；加入 $q>d'$ 后可控变成**充分**。
+> 于是固定 $U$ 的纤维可行性有一个**无需 gcd** 的判据；Paper V 的 gcd 判据仍是等价的另一种写法。
 
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
@@ -247,11 +247,12 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **$r\ge2$**：$r=1$ 已完整分类（$B\ne0$ 且 $q>d'$）。$r\ge2$ 时可控性不再是充分条件
-   （$S$ 方向的秩也要补），目标是把上面的维数计数推广：固定 $\lambda$ 时坏集在 $D$ 空间中的余维是多少？
-   若余维恒 $\ge q-d'$ 且 $q>d'$，则"一般点 good"对 $r\ge2$ 也成立；否则需要找可控但全坏的例子。
-2. **一般 $Z''$ 的分量结构**：$Z''(T)\not\subseteq T$ 时 $q(UZ'')\ne\delta(q(U))$，$\mathcal C_a$ 不再是
-   $\delta$-不变子空间的并；分量是否由某个仿射作用分类仍开放。
+1. **外层：$\mathcal C_a$ 上可控性的可达性**。固定 $U$ 已解决，剩下的是
+   $$\exists U\in\mathcal C_a:\ (A_U,B_U)\ \text{可控}.$$
+   可控性 $\iff$ 全部 $r\times r$ 子式的 $\gcd=1$，是 $U$ 的**开条件**；若 $\mathcal C_a$ 不可约且含一个可控点，
+   则一般点可控 ⇒ THIN-FEAS = YES。所以问题变成：$\mathcal C_a$ 是否含可控点（或整层不可控）。
+2. **一般 $Z''$ 的 $\mathcal C_a$ 分量结构**：$Z''(T)\not\subseteq T$ 时不再是 $\delta$-不变子空间的并；
+   若 $\mathcal C_a$ 可约，需逐支判可控性。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
    $W'=0$ 且 $q(UZ'')=0$，是 $X_0$ 这一支的整支坏。
 
@@ -263,9 +264,9 @@ $$
 不能靠"$\mathcal C_a$ 不可约"来消去枚举；"badness 在分支上是否常数"仍开放（$a=0$ 的尝试失败）。
 
 另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$）与 $Z''(T)\subseteq T$ 的整层坏定理（任意 $q,d'$）；
-两者是同一个 **PBH 商空间判据**的特例。故外层只剩
-**$Z''(T)\not\subseteq T$、$a\ge1$、且 $(A,B)$ 可控**的区域；其中 $r=1$ 已完整分类
-（good $\iff B\ne0$ 且 $q>d'$，且一般点 good）。
+两者是同一个 **PBH 商空间判据**的特例。更强的结论是：**固定 $U$ 的纤维可行性有完整分类**——
+good $\iff(A,B)$ 可控且 $q>d'$，且一般纤维点 good（任意 $r$）。
+于是外层只剩一个问题：**$\mathcal C_a$ 中是否存在 $(A,B)$ 可控的 $U$**（$q>d'$ 是全局条件）。
 
 ## 放弃原因
 
@@ -277,8 +278,9 @@ $$
 - 把"不可约性"这个开放问题在 $T$-不变情形完全解决（答案：否）。
 - 把两个孤立 no-go 统一为 $(A,B)$ 可控性判据：不可控 ⇒ 整层坏；可控只是必要条件，
   剩余区域为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
-- **$r=1$ 的完整纤维分类**：存在 good 纤维点 $\iff B\ne0$ 且 $q>d'$；条件成立时 good 参数是
-  Zariski 开稠密集，bad 参数闭包余维 $\ge q-d'$。
+- **固定 $U$ 的完整纤维分类（任意 $r$）**：good $\iff(A,B)$ 可控且 $q>d'$；条件成立时 good 参数是
+  Zariski 开稠密集，bad 闭包余维 $\ge q-d'$。这把内层从 gcd 判据降为可控性判据。
+- $r=1$ 的显式形式：$\ell(\lambda)=(\lambda-\alpha)t-X_Sb$，$B\ne0\iff\ell\ne0\ \forall\lambda$。
 - 为 THIN-FEAS 提供一个更小的枚举对象（$\delta$ 的不变子空间）。
 
 ## 相关文件
@@ -290,5 +292,6 @@ $$
 - 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
   [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)、
   [verify_pbh_bound.py](../verify_pbh_bound.py)、[verify_r1_pairs.py](../verify_r1_pairs.py)、
-  [verify_r1_classification.py](../verify_r1_classification.py)；
+  [verify_r1_classification.py](../verify_r1_classification.py)、
+  [verify_general_classification.py](../verify_general_classification.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
