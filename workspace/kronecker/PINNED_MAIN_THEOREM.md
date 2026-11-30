@@ -145,7 +145,10 @@ $$
 > **上端与下端已 Lean 化**：[PinnedOrder.lean](PinnedOrder.lean) 的
 > `finrank_le_map_add_ker`（$\dim L\le\dim(L.\mathrm{map}\,\rho)+\dim\ker\rho$，
 > 用 $\rho|_L$ 的秩零度与 $\ker(\rho|_L)=L\cap\ker\rho$）与 `finrank_map_le`
-> （$\dim(L.\mathrm{map}\,\rho)\le\dim L$）。即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；
+> （$\dim(L.\mathrm{map}\,\rho)\le\dim L$），以及 $[C;L]$ 版本的
+> `finrank_add_le_of_disjoint_ker`（$C\le\ker\rho$、$L\le\rho^{-1}(W')$、$L\cap C=0$
+> $\Rightarrow\dim L+\dim C\le\dim W'+\dim\ker\rho$，即 $\kappa$ 换成 $\kappa-p$）。
+> 即 $q\le\dim W+\kappa$、$\dim W\le q$ 与 $[C;L]$ 上界的线性部分；
 > 升降商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。
 
 ## 审读入口

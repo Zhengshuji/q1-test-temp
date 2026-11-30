@@ -64,7 +64,56 @@ theorem finrank_map_le (ρ : V →ₗ[K] W) (L : Submodule K V) :
   rw [hrange] at hrank
   omega
 
+/-- The `[C;L]`-adjusted upper bound: if the row space `L` lies in the preimage
+of `W'` and meets the fixed row space `C ≤ ker ρ` trivially, then
+`dim L + dim C ≤ dim W' + dim ker ρ`. -/
+theorem finrank_add_le_of_disjoint_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
+    (hW' : W' ≤ LinearMap.range ρ) (C L : Submodule K V)
+    (hC : C ≤ LinearMap.ker ρ) (hL : L ≤ W'.comap ρ)
+    (hLC : L ⊓ C = ⊥) :
+    finrank K ↥L + finrank K ↥C ≤ finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) := by
+  let P : Submodule K V := W'.comap ρ
+  have hker_le_P : LinearMap.ker ρ ≤ P := fun x hx => by
+    show ρ x ∈ W'
+    rw [LinearMap.mem_ker.mp hx]
+    exact W'.zero_mem
+  have hCP : C ≤ P := fun x hx => hker_le_P (hC hx)
+  have hLP : L ≤ P := hL
+  have hP : finrank K ↥P = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) := by
+    have hrank := LinearMap.finrank_range_add_finrank_ker (ρ.comp P.subtype)
+    have hrange : LinearMap.range (ρ.comp P.subtype) = W' := by
+      ext x
+      constructor
+      · rintro ⟨p, rfl⟩
+        exact p.2
+      · intro hx
+        rcases hW' hx with ⟨v, rfl⟩
+        exact ⟨⟨v, hx⟩, rfl⟩
+    have hker : LinearMap.ker (ρ.comp P.subtype) = (LinearMap.ker ρ).comap P.subtype := by
+      ext x
+      constructor
+      · intro hx
+        exact hx
+      · intro hx
+        exact hx
+    have hfin : finrank K ↥(LinearMap.ker (ρ.comp P.subtype))
+        = finrank K ↥(LinearMap.ker ρ) := by
+      rw [hker]
+      exact PinnedRankSurplus.finrank_comap_subtype_of_le hker_le_P
+    rw [hrange, hfin] at hrank
+    exact hrank.symm
+  have hsup_le : L ⊔ C ≤ P := sup_le hLP hCP
+  have hfin_sup : finrank K ↥(L ⊔ C) = finrank K ↥L + finrank K ↥C := by
+    have h := Submodule.finrank_sup_add_finrank_inf_eq L C
+    rw [hLC] at h
+    simpa using h
+  calc finrank K ↥L + finrank K ↥C
+      = finrank K ↥(L ⊔ C) := hfin_sup.symm
+    _ ≤ finrank K ↥P := Submodule.finrank_mono hsup_le
+    _ = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) := hP
+
 end PinnedOrder
 
 #print axioms PinnedOrder.finrank_le_map_add_ker
 #print axioms PinnedOrder.finrank_map_le
+#print axioms PinnedOrder.finrank_add_le_of_disjoint_ker

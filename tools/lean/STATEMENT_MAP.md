@@ -1239,5 +1239,8 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 - `finrank_le_map_add_ker` —— $\dim L\le\dim(L.\mathrm{map}\,\rho)+\dim\ker\rho$
   （$\rho|_L$ 的秩零度 + $\ker(\rho|_L)=L\cap\ker\rho$，复用 `PinnedRankSurplus.finrank_comap_subtype_of_le`）。
 - `finrank_map_le` —— $\dim(L.\mathrm{map}\,\rho)\le\dim L$。
+- `finrank_add_le_of_disjoint_ker` —— **$[C;L]$ 版本的 $\kappa-p$ 修正**：若 $C\le\ker\rho$、
+  $L\le\rho^{-1}(W')$、$L\cap C=0$，则
+  $\dim L+\dim C\le\dim W'+\dim\ker\rho$，即 $q\le\dim W+\kappa-p$。
 
 即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；提升商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。
