@@ -798,5 +798,6 @@ num	file	title	direction	subdirection	strategy
 833	833_minimal_extension_criterion.md	（示例性判据，非路线目标）m=2,t=1：需 α,β 行列式非零；充分条件 (v,0),(0,v)∈E	q1_true	multiplication_gate	example
 834	834_non_saturated_counterexample.md	反例：非饱和 + 固定门可行，但任何自由行扩展在 λ=1 掉秩 ⇒ 无可行扩展	q1_true	multiplication_gate	counterexample
 835	835_R4_counterexample.md	反例：区域 4 存在非空非稠密可行集（H23=H33=0），并给出非平凡 sound 线性格；Σ0={1}	q1_true	multiplication_gate	counterexample
+837	837_rank_budget.md	固定行秩预算 max{s0,q-(n-k)}≤r≤ρcomp + 联合关系 E_S（X_S,D_S,η_S）；830/834/835 核对	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
 836	836_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof
