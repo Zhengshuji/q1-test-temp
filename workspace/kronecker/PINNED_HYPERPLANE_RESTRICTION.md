@@ -29,8 +29,11 @@ $\deg_x C\ge B+1>B$，矛盾。$\square$
 > （同文件的 `finSuccEquiv_eval_eq_aeval`：
 > $\mathrm{eval}_a\circ\mathrm{finSuccEquiv}=\mathrm{aeval}(\mathrm{Fin.cases}\,a\,(\lambda j.X_j))$，
 > 用 `MvPolynomial.algHom_ext` 在生成元上验证）。
-> **仍未形式化**：把这三者合成为原始环中的显式代入多项式 `aeval (X_a ↦ c X_b) F`
-> （需要 `aeval_rename` 与 `rename σ.symm` 的一步合成）。
+> **原编号的显式代入已完成 Lean 化**（同文件的 `rename_aeval_comp` 与
+> `exists_slope_subst_ne_zero`）：结论直接写成原始环中的
+> $\mathrm{aeval}\bigl(X_{\sigma^{-1}0}\mapsto Cc\cdot X_{\sigma^{-1}(j.\mathrm{succ})},\ X_i\mapsto X_i\bigr)F\ne0$，
+> 不再停在 `finSuccEquiv` 表达式。
+> **仍未形式化**：多轮限缩的归纳组合（`PinnedShrink`）。
 
 ## 2. 证书与次数界
 

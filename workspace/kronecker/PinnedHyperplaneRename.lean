@@ -53,7 +53,67 @@ theorem finSuccEquiv_eval_eq_aeval {K : Type*} [CommSemiring K] {n : ℕ}
     | succ j => simp [f, g, MvPolynomial.finSuccEquiv_X_succ]
   exact AlgHom.congr_fun h F
 
+/-- `rename` after `aeval` is `aeval` of the renamed family:
+`rename k (aeval g p) = aeval (fun i => rename k (g i)) p`. -/
+theorem rename_aeval_comp {K : Type*} [CommSemiring K] {σ τ υ : Type*}
+    (k : τ → υ) (g : σ → MvPolynomial τ K) (p : MvPolynomial σ K) :
+    MvPolynomial.rename k (MvPolynomial.aeval g p) =
+      MvPolynomial.aeval (fun i => MvPolynomial.rename k (g i)) p := by
+  have h : (MvPolynomial.rename k).comp (MvPolynomial.aeval g) =
+      MvPolynomial.aeval (fun i => MvPolynomial.rename k (g i)) := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    simp
+  exact AlgHom.congr_fun h p
+
+/-- **Original-coordinate form.**  For a variable permutation `σ`, a nonzero
+`F` with `degreeOf (σ.symm 0) F ≤ B` admits `c` such that the explicit
+substitution `X_i ↦ C c * X_{σ.symm (j.succ)}` at `i = σ.symm 0` and
+`X_i ↦ X_i` elsewhere keeps `F` nonzero. -/
+theorem exists_slope_subst_ne_zero
+    {K : Type*} [Field K] [CharZero K] {n B : ℕ}
+    (σ : Equiv.Perm (Fin (n + 1))) (j : Fin n)
+    (F : MvPolynomial (Fin (n + 1)) K) (hF : F ≠ 0)
+    (hdeg : MvPolynomial.degreeOf (σ.symm 0) F ≤ B) :
+    ∃ c : Fin (B + 1),
+      MvPolynomial.aeval
+        (fun i : Fin (n + 1) =>
+          MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j'))
+            (Fin.cases (MvPolynomial.C (c.val : K) * MvPolynomial.X j)
+              (fun j' => MvPolynomial.X j') (σ i))) F ≠ 0 := by
+  obtain ⟨c, hc⟩ := exists_slope_restriction_ne_zero_rename σ j F hF hdeg
+  refine ⟨c, ?_⟩
+  set φ : Fin (n + 1) → MvPolynomial (Fin n) K :=
+    fun i => Fin.cases (MvPolynomial.C (c.val : K) * MvPolynomial.X j)
+      (fun j' => MvPolynomial.X j') i with hφdef
+  have hφ : MvPolynomial.aeval φ (MvPolynomial.rename σ F) ≠ 0 := by
+    rw [finSuccEquiv_eval_eq_aeval] at hc
+    exact hc
+  have hk : Function.Injective (fun j' : Fin n => σ.symm (Fin.succ j')) := by
+    intro a b hab
+    exact Fin.succ_injective _ (σ.symm.injective hab)
+  have hren : MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j'))
+      (MvPolynomial.aeval φ (MvPolynomial.rename σ F)) ≠ 0 := by
+    intro h0
+    apply hφ
+    have h1 : MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j'))
+        (MvPolynomial.aeval φ (MvPolynomial.rename σ F))
+        = MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j')) 0 := by
+      simpa using h0
+    exact (MvPolynomial.rename_injective _ hk) h1
+  have heq : MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j'))
+      (MvPolynomial.aeval φ (MvPolynomial.rename σ F))
+      = MvPolynomial.aeval
+          (fun i => MvPolynomial.rename (fun j' : Fin n => σ.symm (Fin.succ j')) (φ (σ i))) F := by
+    rw [rename_aeval_comp]
+    rw [MvPolynomial.aeval_rename]
+    rfl
+  rw [heq] at hren
+  exact hren
+
 end PinnedHyperplaneRename
 
 #print axioms PinnedHyperplaneRename.exists_slope_restriction_ne_zero_rename
 #print axioms PinnedHyperplaneRename.finSuccEquiv_eval_eq_aeval
+#print axioms PinnedHyperplaneRename.rename_aeval_comp
+#print axioms PinnedHyperplaneRename.exists_slope_subst_ne_zero

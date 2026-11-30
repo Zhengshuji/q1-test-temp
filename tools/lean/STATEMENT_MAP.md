@@ -1145,9 +1145,15 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 - `finSuccEquiv_eval_eq_aeval` —— $\mathrm{eval}_a\circ\mathrm{finSuccEquiv}
   =\mathrm{aeval}\bigl(\mathrm{Fin.cases}\,a\,(\lambda j.\,X_j)\bigr)$，
   用 `MvPolynomial.algHom_ext` 在生成元上验证（`Fin.cases` 归纳）。
+- `rename_aeval_comp` —— $\mathrm{rename}\,k\circ\mathrm{aeval}\,g
+  =\mathrm{aeval}\,(\mathrm{rename}\,k\circ g)$（`rename` 是 `AlgHom`）。
+- `exists_slope_subst_ne_zero` —— **原编号显式代入**：对任意变量置换 $\sigma$，
+  $F\ne0$、`degreeOf (σ.symm 0) F ≤ B` ⟹ 存在 $c$ 使
+  $\mathrm{aeval}\bigl(i\mapsto\mathrm{rename}\,k\,(\mathrm{Fin.cases}\,(Cc\cdot X_j)\,(X_{j'}))(\sigma i)\bigr)F\ne0$，
+  其中 $k:j'\mapsto\sigma^{-1}(j'.\mathrm{succ})$；即 $X_{\sigma^{-1}0}\mapsto Cc\cdot X_{\sigma^{-1}(j.\mathrm{succ})}$、
+  其余 $X_i\mapsto X_i$。
 
-**仍未形式化**：把两条合成为原始环中的显式代入多项式 `aeval (X_a ↦ c X_b) F`
-（需要 `aeval_rename` 与 `rename σ.symm` 的一步合成）。
+**仍未形式化**：多轮限缩的归纳组合（§6 的 `PinnedShrink`）。
 
 ## FeasibilityReachability.lean —— good ⇒ $E\subseteq R_T^\infty$（2026-12-01）
 
