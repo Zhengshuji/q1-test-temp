@@ -1193,3 +1193,16 @@ $R_T^\infty$ 的构造与三层分解仍是纸面。
 - `postcomp` / `ker_postcomp_equiv` —— $ψ\mapsto C\circ ψ$ 的核与 $H→_{ₗ}\ker C$ 线性等价。
 - `finrank_ker_postcomp` —— `finrank ker(postcomp) = finrank H * finrank (ker C)`
   （即 845 修正后的 $\dim H\cdot\dim\ker\bar C$，错误公式 $\dim\ker\bar C$ 的 Lean 反例）。
+
+## RelativeChart.lean —— 相容性的商形式（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/RelativeChart.lean`，`namespace RelativeChart`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 两条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[845](../../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
+> 的 $R_T$-relative 命题（"$A_Q(E)\subseteq R_T+E\iff\rho(A_QE)\subseteq H$"这一步）。
+
+- `mem_sup_iff_mkQ_mem_map` —— $x\in R\sqcup E\iff\rho_R(x)\in E.\mathrm{map}\,\rho_R$。
+- `map_le_sup_iff` —— $T(E)\subseteq R+E\iff\forall e\in E,\ \rho_R(T e)\in E.\mathrm{map}\,\rho_R$。
+
+$R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。

@@ -286,6 +286,11 @@ $$\rho(A_Qe)=C_R(k)+D_R(h)+C_R(\psi(h)).$$
 $A_Qe\in R_T+E\iff\rho(A_Qe)\in H$。对 $h=0$ 的所有 $k\in K$ 要求 $C_R(K)\subseteq H$；
 在此前提下上式 $\in H$ 等价于 $\bar C_{R,H}(\psi(h))=-\bar D_{R,H}(h)$。$\square$
 
+> **商形式已 Lean 化**：[RelativeChart.lean](../RelativeChart.lean) 的 `map_le_sup_iff`
+> 证明 $T(E)\subseteq R+E\iff\forall e\in E,\ \rho_R(Te)\in E.\mathrm{map}\,\rho_R$，
+> 即上面"$A_Qe\in R_T+E\iff\rho(A_Qe)\in H$"这一步；
+> 图分解与 $\psi$ 方程仍是纸面。
+
 > **截面变换（待证引理）**：换一个截面 $\sigma_R'$，$D_R$ 与 $\psi_R$ 会相应改变，但"$C_R(K)\subseteq H$
 > 与提升方程可解"这组条件不变。这保证参数化不依赖坐标选择；证明应是把 $\sigma_R'-\sigma_R$ 的
 > $R_T$ 分量吸收进 $\psi_R$。目前按纸面推导使用，尚未写成引理。
