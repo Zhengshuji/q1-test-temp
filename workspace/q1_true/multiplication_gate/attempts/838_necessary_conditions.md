@@ -70,10 +70,32 @@ $$\ell(\lambda N-AN)=((\lambda-1)\ell_1-\ell_5,\ -\ell_5,\ 0).$$
 
 **结论**：定理 1/2 用 $B$ 表述，不受此 caveat 影响；837 的 (IC) 应以 $B$ 为基准重述，或在 $K_S$ 条件成立时使用。
 
+## Lean（代数核心，[Lean]）
+
+源文件：[lean/EigenCore.lean](../lean/EigenCore.lean)。在 WSL 树中单文件编译：
+
+```
+cd ~/WorkSpace/lean4/MyProof && export PATH="$HOME/.elan/bin:$PATH"
+lake env lean MyProof/Q1EigenCore.lean    # exit 0
+```
+
+声明（`#print axioms` 均为 `[propext, Classical.choice, Quot.sound]`，无 `sorryAx`）：
+
+- `Q1Eigen.exists_eigenvector`：$\exists l\ v,\ v\ne0\wedge T v=l\bullet v$；
+- `Q1Eigen.exists_singular_pencil`：$\exists l\ v,\ v\ne0\wedge(l\bullet1-T)v=0$；
+- `Q1Eigen.exists_not_injective_pencil`：$\exists l,\ \neg\operatorname{Injective}(l\bullet1-T)$。
+
+**覆盖范围**：只证 838 依赖的代数核心（复域特征值存在 ⇒ 某 $\lambda$ 使 $\lambda I-T$ 奇异）；
+**未**形式化 $m\ge t+1$ 的行空间/矩阵部分，也**未**形式化 $\eta_B$ 的商空间构造。
+
+**构建范围**：单文件编译，未加入 `MyProof.lean` 聚合，故不是 `lake build MyProof` 覆盖；
+若后续要在聚合中引用，需登记 `STATEMENT_MAP` 并整图构建。
+
 ## 等级与状态
 
 - 定理 1、2 与 835 的 $K_S$ 计算：**[已证-纸面]**；
-- 未 Lean；未用采样。
+- 代数核心：**[Lean]**（上述三个声明）；
+- 未用采样。
 
 ## 相关文件
 
