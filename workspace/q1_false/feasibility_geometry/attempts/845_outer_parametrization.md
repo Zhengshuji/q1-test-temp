@@ -214,6 +214,32 @@ $A_Q(E)\subseteq N+E$ 且商条件成立，但 $e_2\notin R_T+E$。
 **意义**：$R_T^\infty$ 不是 $R_T$ 的替代品，而是一个**精确的三层坐标**：内部 $K$、商空间 $H$、线性提升 $\psi$。
 真正的非线性只剩 $K$、$H$ 两个 Grassmannian 参数；固定它们后是线性方程。
 
+## 饱和层的完整结构（2026-11-30 审读，已核对）
+
+设 $N=R_T^\infty$、$n=\dim N$、$r=\dim R_T$、$m=\dim\bar V$、$c$ 为交维数下界。
+
+**关键观察**：饱和条件 $R_T+K=N$ 使
+$$A_Q(K)\subseteq A_Q(N)\subseteq N=R_T+K,$$
+故 (I) 自动成立；于是 (III) 也自动，相容性**精确等价于** (II) $\widehat A(H)\subseteq H$。
+
+**维数.** 令 $d=\dim(K\cap R_T)$、$k=\dim K$、$h=\dim H$。由 $R_T+K=N$ 得 $k=n-r+d$、$h=b-k=b-n+r-d$。
+允许的 $d$ 是
+$$d\in\bigl[\max(c,\ b+r-m,\ 0),\ \min(r,\ b-n+r)\bigr],$$
+于是
+$$\boxed{\mathcal E_{\mathrm{sat}}\ne\varnothing\iff b\ge n-r+c.}$$
+（与 $A_Q$ 的 Jordan 型、特征值完全无关——只用到"复域上每个维数都有不变子空间"。）
+
+**参数化.** 取 $N=R_T\oplus L$（$\dim L=n-r$）。$K$ 写成
+$$K=F+\operatorname{graph}\theta,\qquad F\in\mathrm{Gr}(d,R_T),\ \theta:L\to R_T/F,$$
+是 $\mathrm{Gr}(d,R_T)$ 上的向量丛（秩 $(n-r)(r-d)$，$\dim\mathcal K_d=k(r-d)$）。
+$H\in\operatorname{Inv}_h(\widehat A)$，$\psi\in\operatorname{Hom}(H,N/K)$ 自由（维数 $h(r-d)$）。
+故对 $\operatorname{Inv}_h(\widehat A)$ 的分支 $C$，
+$$\boxed{\dim\mathcal E_{\mathrm{sat},d}(C)=b(r-d)+\dim C.}$$
+
+**边界**：$b<n-r+c$ 时饱和层为空，所有可行 $E$ 都只能落在非饱和层——那里才需要 (I)+(III)。
+
+> **注意区分**：这一节算的是**相容性**（$E$-locus）的结构；good/bad 还要叠加固定 $U$ 的可控性判据（836），两者不能混为一谈。
+
 ## 秩分层（下一步的载体）
 
 由命题 4，$\mathcal E_a$ 上的自然分层参数是
@@ -231,6 +257,10 @@ $$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\di
 
 **若 $A_Q(R_T)\subseteq R_T$**：由上面的定理，$b>\tau$ 时不必分层——整层直接 NO；
 $b\le\tau$ 时只需看 $E\subseteq R_T$ 的 $A_Q$-不变子空间与可控性，秩分层退化为有限维线性代数。
+
+**若 $N\ne R_T$**：饱和层已完全解决（$b\ge n-r+c$ 时非空，结构见上）；
+$b<n-r+c$ 时饱和层为空，全部可行 $E$ 都落在非饱和层——那里才需要 (I)+(III) 与 Sylvester 方程，
+是外层真正剩下的部分。
 
 ## 验证
 
@@ -265,6 +295,10 @@ $S$ 与 $\phi$ 只是可计算维数的纤维。
 $$U\ \text{可控}\ \Longrightarrow\ E\subseteq R_T;$$
 因此 $b>\tau$ 时整层坏，$b\le\tau$ 时只剩 $A_Q$-不变的 $E\subseteq R_T$ 与一个固定的可控性判据。
 
+**饱和层（$N=R_T^\infty$）**：$b\ge n-r+c$ 时非空，结构为
+$\mathcal K_d\times\operatorname{Inv}_h(\widehat A)$ 上的向量丛，维数 $b(r-d)+\dim C$；
+相容性在那里精确退化为 $\widehat A(H)\subseteq H$。$b<n-r+c$ 时饱和层为空，剩下非饱和层。
+
 ## 放弃原因
 
 不适用（正面结构定理，第一步）。
@@ -274,11 +308,11 @@ $$U\ \text{可控}\ \Longrightarrow\ E\subseteq R_T;$$
 - 把外层从"Grassmannian 非线性约束"降为"一个 Grassmannian 的构造集 $\mathcal E_a$ + 可计算纤维"；
 - 统一解释了 818（$Z''=0$ 不可约）与 836（$T$-不变时的 $\binom{k-t}{b}$ 分支）；
 - 商不变约化下给出参数无关的强制约束 $E\subseteq R_T$（以及 $b>\tau$ 的整层 no-go）；
-- 给出后续秩分层与参数化研究的明确对象 $\mathcal E_a$。
+- 饱和层给出完整的存在性判据、参数化与维数公式；剩余只余非饱和层的 (I)+(III)。
 
 ## 相关文件
 
 - [836](836_outer_ca_ba_zneq0.md)（分量与 no-go）、[818](818_Z0_irreducible.md)（$Z''=0$）、[805](805_thin_generic_point_gap.md)（分支一般点）；
 - [verify_parametrization.py](../verify_parametrization.py)、[verify_E_locus.py](../verify_E_locus.py)、
-  [verify_quotient_regime.py](../verify_quotient_regime.py)；
+  [verify_quotient_regime.py](../verify_quotient_regime.py)、[verify_rinf_counterexample.py](../verify_rinf_counterexample.py)；
 - [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
