@@ -218,21 +218,30 @@ $A_Q(E)\subseteq N+E$ 且商条件成立，但 $e_2\notin R_T+E$。
 
 记 $N=R_T^\infty$、$n=\dim N$。对 $U=(S,E,\phi)$，836 的可控性对是
 $$\Gamma=A_U:E\to E,\qquad B=A_T|_S:S\to E,\qquad B(S)=A_T(S)\subseteq R_T\subseteq N,$$
-并且
-$$\Gamma(N)\subseteq A_Q(N)+A_T(T)\subseteq N+R_T=N.$$
+注意 $\Gamma$ 只在 $E$ 上有定义，所以不能直接写 $\Gamma(N)$；正确的陈述是
+$$\Gamma(e)-A_Q(e)=A_T(\tilde\phi(e))\in R_T,\qquad \Gamma(E\cap N)\subseteq E\cap N$$
+（$e\in E\cap N$ 时 $A_Q(e)\in N$、$A_T(\cdot)\in R_T\subseteq N$，且 $\Gamma(e)\in E$）。
 
 > **定理.** 若 $U$ 的纤维可行（即 $(\Gamma,B)$ 可控且 $q>d'$），则
 > $$E=\pi(U)\subseteq N.$$
 > 故若 $b=d'-a>\dim N$，整个薄层坏（THIN-FEAS = NO）。
 
 **证明.** 可达子空间
-$$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq N$$
-（$B(S)\subseteq N$、$\Gamma(N)\subseteq N$ 归纳）。可控性要求 $\mathcal R=E$，故 $E\subseteq N$。$\square$
+$$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
+（$B(S)\subseteq E\cap N$、$\Gamma(E\cap N)\subseteq E\cap N$ 归纳）。可控性要求 $\mathcal R=E$，故 $E\subseteq N$。$\square$
 
 **推论.**
 - $b>n$ ⇒ 整层 NO（参数无关）；
-- 统一了旧 no-go：$T$-不变时 $N=0$；$A_Q(R_T)\subseteq R_T$ 时 $N=R_T$，回到"$b>\tau$ ⇒ NO"；
-- 外层因此只剩 **$E\subseteq N$**（维数 $n$）的子问题：相容性 $A_Q(E)\subseteq R_T+E$ + Kalman 可控。
+- $b=n$ ⇒ $E=N$：$E$ 方向的 Grassmannian 搜索消失；
+- $b<n$ ⇒ $E\in\mathrm{Gr}(b,N)$，且须"受控不变"：$A_Q(E)\subseteq E+R_T$；
+- 统一了旧 no-go：$T$-不变时 $N=0$；$A_Q(R_T)\subseteq R_T$ 时 $N=R_T$，回到"$b>\tau$ ⇒ NO"。
+
+**$b=n$ 的正向判据.** 若 $b=n$、$n-r\ge c$（相容自动，见饱和层），且存在 $S\subseteq T$ 使 $A_T(S)=R_T$，
+则 $E=N$ 的候选在 $q>d'$ 时 good：$(\Gamma|_N,A_T|_S)$ 的可达子空间正是 $N=\sum_jA_Q^jR_T$，而反馈不改变可控性。
+
+**但要保留的边界**：$E\subseteq N$ 只是把 $E$ 的搜索降维；$S$、$\phi$、相容方程与 Kalman 秩仍然是独立条件。
+所以外层仍是一个"受约束的 Grassmannian 问题"（底 $(S,E)$ + 仿射 $\phi$ 纤维 + 开条件 Kalman 满秩），
+不是纯粹的线性系统。$N=\bar V$ 时更是没有任何维数下降，只剩受控不变性与提升方程。
 
 **例**（[verify_E_in_N.py](../verify_E_in_N.py)）：$\bar V=\mathbb C^3$、$R_T=\mathbb Cf_1$、$A_Qf_1=f_2$，
 $N=\operatorname{span}\{f_1,f_2\}$（$n=2$）；$b=3$ 时 Kalman 秩 $2<3$，与定理一致。
