@@ -373,6 +373,12 @@ $E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏�
 [verify_rel_RT.py](../verify_rel_RT.py)：$N=\mathbb C^3,R_T=\mathbb Ce_1,A_Q=J_3,b=2$ 的 288 个随机 $E$ 上，
 "$A_Q(E)\subseteq R_T+E$"与"$C_R(K)\subseteq H$ + 提升方程"完全一致（[初步验证]）。
 
+[verify_linear_lift_dim.py](../verify_linear_lift_dim.py)：对 $(h,r,q)\in\{1..4\}^3$ 的 1607 个整数实例精确核对
+$\psi$ 方程的可解性与维数：可解 $\iff\operatorname{im}D\subseteq\operatorname{im}C$，可解时
+$\dim=\dim H\cdot\dim\ker C$（**不是** $\dim\ker C$；453 个可解实例上两式不同，负对照可被篡改打挂）。
+覆盖 $C=0$、$C=I$、单射 $C$、秩一 $C$ 等边界；sympy 与独立 `Fraction` RREF 双引擎交叉。
+1607 例全部通过（[精确验证] 单实例 / [初步验证] 整族抽样，**非证明**；证明仍是上面的纸面论证）。
+
 ## 最终结论
 
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
