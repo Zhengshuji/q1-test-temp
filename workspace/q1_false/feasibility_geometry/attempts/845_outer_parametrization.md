@@ -1,4 +1,4 @@
-# 845 外层参数化：$\mathcal C_a$ 是 Grassmannian 上的仿射丛
+# 845 外层参数化：Grassmann 分层与仿射提升
 
 ## 目标
 
@@ -18,7 +18,8 @@ $U\le V$，$d'=\dim U$，$S=U\cap T$（$\dim a$），$E=\pi(U)$（$\dim b=d'-a$�
 对固定 $(S,E)$，
 $$\{U:\ \dim U=d',\ U\cap T=S,\ \pi(U)=E\}\ \longleftrightarrow\ \operatorname{Hom}(E,T/S).$$
 $U$ 由 $\phi\in\operatorname{Hom}(E,T/S)$ 给出：
-$$U=S\oplus\{\sigma(e)+t_e:\ e\in E,\ t_e\in T\ \text{是}\ \phi(e)\ \text{的任一提升}\}.$$
+$$U=\{\sigma(e)+t:\ e\in E,\ t\in T,\ t+S=\phi(e)\}.$$
+若先固定一个线性提升 $\tilde\phi:E\to T$，等价地写成 $U=S\oplus\{\sigma(e)+\tilde\phi(e):e\in E\}$。
 
 **证明.** 给定 $U$，对 $e\in E$ 取 $u_e\in U$ 使 $\pi(u_e)=e$，写 $u_e=\sigma(e)+t_e$；
 换一个 $u_e'$ 只差 $U\cap T=S$，故 $t_e\bmod S$ 与选择无关，定义为 $\phi(e)$。
@@ -58,7 +59,7 @@ $$\mathcal B_a=\{(S,E):\ S\in\mathrm{Gr}(a,T),\ E\in\mathrm{Gr}(b,\bar V),\ A_T(
 
 > **注意（2026-12-01 审阅）**：$\rho$ 随 $(S,E)$ 改变，上面两条只在 $\rho$ 常值的局部闭层上成立；
 > 不能仅凭每个纤维是仿射空间就断言整体是固定秩仿射丛，也不能不假设 $\rho$ 分层就断言分支一一对应。
-> 一般情形须按 $\rho$ 分层，在每层先证明核空间构成向量丛，再谈分支。
+> 在每个 $\rho$ 常值层，$\bar A_T$ 的核是向量丛。局部选择一个可逆的 $\rho$ 阶子矩阵即可给出核基，同时用它对 $-\bar A_Q$ 构造局部线性提升。可解性是对向量丛余核取零，因而在该层上相对闭。解空间局部是 $\operatorname{Hom}(E,\ker\bar A_T)$ 的仿射平移。这就给出该层的仿射丛和分支结论。
 
 **两个特例.**
 
@@ -76,13 +77,13 @@ $$T_E:=T\cap A_T^{-1}(E),\qquad \dim T_E=t-\tau+\dim(R_T\cap E).$$
 对 $E\in\mathrm{Gr}(b,\bar V)$，$\pi^{-1}$ 下的纤维非空 $\iff$
 $$\dim T_E\ge a\quad\text{且}\quad A_Q(E)\subseteq R_T+E.$$
 非空时
-$$\{U:\pi(U)=E\}\ \cong\ \mathrm{Gr}(a,T_E)\times(\text{仿射空间}),\qquad
+$$\{U:\pi(U)=E\}\ \longrightarrow\ \mathrm{Gr}(a,T_E),\qquad
 \dim=\ a(\dim T_E-a)+b\,(t-a-\rho(E)),$$
 其中 $\rho(E)=\operatorname{rank}\bar A_T=\dim(R_T+E)-b=\tau-\dim(R_T\cap E)$ **只依赖 $E$**。
 
 **证明.** $\bar A_T:T/S\to\bar V/E$ 的像为 $(A_T(T)+E)/E$，与 $S$ 无关，故 $\rho$ 只依赖 $E$。
 $S\subseteq T_E$ 且 $\dim S=a$；$S$ 的选取是 $\mathrm{Gr}(a,T_E)$。给定 $S$，$\phi$ 的解空间维数 $b(t-a-\rho)$（命题 3）。
-可解性条件 $A_Q(E)\subseteq\operatorname{im}\bar A_T=(R_T+E)/E$ 也与 $S$ 无关。$\square$
+可解性条件 $A_Q(E)\subseteq R_T+E$ 也与 $S$ 无关。固定 $E$ 时，可选一个对 $T\to\bar V/E$ 的方程的线性解 $f:E\to T$。把 $f$ 模每个 $S$ 给出全局原点，余下的方向组成向量丛 $\operatorname{Hom}(E,T_E/\mathscr S)$，其中 $\mathscr S$ 为 Grassmannian 上的重言子丛。由此得局部仿射平凡化、不可约性和所列维数。一般会出现非平凡向量丛，例如 $A_T=A_Q=0$、$t=2$、$a=b=1$ 时该丛为 $\mathcal O(1)$ 的总空间，零截面的法丛为 $\mathcal O(1)$。$\square$
 
 **推论.** $\mathcal C_a$ 是 $E$-簇
 $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\ \dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\subseteq R_T+E\}$$
@@ -166,24 +167,15 @@ $A_E=\rho A_Q\tau:Q_E\to Q_E$、$B_E=\rho A_Q|_F$。此时 $B_E=0$。
 **证明.** $Q_E\ne0$ 时 $A_E=\bar A|_{Q_E}$ 在复域上有左特征向量，给出 $A_E$-不变超平面 $Q'$；
 由引理提升为相容 $H$，故 $U$ 不可控。$\square$
 
-**当 $E\subseteq R_T$ 时**：$E=F$、$Q_E=0$。相容性自动（$A_T(S)\subseteq E$ 且 $A_Q(E)\subseteq R_T+E=R_T$）；
-可控性由固定 $S$ 的 PBH 对 $(\Gamma|_E,\ A_T|_S)$ 决定（等价地 Kalman 秩 $=b$）。
+**当 $E\subseteq R_T$ 时**，给定 $A_T(S)\subseteq E$，至少存在一个满足 (A) 的 $\phi$。对已经给定的 $\phi$ 仍须检查 (A)。相容时可控性由 $(\Gamma,A_T|_S)$ 决定，其中 $\Gamma(e)=A_Q(e)+A_T(\tilde\phi(e))\in E$。换同一个 $\phi$ 的线性提升只改变一个像在 $A_T(S)$ 内的反馈项，故判据独立于该选择。
 **例**（[verify_quotient_regime.py](../verify_quotient_regime.py)）：$k=4,T=\langle e_1,e_2\rangle$、$A_T(e_1)=e_3$、
 $A_Q(e_3)=e_3,A_Q(e_4)=2e_4$，$S=\mathbb Ce_1$。
 $E=\mathbb Ce_3\subseteq R_T$ 时 Kalman 秩 $1=b$（可控，good）；
 $E=\bar V$（$\not\subseteq R_T$）时 Kalman 秩 $1<2$（不可控，bad）。
 
-> **推论（商不变情形的完整判据）.** 若 $A_Q(R_T)\subseteq R_T$，则
-> $$U\ \text{good}\iff E\subseteq R_T,\ E\ \text{是}\ A_Q\text{-不变},\ \operatorname{rank}\mathcal K(A_Q|_E,A_T|_S)=b,\ q>d'.$$
-> 即：$E$ 取遍 $R_T$ 中 $A_Q$-不变的 $b$ 维子空间，逐个检查 Kalman 可控性。
+**反例与修正（2026-12-01）。** 取 $T=\langle t_1,t_2\rangle$、$\bar V=R_T=\langle e_1,e_2\rangle$，令 $A_Tt_i=e_i$、$A_Qe_1=e_2$、$A_Qe_2=0$。取实际算子 $Z''$ 的像全部落在所选补空间，满足这些分块。令 $S=\langle t_1\rangle$、$E=\langle e_1\rangle$、$\tilde\phi(e_1)=-t_2$。于是 $u=e_1-t_2$，$U=\langle t_1,u\rangle$。有 $\Gamma(e_1)=0$、$A_T(S)=E$，故可控，而 $A_Q(E)\nsubseteq E$。在 836 的可动行模型下还可以直接取 $H=(t_1;u;0)$、$H_A=(u;0;t_1)$。逐行的差 $H_{A,i}-Z''(H_i)$ 为 $(-t_2;0;t_1)\in T^3$。两行 $\lambda t_1-u,-t_1$ 对每个 $\lambda$ 都独立，所以这个纤维确实 good。[精确回归](../verify_kronecker_check.py)
 
-**证明.** 由上面的定理，$U$ 可控的必要条件是 $E\subseteq R_T$；此时 $Q_E=0$，相容性自动，
-并且 $\Gamma|_E=A_Q|_E$（差一个落在 $E$ 内的反馈项，不影响可控性）。再由 836 的分类
-"good $\iff$ 可控且 $q>d'$" 即得。$\square$
-
-**意义**：在 $A_Q(R_T)\subseteq R_T$ 的约化下，外层只剩
-$$E\subseteq R_T,\ A_Q\text{-不变},\ \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{可控},$$
-即一个**有限维不变子空间 + 可控性**问题；$b>\tau$ 时整层直接 NO。
+商不变情形的可靠结论是 $b>\tau$ 时整层 NO，$b\le\tau$ 时在 $E\subseteq R_T$ 中使用 (A) 和 $(\Gamma,A_T|_S)$ 的 Kalman 条件。一般的提升改动即使像落在 $E$ 内，也可能越过 $A_T(S)$，因此反馈不变性只用于更换同一 $\phi$ 的提升。
 
 ## $R_T^\infty$ 三层分解（2026-11-30 审读，已核对）
 
@@ -295,23 +287,22 @@ $A_Qe\in R_T+E\iff\rho(A_Qe)\in H$。对 $h=0$ 的所有 $k\in K$ 要求 $C_R(K)
 > 1. 对 $e\in E$，令 $h=\rho(e)\in H$；取 $e_h\in E$ 使 $\rho(e_h)=h$（$H=\rho(E)$ 的定义）。则
 >    $r_h:=e_h-\sigma(h)\in\ker\rho=R_T$，且 $e-e_h\in E\cap R_T=K$。于是
 >    $e=(e-e_h)+\sigma(h)+r_h$，即 $E=K+\{\sigma(h)+\tilde\psi(h)\}$；
+>    （第 1 步逐点形式已 Lean 化：[RelativeChart](../RelativeChart.lean) 的 `decompose`；
+>    核等式为 `ker_restrict_mkQ`。）
 > 2. 换一个提升 $e_h'$ 只差 $K$，故 $\tilde\psi(h)\bmod K$ 与提升无关，$\psi:H\to R_T/K$ 良定义
 >    （但依赖 $\sigma$，这正是"截面变换引理"要处理的对象）；
 > 3. 取 $e=k+\sigma(h)+\tilde\psi(h)$，则 $\rho(A_Qe)=C_R(k)+D_R(h)+C_R(\tilde\psi(h))$；
 >    这里 $C_R(\tilde\psi(h))$ 需要 $\tilde\psi$ 的代表，换代表差一个 $K$ 元素，
 >    仅当 $C_R(K)\subseteq H$ 时它在 $Q/H$ 中良定义——这与命题的第一条条件正好一致。
-> 因此命题的陈述与证明在纸面上是闭合的；Lean 目前只覆盖第 0 步（商形式）。
+> 因此命题的陈述与证明在纸面上是闭合的；Lean 覆盖第 0 步（商形式）与第 1 步的逐点分解。
 
-> **截面变换（待证引理）**：换一个截面 $\sigma_R'$，$D_R$ 与 $\psi_R$ 会相应改变，但"$C_R(K)\subseteq H$
-> 与提升方程可解"这组条件不变。这保证参数化不依赖坐标选择；证明应是把 $\sigma_R'-\sigma_R$ 的
-> $R_T$ 分量吸收进 $\psi_R$。目前按纸面推导使用，尚未写成引理。
+**截面变换。** 令 $\sigma'=\sigma+\iota\eta$，其中 $\eta:Q\to R_T$，$\iota$ 是包含。相同的 $E$ 对应 $\psi'=\psi-(\eta|_H\bmod K)$，而 $D_R'=D_R+C_R\eta$。因此 $\bar C_{R,H}\psi'+\bar D'_{R,H}=\bar C_{R,H}\psi+\bar D_{R,H}$。条件与截面选择无关。
 
 **推论.** 固定 $K,H$ 后，$\psi$ 的方程是线性的：可解性为 $\bar D_{R,H}(H)\subseteq\operatorname{im}\bar C_{R,H}$，
 解空间是 $\operatorname{Hom}(H,\ker\bar C_{R,H})$ 的仿射平移，维数
 $$\boxed{\ \dim H\cdot\dim\ker\bar C_{R,H}\ }$$
 （不是 $\dim\ker\bar C_{R,H}$——$\psi$ 取遍 $\operatorname{Hom}(H,R_T/K)$，每个自由方向都要乘 $\dim H$）。
-这与 845 前面失败的 Kronecker 约化不同——那里用的是 $\bar V/R_T$，
-把 $N/R_T$ 外的信息也丢了；这里限制在 $N$ 内，公式精确。
+与前面的必要条件相比，精确性来自保留 $\psi$ 及其提升方程。限制到 $N$ 可以缩小参数空间，但即便 $N=\bar V$，保留 $\psi$ 的方程也仍是精确的。
 
 > **Lean 验证**：[LinearLift.lean](../LinearLift.lean) 的 `exists_psi_iff`（可解性 $\iff$ 像包含）、
 > `ker_postcomp_equiv`（核 $\cong\operatorname{Hom}(H,\ker C)$）与
@@ -333,8 +324,8 @@ $$A_Q(K)\subseteq A_Q(N)\subseteq N=R_T+K,$$
 允许的 $d$ 是
 $$d\in\bigl[\max(c,\ b+r-m,\ 0),\ \min(r,\ b-n+r)\bigr],$$
 于是
-$$\boxed{\mathcal E_{\mathrm{sat}}\ne\varnothing\iff b\ge n-r+c.}$$
-（与 $A_Q$ 的 Jordan 型、特征值完全无关——只用到"复域上每个维数都有不变子空间"。）
+$$\boxed{\mathcal E_{\mathrm{sat}}\ne\varnothing\iff n-r+c\le b\le m.}$$
+这里 $0\le c\le r$ 是合法的交维下界。若 $b$ 已经是合法的 Grassmannian 维数，上界 $b\le m$ 自动成立。充分性可取 $d=\max(c,b+r-m)$，再取 $\widehat A$ 的一个 $h=b-n+r-d$ 维不变子空间。在 good 的必要条件 $E\subseteq N$ 下，须额外有 $b\le n$，此时 $H=0$、$d=b+r-n$，所以区间变为 $n-r+c\le b\le n$。这两个区间都只判相容性。
 
 **参数化.** 取 $N=R_T\oplus L$（$\dim L=n-r$）。$K$ 写成
 $$K=F+\operatorname{graph}\theta,\qquad F\in\mathrm{Gr}(d,R_T),\ \theta:L\to R_T/F,$$
@@ -379,7 +370,7 @@ $$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\di
 2. 每个分支是否有理参数化（或至少可计算的一般点）？
 
 **若 $A_Q(R_T)\subseteq R_T$**：由上面的定理，$b>\tau$ 时不必分层——整层直接 NO；
-$b\le\tau$ 时只需看 $E\subseteq R_T$ 的 $A_Q$-不变子空间与可控性，秩分层退化为有限维线性代数。
+$b\le\tau$ 时只需在 $R_T$ 内搜索 $E$，并用相容性及提升后的可控性判据。
 
 **若 $N\ne R_T$**：饱和层已完全解决（$b\ge n-r+c$ 时非空，结构见上）；
 $b<n-r+c$ 时饱和层为空，全部可行 $E$ 都落在非饱和层——那里才需要 (I)+(III) 与 Sylvester 方程，
@@ -427,7 +418,7 @@ $S$ 与 $\phi$ 只是可计算维数的纤维。
 
 **商不变情形（$A_Q(R_T)\subseteq R_T$）**：还有更强的结论——
 $$U\ \text{可控}\ \Longrightarrow\ E\subseteq R_T;$$
-因此 $b>\tau$ 时整层坏，$b\le\tau$ 时只剩 $A_Q$-不变的 $E\subseteq R_T$ 与一个固定的可控性判据。
+因此 $b>\tau$ 时整层坏，$b\le\tau$ 时在 $E\subseteq R_T$ 内仍须检查相容性与提升后的可控性。
 
 **饱和层（$N=R_T^\infty$）**：$b\ge n-r+c$ 时非空，结构为
 $\mathcal K_d\times\operatorname{Inv}_h(\widehat A)$ 上的向量丛，维数 $b(r-d)+\dim C$；

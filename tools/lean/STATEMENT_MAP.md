@@ -1204,5 +1204,8 @@ $R_T^\infty$ 的构造与三层分解仍是纸面。
 
 - `mem_sup_iff_mkQ_mem_map` —— $x\in R\sqcup E\iff\rho_R(x)\in E.\mathrm{map}\,\rho_R$。
 - `map_le_sup_iff` —— $T(E)\subseteq R+E\iff\forall e\in E,\ \rho_R(T e)\in E.\mathrm{map}\,\rho_R$。
+- `ker_restrict_mkQ` —— $\ker(\rho_R|_E)=(E\cap R).\mathrm{comap}\,E.\mathrm{subtype}$。
+- `decompose` —— 对 $E$ 上 $\rho_R$ 的截面 $\sigma$，每个 $e\in E$ 可写成
+  $\sigma(\rho_Re)+k$，$k\in E\cap R$（图分解的逐点形式）。
 
 $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
