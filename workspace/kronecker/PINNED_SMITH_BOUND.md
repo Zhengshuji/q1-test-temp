@@ -75,9 +75,19 @@ $$
 \sum_{\nu=1}^{T_j}u_\nu f_{j,\nu}=g_j .
 $$
 
-本文只需要一个**多项式次数界** $\deg u_\nu\le B_u$：下文把线性系统的行数记作
-$R_j:=D_j+B_u$（$D_j=jd$）。标准 Bézout 界给 $B_u=D_j$（即 $R_j=2D_j$），其证明见 §6.1；
-若只能用更弱的界，把 $R_j$ 换成 $D_j+B_u$ 即可，坏素数上界仍是多项式。
+**引理 3（统一 Bézout 次数界）.** 设 $h_1,\dots,h_T\in K[t]$，$\gcd(h_1,\dots,h_T)=1$，
+$D=\max_i\deg h_i\ge1$。则存在 $u_i$，$\deg u_i\le D-1$，且 $\sum_i u_i h_i=1$。
+
+*证明*：取 $h_1$，$d=\deg h_1$；任取 Bézout 恒等式 $a_1h_1+\cdots+a_Th_T=1$。
+对 $i\ge2$ 作带余除法 $a_i=q_ih_1+u_i$，$\deg u_i<d$；令 $u_1=a_1+\sum_{i\ge2}q_ih_i$。
+则 $\sum_i u_ih_i=1$，且 $\deg\bigl(\sum_{i\ge2}u_ih_i\bigr)\le(d-1)+D$，
+故 $\deg(u_1h_1)\le D+d-1$，即 $\deg u_1\le D-1$。其余 $\deg u_i<d\le D$。$\square$
+
+（界的尖锐性：$h_1=t^D$、$h_2=(t-1)^D$ 时任何 Bézout 系数都有 $\deg u_i\ge D-1$。）
+
+对 $h_\nu=f_{j,\nu}/g_j$ 应用引理 3（$D=D_j$，$D_j\ge1$），得到 $B_u=D_j-1$，
+线性系统行数 $R_j=D_j+B_u=2D_j-1$。$D_j=0$（即 $d=0$）时所有子式为常数、$\delta_j$ 为常数，
+不需要这一支。若某个 $h_\nu$ 是非零常数，引理 3 的"常数情形"直接给出 $u_\nu=1/h_\nu$。
 
 把 $u_\nu$ 的系数（$T_j(B_u+1)$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数（至多 $R_j$ 个），
 得整数矩阵 $F_j$（$R_j$ 行）。令 $b=\operatorname{coeff}(g_j)$，$r_j=\operatorname{rank}_{\mathbb Q}F_j$。
@@ -97,14 +107,14 @@ $\bar g_j$ 次数不下降。$\square$
 
 ### 3.3 坏素数个数的上界
 
-Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le R_j=D_j+B_u$，故
+Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le R_j=2D_j-1$，故
 
 $$
 \log_2|\Delta_j|\le R_j\log_2H_j+R_j\log_2(2R_j),\qquad
 \log_2|\ell_j|\le \log_2H_j .
 $$
 
-（$B_u=D_j$ 时 $R_j=2D_j$，即 $\log|\Delta_j|\le2D_j\log H_j+2D_j\log(4D_j)$。）
+（引理 3 给 $R_j=2D_j-1$，即 $\log|\Delta_j|\le2D_j\log H_j+(2D_j-1)\log(4D_j)$。）
 
 所有坏素数都包含在 $E=\prod_{j=1}^{\rho}\Delta_j\ell_j$ 的素因子中，于是不同坏素数的个数
 
@@ -112,7 +122,7 @@ $$
 B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(R_j+1)\log_2H_j+R_j\log_2(2R_j)\Bigr],
 $$
 
-在 $B_u=D_j$ 时 $B_{\mathrm{bad}}=O\bigl(d\rho^3(\tau^\ast+\log(\rho(d+1)+2))\bigr)$。
+在 $R_j=2D_j-1$ 时 $B_{\mathrm{bad}}=O\bigl(d\rho^3(\tau^\ast+\log(\rho(d+1)+2))\bigr)$。
 $d=0$ 时所有非零行列式因子为 $1$，单独处理。**注意**：$\Delta_j$ 只用于计数，不必实际构造或枚举子式。
 
 ## 4. 确定性重构：多数票 + CRT
@@ -150,11 +160,9 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
 
 ## 6. 仍未闭合
 
-1. **Bézout 次数界** $B_u=D_j$ 的严格证明（从 $g_j\mid f_{j,\nu}$ 与
-   $\gcd_\nu f_{j,\nu}=g_j$ 推出；若只能证到更弱的 $B_u$，§3.3 的记账已按 $R_j=D_j+B_u$ 写好）；
-2. **$\ell_j$ 的确定性计算**（找一个非零 $j$ 阶子式；用 $\mathbb Q(t)$ 上的消元主元即可，需写出位长）；
-3. 模素数 Smith 算法在矩形、秩亏输入下的复杂度引用与常数；
-4. 与 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) 的秩对齐细节。
+1. **$\ell_j$ 的确定性计算**（找一个非零 $j$ 阶子式；用 $\mathbb Q(t)$ 上的消元主元即可，需写出位长）；
+2. 模素数 Smith 算法在矩形、秩亏输入下的复杂度引用与常数；
+3. 与 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) 的秩对齐细节。
 
 ## 7. 相关文件
 
