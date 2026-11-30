@@ -70,22 +70,46 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 覆盖范围：只这两组矩阵；命题本身是纸面证明。
 
+## badness 在分支上**不是**常数（$a=0$ 反例）
+
+同一分支 $X_{W'}$ 里可以一个点 bad、另一个点 good。取
+$$k=4,\quad T=\mathbb Ce_1\ (t=1),\quad d'=1,\quad a=0,\quad Z''=\operatorname{diag}(1,2,3,4),$$
+$W'=\mathbb Ce_3$，则 $E=q^{-1}(W')=\operatorname{span}\{e_1,e_3\}$，
+$X_{W'}=\mathrm{Gr}(1,E)\setminus\{\mathbb Ce_1\}\cong\mathbb A^1$ 连通。
+
+| $U$ | $P(\lambda)$ | gcd | 判定 |
+|---|---|---|---|
+| $\mathbb Ce_3$ | $[0,0,\lambda-3,0]$ | $\lambda-3$ | **bad** |
+| $\operatorname{span}\{e_3+e_1\}$ | $[\lambda,0,\lambda-3,0]$ | $1$ | **good** |
+
+（$a=0$ 时纤维是单点：$G$ 由 $hZ''$ 的 $T$-分量唯一确定。薄层条件
+$d'+t-k=1+1-4=-2<a=0<d'$ 成立。）证书：[verify_badness_varies.py](../verify_badness_varies.py)。
+
+**推论**：
+- "badness 在每支上常数"**不成立**，所以不能靠"取一支的代表点"来判定整支；
+  正确做法仍是 805 的**一般点**判定——在 $X_{W'}$ 的参数函数域上算纤维 gcd（符号计算），
+  而不是随机抽一个 $U$（随机点落在好开集里只证明 YES，不证明 NO）。
+- 结合 $\mathcal B_a$ 闭：$X_{W'}\subseteq\mathcal B_a$ $\iff$ $X_{W'}$ 的一般点 bad。
+  由于 $X_{W'}$ 是 Grassmannian 的开集，一般点可用有理图卡参数化，不需要准素分解。
+
 ## 含义
 
 - **"$Z''\ne0$ 时不可约"是假的**；但分量结构比一般分量分解简单得多：它只依赖**一个算子**
   $\delta=Z''|_{V/T}$ 的不变子空间簇 $I_r(\delta)$，而不是 $\mathcal C_a$ 的抽象分解。
 - 因此"分量枚举"在最坏情形确实可能指数（$\binom{k-t}{d'-a}$），但它现在是**可计算、可参数化**的：
   每个分支是一族 $U$（$\mathrm{Gr}(d',q^{-1}(W'))$ 的开集）。
-- 对 THIN-FEAS：若"坏性在每个 $X_{W'}$ 上是常数"（例如只依赖 $W'$ 与 $\delta$），
-  则判定只需枚举 $\delta$ 的不变子空间；否则每支仍需一次纤维 gcd。
+- 对 THIN-FEAS：分支已经**显式**（每个 $X_{W'}$ 是 $\mathrm{Gr}(d',q^{-1}(W'))$ 的开集），
+  但坏性在分支上不是常数（上面的 $a=0$ 反例）。所以判定 = 在每个 $X_{W'}$ 的**一般点**上做一次
+  函数域 gcd；NO 侧需要符号计算，随机点不够。
 - 815 的错误计数被替换为正确的 $\binom{k-t}{d'-a}$；这也解释了为什么 805 的 $T=0$ 例给 $\binom{k}{d'}$。
 
 ## 下一步
 
-1. **去掉 $Z''(T)\subseteq T$**：一般 $Z''$ 下 $q(UZ'')$ 不等于 $q(U)\delta$，相容条件变成
+1. **去掉 $Z''(T)\subseteq T$**：一般 $Z''$ 下 $q(UZ'')\ne\delta(q(U))$，相容条件变成
    "仿射/斜"版本。问题：分量是否仍由某个映射（例如 $T$ 上的一个仿射作用）分类？
-2. **坏性在 $X_{W'}$ 上是否常数**：若常数，THIN-FEAS 化为在 $\delta$ 的不变子空间上的组合判定；
-   若不是，给出同一分支内一好一坏的例子。
+2. **一般点 badness 是否只依赖 $W'$ 的 $\delta$-共轭类？** 若只依赖（例如 $Z''$ 在 $W'$ 上的
+   谱/若尔当型），则 $I_r(\delta)$ 的指数枚举可以按共轭类去重；若不依赖，需要给出同一 $W'$
+   但不同一般点的差别从何而来。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
    $W'=0$ 且 $q(UZ'')=0$，是 $X_0$ 这一支的整支坏。
 
@@ -93,8 +117,9 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 $$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分支}\ \leftrightarrow\ I_r(\delta)\ \text{的分支},\ \ I_r(\delta)=\{W':\delta(W')\subseteq W'\};\ }
 $$
-特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形不能靠
-"$\mathcal C_a$ 不可约"来消去枚举；正确的下一步是判断 badness 在每支上是否常数。
+特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形
+不能靠"$\mathcal C_a$ 不可约"来消去枚举；而坏性在分支上**不是**常数（$a=0$ 反例），
+NO 侧必须在每支的一般点上做函数域 gcd。
 
 ## 放弃原因
 
