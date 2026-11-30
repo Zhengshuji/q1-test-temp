@@ -17,6 +17,9 @@ $\binom{t}{a}$ 是错的，但"分量数可指数"这个结论在修正后**仍�
 - **$Z''(T)\subseteq T$ 时整层坏**（任意 $q,d'$，$a<d'$），故剩下的只有
   $Z''(T)\not\subseteq T$ **且** $a\ge1$。
 
+两者是同一个 **PBH 商空间谱障碍**（$(A,B)$ 不可控 ⇒ 整层坏）的特例；加上 $(A,B)$ 可控这一层后，
+剩余区域收缩为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
+
 ## 先前工作与核对
 
 - [818](818_Z0_irreducible.md)：$Z''=0$ 时 $\mathcal C_a=\mathcal S_a\setminus\mathcal S_{a+1}$ 不可约；
@@ -111,7 +114,8 @@ $$\operatorname{rank}P(\lambda_0)\le a+r-1=d'-1<d'. \qquad\square$$
 纤维点 $G\in T$ 满足 $hZ''+G\in U$，即 $\tau(h)+G=0$，故 $G=-\tau(h)$ 唯一确定（$a=0$ 时纤维本就是单点）。
 于是
 $$P(\lambda)h=\lambda h-hZ''-G=\lambda h-\varphi(h)=(\lambda I-\varphi)(h).$$
-$H$ 的行是 $U$ 的基，故 $\operatorname{rank}P(\lambda)=\operatorname{rank}(\lambda I-\varphi)$。
+$\operatorname{row}(H)=U$（行是生成元即可，$q>d'$ 时不必是基），故
+$\operatorname{rank}P(\lambda)=\operatorname{rank}(\lambda I-\varphi)$。
 $\varphi:U\to U$ 是复线性算子，必有特征值 $\lambda^\ast$，于是 $\operatorname{rank}P(\lambda^\ast)<d'$，
 即存在 $\lambda$ 使秩下降。$\square$
 
@@ -120,6 +124,44 @@ $\varphi:U\to U$ 是复线性算子，必有特征值 $\lambda^\ast$，于是 $\
 
 **验证**：[verify_qd_a0.py](../verify_qd_a0.py) 在 $q=d'=2$、$q=3>d'=2$、$q=2,d'=1$ 三组上
 （$a=0$，不同 $Z''$）都得到 gcd 次数 $\ge1$。
+
+## 统一判据：PBH 商空间谱障碍（2026-11-30 审读提出，已核对）
+
+前两个定理其实是同一个结构的两个特例。设 $a<d'$、$\pi:V\to V/T$、$W=\pi(U)$（$\dim r=d'-a$），
+$$\pi_U=\pi|_U:U\to W\ (\ker=S,\ \dim a),\qquad F_U(u)=\pi(uZ'').$$
+相容性保证 $F_U$ 有定义（$uZ''\in U+T$）。令 $L_\lambda=\lambda\pi_U-F_U:U\to W$。
+
+**引理 1（秩界）.** 对任意纤维点 $G$ 与任意 $\lambda$，
+$$\operatorname{rank}P_G(\lambda)\le a+\operatorname{rank}L_\lambda.$$
+证明：$cP(\lambda)\in U$（逐行纤维关系求和），且 $\pi(cP(\lambda))=L_\lambda(cH)$（用 $cG\in T$）。
+故 $\operatorname{row}P(\lambda)\subseteq\pi_U^{-1}(\operatorname{im}L_\lambda)$，维数 $a+\operatorname{rank}L_\lambda$。
+
+**引理 2（PBH 形式）.** 取截面 $\sigma:W\to U$（$\pi_U\sigma=I$），令
+$A=F_U\sigma:W\to W$、$B=F_U|_S:S\to W$。则
+$$\operatorname{im}L_\lambda=\operatorname{im}(\lambda I-A)+\operatorname{im}B.$$
+换截面 $\sigma'=\sigma+\iota X$ 时 $A'=A+BX$、$B'=B$，可控性不变（$A+BX$ 与 $A$ 有同一可控子空间）。
+
+**定理.** 若 $(A,B)$ **不可控**，则存在 $\lambda_0$ 使 $\operatorname{rank}L_{\lambda_0}<r$，
+从而对**每个**纤维点 $G$ 都有 $\operatorname{rank}P_G(\lambda_0)\le a+r-1=d'-1$。即 $U$ bad。
+
+**推论（前两个定理是特例）.**
+- $a=0$：$S=0\Rightarrow B=0$，$(A,0)$ 不可控（$r\ge1$）——命题 A；
+- $Z''(T)\subseteq T$：$F_U(S)=\pi(Z''(S))=0\Rightarrow B=0$，同样不可控——定理 B。
+
+**边界（不可控是必要不充分）.** $q=d'$ 时 $R$ 为方阵，$\det(\lambda R-M)$ 次数 $d'$ 必有根，
+故恒 bad（[665](665_template_theorem.md)），即使 $(A,B)$ 可控。审读给的两个例子：
+- $V=\mathbb C^3,T=\mathbb Ce_1,U=\operatorname{span}\{e_1,e_2\},e_1Z''=e_2$，$q=d'=2$：
+  $A=0,B$ 满射（可控），但 $\det P=\lambda^2-t\lambda-s$ 必有根 ⇒ bad；
+- 同上但 $H=(e_1;e_2;e_1+e_2)$、$G=(0;0;e_1)$：$q=3>d'$，$\operatorname{rank}P(\lambda)=2$ 对所有 $\lambda$ ⇒ good。
+
+验证：[verify_pbh_bound.py](../verify_pbh_bound.py)（例 1 的 $2$ 次行列式、例 2 的五个 $\lambda$、以及一个
+$Z''(T)\not\subseteq T$ 实例上的秩界）。
+
+**剩余区域.** 只有同时满足
+$$a\ge1,\qquad Z''(T)\not\subseteq T,\qquad (A,B)\ \text{可控}$$
+的 $U$ 才可能 good。此时还要解决"纤维提升"：取 $U$ 的行基 $B_0$，写 $H=RB_0$、$HZ''+G=MB_0$，
+$J$ 为 $\pi_U$ 的坐标、$C$ 为 $F_U$ 的坐标，则纤维条件等价于 $MJ=RC$，good 等价于
+$\gcd_I\det(\lambda R-M)_I=1$（[已证-纸面] 的等价改写，见 665/666 的同一判据）。
 
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
@@ -152,11 +194,10 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **只剩 $Z''(T)\not\subseteq T$ 且 $a\ge1$**：此时 $q(UZ'')\ne\delta(q(U))$，上面的 $\operatorname{im}$ 包含失效。
-   问题：分量是否仍由某个映射（例如 $T$ 上的一个仿射/斜作用）分类？
-2. **一般点 badness 是否只依赖 $W'$ 的 $\delta$-共轭类？** 若只依赖（例如 $Z''$ 在 $W'$ 上的
-   谱/若尔当型），则 $I_r(\delta)$ 的指数枚举可以按共轭类去重；若不依赖，需要给出同一 $W'$
-   但不同一般点的差别从何而来。
+1. **PBH 可控区域**：$(A,B)$ 可控是 good 的必要条件；此时把问题写成 $MJ=RC$ 与
+   $\gcd_I\det(\lambda R-M)_I=1$，先在小 $r$ 上判这个受约束铅笔。
+2. **一般 $Z''$ 的分量结构**：$Z''(T)\not\subseteq T$ 时 $q(UZ'')\ne\delta(q(U))$，$\mathcal C_a$ 不再是
+   $\delta$-不变子空间的并；分量是否由某个仿射作用分类仍开放。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
    $W'=0$ 且 $q(UZ'')=0$，是 $X_0$ 这一支的整支坏。
 
@@ -167,8 +208,9 @@ $$
 特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形
 不能靠"$\mathcal C_a$ 不可约"来消去枚举；"badness 在分支上是否常数"仍开放（$a=0$ 的尝试失败）。
 
-另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$）与 $Z''(T)\subseteq T$ 的整层坏定理（任意 $q,d'$），
-故外层只剩 **$Z''(T)\not\subseteq T$ 且 $a\ge1$**。
+另有 $a=0$ 的整层坏定理（任意 $q,d',Z''$）与 $Z''(T)\subseteq T$ 的整层坏定理（任意 $q,d'$）；
+两者是同一个 **PBH 商空间判据**的特例。故外层只剩
+**$Z''(T)\not\subseteq T$、$a\ge1$、且 $(A,B)$ 可控**的区域。
 
 ## 放弃原因
 
@@ -178,6 +220,8 @@ $$
 
 - 给出 $\mathcal C_a$ 在 $Z''(T)\subseteq T$ 时的完整分量描述与正确计数，替换 815 的错误结论。
 - 把"不可约性"这个开放问题在 $T$-不变情形完全解决（答案：否）。
+- 把两个孤立 no-go 统一为 $(A,B)$ 可控性判据：不可控 ⇒ 整层坏；可控只是必要条件，
+  剩余区域为 $a\ge1$、$Z''(T)\not\subseteq T$、$(A,B)$ 可控。
 - 为 THIN-FEAS 提供一个更小的枚举对象（$\delta$ 的不变子空间）。
 
 ## 相关文件
@@ -187,5 +231,6 @@ $$
 - 撤回记录：[814](814_a_dminus2_decision_plan.md)、[815](815_component_count_exponential.md)、
   [816](816_constructible_not_generic.md)；
 - 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
-  [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)；
+  [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)、
+  [verify_pbh_bound.py](../verify_pbh_bound.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
