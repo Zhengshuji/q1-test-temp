@@ -2,7 +2,7 @@
 
 ## 目标
 
-否定 [STATUS](STATUS.md) 的猜想 R4：
+否定 [STATUS](../STATUS.md) 的猜想 R4：
 
 > 区域 4（$L_0\ne0$、$\operatorname{row}(AN)\not\subseteq\operatorname{row}(H_0)$）中，可行 $H$ 集要么空、要么 Zariski 稠密。
 
@@ -86,4 +86,4 @@ $\Sigma_0$ 的大小/位置是否决定闭包是全空间、真子簇还是空�
 ## 相关文件
 
 - [827](827_joint_rowspace_criterion.md)、[831](831_saturated_extension_rigidity.md)、[832](832_quotient_extension.md)、
-  [834](834_non_saturated_counterexample.md)、[STATUS](STATUS.md)。
+  [834](834_non_saturated_counterexample.md)、[STATUS](../STATUS.md)。
