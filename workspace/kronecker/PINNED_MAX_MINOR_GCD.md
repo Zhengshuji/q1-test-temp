@@ -55,6 +55,9 @@ $$
 $\operatorname{poly}(\mathcal L)$；消元 $\operatorname{poly}(m,n,d,\mathcal L)$。
 **不需要任何 Smith 形、不需要枚举子式。**
 
+原型 `verify_pinned_pipeline.py` 的 `Sections.profile` 已把有限部分切换到该公式（无穷远用 §3.5 的局部截断），
+并对每个 $e$ 断言它与旧的 Plücker gcd、对角 Gram 无穷远阶一致；实跑通过。
+
 ## 3.5 无穷远的局部截断
 
 有限图表用 $\Delta$；无穷远（局部坐标 $t=0$）**不能**直接套整个 $\deg g_\rho$——那会同时计入其他

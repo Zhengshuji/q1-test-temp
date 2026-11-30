@@ -199,6 +199,28 @@ def minor_degree_bound(frame):
     return sum(sorted(row_degrees, reverse=True)[:frame.cols])
 
 
+def quotient_rank(matrix, modulus):
+    """Q-rank of the map given by `matrix` modulo the monic polynomial `modulus`."""
+    modulus = Poly(modulus, t, domain=QQ).monic()
+    degree = modulus.degree()
+    rows, cols = matrix.shape
+    if degree == 0:
+        return 0
+    columns_list = []
+    for j in range(cols):
+        for k in range(degree):
+            column = []
+            for i in range(rows):
+                entry = Poly(matrix[i, j] * t**k, t, domain=QQ).rem(modulus)
+                coefficients = entry.all_coeffs()
+                coefficients = [0] * (degree - len(coefficients)) + coefficients
+                column.extend(coefficients)
+            columns_list.append(column)
+    return Matrix(rows * degree, cols * degree,
+                  [columns_list[j][i] for i in range(rows * degree)
+                   for j in range(cols * degree)]).rank()
+
+
 def plucker_defects(frame, reverse):
     """Finite monic common divisor and infinity order of a full column frame."""
     bound = minor_degree_bound(frame)
@@ -260,11 +282,28 @@ class Sections:
         if g == 0:
             return 0, 0, 0
         frame = finite[:, selected]
-        common, infinity_order = plucker_defects(frame, other[:, selected])
+        reversed_frame = other[:, selected]
+        # Cross-check oracle: explicit Plücker gcd and diagonal Gram at infinity.
+        common, old_infinity_order = plucker_defects(frame, reversed_frame)
+
+        # Finite part: deg(g_g) = g*deg(Delta) - rank_Q(frame mod Delta).
+        rows = list(polynomial_pivots(frame.T))
+        delta = Poly(frame.extract(rows, list(range(g))).det(), t, domain=QQ).monic()
+        if delta.degree() == 0:
+            finite_degree = 0
+        else:
+            finite_degree = g * delta.degree() - quotient_rank(frame, delta)
+        assert finite_degree == common.degree(), (finite_degree, common.degree())
+
+        # Infinity: local truncation v_infinity = g*B - rank_Q(reverse mod t^B).
+        truncation = Poly(t ** (minor_degree_bound(reversed_frame) + 1), t, domain=QQ)
+        infinity_order = g * truncation.degree() - quotient_rank(reversed_frame, truncation)
+        assert infinity_order == old_infinity_order, (infinity_order, old_infinity_order)
+
         c = min(g, other.subs(t, 0).rank())
         if common.degree():
             c = min(c, rank_at_roots(finite, common.sqf_part()))
-        return g, c, g * e + common.degree() + infinity_order
+        return g, c, g * e + finite_degree + infinity_order
 
     def splitting_layers(self):
         """Store the greatest attainable last degree for each layer and sum."""
