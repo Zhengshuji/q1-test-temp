@@ -1031,3 +1031,18 @@
 - `zero_equiv` —— 次数零时链空间与最高系数像的线性同构。
 
 标准块下的坐标恢复、分裂次数判据和总位界仍是纸面证明。
+
+## PinnedDP.lean —— 分裂次数动态规划的状态合并（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedDP.lean`，`namespace PinnedDP`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof`（9127 jobs）exit 0；
+> `#print axioms`：`table_state_iff`、`table_readback_dimension_iff` 只含三条标准公理，
+> `Valid.sourceDim_exact` 只需 `propext`。
+> **出处**：[PINNED_SPLITTING_DP](../../workspace/kronecker/PINNED_SPLITTING_DP.md) 的"状态合并 / 回溯"。
+
+- `table_state_iff` —— 表中出现状态 $s$ $\iff$ 存在一条合法度数列到达 $s$。
+- `table_readback_dimension_iff` —— 表中可达源维数 $\iff$ 存在长度为 $j$、逐前缀合法的度数列给出该维数。
+- `Valid.sourceDim_exact` —— 论文源规模下 $\mathbb N$ 减法精确（无截断）。
+
+前缀条件 `prefixOK` 作为 Boolean 输入；其数学内容（$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$）
+仍由固定型判据与饱和行列式的纸面证明保证。
