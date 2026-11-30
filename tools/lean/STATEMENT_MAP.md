@@ -1165,3 +1165,18 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 
 可控性用"最小不变子空间 $=\top$"这一普遍性质表述，未构造 $R_T^\infty$ 本身；
 $R_T^\infty$ 的构造与三层分解仍是纸面。
+
+## Feedback.lean —— 状态反馈不改变可达子空间（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/Feedback.lean`，`namespace Feedback`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 五条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[845](../../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
+> 的饱和层 / $b=n$ 判据（反馈不改变可控性）。
+
+- `IsInvariant f M` —— $\forall x\in M,\ f x\in M$。
+- `isInvariant_add_feedback` —— `range B ≤ M` 时
+  `IsInvariant (A + B ∘ₗ F) M ↔ IsInvariant A M`。
+- `invariantFamily` / `reachable_family_eq` —— 两个"含 `range B` 的不变子空间族"是同一集合。
+- `reachable_eq` / `reachable_isLeast` / `reachable_isLeast_feedback` —— 两族的最小元（`sInf`，
+  即可达子空间）相同，且 `sInf` 确为 `IsLeast`。

@@ -255,6 +255,7 @@ $$\mathcal R=\sum_{j\ge0}\Gamma^jB(S)\subseteq E\cap N$$
 **$b=n$ 的正向判据.** 若 $b=n$、$r\ge c$（饱和层存在性 $b\ge n-r+c$ 在 $b=n$ 时化为 $r\ge c$；
 相容自动，见饱和层），且存在 $S\subseteq T$ 使 $A_T(S)=R_T$，
 则 $E=N$ 的候选在 $q>d'$ 时 good：$(\Gamma|_N,A_T|_S)$ 的可达子空间正是 $N=\sum_jA_Q^jR_T$，而反馈不改变可控性。
+（"反馈不改变可达子空间"已 Lean 化：[Feedback.lean](../Feedback.lean) 的 `reachable_eq`。）
 
 **但要保留的边界**：$E\subseteq N$ 只是把 $E$ 的搜索降维；$S$、$\phi$、相容方程与 Kalman 秩仍然是独立条件。
 所以外层仍是一个"受约束的 Grassmannian 问题"（底 $(S,E)$ + 仿射 $\phi$ 纤维 + 开条件 Kalman 满秩），
