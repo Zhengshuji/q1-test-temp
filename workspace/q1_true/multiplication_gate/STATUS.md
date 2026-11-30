@@ -124,6 +124,10 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
   841 因此把"$\forall\lambda$"化成有限谱点。
 - [843](attempts/843_two_quotients.md)：**两个商不能混用**——838 的 $m\ge t+1$ 必须用 $S=\operatorname{row}H_0$ 定义 $t=r-\dim S$；
   改用 $S_*$ 时 835 会误判（$S$ 基准 $t=1,m=2$ 取等；$S_*$ 基准 $t_*=2,m=2<3$）。$S_*$ 只用于无损改写。
+- [844](attempts/844_constant_rank_pencil.md)：**常秩铅笔的正确形式**——下块恒等式 $\operatorname{rank}(\lambda X-Y)=\dim F-\dim(F\cap\Gamma_\lambda)$ 成立，
+  但 q1 的条件是 $\dim(P_\lambda+D_\lambda(F))=\rho_0$，$P_0$ 不能丢；Segre 交维数只是 $P_0=0$ 的特例（835 会误判）。
+  修正判据：一般谱点要求 $\lambda X_S-Y_S$ 常秩（Kronecker：无有限特征值），特殊谱点 $\mu\in\sigma(M_0)$ 做有限检查；
+  常秩实现必须有 $\operatorname{rank}X_S<m$。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
