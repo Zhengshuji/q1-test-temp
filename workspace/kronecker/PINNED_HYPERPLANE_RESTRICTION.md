@@ -25,8 +25,10 @@ $\deg_x C\ge B+1>B$，矛盾。$\square$
 > 原编号（$X_s=cX_{s-1}$）经 `MvPolynomial.rename` 的变量置换接回：**包装已 Lean 化**
 > （[PinnedHyperplaneRename.lean](PinnedHyperplaneRename.lean) 的
 > `exists_slope_restriction_ne_zero_rename`，对任意变量置换 $\sigma$ 搬运非零性与 `degreeOf` 界）。
-> 仍需单独形式化的是 `finSuccEquiv` 后的 `eval` 与原始编号下显式代入 $X_a\mapsto cX_b$ 的对照
-> （`rename`-`aeval` 交换律）。
+> `finSuccEquiv` 后的 `eval` 与显式代入的对照也已 Lean 化
+> （同文件的 `finSuccEquiv_eval_eq_aeval`：
+> $\mathrm{eval}_a\circ\mathrm{finSuccEquiv}=\mathrm{aeval}(\mathrm{Fin.cases}\,a\,(\lambda j.X_j))$，
+> 用 `MvPolynomial.algHom_ext` 在生成元上验证）。
 
 ## 2. 证书与次数界
 

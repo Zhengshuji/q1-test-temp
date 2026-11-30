@@ -1142,6 +1142,8 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
   $F\ne0$、`degreeOf (σ.symm 0) F ≤ B` ⟹ 存在 $c$ 使
   $(e\,(\mathrm{rename}\,\sigma\,F)).\mathrm{eval}\,(C(c)\cdot X_j)\ne0$；
   用 `renameEquiv` 的单射性保持非零、`degreeOf_rename_of_injective` 搬运次数界。
+- `finSuccEquiv_eval_eq_aeval` —— $\mathrm{eval}_a\circ\mathrm{finSuccEquiv}
+  =\mathrm{aeval}\bigl(\mathrm{Fin.cases}\,a\,(\lambda j.\,X_j)\bigr)$，
+  用 `MvPolynomial.algHom_ext` 在生成元上验证（`Fin.cases` 归纳）。
 
-**尚未形式化**：把 `finSuccEquiv` 后的 `eval` 与原始编号下的显式代入 $X_a\mapsto cX_b$
-对照（`rename`-`aeval` 交换律）。
+于是超平面定理在原始编号下的代入 $X_a\mapsto cX_b$ 已由这两条接通。
