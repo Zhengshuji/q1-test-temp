@@ -131,6 +131,37 @@ $$\mathcal E_a=\mathrm{Gr}(2,3)\setminus\{R_T\}$$
 
 $$\exists (S,E,\phi):\ A_T(S)\subseteq E,\ \bar A_T\circ\phi=-\bar A_Q|_E,\ \text{且对每个余维一 }E'\subset E,\ (S,E',\phi|_{E'})\ \text{不相容}.$$
 
+## 商不变约化：$A_Q(R_T)\subseteq R_T$ 强制 $E\subseteq R_T$
+
+设 $A_Q(R_T)\subseteq R_T$，记 $F=E\cap R_T$、$Q_E=E/F$、$\rho:\bar V\to\bar V/R_T$，
+$A_E=\rho A_Q\tau:Q_E\to Q_E$、$B_E=\rho A_Q|_F$。此时 $B_E=0$。
+
+> **引理（E-层超平面的提升）.** 若 $Q'\subset Q_E$ 是余维一子空间且 $A_E(Q')\subseteq Q'$，
+> 则 $H=\rho^{-1}(Q')\cap E$ 是固定 $S$ 的相容超平面（即 $A_T(S)\subseteq H$、$\Gamma(H)\subseteq H$）。
+
+**证明.** 相容性给 $A_T(S)\subseteq E$，而 $A_T(S)\subseteq R_T$，故 $A_T(S)\subseteq F\subseteq H$。
+对 $x\in H$：$\rho(\Gamma x)=\rho(A_Qx)$（因 $A_T$ 项落在 $R_T$），
+而 $x=f+\tau(w)$（$f\in F,w\in Q'$）给出 $\rho(A_Qx)=B_E(f)+A_E(w)\in Q'$。
+又 $\Gamma x\in E$（原 $U$ 相容），故 $\Gamma x\in\rho^{-1}(Q')\cap E=H$。$\square$
+
+> **定理.** 若 $A_Q(R_T)\subseteq R_T$ 且 $E\not\subseteq R_T$，则 $U$ 不可控。
+> 等价地：$U$ 可控 $\Rightarrow E\subseteq R_T$。
+> **推论**：若 $b=d'-a>\tau=\dim R_T$，则这一层整层坏（THIN-FEAS = NO）。
+
+**证明.** $Q_E\ne0$ 时 $A_E=\bar A|_{Q_E}$ 在复域上有左特征向量，给出 $A_E$-不变超平面 $Q'$；
+由引理提升为相容 $H$，故 $U$ 不可控。$\square$
+
+**当 $E\subseteq R_T$ 时**：$E=F$、$Q_E=0$。相容性自动（$A_T(S)\subseteq E$ 且 $A_Q(E)\subseteq R_T+E=R_T$）；
+可控性由固定 $S$ 的 PBH 对 $(\Gamma|_E,\ A_T|_S)$ 决定（等价地 Kalman 秩 $=b$）。
+**例**（[verify_quotient_regime.py](../verify_quotient_regime.py)）：$k=4,T=\langle e_1,e_2\rangle$、$A_T(e_1)=e_3$、
+$A_Q(e_3)=e_3,A_Q(e_4)=2e_4$，$S=\mathbb Ce_1$。
+$E=\mathbb Ce_3\subseteq R_T$ 时 Kalman 秩 $1=b$（可控，good）；
+$E=\bar V$（$\not\subseteq R_T$）时 Kalman 秩 $1<2$（不可控，bad）。
+
+**意义**：在 $A_Q(R_T)\subseteq R_T$ 的约化下，外层只剩
+$$E\subseteq R_T\ \text{且}\ A_Q\text{-不变},\quad \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{可控},$$
+即一个**有限维不变子空间 + 可控性**问题；$b>\tau$ 时整层直接 NO。
+
 ## 秩分层（下一步的载体）
 
 由命题 4，$\mathcal E_a$ 上的自然分层参数是
@@ -146,6 +177,9 @@ $$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\di
    （$R_T=0$ 时已经是 $\binom{k-t}{b}$，但那类数据被整层坏定理排除，见 836；$R_T\ne0$ 时见上两条审读结论。）
 2. 每个分支是否有理参数化（或至少可计算的一般点）？
 
+**若 $A_Q(R_T)\subseteq R_T$**：由上面的定理，$b>\tau$ 时不必分层——整层直接 NO；
+$b\le\tau$ 时只需看 $E\subseteq R_T$ 的 $A_Q$-不变子空间与可控性，秩分层退化为有限维线性代数。
+
 ## 验证
 
 [verify_parametrization.py](../verify_parametrization.py)：固定 $k=5,t=2,a=1,b=2$、$S=\mathbb Ce_1$、$E=\operatorname{span}\{f_1,f_2\}$，
@@ -160,6 +194,9 @@ $$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\di
 [verify_E_locus.py](../verify_E_locus.py)：对 20 组随机 $(Z'',E)$ 核对
 $\dim T_E=t-\tau+\dim(R_T\cap E)$ 与 $\rho(E)=\dim(R_T+E)-b$ 两个公式。
 
+[verify_quotient_regime.py](../verify_quotient_regime.py)：$A_Q(R_T)\subseteq R_T$ 的小例子，
+$E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏（不可控）。
+
 ## 最终结论
 
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
@@ -168,18 +205,24 @@ $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\
 一个**构造集**（一般不是闭集）；其闭包由最小交维层 $\mathcal E_{a,d_{\min}}$ 控制。
 $S$ 与 $\phi$ 只是可计算维数的纤维。
 
+**商不变情形（$A_Q(R_T)\subseteq R_T$）**：还有更强的结论——
+$$U\ \text{可控}\ \Longrightarrow\ E\subseteq R_T;$$
+因此 $b>\tau$ 时整层坏，$b\le\tau$ 时只剩 $A_Q$-不变的 $E\subseteq R_T$ 与一个固定的可控性判据。
+
 ## 放弃原因
 
 不适用（正面结构定理，第一步）。
 
 ## 残留价值
 
-- 把外层从"Grassmannian 非线性约束"降为"一个 Grassmannian 的闭集 $\mathcal E_a$ + 可计算纤维"；
+- 把外层从"Grassmannian 非线性约束"降为"一个 Grassmannian 的构造集 $\mathcal E_a$ + 可计算纤维"；
 - 统一解释了 818（$Z''=0$ 不可约）与 836（$T$-不变时的 $\binom{k-t}{b}$ 分支）；
+- 商不变约化下给出参数无关的强制约束 $E\subseteq R_T$（以及 $b>\tau$ 的整层 no-go）；
 - 给出后续秩分层与参数化研究的明确对象 $\mathcal E_a$。
 
 ## 相关文件
 
 - [836](836_outer_ca_ba_zneq0.md)（分量与 no-go）、[818](818_Z0_irreducible.md)（$Z''=0$）、[805](805_thin_generic_point_gap.md)（分支一般点）；
-- [verify_parametrization.py](../verify_parametrization.py)、[verify_E_locus.py](../verify_E_locus.py)；
+- [verify_parametrization.py](../verify_parametrization.py)、[verify_E_locus.py](../verify_E_locus.py)、
+  [verify_quotient_regime.py](../verify_quotient_regime.py)；
 - [THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
