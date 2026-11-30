@@ -2,11 +2,11 @@
 
 from collections import deque
 from itertools import combinations, combinations_with_replacement, product
+from math import factorial, lcm
 from random import Random
 
 from sympy import Matrix, Poly, QQ, diag, eye, ones, symbols, zeros
 from sympy.matrices.normalforms import smith_normal_form
-from sympy.polys.matrices import DomainMatrix
 
 from verify_pinned_original import coefficient_chains, filtered_coefficient_chains
 
@@ -34,31 +34,57 @@ def rank_profile(finite, infinity):
 
 
 def rank_strata(matrix, squarefree):
-    """Partition the roots of a nonconstant squarefree polynomial by rank."""
-    pending = [(squarefree, [], [])]
+    """Partition the roots by rank using Schur complements modulo their factors."""
+    entries = [[Poly(matrix[i, j], t, domain=QQ).rem(squarefree)
+                for j in range(matrix.cols)] for i in range(matrix.rows)]
+    pending = [(squarefree, entries, 0)]
     while pending:
-        factor, rows, cols = pending.pop()
-        for i, j in product(range(matrix.rows), range(matrix.cols)):
-            if i in rows or j in cols:
-                continue
-            extended = matrix[rows + [i], cols + [j]].det()
-            common = factor.gcd(Poly(extended, t, domain=QQ))
-            if common.degree() < factor.degree():
-                pending.append((factor.exquo(common), rows + [i], cols + [j]))
-                if common.degree():
-                    pending.append((common, rows, cols))
-                break
-        else:
-            yield factor, len(rows)
+        factor, entries, rank = pending.pop()
+        pivot = next(((i, j) for i, row in enumerate(entries)
+                      for j, entry in enumerate(row) if not entry.is_zero), None)
+        if pivot is None:
+            yield factor, rank
+            continue
+        i, j = pivot
+        common = factor.gcd(entries[i][j])
+        if common.degree():
+            pending.append((common, [[entry.rem(common) for entry in row] for row in entries],
+                            rank))
+            factor = factor.exquo(common)
+            entries = [[entry.rem(factor) for entry in row] for row in entries]
+
+        inverse = entries[i][j].invert(factor)
+        remaining = []
+        for row_index, row in enumerate(entries):
+            if row_index != i:
+                multiplier = (row[j] * inverse).rem(factor)
+                remaining.append([(entry - multiplier * entries[i][col_index]).rem(factor)
+                                  for col_index, entry in enumerate(row) if col_index != j])
+        pending.append((factor, remaining, rank + 1))
 
 
 def rank_at_roots(matrix, squarefree):
     return min(rank for _, rank in rank_strata(matrix, squarefree))
 
 
+def generic_specialization(matrix):
+    """Return an integer specialization preserving the zero pattern of all minors."""
+    if not matrix.rows or not matrix.cols:
+        return matrix
+    polynomials = [Poly(entry, t, domain=QQ) for entry in matrix]
+    coefficients = [coefficient for poly in polynomials for coefficient in poly.all_coeffs()]
+    denominator = lcm(*(int(coefficient.q) for coefficient in coefficients))
+    height = max(abs(int(coefficient * denominator)) for coefficient in coefficients)
+    degree = max((poly.degree() for poly in polynomials if not poly.is_zero), default=0)
+    order = min(matrix.shape)
+    bound = (order * (degree + 1) * max(1, height)) ** order
+    frequency = bound + 2
+    values = [denominator * poly.eval(frequency) for poly in polynomials]
+    return Matrix(matrix.rows, matrix.cols, values)
+
+
 def polynomial_pivots(matrix):
-    exact = DomainMatrix.from_Matrix(matrix).convert_to(polynomial_ring)
-    return exact.rref_den(method="FF")[2]
+    return generic_specialization(matrix).rref()[1]
 
 
 def independent_representatives(labels, independent):
@@ -155,6 +181,47 @@ def multiplication_defect(matrix, modulus):
     return d * matrix.cols - columns(d * matrix.rows, vectors).rank()
 
 
+def interpolate_integer_nodes(values):
+    """Newton interpolation at 0,...,D, over the rationals."""
+    result = Poly(0, t, domain=QQ)
+    basis = Poly(1, t, domain=QQ)
+    differences = list(values)
+    for j in range(len(values)):
+        result += basis * (differences[0] / factorial(j))
+        differences = [b - a for a, b in zip(differences, differences[1:])]
+        basis *= Poly(t - j, t, domain=QQ)
+    return result
+
+
+def minor_degree_bound(frame):
+    row_degrees = [max((Poly(entry, t).degree() for entry in row if entry != 0),
+                       default=0) for row in frame.tolist()]
+    return sum(sorted(row_degrees, reverse=True)[:frame.cols])
+
+
+def plucker_defects(frame, reverse):
+    """Finite monic common divisor and infinity order of a full column frame."""
+    bound = minor_degree_bound(frame)
+    values = [frame.subs(t, j) for j in range(bound + 1)]
+    common = Poly(0, t, domain=QQ)
+    for left in values:
+        cross = interpolate_integer_nodes([(left.T * right).det() for right in values])
+        common = common.gcd(cross)
+        if common.degree() == 0:
+            break
+    assert not common.is_zero
+    diagonal = []
+    for j in range(2 * minor_degree_bound(reverse) + 1):
+        value = reverse.subs(t, j)
+        diagonal.append((value.T * value).det())
+        if j == 0 and diagonal[0] != 0:
+            return common.monic(), 0
+    terms = interpolate_integer_nodes(diagonal).terms()
+    order = terms[-1][0][0]
+    assert order % 2 == 0
+    return common.monic(), order // 2
+
+
 class Sections:
     def __init__(self, lengths, pinned):
         self.lengths = lengths
@@ -193,14 +260,11 @@ class Sections:
         if g == 0:
             return 0, 0, 0
         frame = finite[:, selected]
-        reference = reference_minor(frame)
+        common, infinity_order = plucker_defects(frame, other[:, selected])
         c = min(g, other.subs(t, 0).rank())
-        if reference.degree():
-            c = min(c, rank_at_roots(finite, reference.sqf_part()))
-        finite_degree = multiplication_defect(frame, reference)
-        infinity_order = multiplication_defect(
-            other[:, selected], Poly(t ** (1 + self.degree_sum), t, domain=QQ))
-        return g, c, g * e + finite_degree + infinity_order
+        if common.degree():
+            c = min(c, rank_at_roots(finite, common.sqf_part()))
+        return g, c, g * e + common.degree() + infinity_order
 
     def splitting_layers(self):
         """Store the greatest attainable last degree for each layer and sum."""
@@ -252,18 +316,20 @@ class Sections:
         tags = [(label, index) for label, space in enumerate(spaces)
                 for index in range(len(space))]
         labels = [label for label, _ in tags]
+        generic = generic_specialization(finite)
+
         def generic_representatives(matrix, groups):
             cache = {}
 
             def independent(indices):
                 key = tuple(sorted(indices))
                 if key not in cache:
-                    cache[key] = len(key) == len(polynomial_pivots(matrix[:, list(key)]))
+                    cache[key] = len(key) == matrix[:, list(key)].rank()
                 return cache[key]
 
             return independent_representatives(groups, independent)
 
-        chosen = generic_representatives(finite, labels)
+        chosen = generic_representatives(generic, labels)
         if len(chosen) != count:
             return None
         at_infinity = independent_representatives(
@@ -276,7 +342,7 @@ class Sections:
         tight_labels = set()
         for label in range(count):
             copies = [i for i, group in enumerate(labels) if group == label]
-            doubled = generic_representatives(finite.row_join(finite[:, copies]),
+            doubled = generic_representatives(generic.row_join(generic[:, copies]),
                                               labels + [count] * len(copies))
             if len(doubled) == count:
                 tight_labels.add(label)

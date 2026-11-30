@@ -3,6 +3,7 @@
 > 2026-11-30（按审阅意见重写）。对象是 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md)
 > §5 第 1 项。本文把位长记账写到可引用的程度：归一化、次数/高度界、坏素数的 Bézout 判据与计数、
 > 多数票 + CRT。仍不声称实现常数与模素数 Smith 的具体算法细节（后者引用 Kannan）。
+> 这份记录讨论完整 Smith 计算路线。主定理走局部加边秩分支。全部行列式因子可另用[截断 Taylor 秩](PINNED_RANK_STRATIFICATION.md#7-用截断-taylor-秩恢复全部行列式因子)确定性计算。
 
 ## 1. 编码与归一化
 

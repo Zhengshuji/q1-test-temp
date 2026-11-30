@@ -16,6 +16,9 @@
 > - **一般分裂型搜索**：固定型以逐点独立代表和最大紧集合判定。允许列的求值像形成嵌套旗后，紧集合只能是前缀，动态规划只保存列数、末项与次数和。可达维数逐一接入双边行满秩提升区间，无需逐型枚举。全频率充分性另有超越次数证明，并由 28 个符号泛型 gcd 样本交叉检验。[固定型判据](workspace/kronecker/PINNED_FIXED_SPLITTING.md) · [动态规划](workspace/kronecker/PINNED_SPLITTING_DP.md)
 >   原型进一步为每个列数与次数和只保留最大末项。表缩到 $O(n^2)$ 个槽位及 $O(n^3)$ 次前缀检查，三字段表的 Lean 验证仍作为基线。
 > - **有理见证**：固定型判定已改用拟阵交和 gcd 分支，逐步缩小列空间后恢复指定阶或最小阶见证。精确回归覆盖 4 组原始输入、12 组动态规划对照和 24 组受限列空间对照。通用充分性和位复杂度仍依据纸面证明。[见证提取](workspace/kronecker/PINNED_WITNESS.md) · [精确原型](workspace/kronecker/verify_pinned_pipeline.py)
+> - **秩分层复核**：主定理的固定型判定走加边秩查询。另有截断 Taylor 秩的确定性多项式位算法恢复矩形秩亏铅笔的全部行列式因子，6 组与精确 Smith 一致。[推导](workspace/kronecker/PINNED_RANK_STRATIFICATION.md#7-用截断-taylor-秩恢复全部行列式因子)
+>   原型已切换为模平方自由因子的 Schur 消元。原始子式比值给出每个标准余式的统一系数高度界。[模消元](workspace/kronecker/PINNED_RANK_STRATIFICATION.md#8-模平方自由因子的-schur-消元)
+>   一般频率的线性拟阵现用一次整数特化取得，整点由所有子式的统一系数界给出。一般频率与复制标签的独立性查询复用同一整数矩阵。[位界](workspace/kronecker/PINNED_FIXED_SPLITTING.md#一个整数频率保留全部子式的零性)
 > - **独立小实例对照**：原始坐标 Gröbner 判定与 Kronecker 原型在 61 项行满秩、4 项输出独立和 3 项行槽测试上全部一致。35 个有理见证均直接通过未压缩增广矩阵校验。单个长滑窗块给出固定行下任意长的阶数空档。[对照证明](workspace/kronecker/PINNED_DEC_AUDIT.md) · [原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 > - **阶谱覆盖**：一个最小见证的核丛列可任意删除，得到压缩维数的子集和族。结合统一提升宽度 $\delta$，全局最长内部缺口不超过 $\max(0,D-\delta)$，并可用实际见证的各列次数精细化。一个原始例子复用同一最小见证覆盖了全部 $3$ 到 $12$ 阶。[推导与构造](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 > - **固定纤维旁线**：Gram–Sylvester 从给定有理 $H=LN$ 出发，在承诺可行时给出期望多项式位的有理见证。17 个压缩特化与直接 gcd 一致。原始固定行约束从线性方程直接推导。此结果供核验固定纤维，整体复杂度以 Kronecker 主线为当前复核对象。[固定纤维笔记](workspace/kronecker/FIXED_H_GRAM_SYLVESTER.md) · [讨论原稿](workspace/direct_Find/1.md)

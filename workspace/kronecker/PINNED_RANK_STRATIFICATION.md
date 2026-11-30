@@ -2,7 +2,7 @@
 
 > 2026-11-30。按 [PINNED_FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) §"用 gcd 分支代替不可约因子分解"
 > 与 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) §5 的路线，把"异常频率上的秩查询"归约到一个
-> 独立的代数命题。本文给出**正确性**（初等）与**剩余算法缺口**；不声称位复杂度已闭合。
+> 独立的代数命题。第 4–6 节保留早期 Smith 算法路线。第 7 节给出计算全部行列式因子的确定性多项式位算法。
 
 ## 1. 命题（秩分层）
 
@@ -121,7 +121,53 @@ $\delta_j=\prod_{i\le j}s_i$（$j\le\rho$），$j>\rho$ 时 $\delta_j=0$；一�
 - 位复杂度、见证提取与原始模型对应仍见 [PINNED_MAIN_THEOREM](PINNED_MAIN_THEOREM.md) §5–6 与
   [PINNED_WITNESS](PINNED_WITNESS.md)。
 
-## 7. 相关文件
+## 7. 用截断 Taylor 秩恢复全部行列式因子
+
+**命题。** 对稠密有理表示的 $M(t)\in\mathbb Q[t]^{r\times s}$，一般秩 $\rho$ 及所有首一行列式因子 $\delta_0,\ldots,\delta_\rho$ 可在确定性多项式位时间内计算。计算调用有理线性代数、行列式和一元 gcd。Smith 形仅用于证明正确性。
+
+设元素次数至多 $d$。求一般秩和一个非零 $\rho$ 阶参考子式 $\Delta$，可用 $\min(r,s)d+1$ 个整数处的特化秩与子式插值。$\rho=0$ 时只输出 $\delta_0=1$。若 $\Delta$ 为常数，则所有非零行列式因子都为 $1$。其余情形令 $L=\deg\Delta$，$p$ 为 $\Delta$ 的首一平方自由部分。因为 $\delta_\rho\mid\Delta$，所有非零赋值都来自 $p$ 的根。
+
+对 $h=1,\ldots,L$ 构造 $rh\times sh$ 块矩阵 $J_h(M;t)$。块 $(i,j)$ 在 $i\ge j$ 时为 $M^{(i-j)}(t)/(i-j)!$，其余为零。对 $\alpha$ 特化后，它表示 $M(\alpha+\varepsilon)$ 在 $\overline{\mathbb Q}[\varepsilon]/(\varepsilon^h)$ 上的乘法。
+
+记 Smith 非零因子为 $u_1\mid\cdots\mid u_\rho$，$v_i(\alpha)=\operatorname{ord}_{t=\alpha}u_i$。Smith 两侧的幺模变换代入 $\alpha+\varepsilon$ 后仍可逆。每个因子的局部单位乘法也可逆，因此第 $i$ 个因子贡献 $\max(0,h-v_i(\alpha))$ 的秩。矩形零块的贡献为零。于是
+
+$$
+z_h(\alpha):=\rho h-\operatorname{rank}J_h(M;\alpha)
+=\sum_{i=1}^\rho\min(h,v_i(\alpha)).
+$$
+
+取 $z_0=0$，差 $z_h-z_{h-1}$ 恰为赋值至少 $h$ 的因子数。所有赋值至多 $L$，且按 Smith 因子的整除顺序非降。因此
+
+$$
+\operatorname{ord}_{t=\alpha}\delta_j
+=\sum_{h=1}^{L}\max(0,j+z_h(\alpha)-z_{h-1}(\alpha)-\rho).
+$$
+
+**根集合细化。** 初始以 $p$ 表示所有根。对每个 $h$，用加边子式和 gcd 按 $J_h$ 的特化秩细化每个当前因子。当前主元子式须在分支的全部根上非零。一个加边子式的 gcd 给出其消失的根，在其余根上升级主元。若所有加边子式都消失，则由 Schur 补得到该分支的秩。每层始终划分同一个 $p$ 的根集合，故最多有 $\deg p$ 个非空因子。各末端因子上的赋值序列恒定，用上式计算其在 $\delta_j$ 中的指数，再相乘即可。
+
+**位界。** $L\le\rho d$。Taylor 系数由原有理系数乘二项式系数得到，所以矩阵尺寸、次数与位长均受 $\operatorname{poly}(r,s,d,\mathcal L)$ 控制。加边子式可直接在当前矩阵上用有理行列式和插值计算。每个根至多经历 $h\min(r,s)$ 次主元升级，所有真分裂按根分割，因此每一层的总节点数是多项式。分支因子始终整除同一个 $p$，位长由其因子高度界控制。输出的每个 $\delta_j$ 整除 $\Delta$，重构也保持多项式次数与位长。
+
+[精确回归](verify_pinned_invariants.py)在 6 支铅笔上与 Smith 形的累计因子完全一致，覆盖矩形秩亏、重复根、非实根及参考子式的多余根。Kronecker 主定理继续使用更小的局部加边秩查询和所需的最高子式总重数。
+
+局部块 Toeplitz 秩与部分重数的关系可参见 Noferini–Van Dooren。这里把 Taylor 展开的中心保留为符号变量，再用 gcd 在参考子式的根集上统一重构全局行列式因子。 [Computing a compact local Smith–McMillan form](https://doi.org/10.1080/03081087.2024.2340746)
+
+## 8. 模平方自由因子的 Schur 消元
+
+主算法的局部秩查询可以直接维护模 $f$ 的 Schur 补。这里 $f$ 是原平方自由参考因子的分支因子。节点保存已消去的主元数 $k$，以及 Schur 补各项在 $\mathbb Q[t]/(f)$ 中的标准余式。初始化取原矩阵模 $f$，令 $k=0$。
+
+若全部余式为零，则每个根处的秩均为 $k$。否则取一个非零余式 $v$，令 $d=\gcd(v,f)$。在 $d$ 的根上保留当前主元数并将现有矩阵模 $d$。在 $f/d$ 的根上，$v$ 是单位，可以用模逆作一次 Schur 更新、删除一行一列，并把 $k$ 加一。每个根上都与相同标量主元的消元一致，因此返回的秩分层与加边子式算法相同。其节点数由根数和主元数的乘积界住。
+
+关键是累积 Schur 更新的**系数高度**。对任一节点，设当前消去的原始行列索引为 $I,J$，$\Delta_{I,J}$ 为相应主元子式。它在当前 $f$ 的全部根上非零。当前每个 Schur 余式都是以下有理式在商环中的唯一标准代表：
+
+$$
+\frac{\det M_{I+i,J+j}(t)}{\Delta_{I,J}(t)}\pmod f.
+$$
+
+行列索引沿选主元的顺序排列。分子和分母都可从原始查询矩阵用多项式位时间计算。考虑在幂基中乘 $\Delta_{I,J}$ 的矩阵。其系数由模 $f$ 的伴随矩阵幂给出，并具有多项式位长。它可逆，所以标准余式也可以由这一有理线性系统和分子的余式恢复。子式界由此给出对**所有节点**统一的多项式高度界。实际更新使用一元 gcd、模逆和余式运算。每轮在持久化前归约到标准余式，因而每轮运算的输入都受该界控制。模逆可用扩展 gcd，或用同一个商环乘法矩阵求解。
+
+[原型](verify_pinned_pipeline.py)已把有限异常频率的秩查询切换到这个版本。[独立算例](verify_pinned_invariants.py)在同一参考因子中包含多个不同秩、非实根及有理分母，并对换基后的秩分层做精确比较。第 7 节恢复全部行列式因子的实现也可复用此接口。
+
+## 9. 相关文件
 
 - [PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)（固定分裂型判据与 gcd 分支）
 - [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md) §5（位复杂度）

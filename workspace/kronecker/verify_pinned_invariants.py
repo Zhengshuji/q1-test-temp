@@ -1,0 +1,128 @@
+"""Exact determinant divisors from truncated Taylor ranks, with Smith as an oracle."""
+
+from itertools import combinations
+from math import factorial
+
+from sympy import Matrix, Poly, QQ, Rational, diag, eye, zeros
+
+from verify_pinned_pipeline import (
+    generic_specialization, plucker_defects, polynomial_pivots, rank_strata,
+    reference_minor, smith_factors, t,
+)
+
+
+def truncated_taylor_matrix(coefficients, cutoff):
+    rows, cols = coefficients[0].shape
+    result = zeros(rows * cutoff, cols * cutoff)
+    for j in range(cutoff):
+        for order, coefficient in enumerate(coefficients[:cutoff - j]):
+            i = j + order
+            result[i * rows:(i + 1) * rows, j * cols:(j + 1) * cols] = coefficient
+    return result
+
+
+def determinantal_divisors(matrix):
+    """Return monic delta_0 through delta_rho over QQ[t], without factoring."""
+    pivots = polynomial_pivots(matrix)
+    rho = len(pivots)
+    divisors = [Poly(1, t, domain=QQ) for _ in range(rho + 1)]
+    if not rho:
+        return divisors
+    reference = reference_minor(matrix[:, list(pivots)])
+    bound = reference.degree()
+    if bound == 0:
+        return divisors
+
+    coefficients = [matrix]
+    strata = [(reference.sqf_part().monic(), 0, ())]
+    for cutoff in range(1, bound + 1):
+        if cutoff > 1:
+            coefficients.append(matrix.diff(t, cutoff - 1) / factorial(cutoff - 1))
+        jet = truncated_taylor_matrix(coefficients, cutoff)
+        refined = []
+        for factor, previous_defect, counts in strata:
+            for piece, rank in rank_strata(jet, factor):
+                defect = rho * cutoff - rank
+                count = defect - previous_defect
+                assert 0 <= count <= (counts[-1] if counts else rho)
+                refined.append((piece.monic(), defect, counts + (count,)))
+        strata = refined
+
+    for factor, _, counts in strata:
+        for j in range(1, rho + 1):
+            # Only the final "count" invariant factors have valuation >= cutoff.
+            valuation = sum(max(0, j + count - rho) for count in counts)
+            divisors[j] *= factor ** valuation
+    return divisors
+
+
+if __name__ == "__main__":
+    for first, second, weights, expected in (
+        (t, 1, (2, 3), (0, 1)),  # diagonal Gram alone has false roots +/-i
+        ((t**2 + 1)**2, t*(t**2 + 1)**2 / 3, (6, 7), (4, 2)),
+        (t*(t-1), t**2*(t-1), (2, 3), (2, 0)),
+    ):
+        frame = Matrix([[first, 0], [second, 0], [0, 1]])
+        reverse = diag(t**weights[0], t**weights[1], 1) * frame.subs(t, 1/t)
+        reverse = reverse.applyfunc(lambda entry: entry.expand())
+        def explicit_gcd(matrix):
+            g = Poly(0, t, domain=QQ)
+            for rows in combinations(range(matrix.rows), matrix.cols):
+                g = g.gcd(Poly(matrix[list(rows), :].det(), t, domain=QQ))
+            return g
+        common, infinity_order = plucker_defects(frame, reverse)
+        assert common == explicit_gcd(frame).monic()
+        assert (common.degree(), infinity_order) == expected
+        assert infinity_order == explicit_gcd(reverse).terms()[-1][0][0]
+    print("PASS: finite and infinity Plucker defects vs explicit minors on 3 frames")
+    # Includes distinct roots later meeting modulo a prime, an extraneous
+    # root of the reference minor, unequal multiplicities, and rank deficiency.
+    rectangular = diag(t**2, t**3, 0).row_join(zeros(3, 1))
+    change = eye(3)
+    change[1, 0] = t + 1
+    fixtures = (
+        (diag(t, t + 2), (1, 1, t * (t + 2))),
+        (Matrix([[t - 2, 0, 1], [0, t**2 + 1, 0], [0, 0, 0]]), (1, 1, t**2 + 1)),
+        (change * rectangular, (1, t**2, t**5)),
+        (Matrix([[t**2, t], [t**3, t**2]]), (1, t)),
+        (eye(2), (1, 1, 1)),
+        (zeros(2, 3), (1,)),
+    )
+    for matrix, expected in fixtures:
+        divisors = determinantal_divisors(matrix)
+        running = Poly(1, t, domain=QQ)
+        smith = [running]
+        for factor in smith_factors(matrix):
+            running = running * factor.monic()
+            smith.append(running)
+        assert divisors == smith == [Poly(x, t, domain=QQ) for x in expected]
+
+    # Exercise all rank branches over one squarefree factor, including a
+    # nonreal pair and a pivot inverse with rational coefficients.
+    full = diag(t * (t**2 + 1), (t - 1) * (t**2 + 1), t - 1)
+    left, right = eye(3), eye(3)
+    left[0, 1], right[1, 2] = Rational(1, 3) * t, Rational(2, 5) * (t + 1)
+    modulus = Poly(t * (t - 1) * (t**2 + 1) * (t - 2), t, domain=QQ)
+    actual = {}
+    for factor, rank in rank_strata(left * full * right, modulus):
+        actual[rank] = actual.get(rank, Poly(1, t, domain=QQ)) * factor.monic()
+    expected = {1: (t - 1) * (t**2 + 1), 2: t, 3: t - 2}
+    assert actual == {rank: Poly(factor, t, domain=QQ) for rank, factor in expected.items()}
+
+    # The last column is dependent on the first two; individual minors also
+    # have roots at inconvenient small integers and use rational denominators.
+    matrix = Matrix([[t - 2, Rational(1, 3), 0],
+                     [t**2 - 4, (t - 2) / 5, t + 1],
+                     [0, t - 3, Rational(1, 7)]])
+    matrix = matrix.row_join(matrix[:, 0] + matrix[:, 1])
+    specialized = generic_specialization(matrix)
+    minor_checks = 0
+    for order in range(1, min(matrix.shape) + 1):
+        for rows in combinations(range(matrix.rows), order):
+            for cols in combinations(range(matrix.cols), order):
+                exact = Poly(matrix[list(rows), list(cols)].det(), t, domain=QQ)
+                numeric = specialized[list(rows), list(cols)].det()
+                assert exact.is_zero == (numeric == 0)
+                minor_checks += 1
+    print("PASS: 6 determinant-divisor computations vs exact Smith, modular rank strata, "
+          f"and {minor_checks} minors at one generic specialization")
