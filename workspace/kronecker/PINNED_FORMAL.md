@@ -24,11 +24,18 @@ $$
 
 ### 1.2 定理
 
+在 $A\le C$、$B\le C$ 下（$B\le C$ 自动；$A\le C$ 在应用中由 $W_0\subseteq W$ 保证，
+即 $A\subseteq\rho^{-1}(W)=C$）：
+
 $$
 \exists X:\ A\le X\le C,\ X+B=C,\ \dim X=q
 \iff
 \dim(A\cap B)+\dim C\le q+\dim B\ \wedge\ q\le\dim C .
 $$
+
+**注意**：若去掉 $A\le C$，等价式不成立。反例：$V=\mathbb Q^2$、$B=C=\langle e_1\rangle$、
+$A=\langle e_2\rangle$、$q=1$，两个不等式成立但不存在 $A\le X\le C$ 的 $X$。
+Lean 声明 `pinned_lift_iff` 已显式带 `hAB : A ≤ C`、`hBC : B ≤ C`。
 
 **与论文区间的等价**：$B\le C$（因 $B=\rho^{-1}(0)\le\rho^{-1}(W)$），故
 $\dim C-\dim B=\dim W$，$\dim A-\dim(A\cap B)=\dim W_0=s_0$，$\kappa=\dim B$。
@@ -70,7 +77,7 @@ $\square$
 
 | 声明 | 内容 |
 |---|---|
-| `pinned_lift_iff` | 上述定理（无减法的和形式） |
+| `pinned_lift_iff` | 上述定理（无减法的和形式；显式带 `hAB : A ≤ C`、`hBC : B ≤ C`） |
 | `exists_between` | 中间维数引理 |
 | `finrank_sup_of_inf_bot` | 不交子空间之和的维数可加 |
 
