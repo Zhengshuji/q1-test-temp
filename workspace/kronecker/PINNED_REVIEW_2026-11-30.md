@@ -46,9 +46,34 @@ $J$ 在商丛中的一般秩 $\ge|J|+1$（否则 $B\cup J$ 紧）。这一点在
 
 ## 5. 未核对的部分
 
-- §3 的分裂定理与上同调消失（依赖 Grothendieck 分裂与 $H^1$ 计算）本轮未逐行核对；
 - §5 的动态规划"状态合并不漏解"只按文中论证读了一遍，未做独立反例搜索；
 - 位复杂度表未逐项对齐。
+
+## 6. §3 几何的逐行核对（本轮补）
+
+**约定.** 列 $s_j\in V_{e_j}=\bigoplus_i S_{a_i-e_j}=H^0(E(-e_j))=\operatorname{Hom}(\mathcal O(e_j),E)$。
+逐点独立 $\Rightarrow$ 每点非零 $\Rightarrow$ $\mathcal O(e_j)\to E$ 单射，像是次数 $e_j$ 的线子丛；
+故 $K=\bigoplus_j\mathcal O(e_j)$，$e_j\ge0$（候选次数非负）。
+
+**上同调.** $H^1(K)=\bigoplus H^1(\mathcal O(e_j))=0$（$e_j\ge-1$）；
+$H^1(K(-1))=\bigoplus H^1(\mathcal O(e_j-1))=0\iff e_j\ge0$。
+两个截面映射 $H^0(E)\to H^0(F)$、$H^0(E(-1))\to H^0(F(-1))$ 的满射分别由这两个消失给出。✓
+
+**商丛由全局截面生成.** $E$ 由 $H^0(E)$ 生成（$a_i\ge0$），$H^0(E)\twoheadrightarrow H^0(F)$，故 $F$ 生成，
+$\phi$ 逐点满射。✓
+
+**维数.** $\operatorname{rank}F=b-\nu$，$\deg F=A-\sum_j e_j$，故
+$\dim H^0(F)=\deg F+\operatorname{rank}F=A-\sum_j e_j+b-\nu=\dim W$。✓
+
+**逆向.** 给定 $e_j\ge0$ 与逐点独立的 $s_j$，令 $K=\bigoplus\mathcal O(e_j)\to E$；逐点单射使 $F=E/K$
+局部自由（纤维维数恒定）；两个 $H^1$ 消失给两个满射；对偶给出源/目标嵌入，且 $\mathcal O(e_j)\to E$
+的对偶 $E^\vee\to\mathcal O(-e_j)$ 逐点满射，限制铅笔在所有射影频率满射。✓
+
+**一处建议补写.** "逐点独立 $\Rightarrow$ 商丛局部自由"用了常秩子丛是局部直和因子的标准事实；
+建议在正文加一句"$K$ 局部自由且逐点单射，故 $F$ 局部自由"。
+
+**结论.** §3 的代数几何论证在标准结果下闭合；唯一要补的是符号约定：列是 $E(-e_j)$ 的截面
+（$\operatorname{Hom}(\mathcal O(e_j),E)$），正文现在只说"非负次数和逐点独立的列"，未点明这一点。
 
 ## 后续处理
 
