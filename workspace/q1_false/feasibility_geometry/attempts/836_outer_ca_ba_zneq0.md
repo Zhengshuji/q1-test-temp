@@ -182,6 +182,9 @@ $\ell_i$ 与纤维无关，$\sigma_i$ 只平移 $S_i$；$B\ne0$ 时 $\ell$ 不�
 此时 bad 完全由"能否选 $\sigma_i$ 使某 $\lambda$ 处共线"决定。
 $q=d'$ 时仍恒 bad（665），故 $r=1$ 的 good 只能在 $q\ge d'+1$ 出现。
 
+验证：[verify_r1_pairs.py](../verify_r1_pairs.py) 在例 2 的数据上取 30 组随机纤维参数 × 5 个 $\lambda$，
+核对 $\operatorname{rank}P(\lambda)=\operatorname{rank}\{(\ell_i,S_i)\}$（150 组全部一致）。
+
 ## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
 原本想用 $k=4,T=\mathbb Ce_1,d'=1,a=0,Z''=\operatorname{diag}(1,2,3,4)$、
@@ -252,5 +255,5 @@ $$
   [816](816_constructible_not_generic.md)；
 - 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)、
   [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)、
-  [verify_pbh_bound.py](../verify_pbh_bound.py)；
+  [verify_pbh_bound.py](../verify_pbh_bound.py)、[verify_r1_pairs.py](../verify_r1_pairs.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
