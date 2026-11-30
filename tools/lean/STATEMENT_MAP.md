@@ -1236,6 +1236,8 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 
 - `tight_union` —— Hall 下两个紧集合的并仍紧。
 - `tight_inter` —— Hall 下两个紧集合的交仍紧。
+- `hall_sup_of_tight` —— 紧 $S$ 与不交 $J$：$\dim S(S)+|J|\le\dim S(S\cup J)$，
+  即商 $V/S(S)$ 中的 Hall 条件（Rado 归纳的紧集分支）。
 
 用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$ 与秩的次模等式。
 最大紧集 $B$ 的存在性（有限并）仍是下一步。

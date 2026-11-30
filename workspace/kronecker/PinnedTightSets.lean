@@ -65,7 +65,18 @@ theorem tight_inter (E : ι → Submodule K V)
     Finset.card_union_add_card_inter A B
   omega
 
+/-- Hall survives adjoining a tight set: for a tight `S` and `J` disjoint from it,
+`dim S(S) + |J| ≤ dim S(S ∪ J)` — the Hall condition for the quotient `V / S(S)`. -/
+theorem hall_sup_of_tight (E : ι → Submodule K V)
+    (hHall : ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup E))
+    {S J : Finset ι} (hS : finrank K ↥(S.sup E) = S.card) (hdisj : Disjoint S J) :
+    finrank K ↥(S.sup E) + J.card ≤ finrank K ↥((S ∪ J).sup E) := by
+  have hHallSJ : (S ∪ J).card ≤ finrank K ↥((S ∪ J).sup E) := hHall (S ∪ J)
+  have hcard : (S ∪ J).card = S.card + J.card := Finset.card_union_of_disjoint hdisj
+  omega
+
 end PinnedTightSets
 
 #print axioms PinnedTightSets.tight_union
 #print axioms PinnedTightSets.tight_inter
+#print axioms PinnedTightSets.hall_sup_of_tight
