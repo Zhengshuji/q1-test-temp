@@ -70,27 +70,23 @@ $$\#\{\text{分支}\}=\binom{k-t}{d'-a}.$$
 
 覆盖范围：只这两组矩阵；命题本身是纸面证明。
 
-## badness 在分支上**不是**常数（$a=0$ 反例）
+## 一个失败的尝试：$a=0$ 的"变化"反例不成立
 
-同一分支 $X_{W'}$ 里可以一个点 bad、另一个点 good。取
-$$k=4,\quad T=\mathbb Ce_1\ (t=1),\quad d'=1,\quad a=0,\quad Z''=\operatorname{diag}(1,2,3,4),$$
-$W'=\mathbb Ce_3$，则 $E=q^{-1}(W')=\operatorname{span}\{e_1,e_3\}$，
-$X_{W'}=\mathrm{Gr}(1,E)\setminus\{\mathbb Ce_1\}\cong\mathbb A^1$ 连通。
+原本想用 $k=4,T=\mathbb Ce_1,d'=1,a=0,Z''=\operatorname{diag}(1,2,3,4)$、
+$W'=\mathbb Ce_3$ 构造"同一分支一好一坏"：$U=\mathbb Ce_3$ 显然 bad（$P=(\lambda-3)e_3$），
+而 $U=\operatorname{span}\{e_3+e_1\}$ 一度被算成 good。**这个 good 是错的**：
 
-| $U$ | $P(\lambda)$ | gcd | 判定 |
-|---|---|---|---|
-| $\mathbb Ce_3$ | $[0,0,\lambda-3,0]$ | $\lambda-3$ | **bad** |
-| $\operatorname{span}\{e_3+e_1\}$ | $[\lambda,0,\lambda-3,0]$ | $1$ | **good** |
+$a=0$ 时纤维点是方程 $hZ''+G\in U$、$G\in T$ 的**联立解**，不是"取 $hZ''$ 的 $T$-分量再取负"。
+对 $h=e_3+e_1$，正确解是 $G=2e_1$（此时 $hZ''+G=3(e_3+e_1)\in U$），于是
+$$P(\lambda)=\lambda(e_3+e_1)-(3e_3+e_1)-2e_1=(\lambda-3)(e_3+e_1),$$
+gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
-（$a=0$ 时纤维是单点：$G$ 由 $hZ''$ 的 $T$-分量唯一确定。薄层条件
-$d'+t-k=1+1-4=-2<a=0<d'$ 成立。）证书：[verify_badness_varies.py](../verify_badness_varies.py)。
+错误解 $G=-e_1$ 会给出 $P=[\lambda,0,\lambda-3,0]$、gcd $=1$ ——但它不满足 $hZ''+G\in U$
+（$hZ''-e_1=3e_3\notin\operatorname{span}\{e_3+e_1\}$）。证书与负对照：
+[verify_badness_a0.py](../verify_badness_a0.py)（含"$G=-e_1$ 不是纤维点"的断言）。
 
-**推论**：
-- "badness 在每支上常数"**不成立**，所以不能靠"取一支的代表点"来判定整支；
-  正确做法仍是 805 的**一般点**判定——在 $X_{W'}$ 的参数函数域上算纤维 gcd（符号计算），
-  而不是随机抽一个 $U$（随机点落在好开集里只证明 YES，不证明 NO）。
-- 结合 $\mathcal B_a$ 闭：$X_{W'}\subseteq\mathcal B_a$ $\iff$ $X_{W'}$ 的一般点 bad。
-  由于 $X_{W'}$ 是 Grassmannian 的开集，一般点可用有理图卡参数化，不需要准素分解。
+**结论**：这一例**没有**推翻"badness 在分支上为常数"；该问题仍然开放。
+教训：$a=0$ 的纤维不是自由参数，必须解联立方程，不能只按 $T$-投影消去。
 
 ## 含义
 
@@ -98,9 +94,9 @@ $d'+t-k=1+1-4=-2<a=0<d'$ 成立。）证书：[verify_badness_varies.py](../veri
   $\delta=Z''|_{V/T}$ 的不变子空间簇 $I_r(\delta)$，而不是 $\mathcal C_a$ 的抽象分解。
 - 因此"分量枚举"在最坏情形确实可能指数（$\binom{k-t}{d'-a}$），但它现在是**可计算、可参数化**的：
   每个分支是一族 $U$（$\mathrm{Gr}(d',q^{-1}(W'))$ 的开集）。
-- 对 THIN-FEAS：分支已经**显式**（每个 $X_{W'}$ 是 $\mathrm{Gr}(d',q^{-1}(W'))$ 的开集），
-  但坏性在分支上不是常数（上面的 $a=0$ 反例）。所以判定 = 在每个 $X_{W'}$ 的**一般点**上做一次
-  函数域 gcd；NO 侧需要符号计算，随机点不够。
+- 对 THIN-FEAS：分支已经**显式**（每个 $X_{W'}$ 是 $\mathrm{Gr}(d',q^{-1}(W'))$ 的开集）。
+  "badness 在分支上是否常数"**仍开放**（$a=0$ 的反例尝试失败）；若常数，判定只需每支一个点；
+  若非常数，NO 侧要在一般点上做函数域 gcd，随机点不够。
 - 815 的错误计数被替换为正确的 $\binom{k-t}{d'-a}$；这也解释了为什么 805 的 $T=0$ 例给 $\binom{k}{d'}$。
 
 ## 下一步
@@ -118,8 +114,7 @@ $d'+t-k=1+1-4=-2<a=0<d'$ 成立。）证书：[verify_badness_varies.py](../veri
 $$\boxed{\ Z''(T)\subseteq T:\quad \mathcal C_a\ \text{的分支}\ \leftrightarrow\ I_r(\delta)\ \text{的分支},\ \ I_r(\delta)=\{W':\delta(W')\subseteq W'\};\ }
 $$
 特征值互异时 $I_r(\delta)$ 有限、分支数为 $\binom{k-t}{d'-a}$（可指数）。所以"分量 + 一般点"路线在一般情形
-不能靠"$\mathcal C_a$ 不可约"来消去枚举；而坏性在分支上**不是**常数（$a=0$ 反例），
-NO 侧必须在每支的一般点上做函数域 gcd。
+不能靠"$\mathcal C_a$ 不可约"来消去枚举；"badness 在分支上是否常数"仍开放（$a=0$ 的尝试失败）。
 
 ## 放弃原因
 
@@ -137,5 +132,5 @@ NO 侧必须在每支的一般点上做函数域 gcd。
   [806](806_rho_criterion_not_necessary.md)、[802](802_thin_two_extremes.md)；
 - 撤回记录：[814](814_a_dminus2_decision_plan.md)、[815](815_component_count_exponential.md)、
   [816](816_constructible_not_generic.md)；
-- 精确验证：[verify_ca_components.py](../verify_ca_components.py)；
+- 精确验证：[verify_ca_components.py](../verify_ca_components.py)、[verify_badness_a0.py](../verify_badness_a0.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
