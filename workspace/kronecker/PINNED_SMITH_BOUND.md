@@ -72,11 +72,15 @@ $M_2=\operatorname{diag}(t,t)$，秩仍为 $2$、首项系数非零，但 $\delt
 $g_j$ 为它们的本原 gcd（正首项）。因 $g_j\mid f_{j,\nu}$，存在 $u_\nu\in\mathbb Q[t]$ 使
 
 $$
-\sum_{\nu=1}^{T_j}u_\nu f_{j,\nu}=g_j,\qquad \deg u_\nu<D_j:=jd .
+\sum_{\nu=1}^{T_j}u_\nu f_{j,\nu}=g_j .
 $$
 
-把 $u_\nu$ 的系数（$T_j\cdot D_j$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数（至多 $2D_j$ 个），
-得整数矩阵 $F_j$（$2D_j$ 行）。令 $b=\operatorname{coeff}(g_j)$，$r_j=\operatorname{rank}_{\mathbb Q}F_j$。
+本文只需要一个**多项式次数界** $\deg u_\nu\le B_u$：下文把线性系统的行数记作
+$R_j:=D_j+B_u$（$D_j=jd$）。标准 Bézout 界给 $B_u=D_j$（即 $R_j=2D_j$），其证明见 §6.1；
+若只能用更弱的界，把 $R_j$ 换成 $D_j+B_u$ 即可，坏素数上界仍是多项式。
+
+把 $u_\nu$ 的系数（$T_j(B_u+1)$ 个变量）映到 $\sum_\nu u_\nu f_{j,\nu}$ 的系数（至多 $R_j$ 个），
+得整数矩阵 $F_j$（$R_j$ 行）。令 $b=\operatorname{coeff}(g_j)$，$r_j=\operatorname{rank}_{\mathbb Q}F_j$。
 Bézout 方程给出 $\operatorname{rank}F_j=\operatorname{rank}[F_j\mid b]$；取一个非零的 $r_j$ 阶子式
 $\Delta_j\in\mathbb Z\setminus\{0\}$ 作为**秩保持证书**。另取一个非零 $j$ 阶子式 $f_j^0$，
 记 $\ell_j=\operatorname{lc}(f_j^0)\ne0$。
@@ -93,20 +97,22 @@ $\bar g_j$ 次数不下降。$\square$
 
 ### 3.3 坏素数个数的上界
 
-Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le2D_j$，故
+Hadamard：$|\Delta_j|\le r_j^{r_j/2}H_j^{r_j}$，$r_j\le R_j=D_j+B_u$，故
 
 $$
-\log_2|\Delta_j|\le 2D_j\log_2H_j+D_j\log_2(2D_j),\qquad
+\log_2|\Delta_j|\le R_j\log_2H_j+R_j\log_2(2R_j),\qquad
 \log_2|\ell_j|\le \log_2H_j .
 $$
+
+（$B_u=D_j$ 时 $R_j=2D_j$，即 $\log|\Delta_j|\le2D_j\log H_j+2D_j\log(4D_j)$。）
 
 所有坏素数都包含在 $E=\prod_{j=1}^{\rho}\Delta_j\ell_j$ 的素因子中，于是不同坏素数的个数
 
 $$
-B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(2jd+1)\log_2H_j+jd\log_2(2jd)\Bigr]
-\ =\ O\Bigl(d\rho^3\bigl(\tau^\ast+\log(\rho(d+1)+2)\bigr)\Bigr).
+B_{\mathrm{bad}}\ \le\ \sum_{j=1}^{\rho}\Bigl[(R_j+1)\log_2H_j+R_j\log_2(2R_j)\Bigr],
 $$
 
+在 $B_u=D_j$ 时 $B_{\mathrm{bad}}=O\bigl(d\rho^3(\tau^\ast+\log(\rho(d+1)+2))\bigr)$。
 $d=0$ 时所有非零行列式因子为 $1$，单独处理。**注意**：$\Delta_j$ 只用于计数，不必实际构造或枚举子式。
 
 ## 4. 确定性重构：多数票 + CRT
@@ -134,16 +140,18 @@ CRT：$\prod_{p\in G}p\ge 2^{K-B_{\mathrm{bad}}}>2^{2B+1}$，故每个系数（�
 
 - 先算 $\rho=\operatorname{rank}_{\mathbb Q(t)}M^\ast$（Bareiss 无分数消元，位长多项式）；
   $j>\rho$ 时 $\delta_j=0$ 直接赋值。
-- 模素数 Smith 在 $\mathbb F_p[t]$ 上计算；降秩输入下非零不变因子个数可能随 $p$ 变化，
-  用次数向量的多数票与 $\rho$ 对齐。
+- **$\ell_j$ 的计算**：用 $\mathbb Q(t)$ 上的无分数消元取主元，得到一个非零 $j$ 阶子式及其首项系数；
+  该子式的系数由引理 2 界住，首项是其非零系数之一，位长 $\le\log_2H_j+O(1)$，代价多项式。
+- **模素数 Smith**：在 $\mathbb F_p[t]$ 上计算，引用 Kannan 的多项式矩阵算法（多项式位时间）；
+  降秩输入下非零不变因子个数可能随 $p$ 变化，用次数向量的多数票与 $\rho$ 对齐。
 - **KKS 1987 的引用范围**：其 §4 Theorem 4.1 给出**非奇异方阵**的确定性模素数重构算法；
   本文把其 Bézout 线性系统论证推广到全部 $j$ 阶子式的集合（引理 4），从而覆盖矩形、秩亏输入。
   不应把方阵定理原样写成矩形定理。
 
 ## 6. 仍未闭合
 
-1. **Bézout 次数界** $\deg u_\nu<D_j$ 的严格证明（从 $g_j\mid f_{j,\nu}$ 与
-   $\gcd_\nu f_{j,\nu}=g_j$ 推出）；
+1. **Bézout 次数界** $B_u=D_j$ 的严格证明（从 $g_j\mid f_{j,\nu}$ 与
+   $\gcd_\nu f_{j,\nu}=g_j$ 推出；若只能证到更弱的 $B_u$，§3.3 的记账已按 $R_j=D_j+B_u$ 写好）；
 2. **$\ell_j$ 的确定性计算**（找一个非零 $j$ 阶子式；用 $\mathbb Q(t)$ 上的消元主元即可，需写出位长）；
 3. 模素数 Smith 算法在矩形、秩亏输入下的复杂度引用与常数；
 4. 与 [PINNED_RANK_STRATIFICATION](PINNED_RANK_STRATIFICATION.md) 的秩对齐细节。
