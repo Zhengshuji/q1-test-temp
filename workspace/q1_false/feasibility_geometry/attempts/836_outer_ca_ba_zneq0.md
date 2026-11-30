@@ -182,16 +182,48 @@ $\operatorname{rank}P_G(\lambda_0)\le a+\operatorname{rank}L_{\lambda_0}\le d'-1
 若 $q=d'$：取 $U$ 的坐标后 $P_G(\lambda)=\lambda X-Y_D$ 是方阵（$X$ 满列秩、$q=d'$），
 $\det$ 是次数 $d'$、首项 $\det X\ne0$ 的多项式，必有复根，任意 $G$ 都 bad。
 
-（充分性）设可控且 $q>d'$。固定 $U$ 的分解 $U=S\oplus W_0$，在 $U$ 的坐标下
-$$P_G(\lambda)=\bigl[\,L_\lambda\ \big|\ \lambda X_S-D\,\bigr]\in\mathbb C^{q\times(a+r)},$$
+（充分性）设可控且 $q>d'$。取截面 $\sigma:W\to U$，$U=S\oplus\sigma(W)$；写
+$H_U=(X_S\mid X_W)$（$q\times(a+r)$，满列秩），并令
+$$Y_\lambda:=L_\lambda H_U\in\mathbb C^{q\times r},\qquad
+\operatorname{rank}Y_\lambda=\operatorname{rank}L_\lambda=r.$$
+在 $U$ 的坐标下
+$$P_G(\lambda)=\bigl[\,Y_\lambda\ \big|\ \lambda X_S-D\,\bigr]\in\mathbb C^{q\times(a+r)},$$
 其中 $X_S\in\mathbb C^{q\times a}$ 是 $H$ 各行的 $S$-坐标，$D\in\mathbb C^{q\times a}$ **自由**（纤维方向 $S^q$，
-$\sigma_i\mapsto p_i+\sigma_i$）。固定 $\lambda$，$\operatorname{rank}L_\lambda=r$。于是
-$$\operatorname{rank}P_G(\lambda)<r+a\iff \operatorname{rank}\bigl((\lambda X_S-D)\bmod\operatorname{col}L_\lambda\bigr)\le a-1.$$
-$D\mapsto(\lambda X_S-D)\bmod\operatorname{col}L_\lambda$ 是满射仿射映射，目标是 $(q-r)\times a$ 矩阵；
+$\sigma_i\mapsto p_i+\sigma_i$）。固定 $\lambda$，$\operatorname{rank}Y_\lambda=r$。于是
+$$\operatorname{rank}P_G(\lambda)<r+a\iff \operatorname{rank}\bigl((\lambda X_S-D)\bmod\operatorname{col}Y_\lambda\bigr)\le a-1.$$
+$D\mapsto(\lambda X_S-D)\bmod\operatorname{col}Y_\lambda$ 是满射仿射映射，目标是 $(q-r)\times a$ 矩阵；
 秩 $\le a-1$ 的簇余维 $(q-r-a+1)(a-a+1)=q-d'+1$。故坏关联簇
 $\mathfrak Z\subset\mathbb A^1\times\mathbb C^{q\times a}$ 满足
 $$\dim\mathfrak Z\le qa+1-(q-d'+1)=qa-(q-d')<qa\qquad(q>d').$$
 投影 $\mathfrak Z\to\mathbb C^{q\times a}$ 不是满射，故存在非空 Zariski 开集，其中每个 $D$ 对所有 $\lambda$ 满秩。$\square$
+
+### 外层判据：不存在相容的余维一子空间（2026-11-30 审读提出，已核对）
+
+> **命题.** 设 $U\in\mathcal C_a$，$S=U\cap T$，$d'=\dim U$，$r=d'-a$。则
+> $$(A_U,B_U)\ \text{不可控}\iff\exists U':\ S\subseteq U'\subsetneq U,\ \ \dim U'=d'-1,\ \ U'Z''\subseteq U'+T.$$
+> 即：**可控 $\iff$ 不存在与 $U$ 同交空间、且自身相容的余维一子空间。**
+
+**证明.** （$\Leftarrow$）取 $K=\pi(U')\subset W$（超平面，$\dim r-1$）。$U'Z''\subseteq U'+T$ 等价于
+$F_U(U')\subseteq K$，即 $B(S)+A(K)\subseteq K$。于是可控子空间
+$\mathcal R=\sum_jA^j(\operatorname{im}B)\subseteq K\subsetneq W$，不可控。
+
+（$\Rightarrow$）不可控时 $\mathcal R\subsetneq W$ 是 $A$-不变真子空间，含 $\operatorname{im}B$。
+在 $W/\mathcal R$ 上取左特征向量（复域存在），其核给出 $W$ 中含 $\mathcal R$ 的 $A$-不变超平面 $K$。
+令 $U'=\pi_U^{-1}(K)$，则 $S\subseteq U'$、$\dim U'=d'-1$、$U'Z''\subseteq U'+T$。$\square$
+
+**推论.** $r=1$ 时唯一的 $U'$ 是 $S$，故可控 $\iff SZ''\not\subseteq T$（即 $B=F_U|_S\ne0$）。
+
+**开性.** 在 $\mathcal C_a$ 上取相对超平面丛
+$\mathfrak H=\{(U,U'):U'\subset U,\ S_U\subseteq U',\ \dim U'=d'-1\}$（纤维 $\mathrm{Gr}(r-1,W)$，proper）。
+相容条件 $U'Z''\subseteq U'+T$ 是闭条件，故其像是闭集，即**不可控集闭、可控集开**。
+于是若 $\mathcal C_a$ 不可约且含一个可控点，则一般点可控 ⇒ 在 $q>d'$ 下 THIN-FEAS = YES；
+$\mathcal C_a$ 可约时只能逐分支断言。
+
+（good 集本身是开集也可直接看出：把 $\lambda$ 齐次化到 $\mathbb P^1$，$\operatorname{rank}(sX-tM_D)<d'$
+是闭条件，$[1:0]$ 处 $sX-tM_D=X$ 满列秩，故坏集是闭集的 proper 像，good 集开。）
+
+验证：[verify_hyperplane_criterion.py](../verify_hyperplane_criterion.py)：$r=2$ 可控实例的有理网格上不存在相容 $U'$；
+$B=0$ 的 806 例中 $U'=S$ 就是相容的余维一子空间。
 
 ### 特例 $r=1$：$\ell(\lambda)\ne0$ 与"共线"判据
 
@@ -247,10 +279,11 @@ gcd 仍是 $\lambda-3$，**两个点都 bad**。
 
 ## 下一步
 
-1. **外层：$\mathcal C_a$ 上可控性的可达性**。固定 $U$ 已解决，剩下的是
-   $$\exists U\in\mathcal C_a:\ (A_U,B_U)\ \text{可控}.$$
-   可控性 $\iff$ 全部 $r\times r$ 子式的 $\gcd=1$，是 $U$ 的**开条件**；若 $\mathcal C_a$ 不可约且含一个可控点，
-   则一般点可控 ⇒ THIN-FEAS = YES。所以问题变成：$\mathcal C_a$ 是否含可控点（或整层不可控）。
+1. **外层：$\mathcal C_a$ 上可控性的可达性**。固定 $U$ 已解决；用子空间判据，
+   剩下的是
+   $$\exists U\in\mathcal C_a:\ \text{不存在相容的}\ S\subseteq U'\subsetneq U,\ \dim U'=d'-1.$$
+   不可控集是闭集（相对超平面丛的 proper 像），故若 $\mathcal C_a$ 不可约且含一个可控点，
+   则一般点可控 ⇒ THIN-FEAS = YES；$\mathcal C_a$ 可约时逐分支判。
 2. **一般 $Z''$ 的 $\mathcal C_a$ 分量结构**：$Z''(T)\not\subseteq T$ 时不再是 $\delta$-不变子空间的并；
    若 $\mathcal C_a$ 可约，需逐支判可控性。
 3. 与 [802](802_thin_two_extremes.md) 的 $\lambda=0$ 机制对接：$UZ''\subseteq T\cap U$ 对应
@@ -267,6 +300,8 @@ $$
 两者是同一个 **PBH 商空间判据**的特例。更强的结论是：**固定 $U$ 的纤维可行性有完整分类**——
 good $\iff(A,B)$ 可控且 $q>d'$，且一般纤维点 good（任意 $r$）。
 于是外层只剩一个问题：**$\mathcal C_a$ 中是否存在 $(A,B)$ 可控的 $U$**（$q>d'$ 是全局条件）。
+这个条件还可写成纯子空间形式：不存在相容的 $S\subseteq U'\subsetneq U$、$\dim U'=d'-1$；
+不可控集闭、可控集开，故不可约 $\mathcal C_a$ 上只需一个可控点。
 
 ## 放弃原因
 
@@ -293,5 +328,6 @@ good $\iff(A,B)$ 可控且 $q>d'$，且一般纤维点 good（任意 $r$）。
   [verify_tinv_all_bad.py](../verify_tinv_all_bad.py)、[verify_qd_a0.py](../verify_qd_a0.py)、
   [verify_pbh_bound.py](../verify_pbh_bound.py)、[verify_r1_pairs.py](../verify_r1_pairs.py)、
   [verify_r1_classification.py](../verify_r1_classification.py)、
-  [verify_general_classification.py](../verify_general_classification.py)；
+  [verify_general_classification.py](../verify_general_classification.py)、
+  [verify_hyperplane_criterion.py](../verify_hyperplane_criterion.py)；
 - 综述：[THIN_STRATUM_SUMMARY.md](../THIN_STRATUM_SUMMARY.md)。
