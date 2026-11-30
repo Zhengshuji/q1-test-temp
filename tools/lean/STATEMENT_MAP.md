@@ -1227,3 +1227,17 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   \bigl(\forall e,\ \dim V_e\ge\#\{i:e\le d_i\}\bigr)$。
 
 全频率版本（$c(e)=\min_x\dim V_e(x)$）仍纸面。
+
+## PinnedOrder.lean —— 阶数区间的两端（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedOrder.lean`，`namespace PinnedOrder`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 两条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_MAIN_THEOREM](../../workspace/kronecker/PINNED_MAIN_THEOREM.md) §7
+> 的阶数区间 $r_0+\dim W-s_0\le q\le\dim W+\kappa$。
+
+- `finrank_le_map_add_ker` —— $\dim L\le\dim(L.\mathrm{map}\,\rho)+\dim\ker\rho$
+  （$\rho|_L$ 的秩零度 + $\ker(\rho|_L)=L\cap\ker\rho$，复用 `PinnedRankSurplus.finrank_comap_subtype_of_le`）。
+- `finrank_map_le` —— $\dim(L.\mathrm{map}\,\rho)\le\dim L$。
+
+即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；提升商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。
