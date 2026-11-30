@@ -297,6 +297,11 @@ $$\boxed{\ \dim H\cdot\dim\ker\bar C_{R,H}\ }$$
 这与 845 前面失败的 Kronecker 约化不同——那里用的是 $\bar V/R_T$，
 把 $N/R_T$ 外的信息也丢了；这里限制在 $N$ 内，公式精确。
 
+> **Lean 验证**：[LinearLift.lean](../LinearLift.lean) 的 `exists_psi_iff`（可解性 $\iff$ 像包含）、
+> `ker_postcomp_equiv`（核 $\cong\operatorname{Hom}(H,\ker C)$）与
+> `finrank_ker_postcomp`（$\operatorname{finrank}=\dim H\cdot\dim\ker C$）；
+> 精确核对脚本 [verify_linear_lift_dim.py](../verify_linear_lift_dim.py) 在 1607 个实例上确认同一公式。
+
 **核对**：[verify_rel_RT.py](../verify_rel_RT.py)：$N=\mathbb C^3,R_T=\mathbb Ce_1,A_Q=J_3,b=2$ 的 195 个随机 $E$ 上，
 两边（原条件 vs $C_R(K)\subseteq H$ 加提升方程）完全一致（[初步验证]，样本级；命题本身是纸面证明）。
 

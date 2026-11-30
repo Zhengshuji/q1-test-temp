@@ -1180,3 +1180,16 @@ $R_T^\infty$ 的构造与三层分解仍是纸面。
 - `invariantFamily` / `reachable_family_eq` —— 两个"含 `range B` 的不变子空间族"是同一集合。
 - `reachable_eq` / `reachable_isLeast` / `reachable_isLeast_feedback` —— 两族的最小元（`sInf`，
   即可达子空间）相同，且 `sInf` 确为 `IsLeast`。
+
+## LinearLift.lean —— 线性提升与核维数（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/LinearLift.lean`，`namespace LinearLift`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[845](../../workspace/q1_false/feasibility_geometry/attempts/845_outer_parametrization.md)
+> 的 $R_T$-relative 提升方程（`exists_psi_iff`、解空间维数）。
+
+- `exists_psi_iff` —— $(∃ψ,\ C\circ ψ=D)\iff\operatorname{range}D\le\operatorname{range}C$。
+- `postcomp` / `ker_postcomp_equiv` —— $ψ\mapsto C\circ ψ$ 的核与 $H→_{ₗ}\ker C$ 线性等价。
+- `finrank_ker_postcomp` —— `finrank ker(postcomp) = finrank H * finrank (ker C)`
+  （即 845 修正后的 $\dim H\cdot\dim\ker\bar C$，错误公式 $\dim\ker\bar C$ 的 Lean 反例）。
