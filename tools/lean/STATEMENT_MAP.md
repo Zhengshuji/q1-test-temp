@@ -1129,3 +1129,19 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 
 这是 [PINNED_MAIN_THEOREM](../../workspace/kronecker/PINNED_MAIN_THEOREM.md) §4 异常点补齐的线性步骤。
 一般频率、关联集维数与有理特化仍是纸面。
+
+## PinnedHyperplaneRename.lean —— 变元重编号包装（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedHyperplaneRename.lean`，
+> `namespace PinnedHyperplaneRename`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 声明只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_HYPERPLANE_RESTRICTION](../../workspace/kronecker/PINNED_HYPERPLANE_RESTRICTION.md) 的 rename 包装。
+
+- `exists_slope_restriction_ne_zero_rename` —— 对任意变量置换 $\sigma$，
+  $F\ne0$、`degreeOf (σ.symm 0) F ≤ B` ⟹ 存在 $c$ 使
+  $(e\,(\mathrm{rename}\,\sigma\,F)).\mathrm{eval}\,(C(c)\cdot X_j)\ne0$；
+  用 `renameEquiv` 的单射性保持非零、`degreeOf_rename_of_injective` 搬运次数界。
+
+**尚未形式化**：把 `finSuccEquiv` 后的 `eval` 与原始编号下的显式代入 $X_a\mapsto cX_b$
+对照（`rename`-`aeval` 交换律）。
