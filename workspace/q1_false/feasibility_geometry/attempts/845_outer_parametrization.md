@@ -87,11 +87,30 @@ $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\ \dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E
 - $Z''=0$：$A_T=0\Rightarrow R_T=0,\tau=0$，$\mathcal E_a=\mathrm{Gr}(b,\bar V)$，$\mathcal C_a$ 不可约（818）；
 - $Z''(T)\subseteq T$：条件退化为 $A_Q(E)\subseteq E$，$\mathcal E_a$ 是 $A_Q$ 的不变子空间簇，
   特征值互异时是 $\binom{k-t}{b}$ 个点，逐点纤维 $\mathrm{Gr}(a,T)$（836 的分量计数）；
-- 一般情形：外层几何**全部集中在 $\mathcal E_a$**——一个 Grassmannian 里由
-  Schubert 型条件与秩条件切出的闭集；$S$ 与 $\phi$ 只是可计算维数的纤维。
+- 一般情形：外层几何**全部集中在 $\mathcal E_a$**；$S$ 与 $\phi$ 只是可计算维数的纤维。
 
-**推论（维度）.** 在 $E$ 处，$\dim\mathcal C_a=\dim\mathcal E_a+a(\dim T_E-a)+b(t-a-\rho(E))$
+**推论的维度.** 在 $E$ 处，$\dim\mathcal C_a=\dim\mathcal E_a+a(\dim T_E-a)+b(t-a-\rho(E))$
 （在 $\rho$ 与 $\dim T_E$ 常值的层上）。
+
+## 修正：$\mathcal E_a$ 一般**不是**闭集（2026-11-30 审读）
+
+上面的"$\mathcal E_a$ 是闭集"是错的。反例：$\bar V=\mathbb C^3$、$R_T=\langle e_1,e_2\rangle$、$b=2$、
+$A_Qe_1=e_3,\ A_Qe_2=A_Qe_3=0$。任意二维 $E\ne R_T$ 都有 $R_T+E=\bar V$，故条件自动成立；
+只有 $E=R_T$ 失败（$A_Q(R_T)=\mathbb Ce_3\not\subseteq R_T$）。所以
+$$\mathcal E_a=\mathrm{Gr}(2,3)\setminus\{R_T\}$$
+是**开集而非闭集**。正确的说法：$\mathcal E_a$ 是构造集（局部闭集之并）。
+
+按 $d=\dim(E\cap R_T)$ 分层，$\mathcal E_a=\bigcup_d\mathcal E_{a,d}$，$d_{\min}=\max(a-t+\tau,\ b-(k-t-\tau),\ 0)$。
+审读给出的两条结论（待核对）：
+
+1. $\overline{\mathcal E_a}=\overline{\mathcal E_{a,d_{\min}}}$（闭包由最小交维层控制）；
+2. 若 $A_Q(R_T)\subseteq R_T$，令 $Q=\bar V/R_T$、$\bar A$ 为诱导算子，则
+   $$\mathcal E_{a,d}\longrightarrow \mathrm{Gr}(d,R_T)\times\operatorname{Inv}_{b-d}(\bar A)$$
+   是仿射丛，纤维 $\operatorname{Hom}(W,R_T/F)$（维 $(b-d)(\tau-d)$）；每个分支维数
+   $\dim C+b(\tau-d)$，且 $\operatorname{Irr}(\overline{\mathcal E_a})\leftrightarrow\operatorname{Irr}(\operatorname{Inv}_{b-d_{\min}}(\bar A))$。
+3. 若 $A_Q(R_T)\not\subseteq R_T$，没有诱导 endomorphism；审读把它化为 Kronecker 表示
+   $(p,D):Q\rightrightarrows Q/S$（$S=\operatorname{im}(qA_Q|_{R_T})$），条件变成 $p(W)\subseteq\hat W$、$D(W)\subseteq\hat W$ 的
+   子表示问题。这一段是**审读输入，本文未核对**。
 
 ## 秩分层（下一步的载体）
 
@@ -99,13 +118,13 @@ $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\ \dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E
 $$\rho(E)=\tau-\dim(R_T\cap E)\in\{0,\dots,\tau\},\qquad d_E=\dim T_E=t-\tau+\dim(R_T\cap E).$$
 在每个 $\rho$-层（即 $\dim(R_T\cap E)$ 固定）上：
 
-- $\mathcal E_a$ 由 $A_Q(E)\subseteq R_T+E$（$E$ 的闭条件）与 Schubert 条件 $\dim(R_T\cap E)\ge a-t+\tau$ 切出；
+- $\mathcal E_a$ 由 $A_Q(E)\subseteq R_T+E$（**不是闭条件**，见上）与 Schubert 条件 $\dim(R_T\cap E)\ge a-t+\tau$ 切出；
 - $\mathcal C_a$ 的纤维维数固定为 $a(d_E-a)+b(t-a-\rho)$。
 
 需要回答的两个问题：
 
-1. $\mathcal E_a$ 的分支数是否被 $k,t,a,b$ 的多项式界住？
-   （$T$-不变时是 $\binom{k-t}{b}$，但那类数据已被整层坏定理排除，见 836。）
+1. $\overline{\mathcal E_a}$ 的分支数是否被 $k,t,a,b$ 的多项式界住？
+   （$R_T=0$ 时已经是 $\binom{k-t}{b}$，但那类数据被整层坏定理排除，见 836；$R_T\ne0$ 时见上两条审读结论。）
 2. 每个分支是否有理参数化（或至少可计算的一般点）？
 
 ## 验证
@@ -125,9 +144,10 @@ $\dim T_E=t-\tau+\dim(R_T\cap E)$ 与 $\rho(E)=\dim(R_T+E)-b$ 两个公式。
 ## 最终结论
 
 $$\boxed{\ \mathcal C_a\ \text{是}\ \mathcal E_a\ \text{上的族：每个 }E\text{ 的纤维不可约，维数 }a(\dim T_E-a)+b(t-a-\rho(E)).\ }$$
-外层几何全部集中在
+外层几何集中在
 $$\mathcal E_a=\{E\in\mathrm{Gr}(b,\bar V):\dim(R_T\cap E)\ge a-t+\tau,\ A_Q(E)\subseteq R_T+E\},$$
-一个由 Schubert 型条件与秩条件切出的闭集；$S$ 与 $\phi$ 只是可计算维数的纤维。
+一个**构造集**（一般不是闭集）；其闭包由最小交维层 $\mathcal E_{a,d_{\min}}$ 控制。
+$S$ 与 $\phi$ 只是可计算维数的纤维。
 
 ## 放弃原因
 

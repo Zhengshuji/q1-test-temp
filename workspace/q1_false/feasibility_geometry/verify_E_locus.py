@@ -64,3 +64,23 @@ for _ in range(20):
     cond = rank([A_Q.col(j) for j in range(b)] + R_T + E) == rank(R_T + E)
     checks += 1
 print("OK:", checks, "组 (Z'', E) 上 dim T_E 与 rho 的公式一致")
+
+# --- 反例：E_a 一般不是闭集 ---
+m3 = 3
+e3 = [sp.Matrix([[1 if j == i else 0 for j in range(m3)]]) for i in range(m3)]
+R3 = [e3[0], e3[1]]
+A3 = sp.zeros(m3, m3)
+A3[0, 2] = 1  # 行作用：e1 -> e3
+
+
+def in_E(E):
+    # A(E) ⊆ R3 + E 且 dim(E∩R3) ≥ 1（b=2, c=1）
+    inter = rank(E + R3) - rank(R3)
+    return inter >= 1 and rank([v * A3 for v in E] + E + R3) == rank(E + R3)
+
+
+assert not in_E(R3), "E=R 应当失败"
+for E in ([e3[0], e3[2]], [e3[1], e3[2]], [e3[0] + e3[1], e3[2]]):
+    assert in_E(E), "E≠R 应当成功"
+print("反例核对：E=R 失败、E≠R 成功 ⇒ E_a = Gr(2,3)\\{R} 是开集，不是闭集")
+
