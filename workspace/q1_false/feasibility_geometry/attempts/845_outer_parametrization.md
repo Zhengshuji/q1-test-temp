@@ -332,6 +332,12 @@ $H\in\operatorname{Inv}_h(\widehat A)$，$\psi\in\operatorname{Hom}(H,N/K)$ 自�
 故对 $\operatorname{Inv}_h(\widehat A)$ 的分支 $C$，
 $$\boxed{\dim\mathcal E_{\mathrm{sat},d}(C)=b(r-d)+\dim C.}$$
 
+> **精确核对**：[verify_saturated_dim.py](../verify_saturated_dim.py) 在 $(n,r,d,h)$ 的 57 个组合 × 3 实例上，
+> 用显式矩阵秩独立算出 $k=d+(n-r)$、$\dim(R/F)$、$\dim\mathrm{Hom}(L,R/F)=(n-r)(r-d)$、
+> $\dim\mathrm{Hom}(H,N/K)=h(r-d)$，并断言总维数 $(r-d)(d+n-r+h)=b(r-d)$；
+> 9090 条断言全过，7 个负对照按预期计数生效。注意 $(r-d)$ 与 $(n-k)$ 在 $k=n-r+d$ 时是恒等式，
+> 所以有区分力的是"$k$ 取错"的版本（脚本 N4）。这是 `[精确验证 171/171]`，不是证明。
+
 **边界**：$b<n-r+c$ 时饱和层为空，所有可行 $E$ 都只能落在非饱和层——那里才需要 (I)+(III)。
 
 > **注意区分**：这一节算的是**相容性**（$E$-locus）的结构；good/bad 还要叠加固定 $U$ 的可控性判据（836），两者不能混为一谈。
