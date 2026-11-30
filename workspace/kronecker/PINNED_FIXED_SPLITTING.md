@@ -37,7 +37,7 @@ $$
 
 若一般频率处不能选出独立代表，则失败。通过 [Rado 的独立代表判据](https://doi.org/10.1093/qmath/os-13.1.83)，以下可假定 $r(J)\ge |J|$。称等号成立的集合为紧集合。秩函数的次模性和这些不等式说明紧集合对取并、取交都封闭。令 $B$ 为所有紧集合的并。
 
-> **取并/取交封闭已 Lean 化**：[PinnedTightSets.lean](PinnedTightSets.lean) 的
+> **取并与取交的封闭性已 Lean 化**：[PinnedTightSets.lean](PinnedTightSets.lean) 的
 > `tight_union`、`tight_inter`：在 Hall 条件 $\forall J,\ |J|\le\dim S(J)$ 下，
 > 两个紧集合的并、交仍紧；用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$
 > 与秩的次模等式。最大紧集合 $B$ 的**存在性**（对紧集合族取有限并）仍是纸面/下一步。

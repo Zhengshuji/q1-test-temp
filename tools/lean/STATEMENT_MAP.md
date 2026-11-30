@@ -1228,7 +1228,7 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 
 全频率版本（$c(e)=\min_x\dim V_e(x)$）仍纸面。
 
-## PinnedTightSets.lean —— 紧集合对并/交封闭（2026-12-01）
+## PinnedTightSets.lean —— 紧集合对取并、取交都封闭（2026-12-01）
 
 > **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedTightSets.lean`，`namespace PinnedTightSets`。
 > **构建**：已接入聚合图；`lake build MyProof` exit 0；两条声明只含 `propext, Classical.choice, Quot.sound`。
