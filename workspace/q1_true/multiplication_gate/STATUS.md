@@ -119,6 +119,9 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
 - [841](attempts/841_minimal_quotient.md)：**最小商空间 $S_*$ 上的精确改写 $(\mathrm{IC}_*)$**——商 $S_*$ 总是无损
   （$S_*\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 且 $S_*\subseteq S$）；840 是 $S_*=S$ 的特例；
   835 的 $S_*=0$ 使商平凡，$(\mathrm{IC}_*)$ 精确。838 的 caveat 由此解决：不是"必须用 $B$"，而是"商 $S_*$"。
+- [842](attempts/842_finite_spectrum.md)：**$S_*$ 的有限谱公式**——固定门可行时取 $M_0$ 使 $H_{A,0}=M_0H_0$，
+  则 $S_*=\bigcap_{\mu\in\sigma(M_0)}\operatorname{row}((\mu I-M_0)H_0)$；只需至多 $r_0$ 个特征值。
+  841 因此把"$\forall\lambda$"化成有限谱点。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
