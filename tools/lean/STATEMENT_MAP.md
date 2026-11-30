@@ -1046,3 +1046,19 @@
 
 前缀条件 `prefixOK` 作为 Boolean 输入；其数学内容（$c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$）
 仍由固定型判据与饱和行列式的纸面证明保证。
+
+## PinnedMaxLast.lean —— 最大末项压缩（2026-11-30）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedMaxLast.lean`，`namespace PinnedMaxLast`
+> （`import MyProof.PinnedDP`）。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> `#print axioms`：三条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_SPLITTING_DP](../../workspace/kronecker/PINNED_SPLITTING_DP.md) §"按最大末项压缩状态"。
+
+- `tableMax_sound` —— 压缩表的每一项都是合法路径。
+- `tableMax_complete` —— 任一合法路径在压缩表中有同 `(count,total)` 且末项不小于它的代表
+  （`allowed_mono`：更大的末项允许较小末项的全部追加）。
+- `tableMax_dimension_iff` —— 压缩表的可达源维数 $\iff$ 存在合法路径给出该维数。
+
+压缩的具体实现（`insert` / `compress`）保留每个 `(count,total)` 中末项最大的那一项；
+`prefixOK` 仍是 Boolean 输入。
