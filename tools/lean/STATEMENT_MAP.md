@@ -1209,3 +1209,19 @@ $R_T^\infty$ 的构造与三层分解仍是纸面。
   $\sigma(\rho_Re)+k$，$k\in E\cap R$（图分解的逐点形式）。
 
 $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
+
+## PinnedPrefix.lean —— 逐点 Hall = 前缀条件（2026-12-01）
+
+> **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedPrefix.lean`，`namespace PinnedPrefix`。
+> **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
+> 两条声明均只含 `propext, Classical.choice, Quot.sound`。
+> **出处**：[PINNED_SPLITTING_DP](../../workspace/kronecker/PINNED_SPLITTING_DP.md)
+> §"充要的前缀条件"的第一项（逐点 Hall $\iff c(e_j)\ge j$）。
+
+- `sup_eq_min` —— 递减子空间族下，$J$ 的和等于最小标签处的空间。
+- `hall_iff_prefix` —— 对有限标签集 $L$：
+  $\bigl(\forall J\subseteq L,\ \dim\sum_{e\in J}V_e\ge|J|\bigr)\iff
+  \bigl(\forall e\in L,\ \dim V_e\ge\#\{e'\in L:e'\ge e\}\bigr)$。
+
+该版本按不同标签计数；同一次数重复时的列类型版本（$\#\{i:e\le d_i\}$）论证相同，尚未单独形式化；
+全频率版本（$c(e)=\min_x\dim V_e(x)$）仍纸面。
