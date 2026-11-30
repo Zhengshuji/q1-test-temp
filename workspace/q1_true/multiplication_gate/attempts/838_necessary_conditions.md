@@ -74,8 +74,9 @@ $$\operatorname{rank}[H_0;X]=2\quad(\text{$H_0=e_1$ 与 $X$ 的 $e_2$ 方向独�
 (IC) 在 $\lambda=1$ 给出 $1=2$，失败。
 
 真正的 $P(1)=H-H_A$ 还含 $S$-分量 $-s_i e_1$，使秩回到 2；这个分量不在 $\mathcal E_S$ 里。
-**所以 838 最初的 caveat 成立**：$S_*\subsetneq S$ 时 $\mathcal E_S$ 可能丢信息（835 即失败例），
-需用 $B$ 基准或补 $\lambda=1$ 的谱缺陷数据。
+**所以 838 最初的 caveat 成立**：$S_*\subsetneq S$ 时 $\mathcal E_S$ 可能丢信息（835 即失败例）。
+但 [841](841_minimal_quotient.md) 证明：把商空间换成 $S_*$ 本身即无损，835 的 $S_*=0$ 使商平凡、$(\mathrm{IC}_*)$ 精确。
+所以正确的修正是"商 $S_*$"，而不是"必须用 $B$"。
 
 > **二次修正记录（2026-11-30）**：本轮中途曾误称"835 的 (IC) 精确"，原因是把
 > $\operatorname{rank}[H_0;X]$ 算成 1（用了错误的 $X$ 代表）。正确值是 2，IC 在 $\lambda=1$ 失败；

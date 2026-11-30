@@ -802,5 +802,6 @@ num	file	title	direction	subdirection	strategy
 838	838_necessary_conditions.md	非冗余扩展必要条件：m≥t+1（r≤s0+m-1）与 η_B≥1；835 的 K_S 不满足分因子条件	q1_true	multiplication_gate	proof
 839	839_spectral_defect.md	S_*=∩row P0 的零空间刻画 S_*^⊥=Σker P0；830/834 有 S_*=S，835 为 0⊊S	q1_true	multiplication_gate	proof
 840	840_Sstar_exact.md	S_*=S（即 S⊆row P0(λ) ∀λ）⇒ 837 的 (IC) 精确；充分方向已证	q1_true	multiplication_gate	proof
+841	841_minimal_quotient.md	最小商空间 S_* 上的精确改写 (IC_*)：商 S_* 总是无损；840 是 S_*=S 特例	q1_true	multiplication_gate	proof
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
 836	836_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof

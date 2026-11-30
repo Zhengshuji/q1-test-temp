@@ -116,6 +116,9 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
   $S\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 时，$(5a)\wedge(5b)\iff$ (IC)。
   证明只用两个秩不变事实（$RN-X$、$(\lambda RN-RAN)-(\lambda X-Y)$ 的行落在 $S$ 中）。
   835 的 $S_*\subsetneq S$ 且 (IC) 在 $\lambda=1$ 失败（838 已直接核验）；$S_*$ 判据只是充分，不声称必要。
+- [841](attempts/841_minimal_quotient.md)：**最小商空间 $S_*$ 上的精确改写 $(\mathrm{IC}_*)$**——商 $S_*$ 总是无损
+  （$S_*\subseteq\operatorname{row}P_0(\lambda)\ \forall\lambda$ 且 $S_*\subseteq S$）；840 是 $S_*=S$ 的特例；
+  835 的 $S_*=0$ 使商平凡，$(\mathrm{IC}_*)$ 精确。838 的 caveat 由此解决：不是"必须用 $B$"，而是"商 $S_*$"。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
