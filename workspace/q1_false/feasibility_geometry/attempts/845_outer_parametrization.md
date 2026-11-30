@@ -112,6 +112,25 @@ $$\mathcal E_a=\mathrm{Gr}(2,3)\setminus\{R_T\}$$
    $(p,D):Q\rightrightarrows Q/S$（$S=\operatorname{im}(qA_Q|_{R_T})$），条件变成 $p(W)\subseteq\hat W$、$D(W)\subseteq\hat W$ 的
    子表示问题。这一段是**审读输入，本文未核对**。
 
+## 可控性的 $(S,E,\phi)$ 形式
+
+把 836 的超平面判据翻译到参数化上。
+
+> **命题 5.** $U=(S,E,\phi)$ 可控 $\iff$ 不存在余维一子空间 $E'\subset E$ 使
+> $(S,E',\phi|_{E'})$ 相容，即 $A_T(S)\subseteq E'$ 且 $\bar A_T'\circ\phi|_{E'}=-\bar A_Q'|_{E'}$
+> （带撇的量按 $E'$ 的商计算）。
+
+**证明.** 836 的判据：$U$ 不可控 $\iff\exists U'$，$S\subseteq U'\subsetneq U$，$\dim U'=d'-1$，$U'$ 相容。
+这样的 $U'$ 满足 $U'\cap T=S$（因 $S\subseteq U'\subseteq U$），故 $E'=\pi(U')\subset E$ 余维一，
+且 $U'$ 的 $\phi'$ 只能是 $\phi|_{E'}$（两者都是 $U$ 内同一组提升的模 $S$ 类）。
+相容性按命题 2 即得。反过来由 $(E',\phi|_{E'})$ 取 $U'=S\oplus\{\sigma(e)+t_e:e\in E'\}$ 即可。$\square$
+
+**推论.** 可控性只依赖 $E$ 的余维一子空间旗与 $\phi$ 的限制；$S$ 只通过条件 $A_T(S)\subseteq E'$ 进入。
+
+这就把外层问题进一步写成：
+
+$$\exists (S,E,\phi):\ A_T(S)\subseteq E,\ \bar A_T\circ\phi=-\bar A_Q|_E,\ \text{且对每个余维一 }E'\subset E,\ (S,E',\phi|_{E'})\ \text{不相容}.$$
+
 ## 秩分层（下一步的载体）
 
 由命题 4，$\mathcal E_a$ 上的自然分层参数是
