@@ -29,6 +29,8 @@ $\deg_x C\ge B+1>B$，矛盾。$\square$
 > （同文件的 `finSuccEquiv_eval_eq_aeval`：
 > $\mathrm{eval}_a\circ\mathrm{finSuccEquiv}=\mathrm{aeval}(\mathrm{Fin.cases}\,a\,(\lambda j.X_j))$，
 > 用 `MvPolynomial.algHom_ext` 在生成元上验证）。
+> **仍未形式化**：把这三者合成为原始环中的显式代入多项式 `aeval (X_a ↦ c X_b) F`
+> （需要 `aeval_rename` 与 `rename σ.symm` 的一步合成）。
 
 ## 2. 证书与次数界
 

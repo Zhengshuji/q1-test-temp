@@ -1146,4 +1146,5 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
   =\mathrm{aeval}\bigl(\mathrm{Fin.cases}\,a\,(\lambda j.\,X_j)\bigr)$，
   用 `MvPolynomial.algHom_ext` 在生成元上验证（`Fin.cases` 归纳）。
 
-于是超平面定理在原始编号下的代入 $X_a\mapsto cX_b$ 已由这两条接通。
+**仍未形式化**：把两条合成为原始环中的显式代入多项式 `aeval (X_a ↦ c X_b) F`
+（需要 `aeval_rename` 与 `rename σ.symm` 的一步合成）。
