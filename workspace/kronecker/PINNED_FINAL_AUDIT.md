@@ -17,8 +17,13 @@ $$
 | B | 最大可行空间 $W_{\max}$ 与右块 $(b,a_i)$，$b+a_\Sigma\le n$ | 纸面 | [MAIN §2](PINNED_MAIN_THEOREM.md) | 截断核 $\mathscr N_d$ |
 | C | 允许列空间 $V_e\subseteq\bigoplus_i S_{a_i-e}$ | 纸面 | [FS](PINNED_FIXED_SPLITTING.md)、[DP](PINNED_SPLITTING_DP.md) | 线性系统 |
 | D | 前缀条件 $c(e_j)\ge j$、$g(e_j)=j\Rightarrow s_j=D(e_j)$；DP 状态合并 | 纸面 + Lean + 回归 | [DP](PINNED_SPLITTING_DP.md)、`PinnedDP.lean` | $g,c,D$ 的计算 |
-| E | 固定型判据：逐点 Hall + 最大紧集 $B$ 处处独立 | 纸面（两条独立证明）+ 回归 | [FS](PINNED_FIXED_SPLITTING.md)、[SELECTION](PINNED_SELECTION_PROOF.md) | 拟阵交 + 秩查询 |
-| F | 有理见证提取：超平面收缩 | 纸面 + 回归 | [WITNESS](PINNED_WITNESS.md)、[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) | E 的判定器 |
+| E | 固定型判据：逐点 Hall + 最大紧集 $B$ 处处独立 | 纸面（两条独立证明）+ Lean（严格秩余量、取商独立）+ 回归 | [FS](PINNED_FIXED_SPLITTING.md)、[SELECTION](PINNED_SELECTION_PROOF.md) | 拟阵交 + 秩查询 |
+| F | 有理见证提取：超平面收缩 | 纸面 + Lean（超平面因子计数）+ 回归 | [WITNESS](PINNED_WITNESS.md)、[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) | E 的判定器 |
+
+**Lean 覆盖（9 个模块，`lake build MyProof` 9133 jobs exit 0）**：
+`PinnedLift`、`PinnedChains`、`PinnedDP`、`PinnedMaxLast`、`PinnedHyperplaneUnivariate`、
+`PinnedHyperplaneMultivariate`、`PinnedRankSurplus`、`PinnedExceptional`、`PinnedHyperplaneRename`。
+§4 的关联集维数与 §3 几何仍是纸面。
 
 **局部工具**：秩分层（[RANK §1–3](PINNED_RANK_STRATIFICATION.md)）、Taylor 秩（§7）、
 模 $f$ Schur 消元（§8）、最大子式 gcd 商环公式（[MAX_MINOR](PINNED_MAX_MINOR_GCD.md)）、
@@ -36,11 +41,13 @@ $$
 
 ## 3. 仍未闭合
 
+[纸面复核记录](PINNED_PAPER_REVIEW.md) 已走查主链并修正标架、平方自由模数及计费的表述。以下第 2 项只涉及备选的完整 Smith 计算。主算法用商环秩和模 Schur，完整 Smith 的中间次数界不进入主定理。
+
 1. **显式常数**：账本只给 $\operatorname{poly}$ 阶；$O(n^8)$ 查询数的系数与每层常数未写。
 2. **Storjohann 中间次数界**：[SMITH §5](PINNED_SMITH_BOUND.md) 的 $O(nd)$ 需与 Prop. 7.16 的操作模型逐项对齐。
 3. **独立复核**：整链仍是"候选证明链"；本文档不改变这一点。
-4. **Lean**：建议先形式化两条独立的核心引理——最大子式 gcd 商环恒等式、超平面因子计数引理；
-   §4 判据与 §3 几何暂不形式化。
+4. **Lean**：剩余缺口是把超平面定理合成为原始环中的显式代入（`rename`-`aeval` 交换 + `Fin` 算术）；
+   最大子式 gcd 商环恒等式需要 Smith 形，Mathlib 无现成实现；§4 判据与 §3 几何暂不形式化。
 
 ## 4. 外部审阅者的检查顺序
 
