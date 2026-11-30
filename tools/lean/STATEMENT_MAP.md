@@ -1275,5 +1275,9 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 - `finrank_add_le_of_disjoint_ker` —— **$[C;L]$ 版本的 $\kappa-p$ 修正**：若 $C\le\ker\rho$、
   $L\le\rho^{-1}(W')$、$L\cap C=0$，则
   $\dim L+\dim C\le\dim W'+\dim\ker\rho$，即 $q\le\dim W+\kappa-p$。
+- `finrank_comap_eq` —— $W'\le\mathrm{range}\,\rho$ 时
+  $\dim\rho^{-1}(W')=\dim W'+\dim\ker\rho$。
+- `exists_map_eq_finrank_add_ker` —— **上端可达**：$L=\rho^{-1}(W')$ 满足
+  $L.\mathrm{map}\,\rho=W'$ 且 $\dim L=\dim W'+\dim\ker\rho$。
 
 即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；提升商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。

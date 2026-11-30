@@ -112,8 +112,45 @@ theorem finrank_add_le_of_disjoint_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
     _ ≤ finrank K ↥P := Submodule.finrank_mono hsup_le
     _ = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) := hP
 
+/-- Dimension of the preimage `ρ⁻¹(W')` when `W'` lies in the range of `ρ`. -/
+theorem finrank_comap_eq (ρ : V →ₗ[K] W) (W' : Submodule K W)
+    (hW' : W' ≤ LinearMap.range ρ) :
+    finrank K ↥(W'.comap ρ) = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) := by
+  let P : Submodule K V := W'.comap ρ
+  have hrank := LinearMap.finrank_range_add_finrank_ker (ρ.comp P.subtype)
+  have hrange : LinearMap.range (ρ.comp P.subtype) = W' := by
+    ext x
+    constructor
+    · rintro ⟨p, rfl⟩
+      exact p.2
+    · intro hx
+      rcases hW' hx with ⟨v, rfl⟩
+      exact ⟨⟨v, hx⟩, rfl⟩
+  have hker : LinearMap.ker (ρ.comp P.subtype) = (LinearMap.ker ρ).comap P.subtype := by
+    ext x
+    constructor <;> intro hx <;> exact hx
+  have hfin : finrank K ↥(LinearMap.ker (ρ.comp P.subtype))
+      = finrank K ↥(LinearMap.ker ρ) := by
+    rw [hker]
+    exact PinnedRankSurplus.finrank_comap_subtype_of_le (fun x hx => by
+      show ρ x ∈ W'
+      rw [LinearMap.mem_ker.mp hx]
+      exact W'.zero_mem)
+  rw [hrange, hfin] at hrank
+  exact hrank.symm
+
+/-- **Upper endpoint realized**: `L = ρ⁻¹(W')` maps onto `W'` and has dimension
+`dim W' + dim ker ρ`. -/
+theorem exists_map_eq_finrank_add_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
+    (hW' : W' ≤ LinearMap.range ρ) :
+    ∃ L : Submodule K V, L.map ρ = W' ∧
+      finrank K ↥L = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) :=
+  ⟨W'.comap ρ, Submodule.map_comap_eq_of_le hW', finrank_comap_eq ρ W' hW'⟩
+
 end PinnedOrder
 
 #print axioms PinnedOrder.finrank_le_map_add_ker
 #print axioms PinnedOrder.finrank_map_le
 #print axioms PinnedOrder.finrank_add_le_of_disjoint_ker
+#print axioms PinnedOrder.finrank_comap_eq
+#print axioms PinnedOrder.exists_map_eq_finrank_add_ker
