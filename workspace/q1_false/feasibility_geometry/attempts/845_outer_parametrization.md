@@ -291,6 +291,17 @@ $A_Qe\in R_T+E\iff\rho(A_Qe)\in H$。对 $h=0$ 的所有 $k\in K$ 要求 $C_R(K)
 > 即上面"$A_Qe\in R_T+E\iff\rho(A_Qe)\in H$"这一步；
 > 图分解与 $\psi$ 方程仍是纸面。
 
+> **图分解的逐步核对（2026-12-01）**：
+> 1. 对 $e\in E$，令 $h=\rho(e)\in H$；取 $e_h\in E$ 使 $\rho(e_h)=h$（$H=\rho(E)$ 的定义）。则
+>    $r_h:=e_h-\sigma(h)\in\ker\rho=R_T$，且 $e-e_h\in E\cap R_T=K$。于是
+>    $e=(e-e_h)+\sigma(h)+r_h$，即 $E=K+\{\sigma(h)+\tilde\psi(h)\}$；
+> 2. 换一个提升 $e_h'$ 只差 $K$，故 $\tilde\psi(h)\bmod K$ 与提升无关，$\psi:H\to R_T/K$ 良定义
+>    （但依赖 $\sigma$，这正是"截面变换引理"要处理的对象）；
+> 3. 取 $e=k+\sigma(h)+\tilde\psi(h)$，则 $\rho(A_Qe)=C_R(k)+D_R(h)+C_R(\tilde\psi(h))$；
+>    这里 $C_R(\tilde\psi(h))$ 需要 $\tilde\psi$ 的代表，换代表差一个 $K$ 元素，
+>    仅当 $C_R(K)\subseteq H$ 时它在 $Q/H$ 中良定义——这与命题的第一条条件正好一致。
+> 因此命题的陈述与证明在纸面上是闭合的；Lean 目前只覆盖第 0 步（商形式）。
+
 > **截面变换（待证引理）**：换一个截面 $\sigma_R'$，$D_R$ 与 $\psi_R$ 会相应改变，但"$C_R(K)\subseteq H$
 > 与提升方程可解"这组条件不变。这保证参数化不依赖坐标选择；证明应是把 $\sigma_R'-\sigma_R$ 的
 > $R_T$ 分量吸收进 $\psi_R$。目前按纸面推导使用，尚未写成引理。
