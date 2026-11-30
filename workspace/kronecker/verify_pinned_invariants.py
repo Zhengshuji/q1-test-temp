@@ -144,3 +144,47 @@ if __name__ == "__main__":
     ]
     assert any(r != 0 for r in restrictions)
     print("PASS: diagonal-substitution counterexample and hyperplane restriction counts")
+
+    # deg(g_rho) = rho*deg(Delta) - rank_Q(M mod Delta), independent of Smith.
+    def quotient_rank(matrix, modulus):
+        m, n = matrix.shape
+        degree = modulus.degree()
+        if degree == 0:
+            return 0
+        mod = Poly(modulus, t, domain=QQ).monic()
+        columns = []
+        for j in range(n):
+            for k in range(degree):
+                column = []
+                for i in range(m):
+                    entry = Poly(matrix[i, j] * t**k, t, domain=QQ).rem(mod)
+                    coefficients = entry.all_coeffs()
+                    coefficients = [0] * (degree - len(coefficients)) + coefficients
+                    column.extend(coefficients)
+                columns.append(column)
+        return Matrix(m * degree, n * degree,
+                      [columns[j][i] for i in range(m * degree) for j in range(n * degree)]).rank()
+
+    max_minor_fixtures = [
+        diag(t, t),
+        diag(1, t),
+        diag(t, t**2),
+        Matrix([[t, 0, 1], [0, t, t]]),
+        Matrix([[t - 1, t], [t, t + 1]]),
+    ]
+    identity_checks = 0
+    for candidate in max_minor_fixtures:
+        pivots = polynomial_pivots(candidate)
+        if not pivots:
+            continue
+        reference = Poly(reference_minor(candidate[:, list(pivots)]), t, domain=QQ).monic()
+        degree = reference.degree()
+        if degree == 0:
+            continue
+        rho = len(pivots)
+        delta_rho = determinantal_divisors(candidate)[-1]
+        lhs = delta_rho.degree()
+        rhs = rho * degree - quotient_rank(candidate, reference)
+        assert lhs == rhs, (candidate, lhs, rhs)
+        identity_checks += 1
+    print(f"PASS: max-minor gcd identity on {identity_checks} matrices")
