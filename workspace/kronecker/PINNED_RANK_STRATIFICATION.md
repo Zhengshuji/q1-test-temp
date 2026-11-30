@@ -13,10 +13,11 @@ $$
 \delta_j(M)=\gcd\{\text{全部 }j\times j\text{ 子式}\},\qquad \delta_0=1
 $$
 
-（约定全零族的 gcd 为 $0$）。令 $g_j=\gcd(p,\delta_j)$（取首一、平方自由），并置
+（$j>\min(r,s)$ 时没有 $j$ 阶子式，约定 $\delta_j=0$；并约定 $\gcd(p,0)=p$。）
+令 $g_j=\gcd(p,\delta_j)$（取首一、平方自由），并置
 
 $$
-p_\rho=\frac{g_{\rho+1}}{g_\rho}\qquad(\rho=0,1,\dots).
+p_\rho=\frac{g_{\rho+1}}{g_\rho}\qquad(\rho=0,1,\dots,m),\qquad m=\min(r,s).
 $$
 
 **命题.** 对 $p$ 的每个根 $\alpha$（在 $\overline{\mathbb Q}$ 中），
@@ -25,7 +26,7 @@ $$
 p_\rho(\alpha)=0\iff \operatorname{rank}M(\alpha)=\rho .
 $$
 
-且 $p=\prod_\rho p_\rho$（差一个非零常数）。
+并且 $p=\prod_{\rho=0}^{m}p_\rho$（首一形式下严格相等）。
 
 ## 2. 证明
 
@@ -49,8 +50,14 @@ $$
 =\{\alpha:p(\alpha)=0,\ \operatorname{rank}M(\alpha)=\rho\}.
 $$
 
-又 $\bigcup_\rho\{\operatorname{rank}=\rho\}$ 覆盖 $p$ 的全部根，且各层不交，故
-$p=\prod_\rho p_\rho$（差常数）。$\square$
+又 $\bigcup_{\rho=0}^{m}\{\operatorname{rank}=\rho\}$ 覆盖 $p$ 的全部根，且各层不交。
+取 $m=\min(r,s)$：$\delta_{m+1}=0$，故 $g_{m+1}=p$；又 $g_0=\gcd(p,1)=1$。于是望远镜乘积给出
+
+$$
+\prod_{\rho=0}^{m}p_\rho=\frac{g_{m+1}}{g_0}=p
+$$
+
+（首一化后严格相等）。$\square$
 
 ## 3. 用到拟阵交查询上
 
