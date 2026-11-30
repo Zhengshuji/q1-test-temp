@@ -55,14 +55,28 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 ## 5. 模块 E：固定型判定
 
 - 地面集 $\mathcal G$：各 $V_{e_j}$ 的基向量之并，$|\mathcal G|\le\sum_j\dim V_{e_j}\le O(n^2)$；
-- 一次拟阵交：$N=|\mathcal G|=O(n^2)$；标准增广路算法 $O(N)$ 轮、每轮 $O(N^2)$ 次交换测试，
+- **拟阵交实例数**：一般频率测试、无穷远测试、$k$ 个复制标签的紧集合测试、有限异常频率的分支测试，
+  共 $Q_{\rm MI}=O(k+\deg p+1)$ 个实例；
+- **每个实例**：$N=|\mathcal G|=O(n^2)$；标准增广路算法 $O(N)$ 轮、每轮 $O(N^2)$ 次交换测试，
   故保守为 $O(N^3)=O(n^6)$ 次独立性查询（**不**沿用早期的 $O(n^2)$ 乐观计数）；
-- 一次查询：$M_S$ 为 $N_0\times h$，$N_0=A+b\le n$、$h\le N_0$，元素次数 $\le n$、高度
-  $\operatorname{poly}(\mathcal L)$（[RANK §3.1](PINNED_RANK_STRATIFICATION.md#31-查询子矩阵-m_st-的规模与位长)）；
-- 查询的模 $f$ Schur 分支：节点数 $O(n\deg f)\le O(n^2)$，单节点 $\operatorname{poly}(\mathcal L)$
-  （[RANK §8](PINNED_RANK_STRATIFICATION.md#8-模平方自由因子的-schur-消元)）；
-- 异常频率分支：叶子 $\le\deg p\le n^2$，故一次固定型判定的总查询数为
-  $O(n^6)\cdot O(n^2)=O(n^8)$（保守），仍为 $\operatorname{poly}(n)$。
+- **每次查询**：求值矩阵 $M_S\in\mathbb Q[t]^{b\times h}$（$b=\operatorname{rank}E$、$h\le b$），
+  元素次数 $\le n$、高度 $\operatorname{poly}(\mathcal L)$
+  （[RANK §3.1](PINNED_RANK_STRATIFICATION.md#31-查询矩阵系数空间与纤维空间)）；
+- **每查询的 Schur 分支**：节点数 $O(n\deg f)\le O(n^2)$，单节点 $\operatorname{poly}(\mathcal L)$
+  （[RANK §8](PINNED_RANK_STRATIFICATION.md#8-模平方自由因子的-schur-消元)）。
+
+层次化计数（不要把不同层混成一个"查询数"）：
+
+| 层次 | 计数 |
+|---|---|
+| 拟阵交实例 | $O(k+\deg p)$ |
+| 每实例独立性查询 | $O(N^3)=O(n^6)$ |
+| 每查询 Schur 节点 | $O(n\deg f)=O(n^2)$ |
+| 每 Schur 节点 | $\operatorname{poly}(\mathcal L)$ 位 |
+
+合计：$Q_{\rm ind}=O((k+\deg p)\,n^6)$。用粗界 $\deg p\le n^2$ 得 $O(n^8)$；
+用结构化界 $\deg p\le A\le n$ 得 $O(n^7)$。一次固定型判定的位成本再乘每查询的
+Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
 
 ## 6. 模块 F：见证恢复
 
@@ -84,7 +98,7 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 **定理 1（DEC$_{\rm slot}$/DEC$_{\rm full\text{-}row}$/DEC$_{\rm out\text{-}indep}$ ∈ P）.**
 三种约定分别按上面的判据，总时间 $\operatorname{poly}(\mathcal L)$。
 
-**定理 2（OPT ∈ P）.** 同一 DP 给出 $w_{\min}$；三种约定各自的 $q_{\min}$ 可算，
+**定理 2（OPT ∈ PO）.** 同一 DP 给出 $w_{\min}$；三种约定各自的 $q_{\min}$ 可算，
 总时间 $\operatorname{poly}(\mathcal L)$。
 
 **定理 3（FIND ∈ FP）.** 由 §6 的收缩恢复 $R$，输出长度与时间均 $\operatorname{poly}(\mathcal L)$；

@@ -136,12 +136,17 @@ if __name__ == "__main__":
     assert diagonal_minor != 0
     assert diagonal_minor.subs({us3: z * us1, us4: z * us2}) == 0
 
-    # Hyperplane factor counting: for deg C <= 2 in the shrinking block, three
-    # non-proportional hyperplanes must contain one with nonzero restriction.
-    certificate = (us3 - us1) * (us4 - us2) + us3
-    restrictions = [
-        certificate.subs({us3: c * us1, us4: c * us2}) for c in range(3)
-    ]
+    # Hyperplane factor counting on a single block: deg C <= 2 in x, three
+    # non-proportional forms x2 = c*x1 must contain one nonzero restriction.
+    x1, x2 = symbols("x1 x2")
+    certificate = x2 * (x2 - x1)
+    restrictions = [certificate.subs(x2, c * x1) for c in range(3)]
+    assert restrictions[0] == 0 and restrictions[1] == 0 and restrictions[2] != 0
+
+    # D = 0: the constant-frequency certificate is still linear in the block,
+    # so B = max(1, 2D) = 1 and one of two hyperplanes must survive.
+    degree_zero = x2
+    restrictions = [degree_zero.subs(x2, c * x1) for c in range(2)]
     assert any(r != 0 for r in restrictions)
     print("PASS: diagonal-substitution counterexample and hyperplane restriction counts")
 

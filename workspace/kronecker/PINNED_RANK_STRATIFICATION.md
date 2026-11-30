@@ -75,24 +75,32 @@ $$
 若两支都非空，就在两支上分别重启拟阵交；由于 $f$ 平方自由，非平凡二分树的叶子数
 $\le\deg f$，节点数 $O(\deg f)$。
 
-### 3.1 查询子矩阵 $M_S(t)$ 的规模与位长
+### 3.1 查询矩阵：系数空间与纤维空间
 
-地面集 $\mathcal G$ 的每个元素是某个 $V_{e_j}$ 的一个基向量，统一嵌入公共坐标空间
-$\bigoplus_{i=1}^{m}S_{a_i}$（维数 $N_0=\sum_i(a_i+1)=A+b\le n$）。
+必须区分两个空间：
 
-- **列数**：若 $|S|=h>N_0$，则这 $h$ 列自动相关（列数超过环境维数），查询直接返回"不独立"，
-  不构造矩阵。故只需处理 $h\le N_0\le n$。
-- **次数**：$V_{e}$ 的分量落在 $S_{a_i-e}$，故 $M_S$ 的元素次数 $\le a_{\max}\le n$。
-- **位长**：$V_e$ 由块结构与 $W_0$ 的线性方程组定义，解出的基向量系数位长为 $\operatorname{poly}(\mathcal L)$；
-  清分母后整数高度同为 $\operatorname{poly}(\mathcal L)$。
+- **系数空间**：$V_{e}\subseteq\bigoplus_i S_{a_i-e}$，维数 $N_0=\sum_i(a_i+1)=A+b\le n$；
+  它只用于地面集大小与参数化。
+- **纤维空间**：$E=\bigoplus_{i=1}^{b}\mathcal O(a_i)$，$\operatorname{rank}E=b$；一个截面在频率 $\lambda$
+  的求值像落在 $\mathbb C^{b}$。
 
-于是 $M_S$ 是 $N_0\times h$（$h\le N_0$）的多项式矩阵，元素次数 $\le n$、高度
-$\operatorname{poly}(\mathcal L)$。$\delta_h(M_S)$ 的粗界为 $\deg\le hn\le n^2$、位长
-$\operatorname{poly}(\mathcal L)$。
+逐点独立性用的是**求值矩阵**
+$$M_S(t)\in\mathbb Q[t]^{b\times h},$$
+第 $i$ 行是第 $i$ 个块坐标在 $[1:t]$ 处的取值（次数 $\le a_i-e_j$），不是系数向量拼成的 $N_0\times h$ 矩阵。
 
-**结构化行次数.** 对主定理中的 $M_S$，第 $i$ 行来自块 $a_i-e_j$，故一个 $h$ 阶子式满足
-$\deg\le\sum_{i\in I}a_i-\sum_{j\in J}e_j\le a_\Sigma\le n$；这个更紧的界只在结构化的 $M_S$ 上成立
-（一般查询用上面的 $hn$ 粗界）。两者不冲突。
+- **列数**：若 $h>b$，则 $h$ 列在每点的像都落在 $\mathbb C^b$ 内，自动相关；故只需 $h\le b\le n$。
+- **次数**：$M_S$ 的元素次数 $\le a_{\max}\le n$；$h$ 阶子式满足
+  $$\deg\le\sum_{i\in I}a_i-\sum_{j\in J}e_j\le A\le n .$$
+- **位长**：$V_e$ 由块结构与 $W_0$ 的线性方程组定义，基向量系数位长 $\operatorname{poly}(\mathcal L)$；
+  求值不增加位长。
+
+**警告（系数独立 ≠ 逐点独立）**：单个 $\mathcal O(a)$ 中两个不同的多项式截面可以在系数空间线性独立，
+但每点的像只占一维。因此任何用 $N_0\times h$ 系数矩阵算出的秩都必须先经求值映射 $t\mapsto[1:t]$
+（或先证一条秩等价引理），否则不是逐点秩。
+
+于是 $M_S$ 是 $b\times h$（$h\le b$）的多项式矩阵，元素次数 $\le n$、高度 $\operatorname{poly}(\mathcal L)$。
+$\delta_h(M_S)$ 的粗界为 $\deg\le hn\le n^2$、位长 $\operatorname{poly}(\mathcal L)$；
+结构化子式的更紧界是上面的 $A\le n$。两者不冲突。
 
 $\gcd(f,\delta_h)$ 的位成本：主算法走 §8 的模 $f$ Schur 分支（不先算全局 $\delta_h$）；
 若用全局 $\delta_h$，则由 [PINNED_SMITH_BOUND](PINNED_SMITH_BOUND.md) §2–4 的界控制。两条路都是
