@@ -46,7 +46,7 @@ $$
 > 其中 `sup_eq_min` 给出 $\sum_{e\in J}V_e=V_{\min J}$。取 $L=\{e_1,\dots,e_k\}$ 降序排列即得 $c(e_j)\ge j$。
 > 同一次数多列的情形见 [PinnedPrefixColumns.lean](PinnedPrefixColumns.lean) 的
 > `hall_iff_prefix_columns`：把标签集换成有限列类型 $\iota$ 与次数映射 $d:\iota\to\mathbb N$，
-> 前缀计数换成 $\#\{i:e\le d_i\}$，同一论证（$J\subseteq\{i:e\le d_i\}$ + 最小元）。
+> 前缀计数换成 $\#\{i:e\le d_i\}$，同一论证（$J\subseteq\{i:e\le d_i\}$ 取最小标签）。
 > 全频率版本（$c(e)=\min_x\dim V_e(x)$）由逐点版本取最小得到，仍是纸面。
 
 对于满足 $g(e_j)=j$ 的前缀，前 $j$ 列均取值于饱和子丛 $F_{e_j}$。一般独立的任意一组选列给出非零行列式截面
