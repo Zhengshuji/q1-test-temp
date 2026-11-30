@@ -179,6 +179,41 @@ $E=\bar V$（$\not\subseteq R_T$）时 Kalman 秩 $1<2$（不可控，bad）。
 $$E\subseteq R_T,\ A_Q\text{-不变},\ \dim E=b,\quad (A_Q|_E,\ A_T|_S)\ \text{可控},$$
 即一个**有限维不变子空间 + 可控性**问题；$b>\tau$ 时整层直接 NO。
 
+## $R_T^\infty$ 三层分解（2026-11-30 审读，已核对）
+
+设 $N=R_T^\infty=\sum_{j\ge0}A_Q^j(R_T)$（于是 $A_Q(N)\subseteq N$），$Q_\infty=\bar V/N$、$\widehat A$ 为诱导算子。
+对 $E$ 记
+$$K=E\cap N,\qquad H=\pi_\infty(E),\qquad \dim K+\dim H=b.$$
+取截面 $\sigma:Q_\infty\to\bar V$，把 $E$ 写成图
+$$E=K\oplus\{\sigma(h)+\tilde\psi(h):h\in H\},\qquad \psi:H\to N/K.$$
+
+> **定理（精确三层分解）.** $A_Q(E)\subseteq R_T+E$ 当且仅当
+> 1. **(I)** $A_Q(K)\subseteq R_T+K$；
+> 2. **(II)** $\widehat A(H)\subseteq H$；
+> 3. **(III)** $\mathscr L_{K,H}(\psi)=-\eta_\sigma$，
+>    其中 $\mathscr L(\psi)=\alpha_K\psi-j_K\,\psi\,\widehat A|_H$，
+>    $\alpha_K(n+K)=A_Qn+(R_T+K)$、$j_K:N/K\to N/(R_T+K)$ 为自然商、
+>    $\eta_\sigma(h)=A_Q\sigma(h)-\sigma(\widehat Ah)\bmod R_T+K$。
+
+**证明.** 先用模律 $(R_T+E)\cap N=R_T+(E\cap N)=R_T+K$。
+对 $x=k+x_h$（$k\in K$、$x_h=\sigma(h)+\tilde\psi(h)$），$A_Qx=A_Qk+A_Qx_h$。
+$A_Qk\in N$，故 $A_Qk\in R_T+E\iff A_Qk\in R_T+K$，即 (I)。
+$A_Qx_h\in R_T+E$ 要求 $\pi_\infty(A_Qx_h)=\widehat A(h)\in H$，即 (II)；
+在 (II) 下 $A_Qx_h-x_{\widehat Ah}\in N$，于是 $A_Qx_h\in R_T+E\iff$ 该差 $\in R_T+K$，即 (III)。$\square$
+
+**推论 1（粗替换只是必要条件）.** $A_Q(E)\subseteq R_T+E\Rightarrow A_Q(E)\subseteq N+E$，反之不成立。
+反例（[verify_rinf_counterexample.py](../verify_rinf_counterexample.py)）：$\bar V=\mathbb C^5$、$R_T=\mathbb Ce_1$、
+$A_Qe_1=e_2$、$A_Qe_3=e_4$，其余 $0$；$N=\langle e_1,e_2\rangle$、$E=\langle e_1,e_3,e_4\rangle$：
+$A_Q(E)\subseteq N+E$ 且商条件成立，但 $e_2\notin R_T+E$。
+
+**推论 2（饱和分层）.** 若 $R_T+K=N$，则 (I)、(III) 自动成立，相容性**精确等价于** (II) $\widehat A(H)\subseteq H$。
+此时又回到商空间不变子空间问题，而 $R_T$ 本身不必不变。
+必要条件：存在饱和 $E$ 需 $b\ge\dim N-\dim R_T+c$（$c$ 为交维数下界 $a-t+\tau$ 与 $0$ 的较大者）。
+若 $N=\bar V$，则 $H=0$、无降维——这是本方法的边界。
+
+**意义**：$R_T^\infty$ 不是 $R_T$ 的替代品，而是一个**精确的三层坐标**：内部 $K$、商空间 $H$、线性提升 $\psi$。
+真正的非线性只剩 $K$、$H$ 两个 Grassmannian 参数；固定它们后是线性方程。
+
 ## 秩分层（下一步的载体）
 
 由命题 4，$\mathcal E_a$ 上的自然分层参数是
@@ -214,6 +249,9 @@ $\dim T_E=t-\tau+\dim(R_T\cap E)$ 与 $\rho(E)=\dim(R_T+E)-b$ 两个公式。
 [verify_quotient_regime.py](../verify_quotient_regime.py)：$A_Q(R_T)\subseteq R_T$ 的小例子，
 $E\subseteq R_T$ 时 Kalman 秩满（可控），$E\not\subseteq R_T$ 时秩亏（不可控）；
 并对 $E=\mathbb Ce_3$、$q=3>d'=2$ 的实例算出纤维 gcd $=1$（good）——与推论一致。
+
+[verify_rinf_counterexample.py](../verify_rinf_counterexample.py)：$R_T^\infty$ 粗替换的反例
+（$A_Q(E)\subseteq N+E$ 但 $A_Q(E)\not\subseteq R_T+E$）。
 
 ## 最终结论
 
