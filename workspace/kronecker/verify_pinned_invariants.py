@@ -176,6 +176,11 @@ if __name__ == "__main__":
         diag(t, t**2),
         Matrix([[t, 0, 1], [0, t, t]]),
         Matrix([[t - 1, t], [t, t + 1]]),
+        # Rank one, rectangular, non-monic reference minor.
+        Matrix([[t, 2 * t], [t**2, 2 * t**2]]),
+        # Rational denominators and a repeated root.
+        Matrix([[Rational(1, 2) * t, Rational(1, 3)],
+                [Rational(1, 5) * t, Rational(1, 7)]]),
     ]
     identity_checks = 0
     for candidate in max_minor_fixtures:
