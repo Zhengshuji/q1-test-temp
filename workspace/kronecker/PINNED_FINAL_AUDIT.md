@@ -54,6 +54,8 @@ $$
 
 ## 4. 外部审阅者的检查顺序
 
+先读 [方向总览](PINNED_OVERVIEW.md)（问题、主定理、证明链、证据分级与缺口的全局索引），再按下列顺序逐节检查。
+
 1. [MAIN §3](PINNED_MAIN_THEOREM.md)：$H^1(K)=H^1(K(-1))=0$、$K=\bigoplus\mathcal O(e_j)$、$\dim W$ 公式、逆向嵌入；
 2. [MAIN §4](PINNED_MAIN_THEOREM.md)：必要性（线丛平凡）、充分性（关联簇维数）、三条小引理、异常点与无穷远；
 3. [DP](PINNED_SPLITTING_DP.md)：前缀条件、最大末项压缩、完备性；
