@@ -683,6 +683,28 @@ if __name__ == "__main__":
     branch[1, 2] = irreducible
     assert not representatives_at_roots(branch, [0, 0, 1], 2, roots)
 
+    # One collective tight pair, although neither singleton is tight.
+    constant = Sections((0, 0, 0, 0), zeros(0, 4))
+    plane = [eye(4)[:, i] for i in (0, 1)]
+    complement = [eye(4)[:, i] for i in (2, 3)]
+    frozen = constant.fixed_type_tight_columns((0, 0, 0), [plane, plane, complement])
+    assert frozen is not None and {label for label, _ in frozen} == {0, 1}
+
+    # Independently intersect the zero sets of every labelled full-size minor.
+    factors = [t, t - 2, irreducible]
+    modulus = Poly(t * (t - 2) * irreducible, t, domain=QQ)
+    labels = [0, 0, 1, 1]
+    for f in factors:
+        for h in factors:
+            pencil = Matrix([[f, h, 1, 0], [0, 0, f, h], [0, 0, 0, f]])
+            obstruction = modulus
+            for i, j in product((0, 1), (2, 3)):
+                for rows in combinations(range(3), 2):
+                    minor = Poly(pencil[list(rows), [i, j]].det(), t, domain=QQ)
+                    obstruction = obstruction.gcd(minor)
+            assert obstruction.degree() == (Poly(f, t).degree() if f == h else 0)
+            assert representatives_at_roots(pencil, labels, 2, modulus) == (obstruction.degree() == 0)
+
     for lengths in [(1,), (2, 1), (3, 1, 1), (2, 2, 0)]:
         width = sum(lengths) + len(lengths)
         for pinned in [zeros(0, width), eye(width)[[0], :], Matrix([[1] * width])]:
@@ -710,7 +732,8 @@ if __name__ == "__main__":
         ((1, 1, 1), Matrix([[1, 0, 0, -1, 0, 0], [0, 0, 1, 0, 1, 0]])),
     ]:
         sections = Sections(lengths, pinned)
-        expected_dimensions = set()
+        feasible_types = set()
+        expected_last = {}
         for count in range(len(lengths) + 1):
             for increasing in combinations_with_replacement(range(max(lengths) + 1), count):
                 degrees = increasing[::-1]
@@ -718,9 +741,24 @@ if __name__ == "__main__":
                     continue
                 spaces = [sections.spaces[e][1] for e in degrees]
                 if sections.reference_generic_gcd(degrees, spaces):
-                    expected_dimensions.add(sections.source_dim - sum(degrees) - count)
+                    feasible_types.add(degrees)
+                    if degrees:
+                        key = (count, sum(degrees))
+                        expected_last[key] = max(expected_last.get(key, -1), degrees[-1])
                 generic_types += 1
-        assert set(sections.dimensions()) == expected_dimensions
+        layers = sections.splitting_layers()
+        for j, layer in enumerate(layers[1:], 1):
+            for s, last in enumerate(layer):
+                assert last == expected_last.get((j, s), -1)
+        recovered = sections.dimensions()
+        assert set(recovered) == {sections.source_dim - len(ds) - sum(ds) for ds in feasible_types}
+        for w, degrees in recovered.items():
+            assert degrees in feasible_types and w == sections.source_dim - len(degrees) - sum(degrees)
+    # The two different terminal states (1,1) and (2,0) both give w=4.
+    collision = Sections((1, 1, 1), zeros(0, 6))
+    for degrees in [(1,), (0, 0)]:
+        assert collision.reference_generic_gcd(degrees, [collision.spaces[e][1] for e in degrees])
+    assert collision.dimensions()[4] in {(1,), (0, 0)}
 
     # Three one-dimensional V_0 spaces with the same total determinant degree:
     # a double finite root, a double root at infinity, and two nonreal roots.
