@@ -1259,6 +1259,9 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   用 `finrank_span_eq_card`（独立族的张成维数 = 基数）与 `Submodule.finrank_mono`。
 - `strict_of_not_tight` —— 若无真紧集，则每个非空真子集 $J$ 满足 $|J|+1\le\dim\sum_{i\in J}E_i$。
 - `exists_nonzero` —— Hall 在单点 $\{i_0\}$ 给 $E_{i_0}$ 的非零元。
+- `hall_quotient_of_no_tight` —— 无真紧集、$v\ne0$、$i_0\notin J$ 时，
+  $\dim\bigl((\sum_{i\in J}E_i).\mathrm{map}\,q\bigr)\ge|J|$，其中 $q:V\to V/\langle v\rangle$；
+  分 $v\in\sum E_i$（用严格性）与 $v\notin$（交为零）两种情形。
 
 **充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
 按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。

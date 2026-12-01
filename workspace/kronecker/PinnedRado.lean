@@ -1,5 +1,6 @@
 import Mathlib
 import MyProof.PinnedTightSets
+import MyProof.PinnedRankSurplus
 
 /-!
 # Rado's independent-transversal theorem (linear matroid case)
@@ -11,7 +12,8 @@ Hall's condition `dim ∑_{i ∈ J} E i ≥ |J|` holds for every `J`.
 Formalized here:
 * the easy direction (independent representatives force Hall);
 * the "no proper tight set" strictness used by the induction;
-* existence of a nonzero representative when `{i0}` is not tight.
+* existence of a nonzero representative when `{i0}` is not tight;
+* Hall survives quotienting by `⟨v⟩` in the no-tight case.
 
 The full converse (Rado's theorem) is the remaining induction.
 -/
@@ -76,8 +78,100 @@ theorem exists_nonzero (E : ι → Submodule K V)
   rw [hbot] at h1
   simp at h1
 
+/-- Hall survives quotienting by `⟨v⟩` in the "no proper tight set" case:
+for `J` avoiding `i0`, the image of `∑_{i ∈ J} E i` in `V / ⟨v⟩` has dimension
+at least `|J|`. -/
+theorem hall_quotient_of_no_tight (E : ι → Submodule K V)
+    (hHall : ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup E))
+    (hno : ∀ S : Finset ι, S.Nonempty → S ≠ Finset.univ →
+      finrank K ↥(S.sup E) ≠ S.card)
+    {i0 : ι} {v : V} (hv0 : v ≠ 0)
+    {J : Finset ι} (hi0 : i0 ∉ J) :
+    J.card ≤ finrank K ↥((J.sup E).map (Submodule.mkQ (Submodule.span K ({v} : Set V)))) := by
+  let P : Submodule K V := J.sup E
+  let Q : Submodule K V := Submodule.span K ({v} : Set V)
+  let q : V →ₗ[K] V ⧸ Q := Submodule.mkQ Q
+  change J.card ≤ finrank K ↥(P.map q)
+  have hrank := LinearMap.finrank_range_add_finrank_ker (q.comp P.subtype)
+  have hrange : LinearMap.range (q.comp P.subtype) = P.map q := by
+    ext x
+    constructor
+    · rintro ⟨l, rfl⟩
+      exact Submodule.mem_map.mpr ⟨l, l.2, rfl⟩
+    · rintro ⟨l, hl, rfl⟩
+      exact ⟨⟨l, hl⟩, rfl⟩
+  have hker : LinearMap.ker (q.comp P.subtype) = (P ⊓ Q).comap P.subtype := by
+    ext x
+    constructor
+    · intro hx
+      refine ⟨x.2, ?_⟩
+      have h0 : (q.comp P.subtype) x = 0 := LinearMap.mem_ker.mpr hx
+      have h1 : q (x : V) = 0 := h0
+      rw [← Submodule.ker_mkQ Q]
+      exact LinearMap.mem_ker.mp h1
+    · intro hx
+      apply LinearMap.mem_ker.mpr
+      have h0 : (x : V) ∈ Q := hx.2
+      rw [← Submodule.ker_mkQ Q] at h0
+      exact LinearMap.mem_ker.mp h0
+  have hfin : finrank K ↥(LinearMap.ker (q.comp P.subtype)) = finrank K ↥(P ⊓ Q) := by
+    rw [hker]
+    exact PinnedRankSurplus.finrank_comap_subtype_of_le inf_le_left
+  rw [hrange, hfin] at hrank
+  by_cases hmem : v ∈ P
+  · have hQle : Q ≤ P := by
+      rw [show Q = Submodule.span K ({v} : Set V) from rfl,
+        Submodule.span_singleton_le_iff_mem]
+      exact hmem
+    have hPQ : P ⊓ Q = Q := inf_eq_right.mpr hQle
+    have hQdim : finrank K ↥Q = 1 := by
+      have := finrank_span_singleton (K := K) hv0
+      simpa [Q] using this
+    have hJne : J.Nonempty := by
+      by_contra hJ
+      have hJ0 : J = ∅ := Finset.not_nonempty_iff_eq_empty.mp hJ
+      have hPbot : P = ⊥ := by
+        show J.sup E = ⊥
+        rw [hJ0]
+        simp
+      rw [hPbot] at hmem
+      have : v = 0 := by simpa using hmem
+      exact hv0 this
+    have hJprop : J ≠ Finset.univ := by
+      intro h
+      rw [h] at hi0
+      exact hi0 (Finset.mem_univ i0)
+    have hstrict : J.card + 1 ≤ finrank K ↥P :=
+      strict_of_not_tight E hHall hno hJne hJprop
+    have hPQd : finrank K ↥(P ⊓ Q) = 1 := by
+      rw [hPQ]
+      exact hQdim
+    omega
+  · have hPQ : P ⊓ Q = ⊥ := by
+      apply le_antisymm _ bot_le
+      rintro x ⟨hxP, hxQ⟩
+      rcases Submodule.mem_span_singleton.mp hxQ with ⟨c, hc⟩
+      by_cases hc0 : c = 0
+      · have hx0 : x = 0 := by
+          rw [← hc, hc0, zero_smul]
+        rw [hx0]
+        exact Submodule.zero_mem ⊥
+      · exfalso
+        apply hmem
+        have hvc : v = c⁻¹ • x := by
+          rw [← hc]
+          simp [hc0]
+        rw [hvc]
+        exact P.smul_mem _ hxP
+    have hPQd : finrank K ↥(P ⊓ Q) = 0 := by
+      rw [hPQ]
+      simp
+    have hHallJ : J.card ≤ finrank K ↥P := hHall J
+    omega
+
 end PinnedRado
 
 #print axioms PinnedRado.hall_of_independent
 #print axioms PinnedRado.strict_of_not_tight
 #print axioms PinnedRado.exists_nonzero
+#print axioms PinnedRado.hall_quotient_of_no_tight
