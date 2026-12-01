@@ -152,9 +152,9 @@ $q_{\min}=r_0+w_{\min}-s_0$；回溯最小可达状态得到分裂型；
 | `PinnedPrefix` / `PinnedPrefixColumns` | 逐点 Hall ⟺ 前缀条件（含同一次数多列） |
 | `PinnedOrder` | 阶数区间两端、每个 $q$ 可达、$\kappa-p$ 修正 |
 | `PinnedTightSets` | 紧集合对取并/取交封闭、紧集分支商 Hall |
-| `PinnedRado` | 必要性、无紧集分支（严格性/非零元/商 Hall/提升/粘合）、紧集分支商 Hall、粘合引理、`optionEquiv` |
+| `PinnedRado` | 必要性、无紧集分支（严格性/非零元/商 Hall/提升/粘合）、紧集分支商 Hall、粘合引理、`optionEquiv`、**`rado`（Hall ⇒ 独立代表，完整强归纳）** |
 
-**Lean 尚未覆盖**：Rado 归纳装配、§2 的压缩/Kronecker 提取、§3 的丛论与上同调、
+**Lean 尚未覆盖**：§2 的压缩/Kronecker 提取、§3 的丛论与上同调、
 §4 的一般频率/有理参数化、§6 的多轮限缩循环、位复杂度成本模型。
 
 ### 4.3 精确验证（`[精确验证]` 单实例 / `[初步验证]` 参数族）

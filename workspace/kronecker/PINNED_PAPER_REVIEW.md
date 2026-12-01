@@ -79,4 +79,13 @@
 - **回归加强**：31 个小型候选分裂型逐个用独立泛型 gcd 判定；逐槽比较最大末项（含不可达标记），并检验每个输出维数回溯出的具体列表确在可行列表中；两终态同 $w$ 的例子通过。`verify_pinned_pipeline.py` 全部 PASS。
 - **判定**：未发现新的 DP 算法错误；不需要追加 Lean 任务；一般 $q1\in P$ 仍为候选证明，待独立复核。
 
+## 2026-12-01 Lean：Rado 充分性完成
+
+- `PinnedRado.rado`：**Hall 条件 ⇒ 独立代表**的完整证明。对 `Fintype.card` 强归纳；
+  无紧集分支用 `linearIndependent_option_of_quotient`，紧集分支用 `linearIndependent_sum_of_quotient`
+  与 `PinnedTightSets.hall_sup_of_tight`；`Sum`/`Option` 索引经 `Equiv.sumCompl`/`optionEquiv` 搬回。
+- 辅助 `map_finset_sup`：$(J.\mathrm{sup}\,E).\mathrm{map}\,q=J.\mathrm{sup}\,(E_i.\mathrm{map}\,q)$。
+- `lake build MyProof` **9142 jobs exit 0**；`rado` 公理仅 `propext, Classical.choice, Quot.sound`。
+- STATEMENT_MAP、OVERVIEW、FINAL_AUDIT 已同步（Rado 归纳装配不再是 Lean 缺口）。
+
 **第一遍结论**：接口在纸面上成立，未发现会改变实例的偏差；上述三点是应补的表述细节，建议下一轮逐行重推 §2.4 的三角变换与 §2.5 的坐标对应。

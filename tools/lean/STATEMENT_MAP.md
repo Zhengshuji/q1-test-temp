@@ -1248,7 +1248,7 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 用 $S(A\cup B)=S(A)\sqcup S(B)$、$S(A\cap B)\le S(A)\sqcap S(B)$ 与秩的次模等式。
 最大紧集 $B$ 的存在性（有限并）仍是下一步。
 
-## PinnedRado.lean —— Rado 判据的必要性方向（2026-12-01）
+## PinnedRado.lean —— Rado 判据（必要性与充分性，2026-12-01）
 
 > **位置**：`~/WorkSpace/lean4/MyProof/MyProof/PinnedRado.lean`，`namespace PinnedRado`。
 > **构建**：已接入聚合图；`lake build MyProof` exit 0；声明只含 `propext, Classical.choice, Quot.sound`。
@@ -1274,8 +1274,13 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   用于把 $\mathrm{Option}$ 索引的独立族搬回 $\iota$。
 
 
-**充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
-按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。
+**充分性**（Hall ⇒ 独立代表，Rado 定理本体）已形式化：
+
+- `map_finset_sup` —— 线性映射与有限上确界交换：$(J.\mathrm{sup}\,E).\mathrm{map}\,q=J.\mathrm{sup}\,(E_i.\mathrm{map}\,q)$。
+- `rado` —— **Rado 定理（线性情形）**：若每个 $J$ 满足 $|J|\le\dim\sum_{i\in J}E_i$，则存在独立代表
+  $v_i\in E_i$。对 `Fintype.card` 强归纳；无紧集分支用 `linearIndependent_option_of_quotient`，
+  紧集分支用 `linearIndependent_sum_of_quotient` 与 `PinnedTightSets.hall_sup_of_tight`；
+  `Sum`/`Option` 索引经 `Equiv.sumCompl`/`optionEquiv` 搬回 $\iota$。
 
 ## PinnedOrder.lean —— 阶数区间的两端（2026-12-01）
 

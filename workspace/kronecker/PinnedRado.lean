@@ -327,3 +327,201 @@ end PinnedRado
 #print axioms PinnedRado.finrank_map_mkQ_add
 #print axioms PinnedRado.hall_quotient_of_tight
 #print axioms PinnedRado.optionEquiv
+
+namespace PinnedRado
+
+open Module
+
+universe u v
+
+variable {K : Type*} [Field K]
+variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- A linear map commutes with finite suprema of submodules. -/
+theorem map_finset_sup {W : Type*} [AddCommGroup W] [Module K W]
+    (q : V →ₗ[K] W) (E : ι → Submodule K V) (J : Finset ι) :
+    (J.sup E).map q = J.sup (fun i => (E i).map q) := by
+  classical
+  induction J using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => simp [Finset.sup_insert, Submodule.map_sup, ih]
+
+/-- **Rado's theorem (linear form).** Hall's condition gives independent representatives. -/
+theorem rado {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (E : ι → Submodule K V) (hHall : ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup E)) :
+    ∃ v : ι → V, (∀ i, v i ∈ E i) ∧ LinearIndependent K v := by
+  classical
+  let P : ℕ → Prop := fun n =>
+    ∀ (V' : Type v) [AddCommGroup V'] [Module K V'] [FiniteDimensional K V'],
+      ∀ (ι' : Type u) [Fintype ι'] [DecidableEq ι'], Fintype.card ι' = n →
+      ∀ (E : ι' → Submodule K V'),
+        (∀ J : Finset ι', J.card ≤ finrank K ↥(J.sup E)) →
+        ∃ v : ι' → V', (∀ i, v i ∈ E i) ∧ LinearIndependent K v
+  have H : ∀ n, P n := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro V' _ _ _ ι' _ _ hcard E hHall
+      by_cases hne : Nonempty ι'
+      · obtain ⟨i0⟩ := hne
+        by_cases hno : ∀ S : Finset ι', S.Nonempty → S ≠ Finset.univ →
+            finrank K ↥(S.sup E) ≠ S.card
+        · -- no proper tight set
+          obtain ⟨v, hv, hv0⟩ := exists_nonzero E hHall i0
+          let Q : Submodule K V' := Submodule.span K ({v} : Set V')
+          let q : V' →ₗ[K] V' ⧸ Q := Submodule.mkQ Q
+          let C := {i : ι' // i ≠ i0}
+          let E' : C → Submodule K (V' ⧸ Q) := fun i => (E i.val).map q
+          have hq : q v = 0 := by
+            change (Submodule.mkQ Q) v = 0
+            rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+            exact Submodule.subset_span (Set.mem_singleton v)
+          have hHall' : ∀ J : Finset C, J.card ≤ finrank K ↥(J.sup E') := by
+            intro J
+            have hJcard : (J.image Subtype.val).card = J.card :=
+              Finset.card_image_of_injective _ Subtype.val_injective
+            have hi0 : i0 ∉ J.image Subtype.val := by
+              simp only [Finset.mem_image]
+              rintro ⟨c, -, hc⟩
+              exact c.2 hc
+            have h := hall_quotient_of_no_tight E hHall hno hv0
+              (i0 := i0) (v := v) (J := J.image Subtype.val) hi0
+            rw [hJcard] at h
+            have hsup : ((J.image Subtype.val).sup E).map q = J.sup E' := by
+              rw [Finset.sup_image]
+              exact map_finset_sup q (fun i => E i.val) J
+            rwa [hsup] at h
+          have hcardC : Fintype.card C < n := by
+            have hlt : Fintype.card {i : ι' // i ≠ i0} < Fintype.card ι' :=
+              Fintype.card_subtype_lt (p := fun i => i ≠ i0) (x := i0) (by simp)
+            rwa [hcard] at hlt
+          obtain ⟨w, hwmem, hwind⟩ := ih (Fintype.card C) hcardC (V' ⧸ Q) C rfl E' hHall'
+          have hchoice : ∀ i : C, ∃ e ∈ E i.val, q e = w i := fun i =>
+            Submodule.mem_map.mp (hwmem i)
+          choose e he_mem he_q using hchoice
+          let f : Option C → V' := fun o => match o with
+            | none => v
+            | some j => e j
+          have hf : LinearIndependent K f := by
+            have h := linearIndependent_option_of_quotient (q := q) (v := v) hq hv0
+              (w := w) hwind (v' := e) he_q
+            simpa [f] using h
+          have hfin : LinearIndependent K (fun i => f ((optionEquiv (ι := ι') i0).symm i)) := by
+            have h := hf.comp (optionEquiv (ι := ι') i0).symm
+              (optionEquiv (ι := ι') i0).symm.injective
+            simpa [Function.comp_def] using h
+          refine ⟨fun i => f ((optionEquiv (ι := ι') i0).symm i), ?_, hfin⟩
+          intro i
+          cases hτ : (optionEquiv (ι := ι') i0).symm i with
+          | none =>
+              have hi : i = i0 := by
+                have h := Equiv.apply_symm_apply (optionEquiv (ι := ι') i0) i
+                rw [hτ] at h
+                rw [optionEquiv_apply_none] at h
+                exact h.symm
+              subst hi
+              simpa [f, optionEquiv] using hv
+          | some j =>
+              have hi : i = j.val := by
+                have h := Equiv.apply_symm_apply (optionEquiv (ι := ι') i0) i
+                rw [hτ] at h
+                rw [optionEquiv_apply_some] at h
+                exact h.symm
+              subst hi
+              simpa [f, optionEquiv, dif_neg j.2] using he_mem j
+        · -- a proper nonempty tight set exists
+          push Not at hno
+          obtain ⟨S, hSne, hSprop, htight⟩ := hno
+          have hxS : ∃ x, x ∉ S := by
+            by_contra h
+            exact hSprop (Finset.eq_univ_iff_forall.mpr (fun x => by
+              by_contra hx
+              exact h ⟨x, hx⟩))
+          obtain ⟨x, hxS⟩ := hxS
+          have hcardS : Fintype.card {i : ι' // i ∈ S} < n := by
+            have hlt : Fintype.card {i : ι' // i ∈ S} < Fintype.card ι' :=
+              Fintype.card_subtype_lt (p := fun i => i ∈ S) (x := x) hxS
+            rwa [hcard] at hlt
+          have hHallS : ∀ J : Finset {i : ι' // i ∈ S},
+              J.card ≤ finrank K ↥(J.sup (fun i => E i.val)) := by
+            intro J
+            have h := hHall (J.image Subtype.val)
+            rw [Finset.card_image_of_injective _ Subtype.val_injective] at h
+            have hsup : (J.image Subtype.val).sup E = J.sup (fun i => E i.val) := by
+              rw [Finset.sup_image]
+              rfl
+            rwa [hsup] at h
+          obtain ⟨vS, hvS_mem, hvS_ind⟩ := ih (Fintype.card {i : ι' // i ∈ S}) hcardS V'
+            {i : ι' // i ∈ S} rfl (fun i => E i.val) hHallS
+          let C := {i : ι' // i ∉ S}
+          let Q : Submodule K V' := S.sup E
+          let q : V' →ₗ[K] V' ⧸ Q := Submodule.mkQ Q
+          let E' : C → Submodule K (V' ⧸ Q) := fun i => (E i.val).map q
+          have hHallC : ∀ J : Finset C, J.card ≤ finrank K ↥(J.sup E') := by
+            intro J
+            have hJcard : (J.image Subtype.val).card = J.card :=
+              Finset.card_image_of_injective _ Subtype.val_injective
+            have hdisj : Disjoint S (J.image Subtype.val) := by
+              rw [Finset.disjoint_left]
+              intro a haS haJ
+              simp only [Finset.mem_image] at haJ
+              obtain ⟨c, -, hc⟩ := haJ
+              exact (hc ▸ c.2) haS
+            have h := hall_quotient_of_tight E hHall htight hdisj (J := J.image Subtype.val)
+            rw [hJcard] at h
+            have hsup : ((J.image Subtype.val).sup E).map q = J.sup E' := by
+              rw [Finset.sup_image]
+              exact map_finset_sup q (fun i => E i.val) J
+            rwa [hsup] at h
+          obtain ⟨y, hyS⟩ := hSne
+          have hcardC : Fintype.card C < n := by
+            have hlt : Fintype.card {i : ι' // i ∉ S} < Fintype.card ι' :=
+              Fintype.card_subtype_lt (p := fun i => i ∉ S) (x := y) (by simpa using hyS)
+            rwa [hcard] at hlt
+          obtain ⟨w, hwmem, hwind⟩ := ih (Fintype.card C) hcardC (V' ⧸ Q) C rfl E' hHallC
+          have hchoice : ∀ i : C, ∃ e ∈ E i.val, q e = w i := fun i =>
+            Submodule.mem_map.mp (hwmem i)
+          choose e he_mem he_q using hchoice
+          have huq : ∀ s : {i : ι' // i ∈ S}, q (vS s) = 0 := by
+            intro s
+            change (Submodule.mkQ Q) (vS s) = 0
+            rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+            exact Finset.le_sup (f := E) s.2 (hvS_mem s)
+          have hf : LinearIndependent K
+              (fun o : {i : ι' // i ∈ S} ⊕ C => Sum.elim vS e o) :=
+            linearIndependent_sum_of_quotient (q := q) (u := vS) hvS_ind huq
+              (w := w) hwind (v' := e) he_q
+          let τ : {i : ι' // i ∈ S} ⊕ C ≃ ι' := Equiv.sumCompl (fun i => i ∈ S)
+          refine ⟨fun i => Sum.elim vS e (τ.symm i), ?_, ?_⟩
+          · intro i
+            cases hτ : τ.symm i with
+            | inl s =>
+                have hi : i = s.val := by
+                  have h := Equiv.apply_symm_apply τ i
+                  rw [hτ] at h
+                  rw [Equiv.sumCompl_apply_inl] at h
+                  exact h.symm
+                subst hi
+                simpa [hτ] using hvS_mem s
+            | inr c =>
+                have hi : i = c.val := by
+                  have h := Equiv.apply_symm_apply τ i
+                  rw [hτ] at h
+                  rw [Equiv.sumCompl_apply_inr] at h
+                  exact h.symm
+                subst hi
+                simpa [hτ] using he_mem c
+          · have h := hf.comp τ.symm τ.symm.injective
+            simpa [Function.comp_def] using h
+      · haveI : IsEmpty ι' := ⟨fun i => hne ⟨i⟩⟩
+        refine ⟨fun i => (isEmptyElim i), ?_, ?_⟩
+        · intro i
+          exact isEmptyElim i
+        · rw [Fintype.linearIndependent_iff]
+          intro g _ i
+          exact isEmptyElim i
+  exact H (Fintype.card ι) V ι rfl E hHall
+
+end PinnedRado
+
+#print axioms PinnedRado.rado

@@ -23,7 +23,8 @@ $$
 **Lean 覆盖（14 个模块，`lake build MyProof` 9142 jobs exit 0）**：
 `PinnedLift`、`PinnedChains`、`PinnedDP`、`PinnedMaxLast`、`PinnedHyperplaneUnivariate`、
 `PinnedHyperplaneMultivariate`、`PinnedRankSurplus`、`PinnedExceptional`、`PinnedHyperplaneRename`、
-`PinnedPrefix`、`PinnedPrefixColumns`、`PinnedOrder`、`PinnedTightSets`、`PinnedRado`。
+`PinnedPrefix`、`PinnedPrefixColumns`、`PinnedOrder`、`PinnedTightSets`、`PinnedRado`
+（含 `rado`：Hall ⇒ 独立代表的完整强归纳）。
 另 4 个模块（`FeasibilityReachability`、`Feedback`、`LinearLift`、`RelativeChart`）属于
 845/`feasibility_geometry` 投影空间线，**不计入本主链**。
 §4 的关联集维数与 §3 几何仍是纸面。
