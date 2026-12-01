@@ -1283,5 +1283,8 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   $L=\mathrm{range}\,s$ 满足 $L.\mathrm{map}\,\rho=W'$ 且 $\dim L=\dim W'$。
 - `exists_le_finrank_eq` —— 任意 $k\le\dim K_s$ 都有子空间 $K'\le K_s$、$\dim K'=k$
   （取基的前 $k$ 个向量的张成），用于拼接中间维数。
+- `exists_map_eq_finrank_of_le` —— **区间每个 $q$ 可达**：$\dim W'\le q\le\dim W'+\dim\ker\rho$
+  时存在 $L$ 使 $L.\mathrm{map}\,\rho=W'$ 且 $\dim L=q$
+  （截面 $L_0$ 与核子空间 $K'\le\ker\rho$ 直和，$\dim K'=q-\dim W'$）。
 
 即 $q\le\dim W+\kappa$ 与 $\dim W\le q$ 的线性部分；提升商基与 $\rho^{-1}(W)$ 的几何/算法部分仍是纸面。

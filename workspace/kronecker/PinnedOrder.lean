@@ -219,6 +219,66 @@ theorem exists_le_finrank_eq (Ks : Submodule K V) (k : ℕ) (hk : k ≤ finrank 
   · rw [finrank_span_eq_card hf]
     simp
 
+/-- **All intermediate dimensions are realized**: for every `q` in the order
+interval there is `L` with `L.map ρ = W'` and `finrank L = q`. -/
+theorem exists_map_eq_finrank_of_le (ρ : V →ₗ[K] W) (W' : Submodule K W)
+    (hW' : W' ≤ LinearMap.range ρ) {q : ℕ}
+    (h1 : finrank K ↥W' ≤ q)
+    (h2 : q ≤ finrank K ↥W' + finrank K ↥(LinearMap.ker ρ)) :
+    ∃ L : Submodule K V, L.map ρ = W' ∧ finrank K ↥L = q := by
+  classical
+  obtain ⟨L0, hL0map, hL0dim⟩ := exists_map_eq_finrank ρ W' hW'
+  have hdisj0 : L0 ⊓ LinearMap.ker ρ = ⊥ := by
+    have hrn := LinearMap.finrank_range_add_finrank_ker (ρ.comp L0.subtype)
+    have hrange : LinearMap.range (ρ.comp L0.subtype) = W' := by
+      rw [show LinearMap.range (ρ.comp L0.subtype) = L0.map ρ from by
+        ext x
+        constructor
+        · rintro ⟨l, rfl⟩
+          exact Submodule.mem_map.mpr ⟨l, l.2, rfl⟩
+        · rintro ⟨l, hl, rfl⟩
+          exact ⟨⟨l, hl⟩, rfl⟩, hL0map]
+    have hker : LinearMap.ker (ρ.comp L0.subtype)
+        = (L0 ⊓ LinearMap.ker ρ).comap L0.subtype := by
+      ext x
+      constructor
+      · intro hx
+        exact ⟨x.2, hx⟩
+      · intro hx
+        exact hx.2
+    have hfin : finrank K ↥(LinearMap.ker (ρ.comp L0.subtype))
+        = finrank K ↥(L0 ⊓ LinearMap.ker ρ) := by
+      rw [hker]
+      exact PinnedRankSurplus.finrank_comap_subtype_of_le inf_le_left
+    rw [hrange, hfin] at hrn
+    have hzero : finrank K ↥(L0 ⊓ LinearMap.ker ρ) = 0 := by omega
+    exact Submodule.finrank_eq_zero.mp hzero
+  have hk : q - finrank K ↥W' ≤ finrank K ↥(LinearMap.ker ρ) := by omega
+  obtain ⟨K', hK'le, hK'dim⟩ :=
+    exists_le_finrank_eq (LinearMap.ker ρ) (q - finrank K ↥W') hk
+  refine ⟨L0 ⊔ K', ?_, ?_⟩
+  · rw [Submodule.map_sup, hL0map]
+    have hbot : K'.map ρ = ⊥ := by
+      apply le_antisymm
+      · rw [Submodule.map_le_iff_le_comap, Submodule.comap_bot]
+        exact hK'le
+      · exact bot_le
+    rw [hbot]
+    simp
+  · have hdisj : L0 ⊓ K' = ⊥ := by
+      apply le_antisymm _ bot_le
+      rintro x ⟨hxL0, hxK'⟩
+      have hxker : x ∈ LinearMap.ker ρ := hK'le hxK'
+      have : x ∈ L0 ⊓ LinearMap.ker ρ := ⟨hxL0, hxker⟩
+      rw [hdisj0] at this
+      simpa using this
+    have h := Submodule.finrank_sup_add_finrank_inf_eq L0 K'
+    rw [hdisj] at h
+    have hsum : finrank K ↥(L0 ⊔ K') = finrank K ↥L0 + finrank K ↥K' := by
+      simpa using h
+    rw [hsum, hL0dim, hK'dim]
+    omega
+
 end PinnedOrder
 
 #print axioms PinnedOrder.finrank_le_map_add_ker
@@ -228,3 +288,4 @@ end PinnedOrder
 #print axioms PinnedOrder.exists_map_eq_finrank_add_ker
 #print axioms PinnedOrder.exists_map_eq_finrank
 #print axioms PinnedOrder.exists_le_finrank_eq
+#print axioms PinnedOrder.exists_map_eq_finrank_of_le

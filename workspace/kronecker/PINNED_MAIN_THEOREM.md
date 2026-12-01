@@ -149,11 +149,11 @@ $$
 > `finrank_add_le_of_disjoint_ker`（$C\le\ker\rho$、$L\le\rho^{-1}(W')$、$L\cap C=0$
 > $\Rightarrow\dim L+\dim C\le\dim W'+\dim\ker\rho$，即 $\kappa$ 换成 $\kappa-p$）。
 > 即 $q\le\dim W+\kappa$、$\dim W\le q$ 与 $[C;L]$ 上界的线性部分；
-> 上端已**构造可达**：`exists_map_eq_finrank_add_ker` 取 $L=\rho^{-1}(W)$，
-> 得 $L.\mathrm{map}\,\rho=W$ 且 $\dim L=\dim W+\kappa$；
-> 下端也已**构造可达**：`exists_map_eq_finrank` 取 $\rho|_{\rho^{-1}(W)}$ 的右逆截面 $s$，
-> $L=\mathrm{range}\,s$ 满足 $L.\mathrm{map}\,\rho=W$、$\dim L=\dim W$。
-> 中间 $q$（$\dim W<q<\dim W+\kappa$）的构造、以及升降商基的算法部分仍是纸面。
+> **整个区间已构造可达**：`exists_map_eq_finrank_of_le` 证明对每个
+> $\dim W\le q\le\dim W+\kappa$，存在 $L$ 使 $L.\mathrm{map}\,\rho=W$ 且 $\dim L=q$
+> （截面像与 $\ker\rho$ 的适当维数子空间直和）；
+> 端点分别由 `exists_map_eq_finrank`、`exists_map_eq_finrank_add_ker` 给出。
+> 升降商基的**算法**部分（输出原始行）仍是纸面。
 
 ## 审读入口
 
