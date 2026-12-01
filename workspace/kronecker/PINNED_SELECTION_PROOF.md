@@ -10,15 +10,15 @@
 
 ## 1. 抽象模型与假设
 
-设 $X=\mathbb P^1$，$E\to X$ 是向量丛（或只需一族向量空间 $E_x$），$V_1,\dots,V_k$ 是有限维
-$\mathbb Q$-向量空间，求值映射 $\mathrm{ev}_x:V_j\to E_x$。记
+设 $X=\mathbb P^1_{\mathbb Q}$，$E$ 是其上的有理定义向量丛，每个标签的允许空间是有理子空间
+$V_j\subseteq H^0(X,E(-e_j))$。秩与逐点条件在 $X(\mathbb C)$ 上检查，对 $V_j$ 扩标量到 $\mathbb C$。在频率图表上平凡化各 $\mathcal O(e_j)$ 后作求值；换平凡化对该标签只乘非零标量。记
 
 $$
 E_j(x)=\mathrm{ev}_x(V_j),\qquad r_x(J)=\dim\sum_{j\in J}E_j(x),\qquad
 g(J)=\max_{x\in X}r_x(J).
 $$
 
-$r_x(J)$ 上半连续，故 $r_x(J)\le g(J)$。
+秩 $r_x(J)$ 下半连续：$\{x:r_x(J)<h\}$ 由 $h$ 阶子式的消失定义。每个 $J$ 的最大秩在一个非空开集上达到。射影直线不可约，有限多个这样的开集有非空交，因此所有 $g(J)$ 同时是在一个公共频率上计算的子空间秩，具有次模性。
 
 **假设**
 
@@ -54,11 +54,11 @@ $\mathcal A=\prod_{j\in B^c}V_j$，$N=\dim\mathcal A$（不对各 $V_j$ 射影�
 最后在 $\mathcal A$ 中取非零点即可）。对非空支撑 $J'\subseteq B^c$ 定义关联簇
 
 $$
-\mathcal I_{J'}=\Bigl\{(s,\lambda,[\alpha]):\ \lambda\in\Omega,\ [\alpha]\in\mathbb P^{|J'|-1},\
+\mathcal I_{J'}=\Bigl\{(s,\lambda,[\alpha]):\ \lambda\in\Omega,\ [\alpha]\in\mathbb P^{|J'|-1},\ \alpha_j\ne0\ (\forall j\in J'),\
 \sum_{j\in J'}\alpha_j\,\mathrm{ev}_\lambda(s_j)\in W_\lambda\Bigr\},
 $$
 
-其中 $\Omega$ 是使所有 $r_\lambda(B\cup J')$ 达到一般值的非空开集（去掉有限个例外频率）。
+其中 $\Omega$ 取在有限仿射图上，使所有 $r_\lambda(B\cup J')$ 达到一般值，并固定各标签的平凡化。无穷远并入 §3.4。这里的关联集是局部闭集。若允许某个 $\alpha_j=0$，下一行的像维数公式可能失效；这样的关系已由其实际非零支撑计入。
 固定 $(\lambda,[\alpha])$ 后条件是线性的，像为 $(E_{J'}(\lambda)+W_\lambda)/W_\lambda$，维数
 $=r_\lambda(B\cup J')-|B|$。由于 $J'\subseteq B^c$ 非空，$B\cup J'$ 严格包含极大紧集 $B$，故不紧：
 $g(B\cup J')\ge|B|+|J'|+1$；在 $\Omega$ 上 $r_\lambda(B\cup J')=g(B\cup J')$，故像维数 $\ge|J'|+1$。
@@ -81,8 +81,10 @@ $r_x(J)<g(J)$ 的 $x$ 只有有限多个 $x_1,\dots,x_m$。
 选列集合非空；它是开集（某子式非零），其补为真闭集。
 
 **3.5 收尾.** 3.2 的投影闭包与 3.4 的闭集共有限个，取并仍真闭；其补为非空 Zariski 开集。
-坏集由 $\mathbb Q$ 系数多项式定义，故该开集含 $\mathbb Q$-点（非零 $\mathbb Q$ 多项式沿有理直线取非零值）。
+有理基给 $\mathcal A$ 确定有理坐标。即使闭包先在 $\mathbb C$ 上取，任意非空开集仍含一个有理坐标点：在一个非空主开集 $D(f)$ 中，逐变量使用非零一元多项式只有有限个根，归纳即得 $f$ 在某个有理元组处非零。这一步不要求异常频率为有理数。若最初只知道复数紧列存在，先用一般点独立的有理基列取代它们：在公共一般点，一组独立代表的外积按各标签基展开，至少一项非零；该项选定的有理基列由 §2.2 处处独立。
 取该点即得处处无关的完整选列。$\square$
+
+**边界检验。** 单标签 $V=\langle X,Y\rangle\subset H^0(\mathcal O(1))$ 在每个射影点都有非零值，但每个固定线性形式都有射影零点。这里标签紧，(H2) 失败。再取单标签 $V=\langle (X^2+Y^2,0),(0,X^2+Y^2)\rangle\subset H^0(\mathcal O(2)^2)$。一般秩为二，紧集为空，所有实频率都通过，但在 $[1:\pm i]$ 两个复频率秩为零，(H1) 失败。这两个例子分别检验紧列条件及异常点的底域。
 
 ## 4. 与原文"代数复核"的对照
 
