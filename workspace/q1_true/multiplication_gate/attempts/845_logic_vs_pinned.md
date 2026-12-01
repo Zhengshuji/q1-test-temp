@@ -8,8 +8,8 @@
 ## 事实
 
 1. **PINNED 主定理（候选）**：在原始行满秩模型下，DEC、OPT、FIND 均可在确定性多项式位时间内完成；
-   OPT 返回最小阶 $q_{\min}$（[PINNED_MAIN_THEOREM](../kronecker/PINNED_MAIN_THEOREM.md)）。
-2. **q1**：问计算 $q_{\min}$ 是否 NP-hard（[docs/00](../../../docs/00_problem.md)）。
+   OPT 返回最小阶 $q_{\min}$（[PINNED_MAIN_THEOREM](../../../kronecker/PINNED_MAIN_THEOREM.md)）。
+2. **q1**：问计算 $q_{\min}$ 是否 NP-hard（[docs/00](../../../../docs/00_problem.md)）。
 
 ## 逻辑推论（[已证-逻辑]）
 
@@ -61,5 +61,5 @@ ChatGPT 的分层解释（代数层 $(5a)$、几何层 Kronecker 奇异块、逻
 
 ## 相关文件
 
-- [PINNED_MAIN_THEOREM](../kronecker/PINNED_MAIN_THEOREM.md)、[PINNED_DEC_AUDIT](../kronecker/PINNED_DEC_AUDIT.md)、
+- [PINNED_MAIN_THEOREM](../../../kronecker/PINNED_MAIN_THEOREM.md)、[PINNED_DEC_AUDIT](../../../kronecker/PINNED_DEC_AUDIT.md)、
 - [844](844_constant_rank_pencil.md)、[835](835_R4_counterexample.md)。

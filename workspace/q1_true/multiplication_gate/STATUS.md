@@ -2,7 +2,7 @@
 
 > 上级：[q1_true](../STATUS.md)。attempts：本目录 `attempts/`（180 个文件，编号至 628）。
 
-> **路线裁决（2026-12-01）**：若 [PINNED 主定理](../kronecker/PINNED_MAIN_THEOREM.md)（OPT $\in$ P）成立，
+> **路线裁决（2026-12-01）**：若 [PINNED 主定理](../../kronecker/PINNED_MAIN_THEOREM.md)（OPT $\in$ P）成立，
 > 则 $q_{\min}$ 多项式可算，$q1\in\mathrm P$，**不存在 NP-hardness 归约**——本方向的目标不可达（详见 [845](attempts/845_logic_vs_pinned.md)）。
 > 因此**暂停**新的门构造，优先独立复核 PINNED 主定理；若复核发现缺口，再回到本方向。
 
