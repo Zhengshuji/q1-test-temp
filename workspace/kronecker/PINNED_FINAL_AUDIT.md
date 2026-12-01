@@ -46,7 +46,7 @@ $$
 
 [纸面复核记录](PINNED_PAPER_REVIEW.md) 已走查主链并修正标架、平方自由模数及计费的表述。以下第 2 项只涉及备选的完整 Smith 计算。主算法用商环秩和模 Schur，完整 Smith 的中间次数界不进入主定理。
 
-1. **显式常数**：账本只给 $\operatorname{poly}$ 阶；$O(n^8)$ 查询数的系数与每层常数未写。
+1. **显式常数与记账对齐**：账本只给 $\operatorname{poly}$ 阶；且 [位复杂度收尾](PINNED_BIT_CLOSURE.md) 的每实例 $O(n^4)$ 与 [端到端账本](PINNED_END_TO_END_COMPLEXITY.md) 的 $O(n^6)$ 保守界不一致（标准增广路为 $O(nN^2)=O(n^5)$），FIND 总指数需按统一口径重算。
 2. **Storjohann 中间次数界**：[SMITH §5](PINNED_SMITH_BOUND.md) 的 $O(nd)$ 需与 Prop. 7.16 的操作模型逐项对齐。
 3. **独立复核**：整链仍是"候选证明链"；本文档不改变这一点。
 4. **Lean**：剩余缺口是把超平面定理合成为原始环中的显式代入（`rename`-`aeval` 交换 + `Fin` 算术）；
