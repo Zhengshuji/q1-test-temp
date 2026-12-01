@@ -82,7 +82,7 @@ python workspace/kronecker/general_solver/q1_paper2_general.py --example
 
 ## 当前状态
 
-- 主链：**候选证明链，待独立复核**（独立复核是 q1 判定的门槛）；
+- 主链：**候选证明链，内部闭合审查中**（逐节签核表见 [FINAL_AUDIT](PINNED_FINAL_AUDIT.md)；外部审查为额外保障，非前提）；
 - 已自审并记录：输入接口、固定型选列充分性、饱和次数 $D(e)$、DP 压缩与回溯、FIND 位成本；
-- 未闭合：显式常数与指数口径（$O(N^4)$ vs $O(n^6)$ 二选一）、§2/§3 的完整 Lean、位复杂度 Lean；
+- 未闭合：显式常数与指数口径（$O(N^4)$ vs $O(n^6)$ 二选一）、§2/§3 的完整 Lean、§6 循环与 §7 提升的 Lean、位复杂度 Lean；
 - 历史记录：`attempts/`、`data/`、`proof/kron_null_module/` 与 `archive/` 保留，供追溯。

@@ -5,7 +5,7 @@
 > 依赖：[主定理](PINNED_MAIN_THEOREM.md)、[固定型判据](PINNED_FIXED_SPLITTING.md)、
 > [分裂次数 DP](PINNED_SPLITTING_DP.md)、[秩分层](PINNED_RANK_STRATIFICATION.md)、
 > [Smith 记账](PINNED_SMITH_BOUND.md)、[见证提取](PINNED_WITNESS.md)。
-> 等级：**[纸面记账]**；本文把已有界组装成一条链，不声称已独立复核。
+> 等级：**[纸面记账]**；本文把已有界组装成一条链，不声称已完成内部闭合审查。
 
 [位复杂度收尾](PINNED_BIT_CLOSURE.md)给出从原始行满秩模型到输出的统一记账，并用从初始矩阵重算加边子式的办法复核异常点复杂度。
 

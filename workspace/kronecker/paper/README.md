@@ -8,6 +8,7 @@
   中文稿按同节序、同定理/公式编号维护，英文改动须同步或标 `[stale]`；
 * 唯一事实源是 `.tex`（`.pdf` 为派生物），文件名暂定 `paper_VI_*.tex`（编号待与 Paper I/II/V 协调）；
 * 中文汇报稿放 `zh/`，须与英文同节序、同编号（见 `docs/CONVENTIONS.md`）；
+  当前 [OUTLINE.zh.md](OUTLINE.zh.md) 是**工作提纲**，定稿后的中文报告放 `zh/`；
 * 论文定稿前，技术报告在上级目录的 `PINNED_*.md`；`docs/paper_kron/` 存 GUIDE/PROOF_MAP/CLAIMS/MODULE_MAP；
 * 迁移到 `q1-functional-observer` 时，本目录整体对应其 `paper/`。
 

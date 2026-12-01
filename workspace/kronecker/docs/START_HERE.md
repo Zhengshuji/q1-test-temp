@@ -9,7 +9,7 @@
 > **状态（2026-12-01）**：完整**候选**证明链；按项目 2026-12-01 口径，验收标准是
 > **作者内部闭合审查**（外部独立审查是额外学术保障，不是定稿前提）。
 > Lean 覆盖代数/组合核心（14 模块，`lake build MyProof` 9142 jobs exit 0），
-> 不覆盖 §2 压缩、§3 丛论、位复杂度。q1 仍开放：本条线的候选结论是 $q1\in P$。
+> 不覆盖 §2 压缩、§3 丛论、§6 循环、§7 提升、位复杂度。q1 仍开放：本条线的候选结论是 $q1\in P$。
 
 ## 目录（当前，迁移就绪）
 
@@ -39,11 +39,11 @@ workspace/kronecker/
 4. [ALGORITHM_IMPLEMENTATION_STATUS](architecture/ALGORITHM_IMPLEMENTATION_STATUS.md)：DEC/OPT/FIND 各由什么实现。
 5. [paper/OUTLINE.zh.md](../paper/OUTLINE.zh.md)：**论文提纲（当前维护的中文论文级文档）**。
 6. [PINNED_OVERVIEW](../PINNED_OVERVIEW.md)：主定理与 §2–§7 证明链的叙述版。
-6. [PINNED_MAIN_THEOREM](../PINNED_MAIN_THEOREM.md)：主定理与逐节证明。
-7. [paper_kron/PROOF_MAP](paper_kron/PROOF_MAP.md)：命题 ↔ 文档/Lean/脚本 的对照。
-8. [paper_kron/CLAIMS](paper_kron/CLAIMS.md)：逐条结论与状态。
-9. [CONVENTIONS](CONVENTIONS.md)：本仓库的验证与命名规则。
-10. [PINNED_FINAL_AUDIT](../PINNED_FINAL_AUDIT.md)：终审清单与剩余缺口。
+7. [PINNED_MAIN_THEOREM](../PINNED_MAIN_THEOREM.md)：主定理与逐节证明。
+8. [paper_kron/PROOF_MAP](paper_kron/PROOF_MAP.md)：命题 ↔ 文档/Lean/脚本 的对照。
+9. [paper_kron/CLAIMS](paper_kron/CLAIMS.md)：逐条结论与状态。
+10. [CONVENTIONS](CONVENTIONS.md)：本仓库的验证与命名规则。
+11. [PINNED_FINAL_AUDIT](../PINNED_FINAL_AUDIT.md)：终审清单与剩余缺口。
 
 ## 自己检查
 
