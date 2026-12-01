@@ -192,7 +192,9 @@ def generic_specialization(M: Matrix) -> Matrix:
 
     polys = [qpoly(x) for x in M]
     coefficients = [c for p in polys for c in p.all_coeffs()]
-    denominator = sp.ilcm(*[int(c.q) for c in coefficients]) if coefficients else 1
+    denominator = 1
+    for coefficient in coefficients:
+        denominator = sp.ilcm(denominator, int(coefficient.q))
     height = max([abs(int(c * denominator)) for c in coefficients] or [1])
     degree = max([p.degree() for p in polys if not p.is_zero] or [0])
     order = min(M.shape)
@@ -398,10 +400,11 @@ class Sections:
             else g * delta.degree() - quotient_rank(frame, delta)
         )
 
-        # At infinity use the whole allowed family, not just the selected frame.
-        B = minor_degree_bound(reverse) + 1
+        # Count the zeros of the same frame wedge on both charts.
+        reverse_frame = reverse[:, selected]
+        B = minor_degree_bound(reverse_frame) + 1
         modulus = Poly(t**B, t, domain=QQ)
-        infinity_order = g * B - quotient_rank(reverse, modulus)
+        infinity_order = g * B - quotient_rank(reverse_frame, modulus)
 
         D = g * e + finite_degree + infinity_order
         return g, c, D
@@ -559,6 +562,8 @@ def verify_observer(A: Matrix, C: Matrix, L: Matrix):
 # --------------------------------------------------------------------------------------
 
 def main() -> int:
+    # The frame X vanishes at infinity although the full pair (X, Y) spans there.
+    assert Sections((1,), zeros(0, 2)).profile(0) == (1, 1, 1)
     n = A.rows
     p = C.rows
     r0 = L0.rows
@@ -646,6 +651,7 @@ def main() -> int:
     # E. Allowed sections and splitting-degree dynamic program.
     sections = Sections(lengths, coordinates)
     _, profiles = sections.splitting_layers()
+    assert profiles[0] == (2, 2, sum(lengths))  # Full-rank saturation is E.
 
     print("\n--- E. Allowed-section profiles ---")
     for e in sorted(profiles):
