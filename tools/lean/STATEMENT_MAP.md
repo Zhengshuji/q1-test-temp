@@ -1266,6 +1266,10 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   则 $\{v\}\cup\{v'_i\}$ 线性无关（对 $q$ 取商消去交叉项）。
 - `linearIndependent_sum_of_quotient` —— **粘合引理**（Rado 两分支共用）：若 $u_a$ 独立且
   $q(u_a)=0$、$w_b$ 独立、$q(v'_b)=w_b$，则 $\mathrm{Sum.elim}\,u\,v'$ 独立。
+- `finrank_map_mkQ_add` —— $P\le W$ 时 $\dim(W.\mathrm{map}\,(\mathrm{mkQ}\,P))+\dim P=\dim W$。
+- `hall_quotient_of_tight` —— 紧集 $S$、$J$ 与其不交时
+  $\dim\bigl((\sum_J E).\mathrm{map}\,(\mathrm{mkQ}\,S(S))\bigr)\ge|J|$
+  （紧集分支的商 Hall，与无紧集分支的 `hall_quotient_of_no_tight` 对应）。
 
 **充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
 按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。

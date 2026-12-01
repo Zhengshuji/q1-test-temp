@@ -230,6 +230,68 @@ theorem linearIndependent_sum_of_quotient
       exact hu (fun a => g (Sum.inl a)) hsum' a
   | inr b => exact hw' b
 
+/-- Dimension formula for a quotient restricted to a superspace:
+`dim (W.map (mkQ P)) + dim P = dim W` when `P ≤ W`. -/
+theorem finrank_map_mkQ_add (P W : Submodule K V) (h : P ≤ W) :
+    finrank K ↥(W.map (Submodule.mkQ P)) + finrank K ↥P = finrank K ↥W := by
+  have hrank := LinearMap.finrank_range_add_finrank_ker
+    ((Submodule.mkQ P).comp W.subtype)
+  have hrange : LinearMap.range ((Submodule.mkQ P).comp W.subtype)
+      = W.map (Submodule.mkQ P) := by
+    ext x
+    constructor
+    · rintro ⟨w, rfl⟩
+      exact Submodule.mem_map.mpr ⟨w, w.2, rfl⟩
+    · rintro ⟨w, hw, rfl⟩
+      exact ⟨⟨w, hw⟩, rfl⟩
+  have hker : LinearMap.ker ((Submodule.mkQ P).comp W.subtype) = P.comap W.subtype := by
+    ext x
+    constructor
+    · intro hx
+      have h0 : (Submodule.mkQ P) (x : V) = 0 := hx
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h0
+      exact h0
+    · intro hx
+      have h0 : (x : V) ∈ P := hx
+      show (Submodule.mkQ P) (x : V) = 0
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact h0
+  have hfin : finrank K ↥(LinearMap.ker ((Submodule.mkQ P).comp W.subtype))
+      = finrank K ↥P := by
+    rw [hker]
+    exact PinnedRankSurplus.finrank_comap_subtype_of_le h
+  rw [hrange, hfin] at hrank
+  exact hrank
+
+/-- Hall survives quotienting by a tight set: for `J` disjoint from the tight `S`,
+the image of `∑_{i ∈ J} E i` in `V / ∑_{i ∈ S} E i` has dimension at least `|J|`. -/
+theorem hall_quotient_of_tight (E : ι → Submodule K V)
+    (hHall : ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup E))
+    {S J : Finset ι} (hS : finrank K ↥(S.sup E) = S.card) (hdisj : Disjoint S J) :
+    J.card ≤ finrank K ↥((J.sup E).map (Submodule.mkQ (S.sup E))) := by
+  let P : Submodule K V := S.sup E
+  let W : Submodule K V := (S ∪ J).sup E
+  have hPle : P ≤ W := Finset.sup_mono (Finset.subset_union_left)
+  have hmap : (J.sup E).map (Submodule.mkQ P) = W.map (Submodule.mkQ P) := by
+    show (J.sup E).map (Submodule.mkQ P) = ((S ∪ J).sup E).map (Submodule.mkQ P)
+    rw [Finset.sup_union]
+    rw [Submodule.map_sup]
+    have hbot : P.map (Submodule.mkQ P) = ⊥ := by
+      apply le_antisymm
+      · rw [Submodule.map_le_iff_le_comap, Submodule.comap_bot, Submodule.ker_mkQ]
+      · exact bot_le
+    rw [hbot, bot_sup_eq]
+  have hdim := finrank_map_mkQ_add P W hPle
+  have hstrict := PinnedTightSets.hall_sup_of_tight E hHall hS hdisj
+  have hstrict' : finrank K ↥P + J.card ≤ finrank K ↥W := by
+    simpa [P, W] using hstrict
+  rw [hmap]
+  change J.card ≤ finrank K ↥(W.map (Submodule.mkQ P))
+  have h3 : J.card + finrank K ↥P ≤ finrank K ↥(W.map (Submodule.mkQ P)) + finrank K ↥P := by
+    rw [hdim]
+    omega
+  exact Nat.le_of_add_le_add_right h3
+
 end PinnedRado
 
 #print axioms PinnedRado.hall_of_independent
@@ -238,3 +300,5 @@ end PinnedRado
 #print axioms PinnedRado.hall_quotient_of_no_tight
 #print axioms PinnedRado.linearIndependent_option_of_quotient
 #print axioms PinnedRado.linearIndependent_sum_of_quotient
+#print axioms PinnedRado.finrank_map_mkQ_add
+#print axioms PinnedRado.hall_quotient_of_tight
