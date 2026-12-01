@@ -202,6 +202,23 @@ theorem exists_map_eq_finrank (ρ : V →ₗ[K] W) (W' : Submodule K W)
       simpa using hrn
     omega
 
+/-- Every intermediate dimension is attained by a submodule of `K`. -/
+theorem exists_le_finrank_eq (Ks : Submodule K V) (k : ℕ) (hk : k ≤ finrank K ↥Ks) :
+    ∃ K' : Submodule K V, K' ≤ Ks ∧ finrank K ↥K' = k := by
+  classical
+  let b := Module.finBasis K ↥Ks
+  let f : Fin k → V := fun i => (b (Fin.castLE hk i) : V)
+  have hb : LinearIndependent K (fun i : Fin k => b (Fin.castLE hk i)) :=
+    b.linearIndependent.comp (Fin.castLE hk) (Fin.castLE_injective hk)
+  have hf : LinearIndependent K f := by
+    simpa [f, Function.comp_def] using hb.map' Ks.subtype (Submodule.ker_subtype Ks)
+  refine ⟨Submodule.span K (Set.range f), ?_, ?_⟩
+  · rw [Submodule.span_le]
+    rintro x ⟨i, rfl⟩
+    exact (b (Fin.castLE hk i)).2
+  · rw [finrank_span_eq_card hf]
+    simp
+
 end PinnedOrder
 
 #print axioms PinnedOrder.finrank_le_map_add_ker
@@ -210,3 +227,4 @@ end PinnedOrder
 #print axioms PinnedOrder.finrank_comap_eq
 #print axioms PinnedOrder.exists_map_eq_finrank_add_ker
 #print axioms PinnedOrder.exists_map_eq_finrank
+#print axioms PinnedOrder.exists_le_finrank_eq
