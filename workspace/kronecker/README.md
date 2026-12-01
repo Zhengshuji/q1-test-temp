@@ -83,5 +83,5 @@ python workspace/kronecker/verification/general_solver/q1_paper2_general.py --ex
 
 - 主链：**候选证明链，内部闭合审查中**（逐节签核表见 [FINAL_AUDIT](PINNED_FINAL_AUDIT.md)；外部审查为额外保障，非前提）；
 - 已自审并记录：输入接口、固定型选列充分性、饱和次数 $D(e)$、DP 压缩与回溯、FIND 位成本；
-- 未闭合：显式常数与指数口径（$O(N^4)$ vs $O(n^6)$ 二选一）、§2/§3 的完整 Lean、§6 循环与 §7 提升的 Lean、位复杂度 Lean；
+- 未闭合：显式常数（指数口径已统一：每实例 $O(n^4)$，FIND $O(N^{12})$、插值 $O(N^{13})$）、§2/§3 的完整 Lean、§6 循环与 §7 提升的 Lean、位复杂度 Lean；
 - 历史记录：`attempts/`、`data/`、`proof/kron_null_module/` 与 `archive/` 保留，供追溯。

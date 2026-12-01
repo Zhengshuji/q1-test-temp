@@ -82,7 +82,7 @@ $\rho$、$a_\Sigma,b$、$E,F,\mathcal K$、$V_e$、$g,c,D_{\det}$。
   - 跨轮高度：持久列统一界 $H=H_0+n\lceil\log_2(1+2N)\rceil+1$（$N=n+2$）；
   - 输出端：湮灭方程 $\le n$ 行、串行深度常数。
 - 证明位置：[MAIN §6](../PINNED_MAIN_THEOREM.md)、[BIT_CLOSURE](../PINNED_BIT_CLOSURE.md)、[END_TO_END](../PINNED_END_TO_END_COMPLEXITY.md)、[WITNESS](../PINNED_WITNESS.md)、[HYPERPLANE](../PINNED_HYPERPLANE_RESTRICTION.md)。
-- 未闭合：每实例查询数 $O(N^4)$ vs $O(n^6)$ 的指数口径二选一（见 [FINAL_AUDIT](../PINNED_FINAL_AUDIT.md)）。
+- 未闭合：显式常数（指数口径已统一：每实例 $O(n^4)$；FIND $O(N^{12})$、插值 $O(N^{13})$）。
 
 ## 8. 阶数（§7）
 

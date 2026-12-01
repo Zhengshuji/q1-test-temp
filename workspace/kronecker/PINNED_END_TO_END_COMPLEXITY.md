@@ -59,8 +59,9 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 - 地面集 $\mathcal G$：各 $V_{e_j}$ 的基向量之并，$|\mathcal G|\le\sum_j\dim V_{e_j}\le O(n^2)$；
 - **拟阵交实例数**：一般频率测试、无穷远测试、$k$ 个复制标签的紧集合测试、有限异常频率的分支测试，
   共 $Q_{\rm MI}=O(k+\deg p+1)$ 个实例；
-- **每个实例**：$N=|\mathcal G|=O(n^2)$；标准增广路算法 $O(N)$ 轮、每轮 $O(N^2)$ 次交换测试，
-  故保守为 $O(N^3)=O(n^6)$ 次独立性查询（**不**沿用早期的 $O(n^2)$ 乐观计数）；
+- **每个实例**：地面集 $N=|\mathcal G|=O(n^2)$；增广至多 $\operatorname{rank}\le n$ 轮，
+  每轮在已选 $O(n)$ 列与 $O(n^2)$ 个候选之间做 $O(n^3)$ 次交换测试，故每实例
+  $O(n^4)$ 次独立性查询（$O(N^3)=O(n^6)$ 只是更松的旁注，不再采用）；
 - **每次查询**：求值矩阵 $M_S\in\mathbb Q[t]^{b\times h}$（$b=\operatorname{rank}E$、$h\le b$），
   元素次数 $\le n$、高度 $\operatorname{poly}(\mathcal L)$
   （[RANK §3.1](PINNED_RANK_STRATIFICATION.md#31-查询矩阵系数空间与纤维空间)）；
@@ -72,12 +73,12 @@ DP 数据 $g(e),c(e),D(e)$ 由 [秩分层 §4.1](PINNED_RANK_STRATIFICATION.md#4
 | 层次 | 计数 |
 |---|---|
 | 拟阵交实例 | $O(k+\deg p)$ |
-| 每实例独立性查询 | $O(N^3)=O(n^6)$ |
+| 每实例独立性查询 | $O(n^4)$（增广 $\le n$ 轮 × 每轮 $O(n^3)$ 交换测试） |
 | 每查询 Schur 节点 | $O(n\deg f)=O(n^2)$ |
 | 每 Schur 节点 | $\operatorname{poly}(\mathcal L)$ 位 |
 
-合计：$Q_{\rm ind}=O((k+\deg p)\,n^6)$。用粗界 $\deg p\le n^2$ 得 $O(n^8)$；
-用结构化界 $\deg p\le A\le n$ 得 $O(n^7)$。一次固定型判定的位成本再乘每查询的
+合计：$Q_{\rm ind}=O((k+\deg p)\,n^4)$。用粗界 $\deg p\le n^2$ 得 $O(n^6)$；
+用结构化界 $\deg p\le A\le n$ 得 $O(n^5)$。一次固定型判定的位成本再乘每查询的
 Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
 
 ## 6. 模块 F：见证恢复
@@ -128,11 +129,11 @@ Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
 
 1. **显式常数**：本文只给 $\operatorname{poly}$ 阶；若要写成可引用的定量定理，需把 $K$、素数个数、
    Schur 节点数、拟阵交查询数写成显式多项式（下一步）。当前能写出的粗界（结构化 $\deg p\le n$）：
-   $$T_{\mathrm{Schur,\ fixed}}=O\left(\underbrace{n}_{\text{实例}}\cdot\underbrace{n^6}_{\text{每实例查询}}\cdot
+   $$T_{\mathrm{Schur,\ fixed}}=O\left(\underbrace{n}_{\text{实例}}\cdot\underbrace{n^4}_{\text{每实例查询}}\cdot
    \underbrace{n^2}_{\text{每查询 Schur 节点}}\cdot C(\mathcal L)\right)
-   =O\bigl(n^9\,C(\mathcal L)\bigr),$$
+   =O\bigl(n^7\,C(\mathcal L)\bigr),$$
    其中 $C(\mathcal L)$ 是单节点（一元 gcd、模逆、余式）的位成本，$C(\mathcal L)=\operatorname{poly}(\mathcal L)$；
-   用粗界 $\deg p\le n^2$ 则换成 $O(n^{11}C(\mathcal L))$。这两式估计一次固定型判定的 Schur 部分。FIND 的这一部分还要乘至多 $O(n^3)$ 次调用，并另外计入预处理、DP、有理秩与最后恢复。
+   用粗界 $\deg p\le n^2$ 则换成 $O(n^{8}C(\mathcal L))$。这两式估计一次固定型判定的 Schur 部分。FIND 的这一部分还要乘至多 $O(n^3)$ 次调用（$O(n^{10})$ / $O(n^{11})$），并另外计入预处理、DP、有理秩与最后恢复。
 2. **完整 Smith 计算**属于备选实现。主路径的次数由商环秩取得，异常频率由加边子式或模 Schur 处理。主算法位界无需核对完整 Smith 算法的中间次数。
 3. **见证收缩的证书次数**：已由 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md)
    的引理 1 修补（单块超平面 + 因子计数）。旧代换 $u_s=z u_{s-1}$ 的反例保留在
