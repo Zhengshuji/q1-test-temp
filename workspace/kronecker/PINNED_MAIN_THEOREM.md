@@ -42,7 +42,7 @@ $$
 
 若 $W$ 可行，其限制铅笔由右块组成。因此包含态射的对偶给出 $E\to F$，两端含入分别对应 $H^0(E)\to H^0(F)$ 和 $H^0(E(-1))\to H^0(F(-1))$ 的满射。$F$ 由全局截面生成，故丛映射逐点满射。设其核为 $\mathcal K$。
 
-**逐点满射与子丛.** $E$ 由全局截面生成（$a_i\ge0$），$H^0(E)\twoheadrightarrow H^0(F)$，故 $F$ 也由全局截面生成。任一 $F_x$ 的元素由某全局截面 $s$ 取得，而 $s=H^0(\phi)(t)$ 是某个 $t\in H^0(E)$ 的像，于是 $t_x$ 提升 $s_x$，即 $\phi_x$ 满射。核纤维维数恒定，所以 $\mathcal K=\ker\phi$ 是子丛，而非仅相干层的核。由扭转序列的满射及 $H^1(E(-1))=0$，得 $H^1(\mathcal K(-1))=0$。分裂定理给出 $\mathcal K=\bigoplus_{j=1}^{\nu}\mathcal O(e_j)$，而上同调消失等价于全部 $e_j\ge0$。
+**逐点满射与子丛.** 限制铅笔的右指标 $d_i$ 非负，故上一步得到的 $F=\bigoplus_i\mathcal O(d_i)$ 由全局截面生成。任一 $F_x$ 的元素由某全局截面 $s$ 取得，而 $s=H^0(\phi)(t)$ 是某个 $t\in H^0(E)$ 的像，于是 $t_x$ 提升 $s_x$，即 $\phi_x$ 满射。核纤维维数恒定，所以 $\mathcal K=\ker\phi$ 是子丛，而非仅相干层的核。由扭转序列的满射及 $H^1(E(-1))=0$，得 $H^1(\mathcal K(-1))=0$。分裂定理给出 $\mathcal K=\bigoplus_{j=1}^{\nu}\mathcal O(e_j)$，而上同调消失等价于全部 $e_j\ge0$。
 
 反过来，任取这样的非负次数和逐点独立的列 $s_j$（$s_j\in H^0(E(-e_j))=\operatorname{Hom}(\mathcal O(e_j),E)$），即得到一个子丛 $\mathcal K\subseteq E$。因 $H^1(\mathcal K)=H^1(\mathcal K(-1))=0$，两次截面映射都满射。取对偶得到源和目标的同时嵌入。任何非零一次形式在商丛截面上的乘法都是单射，其对偶即所有射影频率的满射。由此恢复可行 $W$。指定约束等价于 $s_jh$ 对所有 $h\in\mathscr P_{e_j}$ 都湮灭 $W_0$，所以每列独立属于一个有理线性空间 $V_{e_j}$。候选次数满足 $0\le e_j\le a_{\max}$，且 $\sum_j e_j\le a_\Sigma$，因为商丛 $F$ 由全局截面生成，次数非负。最后
 
