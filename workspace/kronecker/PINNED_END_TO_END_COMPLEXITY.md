@@ -134,6 +134,8 @@ Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
    =O\bigl(n^7\,C(\mathcal L)\bigr),$$
    其中 $C(\mathcal L)$ 是单节点（一元 gcd、模逆、余式）的位成本，$C(\mathcal L)=\operatorname{poly}(\mathcal L)$；
    用粗界 $\deg p\le n^2$ 则换成 $O(n^{8}C(\mathcal L))$。这两式估计一次固定型判定的 Schur 部分。FIND 的这一部分还要乘至多 $O(n^3)$ 次调用（$O(n^{10})$ / $O(n^{11})$），并另外计入预处理、DP、有理秩与最后恢复。
+   **显式常数版本**（Level 1，$C$ 为原始常数之积）见 [位复杂度收尾](PINNED_BIT_CLOSURE.md#显式常数level-12026-12-01)：
+   $T\le C\,n^{17}H_0^2$；不代入数字。
 2. **完整 Smith 计算**属于备选实现。主路径的次数由商环秩取得，异常频率由加边子式或模 Schur 处理。主算法位界无需核对完整 Smith 算法的中间次数。
 3. **见证收缩的证书次数**：已由 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md)
    的引理 1 修补（单块超平面 + 因子计数）。旧代换 $u_s=z u_{s-1}$ 的反例保留在
