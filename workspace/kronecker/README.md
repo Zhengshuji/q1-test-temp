@@ -1,8 +1,10 @@
 # kronecker —— Kronecker / PINNED 方向
 
-> **状态（2026-12-01）**：主链是**完整候选证明链**，尚待独立复核。
-> 先读 [方向总览](PINNED_OVERVIEW.md)（问题、主定理、§2–§7 证明链、证据分级、缺口）；
-> 主证明在 [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)；终审清单与审阅顺序在
+> **状态（2026-12-01）**：完整**候选**证明链；验收口径为**作者内部闭合审查**
+> （外部独立审查是额外学术保障，不是定稿前提）。Lean 覆盖代数/组合核心
+> （14 模块，`lake build MyProof` 9142 jobs exit 0），不覆盖 §2/§3/位复杂度。
+> **从这里开始**：[docs/START_HERE.md](docs/START_HERE.md)。
+> 主证明：[PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)；终审清单：
 > [PINNED_FINAL_AUDIT.md](PINNED_FINAL_AUDIT.md)。
 >
 > 本目录是 q1 的**Kronecker 主线**：从原始行对铅笔的右块提取到 DEC/OPT/FIND 的确定性多项式位时间。
@@ -13,9 +15,15 @@
 ```
 workspace/kronecker/
 ├── README.md                     ← 本文件（目录索引）
-├── PINNED_OVERVIEW.md            ← 方向总览（先读）
+├── docs/                         ← 项目管理（仿 q1-functional-observer）
+│   ├── START_HERE.md             ← 入口与阅读顺序
+│   ├── CONVENTIONS.md            ← 验证分级、命名、状态口径、迁移映射
+│   ├── architecture/             ← RESEARCH_MAP / FORMALIZATION_SCOPE / ALGORITHM_STATUS
+│   └── paper_kron/               ← GUIDE / PROOF_MAP / CLAIMS / MODULE_MAP
+├── paper/README.md               ← 论文稿位置（待写）
+├── PINNED_OVERVIEW.md            ← 方向总览（技术报告）
 ├── PINNED_*.md                   ← 主链文档（见下）
-├── Pinned*.lean                  ← Lean 模块（14 个，见下）
+├── Pinned*.lean                  ← Lean 模块（14 个，源码在 WSL MyProof）
 ├── verify_pinned_*.py            ← 精确验证脚本
 ├── kronecker_paper_ii_example.py ← Paper II 附录例的单实例精确复现
 ├── general_solver/               ← 通用有理矩阵求解器（DEC/OPT/FIND，JSON 输入）
