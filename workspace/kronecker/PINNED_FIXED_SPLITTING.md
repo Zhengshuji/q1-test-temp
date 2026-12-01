@@ -46,8 +46,9 @@ $$
 > 独立代表 $v_i\in E_i$ ⇒ 每个 $J$ 满足 $|J|\le\dim\sum_{i\in J}E_i$。
 > 同一模块还有 `strict_of_not_tight`（无真紧集时 $|J|+1\le\dim\sum_{i\in J}E_i$）、
 > `exists_nonzero`（单点 Hall 给非零元）、`hall_quotient_of_no_tight`
-> （无紧集分支中商 $V/\langle v\rangle$ 里的 Hall 条件）与
-> `linearIndependent_option_of_quotient`（把商中的独立代表提升并拼成 $\{v\}\cup\{v'_i\}$ 的独立族）。
+> （无紧集分支中商 $V/\langle v\rangle$ 里的 Hall 条件）、
+> `linearIndependent_option_of_quotient`（提升并拼成 $\{v\}\cup\{v'_i\}$）与
+> `linearIndependent_sum_of_quotient`（两分支共用的粘合引理）。
 > **充分性**（Hall ⇒ 独立代表）尚未形式化；紧集分支的商 Hall 条件已有
 > `PinnedTightSets.hall_sup_of_tight`。
 

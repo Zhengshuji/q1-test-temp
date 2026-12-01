@@ -199,6 +199,37 @@ theorem linearIndependent_option_of_quotient
       · exact absurd h hv0
   | some i => exact hw' i
 
+/-- **Gluing lemma.**  If `u` is independent and killed by `q`, `w` is independent
+in the target of `q`, and the `v' b` lift `w b`, then
+`Sum.elim u v'` is independent.  Both branches of Rado's induction reduce to this. -/
+theorem linearIndependent_sum_of_quotient
+    {Q : Type*} [AddCommGroup Q] [Module K Q]
+    (q : V →ₗ[K] Q) {α β : Type*} [Fintype α] [Fintype β]
+    {u : α → V} (hu : LinearIndependent K u) (huq : ∀ a, q (u a) = 0)
+    {w : β → Q} (hw : LinearIndependent K w)
+    {v' : β → V} (hv' : ∀ b, q (v' b) = w b) :
+    LinearIndependent K (fun o : α ⊕ β => Sum.elim u v' o) := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hsum
+  have hq : (∑ b : β, g (Sum.inr b) • w b) = 0 := by
+    have h := congrArg q hsum
+    rw [map_sum] at h
+    simp only [map_smul, map_zero] at h
+    rw [Fintype.sum_sum_type] at h
+    simpa [huq, hv'] using h
+  have hw' : ∀ b, g (Sum.inr b) = 0 := by
+    rw [Fintype.linearIndependent_iff] at hw
+    exact hw (fun b => g (Sum.inr b)) hq
+  intro o
+  cases o with
+  | inl a =>
+      have hsum' : (∑ a : α, g (Sum.inl a) • u a) = 0 := by
+        rw [Fintype.sum_sum_type] at hsum
+        simpa [hw'] using hsum
+      rw [Fintype.linearIndependent_iff] at hu
+      exact hu (fun a => g (Sum.inl a)) hsum' a
+  | inr b => exact hw' b
+
 end PinnedRado
 
 #print axioms PinnedRado.hall_of_independent
@@ -206,3 +237,4 @@ end PinnedRado
 #print axioms PinnedRado.exists_nonzero
 #print axioms PinnedRado.hall_quotient_of_no_tight
 #print axioms PinnedRado.linearIndependent_option_of_quotient
+#print axioms PinnedRado.linearIndependent_sum_of_quotient

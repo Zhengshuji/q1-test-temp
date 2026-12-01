@@ -1264,6 +1264,8 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
   分 $v\in\sum E_i$（用严格性）与 $v\notin$（交为零）两种情形。
 - `linearIndependent_option_of_quotient` —— 若 $q v=0$、$v\ne0$、$w_i$ 独立、$q(v'_i)=w_i$，
   则 $\{v\}\cup\{v'_i\}$ 线性无关（对 $q$ 取商消去交叉项）。
+- `linearIndependent_sum_of_quotient` —— **粘合引理**（Rado 两分支共用）：若 $u_a$ 独立且
+  $q(u_a)=0$、$w_b$ 独立、$q(v'_b)=w_b$，则 $\mathrm{Sum.elim}\,u\,v'$ 独立。
 
 **充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
 按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。
