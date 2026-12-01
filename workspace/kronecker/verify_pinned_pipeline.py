@@ -125,6 +125,31 @@ def reference_minor(frame):
     return interpolated_determinant(frame[list(rows), :])
 
 
+def tight_labels_from_representatives(matrix, labels, chosen):
+    """Labels that cannot reach a direction outside the representative span."""
+    if not chosen:
+        return set()
+    representatives = matrix[:, list(chosen)]
+    candidates = representatives.row_join(eye(matrix.rows))
+    _, pivots = candidates.rref()
+    coordinates = candidates[:, list(pivots)].inv() * matrix
+    owners = [labels[i] for i in chosen]
+    predecessors = {owner: set() for owner in owners}
+    escaping = set()
+    for col, label in enumerate(labels):
+        if any(coordinates[row, col] for row in range(len(owners), matrix.rows)):
+            escaping.add(label)
+        for row, owner in enumerate(owners):
+            if coordinates[row, col]:
+                predecessors[owner].add(label)
+    pending = list(escaping)
+    while pending:
+        for label in predecessors[pending.pop()] - escaping:
+            escaping.add(label)
+            pending.append(label)
+    return set(owners) - escaping
+
+
 class SplitRoots(Exception):
     def __init__(self, factors):
         self.factors = factors
@@ -393,13 +418,7 @@ class Sections:
         reference = reference_minor(finite[:, list(chosen)])
         if not representatives_at_roots(finite, labels, count, reference.sqf_part()):
             return None
-        tight_labels = set()
-        for label in range(count):
-            copies = [i for i, group in enumerate(labels) if group == label]
-            doubled = generic_representatives(generic.row_join(generic[:, copies]),
-                                              labels + [count] * len(copies))
-            if len(doubled) == count:
-                tight_labels.add(label)
+        tight_labels = tight_labels_from_representatives(generic, labels, chosen)
         tight = [i for i in chosen if labels[i] in tight_labels]
         if tight and not full_column_rank_everywhere(finite[:, tight], infinity[:, tight]):
             return None
@@ -645,6 +664,25 @@ if __name__ == "__main__":
     assert solve(a, c, eye(5)[[0], :])[0] == (3, 4)
     assert solve(a, c, eye(5)[[0], :], independent_of_output=True)[0] == (3,)
 
+    # Observable and hidden dynamics share the nonreal factor t^2+1.
+    # The lower-left coupling permits a Jordan chain across the two parts.
+    observable_block = Matrix([[0, 1, 0], [0, 0, 1], [0, -1, 0]])
+    hidden_block = Matrix([[0, -1], [1, 0]])
+    a = diag(observable_block, hidden_block)
+    a[3, 2] = 1
+    change = eye(5) + ones(5)
+    a = change * a * change.inv()
+    c = eye(5)[[0], :] * change.inv()
+    mixed_pin = (eye(5)[[0], :] + eye(5)[[3], :]) * change.inv()
+    observable, increments = observability_staircase(a, c)
+    assert increments == (1, 1, 1) and right_block_lengths(increments) == (1,)
+    assert (a * (a**2 + eye(5))) != zeros(5)
+    assert rank_profile((t * eye(5) - a).col_join(c.col_join(c*a)),
+                        eye(5).col_join(zeros(2, 5))) == (5, 4)
+    assert solve(a, c, mixed_pin) == ((), None)
+    orders, lifted = solve(a, c, c, 3)
+    assert orders == (1, 3) and lifted.col_join(observable).rank() == 3
+
     # Mixed observable lengths (1, 3, 4), plus an unobservable regular mode.
     # Mix all state coordinates and compare with extraction on the full pencil.
     a = diag(Matrix([[0]]), shift[:3, :3], shift, Matrix([[2]]))
@@ -689,6 +727,21 @@ if __name__ == "__main__":
     complement = [eye(4)[:, i] for i in (2, 3)]
     frozen = constant.fixed_type_tight_columns((0, 0, 0), [plane, plane, complement])
     assert frozen is not None and {label for label, _ in frozen} == {0, 1}
+    # Every choice of three extra coordinate directions for a fixed transversal.
+    colors = [0, 0, 1, 1, 2, 2]
+    basis = eye(4) + ones(4)
+    for directions in product(range(4), repeat=3):
+        indices = [v for i, extra in enumerate(directions) for v in (i, extra)]
+        labelled = basis[:, indices]
+        graph_tight = tight_labels_from_representatives(labelled, colors, (0, 2, 4))
+        by_copy = set()
+        for label in range(3):
+            doubled = labelled.row_join(labelled[:, [2 * label, 2 * label + 1]])
+            transversal = independent_representatives(colors + [3, 3],
+                lambda ids: doubled[:, sorted(ids)].rank() == len(ids))
+            if len(transversal) == 3:
+                by_copy.add(label)
+        assert graph_tight == by_copy
 
     # Independently intersect the zero sets of every labelled full-size minor.
     factors = [t, t - 2, irreducible]

@@ -38,6 +38,18 @@ $$
 
 这个公式给出更直接的预处理。用有理消元计算 $\mathcal O$，若固定行不在 $\mathcal O$ 中就拒绝，再直接对 $\rho(\mathcal O)$ 恢复核链。无阶约束的存在性于是回到经典功能可观测条件 $\operatorname{row}L_0\subseteq\mathcal O$。若要求 $L$ 本身行满秩且存在解，最大阶为 $\dim\mathcal O=n_0$。 [功能可观测性的原始文献](https://doi.org/10.1109/TAC.2010.2042761)
 
+**直接从原始两条秩条件复核最大性。** 以下论证无需先构造核链。取复行空间 $V$，$S_2=\operatorname{row}[C;CA]$，$\mathcal O$ 如上，令 $X=\operatorname{row}L$。条件 (5a) 是 $XA\subseteq X+S_2$；在此条件下，(5b) 等价于每个有限复数 $\lambda$ 均有
+\[
+ X(\lambda I-A)+S_2=X+S_2 .
+\]
+在 $V/\mathcal O$ 中右乘 $A$ 良定义，记诱导算子为 $\bar A$，$X$ 的像为 $\bar X$。(5a) 使 $\bar X$ 不变，(5b) 则使 $\lambda I-\bar A$ 对 $\bar X$ 处处满射。若 $\bar X\ne0$，取限制算子的一个复特征值即矛盾。因此每一组可行行均在 $\mathcal O$ 内。这一步适用于不可观测动态与可观测动态共享特征值、甚至不可对角化的情形。
+
+反过来，$X=\mathcal O$ 满足 (5a)。对固定 $\lambda$，模去 $\mathcal O(\lambda I-A)$ 后，每行 $cA^j$（$c$ 为 $C$ 的一行）都与 $\lambda^jc$ 同余，因 $A^j-\lambda^j I$ 被 $A-\lambda I$ 整除。这些行生成 $\mathcal O$，故
+\[
+ \mathcal O=\mathcal O(\lambda I-A)+\operatorname{row}C .
+\]
+于是 (5b) 对所有 $\lambda$ 成立。给定行对可行空间 $W$，取 $\rho^{-1}(W)$ 的行基作 $L$，其行对像恰为 $W$，两条压缩秩条件提升为原条件，故 $\rho^{-1}(W)\subseteq\mathcal O$。反向用 $X=\mathcal O$ 即得 $W_{\max}=\rho(\mathcal O)$；$\ker\rho\subseteq S_2\subseteq\mathcal O$ 给出逆像等式。这同时核对预处理的拒绝分支。对原始行满秩模型，如果固定行独立且在 $\mathcal O$ 中，将其扩充为 $\mathcal O$ 的基即达到总阶 $\dim\mathcal O$；判定较小的指定阶仍需检查提升区间。
+
 ### 从可观测秩增量读出块长度
 
 令 $S_j=\operatorname{row}[C;CA;\ldots;CA^{j-1}]$，$S_0=0$，$d_j=\dim S_j-\dim S_{j-1}$。记原始环境铅笔的右最小指标为 $a_i$。则
@@ -58,6 +70,13 @@ $$
 第一个等号来自右块的 Vandermonde 公式。对相邻的 $s\ge2$ 取差得 $\#\{i:a_i\ge s-1\}=d_{s+1}$，于是得到重数公式。因所有 $a_i\ge1$，$s=2$ 给出总块数 $d_3$。代入 $s=1$ 得 $\kappa=\dim S_2-d_3$。也可直接核对 $\kappa$：在 $S_2$ 内，$\ker\rho$ 就是 $l\mapsto lA\bmod S_2$ 的核，该映射的像维数是 $\dim(S_2+S_2A)-\dim S_2=d_3$。
 
 ### 被剔除的商铅笔
+
+块重数可以用两个维数直接查下标。令 $m_a=d_{a+2}-d_{a+3}$，在阶梯稳定后以零延拓。望远求和给出
+\[
+ \sum_{a\ge1}a\,m_a=\sum_{j\ge3}d_j=\dim\mathcal O-\dim S_2,\qquad
+ \sum_{a\ge1}(a+1)m_a=\dim\mathcal O-\dim S_2+d_3.
+\]
+前者应等于 $H(W_{\max})$ 的维数，因为在 $\mathcal O$ 上 $l\mapsto lN$ 的核是 $S_2$；后者应等于 $\rho(\mathcal O)$ 的维数，因为实现核的维数是 $\dim S_2-d_3$。特别地，$d_3=0$ 时 $\mathcal O=S_2$、右块部分为空，允许的原始行仍可来自 $\ker\rho$。
 
 由原始环境 $T$ 模掉 $W_{\max}$，同时把目标模掉 $H(W_{\max})$。源商经 $\rho$ 识别为原始行空间模 $\mathcal O$。目标商也由 $l\mapsto lN\bmod H(W_{\max})$ 与同一行商空间同构，因为 $N$ 满列秩且 $\ker(l\mapsto lN)=S_2\subseteq\mathcal O$。在此识别下，$H$ 是恒等箭头，$G$ 是右乘 $A$ 诱导的算子。因此商铅笔就是 $tI-\bar A$，其中 $\bar A$ 是不可观测动态的对偶。环境铅笔在避开 $\sigma(A)$ 的频率满行秩，所以其标准形没有左奇异块。被剔除的部分是尺寸 $n-n_0$ 的正则部分，且没有无穷远初等因子。这个结论仍使用全复频率的最大可行空间。
 
