@@ -46,8 +46,8 @@
 | 本目录 | 迁移目标 |
 |---|---|
 | `PINNED_*.md` + `docs/` | `docs/paper_kron/`（GUIDE / PROOF_MAP / MODULE_MAP / CLAIMS + 技术报告） |
-| `verify_pinned_*.py`、`general_solver/` | `verification/kron/`（Python 包，带 `requirements.txt`） |
-| `Pinned*.lean` | `Q1Kron/`（从 WSL MyProof port，需先确认导入图） |
+| `verification/`（脚本 + `general_solver/`） | `verification/kron/`（Python 包，带 `requirements.txt`） |
+| `lean/MyProof/Pinned*.lean` | `Q1Kron/`（从 WSL MyProof port，需先确认导入图） |
 | `paper/` | `paper/paper_VI_*.tex`（编号待定） |
 | `attempts/`、`archive/`、`data/` | 留在工作库或 `verification/kron/archive/` |
 

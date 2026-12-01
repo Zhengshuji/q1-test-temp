@@ -6,8 +6,8 @@
 > [workspace/ROADMAP.md](workspace/ROADMAP.md) = 历史（2026-11-08），不作现状依据。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 >
-> **Kronecker 主线汇总**：目前已有从原始行满秩固定阶问题到确定性多项式位算法的完整候选证明链；验收口径为**作者内部闭合审查**（外部独立审查是额外学术保障，非定稿前提），逐节签核表见 [FINAL_AUDIT](workspace/kronecker/PINNED_FINAL_AUDIT.md)。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
-> [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。已补全充分性的代数复核、动态规划不变量和异常分支位界，并对照 31 个符号分裂型。[PinnedDP.lean](workspace/kronecker/PinnedDP.lean) 已验证状态合并、回溯和可达维数。独立纸面审阅优先核对全频率充分性及总位界。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
+> **Kronecker 主线汇总**：2026-12-01 已完成原始行满秩固定阶问题到确定性多项式位算法的内部纸面复核；验收口径为**作者内部闭合审查**（外部独立审查是额外学术保障，非定稿前提），逐节签核表见 [FINAL_AUDIT](workspace/kronecker/PINNED_FINAL_AUDIT.md)。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
+> [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。已补全充分性的代数复核、动态规划不变量和异常分支位界，并对照 31 个符号分裂型。[PinnedDP.lean](workspace/kronecker/lean/MyProof/PinnedDP.lean) 已验证状态合并、回溯和可达维数。独立纸面审阅优先核对全频率充分性及总位界。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
 >
 > - **输入压缩**：设环境铅笔正常秩为 $r$。任取 $r+1$ 个互异正常秩频率，核之和就是最大可行源空间。先检验指定空间是否包含于其中，再由有理核链恢复标准块坐标。已有独立纸面推导和精确交叉算例。[原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 >   新的预解式证明给出 $\rho^{-1}(W_{\max})=\operatorname{row}[C;CA;\ldots;CA^{n-1}]$，可直接用可观测行空间压缩输入。若有解，行满秩模型最大阶为 $n_0$；额外要求与输出独立时最大阶为 $n_0-p$；Paper II 的行槽模型只使用提升区间的下界。
@@ -15,7 +15,7 @@
 >   标准块坐标现在从一次最大次数截断核求解恢复。按自由坐标过滤核基，再用各层最高系数的商挑选链。逐阶求解保留为精确对照。
 > - **一般分裂型搜索**：固定型以逐点独立代表和最大紧集合判定。允许列的求值像形成嵌套旗后，紧集合只能是前缀，动态规划只保存列数、末项与次数和。可达维数逐一接入双边行满秩提升区间，无需逐型枚举。全频率充分性另有超越次数证明，并由 28 个符号泛型 gcd 样本交叉检验。[固定型判据](workspace/kronecker/PINNED_FIXED_SPLITTING.md) · [动态规划](workspace/kronecker/PINNED_SPLITTING_DP.md)
 >   原型进一步为每个列数与次数和只保留最大末项。表缩到 $O(n^2)$ 个槽位及 $O(n^3)$ 次前缀检查，三字段表的 Lean 验证仍作为基线。
-> - **有理见证**：固定型判定已改用拟阵交和 gcd 分支，逐步缩小列空间后恢复指定阶或最小阶见证。精确回归覆盖 4 组原始输入、12 组动态规划对照和 24 组受限列空间对照。通用充分性和位复杂度仍依据纸面证明。[见证提取](workspace/kronecker/PINNED_WITNESS.md) · [精确原型](workspace/kronecker/verify_pinned_pipeline.py)
+> - **有理见证**：固定型判定已改用拟阵交和 gcd 分支，逐步缩小列空间后恢复指定阶或最小阶见证。精确回归覆盖 4 组原始输入、12 组动态规划对照和 24 组受限列空间对照。通用充分性和位复杂度仍依据纸面证明。[见证提取](workspace/kronecker/PINNED_WITNESS.md) · [精确原型](workspace/kronecker/verification/verify_pinned_pipeline.py)
 > - **秩分层复核**：主定理的固定型判定走加边秩查询。另有截断 Taylor 秩的确定性多项式位算法恢复矩形秩亏铅笔的全部行列式因子，6 组与精确 Smith 一致。[推导](workspace/kronecker/PINNED_RANK_STRATIFICATION.md#7-用截断-taylor-秩恢复全部行列式因子)
 >   原型已切换为模平方自由因子的 Schur 消元。原始子式比值给出每个标准余式的统一系数高度界。[模消元](workspace/kronecker/PINNED_RANK_STRATIFICATION.md#8-模平方自由因子的-schur-消元)
 >   一般频率的线性拟阵现用一次整数特化取得，整点由所有子式的统一系数界给出。一般频率与复制标签的独立性查询复用同一整数矩阵。[位界](workspace/kronecker/PINNED_FIXED_SPLITTING.md#一个整数频率保留全部子式的零性)
@@ -66,7 +66,7 @@
 
 ## 0. 一句话
 
-**$q1$ 仍开放。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、构造；
+**有理显式输入的 q1 已有通过内部纸面复核的多项式位算法。** 文献（Fernando 2026）已解决刻画、存在性、阶谱、逐阶充要、构造；
 开放的是判定复杂度。83 号裁决：$\mathrm P$、$\exists\mathbb R$-完全、参数化中间三种都未被排除。
 
 当前有两个**参数化算法结果**（固定 $q$ 的 XP、固定 $\ell=\operatorname{rank}(AN)$ 的 FPT），

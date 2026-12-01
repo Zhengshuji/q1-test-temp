@@ -234,7 +234,7 @@ $$
 
 ## 3. 动态规划的状态合并与回溯
 
-[PinnedDP.lean](PinnedDP.lean) 给出与论文记号对应的有限表。配置中的块数、最大次数和次数预算分别取 $b,a_{\max},a_\Sigma$。利用 splittingConfig 把 $c(e)$、$g(e)$、$D_{\det}(e)$ 三张表实例化为布尔前缀测试。
+[PinnedDP.lean](lean/MyProof/PinnedDP.lean) 给出与论文记号对应的有限表。配置中的块数、最大次数和次数预算分别取 $b,a_{\max},a_\Sigma$。利用 splittingConfig 把 $c(e)$、$g(e)$、$D_{\det}(e)$ 三张表实例化为布尔前缀测试。
 
 | Lean 定理 | 覆盖 |
 | --- | --- |

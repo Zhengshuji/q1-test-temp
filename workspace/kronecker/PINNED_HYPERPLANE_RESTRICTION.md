@@ -15,15 +15,15 @@ $$C\big|_{\ell_i=0}\ne0 .$$
 两两不成比例给 $\ell_i$ 互不相同，故 $\prod_{i=0}^{B}\ell_i\mid C$，于是
 $\deg_x C\ge B+1>B$，矛盾。$\square$
 
-> **Lean 状态.** 一元情形已形式化（[PinnedHyperplaneUnivariate.lean](PinnedHyperplaneUnivariate.lean)：
+> **Lean 状态.** 一元情形已形式化（[PinnedHyperplaneUnivariate.lean](lean/MyProof/PinnedHyperplaneUnivariate.lean)：
 > `exists_eval_ne_zero`、`eq_zero_of_eval_eq_zero`，`lake build MyProof` exit 0，公理三条）。
-> 多变元情形也已形式化（[PinnedHyperplaneMultivariate.lean](PinnedHyperplaneMultivariate.lean)）：
+> 多变元情形也已形式化（[PinnedHyperplaneMultivariate.lean](lean/MyProof/PinnedHyperplaneMultivariate.lean)）：
 > 用 `MvPolynomial.finSuccEquiv` 把 $F$ 切成 $\bigl(\mathrm{MvPolynomial}(\mathrm{Fin}\,n)\,K\bigr)[X_0]$，
 > 限制 $X_0=cX_j$ 写成 `Polynomial.eval`，再用一元根计数定理。
 > 假设是 `[Field K] [CharZero K]` 与 `degreeOf 0 F ≤ B`（$F\neq0$）；$K=\mathbb Q$ 满足。
 > 任意域不成立：$\mathbb F_p$ 上 $B=p$、$F=X^p-XY^{p-1}$ 在每个斜率上取零。
 > 原编号（$X_s=cX_{s-1}$）经 `MvPolynomial.rename` 的变量置换接回：**包装已 Lean 化**
-> （[PinnedHyperplaneRename.lean](PinnedHyperplaneRename.lean) 的
+> （[PinnedHyperplaneRename.lean](lean/MyProof/PinnedHyperplaneRename.lean) 的
 > `exists_slope_restriction_ne_zero_rename`，对任意变量置换 $\sigma$ 搬运非零性与 `degreeOf` 界）。
 > `finSuccEquiv` 后的 `eval` 与显式代入的对照也已 Lean 化
 > （同文件的 `finSuccEquiv_eval_eq_aeval`：

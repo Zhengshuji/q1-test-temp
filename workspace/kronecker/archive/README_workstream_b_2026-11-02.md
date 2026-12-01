@@ -9,7 +9,7 @@
 > 本目录放：问题陈述、实验记录、以及"什么算成功"的判定标准。
 
 - [DEC、OPT 与有理 FIND 主定理审读稿](../PINNED_MAIN_THEOREM.md) 按 Paper I／II 的记号给出统一证明、位复杂度表和精确阶推论。
-- [有限分裂型表的 Lean 证明](../PinnedDP.lean) 验证状态合并、回溯和可达维数，并以数值前缀测试为输入。
+- [有限分裂型表的 Lean 证明](../lean/MyProof/PinnedDP.lean) 验证状态合并、回溯和可达维数，并以数值前缀测试为输入。
 - [两个 Kronecker 块中指定子空间的最小可行扩张](PINNED_TWO_BLOCKS.md) 给出指定行包含条件的对偶线性化及线性族中的互素判据。当前证据为纸面证明。
 - [三个 Kronecker 块中的指定子空间扩张](PINNED_THREE_BLOCKS.md) 用核丛分裂和秩判据计算最小扩张维数。当前证据为纸面证明。
 - [固定核丛分裂型的指定子空间扩张判定](../PINNED_FIXED_SPLITTING.md) 对任意块数给出统一的选列判据，并推出固定块数时的多项式最优化结果。当前证据为纸面证明。
@@ -17,8 +17,8 @@
 - [从有理观测器输入到指定子空间扩张](../PINNED_ORIGINAL_DEC.md) 将最大可行部分识别为可观测行空间在实现映射下的像，再用多项式核链恢复标准块坐标。覆盖原始行满秩、输出独立和补零行槽三种阶数约定。
 - [Kronecker 阶段审计与安排](../PINNED_DEC_AUDIT.md) 记录模型边界、原始矩阵交叉验证、复杂度检查和后续收束顺序。
 - [从固定分裂型判定到确定性有理见证](../PINNED_WITNESS.md) 用次数有界的结式证书说明如何逐次缩小列空间。当前证据为纸面证明。
-- [端到端精确原型](../verify_pinned_pipeline.py) 算出可行原始阶数，回溯分裂型，用拟阵交和 gcd 分支缩小允许列空间，并返回保留固定行的观测器。另有穷举对照。
-- [原始坐标精确对照](../verify_pinned_direct_dec.py) 用归一化图表、Bézout 系数秩及 Gröbner 基做三种阶数约定的 68 项对照，另用原始增广矩阵验证 35 个见证。
+- [端到端精确原型](../verification/verify_pinned_pipeline.py) 算出可行原始阶数，回溯分裂型，用拟阵交和 gcd 分支缩小允许列空间，并返回保留固定行的观测器。另有穷举对照。
+- [原始坐标精确对照](../verification/verify_pinned_direct_dec.py) 用归一化图表、Bézout 系数秩及 Gröbner 基做三种阶数约定的 68 项对照，另用原始增广矩阵验证 35 个见证。
 - [固定压缩矩阵的 Gram–Sylvester 证书](FIXED_H_GRAM_SYLVESTER.md) 记录 Paper V 方向的独立推导及其与现有 Toeplitz 判据的关系，并对照四类固定纤维实例。
 - [两个接口的形式化状态](../PINNED_FORMAL.md)：行满秩提升的双边维数区间已在 Lean 完成（`MyProof.PinnedLift`），多项式核截断与系数链的对应给出完整纸面证明。
 - [选列判据充分性的独立复核](../PINNED_SELECTION_PROOF.md)：与原文超越次数论证独立的关联集维数证明。

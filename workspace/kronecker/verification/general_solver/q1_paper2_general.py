@@ -15,7 +15,7 @@ Modes:
   row-full-rank        all rows of L must be linearly independent.
   output-independent   additionally require rank([C;L]) = rank(C) + q.
 
-The algorithm follows the exact prototype in workspace/kronecker/verify_pinned_pipeline.py:
+The algorithm follows the exact prototype in workspace/kronecker/verification/verify_pinned_pipeline.py:
   observability staircase -> right minimal indices -> rational kernel-chain
   coordinates -> allowed-section profiles -> splitting-degree DP -> exact
   rational witness recovery. The final verifier checks the original (5a) and

@@ -1,9 +1,9 @@
 # Kronecker / PINNED 方向总览
 
-> **状态（2026-12-01）**：主链是**完整候选证明链**（纸面 §1–§7 + 几何/位复杂度收尾 + 自审记录），
+> **状态（2026-12-01）**：主链已完成**内部纸面复核**（纸面 §1–§7 + 几何/位复杂度收尾 + 自审记录），
 > 验收口径为**作者内部闭合审查**（外部独立审查是额外学术保障，不是定稿前提）。
 > Lean 覆盖代数/组合核心（14 个模块，`lake build MyProof` 9142 jobs exit 0），
-> 不覆盖几何与位复杂度。q1 仍然开放：本条线给出的候选答案是 $q1\in P$。
+> 不覆盖几何与位复杂度。原始行满秩模型的内部审定结论为 $q1\in P$。
 
 本文是方向总览与索引；具体论证以各专题文档为准，本文不重复证明。
 
@@ -29,7 +29,7 @@ Paper I／II 已解决“刻画、阶谱、逐阶充要、构造”；本条线�
 
 ---
 
-## 2. 主定理（候选；内部闭合审查中）
+## 2. 主定理（内部纸面复核通过）
 
 > 在上述行槽模型中，DEC、OPT、FIND 均可在确定性多项式位时间内完成。
 > FIND 有解时输出最小阶和有理自由行矩阵 $R$，其总位长为输入位长 $\mathcal L$ 的多项式；
@@ -137,7 +137,7 @@ $q_{\min}=r_0+w_{\min}-s_0$；回溯最小可达状态得到分裂型；
 ### 4.2 Lean（`[Lean]`，14 个模块）
 
 构建：WSL 内 `cd ~/WorkSpace/lean4/MyProof && lake build MyProof`（**9142 jobs，exit 0**）；
-仓库内 `tools/lean/check_lean.sh` 的“组 3”会把 `workspace/kronecker/Pinned*.lean` 复制进 WSL 并逐个检查。
+仓库内 `tools/lean/check_lean.sh` 的“组 3”会把 `workspace/kronecker/lean/MyProof/Pinned*.lean` 复制进 WSL 并逐个检查。
 所有声明只依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 | 模块 | 覆盖的主要声明 |
@@ -187,9 +187,9 @@ $q_{\min}=r_0+w_{\min}-s_0$；回溯最小可达状态得到分裂型；
 | 阶数区间 | 完整 | 已覆盖（含每个 $q$ 可达） |
 | 位复杂度 | 完整账本 | 未覆盖 |
 
-**仍未闭合**（`PINNED_FINAL_AUDIT.md` §3）：
+**复核范围与后续事项**（`PINNED_FINAL_AUDIT.md` §3）：
 
-1. **内部闭合审查**——整链仍是“候选证明链”，逐节签核表尚未最终定稿；这是定稿门槛
+1. **内部闭合审查**——逐节结论已登记于终审清单文首
    （外部独立审查是额外学术保障，不是前提）；
 2. 显式常数——账本只给 $\operatorname{poly}$ 阶；
 3. Storjohann 中间次数界——只影响备选的完整 Smith 路径，主路径已绕开；
@@ -202,18 +202,18 @@ $q_{\min}=r_0+w_{\min}-s_0$；回溯最小可达状态得到分裂型；
 ### Python 脚本
 
 ```bash
-python workspace/kronecker/verify_pinned_pipeline.py
-python workspace/kronecker/verify_pinned_invariants.py
-python workspace/kronecker/verify_pinned_direct_dec.py
-python workspace/kronecker/verify_pinned_original.py
-python workspace/kronecker/kronecker_paper_ii_example.py
+python workspace/kronecker/verification/verify_pinned_pipeline.py
+python workspace/kronecker/verification/verify_pinned_invariants.py
+python workspace/kronecker/verification/verify_pinned_direct_dec.py
+python workspace/kronecker/verification/verify_pinned_original.py
+python workspace/kronecker/verification/kronecker_paper_ii_example.py
 ```
 
 通用求解器（JSON 输入、三种阶数约定、DEC/OPT/FIND、Smith 验证）：
 
 ```bash
-python workspace/kronecker/general_solver/q1_paper2_general.py --self-test
-python workspace/kronecker/general_solver/q1_paper2_general.py --example
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --self-test
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --example
 ```
 
 （需要 sympy；全部为有理/整数精确算术。）

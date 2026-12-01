@@ -14,8 +14,8 @@
 | C7 | Rado 定理：Hall ⇒ 独立代表 | Lean | [FORMALIZATION_SCOPE](../architecture/FORMALIZATION_SCOPE.md)、`PinnedRado.rado` |
 | C8 | 饱和次数 $D(e)=\min_{p_I\ne0}(a_I-\deg(p_I/h))$ 及其 DP 接口 | 已证 + 精确验证 | [MAX_MINOR_GCD](../../PINNED_MAX_MINOR_GCD.md) |
 | C9 | FIND 的跨轮高度、异常根分支与调用计数均为多项式 | 已证（余一处指数口径待统一） | [BIT_CLOSURE](../../PINNED_BIT_CLOSURE.md) §FIND 的复算 |
-| C10 | Paper II 附录例：$q_{\min}=4$，原矩阵 $(5a)$ 秩 $7=7$，$(5b)$ Smith 因子全为单位 | 精确验证（单实例） | `kronecker_paper_ii_example.py`、`general_solver/paper_ii_general_result.json` |
-| C11 | 通用求解器支持三种阶数约定、JSON 输入、Smith 验证，自测通过 | 精确验证（回归） | `general_solver/q1_paper2_general.py --self-test` |
+| C10 | Paper II 附录例：$q_{\min}=4$，原矩阵 $(5a)$ 秩 $7=7$，$(5b)$ Smith 因子全为单位 | 精确验证（单实例） | `verification/kronecker_paper_ii_example.py`、`verification/general_solver/paper_ii_general_result.json` |
+| C11 | 通用求解器支持三种阶数约定、JSON 输入、Smith 验证，自测通过 | 精确验证（回归） | `verification/general_solver/q1_paper2_general.py --self-test` |
 
 ## 未闭合项（影响 C1、C9）
 

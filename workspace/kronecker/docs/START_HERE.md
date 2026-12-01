@@ -22,10 +22,9 @@ workspace/kronecker/
 │   ├── architecture/             ← 研究地图 / 形式化范围 / 算法实现状态
 │   └── paper_kron/               ← GUIDE / PROOF_MAP / CLAIMS / MODULE_MAP
 ├── PINNED_*.md                   ← 技术报告（主定理、判据、复杂度、审计）
-├── Pinned*.lean                  ← Lean 模块（源码在 WSL MyProof；此处为副本）
-├── verify_pinned_*.py            ← 精确验证脚本（实例级）
-├── kronecker_paper_ii_example.py ← Paper II 附录例的单实例复现
-├── general_solver/               ← 通用有理矩阵求解器（JSON 输入，DEC/OPT/FIND）
+├── lean/                         ← Lean 源码（lean/MyProof/Pinned*.lean，14 模块）+ build.sh
+├── verification/                 ← 精确验证包（run_all.py、脚本、general_solver/）
+├── check.py / check.sh            ← 验证 + 四道 hygiene 门（--lean 额外跑 Lean）
 ├── paper/                        ← 论文稿位置（待写）
 ├── archive/                      ← 2026-11-02 Workstream B 历史文档
 ├── attempts/  data/  proof/      ← 早期记录
@@ -49,12 +48,12 @@ workspace/kronecker/
 
 ```bash
 # 精确验证（实例级；需要 sympy）
-python workspace/kronecker/verify_pinned_pipeline.py
-python workspace/kronecker/verify_pinned_invariants.py
-python workspace/kronecker/verify_pinned_direct_dec.py
-python workspace/kronecker/verify_pinned_original.py
-python workspace/kronecker/kronecker_paper_ii_example.py
-python workspace/kronecker/general_solver/q1_paper2_general.py --self-test
+python workspace/kronecker/verification/verify_pinned_pipeline.py
+python workspace/kronecker/verification/verify_pinned_invariants.py
+python workspace/kronecker/verification/verify_pinned_direct_dec.py
+python workspace/kronecker/verification/verify_pinned_original.py
+python workspace/kronecker/verification/kronecker_paper_ii_example.py
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --self-test
 
 # Lean（WSL 内）
 cd ~/WorkSpace/lean4/MyProof && lake build MyProof      # 当前 9142 jobs，exit 0

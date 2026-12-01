@@ -8,7 +8,7 @@
 
 前缀检查只有在 $c(e)\ge j=g(e)>0$ 时读取 $D_{\det}(e)$。由于 $c(e)\le g(e)$，所有 $c(e)<g(e)$ 的层都可省去 $D_{\det}(e)$。降序扫描时，每个一般秩首次出现可用层 $c(e)=g(e)>0$ 才作至多两次商环秩，之后直接复用。因此商环秩计算最多 $2m$ 次。逐层计算仍可用于对照。最低秩使用选定标架的一个非零参考子式覆盖有限异常频率，在其根处对全求值矩阵求秩，另检查无穷远。
 
-两个边界算例已加入精确回归。无固定约束时，$E=\mathcal O(2)\oplus\mathcal O(1)$ 的 $e=0,1$ 都有 $g=c=2$，饱和次数同为 $3$，可共用缓存。$E=\mathcal O(1)$ 的 $e=0$ 有 $g=c=1$，其有限图表常数代表在无穷远消失。虽然每个点都能选到代表，饱和次数为 $1$，禁止次数和为 $0$ 的紧前缀。固定型判定与 DP 都拒绝该前缀，型 $(1)$ 则被保留。[精确原型](verify_pinned_pipeline.py)
+两个边界算例已加入精确回归。无固定约束时，$E=\mathcal O(2)\oplus\mathcal O(1)$ 的 $e=0,1$ 都有 $g=c=2$，饱和次数同为 $3$，可共用缓存。$E=\mathcal O(1)$ 的 $e=0$ 有 $g=c=1$，其有限图表常数代表在无穷远消失。虽然每个点都能选到代表，饱和次数为 $1$，禁止次数和为 $0$ 的紧前缀。固定型判定与 DP 都拒绝该前缀，型 $(1)$ 则被保留。[精确原型](verification/verify_pinned_pipeline.py)
 
 ## 允许列的嵌套
 
@@ -39,12 +39,12 @@ $$
 
 第一项等价于所有频率处的逐点 Hall 条件。确实，最大指标为 $j$ 的子集最多有 $j$ 个元素，且其求值像之和就是 $E_{e_j}(\lambda)$。在一般频率，紧集合只能是前缀。若其最大指标为 $j$，则像的维数至少为 $j$，故取等时该集合必须包含前 $j$ 个指标。
 
-> **单频率版本已 Lean 化**：[PinnedPrefix.lean](PinnedPrefix.lean) 的 `hall_iff_prefix`：
+> **单频率版本已 Lean 化**：[PinnedPrefix.lean](lean/MyProof/PinnedPrefix.lean) 的 `hall_iff_prefix`：
 > 对递减的允许空间族（$e\le e'\Rightarrow V_{e'}\le V_e$）和有限标签集 $L$，
 > $$\Bigl(\forall J\subseteq L:\ \dim\sum_{e\in J}V_e\ge|J|\Bigr)
 > \iff\Bigl(\forall e\in L:\ \dim V_e\ge\#\{e'\in L:e'\ge e\}\Bigr),$$
 > 其中 `sup_eq_min` 给出 $\sum_{e\in J}V_e=V_{\min J}$。取 $L=\{e_1,\dots,e_k\}$ 降序排列即得 $c(e_j)\ge j$。
-> 同一次数多列的情形见 [PinnedPrefixColumns.lean](PinnedPrefixColumns.lean) 的
+> 同一次数多列的情形见 [PinnedPrefixColumns.lean](lean/MyProof/PinnedPrefixColumns.lean) 的
 > `hall_iff_prefix_columns`：把标签集换成有限列类型 $\iota$ 与次数映射 $d:\iota\to\mathbb N$，
 > 前缀计数换成 $\#\{i:e\le d_i\}$，同一论证（$J\subseteq\{i:e\le d_i\}$ 取最小标签）。
 > 全频率版本（$c(e)=\min_x\dim V_e(x)$）由逐点版本取最小得到，仍是纸面。
@@ -80,13 +80,13 @@ $v_\infty=gB-\operatorname{rank}_{\mathbb Q}(M_\infty\bmod t^B)$（$B=a_\Sigma+1
 
 可将不变量明确为：第 $j$ 层的状态 $(e,s)$ 可达，当且仅当存在长度为 $j$、末项为 $e$、次数和为 $s$ 的非增可行列表。必要方向删除最后一列，留下一组仍处处独立的列。充分方向接上次数后，旧前缀已经满足条件，转移只需检验新前缀。然后对**完整的新列表**应用固定型定理，重新得到联合选列的存在性。状态没有承诺延拓旧见证的任何具体列，因此合并状态无需保存有理列坐标。相同末项和次数和的历史具有相同接受后缀，即使各自的可行列不同。
 
-[独立对照](verify_pinned_pipeline.py)对四组小型指定子空间遍历共 31 个候选分裂型，直接通过泛型最大子式 gcd 与无穷远秩取得可达维数。四组结果都与动态规划一致。这个对照无需前缀或紧集合判据。另单独核对有限二重根、无穷远二重根、两个非实根对 $D(e)$ 的贡献。
+[独立对照](verification/verify_pinned_pipeline.py)对四组小型指定子空间遍历共 31 个候选分裂型，直接通过泛型最大子式 gcd 与无穷远秩取得可达维数。四组结果都与动态规划一致。这个对照无需前缀或紧集合判据。另单独核对有限二重根、无穷远二重根、两个非实根对 $D(e)$ 的贡献。
 
-[Lean 验证](PinnedDP.lean)把这条前缀条件作为表的输入，证明状态合并保留所有终态，回溯所得列表逐前缀合法，且可达源维数恰由这些列表给出。数学前缀条件仍由固定型及饱和行列式的纸面证明保证。
+[Lean 验证](lean/MyProof/PinnedDP.lean)把这条前缀条件作为表的输入，证明状态合并保留所有终态，回溯所得列表逐前缀合法，且可达源维数恰由这些列表给出。数学前缀条件仍由固定型及饱和行列式的纸面证明保证。
 
 原始精确阶数约束要在这些可达维数上分别检验。直接选最小源维数可能漏掉可行的指定 $q$，因为提升还要求该维数至少为 $q-\kappa$。最小阶则可在所有非空提升区间中取最小下端并回溯对应状态。
 
-当前结论针对已给定标准块坐标的环境。固定阶输入转换见 [原始输入接口](PINNED_ORIGINAL_DEC.md)，确定性取点见 [见证提取](PINNED_WITNESS.md)。一般输入的正确性和位界仍是纸面证明。[端到端精确原型](verify_pinned_pipeline.py) 贯通了原始输入、动态规划、固定分裂型见证提取与行满秩提升。拟阵交和 gcd 分支用于实际判定，子集枚举和 Smith 形仅用于精确对照。
+当前结论针对已给定标准块坐标的环境。固定阶输入转换见 [原始输入接口](PINNED_ORIGINAL_DEC.md)，确定性取点见 [见证提取](PINNED_WITNESS.md)。一般输入的正确性和位界仍是纸面证明。[端到端精确原型](verification/verify_pinned_pipeline.py) 贯通了原始输入、动态规划、固定分裂型见证提取与行满秩提升。拟阵交和 gcd 分支用于实际判定，子集枚举和 Smith 形仅用于精确对照。
 
 ### 按最大末项压缩状态
 
@@ -94,9 +94,9 @@ $v_\infty=gB-\operatorname{rank}_{\mathbb Q}(M_\infty\bmod t^B)$（$B=a_\Sigma+1
 
 令 $E_j(s)$ 是所有长度为 $j$、次数和为 $s$ 的可行列表中最大的末项，若空则记为不可达。起点 $E_0(0)=\max_i a_i$，空环境取零。对每个已达 $s$，枚举 $0\le f\le E_j(s)$ 并检查新前缀。通过时用 $f$ 更新 $E_{j+1}(s+f)$ 的最大值。归纳可知每个槽位存的恰为所有合法路径中的最大末项。回溯时从 $E_j(s)=e$ 回到上一层的 $E_{j-1}(s-e)$。每一层在发出转移前已定值，故只存末项即可恢复列表。
 
-这样仅需 $O((b+1)(a_\Sigma+1))$ 个槽位和 $O(b(a_\Sigma+1)(a_{\max}+1))$ 次前缀检查。这里 $b$ 是主稿中的右块数，$a_\Sigma=\sum_i a_i$，$a_{\max}=\max_i a_i$。即使回溯每个可达维数的一个代表，回溯总步数也只有 $O(n^2)$。实现使用整数数组和回溯，逐转移无需复制前缀列表。按 $(j,e,s)$ 合并相同状态的版本由 [Lean 验证](PinnedDP.lean) 覆盖；最大末项支配现由 [Lean 验证](PinnedMaxLast.lean) 覆盖（`tableMax_sound`、`tableMax_complete`、`tableMax_dimension_iff`），本节的纸面论证保留为解释。
+这样仅需 $O((b+1)(a_\Sigma+1))$ 个槽位和 $O(b(a_\Sigma+1)(a_{\max}+1))$ 次前缀检查。这里 $b$ 是主稿中的右块数，$a_\Sigma=\sum_i a_i$，$a_{\max}=\max_i a_i$。即使回溯每个可达维数的一个代表，回溯总步数也只有 $O(n^2)$。实现使用整数数组和回溯，逐转移无需复制前缀列表。按 $(j,e,s)$ 合并相同状态的版本由 [Lean 验证](lean/MyProof/PinnedDP.lean) 覆盖；最大末项支配现由 [Lean 验证](lean/MyProof/PinnedMaxLast.lean) 覆盖（`tableMax_sound`、`tableMax_complete`、`tableMax_dimension_iff`），本节的纸面论证保留为解释。
 
-[专门回归](verify_pinned_pipeline.py)取 $I_3\oplus I_2\oplus I_1^2\oplus I_0$。$(3,0)$ 和 $(2,1)$ 都在第二层达到次数和 $3$，但只有后者的末项还允许追加 $1$。压缩表保留末项 $1$，得到可行的 $(2,1,1)$。原有的泛型 gcd 对照和原始坐标逐阶对照继续检查可达维数。
+[专门回归](verification/verify_pinned_pipeline.py)取 $I_3\oplus I_2\oplus I_1^2\oplus I_0$。$(3,0)$ 和 $(2,1)$ 都在第二层达到次数和 $3$，但只有后者的末项还允许追加 $1$。压缩表保留末项 $1$，得到可行的 $(2,1,1)$。原有的泛型 gcd 对照和原始坐标逐阶对照继续检查可达维数。
 
 ### 回溯与精确阶数的两次合并
 

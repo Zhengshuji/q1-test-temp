@@ -1,6 +1,6 @@
 # 全复频率 DEC、OPT 与有理 FIND
 
-审读稿。本文按 Paper I／II 的行槽模型陈述主定理，并单列两种独立性约定。证明链和精确原型已经贯通，一般结论待内部闭合审查。
+审读稿。本文按 Paper I／II 的行槽模型陈述主定理，并单列两种独立性约定。证明链和精确原型已经贯通，内部纸面复核结论见 [终审记录](PINNED_FINAL_AUDIT.md)。
 
 ## 1. 主定理与记号
 
@@ -13,7 +13,7 @@ $$
 \quad(\forall\lambda\in\mathbb C).
 $$
 
-**主定理（候选；内部闭合审查中）。** 在上述行槽模型中，DEC、OPT、FIND 均可在确定性多项式位时间内完成。FIND 有解时输出最小阶和有理自由行矩阵 $R$，其总位长亦为输入位长 $\mathcal L$ 的多项式。无解时 OPT 返回 $+\infty$，FIND 返回 $\bot$。复设计的可行性与实设计、有理设计相同。两个独立性版本见第 7 节。
+**主定理（内部纸面复核通过）。** 在上述行槽模型中，DEC、OPT、FIND 均可在确定性多项式位时间内完成。FIND 有解时输出最小阶和有理自由行矩阵 $R$，其总位长亦为输入位长 $\mathcal L$ 的多项式。无解时 OPT 返回 $+\infty$，FIND 返回 $\bot$。复设计的可行性与实设计、有理设计相同。两个独立性版本见第 7 节。
 
 下表沿用 [Paper I／II](https://github.com/Zhengshuji/q1-functional-observer) 的记号。
 
@@ -106,7 +106,7 @@ $\deg\le\sum_{i\in I}a_i-\sum_{j\in J}e_j\le a_\Sigma\le n$。故本节候选行
 | 固定型拟阵交 | 总基向量数 $O(n^2)$，增广与独立性查询次数为多项式。异常子式根按 gcd 分支，重复执行次数为多项式 |
 | 分裂次数动态规划 | 最大末项版本使用 $O(n^2)$ 个槽位及 $O(n^3)$ 次前缀检查 |
 
-所有输入有理数在初始矩阵构造、插值和消元后仍具有 $\operatorname{poly}(\mathcal L)$ 位长。使用多项式位时间的一元有理 gcd 和有理消元，判定总位成本为 $\operatorname{poly}(\mathcal L)$。[精确原型](verify_pinned_pipeline.py)在一般频率使用单点整数特化，在异常频率使用模 Schur 消元。
+所有输入有理数在初始矩阵构造、插值和消元后仍具有 $\operatorname{poly}(\mathcal L)$ 位长。使用多项式位时间的一元有理 gcd 和有理消元，判定总位成本为 $\operatorname{poly}(\mathcal L)$。[精确原型](verification/verify_pinned_pipeline.py)在一般频率使用单点整数特化，在异常频率使用模 Schur 消元。
 
 **异常分支的显式计费。** 将参考子式清分母取整系数本原形式。若其最高系数位长及最大系数位长都至多 $h$，其根模至多 $1+2^h$。任一有理因子的本原整数代表的首项系数整除原首项系数。由根的初等对称式，次数至多 $n$ 的因子系数位长为 $O(n(h+1))$。每个分支因子整除同一个初始参考子式，因此无须递归累加因子高度。
 
@@ -142,7 +142,7 @@ $$
 
 下端来自提升商基的行数，上端来自 $\rho^{-1}(W)$ 的维数。先提升商基再添实现核中的独立行，得到充分性。若进一步要求 $\operatorname{rank}[C;L]=p+q$，固定行须模 $\operatorname{row}C$ 独立，而上端把 $\kappa$ 换成 $\kappa-p$，因为 $\operatorname{row}C\subseteq\ker\rho$。遍历所有可达维数的对应区间即可决定指定阶、最小阶及最小阶见证。阶谱空档、最大阶及多阶见证复用见[原始输入接口](PINNED_ORIGINAL_DEC.md)。
 
-> **上端与下端已 Lean 化**：[PinnedOrder.lean](PinnedOrder.lean) 的
+> **上端与下端已 Lean 化**：[PinnedOrder.lean](lean/MyProof/PinnedOrder.lean) 的
 > `finrank_le_map_add_ker`（$\dim L\le\dim(L.\mathrm{map}\,\rho)+\dim\ker\rho$，
 > 用 $\rho|_L$ 的秩零度与 $\ker(\rho|_L)=L\cap\ker\rho$）与 `finrank_map_le`
 > （$\dim(L.\mathrm{map}\,\rho)\le\dim L$），以及 $[C;L]$ 版本的
@@ -158,7 +158,7 @@ $$
 ## 审读入口
 
 - **全频率充分性**优先复核第 4 节的两个推理。在异常点，逐点代表组的 $B$ 代表与已固定紧列在同一个纤维中张成同一子空间。在一般频率，给定相关系数后的线性约束具有 $g(B\cup J)-g(B)$ 的秩。可用超越次数证明分别核对代数频率和随参数移动的频率。
-- **前缀条件与位模型**核对第 5 节的饱和行列式次数。文末给出直接使用有理整数点求值的实现及其局部位界。第 5、6 节其余步骤仍需内部闭合审查。
+- **前缀条件与位模型**核对第 5 节的饱和行列式次数。文末给出直接使用有理整数点求值的实现及其局部位界。第 5、6 节的复核依据见终审记录。
 
 - **边界说明（2026-12-01）**：`feasibility_geometry` 的外层商不变判据（$C_a$、$R_T$、$R_T^\infty$、
 $a_Q$-可达、845）是**独立的投影空间研究线**——研究指定投影空间 $U$ 的相容性与可控性，
@@ -167,7 +167,7 @@ $E=\bigoplus\mathcal O(a_i)$、$K=\bigoplus\mathcal O(e_j)$，不调用 $C_a$ �
 $E\subseteq R_T^\infty$ 判据。两条线的对象不同（本主链的 $W\subseteq\mathcal T=\operatorname{row}M$；
 845 的 $U\le V$ 且 $UZ''\subseteq U+T$），结论不能互相替代。
 
-- **现有验证**见[阶段审计](PINNED_DEC_AUDIT.md)。主链的代数核心（提升接口、DP 合并与末项压缩、超平面限缩、严格秩余量、取商独立、前缀条件、阶数区间）已有 12 个 Lean 模块验证。[PinnedDP.lean](PinnedDP.lean) 验证按三个数值合并相同状态的表、回溯与维数边界。最大末项裁剪另有纸面证明和精确回归。原始坐标 Gröbner 复核覆盖 68 项逐阶判定，35 个有理见证直接核验了原始增广矩阵。主定理仍处于内部闭合审查阶段。
+- **现有验证**见[阶段审计](PINNED_DEC_AUDIT.md)。主链的代数核心（提升接口、DP 合并与末项压缩、超平面限缩、严格秩余量、取商独立、前缀条件、阶数区间）的 Lean 覆盖见终审清单。[PinnedDP.lean](lean/MyProof/PinnedDP.lean) 验证按三个数值合并相同状态的表、回溯与维数边界。最大末项裁剪另有纸面证明和精确回归。原始坐标 Gröbner 复核覆盖 68 项逐阶判定，35 个有理见证直接核验了原始增广矩阵。主定理的内部纸面复核已完成。
 
 ### 饱和行列式次数的直接计算（纸面引理）
 

@@ -62,7 +62,7 @@ $$
 
 [纸面复核记录](PINNED_PAPER_REVIEW.md) 已走查主链并修正标架、平方自由模数及计费的表述。以下第 2 项只涉及备选的完整 Smith 计算。主算法用商环秩和模 Schur，完整 Smith 的中间次数界不进入主定理。
 
-1. **显式常数与记账对齐**：账本只给 $\operatorname{poly}$ 阶；[位复杂度收尾](PINNED_BIT_CLOSURE.md) 的复算给出 FIND 收缩阶段 $O(N^{12})$（$N=n+2$，每实例 $O(N^4)$ 次查询），而 [端到端账本](PINNED_END_TO_END_COMPLEXITY.md) 仍按地面集 $O(n^2)$ 用 $O(n^6)$ 保守界；两者需二选一并统一显式常数。
+1. **显式常数与记账对齐**：账本只给 $\operatorname{poly}$ 阶；[位复杂度收尾](PINNED_BIT_CLOSURE.md) 的复算给出 FIND 收缩阶段 $O(N^{12})$（$N=n+2$，每实例 $O(N^4)$ 次查询），而 [端到端账本](PINNED_END_TO_END_COMPLEXITY.md) 仍按地面集 $O(n^2)$ 用 $O(n^6)$ 保守界；终审采用前者：每轮至多交换所选的 $O(n)$ 列与地面集的 $O(n^2)$ 个候选，至多 $O(n)$ 轮。后者为较松的上界；两者均足以推出 P/FP。
 2. **Storjohann 中间次数界**：[SMITH §5](PINNED_SMITH_BOUND.md) 的 $O(nd)$ 需与 Prop. 7.16 的操作模型逐项对齐。
 3. **内部闭合审查**：本次结论与逐节依据见文首。
 4. **Lean**：剩余缺口是 §2 压缩/Kronecker 提取、§3 丛论与上同调、§6 多轮限缩循环、

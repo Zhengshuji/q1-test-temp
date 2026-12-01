@@ -1,6 +1,7 @@
 # Module map —— Lean 模块
 
-源码位置：WSL `~/WorkSpace/lean4/MyProof/MyProof/Pinned*.lean`；本目录同名文件是副本。
+源码位置：仓库副本 `workspace/kronecker/lean/MyProof/Pinned*.lean`；WSL 构建树
+`~/WorkSpace/lean4/MyProof/MyProof/`（`lean/build.sh` 同步后构建）。
 构建：`cd ~/WorkSpace/lean4/MyProof && lake build MyProof`（当前 **9142 jobs，exit 0**）。
 公理：全部声明只含 `propext`、`Classical.choice`、`Quot.sound`（无 `sorry`/自定义公理）。
 

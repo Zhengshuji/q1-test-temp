@@ -23,10 +23,9 @@ workspace/kronecker/
 ├── paper/OUTLINE.zh.md           ← 论文提纲（当前维护的中文论文级文档）；tex 待写
 ├── PINNED_OVERVIEW.md            ← 方向总览（技术报告）
 ├── PINNED_*.md                   ← 主链文档（见下）
-├── Pinned*.lean                  ← Lean 模块（14 个，源码在 WSL MyProof）
-├── verify_pinned_*.py            ← 精确验证脚本
-├── kronecker_paper_ii_example.py ← Paper II 附录例的单实例精确复现
-├── general_solver/               ← 通用有理矩阵求解器（DEC/OPT/FIND，JSON 输入）
+├── lean/                         ← Lean 源码（lean/MyProof/Pinned*.lean，14 模块）+ build.sh
+├── verification/                 ← 精确验证包（run_all.py、requirements.txt、脚本、general_solver/）
+├── check.py / check.sh            ← 验证 + 四道 hygiene 门（--lean 额外跑 Lean）
 ├── archive/                      ← 历史文档（2026-11-02 Workstream B 及早期专题，已过时）
 ├── attempts/                     ← 早期开发日志（01/02）
 ├── data/                         ← 早期扫描数据（TSV）
@@ -60,11 +59,11 @@ cd ~/WorkSpace/lean4/MyProof && lake build MyProof   # 当前 9142 jobs，exit 0
 ## 精确验证
 
 ```bash
-python workspace/kronecker/verify_pinned_pipeline.py     # 端到端：可行阶、回溯、缩列、见证
-python workspace/kronecker/verify_pinned_invariants.py   # δ_j / Smith、最大子式 gcd、超平面计数
-python workspace/kronecker/verify_pinned_direct_dec.py   # 原始坐标对照（68 项 + 35 见证）
-python workspace/kronecker/verify_pinned_original.py     # 原始增广矩阵直接核验
-python workspace/kronecker/kronecker_paper_ii_example.py # Paper II 附录例（q_min=4）
+python workspace/kronecker/verification/verify_pinned_pipeline.py     # 端到端：可行阶、回溯、缩列、见证
+python workspace/kronecker/verification/verify_pinned_invariants.py   # δ_j / Smith、最大子式 gcd、超平面计数
+python workspace/kronecker/verification/verify_pinned_direct_dec.py   # 原始坐标对照（68 项 + 35 见证）
+python workspace/kronecker/verification/verify_pinned_original.py     # 原始增广矩阵直接核验
+python workspace/kronecker/verification/kronecker_paper_ii_example.py # Paper II 附录例（q_min=4）
 ```
 
 注：这些是**实例级精确验证**；参数族/网格采样只能是 `[初步验证]`。
@@ -73,11 +72,11 @@ python workspace/kronecker/kronecker_paper_ii_example.py # Paper II 附录例（
 
 `general_solver/q1_paper2_general.py`：JSON 输入、三种阶数约定（`paper-ii` / `row-full-rank` /
 `output-independent`）、DEC/OPT/FIND、Smith 形验证与自测。用法见
-[general_solver/README.md](general_solver/README.md)：
+[general_solver/README.md](verification/general_solver/README.md)：
 
 ```bash
-python workspace/kronecker/general_solver/q1_paper2_general.py --self-test
-python workspace/kronecker/general_solver/q1_paper2_general.py --example
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --self-test
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --example
 ```
 
 ## 当前状态

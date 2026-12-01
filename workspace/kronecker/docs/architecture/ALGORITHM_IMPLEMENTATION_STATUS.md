@@ -24,10 +24,10 @@
 ## 运行
 
 ```bash
-python workspace/kronecker/verify_pinned_pipeline.py
-python workspace/kronecker/general_solver/q1_paper2_general.py --self-test
-python workspace/kronecker/general_solver/q1_paper2_general.py --example
+python workspace/kronecker/verification/verify_pinned_pipeline.py
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --self-test
+python workspace/kronecker/verification/general_solver/q1_paper2_general.py --example
 ```
 
 通用求解器支持 `paper-ii` / `row-full-rank` / `output-independent` 三种模式，JSON 输入/输出，
-Smith 形验证 $(5b)$；细节见 `general_solver/README.md`。
+Smith 形验证 $(5b)$；细节见 `verification/general_solver/README.md`。

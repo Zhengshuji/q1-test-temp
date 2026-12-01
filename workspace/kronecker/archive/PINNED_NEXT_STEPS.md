@@ -38,12 +38,12 @@ have hstrict : (B ∪ J).card < Module.finrank K (S (B ∪ J)) := ...
 
 ## 进展（2026-11-30）
 
-- 严格秩余量已 Lean 化（[PinnedRankSurplus.lean](../PinnedRankSurplus.lean)）：
+- 严格秩余量已 Lean 化（[PinnedRankSurplus.lean](../lean/MyProof/PinnedRankSurplus.lean)）：
   `strict_of_maximal`（$|B\cup J|<\dim S(B\cup J)$）、`strict_surplus_card`、
   商维数恒等式 `finrank_map_mkQ_add`，以及主结论 `strict_surplus_quotient`
   （$|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$）。
   `lake build MyProof` exit 0，公理三条。
-- **异常点接口已 Lean 化**（[PinnedExceptional.lean](../PinnedExceptional.lean)）：
+- **异常点接口已 Lean 化**（[PinnedExceptional.lean](../lean/MyProof/PinnedExceptional.lean)）：
   `linearIndependent_map_mkQ`——若 $u$ 张成 $U$ 且 `Sum.elim u s` 线性无关，
   则 $s$ 在 $V/U$ 中的像线性无关（用 `linearIndependent_sum` 的 $u$-$s$ 不相交性 + `LinearIndependent.map`）。
   `lake build MyProof` 9132 jobs exit 0，公理三条。
