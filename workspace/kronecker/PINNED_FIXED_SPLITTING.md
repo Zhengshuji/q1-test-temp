@@ -44,6 +44,8 @@ $$
 >
 > **Rado 必要性已 Lean 化**：[PinnedRado.lean](PinnedRado.lean) 的 `hall_of_independent`：
 > 独立代表 $v_i\in E_i$ ⇒ 每个 $J$ 满足 $|J|\le\dim\sum_{i\in J}E_i$。
+> 同一模块还有 `strict_of_not_tight`（无真紧集时 $|J|+1\le\dim\sum_{i\in J}E_i$）与
+> `exists_nonzero`（单点 Hall 给非零元）。
 > **充分性**（Hall ⇒ 独立代表）尚未形式化；紧集分支的商 Hall 条件已有
 > `PinnedTightSets.hall_sup_of_tight`。
 
