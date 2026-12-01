@@ -150,8 +150,10 @@ $$
 > $\Rightarrow\dim L+\dim C\le\dim W'+\dim\ker\rho$，即 $\kappa$ 换成 $\kappa-p$）。
 > 即 $q\le\dim W+\kappa$、$\dim W\le q$ 与 $[C;L]$ 上界的线性部分；
 > 上端已**构造可达**：`exists_map_eq_finrank_add_ker` 取 $L=\rho^{-1}(W)$，
-> 得 $L.\mathrm{map}\,\rho=W$ 且 $\dim L=\dim W+\kappa$。
-> 下端与中间 $q$ 的构造、以及升降商基的算法部分仍是纸面。
+> 得 $L.\mathrm{map}\,\rho=W$ 且 $\dim L=\dim W+\kappa$；
+> 下端也已**构造可达**：`exists_map_eq_finrank` 取 $\rho|_{\rho^{-1}(W)}$ 的右逆截面 $s$，
+> $L=\mathrm{range}\,s$ 满足 $L.\mathrm{map}\,\rho=W$、$\dim L=\dim W$。
+> 中间 $q$（$\dim W<q<\dim W+\kappa$）的构造、以及升降商基的算法部分仍是纸面。
 
 ## 审读入口
 

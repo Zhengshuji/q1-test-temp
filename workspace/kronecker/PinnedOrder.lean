@@ -11,7 +11,8 @@ reachable `W = ρ(L)` with `ρ(l) = lM` satisfies
 
 The lower bound is `finrank (L.map ρ) ≤ finrank L`.  The upper bound is
 rank–nullity for `ρ` restricted to `L`, together with
-`ker (ρ|_L) = L ⊓ ker ρ ≤ ker ρ`.
+`ker (ρ|_L) = L ⊓ ker ρ ≤ ker ρ`.  The endpoints are realized:
+`ρ⁻¹(W')` attains `dim W' + κ`, and a section over `W'` attains `dim W'`.
 -/
 
 namespace PinnedOrder
@@ -91,11 +92,7 @@ theorem finrank_add_le_of_disjoint_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
         exact ⟨⟨v, hx⟩, rfl⟩
     have hker : LinearMap.ker (ρ.comp P.subtype) = (LinearMap.ker ρ).comap P.subtype := by
       ext x
-      constructor
-      · intro hx
-        exact hx
-      · intro hx
-        exact hx
+      constructor <;> intro hx <;> exact hx
     have hfin : finrank K ↥(LinearMap.ker (ρ.comp P.subtype))
         = finrank K ↥(LinearMap.ker ρ) := by
       rw [hker]
@@ -147,6 +144,64 @@ theorem exists_map_eq_finrank_add_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
       finrank K ↥L = finrank K ↥W' + finrank K ↥(LinearMap.ker ρ) :=
   ⟨W'.comap ρ, Submodule.map_comap_eq_of_le hW', finrank_comap_eq ρ W' hW'⟩
 
+/-- **Lower endpoint realized**: there is `L` with `L.map ρ = W'` and
+`dim L = dim W'` (a section of `ρ` over `W'`). -/
+theorem exists_map_eq_finrank (ρ : V →ₗ[K] W) (W' : Submodule K W)
+    (hW' : W' ≤ LinearMap.range ρ) :
+    ∃ L : Submodule K V, L.map ρ = W' ∧ finrank K ↥L = finrank K ↥W' := by
+  classical
+  let P : Submodule K V := W'.comap ρ
+  let ρP : P →ₗ[K] W' := (ρ.comp P.subtype).codRestrict W' (fun p => p.2)
+  have htop : ρP.range = ⊤ := by
+    rw [LinearMap.range_eq_top]
+    intro w
+    rcases hW' w.2 with ⟨v, hv⟩
+    exact ⟨⟨v, by show ρ v ∈ W'; rw [hv]; exact w.2⟩, Subtype.ext hv⟩
+  obtain ⟨s, hs⟩ := LinearMap.exists_rightInverse_of_surjective ρP htop
+  refine ⟨(LinearMap.range s).map P.subtype, ?_, ?_⟩
+  · rw [← LinearMap.range_comp]
+    rw [← LinearMap.range_comp]
+    have hcomp : ρ.comp (P.subtype.comp s) = W'.subtype := by
+      ext p
+      change ρ ((s p : P) : V) = (p : W)
+      have h1 : ρP (s p) = p := by
+        have h := congrArg (fun f => f p) hs
+        simpa using h
+      have h2 : (ρP (s p) : W) = (p : W) :=
+        congrArg (fun x : W' => (x : W)) h1
+      have h3 : (ρP (s p) : W) = ρ ((s p : P) : V) := rfl
+      rw [← h3]
+      exact h2
+    rw [hcomp, Submodule.range_subtype]
+  · have hinj : Function.Injective s := by
+      intro a b hab
+      calc a = ρP (s a) := by
+            have h := congrArg (fun f => f a) hs
+            simpa using h.symm
+        _ = ρP (s b) := by rw [hab]
+        _ = b := by
+            have h := congrArg (fun f => f b) hs
+            simpa using h
+    have hdim1 : finrank K ↥(LinearMap.range s) = finrank K ↥W' := by
+      have hrn := LinearMap.finrank_range_add_finrank_ker s
+      have hker : LinearMap.ker s = ⊥ := LinearMap.ker_eq_bot.mpr hinj
+      rw [hker] at hrn
+      simpa using hrn
+    have hdim2 : finrank K ↥((LinearMap.range s).map P.subtype)
+        = finrank K ↥(LinearMap.range s) := by
+      have hrn := LinearMap.finrank_range_add_finrank_ker
+        (P.subtype.comp (LinearMap.range s).subtype)
+      have hrange : LinearMap.range (P.subtype.comp (LinearMap.range s).subtype)
+          = (LinearMap.range s).map P.subtype := by
+        rw [LinearMap.range_comp, Submodule.range_subtype]
+      have hker : LinearMap.ker (P.subtype.comp (LinearMap.range s).subtype) = ⊥ := by
+        rw [LinearMap.ker_eq_bot]
+        intro a b hab
+        exact Subtype.ext (Subtype.coe_injective hab)
+      rw [hrange, hker] at hrn
+      simpa using hrn
+    omega
+
 end PinnedOrder
 
 #print axioms PinnedOrder.finrank_le_map_add_ker
@@ -154,3 +209,4 @@ end PinnedOrder
 #print axioms PinnedOrder.finrank_add_le_of_disjoint_ker
 #print axioms PinnedOrder.finrank_comap_eq
 #print axioms PinnedOrder.exists_map_eq_finrank_add_ker
+#print axioms PinnedOrder.exists_map_eq_finrank
