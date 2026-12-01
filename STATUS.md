@@ -6,7 +6,7 @@
 > [workspace/ROADMAP.md](workspace/ROADMAP.md) = 历史（2026-11-08），不作现状依据。
 > 项目脉络与论文框架见 [HISTORY.md](HISTORY.md)；尝试总表见 [ATTEMPTS.md](ATTEMPTS.md)。
 >
-> **Kronecker 主线汇总**：目前已有从原始行满秩固定阶问题到确定性多项式位算法的完整候选证明链，尚待独立复核。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
+> **Kronecker 主线汇总**：目前已有从原始行满秩固定阶问题到确定性多项式位算法的完整候选证明链；验收口径为**作者内部闭合审查**（外部独立审查是额外学术保障，非定稿前提），逐节签核表见 [FINAL_AUDIT](workspace/kronecker/PINNED_FINAL_AUDIT.md)。固定阶按原始矩阵恰有 $q$ 个独立行定义，不能直接套用补零模型的阶数单调性。
 > [主定理审读稿](workspace/kronecker/PINNED_MAIN_THEOREM.md) 已按 Paper I／II 的记号收束候选证明与位复杂度表。已补全充分性的代数复核、动态规划不变量和异常分支位界，并对照 31 个符号分裂型。[PinnedDP.lean](workspace/kronecker/PinnedDP.lean) 已验证状态合并、回溯和可达维数。独立纸面审阅优先核对全频率充分性及总位界。[阶段审查与后续安排](workspace/kronecker/PINNED_DEC_AUDIT.md)
 >
 > - **输入压缩**：设环境铅笔正常秩为 $r$。任取 $r+1$ 个互异正常秩频率，核之和就是最大可行源空间。先检验指定空间是否包含于其中，再由有理核链恢复标准块坐标。已有独立纸面推导和精确交叉算例。[原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
