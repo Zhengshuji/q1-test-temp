@@ -207,6 +207,13 @@ python workspace/kronecker/verify_pinned_original.py
 python workspace/kronecker/kronecker_paper_ii_example.py
 ```
 
+通用求解器（JSON 输入、三种阶数约定、DEC/OPT/FIND、Smith 验证）：
+
+```bash
+python workspace/kronecker/general_solver/q1_paper2_general.py --self-test
+python workspace/kronecker/general_solver/q1_paper2_general.py --example
+```
+
 （需要 sympy；全部为有理/整数精确算术。）
 
 ### Lean

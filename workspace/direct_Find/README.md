@@ -10,4 +10,4 @@
   Theorem 8 / 正式条目的关系、以及"内层可写、外层未动"的定位。
 - [verify_two_compression.py](verify_two_compression.py)：$m=2,q=3$ 可行/坏实例的精确对照。
 
-相关的正式条目见 [workspace/kronecker/FIXED_H_GRAM_SYLVESTER.md](../kronecker/FIXED_H_GRAM_SYLVESTER.md)。
+相关的正式条目见 [workspace/kronecker/archive/FIXED_H_GRAM_SYLVESTER.md](../kronecker/archive/FIXED_H_GRAM_SYLVESTER.md)。

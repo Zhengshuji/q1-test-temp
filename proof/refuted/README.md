@@ -209,7 +209,7 @@ $$d_\infty=h-\operatorname{rank}L\iff d_\infty=\dim(\ker L/N).$$
 
 **崩点**：把"$d_\infty$ 等于维数差"误读成"两个空间相等"。
 
-**位置**：更正已在 [workspace/kronecker/TARGET_FORM_T.md](../../workspace/kronecker/TARGET_FORM_T.md)
+**位置**：更正已在 [workspace/kronecker/archive/TARGET_FORM_T.md](../../workspace/kronecker/archive/TARGET_FORM_T.md)
 与 [workspace/kronecker/README.md](../../workspace/kronecker/README.md) §4.8 落地。
 
 ---

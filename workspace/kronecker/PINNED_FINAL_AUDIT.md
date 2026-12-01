@@ -35,7 +35,7 @@ $$
 ## 2. 三处曾出错、现已修复
 
 1. **§4/§5 的层次混用**：§4 以"紧列处处独立"为独立输入，§5 只在嵌套情形用零次数等式提供它；
-   不能反过来用 §5 保证 §4。已在 MAIN §4 写明（[REVIEW §后续处理](PINNED_REVIEW_2026-11-30.md)）。
+   不能反过来用 §5 保证 §4。已在 MAIN §4 写明（[REVIEW §后续处理](archive/PINNED_REVIEW_2026-11-30.md)）。
 2. **见证收缩的 $u_s=z u_{s-1}$ 代换**：核含 $2\times2$ 子式，旧论证失效；改为单块超平面
    $\ell_c(x)=x_s-c x_{s-1}$ + 因子计数（[HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md)），
    并补 $D=0$ 的 $B=\max(1,2D)$ 边界。回归钉住反例。

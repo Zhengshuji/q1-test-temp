@@ -44,7 +44,7 @@ $v_d$ 也属于 $N$ ⟹ 全部系数属于 $N$ ✓。
    这里用的是 $Q_L$ 的**分块结构**（$CA,C$ 行 + $(5a')$）。
 3. **本定理不是"观测器特有"的强结论**：它是 $(5a)$ 的直接推论。剩下的猜想是
    $d_\infty$ 的界（T4-b）与左侧下界（T4-c），见
-   [workspace/kronecker/TARGET_FORM_T.md](../../../../workspace/kronecker/TARGET_FORM_T.md)。
+   [workspace/kronecker/archive/TARGET_FORM_T.md](../../../../workspace/kronecker/archive/TARGET_FORM_T.md)。
 
 ## 复现
 

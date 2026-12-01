@@ -1103,7 +1103,7 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 > `namespace PinnedRankSurplus`。
 > **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
 > 三条声明均只含 `propext, Classical.choice, Quot.sound`。
-> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/PINNED_NEXT_STEPS.md) 的 Lean 任务，
+> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/archive/PINNED_NEXT_STEPS.md) 的 Lean 任务，
 > 对应 [PINNED_MAIN_THEOREM](../../workspace/kronecker/PINNED_MAIN_THEOREM.md) §4 的严格秩余量。
 
 - `union_sup` —— $S(B\cup J)=S(B)\sqcup S(J)$（`Finset.sup_union`）。
@@ -1121,7 +1121,7 @@ Lean 化需要 `MvPolynomial` 的线性形式整除性与代入核 API（见 [PI
 > `namespace PinnedExceptional`。
 > **构建**：已接入聚合图（`A` 块 + `scripts/in_build.txt`）；`lake build MyProof` exit 0；
 > 声明只含 `propext, Classical.choice, Quot.sound`。
-> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/PINNED_NEXT_STEPS.md) 的异常点接口。
+> **出处**：[PINNED_NEXT_STEPS](../../workspace/kronecker/archive/PINNED_NEXT_STEPS.md) 的异常点接口。
 
 - `linearIndependent_map_mkQ` —— 若 $u$ 张成 $U$、`Sum.elim u s` 线性无关，则
   $s$ 在 $V/U$ 中的像线性无关（`hs.map (f := U.mkQ)`，用 `linearIndependent_sum` 的

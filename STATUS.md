@@ -21,7 +21,7 @@
 >   一般频率的线性拟阵现用一次整数特化取得，整点由所有子式的统一系数界给出。一般频率与复制标签的独立性查询复用同一整数矩阵。[位界](workspace/kronecker/PINNED_FIXED_SPLITTING.md#一个整数频率保留全部子式的零性)
 > - **独立小实例对照**：原始坐标 Gröbner 判定与 Kronecker 原型在 61 项行满秩、4 项输出独立和 3 项行槽测试上全部一致。35 个有理见证均直接通过未压缩增广矩阵校验。单个长滑窗块给出固定行下任意长的阶数空档。[对照证明](workspace/kronecker/PINNED_DEC_AUDIT.md) · [原始输入接口](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
 > - **阶谱覆盖**：一个最小见证的核丛列可任意删除，得到压缩维数的子集和族。结合统一提升宽度 $\delta$，全局最长内部缺口不超过 $\max(0,D-\delta)$，并可用实际见证的各列次数精细化。一个原始例子复用同一最小见证覆盖了全部 $3$ 到 $12$ 阶。[推导与构造](workspace/kronecker/PINNED_ORIGINAL_DEC.md)
-> - **固定纤维旁线**：Gram–Sylvester 从给定有理 $H=LN$ 出发，在承诺可行时给出期望多项式位的有理见证。17 个压缩特化与直接 gcd 一致。原始固定行约束从线性方程直接推导。此结果供核验固定纤维，整体复杂度以 Kronecker 主线为当前复核对象。[固定纤维笔记](workspace/kronecker/FIXED_H_GRAM_SYLVESTER.md) · [讨论原稿](workspace/direct_Find/1.md)
+> - **固定纤维旁线**：Gram–Sylvester 从给定有理 $H=LN$ 出发，在承诺可行时给出期望多项式位的有理见证。17 个压缩特化与直接 gcd 一致。原始固定行约束从线性方程直接推导。此结果供核验固定纤维，整体复杂度以 Kronecker 主线为当前复核对象。[固定纤维笔记](workspace/kronecker/archive/FIXED_H_GRAM_SYLVESTER.md) · [讨论原稿](workspace/direct_Find/1.md)
 >
 > **2026-11-30**：PINNED DEC 的两个形式化接口——接口 1（行满秩提升的双边维数区间）已在 Lean 完成
 > （`MyProof.PinnedLift` 的 `pinned_lift_iff`，`lake build MyProof` exit 0，公理仅三条标准公理）；

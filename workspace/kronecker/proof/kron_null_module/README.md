@@ -35,7 +35,7 @@ python proof/kron_null_module/verify.py
   所以**不是**新的观测器理论，只是"铅笔分块结构 + $(5a)$"的后果；
 * 它与一般铅笔的"常数秩 ⇏ 右指标 0"（反例 $[\lambda\ 1]$，见
   [proof/refuted R18](../../../../proof/refuted/README.md)）不矛盾：那条讲一般铅笔，这里用了 $Q_L$ 的分块与 $(5a)$；
-* 剩下的结构问题（$d_\infty$、左侧）见 [workspace/kronecker/TARGET_FORM_T.md](../../../../workspace/kronecker/TARGET_FORM_T.md)。
+* 剩下的结构问题（$d_\infty$、左侧）见 [workspace/kronecker/archive/TARGET_FORM_T.md](../../../../workspace/kronecker/archive/TARGET_FORM_T.md)。
 
 ## 相关
 

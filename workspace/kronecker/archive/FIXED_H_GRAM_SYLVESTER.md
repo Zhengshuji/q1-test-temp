@@ -30,8 +30,8 @@ $$
 
 ## 路线比较
 
-- 项目已有[块 Toeplitz 验证器](../../proof/toeplitz_criterion/README.md)。用户审计中的单首项满秩铅笔版本也给出一个多项式尺寸仿射秩证书。由某个满秩子式即可对可行纤维用同类整数抽样。Gram–Sylvester 的新增价值是以 $2m$ 阶矩阵恢复 gcd 次数，并提供独立的精确验证途径。Saha–Khare 的用途是左互素性与结构化低秩逼近的联系。[原论文](https://doi.org/10.1016/j.laa.2020.12.034)
-- 与[固定分裂型选列](PINNED_FIXED_SPLITTING.md)的共同点是用全频率秩条件约束有理参数。前者这里的目标是固定 $H$ 后使矩形铅笔满行秩，后者每列均须参与满列秩。两个判定接口需要各自的证明。Ivanyos–Karpinski–Saxena 的秩一参数补全处理单个矩阵的最大秩。[原报告](https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2009/85304-CS.pdf)
+- 项目已有[块 Toeplitz 验证器](../../../proof/toeplitz_criterion/README.md)。用户审计中的单首项满秩铅笔版本也给出一个多项式尺寸仿射秩证书。由某个满秩子式即可对可行纤维用同类整数抽样。Gram–Sylvester 的新增价值是以 $2m$ 阶矩阵恢复 gcd 次数，并提供独立的精确验证途径。Saha–Khare 的用途是左互素性与结构化低秩逼近的联系。[原论文](https://doi.org/10.1016/j.laa.2020.12.034)
+- 与[固定分裂型选列](../PINNED_FIXED_SPLITTING.md)的共同点是用全频率秩条件约束有理参数。前者这里的目标是固定 $H$ 后使矩形铅笔满行秩，后者每列均须参与满列秩。两个判定接口需要各自的证明。Ivanyos–Karpinski–Saxena 的秩一参数补全处理单个矩阵的最大秩。[原报告](https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2009/85304-CS.pdf)
 - 图表上的 Gram 系数判据值得保留。要准确限定实参数、图表分母非零、相容和固定交维数。若用理想表达实点包含，系数须在相应实相容集上全消失，任意选取的生成理想不足以代替该消失理想。整体固定阶 DEC 还要解决外层的选择，因此主线继续独立复核 Kronecker 压缩和分裂次数动态规划。记录来源为 [Paper V](https://github.com/Zhengshuji/q1-functional-observer/blob/main/paper/paper_V_fibre.tex) 及用户提供的审计。
 
 ## 精确算例对照

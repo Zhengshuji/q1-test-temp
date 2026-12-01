@@ -1,6 +1,6 @@
 # 固定压缩矩阵与 Kronecker 路线的接口
 
-纸面推导。以 [固定矩阵证书](../kronecker/FIXED_H_GRAM_SYLVESTER.md)、[双压缩审读](AUDIT_2026-11-30.md) 和 [Kronecker 主证明](../kronecker/PINNED_MAIN_THEOREM.md) 为基线。
+纸面推导。以 [固定矩阵证书](../kronecker/archive/FIXED_H_GRAM_SYLVESTER.md)、[双压缩审读](AUDIT_2026-11-30.md) 和 [Kronecker 主证明](../kronecker/PINNED_MAIN_THEOREM.md) 为基线。
 
 ## 1. 固定行空间与固定矩阵之间的见证转换
 
@@ -21,4 +21,4 @@
 
 最终得到的 \(D\) 满足 \(\gamma(D)\ne0\) 及 \(\operatorname{Res}(f_0,\det(D^{\mathsf T}M))\ne0\)。候选次数、整数坐标位长和每次秩检查的输入规模都是多项式。这个构造适用于已经给定的 \(y\)，可以让联合抽样改成只抽 \(y\) 后构造压缩证书。寻找可行 \(y\) 本身仍需 Gram–Sylvester 抽样或其他另证的构造算法。单纯验收 \(y\) 时只需第一段的模秩检查，构造 \(D\) 主要用于保留小尺寸结式证书或做独立对照。
 
-另一方向的复用及验证建议见 [Kronecker 记录](../kronecker/DIRECT_FIND_INTERFACE.md)。
+另一方向的复用及验证建议见 [Kronecker 记录](../kronecker/archive/DIRECT_FIND_INTERFACE.md)。

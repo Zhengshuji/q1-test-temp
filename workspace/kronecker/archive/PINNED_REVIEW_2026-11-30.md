@@ -1,6 +1,6 @@
 # PINNED 主定理 §4 独立审读：紧列的零点与无穷远
 
-> 对象：[主定理](PINNED_MAIN_THEOREM.md) §4（固定分裂型的全频率判据）与 §5（动态规划的前缀条件）。
+> 对象：[主定理](../PINNED_MAIN_THEOREM.md) §4（固定分裂型的全频率判据）与 §5（动态规划的前缀条件）。
 > 等级：**[审读]**，不是新定理；只记录核对结果与一处建议补写。
 
 ## 1. 核对结论
@@ -81,5 +81,5 @@ $\dim H^0(F)=\deg F+\operatorname{rank}F=A-\sum_j e_j+b-\nu=\dim W$。✓
 
 ## 相关文件
 
-- [PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)、[PINNED_FIXED_SPLITTING.md](PINNED_FIXED_SPLITTING.md)、
-  [PINNED_SPLITTING_DP.md](PINNED_SPLITTING_DP.md)、[PINNED_DEC_AUDIT.md](PINNED_DEC_AUDIT.md)。
+- [PINNED_MAIN_THEOREM.md](../PINNED_MAIN_THEOREM.md)、[PINNED_FIXED_SPLITTING.md](../PINNED_FIXED_SPLITTING.md)、
+  [PINNED_SPLITTING_DP.md](../PINNED_SPLITTING_DP.md)、[PINNED_DEC_AUDIT.md](../PINNED_DEC_AUDIT.md)。

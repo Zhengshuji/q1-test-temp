@@ -58,4 +58,4 @@ python proof/t4b_infinite_divisors/verify.py
 - [proof/kron_null_module](../kron_null_module/README.md)（B.6）
 - [proof/refuted R19](../refuted/README.md)（$\ker L=N$ 的错误等价）、R20（$d_\infty$ 用总次数的错误）
 - [tools/verification/kronecker_pencil.py](../../tools/verification/kronecker_pencil.py)（`d_infinity` 字段）
-- [workspace/kronecker/TARGET_FORM_T.md](../../workspace/kronecker/TARGET_FORM_T.md)
+- [workspace/kronecker/archive/TARGET_FORM_T.md](../../workspace/kronecker/archive/TARGET_FORM_T.md)

@@ -1,6 +1,6 @@
 # Kronecker 下一阶段安排与 Lean 接口
 
-以提交 1d0b23ce 及当前[纸面复核](PINNED_PAPER_REVIEW.md)为基线。现有[形式化登记](../../tools/lean/STATEMENT_MAP.md)覆盖行满秩提升、截断核系数接口、DP 状态压缩和规范化编号下的超平面限缩。DP 的前缀判据仍是输入，超平面定理尚可补原编号的重命名包装。外层相容性笔记 845 的反例修正的是另一条必要条件路线。
+以提交 1d0b23ce 及当前[纸面复核](../PINNED_PAPER_REVIEW.md)为基线。现有[形式化登记](../../../tools/lean/STATEMENT_MAP.md)覆盖行满秩提升、截断核系数接口、DP 状态压缩和规范化编号下的超平面限缩。DP 的前缀判据仍是输入，超平面定理尚可补原编号的重命名包装。外层相容性笔记 845 的反例修正的是另一条必要条件路线。
 
 ## 主线优先事项
 
@@ -28,7 +28,7 @@ have hstrict : (B ∪ J).card < Module.finrank K (S (B ∪ J)) := ...
 -- 由 hdim、hcard、hstrict 和 B 紧性用 omega 收尾。
 ~~~
 
-证明 hdim 时，把商映射限制到 $S(B\cup J)=S(B)\sqcup S(J)$，其核由 $S(B)$ 给出，像等于 $q_B(S(J))$，用秩零度。证明 hstrict 时用 Hall 排除小于，用最大性与 $J$ 非空且不交排除等号。完成后另拆一个异常点接口：若固定代表和逐点代表在 $B$ 上都独立且都张成 $S(B)$，那么将逐点代表中 $B$ 外的向量取商仍独立。这是有限维线性代数，可直接核对 [全频率证明](PINNED_MAIN_THEOREM.md) 第 4 节的两个依赖。
+证明 hdim 时，把商映射限制到 $S(B\cup J)=S(B)\sqcup S(J)$，其核由 $S(B)$ 给出，像等于 $q_B(S(J))$，用秩零度。证明 hstrict 时用 Hall 排除小于，用最大性与 $J$ 非空且不交排除等号。完成后另拆一个异常点接口：若固定代表和逐点代表在 $B$ 上都独立且都张成 $S(B)$，那么将逐点代表中 $B$ 外的向量取商仍独立。这是有限维线性代数，可直接核对 [全频率证明](../PINNED_MAIN_THEOREM.md) 第 4 节的两个依赖。
 
 ### 次要任务：接好已有超平面定理的原编号
 
@@ -38,12 +38,12 @@ have hstrict : (B ∪ J).card < Module.finrank K (S (B ∪ J)) := ...
 
 ## 进展（2026-11-30）
 
-- 严格秩余量已 Lean 化（[PinnedRankSurplus.lean](PinnedRankSurplus.lean)）：
+- 严格秩余量已 Lean 化（[PinnedRankSurplus.lean](../PinnedRankSurplus.lean)）：
   `strict_of_maximal`（$|B\cup J|<\dim S(B\cup J)$）、`strict_surplus_card`、
   商维数恒等式 `finrank_map_mkQ_add`，以及主结论 `strict_surplus_quotient`
   （$|J|+1\le\operatorname{finrank}((S J).\mathrm{map}\,(S B).\mathrm{mkQ})$）。
   `lake build MyProof` exit 0，公理三条。
-- **异常点接口已 Lean 化**（[PinnedExceptional.lean](PinnedExceptional.lean)）：
+- **异常点接口已 Lean 化**（[PinnedExceptional.lean](../PinnedExceptional.lean)）：
   `linearIndependent_map_mkQ`——若 $u$ 张成 $U$ 且 `Sum.elim u s` 线性无关，
   则 $s$ 在 $V/U$ 中的像线性无关（用 `linearIndependent_sum` 的 $u$-$s$ 不相交性 + `LinearIndependent.map`）。
   `lake build MyProof` 9132 jobs exit 0，公理三条。
