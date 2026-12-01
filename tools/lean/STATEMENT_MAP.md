@@ -1270,6 +1270,9 @@ $R_T$-relative 的图分解与 $\psi$ 方程仍是纸面（下一步）。
 - `hall_quotient_of_tight` —— 紧集 $S$、$J$ 与其不交时
   $\dim\bigl((\sum_J E).\mathrm{map}\,(\mathrm{mkQ}\,S(S))\bigr)\ge|J|$
   （紧集分支的商 Hall，与无紧集分支的 `hall_quotient_of_no_tight` 对应）。
+- `optionEquiv` —— 双射 $\mathrm{Option}\,\{i\mid i\ne i_0\}\simeq\iota$（$none\mapsto i_0$）；
+  用于把 $\mathrm{Option}$ 索引的独立族搬回 $\iota$。
+
 
 **充分性**（Hall ⇒ 独立代表，Rado 定理本体）尚未形式化：
 按"存在真紧集 / 无真紧集"归纳，紧集分支已有 `PinnedTightSets.hall_sup_of_tight`。

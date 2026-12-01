@@ -292,6 +292,30 @@ theorem hall_quotient_of_tight (E : ι → Submodule K V)
     omega
   exact Nat.le_of_add_le_add_right h3
 
+/-- The bijection `Option {i // i ≠ i0} ≃ ι`: `none ↦ i0`, `some j ↦ j.val`. -/
+def optionEquiv (i0 : ι) : Option {i : ι // i ≠ i0} ≃ ι where
+  toFun o := match o with
+    | none => i0
+    | some j => j.val
+  invFun i := if h : i = i0 then none else some ⟨i, h⟩
+  left_inv o := by
+    cases o with
+    | none => simp
+    | some j =>
+        have h : j.val ≠ i0 := j.2
+        simp only [dif_neg h]
+  right_inv i := by
+    by_cases h : i = i0
+    · simp [h]
+    · simp [h]
+
+@[simp]
+theorem optionEquiv_apply_none (i0 : ι) : optionEquiv i0 none = i0 := rfl
+
+@[simp]
+theorem optionEquiv_apply_some (i0 : ι) (j : {i : ι // i ≠ i0}) :
+    optionEquiv i0 (some j) = j.val := rfl
+
 end PinnedRado
 
 #print axioms PinnedRado.hall_of_independent
@@ -302,3 +326,4 @@ end PinnedRado
 #print axioms PinnedRado.linearIndependent_sum_of_quotient
 #print axioms PinnedRado.finrank_map_mkQ_add
 #print axioms PinnedRado.hall_quotient_of_tight
+#print axioms PinnedRado.optionEquiv
