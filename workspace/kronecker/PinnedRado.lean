@@ -169,9 +169,40 @@ theorem hall_quotient_of_no_tight (E : ι → Submodule K V)
     have hHallJ : J.card ≤ finrank K ↥P := hHall J
     omega
 
+/-- If `q v = 0`, `v ≠ 0`, the `w i` are independent and `q (v' i) = w i`, then
+`{v} ∪ {v' i}` is independent. -/
+theorem linearIndependent_option_of_quotient
+    {Q : Type*} [AddCommGroup Q] [Module K Q]
+    (q : V →ₗ[K] Q) {v : V} (hv : q v = 0) (hv0 : v ≠ 0)
+    {ι' : Type*} [Fintype ι'] {w : ι' → Q} (hw : LinearIndependent K w)
+    {v' : ι' → V} (hv' : ∀ i, q (v' i) = w i) :
+    LinearIndependent K (fun o : Option ι' => match o with | none => v | some i => v' i) := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hsum
+  have hq : (∑ i : ι', g (some i) • w i) = 0 := by
+    have h := congrArg q hsum
+    rw [map_sum] at h
+    simp only [map_smul, map_zero] at h
+    rw [Fintype.sum_option] at h
+    simpa [hv, hv'] using h
+  have hw' : ∀ i, g (some i) = 0 := by
+    rw [Fintype.linearIndependent_iff] at hw
+    exact hw (fun i => g (some i)) hq
+  intro o
+  cases o with
+  | none =>
+      have hsum' : g none • v = 0 := by
+        rw [Fintype.sum_option] at hsum
+        simpa [hw'] using hsum
+      rcases smul_eq_zero.mp hsum' with h | h
+      · exact h
+      · exact absurd h hv0
+  | some i => exact hw' i
+
 end PinnedRado
 
 #print axioms PinnedRado.hall_of_independent
 #print axioms PinnedRado.strict_of_not_tight
 #print axioms PinnedRado.exists_nonzero
 #print axioms PinnedRado.hall_quotient_of_no_tight
+#print axioms PinnedRado.linearIndependent_option_of_quotient
