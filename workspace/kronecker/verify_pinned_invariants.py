@@ -6,7 +6,7 @@ from math import factorial
 from sympy import Matrix, Poly, QQ, Rational, diag, eye, symbols, zeros
 
 from verify_pinned_pipeline import (
-    generic_specialization, plucker_defects, polynomial_pivots, rank_strata,
+    Sections, generic_specialization, plucker_defects, polynomial_pivots, rank_strata,
     reference_minor, smith_factors, t,
 )
 
@@ -75,6 +75,33 @@ if __name__ == "__main__":
         assert (common.degree(), infinity_order) == expected
         assert infinity_order == explicit_gcd(reverse).terms()[-1][0][0]
     print("PASS: finite and infinity Plucker defects vs explicit minors on 3 frames")
+    # Two frames of the same generic plane with a nonconstant change determinant.
+    lengths = (5, 4, 2)
+    e = 1
+    base = Matrix([[1, 0], [t, 1], [0, 1]])
+    for frame in (base, base * diag(t**2 + 1, 1)):
+        sections = Sections(lengths, zeros(0, sum(lengths) + len(lengths)))
+        terms, _ = sections.spaces[e]
+        vectors = [Matrix([Poly(frame[i, j], t).nth(p) for i, p in terms])
+                   for j in range(frame.cols)]
+        sections.spaces[e] = (terms, vectors)
+        minors = []
+        common = Poly(0, t, domain=QQ)
+        for rows in combinations(range(len(lengths)), frame.cols):
+            minor = Poly(frame[list(rows), :].det(), t, domain=QQ)
+            if not minor.is_zero:
+                minors.append((sum(lengths[i] for i in rows), minor))
+                common = common.gcd(minor)
+        primitive_degree = min(weight - minor.exquo(common).degree()
+                               for weight, minor in minors)
+        weighted = diag(*(t**(max(lengths) - a) for a in lengths)) * frame
+        gram_degree = Poly((weighted.T * weighted).det(), t).degree()
+        assert gram_degree == 2 * (frame.cols * max(lengths) + common.degree() - 5)
+        assert primitive_degree == sections.profile(e)[2] == 5
+    single = Sections((1,), zeros(0, 2))
+    assert single.profile(0) == (1, 1, 1)
+    assert set(single.dimensions()) == {0, 2}
+    print("PASS: weighted affine minors vs two-chart saturation, frame change, tight DP rejection")
     # Includes distinct roots later meeting modulo a prime, an extraneous
     # root of the reference minor, unequal multiplicities, and rank deficiency.
     rectangular = diag(t**2, t**3, 0).row_join(zeros(3, 1))
