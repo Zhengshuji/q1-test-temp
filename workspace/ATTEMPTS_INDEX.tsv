@@ -806,6 +806,7 @@ num	file	title	direction	subdirection	strategy
 842	842_finite_spectrum.md	S_* 的有限谱公式：H_A0=M0H0 ⇒ S_*=∩_{μ∈σ(M0)} row((μI−M0)H0)	q1_true	multiplication_gate	proof
 843	843_two_quotients.md	两个商的分工：S 管秩预算（m≥t+1），S_* 管无损改写；835 说明不能互换	q1_true	multiplication_gate	proof
 844	844_constant_rank_pencil.md	常秩铅笔的正确形式：P0 必须进入；Segre 交维数只是 P0=0 特例；835 反例	q1_true	multiplication_gate	proof
+845	845_logic_vs_pinned.md	逻辑关系：PINNED 若成立（OPT∈P）则 q1∈P，乘法门目标不可达；优先复核 PINNED	q1_true	multiplication_gate	meta
 817	817_theorem13_formalization_plan.md	Theorem 13 形式化路线：参数域 trdeg + 代数相关性内核（Lean）	q1_false	feasibility_geometry	plan
 836	836_outer_ca_ba_zneq0.md	Z''≠0 时 C_a 的分量分类：δ=Z''|V/T 的不变子空间计数 binom(k−t,d'−a)（否决不可约）	q1_false	feasibility_geometry	proof
 845	845_outer_parametrization.md	外层参数化：C_a→E_a（Grassmannian 闭集）的族，(S,E,φ) 线性化；纤维维数 a(d_E−a)+b(t−a−ρ(E))	q1_false	feasibility_geometry	proof

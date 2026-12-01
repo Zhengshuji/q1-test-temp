@@ -2,6 +2,10 @@
 
 > 上级：[q1_true](../STATUS.md)。attempts：本目录 `attempts/`（180 个文件，编号至 628）。
 
+> **路线裁决（2026-12-01）**：若 [PINNED 主定理](../kronecker/PINNED_MAIN_THEOREM.md)（OPT $\in$ P）成立，
+> 则 $q_{\min}$ 多项式可算，$q1\in\mathrm P$，**不存在 NP-hardness 归约**——本方向的目标不可达（详见 [845](attempts/845_logic_vs_pinned.md)）。
+> 因此**暂停**新的门构造，优先独立复核 PINNED 主定理；若复核发现缺口，再回到本方向。
+
 > **路线判断（2026-11-29，用户指示）**：**停止"参数具体化"的门搜索**（829/833 一类：特定 $L_0$、特定 $(m,t)$、具体矩阵）。
 > 只保留**参数无关**的结果：
 > - 830：数据分离型 sound 门（单个实例，仅作存在性示例）；
@@ -128,6 +132,8 @@ $\Sigma_0$ **不足以**分类：830 与 834 都 $\Sigma_0=\varnothing$，一个
   但 q1 的条件是 $\dim(P_\lambda+D_\lambda(F))=\rho_0$，$P_0$ 不能丢；Segre 交维数只是 $P_0=0$ 的特例（835 会误判）。
   修正判据：一般谱点要求 $\lambda X_S-Y_S$ 常秩（Kronecker：无有限特征值），特殊谱点 $\mu\in\sigma(M_0)$ 做有限检查；
   常秩实现必须有 $\operatorname{rank}X_S<m$。
+- [845](attempts/845_logic_vs_pinned.md)：**逻辑裁决**——PINNED 若成立（OPT $\in$ P），则 $q1\in\mathrm P$，乘法门目标不可达；
+  两条路线不能同时"只差一点"。故优先独立复核 PINNED，暂停新的门构造。
 （该回答在给出细节前生成中断。）
 
 - 已有 sound 组件：非零门（296）、输入非零门（303）、直和合取（297）、提升判据（288）。
