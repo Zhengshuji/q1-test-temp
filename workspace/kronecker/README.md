@@ -20,7 +20,7 @@ workspace/kronecker/
 │   ├── CONVENTIONS.md            ← 验证分级、命名、状态口径、迁移映射
 │   ├── architecture/             ← RESEARCH_MAP / FORMALIZATION_SCOPE / ALGORITHM_STATUS
 │   └── paper_kron/               ← GUIDE / PROOF_MAP / CLAIMS / MODULE_MAP
-├── paper/README.md               ← 论文稿位置（待写）
+├── paper/OUTLINE.zh.md           ← 论文提纲（当前维护的中文论文级文档）；tex 待写
 ├── PINNED_OVERVIEW.md            ← 方向总览（技术报告）
 ├── PINNED_*.md                   ← 主链文档（见下）
 ├── Pinned*.lean                  ← Lean 模块（14 个，源码在 WSL MyProof）

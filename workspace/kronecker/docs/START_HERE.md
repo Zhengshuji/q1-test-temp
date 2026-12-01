@@ -37,7 +37,8 @@ workspace/kronecker/
 2. [RESEARCH_MAP](architecture/RESEARCH_MAP.md)：这条线在 q1 里解决什么、与 Paper I/II 的关系。
 3. [FORMALIZATION_SCOPE](architecture/FORMALIZATION_SCOPE.md)：哪些是 Lean、哪些是纸面、哪些只是实验。
 4. [ALGORITHM_IMPLEMENTATION_STATUS](architecture/ALGORITHM_IMPLEMENTATION_STATUS.md)：DEC/OPT/FIND 各由什么实现。
-5. [PINNED_OVERVIEW](../PINNED_OVERVIEW.md)：主定理与 §2–§7 证明链的叙述版。
+5. [paper/OUTLINE.zh.md](../paper/OUTLINE.zh.md)：**论文提纲（当前维护的中文论文级文档）**。
+6. [PINNED_OVERVIEW](../PINNED_OVERVIEW.md)：主定理与 §2–§7 证明链的叙述版。
 6. [PINNED_MAIN_THEOREM](../PINNED_MAIN_THEOREM.md)：主定理与逐节证明。
 7. [paper_kron/PROOF_MAP](paper_kron/PROOF_MAP.md)：命题 ↔ 文档/Lean/脚本 的对照。
 8. [paper_kron/CLAIMS](paper_kron/CLAIMS.md)：逐条结论与状态。

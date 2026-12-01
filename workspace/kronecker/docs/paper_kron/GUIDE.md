@@ -31,6 +31,7 @@ $(5a)/(5b)$ 是"对所有 $\lambda$"的秩条件；可行自由行是全频率�
 
 | 想要 | 看 |
 |---|---|
+| **论文提纲（中文，当前维护）** | [paper/OUTLINE.zh.md](../../paper/OUTLINE.zh.md) |
 | 主定理陈述 | [PINNED_MAIN_THEOREM](../../PINNED_MAIN_THEOREM.md) §1 |
 | 逐条结论 | [CLAIMS](CLAIMS.md) |
 | 命题 ↔ Lean/脚本 | [PROOF_MAP](PROOF_MAP.md) |

@@ -1,11 +1,20 @@
 # paper/ —— 论文稿位置（待写）
 
-当前状态：**尚无论文稿**。本目录先占位，约定：
+当前状态：**只有中文提纲** [OUTLINE.zh.md](OUTLINE.zh.md)，`.tex` 尚未开始。
 
+约定：
+
+* 中文提纲是当前唯一维护的论文级文档；英文 `.tex` 定稿后成为唯一事实源，
+  中文稿按同节序、同定理/公式编号维护，英文改动须同步或标 `[stale]`；
 * 唯一事实源是 `.tex`（`.pdf` 为派生物），文件名暂定 `paper_VI_*.tex`（编号待与 Paper I/II/V 协调）；
-* 中文汇报稿放 `zh/`，须与英文同节序、同定理/公式编号（见 `docs/CONVENTIONS.md`）；
+* 中文汇报稿放 `zh/`，须与英文同节序、同编号（见 `docs/CONVENTIONS.md`）；
 * 论文定稿前，技术报告在上级目录的 `PINNED_*.md`；`docs/paper_kron/` 存 GUIDE/PROOF_MAP/CLAIMS/MODULE_MAP；
 * 迁移到 `q1-functional-observer` 时，本目录整体对应其 `paper/`。
+
+## 提纲
+
+见 [OUTLINE.zh.md](OUTLINE.zh.md)：题目候选、§1–§10 结构、每节结论与证明位置、证据等级、
+未闭合项、写作计划。
 
 ## 建议的论文骨架（待确认）
 
