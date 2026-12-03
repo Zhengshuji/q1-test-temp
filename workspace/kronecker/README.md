@@ -1,7 +1,8 @@
 # kronecker —— Kronecker / PINNED 方向
 
-> **状态（2026-12-01）**：完整**候选**证明链；验收口径为**作者内部闭合审查**
-> （外部独立审查是额外学术保障，不是定稿前提）。Lean 覆盖代数/组合核心
+> **状态（2026-12-04）**：定性证明链已闭合（DEC/OPT/FIND 的 $\operatorname{poly}(\mathcal L)$；FIND 见
+> [WITNESS §FIND ∈ FP](PINNED_WITNESS.md)），内部复核通过；定量 $T\le Cn^{17}H_0^2$ 待补证。
+> 验收口径为**作者内部闭合审查**（外部独立审查是额外学术保障，不是定稿前提）。Lean 覆盖代数/组合核心
 > （14 模块，`lake build MyProof` 9142 jobs exit 0），不覆盖 §2/§3/位复杂度。
 > **从这里开始**：[docs/START_HERE.md](docs/START_HERE.md)。
 > 主证明：[PINNED_MAIN_THEOREM.md](PINNED_MAIN_THEOREM.md)；终审清单：

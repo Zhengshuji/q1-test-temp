@@ -13,7 +13,7 @@ $$
 \quad(\forall\lambda\in\mathbb C).
 $$
 
-**主定理（内部纸面复核通过）。** 在上述行槽模型中，DEC、OPT、FIND 均可在确定性多项式位时间内完成。FIND 有解时输出最小阶和有理自由行矩阵 $R$，其总位长亦为输入位长 $\mathcal L$ 的多项式。无解时 OPT 返回 $+\infty$，FIND 返回 $\bot$。复设计的可行性与实设计、有理设计相同。两个独立性版本见第 7 节。
+**主定理（定性；内部纸面复核通过；定量 $n^{17}$ 待补）。** 在上述行槽模型中，DEC、OPT、FIND 均可在确定性多项式位时间内完成。FIND 有解时输出最小阶和有理自由行矩阵 $R$，其总位长亦为输入位长 $\mathcal L$ 的多项式。无解时 OPT 返回 $+\infty$，FIND 返回 $\bot$。复设计的可行性与实设计、有理设计相同。两个独立性版本见第 7 节。
 
 下表沿用 [Paper I／II](https://github.com/Zhengshuji/q1-functional-observer) 的记号。
 

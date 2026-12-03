@@ -191,7 +191,8 @@ $q_{\min}=r_0+w_{\min}-s_0$；回溯最小可达状态得到分裂型；
 
 1. **内部闭合审查**——逐节结论已登记于终审清单文首
    （外部独立审查是额外学术保障，不是前提）；
-2. 显式常数——账本只给 $\operatorname{poly}$ 阶；
+2. 定量 $T\le Cn^{17}H_0^2$——待补证（Schur 全矩阵更新等未计入）；定性 $\operatorname{poly}(\mathcal L)$ 已由
+   [WITNESS §FIND ∈ FP](PINNED_WITNESS.md) 给出；
 3. Storjohann 中间次数界——只影响备选的完整 Smith 路径，主路径已绕开；
 4. Lean 缺口——见 §4.2（不影响主定理的纸面成立性，按项目标准 Lean 不是硬门槛）。
 

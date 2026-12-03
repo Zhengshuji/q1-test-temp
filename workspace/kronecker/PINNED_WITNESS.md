@@ -65,30 +65,41 @@ $$C=u_{s,1}u_{s-1,2}-u_{s,2}u_{s-1,1}\ne0,\qquad C(z u_{s-1})=0.$$
 
 1. **判定器.** 每次收缩后，输入是固定的次数列表与各标签当前的有理子空间
    $V'_j\subseteq V_j$；用一般固定型判定器（逐点 Hall + 最大紧集 + 有限根 gcd 分支），
-   单次位成本是其输入长度的固定多项式（[FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md)）。
-   收缩可能破坏原有嵌套性，故不能改用前缀 DP；FIND 的依赖是判定器本身，不是原始 DEC 黑盒。
+   其正确性即 [FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) 的判据，充分性见
+   [SELECTION_PROOF](PINNED_SELECTION_PROOF.md)（对**任意**给定有理列空间成立，不要求嵌套）。
+   单次位成本是其输入长度的固定多项式 $p(s)$。收缩可能破坏原有嵌套性，故不能改用前缀 DP；
+   FIND 的依赖是判定器本身，不是原始 DEC 黑盒。
 
 2. **每轮多项式个候选.** 若 $V'_j$ 的基为 $v_1,\dots,v_h$（$h>1$），试
    $$V'_{j,c}=\operatorname{span}(v_1,\dots,v_{h-2},\,v_{h-1}+c\,v_h),\qquad 0\le c\le B,$$
-   其中 $B=\max(1,2D_*)=O(n)$，$D_*$ 是该分裂型满列子式的齐次次数上界。
-   由 [HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) 引理 1：可行时存在非零证书 $P$，
-   $\deg_{u_j}P\le B$；若某次限制使 $P$ 恒零，则 $(x_h-cx_{h-1})\mid P$，
-   $B+1$ 个互不成比例的线性因子会给出 $\deg\ge B+1>B$，矛盾。故至少一个候选可行，
-   用判定器找出它。每轮维数减一，至多 $\sum_j(h_j-1)=O(n^2)$ 轮，总计 $O(n^3)$ 次判定。
+   其中 $B=\max(1,2D_*)$，而
+   $$D_*=\sum_{i=1}^{k}a_{(i)}-\sum_{j=1}^{k}e_j\ \le a_\Sigma\le n$$
+   是该分裂型满列子式的齐次次数上界（$a_{(1)}\ge\cdots$ 为环境指标降序）。
+   证书构造见本文 §"次数有界的非零证书"：取 $F$ 在一个好点非零，再取 $G$ 避开 $F$ 的全部射影根，
+   $P=\operatorname{Res}_{X,Y}(F,G)$ 非零，且 $P\ne0$ 蕴含所选列处处独立，即限制后可行。
+   由 [HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) 引理 1：$\deg_{u_j}P\le B$；
+   若某次限制使 $P$ 恒零，则 $(x_h-cx_{h-1})\mid P$，$B+1$ 个互不成比例的线性因子会给出
+   $\deg\ge B+1>B$，矛盾。故至少一个候选可行，用判定器找出它。每轮维数减一，
+   至多 $\sum_j(h_j-1)=O(n^2)$ 轮，总计 $O(n^3)$ 次判定。
 
 3. **位时间.** 初始有理基一次清分母，整数系数位长 $H_0=\operatorname{poly}(\mathcal L)$。
    一次成功替换 $v+cw$ 至多增加 $\lceil\log_2(1+B)\rceil$ 位；同一标签沿保留路径至多
-   $h-1\le n$ 次替换，失败候选从原基重试。故持久列高度
+   $h-1$ 次替换，全部标签的总成功次数 $\le\sum_j(h_j-1)\le\sum_j h_j\le n$，
+   失败候选从原基重试、不累积。故持久列高度
    $$H\le H_0+n\lceil\log_2(1+B)\rceil+1=\operatorname{poly}(\mathcal L).$$
-   判定器在长度 $s$ 的输入上花 $p(s)$ 位操作；$O(n^3)$ 次调用给出
-   $\operatorname{poly}(\mathcal L)$ 的总位时间。这一步不使用 $n^{17}$ 的定量账本；
-   后者仍待补证（[BIT_CLOSURE](PINNED_BIT_CLOSURE.md) §显式常数）。
+   判定器内部（子式、Schur 余式、模逆）的临时高度已含在 $p(s)$ 的输入长度界里，不进入持久基。
+   $O(n^3)$ 次调用给出 $\operatorname{poly}(\mathcal L)$ 的总位时间。这一步不使用 $n^{17}$
+   的定量账本；后者仍待补证（[BIT_CLOSURE](PINNED_BIT_CLOSURE.md) §显式常数）。
 
-4. **恢复.** 最后每个 $V'_j$ 都是直线，取任一非零有理基向量；非零标量不改变逐点独立性。
-   由这些列生成核丛截面、求湮灭空间得 $W$；对 $W/W_0$ 的一组基逐行解 $u[N\mid AN]=w$，
-   再从 $\ker\rho$ 补独立行到所需 $q$。$\dim W_0=s_0$、$\dim\ker\rho=\kappa$，
-   提升区间保证行数；全程多项式尺寸与受控高度（[ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md)）。
-   输出保留 $L_0$，达到 DP 已证的最小阶。
+4. **恢复.** 最后每个 $V'_j$ 都是直线，取任一非零有理基向量；非零标量不改变逐点独立性，
+   而最后一轮的候选已由判定器确认可行，故这组向量在全部频率独立。
+   由这些列生成核丛截面、求湮灭空间得 $W$（$W_0\subseteq W$ 已在预处理中检验）。
+   取 $W/W_0$ 的一组基 $w_1,\dots,w_m$，逐行解 $u_i[N\mid AN]=w_i$（有解因 $w_i\in W=\operatorname{row}(LM)$）；
+   再从 $\ker\rho$ 的基中取 $q-(r_0+m)$ 个向量补足。若这些行的一个线性组合为零，
+   对 $\rho$ 取像得 $\sum c_iw_i=0$，故 $c_i=0$；再由内核向量独立得全零。
+   因此 $L=[L_0;U]$ 恰有 $q$ 个独立行、保留 $L_0$、且 $\rho(\operatorname{row}L)=W$。
+   $\dim W_0=s_0$、$\dim\ker\rho=\kappa$，$q$ 落在 $r_0+w-s_0\le q\le w+\kappa$ 内；
+   全程多项式尺寸与受控高度（[ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md)）。达到 DP 已证的最小阶。
 
 **状态.** 定性 $\mathrm{FIND}\in\mathrm{FP}$ 已证（纸面）。定量 $T\le Cn^{17}H_0^2$ 不在此定理内，另列待补证。
 

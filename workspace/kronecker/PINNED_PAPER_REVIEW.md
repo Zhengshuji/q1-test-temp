@@ -89,3 +89,9 @@
 - STATEMENT_MAP、OVERVIEW、FINAL_AUDIT 已同步（Rado 归纳装配不再是 Lean 缺口）。
 
 **第一遍结论**：接口在纸面上成立，未发现会改变实例的偏差；上述三点是应补的表述细节，建议下一轮逐行重推 §2.4 的三角变换与 §2.5 的坐标对应。
+
+## 2026-12-04 FIND ∈ FP（定性）
+
+- `PINNED_WITNESS.md` 新增四步定理：一般固定型判定器（对任意非嵌套子空间成立）、每轮 $B+1$ 个候选（超平面因子计数）、位时间（$H\le H_0+n\lceil\log_2(1+B)\rceil+1$，至多 $O(n^3)$ 次调用）、从直线恢复 $R$（含提升的独立性与 $q$ 的范围）。
+- DEC/OPT 不依赖 FIND；定性 DEC/OPT/FIND 分别为 P/FP。定量 $T\le Cn^{17}H_0^2$ 不在此定理内，仍待补证（[BIT_CLOSURE](PINNED_BIT_CLOSURE.md) §显式常数）。
+- canonical 仓库（Minimal-Order）的 06.03.01 仍标 candidate，待把这四步合并进 06.03 并复核。
