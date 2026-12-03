@@ -104,10 +104,11 @@ Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
 **定理 2（OPT ∈ PO）.** 同一 DP 给出 $w_{\min}$；三种约定各自的 $q_{\min}$ 可算，
 总时间 $\operatorname{poly}(\mathcal L)$。
 
-**定理 3（FIND ∈ FP）.** 由 §6 的收缩恢复 $R$，输出长度与时间均 $\operatorname{poly}(\mathcal L)$；
-无解时输出 $\bot$。收缩的正确性依赖
+**定理 3（FIND ∈ FP，定性）.** 由 §6 的收缩恢复 $R$，输出长度与时间均 $\operatorname{poly}(\mathcal L)$；
+无解时输出 $\bot$。完整四步（判定器、每轮多项式候选、位时间、恢复）见
+[WITNESS §FIND ∈ FP](PINNED_WITNESS.md)；收缩的正确性依赖
 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md) 的引理 1（超平面因子计数），
-不再依赖已失效的 $u_s=z u_{s-1}$ 代换。
+不再依赖已失效的 $u_s=z u_{s-1}$ 代换。定量 $T\le Cn^{17}H_0^2$ 不在此定理内。
 
 三者共同使用几何对应与 §4 的 DP。DEC 和 OPT 计算前缀数据后即可通过提升区间给出结果。只有 FIND 的有理选列需要 §5 的一般固定型判定器，至多调用 $O(n^3)$ 次。
 
@@ -134,8 +135,9 @@ Schur 节点与单节点成本，仍为 $\operatorname{poly}(\mathcal L)$。
    =O\bigl(n^7\,C(\mathcal L)\bigr),$$
    其中 $C(\mathcal L)$ 是单节点（一元 gcd、模逆、余式）的位成本，$C(\mathcal L)=\operatorname{poly}(\mathcal L)$；
    用粗界 $\deg p\le n^2$ 则换成 $O(n^{8}C(\mathcal L))$。这两式估计一次固定型判定的 Schur 部分。FIND 的这一部分还要乘至多 $O(n^3)$ 次调用（$O(n^{10})$ / $O(n^{11})$），并另外计入预处理、DP、有理秩与最后恢复。
-   **显式常数版本**（Level 1，$C$ 为原始常数之积）见 [位复杂度收尾](PINNED_BIT_CLOSURE.md#显式常数level-12026-12-01)：
-   $T\le C\,n^{17}H_0^2$；不代入数字。
+   **定量版本待补证**：$T\le Cn^{17}H_0^2$ 的逐项核算见 [位复杂度收尾](PINNED_BIT_CLOSURE.md#显式常数level-12026-12-01)，
+   目前是待核定的定量命题（模 Schur 全矩阵更新等未计入）；定性 $\operatorname{poly}(\mathcal L)$ 已由
+   [WITNESS §FIND ∈ FP](PINNED_WITNESS.md) 给出。
 2. **完整 Smith 计算**属于备选实现。主路径的次数由商环秩取得，异常频率由加边子式或模 Schur 处理。主算法位界无需核对完整 Smith 算法的中间次数。
 3. **见证收缩的证书次数**：已由 [PINNED_HYPERPLANE_RESTRICTION](PINNED_HYPERPLANE_RESTRICTION.md)
    的引理 1 修补（单块超平面 + 因子计数）。旧代换 $u_s=z u_{s-1}$ 的反例保留在

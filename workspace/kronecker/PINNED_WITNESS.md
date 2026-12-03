@@ -57,6 +57,41 @@ $$C=u_{s,1}u_{s-1,2}-u_{s,2}u_{s-1,1}\ne0,\qquad C(z u_{s-1})=0.$$
 而用**单块内的线性超平面** $\ell_c(x)=x_s-c x_{s-1}=0$；因子计数给出至少一个超平面保留非零证书。
 上面的"逐次缩小列空间"已改用该论证。
 
+## FIND ∈ FP（定性定理，2026-12-04）
+
+**定理.** 设 $\mathcal L$ 为原始有理输入的总位长。给定 DP 返回的可行分裂型 $(e_1,\dots,e_k)$ 及其有理允许列空间 $V_1,\dots,V_k$，可在确定性 $\operatorname{poly}(\mathcal L)$ 位时间内选出一组在全部复射影频率处独立的有理列，并恢复最小阶有理观测器 $R$；输出总位长亦为 $\operatorname{poly}(\mathcal L)$。无解时由前置判定返回 $\bot$。
+
+**证明（四步）.**
+
+1. **判定器.** 每次收缩后，输入是固定的次数列表与各标签当前的有理子空间
+   $V'_j\subseteq V_j$；用一般固定型判定器（逐点 Hall + 最大紧集 + 有限根 gcd 分支），
+   单次位成本是其输入长度的固定多项式（[FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md)）。
+   收缩可能破坏原有嵌套性，故不能改用前缀 DP；FIND 的依赖是判定器本身，不是原始 DEC 黑盒。
+
+2. **每轮多项式个候选.** 若 $V'_j$ 的基为 $v_1,\dots,v_h$（$h>1$），试
+   $$V'_{j,c}=\operatorname{span}(v_1,\dots,v_{h-2},\,v_{h-1}+c\,v_h),\qquad 0\le c\le B,$$
+   其中 $B=\max(1,2D_*)=O(n)$，$D_*$ 是该分裂型满列子式的齐次次数上界。
+   由 [HYPERPLANE](PINNED_HYPERPLANE_RESTRICTION.md) 引理 1：可行时存在非零证书 $P$，
+   $\deg_{u_j}P\le B$；若某次限制使 $P$ 恒零，则 $(x_h-cx_{h-1})\mid P$，
+   $B+1$ 个互不成比例的线性因子会给出 $\deg\ge B+1>B$，矛盾。故至少一个候选可行，
+   用判定器找出它。每轮维数减一，至多 $\sum_j(h_j-1)=O(n^2)$ 轮，总计 $O(n^3)$ 次判定。
+
+3. **位时间.** 初始有理基一次清分母，整数系数位长 $H_0=\operatorname{poly}(\mathcal L)$。
+   一次成功替换 $v+cw$ 至多增加 $\lceil\log_2(1+B)\rceil$ 位；同一标签沿保留路径至多
+   $h-1\le n$ 次替换，失败候选从原基重试。故持久列高度
+   $$H\le H_0+n\lceil\log_2(1+B)\rceil+1=\operatorname{poly}(\mathcal L).$$
+   判定器在长度 $s$ 的输入上花 $p(s)$ 位操作；$O(n^3)$ 次调用给出
+   $\operatorname{poly}(\mathcal L)$ 的总位时间。这一步不使用 $n^{17}$ 的定量账本；
+   后者仍待补证（[BIT_CLOSURE](PINNED_BIT_CLOSURE.md) §显式常数）。
+
+4. **恢复.** 最后每个 $V'_j$ 都是直线，取任一非零有理基向量；非零标量不改变逐点独立性。
+   由这些列生成核丛截面、求湮灭空间得 $W$；对 $W/W_0$ 的一组基逐行解 $u[N\mid AN]=w$，
+   再从 $\ker\rho$ 补独立行到所需 $q$。$\dim W_0=s_0$、$\dim\ker\rho=\kappa$，
+   提升区间保证行数；全程多项式尺寸与受控高度（[ORIGINAL_DEC](PINNED_ORIGINAL_DEC.md)）。
+   输出保留 $L_0$，达到 DP 已证的最小阶。
+
+**状态.** 定性 $\mathrm{FIND}\in\mathrm{FP}$ 已证（纸面）。定量 $T\le Cn^{17}H_0^2$ 不在此定理内，另列待补证。
+
 ## 证明状态
 
-本结果是纸面构造，依赖固定分裂型充要判据及其位复杂度。[端到端精确原型](verification/verify_pinned_pipeline.py) 已用拟阵交和 gcd 分支执行有界列空间收缩及原始见证恢复。子集枚举和 Smith 形保留为对照。整体复杂度结论仍待内部闭合审查。
+本结果是纸面构造，依赖固定分裂型判定器及其定性位界。[端到端精确原型](verification/verify_pinned_pipeline.py) 已用拟阵交和 gcd 分支执行有界列空间收缩及原始见证恢复。子集枚举和 Smith 形保留为对照。定性 $\mathrm{FIND}\in\mathrm{FP}$ 见上；定量 $T\le Cn^{17}H_0^2$ 另列待补证。

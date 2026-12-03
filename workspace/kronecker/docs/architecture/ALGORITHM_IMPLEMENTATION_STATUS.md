@@ -18,7 +18,7 @@
 |---|---|
 | DEC/OPT | 多项式（DP 状态 $O(n^2)$、转移 $O(n^3)$；见 [END_TO_END](../../PINNED_END_TO_END_COMPLEXITY.md)） |
 | FIND 预备/判定 | 多项式；分支计数与跨轮高度见 [BIT_CLOSURE](../../PINNED_BIT_CLOSURE.md) §FIND 的复算 |
-| 已统一 | 每实例 $O(n^4)$（增广 $\le n$ 轮 × 每轮 $O(n^3)$ 交换测试）；FIND $O(N^{12})$ 候选子式、插值 $O(N^{13})$；显式常数 Level 1：$T\le C\,n^{17}H_0^2$（$C$ 为原始常数之积，未代入数字） |
+| 定性已证 | DEC/OPT/FIND 的定性位界；FIND 的四步证明见 [WITNESS §FIND ∈ FP](../../PINNED_WITNESS.md)。定量 $T\le C\,n^{17}H_0^2$ 待补证 |
 | 精确验证 | 脚本可复现附录例与 31 个分裂型；**不**验证普遍位界 |
 
 ## 运行
