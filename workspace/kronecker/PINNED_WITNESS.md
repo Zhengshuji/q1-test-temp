@@ -67,8 +67,9 @@ $$C=u_{s,1}u_{s-1,2}-u_{s,2}u_{s-1,1}\ne0,\qquad C(z u_{s-1})=0.$$
    $V'_j\subseteq V_j$；用一般固定型判定器（逐点 Hall + 最大紧集 + 有限根 gcd 分支），
    其正确性即 [FIXED_SPLITTING](PINNED_FIXED_SPLITTING.md) 的判据，充分性见
    [SELECTION_PROOF](PINNED_SELECTION_PROOF.md)（对**任意**给定有理列空间成立，不要求嵌套）。
-   单次位成本是其输入长度的固定多项式 $p(s)$。收缩可能破坏原有嵌套性，故不能改用前缀 DP；
-   FIND 的依赖是判定器本身，不是原始 DEC 黑盒。
+   单次位成本是其输入长度的固定多项式 $p(s)$，见
+   [BIT_CLOSURE §一般固定型判定器的定性位界](PINNED_BIT_CLOSURE.md)。收缩可能破坏原有嵌套性，
+   故不能改用前缀 DP；FIND 的依赖是判定器本身，不是原始 DEC 黑盒。
 
 2. **每轮多项式个候选.** 若 $V'_j$ 的基为 $v_1,\dots,v_h$（$h>1$），试
    $$V'_{j,c}=\operatorname{span}(v_1,\dots,v_{h-2},\,v_{h-1}+c\,v_h),\qquad 0\le c\le B,$$
